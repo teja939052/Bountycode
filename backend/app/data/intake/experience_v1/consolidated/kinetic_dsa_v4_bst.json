@@ -1,0 +1,1792 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.bst.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.01.v3",
+    "planning_id": "expand.pattern.bst.01",
+    "title": "Ordering invariant",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A strict BST requires every key in the left subtree to be smaller than the node and every key in the right subtree to be larger; local child comparisons alone are insufficient. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Ordering invariant",
+      "text": "A strict BST requires every key in the left subtree to be smaller than the node and every key in the right subtree to be larger; local child comparisons alone are insufficient. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Ordering invariant",
+      "Give a local-child-valid tree that violates a global ancestor bound."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nprint(root.l.v,root.r.v)\n",
+      "expected_stdout": "2 8\n",
+      "explanation": "A strict BST requires every key in the left subtree to be smaller than the node and every key in the right subtree to be larger; local child comparisons alone are insufficient. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two branches",
+          "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nprint(root.l.v,root.r.v)\n",
+          "illustrative_output": "2 8\n",
+          "reasoning": "Left child smaller, right child larger."
+        },
+        {
+          "label": "Different root",
+          "code": "a=[4,1,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nprint(root.l.v,root.r.v)\n",
+          "illustrative_output": "1 9\n",
+          "reasoning": "Both child relationships obey ordering."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(1) child inspection; tree construction O(nh).",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two branches",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(void){int a[3]={5,2,8};int n=3;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}printf(\"%lld %lld\\n\",(long long)(root->l->v),(long long)(root->r->v));\nreturn 0;}\n",
+              "illustrative_output": "2 8\n",
+              "reasoning": "Left child smaller, right child larger."
+            },
+            {
+              "label": "Different root",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(void){int a[3]={4,1,9};int n=3;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}printf(\"%lld %lld\\n\",(long long)(root->l->v),(long long)(root->r->v));\nreturn 0;}\n",
+              "illustrative_output": "1 9\n",
+              "reasoning": "Both child relationships obey ordering."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(1) child inspection; tree construction O(nh).",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two branches",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(){std::vector<int> a={5,2,8};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}std::cout<<(root->l->v)<<\" \"<<(root->r->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "2 8\n",
+              "reasoning": "Left child smaller, right child larger."
+            },
+            {
+              "label": "Different root",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(){std::vector<int> a={4,1,9};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}std::cout<<(root->l->v)<<\" \"<<(root->r->v)<<\"\\n\";\n}\n",
+              "illustrative_output": "1 9\n",
+              "reasoning": "Both child relationships obey ordering."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(1) child inspection; tree construction O(nh).",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two branches",
+              "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nprint(root.l.v,root.r.v)\n",
+              "illustrative_output": "2 8\n",
+              "reasoning": "Left child smaller, right child larger."
+            },
+            {
+              "label": "Different root",
+              "code": "a=[4,1,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nprint(root.l.v,root.r.v)\n",
+              "illustrative_output": "1 9\n",
+              "reasoning": "Both child relationships obey ordering."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(1) child inspection; tree construction O(nh).",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two branches",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}\npublic static void main(String[] args){int[] a={5,2,8};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));System.out.println((root.l.v)+\" \"+(root.r.v));\n}}\n",
+              "illustrative_output": "2 8\n",
+              "reasoning": "Left child smaller, right child larger."
+            },
+            {
+              "label": "Different root",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}\npublic static void main(String[] args){int[] a={4,1,9};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));System.out.println((root.l.v)+\" \"+(root.r.v));\n}}\n",
+              "illustrative_output": "1 9\n",
+              "reasoning": "Both child relationships obey ordering."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.01.v3.practice",
+        "question": "Predict the exact output of \"Different root\".",
+        "options": [
+          "2 8",
+          "1 9",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The restriction applies to the whole subtree.",
+          "Use strict inequalities for unique keys."
+        ],
+        "explanation": "Both child relationships obey ordering."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.01.v3.check",
+        "question": "What must hold for every descendant in a node's left subtree?",
+        "options": [
+          "Only immediate child is smaller",
+          "Every descendant is greater",
+          "Its key is smaller than the node's key",
+          "Every key is equal"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The restriction applies to the whole subtree.",
+          "Use strict inequalities for unique keys."
+        ],
+        "explanation": "A strict BST requires every key in the left subtree to be smaller than the node and every key in the right subtree to be larger; local child comparisons alone are insufficient. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Give a local-child-valid tree that violates a global ancestor bound."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.02.v3",
+    "planning_id": "expand.pattern.bst.02",
+    "title": "Search",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Search compares target with current key. Follow left for a smaller target, right for a larger target, and stop at equality or null. The invariant excludes the other subtree. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Search",
+      "text": "Search compares target with current key. Follow left for a smaller target, right for a larger target, and stop at equality or null. The invariant excludes the other subtree. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Search",
+      "Count visited nodes for successful and unsuccessful searches."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root\nwhile p is not None and p.v!=3:p=p.l if 3<p.v else p.r\nprint(int(p is not None))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Search compares target with current key. Follow left for a smaller target, right for a larger target, and stop at equality or null. The invariant excludes the other subtree. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Present",
+          "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root\nwhile p is not None and p.v!=3:p=p.l if 3<p.v else p.r\nprint(int(p is not None))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "3 is found."
+        },
+        {
+          "label": "Missing",
+          "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root\nwhile p is not None and p.v!=6:p=p.l if 6<p.v else p.r\nprint(int(p is not None))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "6 is absent."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(h) search, O(1) extra references.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(void){int a[4]={5,2,8,3};int n=4;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node*p=root;while(p&&p->v!=3)p=3<p->v?p->l:p->r;printf(\"%lld\\n\",(long long)(p?1:0));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "3 is found."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(void){int a[4]={5,2,8,3};int n=4;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node*p=root;while(p&&p->v!=6)p=6<p->v?p->l:p->r;printf(\"%lld\\n\",(long long)(p?1:0));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "6 is absent."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(h) search, O(1) extra references.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(){std::vector<int> a={5,2,8,3};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node*p=root;while(p&&p->v!=3)p=3<p->v?p->l:p->r;std::cout<<(p?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "3 is found."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(){std::vector<int> a={5,2,8,3};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node*p=root;while(p&&p->v!=6)p=6<p->v?p->l:p->r;std::cout<<(p?1:0)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "6 is absent."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(h) search, O(1) extra references.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root\nwhile p is not None and p.v!=3:p=p.l if 3<p.v else p.r\nprint(int(p is not None))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "3 is found."
+            },
+            {
+              "label": "Missing",
+              "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root\nwhile p is not None and p.v!=6:p=p.l if 6<p.v else p.r\nprint(int(p is not None))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "6 is absent."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(h) search, O(1) extra references.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}\npublic static void main(String[] args){int[] a={5,2,8,3};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));Node p=root;while(p!=null&&p.v!=3)p=3<p.v?p.l:p.r;System.out.println(p!=null?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "3 is found."
+            },
+            {
+              "label": "Missing",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}\npublic static void main(String[] args){int[] a={5,2,8,3};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));Node p=root;while(p!=null&&p.v!=6)p=6<p.v?p.l:p.r;System.out.println(p!=null?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "6 is absent."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.02.v3.practice",
+        "question": "Predict the exact output of \"Missing\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare against current key.",
+          "Ordering excludes the opposite branch."
+        ],
+        "explanation": "6 is absent."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.02.v3.check",
+        "question": "Which subtree may contain a smaller target?",
+        "options": [
+          "Right subtree only",
+          "Both regardless of order",
+          "Neither",
+          "Left subtree"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare against current key.",
+          "Ordering excludes the opposite branch."
+        ],
+        "explanation": "Search compares target with current key. Follow left for a smaller target, right for a larger target, and stop at equality or null. The invariant excludes the other subtree. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count visited nodes for successful and unsuccessful searches."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.03.v3",
+    "planning_id": "expand.pattern.bst.03",
+    "title": "Insertion",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Insertion follows the same comparisons as search until a missing child position is reached. Add a new node there. Under the unique-key policy, an existing key is ignored. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Insertion",
+      "text": "Insertion follows the same comparisons as search until a missing child position is reached. Add a new node there. Under the unique-key policy, an existing key is ignored. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Insertion",
+      "Insert several keys and verify strict inorder ordering."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot=ins(root,4)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+      "expected_stdout": "2 4 5 8\n",
+      "explanation": "Insertion follows the same comparisons as search until a missing child position is reached. Add a new node there. Under the unique-key policy, an existing key is ignored. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "New key",
+          "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot=ins(root,4)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+          "illustrative_output": "2 4 5 8\n",
+          "reasoning": "4 becomes right child of 2."
+        },
+        {
+          "label": "Duplicate",
+          "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot=ins(root,5)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+          "illustrative_output": "2 5 8\n",
+          "reasoning": "Duplicate 5 is ignored."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(h) insertion and recursive frames; O(n) traversal output.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "New key",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(void){int a[3]={5,2,8};int n=3;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node extra={4,NULL,NULL};root=ins(root,&extra);int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 4 5 8\n",
+              "reasoning": "4 becomes right child of 2."
+            },
+            {
+              "label": "Duplicate",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(void){int a[3]={5,2,8};int n=3;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node extra={5,NULL,NULL};root=ins(root,&extra);int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 5 8\n",
+              "reasoning": "Duplicate 5 is ignored."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(h) insertion and recursive frames; O(n) traversal output.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "New key",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(){std::vector<int> a={5,2,8};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node extra={4,NULL,NULL};root=ins(root,&extra);int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 4 5 8\n",
+              "reasoning": "4 becomes right child of 2."
+            },
+            {
+              "label": "Duplicate",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(){std::vector<int> a={5,2,8};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node extra={5,NULL,NULL};root=ins(root,&extra);int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 5 8\n",
+              "reasoning": "Duplicate 5 is ignored."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(h) insertion and recursive frames; O(n) traversal output.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "New key",
+              "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot=ins(root,4)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+              "illustrative_output": "2 4 5 8\n",
+              "reasoning": "4 becomes right child of 2."
+            },
+            {
+              "label": "Duplicate",
+              "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot=ins(root,5)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+              "illustrative_output": "2 5 8\n",
+              "reasoning": "Duplicate 5 is ignored."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(h) insertion and recursive frames; O(n) traversal output.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "New key",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static void walk(Node p,int[]out,int[]k){if(p==null)return;walk(p.l,out,k);out[k[0]++]=p.v;walk(p.r,out,k);}\npublic static void main(String[] args){int[] a={5,2,8};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));root=ins(root,new Node(4));int[] out=new int[32],k={0};walk(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 4 5 8\n",
+              "reasoning": "4 becomes right child of 2."
+            },
+            {
+              "label": "Duplicate",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static void walk(Node p,int[]out,int[]k){if(p==null)return;walk(p.l,out,k);out[k[0]++]=p.v;walk(p.r,out,k);}\npublic static void main(String[] args){int[] a={5,2,8};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));root=ins(root,new Node(5));int[] out=new int[32],k={0};walk(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 5 8\n",
+              "reasoning": "Duplicate 5 is ignored."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.03.v3.practice",
+        "question": "Predict the exact output of \"Duplicate\".",
+        "options": [
+          "2 4 5 8",
+          "No output",
+          "An error occurs",
+          "2 5 8"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Follow the search path.",
+          "Preserve ancestor bounds."
+        ],
+        "explanation": "Duplicate 5 is ignored."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.03.v3.check",
+        "question": "Where is a new key inserted?",
+        "options": [
+          "At the first null link reached by ordered search",
+          "Always as root",
+          "Always as left child of root",
+          "At arbitrary leaf"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Follow the search path.",
+          "Preserve ancestor bounds."
+        ],
+        "explanation": "Insertion follows the same comparisons as search until a missing child position is reached. Add a new node there. Under the unique-key policy, an existing key is ignored. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Insert several keys and verify strict inorder ordering."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.04.v3",
+    "planning_id": "expand.pattern.bst.04",
+    "title": "Deletion cases",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "BST deletion has three cases: leaf, one child, or two children. With two children, copy the smallest right-subtree key into the node and delete that successor from its original position. Arena nodes are detached, not individually freed. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Deletion cases",
+      "text": "BST deletion has three cases: leaf, one child, or two children. With two children, copy the smallest right-subtree key into the node and delete that successor from its original position. Arena nodes are detached, not individually freed. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Deletion cases",
+      "Test root deletion, leaf, one-child and missing key."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,8,6,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef dele(p,k):\n    if p is None:return None\n    if k<p.v:p.l=dele(p.l,k)\n    elif k>p.v:p.r=dele(p.r,k)\n    elif p.l is None:return p.r\n    elif p.r is None:return p.l\n    else:\n        s=p.r\n        while s.l:s=s.l\n        p.v=s.v;p.r=dele(p.r,s.v)\n    return p\nroot=dele(root,5)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+      "expected_stdout": "2 6 8 9\n",
+      "explanation": "BST deletion has three cases: leaf, one child, or two children. With two children, copy the smallest right-subtree key into the node and delete that successor from its original position. Arena nodes are detached, not individually freed. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two children",
+          "code": "a=[5,2,8,6,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef dele(p,k):\n    if p is None:return None\n    if k<p.v:p.l=dele(p.l,k)\n    elif k>p.v:p.r=dele(p.r,k)\n    elif p.l is None:return p.r\n    elif p.r is None:return p.l\n    else:\n        s=p.r\n        while s.l:s=s.l\n        p.v=s.v;p.r=dele(p.r,s.v)\n    return p\nroot=dele(root,5)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+          "illustrative_output": "2 6 8 9\n",
+          "reasoning": "Successor 6 replaces key 5."
+        },
+        {
+          "label": "Leaf",
+          "code": "a=[5,2,8,6,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef dele(p,k):\n    if p is None:return None\n    if k<p.v:p.l=dele(p.l,k)\n    elif k>p.v:p.r=dele(p.r,k)\n    elif p.l is None:return p.r\n    elif p.r is None:return p.l\n    else:\n        s=p.r\n        while s.l:s=s.l\n        p.v=s.v;p.r=dele(p.r,s.v)\n    return p\nroot=dele(root,6)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+          "illustrative_output": "2 5 8 9\n",
+          "reasoning": "Leaf 6 is detached."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(h) deletion, O(h) recursive stack.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two children",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}static Node*del(Node*p,int k){if(!p)return NULL;if(k<p->v)p->l=del(p->l,k);else if(k>p->v)p->r=del(p->r,k);else{if(!p->l)return p->r;if(!p->r)return p->l;Node*s=p->r;while(s->l)s=s->l;p->v=s->v;p->r=del(p->r,s->v);}return p;}\nint main(void){int a[5]={5,2,8,6,9};int n=5;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}root=del(root,5);int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 6 8 9\n",
+              "reasoning": "Successor 6 replaces key 5."
+            },
+            {
+              "label": "Leaf",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}static Node*del(Node*p,int k){if(!p)return NULL;if(k<p->v)p->l=del(p->l,k);else if(k>p->v)p->r=del(p->r,k);else{if(!p->l)return p->r;if(!p->r)return p->l;Node*s=p->r;while(s->l)s=s->l;p->v=s->v;p->r=del(p->r,s->v);}return p;}\nint main(void){int a[5]={5,2,8,6,9};int n=5;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}root=del(root,6);int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 5 8 9\n",
+              "reasoning": "Leaf 6 is detached."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(h) deletion, O(h) recursive stack.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two children",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}static Node*del(Node*p,int k){if(!p)return NULL;if(k<p->v)p->l=del(p->l,k);else if(k>p->v)p->r=del(p->r,k);else{if(!p->l)return p->r;if(!p->r)return p->l;Node*s=p->r;while(s->l)s=s->l;p->v=s->v;p->r=del(p->r,s->v);}return p;}\nint main(){std::vector<int> a={5,2,8,6,9};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}root=del(root,5);int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 6 8 9\n",
+              "reasoning": "Successor 6 replaces key 5."
+            },
+            {
+              "label": "Leaf",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}static Node*del(Node*p,int k){if(!p)return NULL;if(k<p->v)p->l=del(p->l,k);else if(k>p->v)p->r=del(p->r,k);else{if(!p->l)return p->r;if(!p->r)return p->l;Node*s=p->r;while(s->l)s=s->l;p->v=s->v;p->r=del(p->r,s->v);}return p;}\nint main(){std::vector<int> a={5,2,8,6,9};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}root=del(root,6);int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 5 8 9\n",
+              "reasoning": "Leaf 6 is detached."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(h) deletion, O(h) recursive stack.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two children",
+              "code": "a=[5,2,8,6,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef dele(p,k):\n    if p is None:return None\n    if k<p.v:p.l=dele(p.l,k)\n    elif k>p.v:p.r=dele(p.r,k)\n    elif p.l is None:return p.r\n    elif p.r is None:return p.l\n    else:\n        s=p.r\n        while s.l:s=s.l\n        p.v=s.v;p.r=dele(p.r,s.v)\n    return p\nroot=dele(root,5)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+              "illustrative_output": "2 6 8 9\n",
+              "reasoning": "Successor 6 replaces key 5."
+            },
+            {
+              "label": "Leaf",
+              "code": "a=[5,2,8,6,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef dele(p,k):\n    if p is None:return None\n    if k<p.v:p.l=dele(p.l,k)\n    elif k>p.v:p.r=dele(p.r,k)\n    elif p.l is None:return p.r\n    elif p.r is None:return p.l\n    else:\n        s=p.r\n        while s.l:s=s.l\n        p.v=s.v;p.r=dele(p.r,s.v)\n    return p\nroot=dele(root,6)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+              "illustrative_output": "2 5 8 9\n",
+              "reasoning": "Leaf 6 is detached."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(h) deletion, O(h) recursive stack.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two children",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static void walk(Node p,int[]out,int[]k){if(p==null)return;walk(p.l,out,k);out[k[0]++]=p.v;walk(p.r,out,k);}static Node del(Node p,int k){if(p==null)return null;if(k<p.v)p.l=del(p.l,k);else if(k>p.v)p.r=del(p.r,k);else{if(p.l==null)return p.r;if(p.r==null)return p.l;Node s=p.r;while(s.l!=null)s=s.l;p.v=s.v;p.r=del(p.r,s.v);}return p;}\npublic static void main(String[] args){int[] a={5,2,8,6,9};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));root=del(root,5);int[] out=new int[32],k={0};walk(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 6 8 9\n",
+              "reasoning": "Successor 6 replaces key 5."
+            },
+            {
+              "label": "Leaf",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static void walk(Node p,int[]out,int[]k){if(p==null)return;walk(p.l,out,k);out[k[0]++]=p.v;walk(p.r,out,k);}static Node del(Node p,int k){if(p==null)return null;if(k<p.v)p.l=del(p.l,k);else if(k>p.v)p.r=del(p.r,k);else{if(p.l==null)return p.r;if(p.r==null)return p.l;Node s=p.r;while(s.l!=null)s=s.l;p.v=s.v;p.r=del(p.r,s.v);}return p;}\npublic static void main(String[] args){int[] a={5,2,8,6,9};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));root=del(root,6);int[] out=new int[32],k={0};walk(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 5 8 9\n",
+              "reasoning": "Leaf 6 is detached."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.04.v3.practice",
+        "question": "Predict the exact output of \"Leaf\".",
+        "options": [
+          "2 5 8 9",
+          "2 6 8 9",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Find inorder successor.",
+          "Remove successor from its old position."
+        ],
+        "explanation": "Leaf 6 is detached."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.04.v3.check",
+        "question": "Which key can replace a two-child node while preserving strict ordering?",
+        "options": [
+          "Maximum key of right subtree always",
+          "Minimum key of its right subtree",
+          "Any key outside tree",
+          "Root key repeated"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Find inorder successor.",
+          "Remove successor from its old position."
+        ],
+        "explanation": "BST deletion has three cases: leaf, one child, or two children. With two children, copy the smallest right-subtree key into the node and delete that successor from its original position. Arena nodes are detached, not individually freed. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test root deletion, leaf, one-child and missing key."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.05.v3",
+    "planning_id": "expand.pattern.bst.05",
+    "title": "Inorder ordering",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Inorder traversal of a strict BST emits ascending keys because all left keys precede the node and all right keys follow it. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Inorder ordering",
+      "text": "Inorder traversal of a strict BST emits ascending keys because all left keys precede the node and all right keys follow it. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inorder ordering",
+      "Compare tree sorting with library sorting and explain skewed insertion cost."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[7,2,9,1,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+      "expected_stdout": "1 2 4 7 9\n",
+      "explanation": "Inorder traversal of a strict BST emits ascending keys because all left keys precede the node and all right keys follow it. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[7,2,9,1,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+          "illustrative_output": "1 2 4 7 9\n",
+          "reasoning": "Keys appear sorted."
+        },
+        {
+          "label": "Descending insert",
+          "code": "a=[4,3,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+          "illustrative_output": "2 3 4\n",
+          "reasoning": "Insertion order differs from inorder."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(n) traversal, O(h) frames.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(void){int a[5]={7,2,9,1,4};int n=5;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 4 7 9\n",
+              "reasoning": "Keys appear sorted."
+            },
+            {
+              "label": "Descending insert",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(void){int a[3]={4,3,2};int n=3;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 3 4\n",
+              "reasoning": "Insertion order differs from inorder."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(n) traversal, O(h) frames.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(){std::vector<int> a={7,2,9,1,4};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 4 7 9\n",
+              "reasoning": "Keys appear sorted."
+            },
+            {
+              "label": "Descending insert",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(){std::vector<int> a={4,3,2};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}int out[32]={0};int k=0;walk(root,out,&k);for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 3 4\n",
+              "reasoning": "Insertion order differs from inorder."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(n) traversal, O(h) frames.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[7,2,9,1,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+              "illustrative_output": "1 2 4 7 9\n",
+              "reasoning": "Keys appear sorted."
+            },
+            {
+              "label": "Descending insert",
+              "code": "a=[4,3,2]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(*out)\n",
+              "illustrative_output": "2 3 4\n",
+              "reasoning": "Insertion order differs from inorder."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(n) traversal, O(h) frames.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static void walk(Node p,int[]out,int[]k){if(p==null)return;walk(p.l,out,k);out[k[0]++]=p.v;walk(p.r,out,k);}\npublic static void main(String[] args){int[] a={7,2,9,1,4};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));int[] out=new int[32],k={0};walk(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 4 7 9\n",
+              "reasoning": "Keys appear sorted."
+            },
+            {
+              "label": "Descending insert",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static void walk(Node p,int[]out,int[]k){if(p==null)return;walk(p.l,out,k);out[k[0]++]=p.v;walk(p.r,out,k);}\npublic static void main(String[] args){int[] a={4,3,2};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));int[] out=new int[32],k={0};walk(root,out,k);for(int z=0;z<k[0];z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 3 4\n",
+              "reasoning": "Insertion order differs from inorder."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.05.v3.practice",
+        "question": "Predict the exact output of \"Descending insert\".",
+        "options": [
+          "1 2 4 7 9",
+          "2 3 4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Visit left before root.",
+          "Then visit right."
+        ],
+        "explanation": "Insertion order differs from inorder."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.05.v3.check",
+        "question": "Which traversal yields ascending BST keys?",
+        "options": [
+          "Preorder always",
+          "Level order always",
+          "Inorder",
+          "Postorder always"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Visit left before root.",
+          "Then visit right."
+        ],
+        "explanation": "Inorder traversal of a strict BST emits ascending keys because all left keys precede the node and all right keys follow it. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare tree sorting with library sorting and explain skewed insertion cost."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.06.v3",
+    "planning_id": "expand.pattern.bst.06",
+    "title": "Validate BST",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Validate a strict BST using ancestor bounds. At a node with allowable interval (lo,hi), require lo<key<hi; narrow hi for the left child and lo for the right. This fixture deliberately rewrites a left-right grandchild after building the tree. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Validate BST",
+      "text": "Validate a strict BST using ancestor bounds. At a node with allowable interval (lo,hi), require lo<key<hi; narrow hi for the left child and lo for the right. This fixture deliberately rewrites a left-right grandchild after building the tree. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Validate BST",
+      "Test a deeper violation and extreme int keys."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot.l.r.v=3\ndef valid(p,lo,hi):return p is None or lo<p.v<hi and valid(p.l,lo,p.v) and valid(p.r,p.v,hi)\nprint(int(valid(root,float('-inf'),float('inf'))))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Validate a strict BST using ancestor bounds. At a node with allowable interval (lo,hi), require lo<key<hi; narrow hi for the left child and lo for the right. This fixture deliberately rewrites a left-right grandchild after building the tree. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Valid",
+          "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot.l.r.v=3\ndef valid(p,lo,hi):return p is None or lo<p.v<hi and valid(p.l,lo,p.v) and valid(p.r,p.v,hi)\nprint(int(valid(root,float('-inf'),float('inf'))))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "3 remains within (2,5)."
+        },
+        {
+          "label": "Invalid",
+          "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot.l.r.v=7\ndef valid(p,lo,hi):return p is None or lo<p.v<hi and valid(p.l,lo,p.v) and valid(p.r,p.v,hi)\nprint(int(valid(root,float('-inf'),float('inf'))))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "7 exceeds its ancestor's upper bound 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(n) validation time, O(h) frames.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Valid",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int valid(Node*p,long long l,long long r){return !p||(l<p->v&&p->v<r&&valid(p->l,l,p->v)&&valid(p->r,p->v,r));}\nint main(void){int a[4]={5,2,8,3};int n=4;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}root->l->r->v=3;printf(\"%lld\\n\",(long long)(valid(root,LLONG_MIN,LLONG_MAX)));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "3 remains within (2,5)."
+            },
+            {
+              "label": "Invalid",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int valid(Node*p,long long l,long long r){return !p||(l<p->v&&p->v<r&&valid(p->l,l,p->v)&&valid(p->r,p->v,r));}\nint main(void){int a[4]={5,2,8,3};int n=4;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}root->l->r->v=7;printf(\"%lld\\n\",(long long)(valid(root,LLONG_MIN,LLONG_MAX)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "7 exceeds its ancestor's upper bound 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(n) validation time, O(h) frames.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Valid",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int valid(Node*p,long long l,long long r){return !p||(l<p->v&&p->v<r&&valid(p->l,l,p->v)&&valid(p->r,p->v,r));}\nint main(){std::vector<int> a={5,2,8,3};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}root->l->r->v=3;std::cout<<(valid(root,LLONG_MIN,LLONG_MAX))<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "3 remains within (2,5)."
+            },
+            {
+              "label": "Invalid",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int valid(Node*p,long long l,long long r){return !p||(l<p->v&&p->v<r&&valid(p->l,l,p->v)&&valid(p->r,p->v,r));}\nint main(){std::vector<int> a={5,2,8,3};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}root->l->r->v=7;std::cout<<(valid(root,LLONG_MIN,LLONG_MAX))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "7 exceeds its ancestor's upper bound 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(n) validation time, O(h) frames.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Valid",
+              "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot.l.r.v=3\ndef valid(p,lo,hi):return p is None or lo<p.v<hi and valid(p.l,lo,p.v) and valid(p.r,p.v,hi)\nprint(int(valid(root,float('-inf'),float('inf'))))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "3 remains within (2,5)."
+            },
+            {
+              "label": "Invalid",
+              "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nroot.l.r.v=7\ndef valid(p,lo,hi):return p is None or lo<p.v<hi and valid(p.l,lo,p.v) and valid(p.r,p.v,hi)\nprint(int(valid(root,float('-inf'),float('inf'))))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "7 exceeds its ancestor's upper bound 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(n) validation time, O(h) frames.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Valid",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static boolean valid(Node p,long l,long r){return p==null||(l<p.v&&p.v<r&&valid(p.l,l,p.v)&&valid(p.r,p.v,r));}\npublic static void main(String[] args){int[] a={5,2,8,3};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));root.l.r.v=3;System.out.println(valid(root,Long.MIN_VALUE,Long.MAX_VALUE)?1:0);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "3 remains within (2,5)."
+            },
+            {
+              "label": "Invalid",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static boolean valid(Node p,long l,long r){return p==null||(l<p.v&&p.v<r&&valid(p.l,l,p.v)&&valid(p.r,p.v,r));}\npublic static void main(String[] args){int[] a={5,2,8,3};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));root.l.r.v=7;System.out.println(valid(root,Long.MIN_VALUE,Long.MAX_VALUE)?1:0);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "7 exceeds its ancestor's upper bound 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.06.v3.practice",
+        "question": "Predict the exact output of \"Invalid\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A left subtree must remain below the root.",
+          "Propagate narrowed ranges."
+        ],
+        "explanation": "7 exceeds its ancestor's upper bound 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.06.v3.check",
+        "question": "Why carry ancestor bounds instead of checking immediate children only?",
+        "options": [
+          "Child values are never comparable",
+          "Every tree is balanced",
+          "Bounds make every tree valid",
+          "A descendant can violate a higher ancestor's constraint"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A left subtree must remain below the root.",
+          "Propagate narrowed ranges."
+        ],
+        "explanation": "Validate a strict BST using ancestor bounds. At a node with allowable interval (lo,hi), require lo<key<hi; narrow hi for the left child and lo for the right. This fixture deliberately rewrites a left-right grandchild after building the tree. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test a deeper violation and extreme int keys."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.07.v3",
+    "planning_id": "expand.pattern.bst.07",
+    "title": "Kth smallest",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Kth smallest in a BST is the kth item of inorder traversal. A traversal can stop after k emissions; the fixture materializes inorder to make the rank explicit. Here k is one-based and valid. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Kth smallest",
+      "text": "Kth smallest in a BST is the kth item of inorder traversal. A traversal can stop after k emissions; the fixture materializes inorder to make the rank explicit. Here k is one-based and valid. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Kth smallest",
+      "Implement early-stopping inorder and reject invalid k."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,8,1,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(out[3-1])\n",
+      "expected_stdout": "3\n",
+      "explanation": "Kth smallest in a BST is the kth item of inorder traversal. A traversal can stop after k emissions; the fixture materializes inorder to make the rank explicit. Here k is one-based and valid. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Third",
+          "code": "a=[5,2,8,1,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(out[3-1])\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Third sorted key is 3."
+        },
+        {
+          "label": "First",
+          "code": "a=[5,2,8,1,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(out[1-1])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Minimum is 1."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(n) fixture time/output, O(h) frames; early stop O(h+k) time.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Third",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(void){int a[5]={5,2,8,1,3};int n=5;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}int out[32]={0};int k=0;walk(root,out,&k);printf(\"%lld\\n\",(long long)(out[3-1]));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Third sorted key is 3."
+            },
+            {
+              "label": "First",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(void){int a[5]={5,2,8,1,3};int n=5;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}int out[32]={0};int k=0;walk(root,out,&k);printf(\"%lld\\n\",(long long)(out[1-1]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Minimum is 1."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(n) fixture time/output, O(h) frames; early stop O(h+k) time.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Third",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(){std::vector<int> a={5,2,8,1,3};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}int out[32]={0};int k=0;walk(root,out,&k);std::cout<<(out[3-1])<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Third sorted key is 3."
+            },
+            {
+              "label": "First",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static void walk(Node*p,int*out,int*k){if(!p)return;walk(p->l,out,k);out[(*k)++]=p->v;walk(p->r,out,k);}\nint main(){std::vector<int> a={5,2,8,1,3};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}int out[32]={0};int k=0;walk(root,out,&k);std::cout<<(out[1-1])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Minimum is 1."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(n) fixture time/output, O(h) frames; early stop O(h+k) time.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Third",
+              "code": "a=[5,2,8,1,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(out[3-1])\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Third sorted key is 3."
+            },
+            {
+              "label": "First",
+              "code": "a=[5,2,8,1,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\nout=[]\ndef walk(p):\n    if p:walk(p.l);out.append(p.v);walk(p.r)\nwalk(root)\nprint(out[1-1])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Minimum is 1."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(n) fixture time/output, O(h) frames; early stop O(h+k) time.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Third",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static void walk(Node p,int[]out,int[]k){if(p==null)return;walk(p.l,out,k);out[k[0]++]=p.v;walk(p.r,out,k);}\npublic static void main(String[] args){int[] a={5,2,8,1,3};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));int[] out=new int[32],k={0};walk(root,out,k);System.out.println(out[3-1]);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Third sorted key is 3."
+            },
+            {
+              "label": "First",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static void walk(Node p,int[]out,int[]k){if(p==null)return;walk(p.l,out,k);out[k[0]++]=p.v;walk(p.r,out,k);}\npublic static void main(String[] args){int[] a={5,2,8,1,3};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));int[] out=new int[32],k={0};walk(root,out,k);System.out.println(out[1-1]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Minimum is 1."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.07.v3.practice",
+        "question": "Predict the exact output of \"First\".",
+        "options": [
+          "3",
+          "No output",
+          "An error occurs",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inorder is ascending.",
+          "The first item has array index zero."
+        ],
+        "explanation": "Minimum is 1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.07.v3.check",
+        "question": "How does one-based rank k map into an inorder array?",
+        "options": [
+          "Index k-1",
+          "Index k",
+          "Index n-k always",
+          "Index k+1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inorder is ascending.",
+          "The first item has array index zero."
+        ],
+        "explanation": "Kth smallest in a BST is the kth item of inorder traversal. A traversal can stop after k emissions; the fixture materializes inorder to make the rank explicit. Here k is one-based and valid. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement early-stopping inorder and reject invalid k."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.08.v3",
+    "planning_id": "expand.pattern.bst.08",
+    "title": "Successor",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Successor of a value is the smallest key strictly greater than it. During search, if current key is greater, keep it as candidate and go left; otherwise go right. A successor can exist even if the query is absent. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Successor",
+      "text": "Successor of a value is the smallest key strictly greater than it. During search, if current key is greater, keep it as candidate and go left; otherwise go right. A successor can exist even if the query is absent. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Successor",
+      "Return optional successor and predecessor without ambiguous sentinel values."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root;b=None\nwhile p:\n    if p.v>3:b=p;p=p.l\n    else:p=p.r\nprint(b.v if b else -1)\n",
+      "expected_stdout": "5\n",
+      "explanation": "Successor of a value is the smallest key strictly greater than it. During search, if current key is greater, keep it as candidate and go left; otherwise go right. A successor can exist even if the query is absent. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Interior",
+          "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root;b=None\nwhile p:\n    if p.v>3:b=p;p=p.l\n    else:p=p.r\nprint(b.v if b else -1)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "5 is the next greater key after 3."
+        },
+        {
+          "label": "Beyond max",
+          "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root;b=None\nwhile p:\n    if p.v>8:b=p;p=p.l\n    else:p=p.r\nprint(b.v if b else -1)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "No greater key exists."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(h) search, O(1) extra references.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(void){int a[4]={5,2,8,3};int n=4;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node*p=root,*b=NULL;while(p){if(p->v>3){b=p;p=p->l;}else p=p->r;}printf(\"%lld\\n\",(long long)(b?b->v:-1));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "5 is the next greater key after 3."
+            },
+            {
+              "label": "Beyond max",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(void){int a[4]={5,2,8,3};int n=4;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node*p=root,*b=NULL;while(p){if(p->v>8){b=p;p=p->l;}else p=p->r;}printf(\"%lld\\n\",(long long)(b?b->v:-1));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No greater key exists."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(h) search, O(1) extra references.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(){std::vector<int> a={5,2,8,3};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node*p=root,*b=NULL;while(p){if(p->v>3){b=p;p=p->l;}else p=p->r;}std::cout<<(b?b->v:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "5 is the next greater key after 3."
+            },
+            {
+              "label": "Beyond max",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}\nint main(){std::vector<int> a={5,2,8,3};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}Node*p=root,*b=NULL;while(p){if(p->v>8){b=p;p=p->l;}else p=p->r;}std::cout<<(b?b->v:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No greater key exists."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(h) search, O(1) extra references.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root;b=None\nwhile p:\n    if p.v>3:b=p;p=p.l\n    else:p=p.r\nprint(b.v if b else -1)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "5 is the next greater key after 3."
+            },
+            {
+              "label": "Beyond max",
+              "code": "a=[5,2,8,3]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\np=root;b=None\nwhile p:\n    if p.v>8:b=p;p=p.l\n    else:p=p.r\nprint(b.v if b else -1)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No greater key exists."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(h) search, O(1) extra references.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}\npublic static void main(String[] args){int[] a={5,2,8,3};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));Node p=root,b=null;while(p!=null){if(p.v>3){b=p;p=p.l;}else p=p.r;}System.out.println(b!=null?b.v:-1);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "5 is the next greater key after 3."
+            },
+            {
+              "label": "Beyond max",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}\npublic static void main(String[] args){int[] a={5,2,8,3};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));Node p=root,b=null;while(p!=null){if(p.v>8){b=p;p=p.l;}else p=p.r;}System.out.println(b!=null?b.v:-1);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No greater key exists."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.08.v3.practice",
+        "question": "Predict the exact output of \"Beyond max\".",
+        "options": [
+          "-1",
+          "5",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Look for smallest greater key.",
+          "After saving candidate, explore smaller keys."
+        ],
+        "explanation": "No greater key exists."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.08.v3.check",
+        "question": "When should a successor candidate be saved?",
+        "options": [
+          "When current key equals query",
+          "When current key is strictly greater than query",
+          "When current key is smaller",
+          "Only at root"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look for smallest greater key.",
+          "After saving candidate, explore smaller keys."
+        ],
+        "explanation": "Successor of a value is the smallest key strictly greater than it. During search, if current key is greater, keep it as candidate and go left; otherwise go right. A successor can exist even if the query is absent. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return optional successor and predecessor without ambiguous sentinel values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.09.v3",
+    "planning_id": "expand.pattern.bst.09",
+    "title": "Range query",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Range counting can prune a BST. If a node is below lower bound, its left subtree cannot contribute; if above upper bound, its right subtree cannot contribute. Otherwise count node and explore both sides. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Range query",
+      "text": "Range counting can prune a BST. If a node is below lower bound, its left subtree cannot contribute; if above upper bound, its right subtree cannot contribute. Otherwise count node and explore both sides. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Range query",
+      "Emit matching values in ascending order and compare with full traversal."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,8,1,3,7,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef f(p,l,r):\n    if p is None:return 0\n    if p.v<l:return f(p.r,l,r)\n    if p.v>r:return f(p.l,l,r)\n    return 1+f(p.l,l,r)+f(p.r,l,r)\nprint(f(root,3,7))\n",
+      "expected_stdout": "3\n",
+      "explanation": "Range counting can prune a BST. If a node is below lower bound, its left subtree cannot contribute; if above upper bound, its right subtree cannot contribute. Otherwise count node and explore both sides. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Interior",
+          "code": "a=[5,2,8,1,3,7,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef f(p,l,r):\n    if p is None:return 0\n    if p.v<l:return f(p.r,l,r)\n    if p.v>r:return f(p.l,l,r)\n    return 1+f(p.l,l,r)+f(p.r,l,r)\nprint(f(root,3,7))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "3,5,7 are within [3,7]."
+        },
+        {
+          "label": "Empty range match",
+          "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef f(p,l,r):\n    if p is None:return 0\n    if p.v<l:return f(p.r,l,r)\n    if p.v>r:return f(p.l,l,r)\n    return 1+f(p.l,l,r)+f(p.r,l,r)\nprint(f(root,10,12))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No key lies in [10,12]."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(h+m) typical boundary/output visit bound for m matches; O(n) worst case.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int f(Node*p,int l,int r){if(!p)return 0;if(p->v<l)return f(p->r,l,r);if(p->v>r)return f(p->l,l,r);return 1+f(p->l,l,r)+f(p->r,l,r);}\nint main(void){int a[7]={5,2,8,1,3,7,9};int n=7;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}printf(\"%lld\\n\",(long long)(f(root,3,7)));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3,5,7 are within [3,7]."
+            },
+            {
+              "label": "Empty range match",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int f(Node*p,int l,int r){if(!p)return 0;if(p->v<l)return f(p->r,l,r);if(p->v>r)return f(p->l,l,r);return 1+f(p->l,l,r)+f(p->r,l,r);}\nint main(void){int a[3]={5,2,8};int n=3;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}printf(\"%lld\\n\",(long long)(f(root,10,12)));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No key lies in [10,12]."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(h+m) typical boundary/output visit bound for m matches; O(n) worst case.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int f(Node*p,int l,int r){if(!p)return 0;if(p->v<l)return f(p->r,l,r);if(p->v>r)return f(p->l,l,r);return 1+f(p->l,l,r)+f(p->r,l,r);}\nint main(){std::vector<int> a={5,2,8,1,3,7,9};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}std::cout<<(f(root,3,7))<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3,5,7 are within [3,7]."
+            },
+            {
+              "label": "Empty range match",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int f(Node*p,int l,int r){if(!p)return 0;if(p->v<l)return f(p->r,l,r);if(p->v>r)return f(p->l,l,r);return 1+f(p->l,l,r)+f(p->r,l,r);}\nint main(){std::vector<int> a={5,2,8};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}std::cout<<(f(root,10,12))<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No key lies in [10,12]."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(h+m) typical boundary/output visit bound for m matches; O(n) worst case.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "a=[5,2,8,1,3,7,9]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef f(p,l,r):\n    if p is None:return 0\n    if p.v<l:return f(p.r,l,r)\n    if p.v>r:return f(p.l,l,r)\n    return 1+f(p.l,l,r)+f(p.r,l,r)\nprint(f(root,3,7))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3,5,7 are within [3,7]."
+            },
+            {
+              "label": "Empty range match",
+              "code": "a=[5,2,8]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef f(p,l,r):\n    if p is None:return 0\n    if p.v<l:return f(p.r,l,r)\n    if p.v>r:return f(p.l,l,r)\n    return 1+f(p.l,l,r)+f(p.r,l,r)\nprint(f(root,10,12))\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No key lies in [10,12]."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(h+m) typical boundary/output visit bound for m matches; O(n) worst case.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static int f(Node p,int l,int r){if(p==null)return 0;if(p.v<l)return f(p.r,l,r);if(p.v>r)return f(p.l,l,r);return 1+f(p.l,l,r)+f(p.r,l,r);}\npublic static void main(String[] args){int[] a={5,2,8,1,3,7,9};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));System.out.println(f(root,3,7));\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "3,5,7 are within [3,7]."
+            },
+            {
+              "label": "Empty range match",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static int f(Node p,int l,int r){if(p==null)return 0;if(p.v<l)return f(p.r,l,r);if(p.v>r)return f(p.l,l,r);return 1+f(p.l,l,r)+f(p.r,l,r);}\npublic static void main(String[] args){int[] a={5,2,8};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));System.out.println(f(root,10,12));\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No key lies in [10,12]."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.09.v3.practice",
+        "question": "Predict the exact output of \"Empty range match\".",
+        "options": [
+          "3",
+          "0",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "All left keys are even smaller.",
+          "The lower bound excludes them."
+        ],
+        "explanation": "No key lies in [10,12]."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.09.v3.check",
+        "question": "When current key is below l, which subtree can be skipped?",
+        "options": [
+          "Right subtree",
+          "Both always",
+          "Left subtree",
+          "Neither"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "All left keys are even smaller.",
+          "The lower bound excludes them."
+        ],
+        "explanation": "Range counting can prune a BST. If a node is below lower bound, its left subtree cannot contribute; if above upper bound, its right subtree cannot contribute. Otherwise count node and explore both sides. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Emit matching values in ascending order and compare with full traversal."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.bst.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.bst.10.v3",
+    "planning_id": "expand.pattern.bst.10",
+    "title": "Skewed worst case",
+    "version": "1.0.0",
+    "skill_id": "dsa.bst",
+    "srs_concept_tag": "dsa.bst",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An ordinary BST is not automatically balanced. Inserting sorted distinct keys creates a chain with height n, while a median-first order can produce logarithmic height. Search cost depends on actual height. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+    "concept_explanation": {
+      "title": "Skewed worst case",
+      "text": "An ordinary BST is not automatically balanced. Inserting sorted distinct keys creates a chain with height n, while a median-first order can produce logarithmic height. Search cost depends on actual height. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Skewed worst case",
+      "Compare a sorted insertion sequence with balanced insertion and library TreeSet/std::set."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+      "expected_stdout": "5\n",
+      "explanation": "An ordinary BST is not automatically balanced. Inserting sorted distinct keys creates a chain with height n, while a median-first order can produce logarithmic height. Search cost depends on actual height. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Sorted insertion",
+          "code": "a=[1,2,3,4,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Every node has only a right child."
+        },
+        {
+          "label": "Median first",
+          "code": "a=[3,1,5,2,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Longest path has three nodes."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "library": "C17: struct with child pointers; bounded node arena in the example, explicit allocation and ownership in a dynamic implementation.",
+          "complexity": "O(n) height traversal; worst-case O(n²) sequential unbalanced build.",
+          "pitfall": "Never free an arena slot individually; check null links.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Sorted insertion",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int h(Node*p){if(!p)return 0;int l=h(p->l),r=h(p->r);return 1+(l>r?l:r);}\nint main(void){int a[5]={1,2,3,4,5};int n=5;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}printf(\"%lld\\n\",(long long)(h(root)));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Every node has only a right child."
+            },
+            {
+              "label": "Median first",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int h(Node*p){if(!p)return 0;int l=h(p->l),r=h(p->r);return 1+(l>r?l:r);}\nint main(void){int a[5]={3,1,5,2,4};int n=5;\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}printf(\"%lld\\n\",(long long)(h(root)));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Longest path has three nodes."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "library": "C++17: Node class/struct with links; std::set/map for ordered collection operations, but these do not expose nodes.",
+          "complexity": "O(n) height traversal; worst-case O(n²) sequential unbalanced build.",
+          "pitfall": "std::set ignores duplicate keys; specify policy.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Sorted insertion",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int h(Node*p){if(!p)return 0;int l=h(p->l),r=h(p->r);return 1+(l>r?l:r);}\nint main(){std::vector<int> a={1,2,3,4,5};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}std::cout<<(h(root))<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Every node has only a right child."
+            },
+            {
+              "label": "Median first",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\ntypedef struct Node{int v;struct Node*l,*r;}Node;static Node*ins(Node*p,Node*x){if(!p)return x;if(x->v<p->v)p->l=ins(p->l,x);else if(x->v>p->v)p->r=ins(p->r,x);return p;}static int h(Node*p){if(!p)return 0;int l=h(p->l),r=h(p->r);return 1+(l>r?l:r);}\nint main(){std::vector<int> a={3,1,5,2,4};int n=(int)a.size();\nNode pool[32];Node*root=NULL;for(int i=0;i<n;i++){pool[i].v=a[i];pool[i].l=pool[i].r=NULL;root=ins(root,&pool[i]);}std::cout<<(h(root))<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Longest path has three nodes."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "library": "Python: Node objects with None children; no built-in balanced tree map, use sorted/bisect for static sequences.",
+          "complexity": "O(n) height traversal; worst-case O(n²) sequential unbalanced build.",
+          "pitfall": "Do not use a sorted list as if its insertions were logarithmic.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Sorted insertion",
+              "code": "a=[1,2,3,4,5]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Every node has only a right child."
+            },
+            {
+              "label": "Median first",
+              "code": "a=[3,1,5,2,4]\nn=len(a)\nclass Node:\n    def __init__(self,v):self.v=v;self.l=self.r=None\ndef ins(p,x):\n    if p is None:return Node(x)\n    if x<p.v:p.l=ins(p.l,x)\n    elif x>p.v:p.r=ins(p.r,x)\n    return p\nroot=None\nfor x in a:root=ins(root,x)\ndef h(p):return 0 if p is None else 1+max(h(p.l),h(p.r))\nprint(h(root))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Longest path has three nodes."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "library": "Java17: Node class and references; TreeSet/TreeMap provide ordered operations, not public node links.",
+          "complexity": "O(n) height traversal; worst-case O(n²) sequential unbalanced build.",
+          "pitfall": "TreeSet comparator equality determines uniqueness.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Sorted insertion",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static int h(Node p){return p==null?0:1+Math.max(h(p.l),h(p.r));}\npublic static void main(String[] args){int[] a={1,2,3,4,5};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));System.out.println(h(root));\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Every node has only a right child."
+            },
+            {
+              "label": "Median first",
+              "code": "import java.util.*;\npublic class Main{static class Node{int v;Node l,r;Node(int v){this.v=v;}}static Node ins(Node p,Node x){if(p==null)return x;if(x.v<p.v)p.l=ins(p.l,x);else if(x.v>p.v)p.r=ins(p.r,x);return p;}static int h(Node p){return p==null?0:1+Math.max(h(p.l),h(p.r));}\npublic static void main(String[] args){int[] a={3,1,5,2,4};int n=a.length;\nNode root=null;for(int x:a)root=ins(root,new Node(x));System.out.println(h(root));\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Longest path has three nodes."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.bst.10.v3.practice",
+        "question": "Predict the exact output of \"Median first\".",
+        "options": [
+          "5",
+          "No output",
+          "3",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Height can equal node count.",
+          "Balance is a separate invariant."
+        ],
+        "explanation": "Longest path has three nodes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.bst.10.v3.check",
+        "question": "What is worst-case ordinary BST search complexity?",
+        "options": [
+          "Always O(log n)",
+          "O(1) always",
+          "O(n²) for one path",
+          "O(n)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Height can equal node count.",
+          "Balance is a separate invariant."
+        ],
+        "explanation": "An ordinary BST is not automatically balanced. Inserting sorted distinct keys creates a chain with height n, while a median-first order can produce logarithmic height. Search cost depends on actual height. This fixture builds an unbalanced BST with unique keys by insertion order unless stated otherwise."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare a sorted insertion sequence with balanced insertion and library TreeSet/std::set."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
