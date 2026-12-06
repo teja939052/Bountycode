@@ -31,21 +31,7 @@
       "explanation": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division.",
       "code": "a,b=17,5; print(b*(a//b)+a%b)\n",
       "expected_stdout": "17\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "a,b=17,5; print(b*(a//b)+a%b)\n",
-          "illustrative_output": "17\n",
-          "reasoning": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division."
-        },
-        {
-          "label": "Changed input",
-          "code": "a,b=29,6; print(a%b)\n",
-          "illustrative_output": "5\n",
-          "reasoning": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -125,21 +111,7 @@
       "explanation": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values.",
       "code": "print(int(3.8),round(3.8))\n",
       "expected_stdout": "3 4\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(int(3.8),round(3.8))\n",
-          "illustrative_output": "3 4\n",
-          "reasoning": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(int(-2.8))\n",
-          "illustrative_output": "-2\n",
-          "reasoning": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -219,21 +191,7 @@
       "explanation": "Absolute difference measures nonnegative separation between two numbers and is symmetric.",
       "code": "print(abs(3-8))\n",
       "expected_stdout": "5\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(abs(3-8))\n",
-          "illustrative_output": "5\n",
-          "reasoning": "Absolute difference measures nonnegative separation between two numbers and is symmetric."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(abs(-7-2))\n",
-          "illustrative_output": "9\n",
-          "reasoning": "Absolute difference measures nonnegative separation between two numbers and is symmetric."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -313,21 +271,7 @@
       "explanation": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval.",
       "code": "print(max(0,min(17,10)))\n",
       "expected_stdout": "10\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(max(0,min(17,10)))\n",
-          "illustrative_output": "10\n",
-          "reasoning": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(max(2,min(-3,9)))\n",
-          "illustrative_output": "2\n",
-          "reasoning": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -407,21 +351,7 @@
       "explanation": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true.",
       "code": "print(int(True != True))\n",
       "expected_stdout": "0\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(int(True != True))\n",
-          "illustrative_output": "0\n",
-          "reasoning": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(int(True != False))\n",
-          "illustrative_output": "1\n",
-          "reasoning": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -501,21 +431,7 @@
       "explanation": "P implies Q is equivalent to not P or Q and is false only when P true and Q false.",
       "code": "p,q=True,False; print(int(not p or q))\n",
       "expected_stdout": "0\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "p,q=True,False; print(int(not p or q))\n",
-          "illustrative_output": "0\n",
-          "reasoning": "P implies Q is equivalent to not P or Q and is false only when P true and Q false."
-        },
-        {
-          "label": "Changed input",
-          "code": "p,q=False,False; print(int(not p or q))\n",
-          "illustrative_output": "1\n",
-          "reasoning": "P implies Q is equivalent to not P or Q and is false only when P true and Q false."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -595,21 +511,7 @@
       "explanation": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all.",
       "code": "print(int(all(x>0 for x in [2,4,6])))\n",
       "expected_stdout": "1\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(int(all(x>0 for x in [2,4,6])))\n",
-          "illustrative_output": "1\n",
-          "reasoning": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(int(all(x>0 for x in [2,0,6])))\n",
-          "illustrative_output": "0\n",
-          "reasoning": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -689,21 +591,7 @@
       "explanation": "An existential predicate holds when at least one element satisfies it; it is false on empty input.",
       "code": "print(int(any(x%2==0 for x in [1,3,4])))\n",
       "expected_stdout": "1\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(int(any(x%2==0 for x in [1,3,4])))\n",
-          "illustrative_output": "1\n",
-          "reasoning": "An existential predicate holds when at least one element satisfies it; it is false on empty input."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(int(any(x%2==0 for x in [1,3,5])))\n",
-          "illustrative_output": "0\n",
-          "reasoning": "An existential predicate holds when at least one element satisfies it; it is false on empty input."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -783,21 +671,7 @@
       "explanation": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit.",
       "code": "def f(x):\n    if x==0: return -1\n    return 12//x\nprint(f(0))\n",
       "expected_stdout": "-1\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "def f(x):\n    if x==0: return -1\n    return 12//x\nprint(f(0))\n",
-          "illustrative_output": "-1\n",
-          "reasoning": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit."
-        },
-        {
-          "label": "Changed input",
-          "code": "def f(x):\n    if x==0: return -1\n    return 12//x\nprint(f(3))\n",
-          "illustrative_output": "4\n",
-          "reasoning": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -877,21 +751,7 @@
       "explanation": "An if/elif/else chain can partition numeric input into negative, zero and positive categories.",
       "code": "x=-8; print(-1 if x<0 else (0 if x==0 else 1))\n",
       "expected_stdout": "-1\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "x=-8; print(-1 if x<0 else (0 if x==0 else 1))\n",
-          "illustrative_output": "-1\n",
-          "reasoning": "An if/elif/else chain can partition numeric input into negative, zero and positive categories."
-        },
-        {
-          "label": "Changed input",
-          "code": "x=0; print(-1 if x<0 else (0 if x==0 else 1))\n",
-          "illustrative_output": "0\n",
-          "reasoning": "An if/elif/else chain can partition numeric input into negative, zero and positive categories."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -971,21 +831,7 @@
       "explanation": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases.",
       "code": "x=95; print(3 if x>=90 else (2 if x>=60 else 1))\n",
       "expected_stdout": "3\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "x=95; print(3 if x>=90 else (2 if x>=60 else 1))\n",
-          "illustrative_output": "3\n",
-          "reasoning": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases."
-        },
-        {
-          "label": "Changed input",
-          "code": "x=70; print(3 if x>=90 else (2 if x>=60 else 1))\n",
-          "illustrative_output": "2\n",
-          "reasoning": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1065,21 +911,7 @@
       "explanation": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes.",
       "code": "print(14%3)\n",
       "expected_stdout": "2\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(14%3)\n",
-          "illustrative_output": "2\n",
-          "reasoning": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(15%3)\n",
-          "illustrative_output": "0\n",
-          "reasoning": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1159,21 +991,7 @@
       "explanation": "An indexed traversal provides both current position and value, enabling positional calculations.",
       "code": "print(sum(i*x for i,x in enumerate([2,3,4])))\n",
       "expected_stdout": "11\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(sum(i*x for i,x in enumerate([2,3,4])))\n",
-          "illustrative_output": "11\n",
-          "reasoning": "An indexed traversal provides both current position and value, enabling positional calculations."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(sum(i*x for i,x in enumerate([5,1,2])))\n",
-          "illustrative_output": "5\n",
-          "reasoning": "An indexed traversal provides both current position and value, enabling positional calculations."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1253,21 +1071,7 @@
       "explanation": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default.",
       "code": "print(sum(x*y for x,y in zip([2,3],[4,5])))\n",
       "expected_stdout": "23\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(sum(x*y for x,y in zip([2,3],[4,5])))\n",
-          "illustrative_output": "23\n",
-          "reasoning": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(sum(x*y for x,y in zip([1,2,3],[4,5])))\n",
-          "illustrative_output": "14\n",
-          "reasoning": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1347,21 +1151,7 @@
       "explanation": "For each i, iterate j>i to cover every unordered pair once without self-pairs.",
       "code": "print(sum(1 for i in range(4) for j in range(i+1,4)))\n",
       "expected_stdout": "6\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(sum(1 for i in range(4) for j in range(i+1,4)))\n",
-          "illustrative_output": "6\n",
-          "reasoning": "For each i, iterate j>i to cover every unordered pair once without self-pairs."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(sum(1 for i in range(5) for j in range(i+1,5)))\n",
-          "illustrative_output": "10\n",
-          "reasoning": "For each i, iterate j>i to cover every unordered pair once without self-pairs."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1441,21 +1231,7 @@
       "explanation": "After each item, append the maximum observed so far; initialize from first element for nonempty input.",
       "code": "a=[3,1,5]; m=a[0]; out=[]\nfor x in a:\n    m=max(m,x); out.append(m)\nprint(*out)\n",
       "expected_stdout": "3 3 5\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "a=[3,1,5]; m=a[0]; out=[]\nfor x in a:\n    m=max(m,x); out.append(m)\nprint(*out)\n",
-          "illustrative_output": "3 3 5\n",
-          "reasoning": "After each item, append the maximum observed so far; initialize from first element for nonempty input."
-        },
-        {
-          "label": "Changed input",
-          "code": "a=[-3,-5,-1]; m=a[0]; out=[]\nfor x in a:\n    m=max(m,x); out.append(m)\nprint(*out)\n",
-          "illustrative_output": "-3 -3 -1\n",
-          "reasoning": "After each item, append the maximum observed so far; initialize from first element for nonempty input."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1535,21 +1311,7 @@
       "explanation": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result.",
       "code": "def sub(a,b): return a-b\nprint(sub(9,4))\n",
       "expected_stdout": "5\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "def sub(a,b): return a-b\nprint(sub(9,4))\n",
-          "illustrative_output": "5\n",
-          "reasoning": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result."
-        },
-        {
-          "label": "Changed input",
-          "code": "def sub(a,b): return a-b\nprint(sub(4,9))\n",
-          "illustrative_output": "-5\n",
-          "reasoning": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1629,21 +1391,7 @@
       "explanation": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order.",
       "code": "def sub(a,b): return a-b\nprint(sub(b=4,a=9))\n",
       "expected_stdout": "5\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "def sub(a,b): return a-b\nprint(sub(b=4,a=9))\n",
-          "illustrative_output": "5\n",
-          "reasoning": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order."
-        },
-        {
-          "label": "Changed input",
-          "code": "def sub(a,b): return a-b\nprint(sub(a=2,b=8))\n",
-          "illustrative_output": "-6\n",
-          "reasoning": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1723,21 +1471,7 @@
       "explanation": "Python tuple return packages multiple values into a single returned object that can be unpacked.",
       "code": "def f(x): return x,x*x\na,b=f(3); print(a,b)\n",
       "expected_stdout": "3 9\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "def f(x): return x,x*x\na,b=f(3); print(a,b)\n",
-          "illustrative_output": "3 9\n",
-          "reasoning": "Python tuple return packages multiple values into a single returned object that can be unpacked."
-        },
-        {
-          "label": "Changed input",
-          "code": "def f(x): return x,x*x\na,b=f(4); print(a,b)\n",
-          "illustrative_output": "4 16\n",
-          "reasoning": "Python tuple return packages multiple values into a single returned object that can be unpacked."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1817,21 +1551,7 @@
       "explanation": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable.",
       "code": "def valid(n): return n>=0\nprint(int(valid(-1)))\n",
       "expected_stdout": "0\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "def valid(n): return n>=0\nprint(int(valid(-1)))\n",
-          "illustrative_output": "0\n",
-          "reasoning": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable."
-        },
-        {
-          "label": "Changed input",
-          "code": "def valid(n): return n>=0\nprint(int(valid(0)))\n",
-          "illustrative_output": "1\n",
-          "reasoning": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -1911,21 +1631,7 @@
       "explanation": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension.",
       "code": "print(*[x for x in [4,1,6,3] if x%2==0])\n",
       "expected_stdout": "4 6\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(*[x for x in [4,1,6,3] if x%2==0])\n",
-          "illustrative_output": "4 6\n",
-          "reasoning": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(*[x for x in [1,2,3,8] if x%2==0])\n",
-          "illustrative_output": "2 8\n",
-          "reasoning": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2005,21 +1711,7 @@
       "explanation": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count.",
       "code": "print(*[x*x for x in [2,3,4]])\n",
       "expected_stdout": "4 9 16\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(*[x*x for x in [2,3,4]])\n",
-          "illustrative_output": "4 9 16\n",
-          "reasoning": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(*[x*x for x in [-2,0,3]])\n",
-          "illustrative_output": "4 0 9\n",
-          "reasoning": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2099,21 +1791,7 @@
       "explanation": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members.",
       "code": "print(len(set([2,2,3,3,4])))\n",
       "expected_stdout": "3\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(len(set([2,2,3,3,4])))\n",
-          "illustrative_output": "3\n",
-          "reasoning": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(len(set([1,1,1])))\n",
-          "illustrative_output": "1\n",
-          "reasoning": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2193,21 +1871,7 @@
       "explanation": "Python dict.get(key,default) returns default for an absent key without inserting it.",
       "code": "d={'a':2}; print(d.get('b',7),len(d))\n",
       "expected_stdout": "7 1\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "d={'a':2}; print(d.get('b',7),len(d))\n",
-          "illustrative_output": "7 1\n",
-          "reasoning": "Python dict.get(key,default) returns default for an absent key without inserting it."
-        },
-        {
-          "label": "Changed input",
-          "code": "d={'a':2}; print(d.get('a',7),len(d))\n",
-          "illustrative_output": "2 1\n",
-          "reasoning": "Python dict.get(key,default) returns default for an absent key without inserting it."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2287,21 +1951,7 @@
       "explanation": "Join inserts the specified separator between tokens, not before the first or after the last.",
       "code": "print('-'.join(['a','b','c']))\n",
       "expected_stdout": "a-b-c\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print('-'.join(['a','b','c']))\n",
-          "illustrative_output": "a-b-c\n",
-          "reasoning": "Join inserts the specified separator between tokens, not before the first or after the last."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(':'.join(['x','y']))\n",
-          "illustrative_output": "x:y\n",
-          "reasoning": "Join inserts the specified separator between tokens, not before the first or after the last."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2381,21 +2031,7 @@
       "explanation": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs.",
       "code": "print(len('a,,b'.split(',')))\n",
       "expected_stdout": "3\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(len('a,,b'.split(',')))\n",
-          "illustrative_output": "3\n",
-          "reasoning": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(len('a,b,c'.split(',')))\n",
-          "illustrative_output": "3\n",
-          "reasoning": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2475,21 +2111,7 @@
       "explanation": "Python strip removes leading and trailing whitespace by default, not internal spaces.",
       "code": "print(len('  a b  '.strip()))\n",
       "expected_stdout": "3\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(len('  a b  '.strip()))\n",
-          "illustrative_output": "3\n",
-          "reasoning": "Python strip removes leading and trailing whitespace by default, not internal spaces."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(len('   abc '.strip()))\n",
-          "illustrative_output": "3\n",
-          "reasoning": "Python strip removes leading and trailing whitespace by default, not internal spaces."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2569,21 +2191,7 @@
       "explanation": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient.",
       "code": "print(int('python'.startswith('py')))\n",
       "expected_stdout": "1\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "print(int('python'.startswith('py')))\n",
-          "illustrative_output": "1\n",
-          "reasoning": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient."
-        },
-        {
-          "label": "Changed input",
-          "code": "print(int('cpython'.startswith('py')))\n",
-          "illustrative_output": "0\n",
-          "reasoning": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2663,56 +2271,42 @@
       "explanation": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation.",
       "code": "assert 2+3==5; print('pass')\n",
       "expected_stdout": "pass\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "assert 2+3==5; print('pass')\n",
-          "illustrative_output": "pass\n",
-          "reasoning": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation."
-        },
-        {
-          "label": "Changed input",
-          "code": "assert len([1,2])==2; print('pass')\n",
-          "illustrative_output": "pass\n",
-          "reasoning": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
         "id": "kinetic.beginner.shared-reliable-code.01.v3.practice",
-        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nassert len([1,2])==2; print('pass')",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    assert 2+2==5\n    print('pass')\nexcept AssertionError:\n    print('failed')",
         "options": [
+          "pass",
+          "failed",
           "No output",
-          "Runtime error",
-          "0",
-          "pass"
+          "Runtime error"
         ],
-        "correct_index": 3,
+        "correct_index": 1,
         "hints": [
           "Evaluate the asserted condition.",
           "A true assertion permits subsequent output."
         ],
-        "explanation": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation. For the given input, stdout is \"pass\"."
+        "explanation": "The asserted equality is false, so AssertionError is caught and the handler prints failed."
       }
     ],
     "assessment": [
       {
         "id": "kinetic.beginner.shared-reliable-code.01.v3.check",
-        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nassert abs(-4)==4; print('pass')",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    assert len([1,2])==2\n    print('pass')\nexcept AssertionError:\n    print('failed')",
         "options": [
-          "Runtime error",
-          "0",
+          "failed",
+          "No output",
           "pass",
-          "No output"
+          "Runtime error"
         ],
         "correct_index": 2,
         "hints": [
           "Evaluate the asserted condition.",
           "A true assertion permits subsequent output."
         ],
-        "explanation": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation. For the given input, stdout is \"pass\"."
+        "explanation": "The list has length two. The assertion succeeds and prints pass."
       }
     ],
     "transfer_task": {
@@ -2757,21 +2351,7 @@
       "explanation": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible.",
       "code": "try:\n    print(int('12'))\nexcept ValueError:\n    print('invalid')\n",
       "expected_stdout": "12\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "try:\n    print(int('12'))\nexcept ValueError:\n    print('invalid')\n",
-          "illustrative_output": "12\n",
-          "reasoning": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible."
-        },
-        {
-          "label": "Changed input",
-          "code": "try:\n    print(int('abc'))\nexcept ValueError:\n    print('invalid')\n",
-          "illustrative_output": "invalid\n",
-          "reasoning": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {
@@ -2851,21 +2431,7 @@
       "explanation": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee.",
       "code": "try:\n    print(4//2)\nexcept ZeroDivisionError:\n    print('error')\nfinally:\n    print('done')\n",
       "expected_stdout": "2\ndone\n",
-      "compile_standard": "python3",
-      "teaching_cases": [
-        {
-          "label": "Initial example",
-          "code": "try:\n    print(4//2)\nexcept ZeroDivisionError:\n    print('error')\nfinally:\n    print('done')\n",
-          "illustrative_output": "2\ndone\n",
-          "reasoning": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee."
-        },
-        {
-          "label": "Changed input",
-          "code": "try:\n    print(4//0)\nexcept ZeroDivisionError:\n    print('error')\nfinally:\n    print('done')\n",
-          "illustrative_output": "error\ndone\n",
-          "reasoning": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee."
-        }
-      ]
+      "compile_standard": "python3"
     },
     "interactive_practice": [
       {

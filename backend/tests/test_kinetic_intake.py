@@ -346,3 +346,22 @@ def test_locked_2050_objective_mapping():
         row = lessons[u["draft_lesson_id"]]
         assert row["planning_id"] == u["planning_id"]
         assert row["trust_status"] == "UNVERIFIED" and row["publication_status"] == "UNPUBLISHED"
+
+
+def test_shared_programming_closure_executable_examples():
+    import subprocess
+    import sys
+    rows = json.loads((INTAKE / "kinetic_shared_programming_v3_closure.json").read_text(encoding="utf-8"))
+    assert len(rows) == 31
+    prefix = "Predict the exact stdout of this Python 3 program (ignore final newline):\n"
+    for row in rows:
+        example = row["worked_example"]
+        cases = [(example["code"], example["expected_stdout"].rstrip("\n"))]
+        for question in row["interactive_practice"] + row["assessment"]:
+            assert question["question"].startswith(prefix)
+            source = question["question"][len(prefix):]
+            assert source.strip() != example["code"].strip()
+            cases.append((source, question["options"][question["correct_index"]]))
+        for code, expected in cases:
+            result = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=5, check=True)
+            assert result.stdout.rstrip("\n") == expected, row["lesson_id"]
