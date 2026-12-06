@@ -16,6 +16,6 @@ describe("sorting learning contract",()=>{
   }
  });
  it("has snippets in every supported language",()=>{
-  for(const language of LANGUAGES)expect(bubbleSort.code({first:8,second:3,length:0},language)).toContain("for");
+  for(const language of LANGUAGES)expect(bubbleSort.code!({first:8,second:3,length:0},language)).toContain("for");
  });
 });
