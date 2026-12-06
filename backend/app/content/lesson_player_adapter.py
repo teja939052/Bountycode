@@ -113,7 +113,7 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
         steps[-1]["language_lenses"] = lenses
     for item in raw.get("interactive_practice", []):
         steps.append(_choice(item, len(steps)+1, "practice"))
-    if raw.get("planning_id") and raw.get("trust_status") == "UNVERIFIED":
+    if raw.get("planning_id"):
         transfer = raw.get("transfer_task")
         if isinstance(transfer, dict) and isinstance(transfer.get("problem"), str):
             steps.append({"step_id": lesson_id + ":transfer", "step_number": len(steps)+1,
