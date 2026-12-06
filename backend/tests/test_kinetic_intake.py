@@ -1,0 +1,49 @@
+"""Cross-subject draft curriculum tests: coverage, identity and release boundary."""
+import json
+from collections import Counter
+from app.content.curriculum.kinetic_intake import INTAKE, load_kinetic_intake
+from app.content.lesson_access import lesson_available
+from app.content.lesson_player_adapter import adapt_for_lesson_player
+from app.content.lesson_public import public_lesson_content
+from app.services.lesson_service import _grade_step_answer
+from app.services.skill_taxonomy import is_canonical
+
+
+def test_draft_curriculum_identity_and_release_boundary():
+    audit = json.loads((INTAKE / "gap_audit.json").read_text(encoding="utf-8"))
+    expected = {row["planning_id"]: row for row in audit}
+    lessons = load_kinetic_intake()
+    assert len(expected) == len(audit) == 604
+    assert len(lessons) >= 46
+    assert len({r["planning_id"] for r in lessons.values()}) == len(lessons)
+    assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit}
+    for slug, row in lessons.items():
+        assert row["title"] == expected[row["planning_id"]]["topic"]
+        assert row["domain"] == expected[row["planning_id"]]["domain"]
+        assert is_canonical(row["skill_id"])
+        assert not lesson_available(row, slug, preview=False)
+        assert lesson_available(row, slug, preview=True)
+        assert row["xp_reward"] == 0
+        assert row["transfer_task"]["problem"].strip()
+        adapted = adapt_for_lesson_player(row, slug)
+        public = public_lesson_content(adapted)
+        assert public["steps"]
+        assert public["assessment"]["questions"]
+        for question in public["assessment"]["questions"]:
+            assert "correct_index" not in question
+            assert "explanation" not in question
+            assert "hints" not in question
+        for question in row["interactive_practice"] + row["assessment"]:
+            assert len(question["options"]) == len(set(question["options"])) == 4
+            assert len(question["hints"]) >= 2
+            assert all(h.strip() for h in question["hints"])
+            for index in range(4):
+                correct, _ = _grade_step_answer(question, str(index))
+                assert correct is (index == question["correct_index"])
+
+
+def test_draft_option_positions_are_not_constant():
+    lessons = load_kinetic_intake()
+    positions = Counter(q["correct_index"] for row in lessons.values()
+                        for q in row["interactive_practice"] + row["assessment"])
+    assert set(positions) == {0, 1, 2, 3}
