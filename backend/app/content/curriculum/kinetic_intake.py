@@ -8,15 +8,19 @@ from pathlib import Path
 from app.services.skill_taxonomy import is_canonical
 
 INTAKE = Path(__file__).resolve().parents[2] / "data" / "intake" / "experience_v1" / "consolidated"
-DRAFT_FILE = INTAKE / "kinetic_cross_subject_v1.json"
+DRAFT_FILES = (INTAKE / "kinetic_cross_subject_v1.json", INTAKE / "kinetic_beginner_v2.json")
 
 def load_kinetic_intake():
-    if not DRAFT_FILE.exists():
-        return {}
-    rows = json.loads(DRAFT_FILE.read_text(encoding="utf-8"))
-    if not isinstance(rows, list):
-        raise ValueError("Kinetic intake must be a list")
+    rows = []
+    for draft_file in DRAFT_FILES:
+        if not draft_file.exists():
+            continue
+        batch = json.loads(draft_file.read_text(encoding="utf-8"))
+        if not isinstance(batch, list):
+            raise ValueError(f"Kinetic intake must be a list: {draft_file.name}")
+        rows.extend(batch)
     result = {}
+    seen_planning = set()
     for row in rows:
         slug = row["slug"]
         if not slug.startswith("kinetic.") or slug != row["lesson_id"] or slug in result:
@@ -25,5 +29,9 @@ def load_kinetic_intake():
             raise ValueError(f"Draft intake cannot promote content: {slug}")
         if not is_canonical(row["skill_id"]):
             raise ValueError(f"Unmapped skill: {slug}")
+        planning = row["planning_id"]
+        if planning in seen_planning:
+            raise ValueError(f"Duplicate intake planning identity: {planning}")
+        seen_planning.add(planning)
         result[slug] = row
     return result
