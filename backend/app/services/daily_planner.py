@@ -32,7 +32,7 @@ from app.services.candidate_catalog import (
 from app.services.preparation_schedule import Target, ExistingMission
 from app.services.adaptive_action_planner import score_action
 from app.data.company_blueprints import get_blueprint
-from app.content.curriculum.registry import LESSON_REGISTRY
+from app.content.curriculum.registry import LESSON_REGISTRY, LESSON_SLUGS, get_lesson_dict
 from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_access import lesson_available
 from app.content.lesson_player_adapter import adapt_for_lesson_player
@@ -217,7 +217,7 @@ class DailyPlanner:
             language = "python"
 
         # ── Catalog records: real versioned content ────────────────────
-        records = self._build_catalog_records(skills)
+        records = snapshot["records"]
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -241,7 +241,7 @@ class DailyPlanner:
             tasks.append(DailyTask(
                 id=mission.action_id,
                 type=mission.kind,
-                title=LESSON_REGISTRY.get(mission.content_id, {}).get("title", mission.content_id),
+                title=(get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id),
                 description=mission.content_id,
                 reason="; ".join(mission.reason),
                 estimated_minutes=mission.estimated_minutes,
@@ -306,7 +306,8 @@ class DailyPlanner:
             ))
 
 
-        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals}
+        records = self._build_catalog_records(skills, preferences=preferences)
+        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
@@ -352,6 +353,7 @@ class DailyPlanner:
         skills: List[dict],
         due_reviews: List[dict] = None,
         open_repairs: List[dict] = None,
+        *, preferences: Optional[dict] = None,
     ) -> List[CatalogRecord]:
         """Build CatalogRecord objects from real versioned content.
 
@@ -368,7 +370,8 @@ class DailyPlanner:
         # only explicitly released lessons can be scheduled. Reviews and repairs
         # must be resolved to released activities before they become candidates.
         seen = set()
-        for slug, lesson in LESSON_REGISTRY.items():
+        for slug in dict.fromkeys(LESSON_SLUGS):
+            lesson = get_lesson_dict(slug)
             if not isinstance(lesson, dict):
                 continue
             lesson_id = lesson.get("lesson_id", slug)
@@ -390,9 +393,11 @@ class DailyPlanner:
             if any(not isinstance(p, str) or not is_canonical(p) for p in prereqs):
                 continue
             minutes = lesson.get("estimated_minutes", lesson.get("est_minutes", 15))
-            if type(minutes) is not int or minutes <= 0:
+            if type(minutes) is not int or not 1 <= minutes <= 720:
                 continue
             language = lesson.get("language")
+            if language is None and skill_id.split(".", 1)[0] in {"c", "cpp", "python", "java"}:
+                language = skill_id.split(".", 1)[0]
             if language not in (None, "c", "cpp", "python", "java"):
                 continue
             try:
@@ -404,7 +409,7 @@ class DailyPlanner:
                 action_id=f"lesson_{lesson_id}", content_id=slug, version=str(version),
                 skill_id=skill_id, domain=skill_id.split(".", 1)[0], kind="lesson",
                 minutes=minutes, trust=trust, publication=publication, available=True,
-                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner")),
+                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences),
                 prerequisites=tuple(sorted(prereqs)), language=language,
             ))
         return records
@@ -419,8 +424,13 @@ class DailyPlanner:
             levels[skill["skill_id"]] = value if type(value) is int and 0 <= value <= 5 else 0
         return levels
 
-    def _difficulty_fit(self, difficulty: str) -> float:
+    def _difficulty_fit(self, difficulty: str, preferences: Optional[dict] = None) -> float:
         """Map lesson difficulty to a 0–1 fit score."""
+        level = (preferences or {}).get("experience_level")
+        if level == "beginner":
+            return {"beginner": 1., "intermediate": .65, "advanced": .45, "expert": .35}.get(difficulty, .8)
+        if level == "intermediate":
+            return {"beginner": .9, "intermediate": 1., "advanced": .75, "expert": .6}.get(difficulty, .8)
         return {
             "beginner": 0.9,
             "intermediate": 0.8,
