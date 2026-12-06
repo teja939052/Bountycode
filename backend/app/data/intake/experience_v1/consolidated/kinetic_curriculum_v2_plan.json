@@ -1,0 +1,2440 @@
+{
+  "status": "PLANNING_ONLY",
+  "version": 2,
+  "note": "Proposed expanded sequence; not a replacement taxonomy or released content. Exact previous 22-pattern ordering could not be recovered. Candidate skill references need review; some families span multiple canonical skills.",
+  "targets": {
+    "absolute_beginner": 40,
+    "computational_thinking": 90,
+    "shared_programming": 150,
+    "c": 100,
+    "cpp": 120,
+    "python": 110,
+    "java": 120,
+    "pseudocode": 90,
+    "dsa_prerequisites": 90,
+    "dsa_patterns": 330,
+    "quant": 150,
+    "reasoning": 100,
+    "verbal": 80,
+    "sql": 90,
+    "dbms": 75,
+    "os": 75,
+    "cn": 65,
+    "oop": 50,
+    "git_se": 55,
+    "interview": 70
+  },
+  "stages": [
+    "connect",
+    "teach",
+    "practice",
+    "independent_assessment",
+    "analysis",
+    "targeted_repair",
+    "fresh_retest",
+    "delayed_retrieval"
+  ],
+  "foundations": [
+    {
+      "id": "computer-model",
+      "title": "How a computer follows instructions",
+      "default_mode": "explain",
+      "units": [
+        {
+          "planning_id": "expand.foundation.computer-model.01",
+          "title": "Hardware versus software",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.computer-model.02",
+          "title": "CPU, memory and storage",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.computer-model.03",
+          "title": "Input, processing and output",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.computer-model.04",
+          "title": "Bits and bytes",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.computer-model.05",
+          "title": "Source code versus machine instructions",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.computer-model.06",
+          "title": "Compiler versus interpreter",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.computer-model.07",
+          "title": "Build, run and inspect output",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.computer-model.08",
+          "title": "Compile-time versus runtime errors",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "title": "Values, types and state",
+      "default_mode": "trace",
+      "units": [
+        {
+          "planning_id": "expand.foundation.state.01",
+          "title": "Literal versus variable",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.02",
+          "title": "Name versus value",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.03",
+          "title": "Assignment direction",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.04",
+          "title": "Reassignment",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.05",
+          "title": "Trace a sequence of assignments",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.06",
+          "title": "Swap with a temporary",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.07",
+          "title": "Integer versus floating point",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.08",
+          "title": "Boolean values",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.09",
+          "title": "Characters versus strings",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.10",
+          "title": "Type conversion",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.11",
+          "title": "Integer division",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.12",
+          "title": "Remainder",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.13",
+          "title": "Overflow and range",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.state.14",
+          "title": "Floating-point approximation",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": "expressions",
+      "title": "Calculate and compare",
+      "default_mode": "trace",
+      "units": [
+        {
+          "planning_id": "expand.foundation.expressions.01",
+          "title": "Arithmetic operators",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.02",
+          "title": "Expression precedence",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.03",
+          "title": "Parentheses",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.04",
+          "title": "Comparison operators",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.05",
+          "title": "Equality versus assignment",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.06",
+          "title": "Boolean NOT",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.07",
+          "title": "AND and OR",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.08",
+          "title": "Truth tables",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.09",
+          "title": "Short-circuit evaluation",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.10",
+          "title": "Compound assignment",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.11",
+          "title": "Increment and decrement language differences",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.expressions.12",
+          "title": "Expression debugging",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": "input-output",
+      "title": "Communicate with programs",
+      "default_mode": "code",
+      "units": [
+        {
+          "planning_id": "expand.foundation.input-output.01",
+          "title": "Read one value",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.02",
+          "title": "Read multiple values",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.03",
+          "title": "Parse a numeric string",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.04",
+          "title": "Read a line",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.05",
+          "title": "Whitespace-separated tokens",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.06",
+          "title": "Format output",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.07",
+          "title": "Exact output requirements",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.08",
+          "title": "Multiple test cases",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.09",
+          "title": "Input validation",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.input-output.10",
+          "title": "Empty and malformed input",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": "branching",
+      "title": "Decisions and cases",
+      "default_mode": "trace",
+      "units": [
+        {
+          "planning_id": "expand.foundation.branching.01",
+          "title": "Single if",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.02",
+          "title": "if else",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.03",
+          "title": "Else-if chain",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.04",
+          "title": "Nested decisions",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.05",
+          "title": "Mutually exclusive cases",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.06",
+          "title": "Independent if statements",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.07",
+          "title": "Boundary comparisons",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.08",
+          "title": "Inclusive versus exclusive ranges",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.09",
+          "title": "Switch or match where supported",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.10",
+          "title": "Boolean guard simplification",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.branching.11",
+          "title": "Decision-table testing",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": "loops",
+      "title": "Repeated computation",
+      "default_mode": "trace",
+      "units": [
+        {
+          "planning_id": "expand.foundation.loops.01",
+          "title": "Why repetition",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.02",
+          "title": "Initialize update terminate",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.03",
+          "title": "Count-controlled loop",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.04",
+          "title": "While loop",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.05",
+          "title": "Loop condition before body",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.06",
+          "title": "Loop condition after body where supported",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.07",
+          "title": "Forward iteration",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.08",
+          "title": "Reverse iteration",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.09",
+          "title": "Step size",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.10",
+          "title": "Inclusive bounds",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.11",
+          "title": "Empty iteration",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.12",
+          "title": "Break",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.13",
+          "title": "Continue",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.14",
+          "title": "Counter pattern",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.15",
+          "title": "Accumulator pattern",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.16",
+          "title": "Minimum and maximum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.17",
+          "title": "Sentinel loops",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.18",
+          "title": "Nested iteration",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.19",
+          "title": "Dependent inner bounds",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.20",
+          "title": "Loop termination",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.21",
+          "title": "Off-by-one repair",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.loops.22",
+          "title": "Trace tables",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": "functions",
+      "title": "Reusable computations",
+      "default_mode": "code",
+      "units": [
+        {
+          "planning_id": "expand.foundation.functions.01",
+          "title": "Function purpose",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.02",
+          "title": "Definition and call",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.03",
+          "title": "Parameters versus arguments",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.04",
+          "title": "Return versus print",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.05",
+          "title": "Local scope",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.06",
+          "title": "Global scope",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.07",
+          "title": "Call stack basics",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.08",
+          "title": "Composition",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.09",
+          "title": "Pure versus state-changing functions",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.10",
+          "title": "Value and reference semantics by language",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.11",
+          "title": "Default arguments where supported",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.12",
+          "title": "Input contract",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.13",
+          "title": "Function unit tests",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.functions.14",
+          "title": "Early return",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "title": "Work with many values",
+      "default_mode": "manipulate",
+      "units": [
+        {
+          "planning_id": "expand.foundation.collections.01",
+          "title": "Array index versus value",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.02",
+          "title": "Length and bounds",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.03",
+          "title": "Zero-based indexing",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.04",
+          "title": "Read and write elements",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.05",
+          "title": "Traversal",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.06",
+          "title": "Copy versus alias",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.07",
+          "title": "Insert and delete conceptually",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.08",
+          "title": "Linear search",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.09",
+          "title": "First occurrence",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.10",
+          "title": "Last occurrence",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.11",
+          "title": "Count occurrences",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.12",
+          "title": "Min max and sum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.13",
+          "title": "Reverse traversal",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.14",
+          "title": "Two-dimensional indexing",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.15",
+          "title": "Row and column traversal",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.16",
+          "title": "String length",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.17",
+          "title": "Character traversal",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.18",
+          "title": "Substring versus subsequence",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.19",
+          "title": "String comparison",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.20",
+          "title": "Frequency counting",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.21",
+          "title": "Set membership",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.collections.22",
+          "title": "Key-value lookup",
+          "status": "PLANNED"
+        }
+      ]
+    },
+    {
+      "id": "debugging",
+      "title": "Learn to reason and repair",
+      "default_mode": "debug",
+      "units": [
+        {
+          "planning_id": "expand.foundation.debugging.01",
+          "title": "Syntax errors",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.02",
+          "title": "Runtime errors",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.03",
+          "title": "Logical errors",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.04",
+          "title": "Read compiler diagnostics",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.05",
+          "title": "Reproduce a bug",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.06",
+          "title": "Minimal failing input",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.07",
+          "title": "Trace state manually",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.08",
+          "title": "Boundary test cases",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.09",
+          "title": "Empty singleton and duplicate inputs",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.10",
+          "title": "Counterexample construction",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.11",
+          "title": "Assert expected behavior",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.12",
+          "title": "Time complexity by operation count",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.13",
+          "title": "Extra space versus input storage",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.foundation.debugging.14",
+          "title": "Explain a solution aloud",
+          "status": "PLANNED"
+        }
+      ]
+    }
+  ],
+  "patterns": [
+    {
+      "id": "scan",
+      "title": "Linear scan and enumeration",
+      "candidate_skill_id": "dsa.searching",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.scan.01",
+          "title": "First occurrence",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.02",
+          "title": "Last occurrence",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.03",
+          "title": "Count matches",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.04",
+          "title": "Extrema",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.05",
+          "title": "Second distinct maximum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.06",
+          "title": "Running state",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.07",
+          "title": "Stable tie handling",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.08",
+          "title": "Nested brute force",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.09",
+          "title": "Early termination",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.scan.10",
+          "title": "Unsorted search lower bound",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "hashing",
+      "title": "Hashing and frequency maps",
+      "candidate_skill_id": "dsa.hashing",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.hashing.01",
+          "title": "Direct addressing",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.02",
+          "title": "Hash map keys",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.03",
+          "title": "Collision intuition",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.04",
+          "title": "Frequency table",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.05",
+          "title": "Set membership",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.06",
+          "title": "Duplicate detection",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.07",
+          "title": "Complement lookup",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.08",
+          "title": "Anagram signatures",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.09",
+          "title": "Group by key",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.10",
+          "title": "Prefix frequency map",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.11",
+          "title": "Counting pairs",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.hashing.12",
+          "title": "Hash map trade-offs",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "two-pointers",
+      "title": "Two pointers",
+      "candidate_skill_id": "dsa.two_pointers",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.two-pointers.01",
+          "title": "Opposite ends",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.02",
+          "title": "Sorted pair sum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.03",
+          "title": "Elimination proof",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.04",
+          "title": "Duplicates",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.05",
+          "title": "Same-direction read/write",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.06",
+          "title": "Remove duplicates",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.07",
+          "title": "Partitioning",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.08",
+          "title": "Palindrome test",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.09",
+          "title": "Three sum reduction",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.10",
+          "title": "Container constraints",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.11",
+          "title": "Sorted squares",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.two-pointers.12",
+          "title": "Counterexamples on unsorted data",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "sliding-window",
+      "title": "Sliding window",
+      "candidate_skill_id": "dsa.sliding_window",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.sliding-window.01",
+          "title": "Fixed length",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.02",
+          "title": "Rolling sum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.03",
+          "title": "Fixed-window extrema",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.04",
+          "title": "Frequency window",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.05",
+          "title": "At most k distinct",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.06",
+          "title": "Exactly k via difference",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.07",
+          "title": "Longest valid window",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.08",
+          "title": "Shortest feasible positive-sum window",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.09",
+          "title": "No-repeat substring",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.10",
+          "title": "Replacement budget",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.11",
+          "title": "Monotonic feasibility",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sliding-window.12",
+          "title": "Negative-number counterexamples",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "prefix",
+      "title": "Prefix sums and difference arrays",
+      "candidate_skill_id": "dsa.prefix_sum",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.prefix.01",
+          "title": "Exclusive prefix",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.02",
+          "title": "Inclusive range query",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.03",
+          "title": "Prefix count",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.04",
+          "title": "Prefix XOR",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.05",
+          "title": "Subarray sum with hash map",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.06",
+          "title": "2D prefix",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.07",
+          "title": "Range update markers",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.08",
+          "title": "Reconstruct values",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.09",
+          "title": "Boundary cancellation",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.10",
+          "title": "Multiple updates",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.11",
+          "title": "Prefix versus window",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.prefix.12",
+          "title": "Integer overflow",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary search and answer search",
+      "candidate_skill_id": "dsa.binary_search",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.binary-search.01",
+          "title": "Sorted search",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.02",
+          "title": "Interval invariant",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.03",
+          "title": "First occurrence",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.04",
+          "title": "Last occurrence",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.05",
+          "title": "Lower bound",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.06",
+          "title": "Upper bound",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.07",
+          "title": "Insertion position",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.08",
+          "title": "Rotated array",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.09",
+          "title": "Peak search",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.10",
+          "title": "Monotonic predicate",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.11",
+          "title": "Minimum feasible answer",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.12",
+          "title": "Maximum feasible answer",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.binary-search.13",
+          "title": "Overflow-safe midpoint",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "sorting",
+      "title": "Sorting and partitioning",
+      "candidate_skill_id": "dsa.sorting",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.sorting.01",
+          "title": "Bubble sort",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.02",
+          "title": "Selection sort",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.03",
+          "title": "Insertion sort",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.04",
+          "title": "Stable ties",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.05",
+          "title": "Merge sort",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.06",
+          "title": "Merge two sequences",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.07",
+          "title": "Quicksort partition",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.08",
+          "title": "Pivot selection",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.09",
+          "title": "Counting sort",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.10",
+          "title": "Heap sort",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.11",
+          "title": "Comparator consistency",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.sorting.12",
+          "title": "Sorting trade-offs",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked-list pointer patterns",
+      "candidate_skill_id": "dsa.linked_list",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.linked-list.01",
+          "title": "Nodes and links",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.02",
+          "title": "Traversal",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.03",
+          "title": "Insertion",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.04",
+          "title": "Deletion",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.05",
+          "title": "Iterative reversal",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.06",
+          "title": "Recursive reversal",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.07",
+          "title": "Fast slow pointers",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.08",
+          "title": "Cycle detection",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.09",
+          "title": "Cycle entry",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.10",
+          "title": "Middle node",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.11",
+          "title": "Merge sorted lists",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.12",
+          "title": "Dummy node",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.linked-list.13",
+          "title": "Intersection",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "Stack and monotonic stack",
+      "candidate_skill_id": "dsa.stack",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.stack.01",
+          "title": "LIFO",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.02",
+          "title": "Balanced delimiters",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.03",
+          "title": "Expression evaluation",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.04",
+          "title": "Undo",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.05",
+          "title": "Next greater",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.06",
+          "title": "Next smaller",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.07",
+          "title": "Previous greater",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.08",
+          "title": "Duplicate tie policy",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.09",
+          "title": "Stock span",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.10",
+          "title": "Histogram area",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.11",
+          "title": "Monotonic invariant",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.stack.12",
+          "title": "Amortized analysis",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "queue",
+      "title": "Queues and monotonic deque",
+      "candidate_skill_id": "dsa.fixed_sliding_window",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.queue.01",
+          "title": "FIFO",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.02",
+          "title": "Circular buffer",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.03",
+          "title": "Deque endpoints",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.04",
+          "title": "Queue using stacks",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.05",
+          "title": "Stack using queues",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.06",
+          "title": "Monotonic deque",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.07",
+          "title": "Window maximum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.08",
+          "title": "Expired indices",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.09",
+          "title": "Tie policy",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.queue.10",
+          "title": "Amortized operations",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "heap",
+      "title": "Heaps and top K",
+      "candidate_skill_id": "dsa.heap",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.heap.01",
+          "title": "Min heap",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.02",
+          "title": "Max heap",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.03",
+          "title": "Parent child indices",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.04",
+          "title": "Sift up",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.05",
+          "title": "Sift down",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.06",
+          "title": "Heapify",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.07",
+          "title": "Kth largest",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.08",
+          "title": "Top K frequencies",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.09",
+          "title": "Merge K sorted lists",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.10",
+          "title": "Streaming median",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.11",
+          "title": "Priority scheduling",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.heap.12",
+          "title": "Heap versus sort",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "intervals",
+      "title": "Intervals and sweep line",
+      "candidate_skill_id": "dsa.greedy",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.intervals.01",
+          "title": "Endpoint convention",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.02",
+          "title": "Overlap test",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.03",
+          "title": "Merge intervals",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.04",
+          "title": "Insert interval",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.05",
+          "title": "Activity selection",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.06",
+          "title": "Meeting rooms",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.07",
+          "title": "Event sorting",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.08",
+          "title": "Endpoint tie order",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.09",
+          "title": "Difference map",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.10",
+          "title": "Sweep active count",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.intervals.11",
+          "title": "Weighted interval counterexample",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion and divide-and-conquer",
+      "candidate_skill_id": "dsa.recursion",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.recursion.01",
+          "title": "Base case",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.02",
+          "title": "Recursive progress",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.03",
+          "title": "Call stack",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.04",
+          "title": "Return propagation",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.05",
+          "title": "Recursive sum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.06",
+          "title": "Recursive search",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.07",
+          "title": "Divide and combine",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.08",
+          "title": "Recurrence tree",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.09",
+          "title": "Stack depth",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.10",
+          "title": "Exponential repetition",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.recursion.11",
+          "title": "Tail recursion caveat",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "backtracking",
+      "title": "Backtracking and search trees",
+      "candidate_skill_id": "dsa.backtracking",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.backtracking.01",
+          "title": "Decision tree",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.02",
+          "title": "Choose explore undo",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.03",
+          "title": "Subsets",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.04",
+          "title": "Duplicate subsets",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.05",
+          "title": "Permutations",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.06",
+          "title": "Duplicate permutations",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.07",
+          "title": "Combination sum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.08",
+          "title": "Grid word search",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.09",
+          "title": "N queens",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.10",
+          "title": "Pruning conditions",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.11",
+          "title": "State restoration",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.backtracking.12",
+          "title": "Output-sensitive complexity",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "tree",
+      "title": "Trees and depth-first traversal",
+      "candidate_skill_id": "dsa.trees",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.tree.01",
+          "title": "Root and child",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.02",
+          "title": "Height depth",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.03",
+          "title": "Preorder",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.04",
+          "title": "Inorder",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.05",
+          "title": "Postorder",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.06",
+          "title": "Level order",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.07",
+          "title": "Recursive return values",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.08",
+          "title": "Path sum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.09",
+          "title": "Diameter",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.10",
+          "title": "Lowest common ancestor",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.11",
+          "title": "Balanced tree",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.tree.12",
+          "title": "Serialization",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "bst",
+      "title": "Binary search trees",
+      "candidate_skill_id": "dsa.bst",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.bst.01",
+          "title": "Ordering invariant",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.02",
+          "title": "Search",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.03",
+          "title": "Insertion",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.04",
+          "title": "Deletion cases",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.05",
+          "title": "Inorder ordering",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.06",
+          "title": "Validate BST",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.07",
+          "title": "Kth smallest",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.08",
+          "title": "Successor",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.09",
+          "title": "Range query",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.bst.10",
+          "title": "Skewed worst case",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "trie",
+      "title": "Tries and string matching",
+      "candidate_skill_id": "dsa.tries",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.trie.01",
+          "title": "Prefix tree",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.02",
+          "title": "Insert word",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.03",
+          "title": "Exact search",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.04",
+          "title": "Prefix search",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.05",
+          "title": "End marker",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.06",
+          "title": "Delete word",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.07",
+          "title": "Autocomplete",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.08",
+          "title": "Naive matching",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.09",
+          "title": "KMP prefix function",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.10",
+          "title": "Rolling hash collisions",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.trie.11",
+          "title": "Z function",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "graph",
+      "title": "Graph traversal and connectivity",
+      "candidate_skill_id": "dsa.graph",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.graph.01",
+          "title": "Adjacency list",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.02",
+          "title": "Adjacency matrix",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.03",
+          "title": "Directed versus undirected",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.04",
+          "title": "Visited marking",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.05",
+          "title": "BFS layers",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.06",
+          "title": "DFS discovery",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.07",
+          "title": "Connected components",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.08",
+          "title": "Grid flood fill",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.09",
+          "title": "Undirected cycles",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.10",
+          "title": "Directed cycles",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.11",
+          "title": "Bipartite coloring",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph.12",
+          "title": "Multi-source BFS",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "graph-order",
+      "title": "Graph ordering and weighted paths",
+      "candidate_skill_id": "dsa.topological_sort",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.graph-order.01",
+          "title": "Indegree",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.02",
+          "title": "Kahn ordering",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.03",
+          "title": "DFS topological order",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.04",
+          "title": "Cycle rejection",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.05",
+          "title": "Shortest unweighted path",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.06",
+          "title": "Dijkstra nonnegative weights",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.07",
+          "title": "Stale priority entries",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.08",
+          "title": "Bellman-Ford",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.09",
+          "title": "Negative cycle",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.10",
+          "title": "Floyd-Warshall",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.graph-order.11",
+          "title": "DAG shortest path",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "dsu",
+      "title": "Disjoint sets and spanning trees",
+      "candidate_skill_id": "dsa.union_find",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.dsu.01",
+          "title": "Representative",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.02",
+          "title": "Union",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.03",
+          "title": "Path compression",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.04",
+          "title": "Union by size",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.05",
+          "title": "Component count",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.06",
+          "title": "Cycle detection",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.07",
+          "title": "Kruskal",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.08",
+          "title": "Prim",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.09",
+          "title": "Cut intuition",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.10",
+          "title": "Disconnected forest",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dsu.11",
+          "title": "Amortized complexity",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "greedy",
+      "title": "Greedy choice and exchange",
+      "candidate_skill_id": "dsa.greedy",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.greedy.01",
+          "title": "Local choice",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.02",
+          "title": "Feasibility",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.03",
+          "title": "Exchange argument",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.04",
+          "title": "Activity selection",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.05",
+          "title": "Fractional knapsack",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.06",
+          "title": "Job sequencing assumptions",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.07",
+          "title": "Minimum platforms",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.08",
+          "title": "Interval scheduling",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.09",
+          "title": "Greedy counterexamples",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.greedy.10",
+          "title": "Compare DP",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    },
+    {
+      "id": "dp",
+      "title": "Dynamic programming",
+      "candidate_skill_id": "dsa.dp",
+      "status": "PLANNED",
+      "units": [
+        {
+          "planning_id": "expand.pattern.dp.01",
+          "title": "State definition",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.02",
+          "title": "Transition",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.03",
+          "title": "Base case",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.04",
+          "title": "Memoization",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.05",
+          "title": "Tabulation",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.06",
+          "title": "Evaluation order",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.07",
+          "title": "Space optimization",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.08",
+          "title": "One-dimensional DP",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.09",
+          "title": "Grid DP",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.10",
+          "title": "0/1 knapsack",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.11",
+          "title": "Unbounded knapsack",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.12",
+          "title": "Coin change counts versus minimum",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.13",
+          "title": "LCS",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.14",
+          "title": "LIS",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.15",
+          "title": "Edit distance",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.16",
+          "title": "Tree DP",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.17",
+          "title": "Bitmask DP",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.18",
+          "title": "Reconstruct solution",
+          "status": "PLANNED"
+        },
+        {
+          "planning_id": "expand.pattern.dp.19",
+          "title": "Complexity by state count",
+          "status": "PLANNED"
+        }
+      ],
+      "competence": [
+        "recognize from constraints",
+        "compare brute force and optimized approaches",
+        "trace invariant",
+        "implement in selected language",
+        "debug boundary cases",
+        "solve independently",
+        "analyze correctness and complexity",
+        "solve unseen family in retest"
+      ]
+    }
+  ],
+  "rules": {
+    "interaction": "Choose per learning objective, not per subject or lesson quota. No required animation or game.",
+    "gamification": "Local acknowledgment only for formative activity. Rewards and mastery only through existing canonical evidence writer.",
+    "retest": "Existing trusted published unseen-family selection; no repeating an explained question as independent evidence."
+  }
+}
