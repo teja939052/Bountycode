@@ -8,33 +8,35 @@ export default {
       // Warm, vibrant, mobile-first palette — high contrast, sunny gradients
       // ══════════════════════════════════════════════════════════════════════
       colors: {
-        // ── Base (warm dark canvas, not pure black) ──
+        // ── Light application surfaces; code editors use explicit dark colors ──
         canvas: {
-          DEFAULT: "#0F172A",   // deep slate-900
-          soft: "#1E293B",      // slate-800 elevated
-          surface: "#334155",   // slate-700 cards
-          surfaceHover: "#64748B", // slate-500 hover (more visible)
+          DEFAULT: "#F7FAF7",
+          soft: "#F0F5F1",
+          surface: "#FFFFFF",
+          surfaceHover: "#E6EFE8"
         },
         border: {
-          DEFAULT: "#64748B",   // slate-500 (more visible borders)
-          soft: "#334155",      // slate-700
-          focus: "#F97316",     // orange-500
-          primary: "#F97316/30",
+          DEFAULT: "#D1DED5",
+          soft: "#E4EBE6",
+          focus: "#14734C",
+          primary: "#14734C",
         },
         text: {
-          DEFAULT: "#F8FAFC",   // slate-50
-          primary: "#F8FAFC",
-          secondary: "#E2E8F0", // slate-200 (better contrast)
-          muted: "#CBD5E1",     // slate-300 (WCAG AA on surfaces)
-          dim: "#94A3B8",       // slate-400
-          inverse: "#0F172A",   // canvas
+          DEFAULT: "#172A24",
+          primary: "#172A24",
+          secondary: "#40564D",
+          muted: "#52665D",
+          dim: "#52665D",
+          inverse: "#FFFFFF",
         },
 
+        surface: { DEFAULT: "#FFFFFF", base: "#FFFFFF", "2": "#F0F5F1", elevated: "#F7FAF7" },
+        brand: { sky: "#176A82", secondary: "#276749", primary: "#14734C", gold: "#A66512" },
         // ── Primary brand (vibrant orange — energetic, student-friendly) ──
         primary: {
-          DEFAULT: "#F97316",   // orange-500
-          dark: "#EA580C",      // orange-600
-          deep: "#C2410C",      // orange-700
+          DEFAULT: "#B45309",
+          dark: "#92400E",
+          deep: "#78350F"
           soft: "rgba(249, 115, 22, 0.10)",
           softer: "rgba(249, 115, 22, 0.05)",
           glow: "rgba(249, 115, 22, 0.25)",
@@ -79,22 +81,22 @@ export default {
         success: {
           DEFAULT: "#22C55E",
           soft: "rgba(34, 197, 94, 0.10)",
-          text: "#86EFAC",
+          text: "#166534",
         },
         warning: {
           DEFAULT: "#F59E0B",
           soft: "rgba(245, 158, 11, 0.10)",
-          text: "#FCD34D",
+          text: "#92400E",
         },
         error: {
           DEFAULT: "#EF4444",
           soft: "rgba(239, 68, 68, 0.10)",
-          text: "#FCA5A5",
+          text: "#991B1B",
         },
         info: {
           DEFAULT: "#3B82F6",
           soft: "rgba(59, 130, 246, 0.10)",
-          text: "#93C5FD",
+          text: "#1E40AF",
         },
 
         // ── Legacy aliases (backward compat) ──
