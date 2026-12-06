@@ -12,11 +12,18 @@ from app.services.skill_taxonomy import is_canonical
 def test_draft_curriculum_identity_and_release_boundary():
     audit = json.loads((INTAKE / "gap_audit.json").read_text(encoding="utf-8"))
     expected = {row["planning_id"]: row for row in audit}
-    lessons = load_kinetic_intake()
     assert len(expected) == len(audit) == 604
-    assert len(lessons) >= 46
+    expansion = json.loads((INTAKE / "kinetic_curriculum_v2_plan.json").read_text(encoding="utf-8"))
+    assert len(expansion["patterns"]) == 22
+    assert sum(expansion["targets"].values()) == 2050
+    for group in expansion["foundations"]:
+        for unit in group["units"]:
+            assert unit["planning_id"] not in expected
+            expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "shared_programming"}
+    lessons = load_kinetic_intake()
+    assert len(lessons) >= 58
     assert len({r["planning_id"] for r in lessons.values()}) == len(lessons)
-    assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit}
+    assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit} | {"shared_programming"}
     for slug, row in lessons.items():
         assert row["title"] == expected[row["planning_id"]]["topic"]
         assert row["domain"] == expected[row["planning_id"]]["domain"]
@@ -27,6 +34,9 @@ def test_draft_curriculum_identity_and_release_boundary():
         assert row["transfer_task"]["problem"].strip()
         adapted = adapt_for_lesson_player(row, slug)
         public = public_lesson_content(adapted)
+        assert public["teaching_mode"] == row["teaching_mode"]
+        assert public["teaching_mode"] in {"concise_explanation", "worked_example", "interactive_lab"}
+        assert row["formative_acknowledgment"] == "feedback_only"
         assert public["steps"]
         assert public["assessment"]["questions"]
         for question in public["assessment"]["questions"]:
