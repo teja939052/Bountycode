@@ -1,0 +1,3042 @@
+[
+  {
+    "slug": "kinetic.oop.extension.011.v3",
+    "lesson_id": "kinetic.oop.extension.011.v3",
+    "planning_id": "expand.oop.011",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Per-object state",
+    "domain": "oop",
+    "description": "Each object has its own instance fields unless the field is explicitly shared or points to shared state.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Per-object state",
+      "Implement a small class or object collaboration demonstrating per-object state in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Per-object state",
+      "text": "Each object has its own instance fields unless the field is explicitly shared or points to shared state."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Two accounts hold distinct balances.",
+      "explanation": "Each object has its own instance fields unless the field is explicitly shared or points to shared state."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.011.v3.practice",
+        "question": "Which field stores an individual account balance?",
+        "options": [
+          "instance field",
+          "static field",
+          "receiver",
+          "method"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Each object has its own instance fields unless the field is explicitly shared or points to shared state."
+        ],
+        "explanation": "Each object has its own instance fields unless the field is explicitly shared or points to shared state. Example: Two accounts hold distinct balances."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.011.v3.check",
+        "question": "Which kind of field may differ between instances?",
+        "options": [
+          "static field",
+          "receiver",
+          "method",
+          "instance field"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Each object has its own instance fields unless the field is explicitly shared or points to shared state."
+        ],
+        "explanation": "Each object has its own instance fields unless the field is explicitly shared or points to shared state. Example: Two accounts hold distinct balances."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating per-object state in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.012.v3",
+    "lesson_id": "kinetic.oop.extension.012.v3",
+    "planning_id": "expand.oop.012",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Class-wide state",
+    "domain": "oop",
+    "description": "A class-level field is shared at class scope under language-specific rules.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Class-wide state",
+      "Implement a small class or object collaboration demonstrating class-wide state in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Class-wide state",
+      "text": "A class-level field is shared at class scope under language-specific rules."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "All created instances update a single class counter.",
+      "explanation": "A class-level field is shared at class scope under language-specific rules."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.012.v3.practice",
+        "question": "Which field represents class-wide count rather than per-object count?",
+        "options": [
+          "instance field",
+          "receiver",
+          "method",
+          "static field"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A class-level field is shared at class scope under language-specific rules."
+        ],
+        "explanation": "A class-level field is shared at class scope under language-specific rules. Example: All created instances update a single class counter."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.012.v3.check",
+        "question": "Which field can be read using the class name in Java?",
+        "options": [
+          "receiver",
+          "method",
+          "static field",
+          "instance field"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A class-level field is shared at class scope under language-specific rules."
+        ],
+        "explanation": "A class-level field is shared at class scope under language-specific rules. Example: All created instances update a single class counter."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating class-wide state in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.013.v3",
+    "lesson_id": "kinetic.oop.extension.013.v3",
+    "planning_id": "expand.oop.013",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Receiver of an instance call",
+    "domain": "oop",
+    "description": "An instance method operates with a receiver object, exposed as this or self according to language.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Receiver of an instance call",
+      "Implement a small class or object collaboration demonstrating receiver of an instance call in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Receiver of an instance call",
+      "text": "An instance method operates with a receiver object, exposed as this or self according to language."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "a.deposit(5) invokes behavior on account a.",
+      "explanation": "An instance method operates with a receiver object, exposed as this or self according to language."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.013.v3.practice",
+        "question": "Which object supplies the method's instance context?",
+        "options": [
+          "static field",
+          "method",
+          "receiver",
+          "instance field"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An instance method operates with a receiver object, exposed as this or self according to language."
+        ],
+        "explanation": "An instance method operates with a receiver object, exposed as this or self according to language. Example: a.deposit(5) invokes behavior on account a."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.013.v3.check",
+        "question": "What does this refer to in an ordinary Java instance call?",
+        "options": [
+          "method",
+          "receiver",
+          "instance field",
+          "static field"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An instance method operates with a receiver object, exposed as this or self according to language."
+        ],
+        "explanation": "An instance method operates with a receiver object, exposed as this or self according to language. Example: a.deposit(5) invokes behavior on account a."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating receiver of an instance call in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.014.v3",
+    "lesson_id": "kinetic.oop.extension.014.v3",
+    "planning_id": "expand.oop.014",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Behavior rather than exposed data",
+    "domain": "oop",
+    "description": "A method associates an operation with a type or object; it can enforce state rules.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Behavior rather than exposed data",
+      "Implement a small class or object collaboration demonstrating behavior rather than exposed data in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Behavior rather than exposed data",
+      "text": "A method associates an operation with a type or object; it can enforce state rules."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "An account exposes withdraw(amount) instead of public balance writes.",
+      "explanation": "A method associates an operation with a type or object; it can enforce state rules."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.014.v3.practice",
+        "question": "What member represents the withdrawal operation?",
+        "options": [
+          "receiver",
+          "method",
+          "instance field",
+          "static field"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A method associates an operation with a type or object; it can enforce state rules."
+        ],
+        "explanation": "A method associates an operation with a type or object; it can enforce state rules. Example: An account exposes withdraw(amount) instead of public balance writes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.014.v3.check",
+        "question": "What behavior-bearing member can update an object's state?",
+        "options": [
+          "method",
+          "instance field",
+          "static field",
+          "receiver"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A method associates an operation with a type or object; it can enforce state rules."
+        ],
+        "explanation": "A method associates an operation with a type or object; it can enforce state rules. Example: An account exposes withdraw(amount) instead of public balance writes."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating behavior rather than exposed data in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.015.v3",
+    "lesson_id": "kinetic.oop.extension.015.v3",
+    "planning_id": "expand.oop.015",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "Public access boundary",
+    "domain": "oop",
+    "description": "Public members are accessible to clients subject to the language's visibility and module rules.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Public access boundary",
+      "Implement a small class or object collaboration demonstrating public access boundary in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Public access boundary",
+      "text": "Public members are accessible to clients subject to the language's visibility and module rules."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Java class exposes public getBalance().",
+      "explanation": "Public members are accessible to clients subject to the language's visibility and module rules."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.015.v3.practice",
+        "question": "Which modifier exposes the getter to ordinary external callers?",
+        "options": [
+          "public",
+          "private",
+          "protected",
+          "package-private"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Public members are accessible to clients subject to the language's visibility and module rules."
+        ],
+        "explanation": "Public members are accessible to clients subject to the language's visibility and module rules. Example: Java class exposes public getBalance()."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.015.v3.check",
+        "question": "Which visibility marks an intentionally accessible method?",
+        "options": [
+          "private",
+          "protected",
+          "package-private",
+          "public"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Public members are accessible to clients subject to the language's visibility and module rules."
+        ],
+        "explanation": "Public members are accessible to clients subject to the language's visibility and module rules. Example: Java class exposes public getBalance()."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating public access boundary in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.016.v3",
+    "lesson_id": "kinetic.oop.extension.016.v3",
+    "planning_id": "expand.oop.016",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "Private state access",
+    "domain": "oop",
+    "description": "Private access restricts direct access under language-specific rules; it is not a security sandbox.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Private state access",
+      "Implement a small class or object collaboration demonstrating private state access in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Private state access",
+      "text": "Private access restricts direct access under language-specific rules; it is not a security sandbox."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Java private balance is changed through validated operations.",
+      "explanation": "Private access restricts direct access under language-specific rules; it is not a security sandbox."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.016.v3.practice",
+        "question": "Which modifier restricts direct external field access?",
+        "options": [
+          "public",
+          "protected",
+          "package-private",
+          "private"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Private access restricts direct access under language-specific rules; it is not a security sandbox."
+        ],
+        "explanation": "Private access restricts direct access under language-specific rules; it is not a security sandbox. Example: Java private balance is changed through validated operations."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.016.v3.check",
+        "question": "Which visibility hides a field from unrelated Java classes?",
+        "options": [
+          "protected",
+          "package-private",
+          "private",
+          "public"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Private access restricts direct access under language-specific rules; it is not a security sandbox."
+        ],
+        "explanation": "Private access restricts direct access under language-specific rules; it is not a security sandbox. Example: Java private balance is changed through validated operations."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating private state access in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.017.v3",
+    "lesson_id": "kinetic.oop.extension.017.v3",
+    "planning_id": "expand.oop.017",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "Subclass-oriented access",
+    "domain": "oop",
+    "description": "Protected visibility permits access in subclasses under language-specific restrictions; Java also grants package access.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Subclass-oriented access",
+      "Implement a small class or object collaboration demonstrating subclass-oriented access in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Subclass-oriented access",
+      "text": "Protected visibility permits access in subclasses under language-specific restrictions; Java also grants package access."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A Java subclass reads an inherited protected field in permitted context.",
+      "explanation": "Protected visibility permits access in subclasses under language-specific restrictions; Java also grants package access."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.017.v3.practice",
+        "question": "Which modifier is intended for subclass access but not universal public access?",
+        "options": [
+          "private",
+          "package-private",
+          "protected",
+          "public"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Protected visibility permits access in subclasses under language-specific restrictions; Java also grants package access."
+        ],
+        "explanation": "Protected visibility permits access in subclasses under language-specific restrictions; Java also grants package access. Example: A Java subclass reads an inherited protected field in permitted context."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.017.v3.check",
+        "question": "Which Java visibility additionally allows same-package access besides subclass rules?",
+        "options": [
+          "package-private",
+          "protected",
+          "public",
+          "private"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Protected visibility permits access in subclasses under language-specific restrictions; Java also grants package access."
+        ],
+        "explanation": "Protected visibility permits access in subclasses under language-specific restrictions; Java also grants package access. Example: A Java subclass reads an inherited protected field in permitted context."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating subclass-oriented access in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.018.v3",
+    "lesson_id": "kinetic.oop.extension.018.v3",
+    "planning_id": "expand.oop.018",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "Package scope in Java",
+    "domain": "oop",
+    "description": "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Package scope in Java",
+      "Implement a small class or object collaboration demonstrating package scope in java in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Package scope in Java",
+      "text": "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Two classes in same package access an unmodified field.",
+      "explanation": "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.018.v3.practice",
+        "question": "What access applies to a Java field with no modifier?",
+        "options": [
+          "protected",
+          "package-private",
+          "public",
+          "private"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context."
+        ],
+        "explanation": "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context. Example: Two classes in same package access an unmodified field."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.018.v3.check",
+        "question": "Which visibility grants same-package access without public keyword?",
+        "options": [
+          "package-private",
+          "public",
+          "private",
+          "protected"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context."
+        ],
+        "explanation": "Omitting an access modifier on an ordinary Java member grants package-level access, subject to context. Example: Two classes in same package access an unmodified field."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating package scope in java in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.019.v3",
+    "lesson_id": "kinetic.oop.extension.019.v3",
+    "planning_id": "expand.oop.019",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "Guard an object invariant",
+    "domain": "oop",
+    "description": "Check preconditions before mutating state to keep object invariants valid.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Guard an object invariant",
+      "Implement a small class or object collaboration demonstrating guard an object invariant in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Guard an object invariant",
+      "text": "Check preconditions before mutating state to keep object invariants valid."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Withdraw rejects an amount larger than balance before decrementing.",
+      "explanation": "Check preconditions before mutating state to keep object invariants valid."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.019.v3.practice",
+        "question": "What check should prevent a negative balance before mutation?",
+        "options": [
+          "validation guard",
+          "read-only accessor",
+          "defensive copy",
+          "domain method"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Check preconditions before mutating state to keep object invariants valid."
+        ],
+        "explanation": "Check preconditions before mutating state to keep object invariants valid. Example: Withdraw rejects an amount larger than balance before decrementing."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.019.v3.check",
+        "question": "Which mechanism rejects invalid input before a setter changes state?",
+        "options": [
+          "read-only accessor",
+          "defensive copy",
+          "domain method",
+          "validation guard"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Check preconditions before mutating state to keep object invariants valid."
+        ],
+        "explanation": "Check preconditions before mutating state to keep object invariants valid. Example: Withdraw rejects an amount larger than balance before decrementing."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating guard an object invariant in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.020.v3",
+    "lesson_id": "kinetic.oop.extension.020.v3",
+    "planning_id": "expand.oop.020",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "Read-only external property",
+    "domain": "oop",
+    "description": "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read-only external property",
+      "Implement a small class or object collaboration demonstrating read-only external property in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Read-only external property",
+      "text": "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "getBalance returns a numeric value with no public setter.",
+      "explanation": "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.020.v3.practice",
+        "question": "What interface exposes a value without a corresponding write operation?",
+        "options": [
+          "validation guard",
+          "defensive copy",
+          "domain method",
+          "read-only accessor"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection."
+        ],
+        "explanation": "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection. Example: getBalance returns a numeric value with no public setter."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.020.v3.check",
+        "question": "What accessor style prevents clients directly setting balance?",
+        "options": [
+          "defensive copy",
+          "domain method",
+          "read-only accessor",
+          "validation guard"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection."
+        ],
+        "explanation": "An accessor can expose a value without offering arbitrary mutation; returned mutable objects may still need protection. Example: getBalance returns a numeric value with no public setter."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating read-only external property in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.021.v3",
+    "lesson_id": "kinetic.oop.extension.021.v3",
+    "planning_id": "expand.oop.021",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "Avoid leaking mutable representation",
+    "domain": "oop",
+    "description": "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Avoid leaking mutable representation",
+      "Implement a small class or object collaboration demonstrating avoid leaking mutable representation in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Avoid leaking mutable representation",
+      "text": "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Getter returns a new list rather than internal list.",
+      "explanation": "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.021.v3.practice",
+        "question": "Which technique prevents a caller modifying internal list via getter?",
+        "options": [
+          "read-only accessor",
+          "domain method",
+          "defensive copy",
+          "validation guard"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference."
+        ],
+        "explanation": "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference. Example: Getter returns a new list rather than internal list."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.021.v3.check",
+        "question": "What can isolate mutable constructor input from subsequent caller changes?",
+        "options": [
+          "domain method",
+          "defensive copy",
+          "validation guard",
+          "read-only accessor"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference."
+        ],
+        "explanation": "A defensive copy prevents callers from modifying the object's internal mutable collection through an exposed reference. Example: Getter returns a new list rather than internal list."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating avoid leaking mutable representation in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.022.v3",
+    "lesson_id": "kinetic.oop.extension.022.v3",
+    "planning_id": "expand.oop.022",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "State transitions via domain operations",
+    "domain": "oop",
+    "description": "A named domain operation can validate and update related state together instead of exposing independent setters.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "State transitions via domain operations",
+      "Implement a small class or object collaboration demonstrating state transitions via domain operations in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "State transitions via domain operations",
+      "text": "A named domain operation can validate and update related state together instead of exposing independent setters."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Order.cancel() validates status and updates cancellation time atomically in memory.",
+      "explanation": "A named domain operation can validate and update related state together instead of exposing independent setters."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.022.v3.practice",
+        "question": "What design exposes cancel rather than unrestricted status assignment?",
+        "options": [
+          "defensive copy",
+          "domain method",
+          "validation guard",
+          "read-only accessor"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A named domain operation can validate and update related state together instead of exposing independent setters."
+        ],
+        "explanation": "A named domain operation can validate and update related state together instead of exposing independent setters. Example: Order.cancel() validates status and updates cancellation time atomically in memory."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.022.v3.check",
+        "question": "Which API groups a meaningful state transition behind one method?",
+        "options": [
+          "domain method",
+          "validation guard",
+          "read-only accessor",
+          "defensive copy"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A named domain operation can validate and update related state together instead of exposing independent setters."
+        ],
+        "explanation": "A named domain operation can validate and update related state together instead of exposing independent setters. Example: Order.cancel() validates status and updates cancellation time atomically in memory."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating state transitions via domain operations in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.023.v3",
+    "lesson_id": "kinetic.oop.extension.023.v3",
+    "planning_id": "expand.oop.023",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Overloaded construction",
+    "domain": "oop",
+    "description": "Languages such as Java and C++ allow constructors with distinct parameter signatures; Python does not overload by signatures in the same way.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Overloaded construction",
+      "Implement a small class or object collaboration demonstrating overloaded construction in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Overloaded construction",
+      "text": "Languages such as Java and C++ allow constructors with distinct parameter signatures; Python does not overload by signatures in the same way."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Java Point() and Point(int x,int y) offer two creation forms.",
+      "explanation": "Languages such as Java and C++ allow constructors with distinct parameter signatures; Python does not overload by signatures in the same way."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.023.v3.practice",
+        "question": "What is multiple Java constructors with different signatures called?",
+        "options": [
+          "constructor overloading",
+          "constructor delegation",
+          "static factory",
+          "builder"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Languages such as Java and C++ allow constructors with distinct parameter signatures; Python does not overload by signatures in the same way."
+        ],
+        "explanation": "Languages such as Java and C++ allow constructors with distinct parameter signatures; Python does not overload by signatures in the same way. Example: Java Point() and Point(int x,int y) offer two creation forms."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.023.v3.check",
+        "question": "Which mechanism selects among different constructor parameter lists?",
+        "options": [
+          "constructor delegation",
+          "static factory",
+          "builder",
+          "constructor overloading"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Languages such as Java and C++ allow constructors with distinct parameter signatures; Python does not overload by signatures in the same way."
+        ],
+        "explanation": "Languages such as Java and C++ allow constructors with distinct parameter signatures; Python does not overload by signatures in the same way. Example: Java Point() and Point(int x,int y) offer two creation forms."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating overloaded construction in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.024.v3",
+    "lesson_id": "kinetic.oop.extension.024.v3",
+    "planning_id": "expand.oop.024",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Delegate between constructors",
+    "domain": "oop",
+    "description": "One constructor delegates to another to centralize initialization under language rules.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Delegate between constructors",
+      "Implement a small class or object collaboration demonstrating delegate between constructors in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Delegate between constructors",
+      "text": "One constructor delegates to another to centralize initialization under language rules."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Java Point() calls this(0,0).",
+      "explanation": "One constructor delegates to another to centralize initialization under language rules."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.024.v3.practice",
+        "question": "Which mechanism reuses a constructor via this(...) in Java?",
+        "options": [
+          "constructor overloading",
+          "static factory",
+          "builder",
+          "constructor delegation"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "One constructor delegates to another to centralize initialization under language rules."
+        ],
+        "explanation": "One constructor delegates to another to centralize initialization under language rules. Example: Java Point() calls this(0,0)."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.024.v3.check",
+        "question": "What avoids duplicating initialization between overloaded constructors?",
+        "options": [
+          "static factory",
+          "builder",
+          "constructor delegation",
+          "constructor overloading"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "One constructor delegates to another to centralize initialization under language rules."
+        ],
+        "explanation": "One constructor delegates to another to centralize initialization under language rules. Example: Java Point() calls this(0,0)."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating delegate between constructors in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.025.v3",
+    "lesson_id": "kinetic.oop.extension.025.v3",
+    "planning_id": "expand.oop.025",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Create through a named static function",
+    "domain": "oop",
+    "description": "A named factory can validate, cache or choose an implementation rather than directly expose a constructor.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Create through a named static function",
+      "Implement a small class or object collaboration demonstrating create through a named static function in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Create through a named static function",
+      "text": "A named factory can validate, cache or choose an implementation rather than directly expose a constructor."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Money.ofRupees(100) constructs a value through a named method.",
+      "explanation": "A named factory can validate, cache or choose an implementation rather than directly expose a constructor."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.025.v3.practice",
+        "question": "What creation API gives descriptive names to creation alternatives?",
+        "options": [
+          "constructor delegation",
+          "builder",
+          "static factory",
+          "constructor overloading"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A named factory can validate, cache or choose an implementation rather than directly expose a constructor."
+        ],
+        "explanation": "A named factory can validate, cache or choose an implementation rather than directly expose a constructor. Example: Money.ofRupees(100) constructs a value through a named method."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.025.v3.check",
+        "question": "Which mechanism can return a cached object instead of always allocating?",
+        "options": [
+          "builder",
+          "static factory",
+          "constructor overloading",
+          "constructor delegation"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A named factory can validate, cache or choose an implementation rather than directly expose a constructor."
+        ],
+        "explanation": "A named factory can validate, cache or choose an implementation rather than directly expose a constructor. Example: Money.ofRupees(100) constructs a value through a named method."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating create through a named static function in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.026.v3",
+    "lesson_id": "kinetic.oop.extension.026.v3",
+    "planning_id": "expand.oop.026",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Incremental construction of complex values",
+    "domain": "oop",
+    "description": "A builder collects configuration and creates a validated object in a final step.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Incremental construction of complex values",
+      "Implement a small class or object collaboration demonstrating incremental construction of complex values in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Incremental construction of complex values",
+      "text": "A builder collects configuration and creates a validated object in a final step."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "RequestBuilder sets URL, timeout and headers then builds.",
+      "explanation": "A builder collects configuration and creates a validated object in a final step."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.026.v3.practice",
+        "question": "Which pattern handles many optional construction parameters?",
+        "options": [
+          "static factory",
+          "builder",
+          "constructor overloading",
+          "constructor delegation"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A builder collects configuration and creates a validated object in a final step."
+        ],
+        "explanation": "A builder collects configuration and creates a validated object in a final step. Example: RequestBuilder sets URL, timeout and headers then builds."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.026.v3.check",
+        "question": "Which pattern separates incremental configuration from final construction?",
+        "options": [
+          "builder",
+          "constructor overloading",
+          "constructor delegation",
+          "static factory"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A builder collects configuration and creates a validated object in a final step."
+        ],
+        "explanation": "A builder collects configuration and creates a validated object in a final step. Example: RequestBuilder sets URL, timeout and headers then builds."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating incremental construction of complex values in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.027.v3",
+    "lesson_id": "kinetic.oop.extension.027.v3",
+    "planning_id": "expand.oop.027",
+    "version": "1.0.0",
+    "skill_id": "coding.inheritance",
+    "srs_concept_tag": "coding.inheritance",
+    "title": "Abstract base implementation",
+    "domain": "oop",
+    "description": "An abstract base may provide shared implementation and require derived behavior; instantiation restrictions depend on language.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Abstract base implementation",
+      "Implement a small class or object collaboration demonstrating abstract base implementation in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Abstract base implementation",
+      "text": "An abstract base may provide shared implementation and require derived behavior; instantiation restrictions depend on language."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Java abstract Shape declares area and provides name().",
+      "explanation": "An abstract base may provide shared implementation and require derived behavior; instantiation restrictions depend on language."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.027.v3.practice",
+        "question": "Which Java construct can contain both concrete and abstract methods but cannot be directly instantiated?",
+        "options": [
+          "abstract class",
+          "interface",
+          "final class",
+          "final method"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An abstract base may provide shared implementation and require derived behavior; instantiation restrictions depend on language."
+        ],
+        "explanation": "An abstract base may provide shared implementation and require derived behavior; instantiation restrictions depend on language. Example: Java abstract Shape declares area and provides name()."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.027.v3.check",
+        "question": "Which type provides common base behavior and incomplete operations?",
+        "options": [
+          "interface",
+          "final class",
+          "final method",
+          "abstract class"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An abstract base may provide shared implementation and require derived behavior; instantiation restrictions depend on language."
+        ],
+        "explanation": "An abstract base may provide shared implementation and require derived behavior; instantiation restrictions depend on language. Example: Java abstract Shape declares area and provides name()."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating abstract base implementation in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.028.v3",
+    "lesson_id": "kinetic.oop.extension.028.v3",
+    "planning_id": "expand.oop.028",
+    "version": "1.0.0",
+    "skill_id": "coding.inheritance",
+    "srs_concept_tag": "coding.inheritance",
+    "title": "Behavior contract without fixed base state",
+    "domain": "oop",
+    "description": "An interface defines a callable contract; languages differ on default methods and state restrictions.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Behavior contract without fixed base state",
+      "Implement a small class or object collaboration demonstrating behavior contract without fixed base state in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Behavior contract without fixed base state",
+      "text": "An interface defines a callable contract; languages differ on default methods and state restrictions."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Java Printable defines print() implemented by several classes.",
+      "explanation": "An interface defines a callable contract; languages differ on default methods and state restrictions."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.028.v3.practice",
+        "question": "Which Java construct expresses a behavior contract for unrelated classes?",
+        "options": [
+          "abstract class",
+          "final class",
+          "final method",
+          "interface"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An interface defines a callable contract; languages differ on default methods and state restrictions."
+        ],
+        "explanation": "An interface defines a callable contract; languages differ on default methods and state restrictions. Example: Java Printable defines print() implemented by several classes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.028.v3.check",
+        "question": "Which mechanism lets a class implement multiple behavioral contracts?",
+        "options": [
+          "final class",
+          "final method",
+          "interface",
+          "abstract class"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An interface defines a callable contract; languages differ on default methods and state restrictions."
+        ],
+        "explanation": "An interface defines a callable contract; languages differ on default methods and state restrictions. Example: Java Printable defines print() implemented by several classes."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating behavior contract without fixed base state in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.029.v3",
+    "lesson_id": "kinetic.oop.extension.029.v3",
+    "planning_id": "expand.oop.029",
+    "version": "1.0.0",
+    "skill_id": "coding.inheritance",
+    "srs_concept_tag": "coding.inheritance",
+    "title": "Prevent further Java class inheritance",
+    "domain": "oop",
+    "description": "A Java final class cannot be subclassed; it may still contain mutable state.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prevent further Java class inheritance",
+      "Implement a small class or object collaboration demonstrating prevent further java class inheritance in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Prevent further Java class inheritance",
+      "text": "A Java final class cannot be subclassed; it may still contain mutable state."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A final value class blocks derived class definitions.",
+      "explanation": "A Java final class cannot be subclassed; it may still contain mutable state."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.029.v3.practice",
+        "question": "Which modifier on a Java class prevents extension?",
+        "options": [
+          "interface",
+          "final method",
+          "final class",
+          "abstract class"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A Java final class cannot be subclassed; it may still contain mutable state."
+        ],
+        "explanation": "A Java final class cannot be subclassed; it may still contain mutable state. Example: A final value class blocks derived class definitions."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.029.v3.check",
+        "question": "Which class declaration prevents subclass creation without guaranteeing immutability?",
+        "options": [
+          "final method",
+          "final class",
+          "abstract class",
+          "interface"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A Java final class cannot be subclassed; it may still contain mutable state."
+        ],
+        "explanation": "A Java final class cannot be subclassed; it may still contain mutable state. Example: A final value class blocks derived class definitions."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating prevent further java class inheritance in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.030.v3",
+    "lesson_id": "kinetic.oop.extension.030.v3",
+    "planning_id": "expand.oop.030",
+    "version": "1.0.0",
+    "skill_id": "coding.inheritance",
+    "srs_concept_tag": "coding.inheritance",
+    "title": "Restrict derived modification of a method",
+    "domain": "oop",
+    "description": "A Java final instance method cannot be overridden; overloads with distinct signatures are a separate issue.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Restrict derived modification of a method",
+      "Implement a small class or object collaboration demonstrating restrict derived modification of a method in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Restrict derived modification of a method",
+      "text": "A Java final instance method cannot be overridden; overloads with distinct signatures are a separate issue."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A base final validate() cannot be replaced by a subclass.",
+      "explanation": "A Java final instance method cannot be overridden; overloads with distinct signatures are a separate issue."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.030.v3.practice",
+        "question": "Which modifier prevents overriding a Java instance method?",
+        "options": [
+          "final class",
+          "final method",
+          "abstract class",
+          "interface"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A Java final instance method cannot be overridden; overloads with distinct signatures are a separate issue."
+        ],
+        "explanation": "A Java final instance method cannot be overridden; overloads with distinct signatures are a separate issue. Example: A base final validate() cannot be replaced by a subclass."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.030.v3.check",
+        "question": "How can a base class prohibit replacing one inherited method?",
+        "options": [
+          "final method",
+          "abstract class",
+          "interface",
+          "final class"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A Java final instance method cannot be overridden; overloads with distinct signatures are a separate issue."
+        ],
+        "explanation": "A Java final instance method cannot be overridden; overloads with distinct signatures are a separate issue. Example: A base final validate() cannot be replaced by a subclass."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating restrict derived modification of a method in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.031.v3",
+    "lesson_id": "kinetic.oop.extension.031.v3",
+    "planning_id": "expand.oop.031",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Compile-time binding of overloads",
+    "domain": "oop",
+    "description": "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compile-time binding of overloads",
+      "Implement a small class or object collaboration demonstrating compile-time binding of overloads in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Compile-time binding of overloads",
+      "text": "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A Java overload f(Object) is chosen for an Object-typed argument even if its value is a String.",
+      "explanation": "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.031.v3.practice",
+        "question": "Which binding chooses an overload using declared argument types?",
+        "options": [
+          "static dispatch",
+          "virtual dispatch",
+          "super call",
+          "upcast"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate."
+        ],
+        "explanation": "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate. Example: A Java overload f(Object) is chosen for an Object-typed argument even if its value is a String."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.031.v3.check",
+        "question": "Which dispatch does not select a different overload merely from runtime argument type?",
+        "options": [
+          "virtual dispatch",
+          "super call",
+          "upcast",
+          "static dispatch"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate."
+        ],
+        "explanation": "Overload selection in Java and C++ uses compile-time type and signature rules; runtime overriding is separate. Example: A Java overload f(Object) is chosen for an Object-typed argument even if its value is a String."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating compile-time binding of overloads in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.032.v3",
+    "lesson_id": "kinetic.oop.extension.032.v3",
+    "planning_id": "expand.oop.032",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Dynamic method selection",
+    "domain": "oop",
+    "description": "A virtual or overridable instance call selects implementation using the runtime receiver under language rules.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dynamic method selection",
+      "Implement a small class or object collaboration demonstrating dynamic method selection in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Dynamic method selection",
+      "text": "A virtual or overridable instance call selects implementation using the runtime receiver under language rules."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Shape reference holding Circle invokes Circle.area().",
+      "explanation": "A virtual or overridable instance call selects implementation using the runtime receiver under language rules."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.032.v3.practice",
+        "question": "Which dispatch selects an override using actual receiver type?",
+        "options": [
+          "static dispatch",
+          "super call",
+          "upcast",
+          "virtual dispatch"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A virtual or overridable instance call selects implementation using the runtime receiver under language rules."
+        ],
+        "explanation": "A virtual or overridable instance call selects implementation using the runtime receiver under language rules. Example: Shape reference holding Circle invokes Circle.area()."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.032.v3.check",
+        "question": "Which mechanism invokes subclass behavior through a base reference?",
+        "options": [
+          "super call",
+          "upcast",
+          "virtual dispatch",
+          "static dispatch"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A virtual or overridable instance call selects implementation using the runtime receiver under language rules."
+        ],
+        "explanation": "A virtual or overridable instance call selects implementation using the runtime receiver under language rules. Example: Shape reference holding Circle invokes Circle.area()."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating dynamic method selection in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.033.v3",
+    "lesson_id": "kinetic.oop.extension.033.v3",
+    "planning_id": "expand.oop.033",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Explicit base implementation call",
+    "domain": "oop",
+    "description": "Java super or analogous language syntax can invoke an inherited implementation directly.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explicit base implementation call",
+      "Implement a small class or object collaboration demonstrating explicit base implementation call in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Explicit base implementation call",
+      "text": "Java super or analogous language syntax can invoke an inherited implementation directly."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Subclass validate calls super.validate() before adding checks.",
+      "explanation": "Java super or analogous language syntax can invoke an inherited implementation directly."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.033.v3.practice",
+        "question": "Which mechanism explicitly invokes a parent implementation?",
+        "options": [
+          "virtual dispatch",
+          "upcast",
+          "super call",
+          "static dispatch"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Java super or analogous language syntax can invoke an inherited implementation directly."
+        ],
+        "explanation": "Java super or analogous language syntax can invoke an inherited implementation directly. Example: Subclass validate calls super.validate() before adding checks."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.033.v3.check",
+        "question": "Which Java call bypasses the subclass override to call the inherited implementation?",
+        "options": [
+          "upcast",
+          "super call",
+          "static dispatch",
+          "virtual dispatch"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Java super or analogous language syntax can invoke an inherited implementation directly."
+        ],
+        "explanation": "Java super or analogous language syntax can invoke an inherited implementation directly. Example: Subclass validate calls super.validate() before adding checks."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating explicit base implementation call in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.034.v3",
+    "lesson_id": "kinetic.oop.extension.034.v3",
+    "planning_id": "expand.oop.034",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Safe subtype reference assignment",
+    "domain": "oop",
+    "description": "An upcast treats a derived object as a base/interface reference without changing the actual object.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Safe subtype reference assignment",
+      "Implement a small class or object collaboration demonstrating safe subtype reference assignment in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Safe subtype reference assignment",
+      "text": "An upcast treats a derived object as a base/interface reference without changing the actual object."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Circle assigned to Shape reference still refers to Circle.",
+      "explanation": "An upcast treats a derived object as a base/interface reference without changing the actual object."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.034.v3.practice",
+        "question": "What conversion treats a subclass object as a base reference?",
+        "options": [
+          "super call",
+          "upcast",
+          "static dispatch",
+          "virtual dispatch"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An upcast treats a derived object as a base/interface reference without changing the actual object."
+        ],
+        "explanation": "An upcast treats a derived object as a base/interface reference without changing the actual object. Example: Circle assigned to Shape reference still refers to Circle."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.034.v3.check",
+        "question": "Which cast normally widens reference type while preserving runtime identity?",
+        "options": [
+          "upcast",
+          "static dispatch",
+          "virtual dispatch",
+          "super call"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "An upcast treats a derived object as a base/interface reference without changing the actual object."
+        ],
+        "explanation": "An upcast treats a derived object as a base/interface reference without changing the actual object. Example: Circle assigned to Shape reference still refers to Circle."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating safe subtype reference assignment in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.035.v3",
+    "lesson_id": "kinetic.oop.extension.035.v3",
+    "planning_id": "expand.oop.035",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Runtime narrowing check",
+    "domain": "oop",
+    "description": "Downcasting narrows a reference type and may fail if actual object is incompatible.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Runtime narrowing check",
+      "Implement a small class or object collaboration demonstrating runtime narrowing check in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Runtime narrowing check",
+      "text": "Downcasting narrows a reference type and may fail if actual object is incompatible."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A Shape referring to Square cannot be safely cast to Circle.",
+      "explanation": "Downcasting narrows a reference type and may fail if actual object is incompatible."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.035.v3.practice",
+        "question": "Which cast can fail when runtime receiver is incompatible?",
+        "options": [
+          "downcast",
+          "covariant return",
+          "method hiding",
+          "subtype polymorphism"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Downcasting narrows a reference type and may fail if actual object is incompatible."
+        ],
+        "explanation": "Downcasting narrows a reference type and may fail if actual object is incompatible. Example: A Shape referring to Square cannot be safely cast to Circle."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.035.v3.check",
+        "question": "Which conversion narrows a base reference to a specific derived type?",
+        "options": [
+          "covariant return",
+          "method hiding",
+          "subtype polymorphism",
+          "downcast"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Downcasting narrows a reference type and may fail if actual object is incompatible."
+        ],
+        "explanation": "Downcasting narrows a reference type and may fail if actual object is incompatible. Example: A Shape referring to Square cannot be safely cast to Circle."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating runtime narrowing check in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.036.v3",
+    "lesson_id": "kinetic.oop.extension.036.v3",
+    "planning_id": "expand.oop.036",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Overridden return type compatibility",
+    "domain": "oop",
+    "description": "Some languages allow an override to return a more specific reference type than the base method.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Overridden return type compatibility",
+      "Implement a small class or object collaboration demonstrating overridden return type compatibility in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Overridden return type compatibility",
+      "text": "Some languages allow an override to return a more specific reference type than the base method."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Java base copy returns Shape, override returns Circle.",
+      "explanation": "Some languages allow an override to return a more specific reference type than the base method."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.036.v3.practice",
+        "question": "What is returning a narrower reference type in a valid override called?",
+        "options": [
+          "downcast",
+          "method hiding",
+          "subtype polymorphism",
+          "covariant return"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Some languages allow an override to return a more specific reference type than the base method."
+        ],
+        "explanation": "Some languages allow an override to return a more specific reference type than the base method. Example: Java base copy returns Shape, override returns Circle."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.036.v3.check",
+        "question": "Which override feature allows Circle result where Shape is declared?",
+        "options": [
+          "method hiding",
+          "subtype polymorphism",
+          "covariant return",
+          "downcast"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Some languages allow an override to return a more specific reference type than the base method."
+        ],
+        "explanation": "Some languages allow an override to return a more specific reference type than the base method. Example: Java base copy returns Shape, override returns Circle."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating overridden return type compatibility in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.037.v3",
+    "lesson_id": "kinetic.oop.extension.037.v3",
+    "planning_id": "expand.oop.037",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Static member hiding",
+    "domain": "oop",
+    "description": "In Java static methods are hidden rather than dynamically overridden; selection follows the reference's declared class.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Static member hiding",
+      "Implement a small class or object collaboration demonstrating static member hiding in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Static member hiding",
+      "text": "In Java static methods are hidden rather than dynamically overridden; selection follows the reference's declared class."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Base-typed reference calls Base's static utility despite derived object.",
+      "explanation": "In Java static methods are hidden rather than dynamically overridden; selection follows the reference's declared class."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.037.v3.practice",
+        "question": "What happens when a Java subclass declares a same-signature static method?",
+        "options": [
+          "covariant return",
+          "subtype polymorphism",
+          "method hiding",
+          "downcast"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "In Java static methods are hidden rather than dynamically overridden; selection follows the reference's declared class."
+        ],
+        "explanation": "In Java static methods are hidden rather than dynamically overridden; selection follows the reference's declared class. Example: Base-typed reference calls Base's static utility despite derived object."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.037.v3.check",
+        "question": "Which mechanism differs from virtual instance overriding?",
+        "options": [
+          "subtype polymorphism",
+          "method hiding",
+          "downcast",
+          "covariant return"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "In Java static methods are hidden rather than dynamically overridden; selection follows the reference's declared class."
+        ],
+        "explanation": "In Java static methods are hidden rather than dynamically overridden; selection follows the reference's declared class. Example: Base-typed reference calls Base's static utility despite derived object."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating static member hiding in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.038.v3",
+    "lesson_id": "kinetic.oop.extension.038.v3",
+    "planning_id": "expand.oop.038",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Shared interface collection",
+    "domain": "oop",
+    "description": "A collection typed to a common interface can hold objects of distinct implementing types and invoke their behavior.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Shared interface collection",
+      "Implement a small class or object collaboration demonstrating shared interface collection in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Shared interface collection",
+      "text": "A collection typed to a common interface can hold objects of distinct implementing types and invoke their behavior."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "List<Shape> holds circles and squares, each supplying area().",
+      "explanation": "A collection typed to a common interface can hold objects of distinct implementing types and invoke their behavior."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.038.v3.practice",
+        "question": "What allows heterogeneous implementations through a common interface?",
+        "options": [
+          "method hiding",
+          "subtype polymorphism",
+          "downcast",
+          "covariant return"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A collection typed to a common interface can hold objects of distinct implementing types and invoke their behavior."
+        ],
+        "explanation": "A collection typed to a common interface can hold objects of distinct implementing types and invoke their behavior. Example: List<Shape> holds circles and squares, each supplying area()."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.038.v3.check",
+        "question": "Which polymorphism uses substitutable derived implementations rather than signature overloading?",
+        "options": [
+          "subtype polymorphism",
+          "downcast",
+          "covariant return",
+          "method hiding"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A collection typed to a common interface can hold objects of distinct implementing types and invoke their behavior."
+        ],
+        "explanation": "A collection typed to a common interface can hold objects of distinct implementing types and invoke their behavior. Example: List<Shape> holds circles and squares, each supplying area()."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating shared interface collection in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.039.v3",
+    "lesson_id": "kinetic.oop.extension.039.v3",
+    "planning_id": "expand.oop.039",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Single responsibility principle",
+    "domain": "oop",
+    "description": "A module should have a cohesive reason to change, separating unrelated responsibilities.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Single responsibility principle",
+      "Implement a small class or object collaboration demonstrating single responsibility principle in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Single responsibility principle",
+      "text": "A module should have a cohesive reason to change, separating unrelated responsibilities."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Split invoice calculation from PDF formatting.",
+      "explanation": "A module should have a cohesive reason to change, separating unrelated responsibilities."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.039.v3.practice",
+        "question": "Which SOLID principle separates unrelated change reasons?",
+        "options": [
+          "SRP",
+          "OCP",
+          "LSP",
+          "ISP"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A module should have a cohesive reason to change, separating unrelated responsibilities."
+        ],
+        "explanation": "A module should have a cohesive reason to change, separating unrelated responsibilities. Example: Split invoice calculation from PDF formatting."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.039.v3.check",
+        "question": "Which principle is supported by moving persistence out of pricing logic?",
+        "options": [
+          "OCP",
+          "LSP",
+          "ISP",
+          "SRP"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A module should have a cohesive reason to change, separating unrelated responsibilities."
+        ],
+        "explanation": "A module should have a cohesive reason to change, separating unrelated responsibilities. Example: Split invoice calculation from PDF formatting."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating single responsibility principle in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.040.v3",
+    "lesson_id": "kinetic.oop.extension.040.v3",
+    "planning_id": "expand.oop.040",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Open closed principle",
+    "domain": "oop",
+    "description": "Design stable interfaces so new behavior can be added through extensions without routinely modifying existing core logic.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Open closed principle",
+      "Implement a small class or object collaboration demonstrating open closed principle in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Open closed principle",
+      "text": "Design stable interfaces so new behavior can be added through extensions without routinely modifying existing core logic."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Add new discount policy implementing an existing contract.",
+      "explanation": "Design stable interfaces so new behavior can be added through extensions without routinely modifying existing core logic."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.040.v3.practice",
+        "question": "Which SOLID principle favors extension of stable behavior?",
+        "options": [
+          "SRP",
+          "LSP",
+          "ISP",
+          "OCP"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Design stable interfaces so new behavior can be added through extensions without routinely modifying existing core logic."
+        ],
+        "explanation": "Design stable interfaces so new behavior can be added through extensions without routinely modifying existing core logic. Example: Add new discount policy implementing an existing contract."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.040.v3.check",
+        "question": "Which principle supports adding a new strategy without editing the central switch?",
+        "options": [
+          "LSP",
+          "ISP",
+          "OCP",
+          "SRP"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Design stable interfaces so new behavior can be added through extensions without routinely modifying existing core logic."
+        ],
+        "explanation": "Design stable interfaces so new behavior can be added through extensions without routinely modifying existing core logic. Example: Add new discount policy implementing an existing contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating open closed principle in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.041.v3",
+    "lesson_id": "kinetic.oop.extension.041.v3",
+    "planning_id": "expand.oop.041",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Liskov substitution principle",
+    "domain": "oop",
+    "description": "A subtype should honor its base contract, including compatible preconditions and promised outcomes.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Liskov substitution principle",
+      "Implement a small class or object collaboration demonstrating liskov substitution principle in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Liskov substitution principle",
+      "text": "A subtype should honor its base contract, including compatible preconditions and promised outcomes."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Read-only account cannot substitute a writable account that promises successful valid deposits.",
+      "explanation": "A subtype should honor its base contract, including compatible preconditions and promised outcomes."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.041.v3.practice",
+        "question": "Which principle requires behavioral substitutability?",
+        "options": [
+          "OCP",
+          "ISP",
+          "LSP",
+          "SRP"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A subtype should honor its base contract, including compatible preconditions and promised outcomes."
+        ],
+        "explanation": "A subtype should honor its base contract, including compatible preconditions and promised outcomes. Example: Read-only account cannot substitute a writable account that promises successful valid deposits."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.041.v3.check",
+        "question": "Which principle is violated when subclass breaks an inherited contract?",
+        "options": [
+          "ISP",
+          "LSP",
+          "SRP",
+          "OCP"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A subtype should honor its base contract, including compatible preconditions and promised outcomes."
+        ],
+        "explanation": "A subtype should honor its base contract, including compatible preconditions and promised outcomes. Example: Read-only account cannot substitute a writable account that promises successful valid deposits."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating liskov substitution principle in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.042.v3",
+    "lesson_id": "kinetic.oop.extension.042.v3",
+    "planning_id": "expand.oop.042",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Interface segregation principle",
+    "domain": "oop",
+    "description": "Clients should not be forced to depend on unrelated operations; prefer focused interfaces when appropriate.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Interface segregation principle",
+      "Implement a small class or object collaboration demonstrating interface segregation principle in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Interface segregation principle",
+      "text": "Clients should not be forced to depend on unrelated operations; prefer focused interfaces when appropriate."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Split print and scan interfaces for devices that only print.",
+      "explanation": "Clients should not be forced to depend on unrelated operations; prefer focused interfaces when appropriate."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.042.v3.practice",
+        "question": "Which principle favors small client-specific contracts?",
+        "options": [
+          "LSP",
+          "ISP",
+          "SRP",
+          "OCP"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Clients should not be forced to depend on unrelated operations; prefer focused interfaces when appropriate."
+        ],
+        "explanation": "Clients should not be forced to depend on unrelated operations; prefer focused interfaces when appropriate. Example: Split print and scan interfaces for devices that only print."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.042.v3.check",
+        "question": "Which principle is violated by forcing a read-only consumer to implement unrelated write methods?",
+        "options": [
+          "ISP",
+          "SRP",
+          "OCP",
+          "LSP"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Clients should not be forced to depend on unrelated operations; prefer focused interfaces when appropriate."
+        ],
+        "explanation": "Clients should not be forced to depend on unrelated operations; prefer focused interfaces when appropriate. Example: Split print and scan interfaces for devices that only print."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating interface segregation principle in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.043.v3",
+    "lesson_id": "kinetic.oop.extension.043.v3",
+    "planning_id": "expand.oop.043",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Dependency inversion principle",
+    "domain": "oop",
+    "description": "High-level policy should depend on suitable abstractions instead of concrete low-level details.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dependency inversion principle",
+      "Implement a small class or object collaboration demonstrating dependency inversion principle in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Dependency inversion principle",
+      "text": "High-level policy should depend on suitable abstractions instead of concrete low-level details."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Checkout depends on PaymentGateway contract rather than a particular provider.",
+      "explanation": "High-level policy should depend on suitable abstractions instead of concrete low-level details."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.043.v3.practice",
+        "question": "Which SOLID principle directs dependency toward abstraction?",
+        "options": [
+          "DIP",
+          "dependency injection",
+          "Strategy",
+          "Adapter"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "High-level policy should depend on suitable abstractions instead of concrete low-level details."
+        ],
+        "explanation": "High-level policy should depend on suitable abstractions instead of concrete low-level details. Example: Checkout depends on PaymentGateway contract rather than a particular provider."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.043.v3.check",
+        "question": "Which principle decouples business policy from a concrete storage adapter?",
+        "options": [
+          "dependency injection",
+          "Strategy",
+          "Adapter",
+          "DIP"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "High-level policy should depend on suitable abstractions instead of concrete low-level details."
+        ],
+        "explanation": "High-level policy should depend on suitable abstractions instead of concrete low-level details. Example: Checkout depends on PaymentGateway contract rather than a particular provider."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating dependency inversion principle in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.044.v3",
+    "lesson_id": "kinetic.oop.extension.044.v3",
+    "planning_id": "expand.oop.044",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Dependency injection",
+    "domain": "oop",
+    "description": "Provide dependencies from outside the object rather than constructing hidden concrete dependencies internally.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dependency injection",
+      "Implement a small class or object collaboration demonstrating dependency injection in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Dependency injection",
+      "text": "Provide dependencies from outside the object rather than constructing hidden concrete dependencies internally."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A service receives a repository in its constructor.",
+      "explanation": "Provide dependencies from outside the object rather than constructing hidden concrete dependencies internally."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.044.v3.practice",
+        "question": "Which technique passes collaborators to a service externally?",
+        "options": [
+          "DIP",
+          "Strategy",
+          "Adapter",
+          "dependency injection"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Provide dependencies from outside the object rather than constructing hidden concrete dependencies internally."
+        ],
+        "explanation": "Provide dependencies from outside the object rather than constructing hidden concrete dependencies internally. Example: A service receives a repository in its constructor."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.044.v3.check",
+        "question": "Which technique makes replacing a real repository with a fake straightforward?",
+        "options": [
+          "Strategy",
+          "Adapter",
+          "dependency injection",
+          "DIP"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Provide dependencies from outside the object rather than constructing hidden concrete dependencies internally."
+        ],
+        "explanation": "Provide dependencies from outside the object rather than constructing hidden concrete dependencies internally. Example: A service receives a repository in its constructor."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating dependency injection in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.045.v3",
+    "lesson_id": "kinetic.oop.extension.045.v3",
+    "planning_id": "expand.oop.045",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Strategy pattern",
+    "domain": "oop",
+    "description": "Encapsulate interchangeable algorithms behind a shared contract and select the appropriate one.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Strategy pattern",
+      "Implement a small class or object collaboration demonstrating strategy pattern in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Strategy pattern",
+      "text": "Encapsulate interchangeable algorithms behind a shared contract and select the appropriate one."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Shipping calculation receives road or air pricing strategy.",
+      "explanation": "Encapsulate interchangeable algorithms behind a shared contract and select the appropriate one."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.045.v3.practice",
+        "question": "Which pattern swaps a pricing algorithm at runtime?",
+        "options": [
+          "dependency injection",
+          "Adapter",
+          "Strategy",
+          "DIP"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Encapsulate interchangeable algorithms behind a shared contract and select the appropriate one."
+        ],
+        "explanation": "Encapsulate interchangeable algorithms behind a shared contract and select the appropriate one. Example: Shipping calculation receives road or air pricing strategy."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.045.v3.check",
+        "question": "Which pattern replaces conditional algorithm selection with interchangeable behavior objects?",
+        "options": [
+          "Adapter",
+          "Strategy",
+          "DIP",
+          "dependency injection"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Encapsulate interchangeable algorithms behind a shared contract and select the appropriate one."
+        ],
+        "explanation": "Encapsulate interchangeable algorithms behind a shared contract and select the appropriate one. Example: Shipping calculation receives road or air pricing strategy."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating strategy pattern in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.046.v3",
+    "lesson_id": "kinetic.oop.extension.046.v3",
+    "planning_id": "expand.oop.046",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Adapter pattern",
+    "domain": "oop",
+    "description": "Translate one interface into the contract expected by a client.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Adapter pattern",
+      "Implement a small class or object collaboration demonstrating adapter pattern in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Adapter pattern",
+      "text": "Translate one interface into the contract expected by a client."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Wrap a legacy payment API behind PaymentGateway.",
+      "explanation": "Translate one interface into the contract expected by a client."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.046.v3.practice",
+        "question": "Which pattern makes an incompatible interface usable by a client?",
+        "options": [
+          "Strategy",
+          "Adapter",
+          "DIP",
+          "dependency injection"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Translate one interface into the contract expected by a client."
+        ],
+        "explanation": "Translate one interface into the contract expected by a client. Example: Wrap a legacy payment API behind PaymentGateway."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.046.v3.check",
+        "question": "Which pattern translates legacy method signatures into a required interface?",
+        "options": [
+          "Adapter",
+          "DIP",
+          "dependency injection",
+          "Strategy"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Translate one interface into the contract expected by a client."
+        ],
+        "explanation": "Translate one interface into the contract expected by a client. Example: Wrap a legacy payment API behind PaymentGateway."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating adapter pattern in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.047.v3",
+    "lesson_id": "kinetic.oop.extension.047.v3",
+    "planning_id": "expand.oop.047",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Notify subscribers of change",
+    "domain": "oop",
+    "description": "Observer defines subscription-based notification of changes, with lifetime and delivery semantics requiring care.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Notify subscribers of change",
+      "Implement a small class or object collaboration demonstrating notify subscribers of change in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Notify subscribers of change",
+      "text": "Observer defines subscription-based notification of changes, with lifetime and delivery semantics requiring care."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A model notifies registered views after a state change.",
+      "explanation": "Observer defines subscription-based notification of changes, with lifetime and delivery semantics requiring care."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.047.v3.practice",
+        "question": "Which pattern notifies registered listeners of state changes?",
+        "options": [
+          "Observer",
+          "Decorator",
+          "Proxy",
+          "Facade"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Observer defines subscription-based notification of changes, with lifetime and delivery semantics requiring care."
+        ],
+        "explanation": "Observer defines subscription-based notification of changes, with lifetime and delivery semantics requiring care. Example: A model notifies registered views after a state change."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.047.v3.check",
+        "question": "Which pattern lets multiple subscribers react to a publisher?",
+        "options": [
+          "Decorator",
+          "Proxy",
+          "Facade",
+          "Observer"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "Observer defines subscription-based notification of changes, with lifetime and delivery semantics requiring care."
+        ],
+        "explanation": "Observer defines subscription-based notification of changes, with lifetime and delivery semantics requiring care. Example: A model notifies registered views after a state change."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating notify subscribers of change in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.048.v3",
+    "lesson_id": "kinetic.oop.extension.048.v3",
+    "planning_id": "expand.oop.048",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Wrap behavior without subclass explosion",
+    "domain": "oop",
+    "description": "A decorator wraps an object implementing a contract and adds behavior while preserving the interface.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Wrap behavior without subclass explosion",
+      "Implement a small class or object collaboration demonstrating wrap behavior without subclass explosion in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Wrap behavior without subclass explosion",
+      "text": "A decorator wraps an object implementing a contract and adds behavior while preserving the interface."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A logging stream wraps a base stream.",
+      "explanation": "A decorator wraps an object implementing a contract and adds behavior while preserving the interface."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.048.v3.practice",
+        "question": "Which pattern adds behavior through an interface-compatible wrapper?",
+        "options": [
+          "Observer",
+          "Proxy",
+          "Facade",
+          "Decorator"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A decorator wraps an object implementing a contract and adds behavior while preserving the interface."
+        ],
+        "explanation": "A decorator wraps an object implementing a contract and adds behavior while preserving the interface. Example: A logging stream wraps a base stream."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.048.v3.check",
+        "question": "Which pattern can stack compression and logging wrappers?",
+        "options": [
+          "Proxy",
+          "Facade",
+          "Decorator",
+          "Observer"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A decorator wraps an object implementing a contract and adds behavior while preserving the interface."
+        ],
+        "explanation": "A decorator wraps an object implementing a contract and adds behavior while preserving the interface. Example: A logging stream wraps a base stream."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating wrap behavior without subclass explosion in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.049.v3",
+    "lesson_id": "kinetic.oop.extension.049.v3",
+    "planning_id": "expand.oop.049",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Control access through a stand-in",
+    "domain": "oop",
+    "description": "A proxy presents the target's interface and mediates access, such as lazy initialization or authorization.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Control access through a stand-in",
+      "Implement a small class or object collaboration demonstrating control access through a stand-in in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Control access through a stand-in",
+      "text": "A proxy presents the target's interface and mediates access, such as lazy initialization or authorization."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "Image proxy defers loading until display is requested.",
+      "explanation": "A proxy presents the target's interface and mediates access, such as lazy initialization or authorization."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.049.v3.practice",
+        "question": "Which pattern stands in for a target and controls access?",
+        "options": [
+          "Decorator",
+          "Facade",
+          "Proxy",
+          "Observer"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A proxy presents the target's interface and mediates access, such as lazy initialization or authorization."
+        ],
+        "explanation": "A proxy presents the target's interface and mediates access, such as lazy initialization or authorization. Example: Image proxy defers loading until display is requested."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.049.v3.check",
+        "question": "Which pattern can delay creation of an expensive target until first use?",
+        "options": [
+          "Facade",
+          "Proxy",
+          "Observer",
+          "Decorator"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A proxy presents the target's interface and mediates access, such as lazy initialization or authorization."
+        ],
+        "explanation": "A proxy presents the target's interface and mediates access, such as lazy initialization or authorization. Example: Image proxy defers loading until display is requested."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating control access through a stand-in in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.extension.050.v3",
+    "lesson_id": "kinetic.oop.extension.050.v3",
+    "planning_id": "expand.oop.050",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Simplify a complex subsystem",
+    "domain": "oop",
+    "description": "A facade offers a simpler high-level interface to several subsystem components without necessarily hiding all lower-level access.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Simplify a complex subsystem",
+      "Implement a small class or object collaboration demonstrating simplify a complex subsystem in a supported language, test one edge case, and explain the design tradeoff."
+    ],
+    "concept_explanation": {
+      "title": "Simplify a complex subsystem",
+      "text": "A facade offers a simpler high-level interface to several subsystem components without necessarily hiding all lower-level access."
+    },
+    "worked_example": {
+      "title": "Trace the object design",
+      "problem": "A deployment facade coordinates build, test and publish services.",
+      "explanation": "A facade offers a simpler high-level interface to several subsystem components without necessarily hiding all lower-level access."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.extension.050.v3.practice",
+        "question": "Which pattern offers a unified simplified interface to a subsystem?",
+        "options": [
+          "Proxy",
+          "Facade",
+          "Observer",
+          "Decorator"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A facade offers a simpler high-level interface to several subsystem components without necessarily hiding all lower-level access."
+        ],
+        "explanation": "A facade offers a simpler high-level interface to several subsystem components without necessarily hiding all lower-level access. Example: A deployment facade coordinates build, test and publish services."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.extension.050.v3.check",
+        "question": "Which pattern reduces client knowledge of several cooperating components?",
+        "options": [
+          "Facade",
+          "Observer",
+          "Decorator",
+          "Proxy"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify the object's responsibility, access rule, or collaboration.",
+          "A facade offers a simpler high-level interface to several subsystem components without necessarily hiding all lower-level access."
+        ],
+        "explanation": "A facade offers a simpler high-level interface to several subsystem components without necessarily hiding all lower-level access. Example: A deployment facade coordinates build, test and publish services."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a small class or object collaboration demonstrating simplify a complex subsystem in a supported language, test one edge case, and explain the design tradeoff."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned OOP instruction",
+      "note": "Language-specific claims identified; no employer attribution."
+    },
+    "review_state": "unverified"
+  }
+]

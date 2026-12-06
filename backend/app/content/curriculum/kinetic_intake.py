@@ -84,6 +84,7 @@ DRAFT_FILES = (
     INTAKE / "kinetic_dbms_v3_closure.json",
     INTAKE / "kinetic_os_v3_closure.json",
     INTAKE / "kinetic_cn_v3_closure.json",
+    INTAKE / "kinetic_oop_v3_closure.json",
 )
 
 def load_kinetic_intake():
