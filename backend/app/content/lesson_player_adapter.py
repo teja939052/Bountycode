@@ -33,6 +33,9 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
     if not isinstance(concept, dict) or not isinstance(concept.get("text"), str) or not concept["text"].strip():
         raise ValueError("Lesson has no compatible teaching content")
     lesson_id = str(raw.get("lesson_id") or slug)
+    teaching_mode = raw.get("teaching_mode")
+    if teaching_mode is not None and teaching_mode not in {"concise_explanation", "worked_example", "interactive_lab"}:
+        raise ValueError("Unsupported authored teaching mode")
     steps = [{"step_id": lesson_id + ":concept", "step_number": 1,
               "step_type": "explain", "title": concept.get("title") or raw.get("title") or slug,
               "content": concept["text"], "formula": concept.get("key_formula")}]
@@ -67,6 +70,7 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
         "language": raw.get("language"), "description": raw.get("description"),
         "duration_min": raw.get("est_minutes", 10), "xp_reward": 0,
         "version": raw.get("version"), "skill_id": raw.get("skill_id") or raw.get("srs_concept_tag"),
+        "teaching_mode": teaching_mode,
         "learning_objectives": deepcopy(raw.get("learning_objectives", [])),
         "prerequisites": deepcopy(raw.get("prerequisites", [])),
         "steps": steps, "practice_questions": [], "srs_cards": [],
