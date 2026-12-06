@@ -124,7 +124,7 @@ jobs:
         run: npx vitest run src/services/api/releasedPractice.test.ts
 
       - name: Authored deterministic teaching regressions
-        run: npx vitest run src/components/learning/foundation-labs/linearSearch.test.ts src/components/learning/foundation-labs/bubbleSort.test.ts src/components/learning/foundation-labs/structureLabs.test.ts src/components/learning/foundation-labs/crossSubject.test.ts src/components/learning/foundation-labs/beginnerDecisions.test.ts src/components/learning/foundation-labs/beginnerLoops.test.ts src/components/learning/foundation-labs/beginnerCollections.test.ts src/components/learning/foundation-labs/ctReasoning.test.ts src/components/learning/foundation-labs/pseudocodeLabs.test.ts src/components/learning/foundation-labs/cMemoryLabs.test.ts src/components/learning/TeachingCaseLab.test.tsx
+        run: npx vitest run src/components/learning/foundation-labs/linearSearch.test.ts src/components/learning/foundation-labs/bubbleSort.test.ts src/components/learning/foundation-labs/structureLabs.test.ts src/components/learning/foundation-labs/crossSubject.test.ts src/components/learning/foundation-labs/beginnerDecisions.test.ts src/components/learning/foundation-labs/beginnerLoops.test.ts src/components/learning/foundation-labs/beginnerCollections.test.ts src/components/learning/foundation-labs/ctReasoning.test.ts src/components/learning/foundation-labs/pseudocodeLabs.test.ts src/components/learning/foundation-labs/cMemoryLabs.test.ts src/components/learning/TeachingCaseLab.test.tsx src/components/learning/foundation-labs/pythonObjectLabs.test.ts
 
       - name: Typecheck
         run: npm run typecheck
