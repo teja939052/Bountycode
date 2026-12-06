@@ -18,7 +18,7 @@ from app.services.question_release import digest
 from app.services import question_store, released_assessment as checks, released_practice
 from fastapi import HTTPException, FastAPI
 from httpx import ASGITransport, AsyncClient
-from app.routes import lessons as lesson_routes, repair as repair_routes
+from app.routes import lessons as lesson_routes, repair as repair_routes, questions as question_routes
 from app.services import lesson_service
 from app.content.curriculum.kinetic_intake import load_kinetic_intake
 from app.database import get_session
@@ -80,6 +80,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     app = FastAPI()
                     app.include_router(lesson_routes.router)
                     app.include_router(repair_routes.router)
+                    app.include_router(question_routes.router)
                     identity = {"id": str(user.id)}
                     async def owned_user():
                         return identity
@@ -188,6 +189,31 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert (await client.get(endpoint)).json()["mastery"] is None
                         identity["id"] = str(user.id)
                         assert (await client.get("/api/v1/repair/missions")).json()["missions"][0]["status"] == "open"
+                        followup_path = "/api/v1/repair/missions/" + mission_id + "/follow-up"
+                        followup = await client.post(followup_path)
+                        assert followup.status_code == 200, followup.text
+                        check = followup.json()
+                        assert check["repair_mission_id"] == mission_id
+                        assert check["repair_resolution_verified"] is False
+                        assert check["question"]["id"] not in {first["question"]["id"], second["question"]["id"]}
+                        assert (await client.post(followup_path)).json()["session_id"] == check["session_id"]
+                        check_path = "/api/v1/questions/assessment/" + check["session_id"]
+                        identity["id"] = str(other.id)
+                        assert (await client.post(followup_path)).status_code == 404
+                        assert (await client.get(check_path)).status_code == 404
+                        identity["id"] = str(user.id)
+                        assert (await client.get(check_path)).json()["repair_mission_id"] == mission_id
+                        payload = {"operation_id": str(uuid4()), "option_id": "0", "version": "v1"}
+                        answered = await client.post(check_path + "/answer", json=payload)
+                        assert answered.status_code == 200, answered.text
+                        assert answered.json()["result"]["correct"] is True
+                        assert answered.json()["repair_resolution_verified"] is False
+                        assert (await client.post(check_path + "/answer", json=payload)).json() == answered.json()
+                        assert (await client.get("/api/v1/repair/missions")).json()["missions"][0]["status"] == "open"
+                        assert (await client.post(followup_path)).status_code == 409
+                        for model in (LearningAttempt, LearningEvidence, BKTObservation):
+                            assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 3
+
                     await db.commit()
                 await conn.execute(text("DROP SCHEMA "+schema+" CASCADE"))
     finally:
