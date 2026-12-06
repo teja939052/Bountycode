@@ -220,9 +220,9 @@
         },
         {
           "label": "No pair",
-          "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==6:found=1;break\n    if s<6:l+=1\n    else:r-=1\nprint(found)\n",
+          "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==10:found=1;break\n    if s<10:l+=1\n    else:r-=1\nprint(found)\n",
           "illustrative_output": "0\n",
-          "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+          "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. No distinct-index pair sums to 10."
         }
       ],
       "language_lenses": {
@@ -241,9 +241,9 @@
             },
             {
               "label": "No pair",
-              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,4,7},n=4;int l=0,r=n-1,found=0;while(l<r){long long s=(long long)a[l]+a[r];if(s==6){found=1;break;}if(s<6)l++;else r--;}printf(\"%lld\\n\",(long long)(found));return 0;}\n",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,4,7},n=4;int l=0,r=n-1,found=0;while(l<r){long long s=(long long)a[l]+a[r];if(s==10){found=1;break;}if(s<10)l++;else r--;}printf(\"%lld\\n\",(long long)(found));return 0;}\n",
               "illustrative_output": "0\n",
-              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. No distinct-index pair sums to 10."
             }
           ]
         },
@@ -262,9 +262,9 @@
             },
             {
               "label": "No pair",
-              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,2,4,7};int n=static_cast<int>(a.size());int l=0,r=n-1,found=0;while(l<r){long long s=static_cast<long long>(a[l])+a[r];if(s==6){found=1;break;}if(s<6)++l;else --r;}std::cout<<(found)<<\"\\n\";}\n",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,2,4,7};int n=static_cast<int>(a.size());int l=0,r=n-1,found=0;while(l<r){long long s=static_cast<long long>(a[l])+a[r];if(s==10){found=1;break;}if(s<10)++l;else --r;}std::cout<<(found)<<\"\\n\";}\n",
               "illustrative_output": "0\n",
-              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. No distinct-index pair sums to 10."
             }
           ]
         },
@@ -283,9 +283,9 @@
             },
             {
               "label": "No pair",
-              "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==6:found=1;break\n    if s<6:l+=1\n    else:r-=1\nprint(found)\n",
+              "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==10:found=1;break\n    if s<10:l+=1\n    else:r-=1\nprint(found)\n",
               "illustrative_output": "0\n",
-              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. No distinct-index pair sums to 10."
             }
           ]
         },
@@ -304,9 +304,9 @@
             },
             {
               "label": "No pair",
-              "code": "public class Main{public static void main(String[] args){int[] a={1,2,4,7};int n=a.length;int l=0,r=n-1,found=0;while(l<r){long s=(long)a[l]+a[r];if(s==6){found=1;break;}if(s<6)l++;else r--;}System.out.println(found);}}\n",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,2,4,7};int n=a.length;int l=0,r=n-1,found=0;while(l<r){long s=(long)a[l]+a[r];if(s==10){found=1;break;}if(s<10)l++;else r--;}System.out.println(found);}}\n",
               "illustrative_output": "0\n",
-              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. No distinct-index pair sums to 10."
             }
           ]
         }
@@ -327,7 +327,7 @@
           "The right endpoint is the largest remaining value.",
           "A smaller partner cannot improve an already too-small sum."
         ],
-        "explanation": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+        "explanation": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. No distinct-index pair sums to 10."
       }
     ],
     "assessment": [
