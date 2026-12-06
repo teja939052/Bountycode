@@ -66,7 +66,20 @@ def test_draft_curriculum_identity_and_release_boundary():
         pid = unit["planning_id"]
         assert pid not in expected
         expected[pid] = {"topic": unit["title"], "domain": "dsa"}
+    pattern_units = [u for group in expansion["patterns"] for u in group["units"]]
+    assert len({u["planning_id"] for u in pattern_units}) == len(pattern_units)
+    for unit in pattern_units:
+        if unit["status"] == "DRAFT_AUTHORED":
+            assert unit["planning_id"] not in expected
+            expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "dsa"}
     lessons = load_kinetic_intake()
+    authored_patterns = [u for u in pattern_units if u["status"] == "DRAFT_AUTHORED"]
+    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"]
+    for unit in authored_patterns:
+        row = lessons[unit["draft_lesson_id"]]
+        assert row["planning_id"] == unit["planning_id"]
+        assert row["title"] == unit["title"]
+        assert row["teaching_mode"] == unit["teaching_mode"]
     assert len(lessons) >= 649
     assert len(language_units["c"]) == 100
     assert len(language_units["cpp"]) == 120
