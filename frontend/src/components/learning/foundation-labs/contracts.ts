@@ -4,7 +4,7 @@ export const LANGUAGE_LABELS: Record<Language,string>={c:"C",cpp:"C++",python:"P
 export function selectLanguage(value:string):Language {return LANGUAGES.includes(value as Language)?value as Language:"python";}
 export type Control = {key:string;label:string;min:number;max:number;step?:number;initial:number};
 export type Frame = {title:string; narration:string; cells:{label:string;value:string;active?:boolean;status?:"idle"|"active"|"checked"|"match"}[]; output?:string};
-export type Demo = {id:string;title:string;purpose:string;controls:Control[];trace:(values:Record<string,number>)=>Frame[];code:(values:Record<string,number>,language:Language)=>string;shortcut:string;trap:string};
+export type Demo = {id:string;title:string;purpose:string;controls:Control[];trace:(values:Record<string,number>)=>Frame[];code?:(values:Record<string,number>,language:Language)=>string;shortcut:string;trap:string};
 export function initialValues(demo:Demo){return Object.fromEntries(demo.controls.map(c=>[c.key,c.initial]));}
 export function updateControl(demo:Demo, values:Record<string,number>,key:string,input:number){
  const c=demo.controls.find(x=>x.key===key);if(!c||!Number.isFinite(input))return values;
