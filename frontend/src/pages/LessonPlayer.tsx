@@ -1,3 +1,4 @@
+import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, Link, useSearchParams } from "react-router-dom";
@@ -636,7 +637,7 @@ export default function LessonPlayer() {
           })}
         </div>
 
-        {assessmentResult?.passed && <div className="mt-5 rounded-xl border p-4"><p className="text-sm">Knowledge check passed. This is not an independent assessment or mastery award.</p><div className="mt-3 flex flex-wrap gap-3">{lesson.skill_id && <Link className="rounded border border-[#20263d] bg-[#ffc83d] px-4 py-2 text-[#20263d]" to={`/prepare/assessment/${encodeURIComponent(lesson.skill_id)}`}>Prove understanding independently</Link>}<Link className="rounded-lg border px-4 py-2" to="/prepare?area=today">Return to preparation</Link></div></div>}
+        {assessmentResult?.passed && <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug}/>}
         {assessmentResult && !assessmentResult.passed && (
           <div className="flex flex-col gap-2">
             <button
