@@ -1948,5 +1948,1655 @@
       "source": "original authored beginner curriculum"
     },
     "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.13.v1",
+    "slug": "kinetic.beginner.state.13.v1",
+    "planning_id": "expand.foundation.state.13",
+    "version": "1.0.0",
+    "skill_id": "coding.types",
+    "srs_concept_tag": "coding.types",
+    "title": "Overflow and range",
+    "domain": "shared_programming",
+    "description": "A fixed-width integer has a finite range.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Overflow and range",
+      "Choose a representation for summing a million large positive integers."
+    ],
+    "concept_explanation": {
+      "title": "Overflow and range",
+      "text": "A fixed-width integer has a finite range. Before adding, multiplying or converting, ask whether the mathematical result fits. C and C++ signed overflow is undefined behavior, Java int arithmetic wraps, and Python integers grow subject to available memory. These are different contracts, not interchangeable rules."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "An unsigned 8-bit integer can store 0 through 255. Converting integer 256 to an 8-bit unsigned type in C produces 0.",
+      "explanation": "There are 256 possible patterns; unsigned conversion is modulo 256."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.13.v1.practice",
+        "question": "Largest unsigned 8-bit value?",
+        "options": [
+          "256",
+          "127",
+          "255",
+          "128"
+        ],
+        "correct_index": 2,
+        "explanation": "There are 256 possible patterns; unsigned conversion is modulo 256.",
+        "hints": [
+          "Count from zero, including zero as a value.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.13.v1.check",
+        "question": "Which language's ordinary integer type supports arbitrary precision subject to memory?",
+        "options": [
+          "C int",
+          "Python int",
+          "C++ int",
+          "Java int"
+        ],
+        "correct_index": 1,
+        "explanation": "Python int is not fixed to a machine word.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Choose a representation for summing a million large positive integers."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.14.v1",
+    "slug": "kinetic.beginner.state.14.v1",
+    "planning_id": "expand.foundation.state.14",
+    "version": "1.0.0",
+    "skill_id": "coding.types",
+    "srs_concept_tag": "coding.types",
+    "title": "Floating-point approximation",
+    "domain": "shared_programming",
+    "description": "Binary floating point represents values using a finite number of binary digits.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Floating-point approximation",
+      "Design a tolerance test for measured temperatures."
+    ],
+    "concept_explanation": {
+      "title": "Floating-point approximation",
+      "text": "Binary floating point represents values using a finite number of binary digits. Decimal fractions such as 0.1 cannot be represented exactly in ordinary binary floating point. Arithmetic may accumulate small errors. Use an appropriate tolerance for approximate measurements or exact decimal/integer representations when required."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "In Python using ordinary binary floats, 0.1 + 0.2 evaluates to 0.30000000000000004 on common implementations.",
+      "explanation": "The tiny difference reflects representation and rounding, not a failure of addition."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.14.v1.practice",
+        "question": "Which approach is suitable for comparing approximate measurements?",
+        "options": [
+          "Use a justified tolerance",
+          "Convert everything to integers",
+          "Ignore every difference",
+          "Always compare printed strings"
+        ],
+        "correct_index": 0,
+        "explanation": "The tiny difference reflects representation and rounding, not a failure of addition.",
+        "hints": [
+          "Ask how much deviation the application permits.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.14.v1.check",
+        "question": "Which representation can store prices in whole paise exactly within its integer range?",
+        "options": [
+          "A Boolean",
+          "An array index",
+          "Integer minor units",
+          "An arbitrary binary float always"
+        ],
+        "correct_index": 2,
+        "explanation": "Store the smallest currency unit as an integer.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Design a tolerance test for measured temperatures."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.01.v1",
+    "slug": "kinetic.beginner.expressions.01.v1",
+    "planning_id": "expand.foundation.expressions.01",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Arithmetic operators",
+    "domain": "shared_programming",
+    "description": "Arithmetic transforms numeric inputs into new values.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Arithmetic operators",
+      "Express a two-item bill including quantities and a fixed delivery charge."
+    ],
+    "concept_explanation": {
+      "title": "Arithmetic operators",
+      "text": "Arithmetic transforms numeric inputs into new values. Addition combines, subtraction computes a difference, multiplication scales, and division compares quantities. Operand types and language rules affect division; remainder answers a different question from quotient."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A shop has 12 boxes of 6 items and sells 5 items. Remaining stock = 12×6−5 = 67.",
+      "explanation": "Multiplication obtains total stock before subtraction removes sold items."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.01.v1.practice",
+        "question": "Three packets with eight items each contain how many?",
+        "options": [
+          "5",
+          "38",
+          "11",
+          "24"
+        ],
+        "correct_index": 3,
+        "explanation": "Multiplication obtains total stock before subtraction removes sold items.",
+        "hints": [
+          "Each packet contributes the same quantity.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.01.v1.check",
+        "question": "After selling seven of those 24 items, what remains?",
+        "options": [
+          "7",
+          "31",
+          "17",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "Subtract the sold quantity from the stock.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Express a two-item bill including quantities and a fixed delivery charge."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.03.v1",
+    "slug": "kinetic.beginner.expressions.03.v1",
+    "planning_id": "expand.foundation.expressions.03",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Parentheses",
+    "domain": "shared_programming",
+    "description": "Parentheses mark a subexpression as a unit.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Parentheses",
+      "Explain how to use parentheses for the average of three scores."
+    ],
+    "concept_explanation": {
+      "title": "Parentheses",
+      "text": "Parentheses mark a subexpression as a unit. They communicate the intended grouping and can change the result. Use them to express the actual problem structure instead of relying on memorized precedence."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "An average of 10 and 20 is (10+20)/2 = 15. Without parentheses, 10+20/2 evaluates to 20.",
+      "explanation": "The total must be calculated before division to obtain the average."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.03.v1.practice",
+        "question": "Which expression computes the average of a and b?",
+        "options": [
+          "a*b/2",
+          "a+b/2",
+          "(a+b)/2",
+          "a/(b+2)"
+        ],
+        "correct_index": 2,
+        "explanation": "The total must be calculated before division to obtain the average.",
+        "hints": [
+          "Both numbers must be included in the numerator.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.03.v1.check",
+        "question": "Evaluate 3*(2+4) using integer arithmetic.",
+        "options": [
+          "10",
+          "18",
+          "14",
+          "24"
+        ],
+        "correct_index": 1,
+        "explanation": "Evaluate the grouped sum before multiplication.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain how to use parentheses for the average of three scores."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.04.v1",
+    "slug": "kinetic.beginner.expressions.04.v1",
+    "planning_id": "expand.foundation.expressions.04",
+    "version": "1.0.0",
+    "skill_id": "coding.comparisons",
+    "srs_concept_tag": "coding.comparisons",
+    "title": "Comparison operators",
+    "domain": "shared_programming",
+    "description": "Comparison operators answer questions about equality or ordering.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Comparison operators",
+      "Write comparisons for a valid score from 0 through 100."
+    ],
+    "concept_explanation": {
+      "title": "Comparison operators",
+      "text": "Comparison operators answer questions about equality or ordering. They produce a truth value in the language's representation. The distinction between strict and inclusive comparisons matters at boundaries."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "For score=75, score>75 is false and score>=75 is true.",
+      "explanation": "The inclusive comparison accepts the threshold itself."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.04.v1.practice",
+        "question": "Which accepts an age of exactly 18?",
+        "options": [
+          "age > 18",
+          "age >= 18",
+          "age < 18",
+          "age != 18"
+        ],
+        "correct_index": 1,
+        "explanation": "The inclusive comparison accepts the threshold itself.",
+        "hints": [
+          "The condition must include equality.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.04.v1.check",
+        "question": "For x=3, what is x != 3?",
+        "options": [
+          "False",
+          "3",
+          "Undefined",
+          "True"
+        ],
+        "correct_index": 0,
+        "explanation": "Not equal is false when values are equal.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write comparisons for a valid score from 0 through 100."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.05.v1",
+    "slug": "kinetic.beginner.expressions.05.v1",
+    "planning_id": "expand.foundation.expressions.05",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Equality versus assignment",
+    "domain": "shared_programming",
+    "description": "Assignment changes state; equality comparison tests state.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Equality versus assignment",
+      "Find and explain the mistaken assignment in a C condition."
+    ],
+    "concept_explanation": {
+      "title": "Equality versus assignment",
+      "text": "Assignment changes state; equality comparison tests state. In C, C++ and Java, = assigns and == compares primitive values. Python also uses == for equality; ordinary assignment statements cannot replace a comparison in an if expression. Object equality has language-specific semantics."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "x = 5 assigns 5. The expression x == 5 tests whether x equals 5.",
+      "explanation": "A test should not accidentally overwrite the value it is supposed to inspect."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.05.v1.practice",
+        "question": "Which expression tests primitive integer equality in all four languages?",
+        "options": [
+          "x == 5",
+          "x += 5",
+          "x != 5",
+          "x = 5"
+        ],
+        "correct_index": 0,
+        "explanation": "A test should not accidentally overwrite the value it is supposed to inspect.",
+        "hints": [
+          "Look for the comparison operator, not the assignment operator.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.05.v1.check",
+        "question": "In C, what does if (x = 5) do for int x?",
+        "options": [
+          "Never executes",
+          "Sets x to 0",
+          "Compares x with 5",
+          "Assigns 5 and takes the true branch"
+        ],
+        "correct_index": 3,
+        "explanation": "The assignment expression has a nonzero value.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Find and explain the mistaken assignment in a C condition."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.06.v1",
+    "slug": "kinetic.beginner.expressions.06.v1",
+    "planning_id": "expand.foundation.expressions.06",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Boolean NOT",
+    "domain": "shared_programming",
+    "description": "Logical negation reverses a truth value.",
+    "difficulty": "beginner",
+    "est_minutes": 5,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "concise_explanation",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boolean NOT",
+      "Express permission as not being blocked, assuming that is the only rule."
+    ],
+    "concept_explanation": {
+      "title": "Boolean NOT",
+      "text": "Logical negation reverses a truth value. C, C++ and Java use ! for logical NOT; Python uses not. Negation is not numerical subtraction or bitwise complement."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "If isBlocked is true, not isBlocked is false.",
+      "explanation": "The operation reverses the Boolean decision."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.06.v1.practice",
+        "question": "What is NOT false?",
+        "options": [
+          "Undefined",
+          "Zero and one",
+          "False",
+          "True"
+        ],
+        "correct_index": 3,
+        "explanation": "The operation reverses the Boolean decision.",
+        "hints": [
+          "Negation reverses the original truth value.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.06.v1.check",
+        "question": "For x=7, what is NOT(x>10)?",
+        "options": [
+          "10",
+          "False",
+          "True",
+          "7"
+        ],
+        "correct_index": 2,
+        "explanation": "Evaluate the comparison first, then reverse it.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Express permission as not being blocked, assuming that is the only rule."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.07.v1",
+    "slug": "kinetic.beginner.expressions.07.v1",
+    "planning_id": "expand.foundation.expressions.07",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "AND and OR",
+    "domain": "shared_programming",
+    "description": "AND combines requirements that must all hold; OR accepts at least one alternative.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "AND and OR",
+      "Compare eligibility rules that require both a pass and attendance versus either one."
+    ],
+    "concept_explanation": {
+      "title": "AND and OR",
+      "text": "AND combines requirements that must all hold; OR accepts at least one alternative. Before coding, say the rule in plain language. The distinction changes which users, rows or cases pass a condition."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A student gets a discount if they are a member OR have a valid coupon. A nonmember with a coupon qualifies.",
+      "explanation": "OR requires at least one true condition, unlike AND."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.07.v1.practice",
+        "question": "What is true AND false?",
+        "options": [
+          "Undefined",
+          "True",
+          "False",
+          "Both"
+        ],
+        "correct_index": 2,
+        "explanation": "OR requires at least one true condition, unlike AND.",
+        "hints": [
+          "Both requirements must hold.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.07.v1.check",
+        "question": "A user is neither a member nor has a coupon. Is member OR coupon true?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if age is 18",
+          "Always unknown"
+        ],
+        "correct_index": 1,
+        "explanation": "Neither alternative holds.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare eligibility rules that require both a pass and attendance versus either one."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.09.v1",
+    "slug": "kinetic.beginner.expressions.09.v1",
+    "planning_id": "expand.foundation.expressions.09",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Short-circuit evaluation",
+    "domain": "shared_programming",
+    "description": "Short-circuit evaluation skips an operand when the left operand already determines the result.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Short-circuit evaluation",
+      "Explain how short-circuit evaluation can guard an index access."
+    ],
+    "concept_explanation": {
+      "title": "Short-circuit evaluation",
+      "text": "Short-circuit evaluation skips an operand when the left operand already determines the result. In C, C++, Java primitive logical expressions and Python, AND skips the right operand if the left is false; OR skips it if the left is true. Do not put required side effects in a potentially skipped operand."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "In Python, n != 0 and 10/n > 2, with n=0.",
+      "explanation": "The left operand is false, so division is not evaluated and no ZeroDivisionError occurs."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.09.v1.practice",
+        "question": "For false AND expensiveCheck(), is expensiveCheck evaluated under short-circuit semantics?",
+        "options": [
+          "Yes",
+          "No",
+          "Twice",
+          "Only when compiled"
+        ],
+        "correct_index": 1,
+        "explanation": "The left operand is false, so division is not evaluated and no ZeroDivisionError occurs.",
+        "hints": [
+          "The left side already determines the result.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.09.v1.check",
+        "question": "Which ordering guards division by zero in Python?",
+        "options": [
+          "n!=0 and 10/n>2",
+          "n==0 and 10/n>2",
+          "10/n>2 or n!=0",
+          "10/n>2 and n!=0"
+        ],
+        "correct_index": 0,
+        "explanation": "Test the safe prerequisite before evaluating division.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain how short-circuit evaluation can guard an index access."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.10.v1",
+    "slug": "kinetic.beginner.expressions.10.v1",
+    "planning_id": "expand.foundation.expressions.10",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Compound assignment",
+    "domain": "shared_programming",
+    "description": "Compound assignment combines an operation with an update to its target.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compound assignment",
+      "Use compound assignment for a running total."
+    ],
+    "concept_explanation": {
+      "title": "Compound assignment",
+      "text": "Compound assignment combines an operation with an update to its target. For a simple numeric variable and compatible types, x += 3 means add three to the current value and assign the result. The exact conversion and aliasing behavior may differ by language and type."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "x=10; x+=4; x*=2",
+      "explanation": "The value becomes 14, then 28."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.10.v1.practice",
+        "question": "What is x after x+=4?",
+        "options": [
+          "10",
+          "14",
+          "40",
+          "4"
+        ],
+        "correct_index": 1,
+        "explanation": "The value becomes 14, then 28.",
+        "hints": [
+          "Read the old value before adding.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.10.v1.check",
+        "question": "Starting with 20, what is the value after x-=6; x+=2?",
+        "options": [
+          "28",
+          "24",
+          "12",
+          "16"
+        ],
+        "correct_index": 3,
+        "explanation": "Apply the updates in order.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Use compound assignment for a running total."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.11.v1",
+    "slug": "kinetic.beginner.expressions.11.v1",
+    "planning_id": "expand.foundation.expressions.11",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Increment and decrement language differences",
+    "domain": "shared_programming",
+    "description": "C, C++ and Java support increment and decrement operators.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Increment and decrement language differences",
+      "Rewrite an increment embedded in a larger expression as two clear statements."
+    ],
+    "concept_explanation": {
+      "title": "Increment and decrement language differences",
+      "text": "C, C++ and Java support increment and decrement operators. In a separate expression such as y=x++ with x initially 3, y receives the old value and x increases. Prefix ++x increments first. Python has no increment/decrement operator; x += 1 is the usual update. Avoid multiple modifications of the same variable in one expression, especially in C and C++."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "In Java, int x=3; int y=x++;",
+      "explanation": "After the statement, y=3 and x=4."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.11.v1.practice",
+        "question": "What is y after int x=3; int y=++x; in Java?",
+        "options": [
+          "2",
+          "Undefined",
+          "3",
+          "4"
+        ],
+        "correct_index": 3,
+        "explanation": "After the statement, y=3 and x=4.",
+        "hints": [
+          "Prefix increments before obtaining the value.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.11.v1.check",
+        "question": "Which is the usual Python increment statement?",
+        "options": [
+          "x =+ 1",
+          "x++",
+          "++x",
+          "x += 1"
+        ],
+        "correct_index": 3,
+        "explanation": "Use addition followed by assignment.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Rewrite an increment embedded in a larger expression as two clear statements."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.12.v1",
+    "slug": "kinetic.beginner.expressions.12.v1",
+    "planning_id": "expand.foundation.expressions.12",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Expression debugging",
+    "domain": "shared_programming",
+    "description": "Expression debugging begins with a concrete failing input and the intended calculation.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Expression debugging",
+      "Debug an incorrect percentage formula using an input with an obvious expected result."
+    ],
+    "concept_explanation": {
+      "title": "Expression debugging",
+      "text": "Expression debugging begins with a concrete failing input and the intended calculation. Separate subexpressions, inspect types, and compare intermediate values. A syntactically valid expression can still encode the wrong formula."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A program calculates average as a+b/2 with a=4,b=8. It prints 8, but the expected average is 6.",
+      "explanation": "The grouping is wrong; (a+b)/2 produces 6 for these inputs."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.12.v1.practice",
+        "question": "Which correction fixes the average formula?",
+        "options": [
+          "a-b/2",
+          "a+b*2",
+          "(a+b)/2",
+          "a/2+b"
+        ],
+        "correct_index": 2,
+        "explanation": "The grouping is wrong; (a+b)/2 produces 6 for these inputs.",
+        "hints": [
+          "Compute the full sum first.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.12.v1.check",
+        "question": "Which is a useful next test after correcting the expression?",
+        "options": [
+          "Only test a=b=0 forever",
+          "Test unequal values and verify expected output",
+          "Delete all assertions",
+          "Check the editor font"
+        ],
+        "correct_index": 1,
+        "explanation": "Choose inputs that distinguish the original formula from the corrected one.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Debug an incorrect percentage formula using an input with an obvious expected result."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.01.v1",
+    "slug": "kinetic.beginner.input-output.01.v1",
+    "planning_id": "expand.foundation.input-output.01",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Read one value",
+    "domain": "shared_programming",
+    "description": "Input lets one program solve many cases.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read one value",
+      "Read a quantity and calculate triple its value."
+    ],
+    "concept_explanation": {
+      "title": "Read one value",
+      "text": "Input lets one program solve many cases. Read an input value according to the problem's contract, convert it if necessary, and use it in the computation. In Python, input() returns text; int(input()) parses an integer from a line."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "n=int(input()); print(n*2). Input: 7.",
+      "explanation": "The input is parsed as integer 7, then doubled to 14."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.01.v1.practice",
+        "question": "What is printed for input 4?",
+        "options": [
+          "4",
+          "44",
+          "8",
+          "2"
+        ],
+        "correct_index": 2,
+        "explanation": "The input is parsed as integer 7, then doubled to 14.",
+        "hints": [
+          "Convert the supplied text into a number before multiplying.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.01.v1.check",
+        "question": "What does Python input() return before parsing?",
+        "options": [
+          "A string",
+          "A Boolean",
+          "A list",
+          "An integer always"
+        ],
+        "correct_index": 0,
+        "explanation": "Reading a line produces text.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Read a quantity and calculate triple its value."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.02.v1",
+    "slug": "kinetic.beginner.input-output.02.v1",
+    "planning_id": "expand.foundation.input-output.02",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Read multiple values",
+    "domain": "shared_programming",
+    "description": "Many placement tasks supply several values in one line.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read multiple values",
+      "Read length and width and print the rectangle area."
+    ],
+    "concept_explanation": {
+      "title": "Read multiple values",
+      "text": "Many placement tasks supply several values in one line. Follow their stated order and parse each token into the correct type. In Python, a,b=map(int,input().split()) expects exactly two whitespace-separated integers."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Input: 12 5. Program reads a,b and prints a-b.",
+      "explanation": "a=12 and b=5, so output is 7. Reversing the input order changes subtraction."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.02.v1.practice",
+        "question": "What prints for input 20 8?",
+        "options": [
+          "12",
+          "-12",
+          "208",
+          "28"
+        ],
+        "correct_index": 0,
+        "explanation": "a=12 and b=5, so output is 7. Reversing the input order changes subtraction.",
+        "hints": [
+          "Subtract the second value from the first.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.02.v1.check",
+        "question": "What happens if only one integer is supplied to the two-variable unpacking statement?",
+        "options": [
+          "ValueError",
+          "Both receive the same input",
+          "Second becomes zero",
+          "Second becomes None"
+        ],
+        "correct_index": 0,
+        "explanation": "Unpacking requires exactly the specified number of items.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Read length and width and print the rectangle area."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.03.v1",
+    "slug": "kinetic.beginner.input-output.03.v1",
+    "planning_id": "expand.foundation.input-output.03",
+    "version": "1.0.0",
+    "skill_id": "coding.types",
+    "srs_concept_tag": "coding.types",
+    "title": "Parse a numeric string",
+    "domain": "shared_programming",
+    "description": "Input text and numeric values are not the same.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Parse a numeric string",
+      "Explain why a postal code might need to remain text despite containing digits."
+    ],
+    "concept_explanation": {
+      "title": "Parse a numeric string",
+      "text": "Input text and numeric values are not the same. Parsing interprets text according to a numeric syntax. An invalid representation may cause a reported error. Do not assume adding text performs arithmetic."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: a=\"12\"; b=\"3\"; a+b yields \"123\", while int(a)+int(b) yields 15.",
+      "explanation": "Concatenation joins text; conversion lets addition operate on integers."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.03.v1.practice",
+        "question": "What is int(\"08\") in Python?",
+        "options": [
+          "\"08\"",
+          "An error",
+          "8",
+          "80"
+        ],
+        "correct_index": 2,
+        "explanation": "Concatenation joins text; conversion lets addition operate on integers.",
+        "hints": [
+          "The ordinary base-10 parser accepts leading zeroes.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.03.v1.check",
+        "question": "What happens when int(\"abc\") executes in Python?",
+        "options": [
+          "Returns None",
+          "Returns zero",
+          "Returns 3",
+          "Raises ValueError"
+        ],
+        "correct_index": 3,
+        "explanation": "The text cannot be parsed as a base-10 integer.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain why a postal code might need to remain text despite containing digits."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.04.v1",
+    "slug": "kinetic.beginner.input-output.04.v1",
+    "planning_id": "expand.foundation.input-output.04",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Read a line",
+    "domain": "shared_programming",
+    "description": "A line-reading operation keeps spaces inside a line, unlike token extraction.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read a line",
+      "Design input handling for a person's full name followed by a score."
+    ],
+    "concept_explanation": {
+      "title": "Read a line",
+      "text": "A line-reading operation keeps spaces inside a line, unlike token extraction. Python input() removes the terminating newline but preserves other spaces. In C++ getline can read spaces; mixing it with formatted extraction requires handling the remaining newline."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: name=input(); print(name). Input line: Ada Lovelace.",
+      "explanation": "The entire name is read and printed, including the internal space."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.04.v1.practice",
+        "question": "Which is retained by Python input() in this example?",
+        "options": [
+          "The newline at the end",
+          "Only Ada",
+          "Only Lovelace",
+          "The full name"
+        ],
+        "correct_index": 3,
+        "explanation": "The entire name is read and printed, including the internal space.",
+        "hints": [
+          "Read the line rather than a single word.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.04.v1.check",
+        "question": "Why can getline immediately after cin >> n read an empty line?",
+        "options": [
+          "getline cannot read spaces",
+          "A pending newline may remain",
+          "n becomes zero",
+          "C++ strings cannot be empty"
+        ],
+        "correct_index": 1,
+        "explanation": "The earlier extraction may leave the delimiter.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Design input handling for a person's full name followed by a score."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.05.v1",
+    "slug": "kinetic.beginner.input-output.05.v1",
+    "planning_id": "expand.foundation.input-output.05",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Whitespace-separated tokens",
+    "domain": "shared_programming",
+    "description": "Whitespace tokenization separates values regardless of repeated spaces or tabs when the input contract allows them.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Whitespace-separated tokens",
+      "Parse a line of scores with inconsistent spacing."
+    ],
+    "concept_explanation": {
+      "title": "Whitespace-separated tokens",
+      "text": "Whitespace tokenization separates values regardless of repeated spaces or tabs when the input contract allows them. Python split() without an explicit separator splits on whitespace, while split(' ') follows a literal separator rule. Use tokenization only when spaces are not part of a field."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: \"  4   9  \".split() produces [\"4\",\"9\"].",
+      "explanation": "Leading and trailing whitespace are ignored and internal whitespace runs separate the tokens."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.05.v1.practice",
+        "question": "How many tokens does \"1  2  3\".split() produce?",
+        "options": [
+          "5",
+          "3",
+          "6",
+          "1"
+        ],
+        "correct_index": 1,
+        "explanation": "Leading and trailing whitespace are ignored and internal whitespace runs separate the tokens.",
+        "hints": [
+          "Consecutive whitespace does not create empty tokens here.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.05.v1.check",
+        "question": "Which input should not be blindly split into words if one field is required?",
+        "options": [
+          "Three test values",
+          "A full name with spaces",
+          "A list of numbers",
+          "Two integer counts"
+        ],
+        "correct_index": 1,
+        "explanation": "The field's internal spaces carry meaning.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Parse a line of scores with inconsistent spacing."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.06.v1",
+    "slug": "kinetic.beginner.input-output.06.v1",
+    "planning_id": "expand.foundation.input-output.06",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Format output",
+    "domain": "shared_programming",
+    "description": "Formatting controls how values appear, not necessarily the stored value.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Format output",
+      "Print a calculated percentage with exactly two decimal places."
+    ],
+    "concept_explanation": {
+      "title": "Format output",
+      "text": "Formatting controls how values appear, not necessarily the stored value. In placement problems, follow the requested decimal places and separators. In Python, f'{x:.2f}' formats a numeric x with two digits after the decimal point."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "x=3.5; print(f'{x:.2f}') displays 3.50.",
+      "explanation": "The output representation has two decimal places; x remains the original numeric value."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.06.v1.practice",
+        "question": "How does 7 format with .2f?",
+        "options": [
+          "7.0",
+          "7.00",
+          "0.07",
+          "7"
+        ],
+        "correct_index": 1,
+        "explanation": "The output representation has two decimal places; x remains the original numeric value.",
+        "hints": [
+          "The format requires two digits after the point.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.06.v1.check",
+        "question": "Does formatting x to two decimals necessarily modify the original variable?",
+        "options": [
+          "Only for large values",
+          "Only when the decimal is zero",
+          "Yes",
+          "No"
+        ],
+        "correct_index": 3,
+        "explanation": "Formatting produces a representation.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Print a calculated percentage with exactly two decimal places."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.07.v1",
+    "slug": "kinetic.beginner.input-output.07.v1",
+    "planning_id": "expand.foundation.input-output.07",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Exact output requirements",
+    "domain": "shared_programming",
+    "description": "An online judge checks output against a defined contract.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exact output requirements",
+      "Remove prompts and debugging prints from a judge-ready solution."
+    ],
+    "concept_explanation": {
+      "title": "Exact output requirements",
+      "text": "An online judge checks output against a defined contract. It may compare tokens, lines or exact text; do not assume all whitespace or prompts are ignored. Print the required result, not conversational explanations unless the task requests them."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Task: print the sum as a single integer. Input 2 3. Required output: 5.",
+      "explanation": "Printing 'The sum is 5' introduces tokens not requested by the judge."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.07.v1.practice",
+        "question": "Which output matches the stated contract?",
+        "options": [
+          "Please enter numbers: 5",
+          "2+3=5",
+          "Sum=5",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "Printing 'The sum is 5' introduces tokens not requested by the judge.",
+        "hints": [
+          "Only the result was requested.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.07.v1.check",
+        "question": "If a task requires one answer per line for two cases, which is the safest output?",
+        "options": [
+          "An explanation paragraph",
+          "Both answers and labels on one line",
+          "Only first answer",
+          "Each result on its own line"
+        ],
+        "correct_index": 3,
+        "explanation": "Follow the explicitly specified line structure.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Remove prompts and debugging prints from a judge-ready solution."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.08.v1",
+    "slug": "kinetic.beginner.input-output.08.v1",
+    "planning_id": "expand.foundation.input-output.08",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Multiple test cases",
+    "domain": "shared_programming",
+    "description": "Some problems start with a count T followed by T independent test cases.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Multiple test cases",
+      "Write a loop that reads T integers and prints each square."
+    ],
+    "concept_explanation": {
+      "title": "Multiple test cases",
+      "text": "Some problems start with a count T followed by T independent test cases. Read exactly the stated number of cases, compute each result, and reset per-case state unless the problem defines shared state."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Input lines: 2, then 3 4, then 10 2. Task: print each pair sum.",
+      "explanation": "T=2. The outputs are 7 and 12 on separate lines."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.08.v1.practice",
+        "question": "How many pairs are read?",
+        "options": [
+          "4",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "T=2. The outputs are 7 and 12 on separate lines.",
+        "hints": [
+          "The first line is the number of cases.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.08.v1.check",
+        "question": "If a per-case sum is not reset between cases, what can go wrong?",
+        "options": [
+          "Nothing",
+          "The number of cases changes",
+          "Later results include earlier data",
+          "Compilation always fails"
+        ],
+        "correct_index": 2,
+        "explanation": "Each independent case should start from its required initial state.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write a loop that reads T integers and prints each square."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.09.v1",
+    "slug": "kinetic.beginner.input-output.09.v1",
+    "planning_id": "expand.foundation.input-output.09",
+    "version": "1.0.0",
+    "skill_id": "coding.error_handling",
+    "srs_concept_tag": "coding.error_handling",
+    "title": "Input validation",
+    "domain": "shared_programming",
+    "description": "Input validation checks whether data satisfies a contract before using it.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Input validation",
+      "Validate the denominator before calculating a ratio."
+    ],
+    "concept_explanation": {
+      "title": "Input validation",
+      "text": "Input validation checks whether data satisfies a contract before using it. A numeric value may parse successfully but still fall outside an allowed range. Handle invalid input according to the problem, rather than inventing a default or silently clamping it."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A score must be an integer from 0 to 100. Input 105 parses correctly but violates the allowed range.",
+      "explanation": "Parsing and semantic validation are distinct checks."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.09.v1.practice",
+        "question": "Which score is invalid under this contract?",
+        "options": [
+          "0",
+          "100",
+          "55",
+          "105"
+        ],
+        "correct_index": 3,
+        "explanation": "Parsing and semantic validation are distinct checks.",
+        "hints": [
+          "Both zero and one hundred are included.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.09.v1.check",
+        "question": "Which Python condition identifies a valid numeric score?",
+        "options": [
+          "0<=score<=100",
+          "score<0 and score>100",
+          "score!=100",
+          "score>=0 or score<=100"
+        ],
+        "correct_index": 0,
+        "explanation": "Both lower and upper bounds must hold.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Validate the denominator before calculating a ratio."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.input-output.10.v1",
+    "slug": "kinetic.beginner.input-output.10.v1",
+    "planning_id": "expand.foundation.input-output.10",
+    "version": "1.0.0",
+    "skill_id": "coding.error_handling",
+    "srs_concept_tag": "coding.error_handling",
+    "title": "Empty and malformed input",
+    "domain": "shared_programming",
+    "description": "Empty or malformed input is not the same as a valid zero.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Empty and malformed input",
+      "Describe different handling for an empty file and an input containing one zero."
+    ],
+    "concept_explanation": {
+      "title": "Empty and malformed input",
+      "text": "Empty or malformed input is not the same as a valid zero. When the task guarantees valid input, you can rely on that contract; otherwise handle missing or invalid data explicitly. Python input() raises EOFError on end of input and int('') raises ValueError."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "An empty line gives an empty string; the text '0' parses to integer zero.",
+      "explanation": "Do not silently substitute zero for missing text unless the specification requires it."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.input-output.10.v1.practice",
+        "question": "What does int('') do in Python?",
+        "options": [
+          "Returns None",
+          "Raises ValueError",
+          "Returns an empty list",
+          "Returns 0"
+        ],
+        "correct_index": 1,
+        "explanation": "Do not silently substitute zero for missing text unless the specification requires it.",
+        "hints": [
+          "An empty string has no integer digits.",
+          "Trace the example using the stated language and input contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.input-output.10.v1.check",
+        "question": "If a placement task guarantees exactly n valid integers, is elaborate malformed-input handling required by that contract?",
+        "options": [
+          "Only if n is even",
+          "Only for C",
+          "Always",
+          "No"
+        ],
+        "correct_index": 3,
+        "explanation": "The task explicitly defines valid input.",
+        "hints": [
+          "Recall the relevant rule before looking at the choices.",
+          "Check the applicable type, operation or boundary."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Describe different handling for an empty file and an input containing one zero."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
   }
 ]
