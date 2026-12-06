@@ -5,6 +5,7 @@ lesson completion, independent evidence, or an XP award. Preview never writes.
 The lesson route is the only caller; client-supplied scores are not accepted.
 """
 from datetime import datetime, timezone
+from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from app.models.learning import LearningSession
 from app.content.lesson_access import lesson_available, lesson_skill_id
@@ -37,5 +38,54 @@ async def record_pass(session, uid, slug, raw):
         where=(LearningSession.state == STATE) &
               ((LearningSession.content_version != version) | LearningSession.completed.is_(False))
     )
-    await session.execute(stmt)
-    return True
+    result = await session.execute(stmt.returning(LearningSession.id))
+    if result.scalar_one_or_none() is not None:
+        return True
+    # Idempotent replay only; never claim success over a conflicting state.
+    existing = (await session.execute(select(LearningSession).where(
+        LearningSession.user_id == uid, LearningSession.lesson_id == key,
+        LearningSession.state == STATE, LearningSession.content_version == version,
+        LearningSession.completed.is_(True)
+    ))).scalar_one_or_none()
+    return bool(existing and (existing.step_results or {}).get("formative_pass") is True)
+
+
+def project_history(rows, records, *, day):
+    """Read current-release completed sessions, not client claims.
+
+    Time is a reserved estimate for completed activities, never measured
+    active time. A previous-version pass cannot unlock today's new release.
+    """
+    from zoneinfo import ZoneInfo
+    from app.services.preparation_schedule import ExistingMission
+    by_key = {(r.kind, r.content_id, r.version): r for r in records}
+    taught, practiced, completed, today = set(), set(), set(), []
+    for row in rows:
+        if not row.completed or row.completed_at is None:
+            continue
+        if row.state == STATE and row.lesson_id.startswith(PREFIX):
+            if (row.step_results or {}).get("formative_pass") is not True:
+                continue
+            kind, content_id = "lesson", row.lesson_id.removeprefix(PREFIX)
+        elif row.state == "formative_practice" and row.lesson_id.startswith("released-practice:"):
+            verdict = (row.step_results or {}).get("verdict") or {}
+            if verdict.get("status") != "accepted" or type(verdict.get("correct")) is not bool:
+                continue
+            kind, content_id = "practice", row.lesson_id.removeprefix("released-practice:")
+        else:
+            continue
+        record = by_key.get((kind, content_id, row.content_version))
+        if record is None:
+            continue
+        if kind == "lesson":
+            if (row.simulation_states or {}).get("skill_id") != record.skill_id:
+                continue
+            taught.add(record.skill_id)
+        else:
+            practiced.add(record.skill_id)
+        completed.add((record.content_id, record.version))
+        if row.completed_at.astimezone(ZoneInfo("Asia/Kolkata")).date() == day:
+            today.append(ExistingMission(record.action_id, record.kind, record.content_id,
+                         record.domain, record.skill_id, "completed", record.minutes))
+    return {"taught_skills": frozenset(taught), "practiced_skills": frozenset(practiced),
+            "completed_content": frozenset(completed), "existing": tuple(today)}
