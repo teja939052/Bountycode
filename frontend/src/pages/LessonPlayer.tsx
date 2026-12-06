@@ -1,5 +1,6 @@
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
+import {reservations,type Reservation} from "../services/api/dailyReservations";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -131,6 +132,7 @@ export default function LessonPlayer() {
   });
   const [searchParams] = useSearchParams();
   const lessonSlug = slug || routeLessonId || "";
+  const missionId=searchParams.get('mission');
   const trackId = searchParams.get("track_id") || undefined;
   const moduleId = searchParams.get("module_id") || undefined;
   const topicId = searchParams.get("topic_id") || undefined;
@@ -172,6 +174,9 @@ export default function LessonPlayer() {
   const { execute: runBrowserCode } = useBrowserRuntime();
   const lessonStartedAt = useRef<number>(Date.now());
   const progressLoaded = useRef(false);
+  const reservationRef=useRef<Reservation|null>(null);
+  const navigationLock=useRef(false);
+  const reservationEpoch=useRef(0);
   const [resumedFromStep, setResumedFromStep] = useState(false);
   const [traceResult, setTraceResult] = useState<any>(null);
   const [isGeneratingTrace, setIsGeneratingTrace] = useState(false);
@@ -192,6 +197,8 @@ export default function LessonPlayer() {
   useEffect(() => {
     let cancelled = false;
     progressLoaded.current = false;
+    reservationRef.current=null;
+    reservationEpoch.current++;
     setLoading(true);
     setLesson(null);
     lessonStartedAt.current = Date.now();
@@ -214,20 +221,23 @@ export default function LessonPlayer() {
     setCodeLabResult(null);
     setHintsRevealed(0);
 
-    api.lessons.get(lessonSlug)
-      .then((lessonResponse: any) => {
+    Promise.all([api.lessons.get(lessonSlug),missionId?reservations.get(missionId):Promise.resolve(null)])
+      .then(([lessonResponse,reservation]) => {
         if (cancelled) return;
         const payload = lessonResponse?.data ?? lessonResponse;
         if (!payload || !Array.isArray(payload.steps) || payload.steps.length === 0) throw new Error("Invalid lesson response");
         const steps = payload.steps;
         // Overall progress uses module UUIDs, not lesson slugs. Do not restore an unrelated lesson.
-        const savedStep = 0;
+        if(reservation&&(reservation.content_id!==lessonSlug||reservation.status!=='in_progress'||reservation.step_index>=steps.length))throw Error('Invalid saved lesson reservation');
+        reservationRef.current=reservation;
+        const savedStep = reservation?.step_index??0;
         const restoredStep = Number.isInteger(savedStep)
           ? Math.max(0, Math.min(savedStep, Math.max(steps.length - 1, 0)))
           : 0;
         setLesson(payload);
         setCurrentStep(restoredStep);
-        setResumedFromStep(false);
+        setPhase(reservation?.phase??'learn');
+        setResumedFromStep(restoredStep>0);
         progressLoaded.current = true;
       })
       .catch(() => {
@@ -239,9 +249,10 @@ export default function LessonPlayer() {
 
     return () => {
       cancelled = true;
+      reservationEpoch.current++;
       progressLoaded.current = false;
     };
-  }, [lessonSlug, trackId, moduleId, topicId]);
+  }, [lessonSlug, trackId, moduleId, topicId, missionId]);
 
   // Reading a step must not submit an empty graded answer.
   useEffect(() => {
@@ -411,7 +422,17 @@ export default function LessonPlayer() {
     }
   }, [lesson, currentStep]);
 
-  const goNext = useCallback(() => {
+  const savePosition=useCallback(async(step:number,phase:'learn'|'assessment')=>{
+    if(!missionId)return true;
+    if(navigationLock.current||!reservationRef.current)return false;
+    const epoch=reservationEpoch.current;
+    navigationLock.current=true;
+    try{const saved=await reservations.bookmark(reservationRef.current,step,phase);if(epoch!==reservationEpoch.current)return false;reservationRef.current=saved;return true;}
+    catch(e){if(epoch===reservationEpoch.current){const message=e instanceof Error?e.message:'Unable to save position';setStepError(message);setAssessmentError(message);}return false;}
+    finally{navigationLock.current=false;}
+  },[missionId]);
+
+  const goNext = useCallback(async () => {
     if (!lesson) return;
     const step = lesson.steps[currentStep];
     const mustAttempt = ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "sql_lab", "debug_choice", "api_scenario"].includes(step.step_type);
@@ -431,18 +452,21 @@ export default function LessonPlayer() {
       return;
     }
     if (currentStep < lesson.steps.length - 1) {
+      if(!await savePosition(currentStep+1,'learn'))return;
       setCurrentStep((s) => s + 1);
       setSelectedAnswer(null);
       setAnswerResult(null);
       setShowExplanation(false);
     } else {
+      if(!await savePosition(currentStep,'assessment'))return;
       setPhase("assessment");
       setAssessmentError("");
     }
-  }, [lesson, currentStep, answerResult, codeLabResult]);
+  }, [lesson, currentStep, answerResult, codeLabResult,savePosition]);
 
-  const goBack = useCallback(() => {
+  const goBack = useCallback(async () => {
     if (phase === "assessment") {
+      if(!await savePosition(currentStep,'learn'))return;
       setPhase("learn");
       setAssessmentAnswers({});
       setAssessmentResult(null);
@@ -450,12 +474,13 @@ export default function LessonPlayer() {
       return;
     }
     if (currentStep > 0) {
+      if(!await savePosition(currentStep-1,'learn'))return;
       setCurrentStep((s) => s - 1);
       setSelectedAnswer(null);
       setAnswerResult(null);
       setShowExplanation(false);
     }
-  }, [currentStep, phase]);
+  }, [currentStep, phase,savePosition]);
 
   const handleComplete = useCallback(async () => {
     if (!lesson || saving) return;
@@ -467,6 +492,7 @@ export default function LessonPlayer() {
         answers: assessmentAnswers,
       });
       setAssessmentResult(result);
+      if(result.formative_progress_saved)reservationRef.current=null;
       setAssessmentError(result.passed
         ? "Knowledge check passed. Verified completion and mastery are not recorded by this check."
         : "Review the explanations and retry the knowledge check.");
