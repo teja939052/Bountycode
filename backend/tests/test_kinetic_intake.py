@@ -47,7 +47,7 @@ def test_draft_curriculum_identity_and_release_boundary():
             expected[pid] = {"topic": unit["title"], "domain": "pseudocode"}
     assert expansion["lock"]["batch_target_new_units"] == 100
     language_units = {}
-    for key, domain in (("c_language", "c"), ("cpp_language", "cpp")):
+    for key, domain in (("c_language", "c"), ("cpp_language", "cpp"), ("python_language", "python")):
         language_units[domain] = [u for group in expansion[key]["groups"] for u in group["units"]]
         assert expansion[key]["target_units"] == expansion["targets"][domain]
         assert len(language_units[domain]) == len({u["planning_id"] for u in language_units[domain]})
@@ -59,10 +59,12 @@ def test_draft_curriculum_identity_and_release_boundary():
             else:
                 expected[pid] = {"topic": unit["title"], "domain": domain}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 549
+    assert len(lessons) >= 649
     assert len(language_units["c"]) == 100
     assert len(language_units["cpp"]) == 120
-    assert sum(u["status"] == "DRAFT_AUTHORED" for u in language_units["cpp"]) >= 108
+    assert all(u["status"] == "DRAFT_AUTHORED" for u in language_units["cpp"])
+    assert len(language_units["python"]) == 110
+    assert sum(u["status"] == "DRAFT_AUTHORED" for u in language_units["python"]) >= 92
     for units in language_units.values():
         for unit in units:
             if unit["status"] == "DRAFT_AUTHORED":
@@ -99,6 +101,21 @@ def test_draft_curriculum_identity_and_release_boundary():
         assert step["step_type"] == "explain"
         assert step["teaching_cases"] == cases
         assert all(set(case) == {"label", "code", "illustrative_output", "reasoning"} for case in cases)
+        assert all("teaching_cases" not in q for q in public["assessment"]["questions"])
+    batch3 = expansion["production_batches"][2]
+    assert batch3["target_new_units"] == batch3["new_units"] == 100
+    assert len(set(batch3["lesson_ids"])) == len(batch3["lesson_ids"]) == 100
+    assert not (set(batch3["lesson_ids"]) & (set(batch["lesson_ids"]) | set(batch2["lesson_ids"])))
+    assert Counter(lessons[slug]["domain"] for slug in batch3["lesson_ids"]) == {"cpp": 12, "python": 88}
+    for slug in batch3["lesson_ids"]:
+        row = lessons[slug]
+        example = row["worked_example"]
+        cases = example["teaching_cases"]
+        assert len(cases) == 2 and cases[0]["code"] != cases[1]["code"]
+        assert example["compile_standard"] in {"c++17", "c++20", "python3"}
+        public = public_lesson_content(adapt_for_lesson_player(row, slug))
+        step = next(s for s in public["steps"] if "teaching_cases" in s)
+        assert step["step_type"] == "explain" and step["teaching_cases"] == cases
         assert all("teaching_cases" not in q for q in public["assessment"]["questions"])
     pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
