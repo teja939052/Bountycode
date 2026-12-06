@@ -30,6 +30,6 @@ describe("deterministic structure laboratories",()=>{
   }
  });
  it("includes four language examples in each lab",()=>{
-  for(const lab of [stackQueue,recursion,hashing])for(const language of LANGUAGES)expect(lab.code(initialValues(lab),language).trim().length).toBeGreaterThan(20);
+  for(const lab of [stackQueue,recursion,hashing])for(const language of LANGUAGES)expect(lab.code!(initialValues(lab),language).trim().length).toBeGreaterThan(20);
  });
 });
