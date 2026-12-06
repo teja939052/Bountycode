@@ -2691,7 +2691,8 @@
     "gamification": "Local acknowledgment only for formative activity. Rewards and mastery only through existing canonical evidence writer.",
     "retest": "Existing trusted published unseen-family selection; no repeating an explained question as independent evidence.",
     "teaching": "Captain Byte connects purpose, prior knowledge and intuition before instruction. Pre-authored explanations and deterministic interactions, with learner control, then application and independent assessment. Interaction is optional when it adds no learning value.",
-    "performance": "No external LLM required for core teaching. Lightweight SVG and lazy-loaded interactive modules; measure real low-bandwidth Android performance before claiming acceptance."
+    "performance": "No external LLM required for core teaching. Lightweight SVG and lazy-loaded interactive modules; measure real low-bandwidth Android performance before claiming acceptance.",
+    "integration": "Every curriculum batch must be registered in the shared lesson service, exercise authenticated lesson and grading APIs in isolated PostgreSQL CI, verify preview-only content cannot produce evidence or XP, reconcile canonical skill mappings and verify laboratory bindings. Released independent assessments use the existing hash-bound question release resolver and canonical evidence writer. Report actual database/API coverage, unresolved connections and test results; do not promote drafts or write production data merely to meet a target."
   },
   "lock": {
     "approved_on": "2026-12-06",
@@ -2707,12 +2708,12 @@
     "expanded_foundation_units_planned": 127,
     "expanded_foundation_drafts": 127,
     "legacy_cross_subject_drafts": 46,
-    "combined_intake_drafts": 212,
+    "combined_intake_drafts": 241,
     "pattern_subskills_planned": 260,
     "note": "Draft intake counts are not a verified or deduplicated global curriculum completion percentage. Existing lessons and legacy versus expanded planning overlap still require reconciliation.",
     "ct_units_planned": 90,
-    "ct_units_authored": 41,
-    "ct_v2_intake_drafts": 39
+    "ct_units_authored": 70,
+    "ct_v2_intake_drafts": 68
   },
   "computational_thinking": {
     "status": "DRAFT_IN_PROGRESS",
@@ -3037,47 +3038,65 @@
           {
             "planning_id": "plan.ct.031",
             "title": "Correctness",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.02.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.justify.03",
             "title": "Distinguish necessity from sufficiency",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.03.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.justify.04",
             "title": "Prove no candidate was skipped",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.04.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.justify.05",
             "title": "Prove a returned answer is feasible",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.05.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.justify.06",
             "title": "Prove a returned answer is optimal",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.06.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.justify.07",
             "title": "Use an exchange argument",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.07.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.justify.08",
             "title": "Prove by induction on processed items",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.08.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.justify.09",
             "title": "Separate termination from correctness",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.09.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.justify.10",
             "title": "Identify a broken invariant",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.justify.10.v2",
+            "teaching_mode": "worked_example"
           }
         ]
       },
@@ -3088,52 +3107,72 @@
           {
             "planning_id": "plan.ct.034",
             "title": "Tradeoffs",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.01.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.02",
             "title": "Estimate work at stated constraints",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.02.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.03",
             "title": "Compare worst-case versus typical behavior",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.03.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.04",
             "title": "Count independent nested operations",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.04.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.05",
             "title": "Count dependent nested operations",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.05.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.06",
             "title": "Recognize logarithmic shrinkage",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.06.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.07",
             "title": "Recognize exponential branching",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.07.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.08",
             "title": "Separate preprocessing and query cost",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.08.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.09",
             "title": "Account for output size",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.09.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.measure.10",
             "title": "Balance time versus extra storage",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.measure.10.v2",
+            "teaching_mode": "worked_example"
           }
         ]
       },
@@ -3144,52 +3183,72 @@
           {
             "planning_id": "expand.ct.test.01",
             "title": "Derive expected outputs independently",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.01.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.02",
             "title": "Build a small exhaustive oracle",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.02.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.03",
             "title": "Compare optimized and baseline outputs",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.03.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.04",
             "title": "Use a metamorphic property",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.04.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.05",
             "title": "Identify a violated precondition",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.05.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.06",
             "title": "Isolate the first divergent state",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.06.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.07",
             "title": "Separate root cause from symptom",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.07.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.08",
             "title": "Test a tie policy",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.08.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.09",
             "title": "Test integer limits",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.09.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.ct.test.10",
             "title": "Test an algorithm under adversarial ordering",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.ct.test.10.v2",
+            "teaching_mode": "worked_example"
           }
         ]
       },
@@ -3469,5 +3528,14 @@
         "note": "Review alignment; do not count the reused lesson as a new computational thinking unit."
       }
     ]
+  },
+  "integration_gate": {
+    "status": "REQUIRED_PER_BATCH",
+    "ci_contract": "backend/tests/test_independent_assessment_postgres.py",
+    "draft_boundary": "All registered Kinetic drafts: authenticated catalog, lesson content, formative feedback, learning context, production denial and no evidence writes.",
+    "canonical_handoff": "GET /api/v1/lessons/{lesson_id}/learning-context",
+    "assessment": "Existing /api/v1/questions/assessment/* with PostgreSQL releases and canonical evidence",
+    "repair": "GET /api/v1/repair/missions; owned obligations, evidence-only completion. Verified repair-specific retest runtime remains blocked.",
+    "database": "Isolated PostgreSQL test schema only; live Supabase deployment and migration validation are separate release gates."
   }
 }
