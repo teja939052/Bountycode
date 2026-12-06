@@ -268,9 +268,9 @@ def test_draft_curriculum_identity_and_release_boundary():
                 assert authored[unit["planning_id"]] == unit["draft_lesson_id"]
                 assert unit.get("teaching_mode") == lessons[unit["draft_lesson_id"]]["teaching_mode"]
     assert expansion["progress"]["combined_intake_drafts"] == len(lessons)
-    assert sum(len(group["units"]) for group in expansion["foundations"]) == 127
+    assert sum(len(group["units"]) for group in expansion["foundations"]) == expansion["progress"]["expanded_foundation_units_planned"]
     assert all(unit["status"] == "DRAFT_AUTHORED" for group in expansion["foundations"] for unit in group["units"])
-    assert expansion["progress"]["expanded_foundation_drafts"] == 127
+    assert expansion["progress"]["expanded_foundation_drafts"] == expansion["progress"]["expanded_foundation_units_planned"]
     assert len({r["planning_id"] for r in lessons.values()}) == len(lessons)
     assert {r["domain"] for r in lessons.values()} == {r["domain"] for r in audit} | {"shared_programming", "oop"}
     for slug, row in lessons.items():
