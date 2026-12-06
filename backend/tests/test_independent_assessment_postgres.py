@@ -16,7 +16,12 @@ from app.models.learning import Skill, LearningAttempt, LearningEvidence, Learne
 from app.models.content import QuestionMetadata
 from app.services.question_release import digest
 from app.services import question_store, released_assessment as checks, released_practice
-from fastapi import HTTPException
+from fastapi import HTTPException, FastAPI
+from httpx import ASGITransport, AsyncClient
+from app.routes import lessons as lesson_routes, repair as repair_routes
+from app.services import lesson_service
+from app.database import get_session
+from app.middleware.auth import get_current_user
 
 @pytest.mark.asyncio
 async def test_independent_assessment_roundtrip(monkeypatch):
@@ -52,6 +57,59 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     monkeypatch.setattr(question_store,"get_source_question",lambda bank,qid:fixtures.get(qid))
                     assert await question_store.find(session=db)==[]
                     assert (await checks.catalog(db,user.id))[0]["available"]==3
+                    # Exercise the real HTTP route, using the isolated PostgreSQL schema.
+                    # Published lesson and questions below are test fixtures, not live content.
+                    lesson_slug = "fixture-variables"
+                    lesson_raw = {
+                        "lesson_id": lesson_slug, "slug": lesson_slug, "title": "Fixture variables",
+                        "skill_id": skill.name, "version": "v1", "trust_status": "TRUSTED",
+                        "publication_status": "PUBLISHED",
+                        "concept_explanation": {"title": "Variables", "text": "A variable names a value."},
+                        "interactive_practice": [{"id": "fixture-p", "question": "Choose a number",
+                                                  "options": ["7", "word"], "correct_index": 0}],
+                        "assessment": [{"id": "fixture-f", "question": "Choose an integer",
+                                        "options": ["2", "text"], "correct_index": 0}],
+                    }
+                    original_lookup = lesson_service.get_lesson_dict
+                    def lookup(slug):
+                        return lesson_raw if slug == lesson_slug else original_lookup(slug)
+                    monkeypatch.setattr(lesson_service, "get_lesson_dict", lookup)
+                    monkeypatch.setattr(lesson_routes, "get_lesson_dict", lookup)
+                    monkeypatch.setattr(lesson_service, "preview_enabled", lambda: False)
+                    app = FastAPI()
+                    app.include_router(lesson_routes.router)
+                    app.include_router(repair_routes.router)
+                    identity = {"id": str(user.id)}
+                    async def owned_user():
+                        return identity
+                    async def isolated_session():
+                        yield db
+                    app.dependency_overrides[get_current_user] = owned_user
+                    app.dependency_overrides[get_session] = isolated_session
+                    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+                        endpoint = "/api/v1/lessons/" + lesson_slug + "/learning-context"
+                        initial = await client.get(endpoint)
+                        assert initial.status_code == 200
+                        assert initial.json() == {
+                            "skill_id": skill.name, "status": "available", "assessment_available": 3,
+                            "mastery": None, "open_repair_count": 0,
+                        }
+                        draft = "kinetic.ct.specify.01.v2"
+                        assert (await client.get("/api/v1/lessons/" + draft)).status_code == 404
+                        assert (await client.get("/api/v1/lessons/" + draft + "/learning-context")).status_code == 404
+                        monkeypatch.setattr(lesson_service, "preview_enabled", lambda: True)
+                        preview = await client.get("/api/v1/lessons/" + draft + "/learning-context")
+                        assert preview.status_code == 200
+                        assert preview.json()["status"] == "preview_only"
+                        assert preview.json()["assessment_available"] == 0
+                        assert preview.json()["mastery"] is None
+                        monkeypatch.setattr(lesson_service, "preview_enabled", lambda: False)
+                        feedback = await client.post("/api/v1/lessons/formative-check",
+                                                     json={"lesson_id": lesson_slug, "answers": {"0": 0}})
+                        assert feedback.status_code == 200 and feedback.json()["passed"]
+                        assert feedback.json()["verified_completion"] is False
+                        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
+                        assert (await client.get("/api/v1/repair/missions")).json()["missions"] == []
                     first=await checks.start(db,user.id,skill.name)
                     sid=__import__("uuid").UUID(first["session_id"])
                     assert (await checks.start(db,user.id,skill.name))["session_id"]==first["session_id"]
@@ -75,6 +133,21 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     assert state.total_attempts==2
                     assert state.mastery_level=="level_1"
                     assert (await checks.view(db,user.id,sid))["result"]==verdict["result"]
+                    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+                        after = (await client.get(endpoint)).json()
+                        assert after["mastery"] == {"level": "level_1", "recorded_attempts": 2}
+                        assert after["assessment_available"] == 1
+                        assert after["open_repair_count"] == 1
+                        missions = (await client.get("/api/v1/repair/missions")).json()["missions"]
+                        assert len(missions) == 1 and missions[0]["skill_id"] == skill.name
+                        mission_id = missions[0]["mission_id"]
+                        assert (await client.post("/api/v1/repair/missions/" + mission_id + "/complete")).status_code == 409
+                        identity["id"] = str(other.id)
+                        assert (await client.get("/api/v1/repair/missions")).json()["missions"] == []
+                        assert (await client.post("/api/v1/repair/missions/" + mission_id + "/complete")).status_code == 404
+                        assert (await client.get(endpoint)).json()["mastery"] is None
+                        identity["id"] = str(user.id)
+                        assert (await client.get("/api/v1/repair/missions")).json()["missions"][0]["status"] == "open"
                     await db.commit()
                 await conn.execute(text("DROP SCHEMA "+schema+" CASCADE"))
     finally:
