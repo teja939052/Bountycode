@@ -24,7 +24,7 @@ def test_draft_curriculum_identity_and_release_boundary():
             assert unit["planning_id"] not in expected
             expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "shared_programming"}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 104
+    assert len(lessons) >= 125
     authored = {r["planning_id"]: r["lesson_id"] for r in lessons.values()}
     for group in expansion["foundations"]:
         for unit in group["units"]:
