@@ -27,7 +27,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstruct Point {int x,y;};\nint main(void) {\n    struct Point p={3,4}; p.x+=2; printf(\"%d %d\\n\",p.x,p.y);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nstruct Point {int x,y;};\nint main(void) {\n    struct Point p={3,4}; p.x+=2; printf(\"%d %d\\n\",p.x,p.y);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 5 4.",
       "expected_stdout": "5 4\n",
@@ -64,7 +64,7 @@
         "correct_index": 1,
         "hints": [
           "The arrow combines dereference and member access.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "q->x equals (*q).x."
       }
@@ -106,7 +106,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nunion Value{int n; double real;};\nint main(void) {\n    union Value v; v.n=7; printf(\"%d\\n\",v.n);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nunion Value{int n; double real;};\nint main(void) {\n    union Value v; v.n=7; printf(\"%d\\n\",v.n);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
       "expected_stdout": "7\n",
@@ -143,7 +143,7 @@
         "correct_index": 3,
         "hints": [
           "Only one alternative is logically active.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "A tag records which interpretation is intended."
       }
@@ -185,7 +185,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nenum State{PENDING=2,READY,DONE};\nint main(void) {\n    enum State s=READY; printf(\"%d\\n\",(int)s);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nenum State{PENDING=2,READY,DONE};\nint main(void) {\n    enum State s=READY; printf(\"%d\\n\",(int)s);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 3.",
       "expected_stdout": "3\n",
@@ -222,7 +222,7 @@
         "correct_index": 0,
         "hints": [
           "Advance one after READY.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "DONE is four."
       }
@@ -264,7 +264,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\ntypedef struct {int id; int score;} Student;\nint main(void) {\n    Student s={7,90}; printf(\"%d\\n\",s.score);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\ntypedef struct {int id; int score;} Student;\nint main(void) {\n    Student s={7,90}; printf(\"%d\\n\",s.score);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 90.",
       "expected_stdout": "90\n",
@@ -301,7 +301,7 @@
         "correct_index": 2,
         "hints": [
           "An alias does not introduce a new type.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "Count denotes int."
       }
@@ -343,7 +343,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstruct Record {char flag; int count;};\nint main(void) {\n    printf(\"%d\\n\",sizeof(struct Record)>=sizeof(char)+sizeof(int));\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nstruct Record {char flag; int count;};\nint main(void) {\n    printf(\"%d\\n\",sizeof(struct Record)>=sizeof(char)+sizeof(int));\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 1.",
       "expected_stdout": "1\n",
@@ -380,7 +380,7 @@
         "correct_index": 0,
         "hints": [
           "Storage layout is implementation-dependent.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "Padding, byte order and member representation can vary."
       }
@@ -422,7 +422,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstruct Item {int id,quantity,price;};\nint main(void) {\n    struct Item x={.price=8,.id=3}; printf(\"%d %d %d\\n\",x.id,x.quantity,x.price);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nstruct Item {int id,quantity,price;};\nint main(void) {\n    struct Item x={.price=8,.id=3}; printf(\"%d %d %d\\n\",x.id,x.quantity,x.price);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 3 0 8.",
       "expected_stdout": "3 0 8\n",
@@ -459,7 +459,7 @@
         "correct_index": 0,
         "hints": [
           "The omitted field is an arithmetic member of an initialized aggregate.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "It is zero-initialized."
       }
@@ -501,7 +501,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstruct Pair{int x,y;};\nstatic void change(struct Pair *p){p->x+=3;}\nint main(void) {\n    struct Pair p={2,8}; change(&p); printf(\"%d %d\\n\",p.x,p.y);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nstruct Pair{int x,y;};\nstatic void change(struct Pair *p){p->x+=3;}\nint main(void) {\n    struct Pair p={2,8}; change(&p); printf(\"%d %d\\n\",p.x,p.y);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 5 8.",
       "expected_stdout": "5 8\n",
@@ -538,7 +538,7 @@
         "correct_index": 2,
         "hints": [
           "The value parameter is a copy.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The caller's object would remain unchanged."
       }
@@ -580,7 +580,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char a[12]; size_t capacity=sizeof a; size_t used=5; printf(\"%zu\\n\",capacity-used);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    char a[12]; size_t capacity=sizeof a; size_t used=5; printf(\"%zu\\n\",capacity-used);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
       "expected_stdout": "7\n",
@@ -617,7 +617,7 @@
         "correct_index": 2,
         "hints": [
           "The arithmetic is unsigned.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "Check used<=capacity before subtraction."
       }
@@ -659,7 +659,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int *p=malloc(3*sizeof *p); if(!p)return EXIT_FAILURE; for(int i=0;i<3;i++)p[i]=i+2; printf(\"%d\\n\",p[0]+p[2]); free(p);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=malloc(3*sizeof *p); if(!p)return EXIT_FAILURE; for(int i=0;i<3;i++)p[i]=i+2; printf(\"%d\\n\",p[0]+p[2]); free(p);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 6.",
       "expected_stdout": "6\n",
@@ -696,7 +696,7 @@
         "correct_index": 1,
         "hints": [
           "Allocation and initialization are different.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "Explicitly assign values before reading."
       }
@@ -738,7 +738,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int *p=calloc(4,sizeof *p); if(!p)return EXIT_FAILURE; printf(\"%d %d\\n\",p[0],p[3]); free(p);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=calloc(4,sizeof *p); if(!p)return EXIT_FAILURE; printf(\"%d %d\\n\",p[0],p[3]); free(p);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 0 0.",
       "expected_stdout": "0 0\n",
@@ -775,7 +775,7 @@
         "correct_index": 0,
         "hints": [
           "The function name combines count and allocation.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "calloc sets the allocated bytes to zero."
       }
@@ -805,7 +805,7 @@
     "xp_reward": 0,
     "trust_status": "UNVERIFIED",
     "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
+    "teaching_mode": "interactive_lab",
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Realloc",
@@ -817,7 +817,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int *p=malloc(2*sizeof *p); if(!p)return EXIT_FAILURE; p[0]=4;p[1]=7; int *q=realloc(p,3*sizeof *p); if(!q){free(p);return EXIT_FAILURE;} p=q;p[2]=9;printf(\"%d\\n\",p[0]+p[1]+p[2]);free(p);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=malloc(2*sizeof *p); if(!p)return EXIT_FAILURE; p[0]=4;p[1]=7; int *q=realloc(p,3*sizeof *p); if(!q){free(p);return EXIT_FAILURE;} p=q;p[2]=9;printf(\"%d\\n\",p[0]+p[1]+p[2]);free(p);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 20.",
       "expected_stdout": "20\n",
@@ -854,7 +854,7 @@
         "correct_index": 2,
         "hints": [
           "The allocation may move, but existing contents are preserved.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The old prefix survives; aliases must not be used after relocation."
       }
@@ -896,7 +896,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int *p=malloc(sizeof *p); if(!p)return EXIT_FAILURE; *p=6; printf(\"%d\\n\",*p); free(p); p=NULL; free(p);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\nint main(void) {\n    int *p=malloc(sizeof *p); if(!p)return EXIT_FAILURE; *p=6; printf(\"%d\\n\",*p); free(p); p=NULL; free(p);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 6.",
       "expected_stdout": "6\n",
@@ -933,7 +933,7 @@
         "correct_index": 2,
         "hints": [
           "NULL is an explicitly allowed argument to free.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "It has no effect."
       }
@@ -975,7 +975,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int make_value(void){int local=12;return local;}\nint main(void) {\n    int n=make_value(); printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nstatic int make_value(void){int local=12;return local;}\nint main(void) {\n    int n=make_value(); printf(\"%d\\n\",n);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 12.",
       "expected_stdout": "12\n",
@@ -1012,7 +1012,7 @@
         "correct_index": 0,
         "hints": [
           "The pointed-to object no longer exists.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The address does not extend the object's lifetime."
       }
@@ -1054,7 +1054,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={4,8}; size_t i=2; if(i<sizeof a/sizeof a[0])printf(\"%d\\n\",a[i]);else puts(\"invalid\");\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    int a[]={4,8}; size_t i=2; if(i<sizeof a/sizeof a[0])printf(\"%d\\n\",a[i]);else puts(\"invalid\");\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: invalid.",
       "expected_stdout": "invalid\n",
@@ -1091,7 +1091,7 @@
         "correct_index": 1,
         "hints": [
           "The standard does not specify the behavior.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "Undefined behavior is not a deterministic output question."
       }
@@ -1133,7 +1133,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char b[4]; int n=snprintf(b,sizeof b,\"%s\",\"abcde\"); printf(\"%s %d\\n\",b,n);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nint main(void) {\n    char b[4]; int n=snprintf(b,sizeof b,\"%s\",\"abcde\"); printf(\"%s %d\\n\",b,n);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: abc 5.",
       "expected_stdout": "abc 5\n",
@@ -1170,7 +1170,7 @@
         "correct_index": 3,
         "hints": [
           "The full desired text has five letters.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The return value reports required length, so n>=capacity detects truncation."
       }
@@ -1212,7 +1212,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    size_t n=SIZE_MAX; size_t elem=2; puts(n>SIZE_MAX/elem?\"too large\":\"fits\");\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdint.h>\n#include <stddef.h>\nint main(void) {\n    size_t n=SIZE_MAX; size_t elem=2; puts(n>SIZE_MAX/elem?\"too large\":\"fits\");\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: too large.",
       "expected_stdout": "too large\n",
@@ -1249,7 +1249,7 @@
         "correct_index": 1,
         "hints": [
           "Compare using division before multiplying.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The division-based guard avoids the overflowing product itself."
       }
@@ -1291,7 +1291,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int *p=malloc(sizeof *p); if(!p)return EXIT_FAILURE; *p=11; int *q=realloc(p,2*sizeof *p); if(q)p=q; printf(\"%d\\n\",p[0]);free(p);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    int *p=malloc(sizeof *p); if(!p)return EXIT_FAILURE; *p=11; int *q=realloc(p,2*sizeof *p); if(q)p=q; printf(\"%d\\n\",p[0]);free(p);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 11.",
       "expected_stdout": "11\n",
@@ -1328,7 +1328,7 @@
         "correct_index": 1,
         "hints": [
           "Failure does not free the original allocation.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The original owner must retain responsibility."
       }
@@ -1370,7 +1370,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int *a=NULL,*b=NULL; int status=EXIT_FAILURE; a=malloc(sizeof *a); if(!a)goto cleanup; b=malloc(sizeof *b); if(!b)goto cleanup; *a=2;*b=5;printf(\"%d\\n\",*a+*b);status=EXIT_SUCCESS; cleanup: free(b);free(a);return status;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\nint main(void) {\n    int *a=NULL,*b=NULL; int status=EXIT_FAILURE; a=malloc(sizeof *a); if(!a)goto cleanup; b=malloc(sizeof *b); if(!b)goto cleanup; *a=2;*b=5;printf(\"%d\\n\",*a+*b);status=EXIT_SUCCESS; cleanup: free(b);free(a);return status;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
       "expected_stdout": "7\n",
@@ -1407,7 +1407,7 @@
         "correct_index": 0,
         "hints": [
           "The first allocation already exists.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "Cleanup frees a and safely ignores null b."
       }
@@ -1449,7 +1449,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int *a=malloc(4*sizeof *a); if(!a)return EXIT_FAILURE; size_t used=2; a[0]=3;a[1]=8; int sum=0;for(size_t i=0;i<used;i++)sum+=a[i];printf(\"%d\\n\",sum);free(a);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <stddef.h>\nint main(void) {\n    int *a=malloc(4*sizeof *a); if(!a)return EXIT_FAILURE; size_t used=2; a[0]=3;a[1]=8; int sum=0;for(size_t i=0;i<used;i++)sum+=a[i];printf(\"%d\\n\",sum);free(a);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 11.",
       "expected_stdout": "11\n",
@@ -1486,7 +1486,7 @@
         "correct_index": 2,
         "hints": [
           "Capacity is not initialized length.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The last two allocated slots were never assigned."
       }
@@ -1528,7 +1528,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n#define FEATURE 1\nint main(void) {\n    #if FEATURE\n    puts(\"enabled\");\n#else\n    puts(\"disabled\");\n#endif\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#define FEATURE 1\nint main(void) {\n    #if FEATURE\n    puts(\"enabled\");\n#else\n    puts(\"disabled\");\n#endif\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: enabled.",
       "expected_stdout": "enabled\n",
@@ -1565,7 +1565,7 @@
         "correct_index": 1,
         "hints": [
           "The directive selects source before compilation.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The excluded branch is not compiled as ordinary code."
       }
@@ -1607,7 +1607,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n#define SQUARE(x) ((x)*(x))\nint main(void) {\n    int n=3; printf(\"%d\\n\",SQUARE(n+1));\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#define SQUARE(x) ((x)*(x))\nint main(void) {\n    int n=3; printf(\"%d\\n\",SQUARE(n+1));\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 16.",
       "expected_stdout": "16\n",
@@ -1644,7 +1644,7 @@
         "correct_index": 0,
         "hints": [
           "Inspect the replacement tokens.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The expression would contain two modifications of i with no required sequencing."
       }
@@ -1686,7 +1686,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    FILE *f=tmpfile(); if(!f)return EXIT_FAILURE; if(fputs(\"7 9\",f)==EOF){fclose(f);return EXIT_FAILURE;} rewind(f); int a=0,b=0; if(fscanf(f,\"%d %d\",&a,&b)==2)printf(\"%d\\n\",a+b); fclose(f);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\n    FILE *f=tmpfile(); if(!f)return EXIT_FAILURE; if(fputs(\"7 9\",f)==EOF){fclose(f);return EXIT_FAILURE;} rewind(f); int a=0,b=0; if(fscanf(f,\"%d %d\",&a,&b)==2)printf(\"%d\\n\",a+b); fclose(f);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 16.",
       "expected_stdout": "16\n",
@@ -1723,7 +1723,7 @@
         "correct_index": 3,
         "hints": [
           "Reading must start where the written text begins.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "rewind resets the file position."
       }
@@ -1765,7 +1765,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    errno=0; char *end; const char *s=\"x\"; long v=strtol(s,&end,10); (void)v; puts(end==s?\"invalid\":\"ok\");\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\nint main(void) {\n    errno=0; char *end; const char *s=\"x\"; long v=strtol(s,&end,10); (void)v; puts(end==s?\"invalid\":\"ok\");\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: invalid.",
       "expected_stdout": "invalid\n",
@@ -1802,7 +1802,7 @@
         "correct_index": 2,
         "hints": [
           "The end pointer identifies where conversion stopped.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "No conversion leaves end at the original pointer."
       }
@@ -1844,7 +1844,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    unsigned flags=2u; flags|=4u; flags^=2u; printf(\"%u\\n\",flags);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nint main(void) {\n    unsigned flags=2u; flags|=4u; flags^=2u; printf(\"%u\\n\",flags);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 4.",
       "expected_stdout": "4\n",
@@ -1881,7 +1881,7 @@
         "correct_index": 3,
         "hints": [
           "Complement the selection mask then retain other bits.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "AND with the complement clears selected positions."
       }
@@ -1923,7 +1923,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstruct Node{int value;struct Node *next;};\nint main(void) {\n    struct Node b={8,NULL},a={3,&b}; int sum=0;for(struct Node *p=&a;p;p=p->next)sum+=p->value;printf(\"%d\\n\",sum);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nstruct Node{int value;struct Node *next;};\nint main(void) {\n    struct Node b={8,NULL},a={3,&b}; int sum=0;for(struct Node *p=&a;p;p=p->next)sum+=p->value;printf(\"%d\\n\",sum);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 11.",
       "expected_stdout": "11\n",
@@ -1960,7 +1960,7 @@
         "correct_index": 1,
         "hints": [
           "The final node has no successor.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "NULL terminates traversal."
       }
@@ -2002,7 +2002,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[3]; size_t size=0; a[size++]=4;a[size++]=9;int popped=a[--size];printf(\"%d %zu\\n\",popped,size);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    int a[3]; size_t size=0; a[size++]=4;a[size++]=9;int popped=a[--size];printf(\"%d %zu\\n\",popped,size);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 9 1.",
       "expected_stdout": "9 1\n",
@@ -2039,7 +2039,7 @@
         "correct_index": 3,
         "hints": [
           "The last remaining pushed value is four.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "LIFO returns four next."
       }
@@ -2069,7 +2069,7 @@
     "xp_reward": 0,
     "trust_status": "UNVERIFIED",
     "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
+    "teaching_mode": "interactive_lab",
     "formative_acknowledgment": "feedback_only",
     "learning_objectives": [
       "Queues",
@@ -2081,7 +2081,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[3]={0}; size_t head=2,count=0; a[(head+count)%3]=7;count++;a[(head+count)%3]=5;count++;int first=a[head];head=(head+1)%3;count--;printf(\"%d %d\\n\",first,a[head]);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    int a[3]={0}; size_t head=2,count=0; a[(head+count)%3]=7;count++;a[(head+count)%3]=5;count++;int first=a[head];head=(head+1)%3;count--;printf(\"%d %d\\n\",first,a[head]);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7 5.",
       "expected_stdout": "7 5\n",
@@ -2118,7 +2118,7 @@
         "correct_index": 2,
         "hints": [
           "Advance then reduce modulo three.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The next index wraps to zero."
       }
@@ -2160,7 +2160,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={2,5,7};int sum=0;for(size_t i=0;i<sizeof a/sizeof a[0];i++)sum+=a[i];printf(\"%d\\n\",sum);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <stddef.h>\nint main(void) {\n    int a[]={2,5,7};int sum=0;for(size_t i=0;i<sizeof a/sizeof a[0];i++)sum+=a[i];printf(\"%d\\n\",sum);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 14.",
       "expected_stdout": "14\n",
@@ -2197,7 +2197,7 @@
         "correct_index": 3,
         "hints": [
           "The final index would never be visited.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "Seven is the last element."
       }
@@ -2239,7 +2239,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int max2(int a,int b){return a>b?a:b;}\nint main(void) {\n    assert(max2(2,5)==5);assert(max2(-7,-2)==-2);assert(max2(4,4)==4);puts(\"tests passed\");\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <assert.h>\nstatic int max2(int a,int b){return a>b?a:b;}\nint main(void) {\n    assert(max2(2,5)==5);assert(max2(-7,-2)==-2);assert(max2(4,4)==4);puts(\"tests passed\");\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: tests passed.",
       "expected_stdout": "tests passed\n",
@@ -2276,7 +2276,7 @@
         "correct_index": 1,
         "hints": [
           "Both arguments must be negative.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The correct maximum is −2, not zero."
       }
@@ -2318,7 +2318,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=4;assert(n>0);n+=3;assert(n==7);printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <assert.h>\nint main(void) {\n    int n=4;assert(n>0);n+=3;assert(n==7);printf(\"%d\\n\",n);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
       "expected_stdout": "7\n",
@@ -2355,7 +2355,7 @@
         "correct_index": 3,
         "hints": [
           "Consider a build with assertions disabled.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "A required side effect could disappear."
       }
@@ -2397,7 +2397,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic bool quotient(int a,int b,int *out){if(!out||b==0||(a==INT_MIN&&b==-1))return false;*out=a/b;return true;}\nint main(void) {\n    int result=99;bool ok=quotient(0,3,&result);printf(\"%d %d\\n\",(int)ok,result);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\n#include <limits.h>\n#include <stdbool.h>\nstatic bool quotient(int a,int b,int *out){if(!out||b==0||(a==INT_MIN&&b==-1))return false;*out=a/b;return true;}\nint main(void) {\n    int result=99;bool ok=quotient(0,3,&result);printf(\"%d %d\\n\",(int)ok,result);\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: 1 0.",
       "expected_stdout": "1 0\n",
@@ -2434,7 +2434,7 @@
         "correct_index": 3,
         "hints": [
           "The zero-divisor check precedes division.",
-          "Apply the stated C contract to the alternatives."
+          "Test the proposed answer against the precise C17 rule in this lesson and the changed input or condition."
         ],
         "explanation": "The function returns failure without writing the result."
       }
