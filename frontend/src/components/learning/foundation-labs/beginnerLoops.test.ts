@@ -23,7 +23,7 @@ describe("beginner loop laboratories",()=>{
  it("visits exactly the distinct unordered index pairs",()=>{
   for(let n=0;n<=6;n++){
    const frames=dependentPairs.trace({n});const pairs=frames.filter(f=>f.title.startsWith("Pair ("));
-   expect(pairs.length).toBe(n*(n-1)/2);expect(new Set(pairs.map(f=>f.title)).size).toBe(pairs.length);
+   expect(pairs.length).toBe(n<2?0:n*(n-1)/2);expect(new Set(pairs.map(f=>f.title)).size).toBe(pairs.length);
    for(const pair of pairs){const m=pair.title.match(/\((\d+),(\d+)\)/)!;expect(Number(m[1])).toBeLessThan(Number(m[2]));}
    expect(frames[frames.length-1].output).toBe(String(n*(n-1)/2));
   }
