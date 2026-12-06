@@ -1,3 +1,4 @@
+import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -49,6 +50,7 @@ type Step = {
   formula?: string;
   tip?: string;
   code?: string;
+  teaching_cases?: TeachingCase[];
   language?: string;
   answer_placeholder?: string;
   prompt?: string;
@@ -883,7 +885,9 @@ export default function LessonPlayer() {
             </div>
           )}
 
-          {step.code && (
+          {step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
+
+          {step.code && !step.teaching_cases?.length && (
             <pre className="mb-4 overflow-x-auto rounded-xl border border-white/10 bg-[#101820] p-4 text-sm leading-6 text-slate-100">
               <code>{step.code}</code>
             </pre>
