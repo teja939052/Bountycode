@@ -3761,9 +3761,9 @@
         },
         {
           "label": "Case B",
-          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nThread t=new Thread(()->System.out.println(Thread.currentThread()==Thread.currentThread()));t.run();System.out.println(t.getState());\n}\n}\n",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nThread caller=Thread.currentThread();Thread t=new Thread(()->System.out.println(Thread.currentThread()==caller));t.run();System.out.println(t.getState());\n}\n}\n",
           "illustrative_output": "true\nNEW\n",
-          "reasoning": "Thread.start schedules a new thread to execute run. Calling run directly executes it in the caller. join waits for the started thread to terminate. The changed case prints \"true\\nNEW\"."
+          "reasoning": "Calling run directly executes on the caller thread, and the Thread object remains in NEW state."
         }
       ]
     },
@@ -3782,7 +3782,7 @@
           "The caller needs completion before continuing.",
           "Trace the changed statements from top to bottom."
         ],
-        "explanation": "Thread.start schedules a new thread to execute run. Calling run directly executes it in the caller. join waits for the started thread to terminate."
+        "explanation": "Calling run directly executes on the caller thread, and the Thread object remains in NEW state."
       }
     ],
     "assessment": [
