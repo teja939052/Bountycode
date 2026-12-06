@@ -2719,7 +2719,10 @@
     "ct_v2_intake_drafts": 88,
     "pseudocode_units_planned": 90,
     "pseudocode_units_authored": 90,
-    "pseudocode_v2_intake_drafts": 88
+    "pseudocode_v2_intake_drafts": 88,
+    "c_units_planned": 100,
+    "c_units_authored": 4,
+    "cpp_units_authored": 0
   },
   "computational_thinking": {
     "status": "DRAFT_AUTHORED",
@@ -4285,6 +4288,618 @@
             "status": "DRAFT_AUTHORED",
             "draft_lesson_id": "kinetic.pseudo.independent.10.v2",
             "teaching_mode": "worked_example"
+          }
+        ]
+      }
+    ]
+  },
+  "c_language": {
+    "status": "DRAFT_IN_PROGRESS",
+    "target_units": 100,
+    "scope": "C17-specific contracts, worked code and placement application. Reuse four existing Kinetic drafts; reconcile legacy non-Kinetic lessons separately before global coverage claims.",
+    "groups": [
+      {
+        "id": "toolchain",
+        "units": [
+          {
+            "planning_id": "plan.c.001",
+            "title": "Translation units",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.c.001.v1",
+            "teaching_mode": "concise_explanation"
+          },
+          {
+            "planning_id": "plan.c.002",
+            "title": "Compilation and linking",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.003",
+            "title": "main",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.toolchain.01",
+            "title": "Separate declaration and definition across files",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.toolchain.02",
+            "title": "Internal versus external linkage",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.toolchain.03",
+            "title": "Use compiler warnings as feedback",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.toolchain.04",
+            "title": "Return an exit status",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "types",
+        "units": [
+          {
+            "planning_id": "plan.c.004",
+            "title": "Types and ranges",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.005",
+            "title": "Integer promotions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.c.005.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.c.006",
+            "title": "Conversions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.007",
+            "title": "Operators",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.008",
+            "title": "Precedence",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.types.01",
+            "title": "Unsigned wrap versus signed overflow",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.types.02",
+            "title": "Integer division and remainder",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.types.03",
+            "title": "Widen before multiplying",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.types.04",
+            "title": "Floating point rounding",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.types.05",
+            "title": "Character codes and digit conversion",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.types.06",
+            "title": "Boolean values with stdbool",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "io",
+        "units": [
+          {
+            "planning_id": "plan.c.009",
+            "title": "Formatted input",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.010",
+            "title": "Formatted output",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.io.01",
+            "title": "Check scanf conversion count",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.io.02",
+            "title": "Read a bounded line with fgets",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.io.03",
+            "title": "Parse integer text with strtol",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.io.04",
+            "title": "Format integer types portably",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "control",
+        "units": [
+          {
+            "planning_id": "plan.c.011",
+            "title": "Conditionals",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.012",
+            "title": "Switch",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.013",
+            "title": "For loops",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.014",
+            "title": "While loops",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.015",
+            "title": "Do while",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.016",
+            "title": "Break and continue",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.control.01",
+            "title": "Short-circuit evaluation in C",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.control.02",
+            "title": "Postfix versus prefix increment",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.control.03",
+            "title": "Switch fallthrough and break",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.control.04",
+            "title": "Nested loop bounds",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.control.05",
+            "title": "Loop termination and update order",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "functions",
+        "units": [
+          {
+            "planning_id": "plan.c.017",
+            "title": "Functions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.018",
+            "title": "Prototypes",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.019",
+            "title": "Recursion",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.020",
+            "title": "Scope",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.021",
+            "title": "Storage duration",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.functions.01",
+            "title": "Pass an integer by value",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.functions.02",
+            "title": "Return an output through a pointer",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.functions.03",
+            "title": "Static local state across calls",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.functions.04",
+            "title": "Recursive base case and stack state",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "arrays",
+        "units": [
+          {
+            "planning_id": "plan.c.022",
+            "title": "Arrays",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.023",
+            "title": "Multidimensional arrays",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.024",
+            "title": "Strings",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.025",
+            "title": "Null terminators",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.c.025.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.c.arrays.01",
+            "title": "Array length before decay",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.arrays.02",
+            "title": "Pass array with explicit length",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.arrays.03",
+            "title": "Find first and last positions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.arrays.04",
+            "title": "Shift elements with spare capacity",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.arrays.05",
+            "title": "Copy overlapping buffers with memmove",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.arrays.06",
+            "title": "Compare strings with strcmp",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.arrays.07",
+            "title": "Bound string concatenation",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "pointers",
+        "units": [
+          {
+            "planning_id": "plan.c.026",
+            "title": "Pointer types",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.027",
+            "title": "Address and dereference",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.028",
+            "title": "Pointer arithmetic",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.029",
+            "title": "Array decay",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.030",
+            "title": "Pointer parameters",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.031",
+            "title": "Double pointers",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.032",
+            "title": "Const pointers",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.033",
+            "title": "Function pointers",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.pointers.01",
+            "title": "Null checks and pointer contracts",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.pointers.02",
+            "title": "One-past pointer is not dereferenceable",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.pointers.03",
+            "title": "Pointer to an array versus array of pointers",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.pointers.04",
+            "title": "Pointer comparison within one array",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.pointers.05",
+            "title": "Pointer-to-pointer output parameter",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "objects",
+        "units": [
+          {
+            "planning_id": "plan.c.034",
+            "title": "Structs",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.035",
+            "title": "Unions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.036",
+            "title": "Enums",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.037",
+            "title": "Typedef",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.038",
+            "title": "Padding",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.objects.01",
+            "title": "Designated initializers",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.objects.02",
+            "title": "Pass struct by value versus pointer",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.objects.03",
+            "title": "Use size_t for object sizes",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "memory",
+        "units": [
+          {
+            "planning_id": "plan.c.039",
+            "title": "Malloc",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.040",
+            "title": "Calloc",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.041",
+            "title": "Realloc",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.042",
+            "title": "Free",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.043",
+            "title": "Lifetime",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.044",
+            "title": "Undefined behavior",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.045",
+            "title": "Buffer bounds",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.memory.01",
+            "title": "Allocation size overflow guard",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.memory.02",
+            "title": "Retain original pointer on realloc failure",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.memory.03",
+            "title": "Ownership and single cleanup path",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.memory.04",
+            "title": "Initialize allocated elements",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "preprocessor",
+        "units": [
+          {
+            "planning_id": "plan.c.046",
+            "title": "Preprocessor",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.047",
+            "title": "Macros",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.048",
+            "title": "Header guards",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.c.048.v1",
+            "teaching_mode": "concise_explanation"
+          }
+        ]
+      },
+      {
+        "id": "files",
+        "units": [
+          {
+            "planning_id": "plan.c.049",
+            "title": "File IO",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.050",
+            "title": "Error handling",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "structures",
+        "units": [
+          {
+            "planning_id": "plan.c.051",
+            "title": "Bit operations",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.052",
+            "title": "Linked lists",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.053",
+            "title": "Stacks",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.054",
+            "title": "Queues",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "testing",
+        "units": [
+          {
+            "planning_id": "plan.c.055",
+            "title": "Debugging",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.c.056",
+            "title": "Unit testing",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.testing.01",
+            "title": "Use assert for regression checks",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.c.testing.02",
+            "title": "Separate error status and output value",
+            "status": "PLANNED"
+          }
+        ]
+      }
+    ]
+  },
+  "cpp_language": {
+    "status": "PLANNED",
+    "target_units": 120,
+    "scope": "C++17/20 language-specific outcomes; first batch starts four legacy planning units, remaining scope not yet detailed.",
+    "groups": [
+      {
+        "id": "foundations",
+        "units": [
+          {
+            "planning_id": "plan.cpp.002",
+            "title": "Const correctness",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.cpp.003",
+            "title": "Overloads",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.cpp.004",
+            "title": "Default arguments",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.cpp.005",
+            "title": "Namespaces",
+            "status": "PLANNED"
           }
         ]
       }
