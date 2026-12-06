@@ -41,10 +41,10 @@ def build_candidates(records, mastery_levels, *, minimum_prerequisite_level=3):
     return [Candidate(action_id=r.action_id,skill_id=r.skill_id,domain=r.domain,kind=r.kind,content_id=r.content_id,content_version=r.version,estimated_minutes=r.minutes,trust_status=r.trust,serving_status=r.publication,prerequisites_met=all(mastery_levels.get(s,0)>=minimum_prerequisite_level for s in r.prerequisites),available=r.available,quality=r.quality,difficulty_fit=r.difficulty_fit,novelty=r.novelty,dependency_importance=r.dependency_importance,retention_urgency=r.retention_urgency,repair_urgency=r.repair_urgency,language=r.language,obligation_id=r.obligation_id) for r in records]
 
 
-def plan_from_snapshot(*, day,budget_minutes,language,signals,targets,existing,records,mastery_levels,score_action):
+def plan_from_snapshot(*, day,budget_minutes,language,signals,targets,existing,records,mastery_levels,score_action,taught_skills=(),practiced_skills=(),completed_content=()):
     """Pure entrypoint for DailyPlanner after loading one consistent server snapshot.
     ExistingMission values must come from durable mission records, not skill state.
     """
     evidence={s.skill_id:SkillEvidence(s.mastery if s.independent_count else None,s.independent_count) for s in signals}
-    context=PlanningContext(day,budget_minutes,language,evidence,tuple(targets),tuple(existing))
+    context=PlanningContext(day,budget_minutes,language,evidence,tuple(targets),tuple(existing),frozenset(taught_skills),frozenset(practiced_skills),frozenset(completed_content))
     return schedule_day(context,build_candidates(records,mastery_levels),score_action=score_action)
