@@ -268,6 +268,25 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     assert result["result"]["retention_verified"] is True
                     assert card.next_review > datetime.now(timezone.utc)
                     assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 4
+                    # Withdrawal must never strand a learner or generate evidence.
+                    other_check=await checks.start(db,other.id,skill.name)
+                    withdrawn_id=other_check["question"]["id"]
+                    metadata=(await db.execute(select(QuestionMetadata).where(QuestionMetadata.question_id==withdrawn_id))).scalar_one()
+                    metadata.serving_status="REVOKED"
+                    await db.flush()
+                    replacement=await checks.start(db,other.id,skill.name)
+                    assert replacement["question"]["id"]!=withdrawn_id
+                    assert replacement["session_id"]!=other_check["session_id"]
+                    abandoned=await db.get(LearningSession,__import__("uuid").UUID(other_check["session_id"]))
+                    assert abandoned.simulation_states["withdrawn"] is True and abandoned.completed is False
+                    with pytest.raises(HTTPException) as exc:
+                        await checks.answer(db,other.id,abandoned.id,uuid4(),"0","v1")
+                    assert exc.value.status_code==409
+                    assert (await db.execute(select(func.count()).select_from(LearningAttempt).where(LearningAttempt.user_id==other.id))).scalar_one()==0
+                    # Re-publication must not reuse a previously exposed question.
+                    metadata.serving_status="PUBLISHED"
+                    await db.flush()
+                    assert (await checks.start(db,other.id,skill.name))["session_id"]==replacement["session_id"]
                     await db.commit()
                 await conn.execute(text("DROP SCHEMA "+schema+" CASCADE"))
     finally:
