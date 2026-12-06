@@ -1,0 +1,1434 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.prefix.13.v3",
+    "lesson_id": "kinetic.dsa.pattern.prefix.13.v3",
+    "planning_id": "expand.pattern.prefix.13",
+    "title": "Fenwick low-bit intervals",
+    "version": "1.0.0",
+    "skill_id": "dsa.fenwick_tree",
+    "srs_concept_tag": "dsa.fenwick_tree",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A Fenwick tree stores block sums ending at each one-based index i. The block length is lowbit(i)=i&-i; the inclusive block starts at i-lowbit(i)+1. Index zero is a sentinel, never a normal update position.",
+    "concept_explanation": {
+      "title": "Fenwick low-bit intervals",
+      "text": "A Fenwick tree stores block sums ending at each one-based index i. The block length is lowbit(i)=i&-i; the inclusive block starts at i-lowbit(i)+1. Index zero is a sentinel, never a normal update position."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fenwick low-bit intervals",
+      "List the stored interval for each index 1 through 16."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[6]\nn=len(a)\ni=a[0];print(i-(i&-i)+1,i)\n",
+      "expected_stdout": "5 6\n",
+      "explanation": "A Fenwick tree stores block sums ending at each one-based index i. The block length is lowbit(i)=i&-i; the inclusive block starts at i-lowbit(i)+1. Index zero is a sentinel, never a normal update position.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Index six",
+          "code": "a=[6]\nn=len(a)\ni=a[0];print(i-(i&-i)+1,i)\n",
+          "illustrative_output": "5 6\n",
+          "reasoning": "Lowbit(6)=2, block [5,6]."
+        },
+        {
+          "label": "Index eight",
+          "code": "a=[8]\nn=len(a)\ni=a[0];print(i-(i&-i)+1,i)\n",
+          "illustrative_output": "1 8\n",
+          "reasoning": "Lowbit(8)=8, block [1,8]."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "library": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "complexity": "O(1) fixed-width lowbit operation.",
+          "pitfall": "Check array capacity and index conventions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Index six",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={6};int n=1;\nint i=a[0];printf(\"%lld %lld\\n\",(long long)(i-(i&-i)+1),(long long)(i));\nreturn 0;}\n",
+              "illustrative_output": "5 6\n",
+              "reasoning": "Lowbit(6)=2, block [5,6]."
+            },
+            {
+              "label": "Index eight",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={8};int n=1;\nint i=a[0];printf(\"%lld %lld\\n\",(long long)(i-(i&-i)+1),(long long)(i));\nreturn 0;}\n",
+              "illustrative_output": "1 8\n",
+              "reasoning": "Lowbit(8)=8, block [1,8]."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "library": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "complexity": "O(1) fixed-width lowbit operation.",
+          "pitfall": "Don't confuse zero-based inputs and one-based Fenwick indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Index six",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={6};int n=(int)a.size();\nint i=a[0];std::cout<<(i-(i&-i)+1)<<\" \"<<(i)<<\"\\n\";\n}\n",
+              "illustrative_output": "5 6\n",
+              "reasoning": "Lowbit(6)=2, block [5,6]."
+            },
+            {
+              "label": "Index eight",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={8};int n=(int)a.size();\nint i=a[0];std::cout<<(i-(i&-i)+1)<<\" \"<<(i)<<\"\\n\";\n}\n",
+              "illustrative_output": "1 8\n",
+              "reasoning": "Lowbit(8)=8, block [1,8]."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "library": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "complexity": "O(1) fixed-width lowbit operation.",
+          "pitfall": "Negative indices can hide off-by-one mistakes.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Index six",
+              "code": "a=[6]\nn=len(a)\ni=a[0];print(i-(i&-i)+1,i)\n",
+              "illustrative_output": "5 6\n",
+              "reasoning": "Lowbit(6)=2, block [5,6]."
+            },
+            {
+              "label": "Index eight",
+              "code": "a=[8]\nn=len(a)\ni=a[0];print(i-(i&-i)+1,i)\n",
+              "illustrative_output": "1 8\n",
+              "reasoning": "Lowbit(8)=8, block [1,8]."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "library": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "complexity": "O(1) fixed-width lowbit operation.",
+          "pitfall": "Use long when aggregate values exceed int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Index six",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={6};int n=a.length;\nint i=a[0];System.out.println((i-(i&-i)+1)+\" \"+(i));\n}}\n",
+              "illustrative_output": "5 6\n",
+              "reasoning": "Lowbit(6)=2, block [5,6]."
+            },
+            {
+              "label": "Index eight",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={8};int n=a.length;\nint i=a[0];System.out.println((i-(i&-i)+1)+\" \"+(i));\n}}\n",
+              "illustrative_output": "1 8\n",
+              "reasoning": "Lowbit(8)=8, block [1,8]."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.prefix.13.v3.practice",
+        "question": "Predict the exact output of \"Index eight\".",
+        "options": [
+          "5 6",
+          "1 8",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look at j += j&-j.",
+          "Use one-based tree positions."
+        ],
+        "explanation": "Lowbit(8)=8, block [1,8]."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.prefix.13.v3.check",
+        "question": "Why does the update loop require a positive index?",
+        "options": [
+          "Zero has no binary representation",
+          "Every index must be odd",
+          "At zero lowbit is zero, so advancing would not progress",
+          "Fenwick stores only even indices"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Look at j += j&-j.",
+          "Use one-based tree positions."
+        ],
+        "explanation": "A Fenwick tree stores block sums ending at each one-based index i. The block length is lowbit(i)=i&-i; the inclusive block starts at i-lowbit(i)+1. Index zero is a sentinel, never a normal update position."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "List the stored interval for each index 1 through 16."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.prefix.14.v3",
+    "lesson_id": "kinetic.dsa.pattern.prefix.14.v3",
+    "planning_id": "expand.pattern.prefix.14",
+    "title": "Fenwick point addition and prefix query",
+    "version": "1.0.0",
+    "skill_id": "dsa.fenwick_tree",
+    "srs_concept_tag": "dsa.fenwick_tree",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A Fenwick update adds delta to every ancestor block containing the updated position by advancing j+=lowbit(j). A prefix query partitions [1,i] into disjoint blocks by moving j-=lowbit(j). Here add 5 to one-based position ARG and query prefix ending at ARG2.",
+    "concept_explanation": {
+      "title": "Fenwick point addition and prefix query",
+      "text": "A Fenwick update adds delta to every ancestor block containing the updated position by advancing j+=lowbit(j). A prefix query partitions [1,i] into disjoint blocks by moving j-=lowbit(j). Here add 5 to one-based position ARG and query prefix ending at ARG2."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fenwick point addition and prefix query",
+      "Compare repeated point updates and prefix queries with a direct array oracle."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,4,1,3]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\nj=2\nwhile j<=n:bit[j]+=5;j+=j&-j\nj=3;s=0\nwhile j:s+=bit[j];j-=j&-j\nprint(s)\n",
+      "expected_stdout": "12\n",
+      "explanation": "A Fenwick update adds delta to every ancestor block containing the updated position by advancing j+=lowbit(j). A prefix query partitions [1,i] into disjoint blocks by moving j-=lowbit(j). Here add 5 to one-based position ARG and query prefix ending at ARG2.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Middle update",
+          "code": "a=[2,4,1,3]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\nj=2\nwhile j<=n:bit[j]+=5;j+=j&-j\nj=3;s=0\nwhile j:s+=bit[j];j-=j&-j\nprint(s)\n",
+          "illustrative_output": "12\n",
+          "reasoning": "Updated prefix through position 3: 2+9+1=12."
+        },
+        {
+          "label": "Last update",
+          "code": "a=[2,4,1,3]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\nj=4\nwhile j<=n:bit[j]+=5;j+=j&-j\nj=3;s=0\nwhile j:s+=bit[j];j-=j&-j\nprint(s)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Prefix through position 3 is unaffected."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "library": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "complexity": "O(n log n) fixture build, O(log n) per operation, O(n) storage.",
+          "pitfall": "Check array capacity and index conventions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Middle update",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,4,1,3};int n=4;\nlong long bit[32]={0};for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];for(int j=2;j<=n;j+=j&-j)bit[j]+=5;long long sum=0;for(int j=3;j>0;j-=j&-j)sum+=bit[j];printf(\"%lld\\n\",(long long)(sum));\nreturn 0;}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Updated prefix through position 3: 2+9+1=12."
+            },
+            {
+              "label": "Last update",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,4,1,3};int n=4;\nlong long bit[32]={0};for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];for(int j=4;j<=n;j+=j&-j)bit[j]+=5;long long sum=0;for(int j=3;j>0;j-=j&-j)sum+=bit[j];printf(\"%lld\\n\",(long long)(sum));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Prefix through position 3 is unaffected."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "library": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "complexity": "O(n log n) fixture build, O(log n) per operation, O(n) storage.",
+          "pitfall": "Don't confuse zero-based inputs and one-based Fenwick indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Middle update",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,1,3};int n=(int)a.size();\nlong long bit[32]={0};for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];for(int j=2;j<=n;j+=j&-j)bit[j]+=5;long long sum=0;for(int j=3;j>0;j-=j&-j)sum+=bit[j];std::cout<<(sum)<<\"\\n\";\n}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Updated prefix through position 3: 2+9+1=12."
+            },
+            {
+              "label": "Last update",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,1,3};int n=(int)a.size();\nlong long bit[32]={0};for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];for(int j=4;j<=n;j+=j&-j)bit[j]+=5;long long sum=0;for(int j=3;j>0;j-=j&-j)sum+=bit[j];std::cout<<(sum)<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Prefix through position 3 is unaffected."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "library": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "complexity": "O(n log n) fixture build, O(log n) per operation, O(n) storage.",
+          "pitfall": "Negative indices can hide off-by-one mistakes.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Middle update",
+              "code": "a=[2,4,1,3]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\nj=2\nwhile j<=n:bit[j]+=5;j+=j&-j\nj=3;s=0\nwhile j:s+=bit[j];j-=j&-j\nprint(s)\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Updated prefix through position 3: 2+9+1=12."
+            },
+            {
+              "label": "Last update",
+              "code": "a=[2,4,1,3]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\nj=4\nwhile j<=n:bit[j]+=5;j+=j&-j\nj=3;s=0\nwhile j:s+=bit[j];j-=j&-j\nprint(s)\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Prefix through position 3 is unaffected."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "library": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "complexity": "O(n log n) fixture build, O(log n) per operation, O(n) storage.",
+          "pitfall": "Use long when aggregate values exceed int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Middle update",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,1,3};int n=a.length;\nlong[] bit=new long[32];for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];for(int j=2;j<=n;j+=j&-j)bit[j]+=5;long sum=0;for(int j=3;j>0;j-=j&-j)sum+=bit[j];System.out.println(sum);\n}}\n",
+              "illustrative_output": "12\n",
+              "reasoning": "Updated prefix through position 3: 2+9+1=12."
+            },
+            {
+              "label": "Last update",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,1,3};int n=a.length;\nlong[] bit=new long[32];for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];for(int j=4;j<=n;j+=j&-j)bit[j]+=5;long sum=0;for(int j=3;j>0;j-=j&-j)sum+=bit[j];System.out.println(sum);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Prefix through position 3 is unaffected."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.prefix.14.v3.practice",
+        "question": "Predict the exact output of \"Last update\".",
+        "options": [
+          "12",
+          "No output",
+          "7",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Prefix query consumes a block ending at its current index.",
+          "Then skip the consumed block."
+        ],
+        "explanation": "Prefix through position 3 is unaffected."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.prefix.14.v3.check",
+        "question": "Which direction does a prefix query move?",
+        "options": [
+          "Toward larger indices by adding lowbit",
+          "To the next index only",
+          "To index n every time",
+          "Toward smaller indices by subtracting lowbit"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Prefix query consumes a block ending at its current index.",
+          "Then skip the consumed block."
+        ],
+        "explanation": "A Fenwick update adds delta to every ancestor block containing the updated position by advancing j+=lowbit(j). A prefix query partitions [1,i] into disjoint blocks by moving j-=lowbit(j). Here add 5 to one-based position ARG and query prefix ending at ARG2."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare repeated point updates and prefix queries with a direct array oracle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.prefix.15.v3",
+    "lesson_id": "kinetic.dsa.pattern.prefix.15.v3",
+    "planning_id": "expand.pattern.prefix.15",
+    "title": "Fenwick arbitrary range sum",
+    "version": "1.0.0",
+    "skill_id": "dsa.fenwick_tree",
+    "srs_concept_tag": "dsa.fenwick_tree",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Fenwick range sums use two prefix queries: inclusive one-based [l,r] equals prefix(r)-prefix(l-1). Both use current block sums, so point updates remain reflected.",
+    "concept_explanation": {
+      "title": "Fenwick arbitrary range sum",
+      "text": "Fenwick range sums use two prefix queries: inclusive one-based [l,r] equals prefix(r)-prefix(l-1). Both use current block sums, so point updates remain reflected."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fenwick arbitrary range sum",
+      "Test singleton, negative values and first-position ranges after updates."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[3,-1,4,2]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\ndef pref(j):\n    s=0\n    while j:s+=bit[j];j-=j&-j\n    return s\nprint(pref(3)-pref(2-1))\n",
+      "expected_stdout": "3\n",
+      "explanation": "Fenwick range sums use two prefix queries: inclusive one-based [l,r] equals prefix(r)-prefix(l-1). Both use current block sums, so point updates remain reflected.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Interior",
+          "code": "a=[3,-1,4,2]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\ndef pref(j):\n    s=0\n    while j:s+=bit[j];j-=j&-j\n    return s\nprint(pref(3)-pref(2-1))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Positions 2 and 3 sum to 3."
+        },
+        {
+          "label": "Full range",
+          "code": "a=[3,-1,4,2]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\ndef pref(j):\n    s=0\n    while j:s+=bit[j];j-=j&-j\n    return s\nprint(pref(4)-pref(1-1))\n",
+          "illustrative_output": "8\n",
+          "reasoning": "All values sum to 8."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "library": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "complexity": "O(log n) range query after build; O(n) storage.",
+          "pitfall": "Check array capacity and index conventions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,-1,4,2};int n=4;\nlong long bit[32]={0};for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];long long x=0,y=0;for(int j=3;j>0;j-=j&-j)x+=bit[j];for(int j=2-1;j>0;j-=j&-j)y+=bit[j];printf(\"%lld\\n\",(long long)(x-y));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Positions 2 and 3 sum to 3."
+            },
+            {
+              "label": "Full range",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,-1,4,2};int n=4;\nlong long bit[32]={0};for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];long long x=0,y=0;for(int j=4;j>0;j-=j&-j)x+=bit[j];for(int j=1-1;j>0;j-=j&-j)y+=bit[j];printf(\"%lld\\n\",(long long)(x-y));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "All values sum to 8."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "library": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "complexity": "O(log n) range query after build; O(n) storage.",
+          "pitfall": "Don't confuse zero-based inputs and one-based Fenwick indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,-1,4,2};int n=(int)a.size();\nlong long bit[32]={0};for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];long long x=0,y=0;for(int j=3;j>0;j-=j&-j)x+=bit[j];for(int j=2-1;j>0;j-=j&-j)y+=bit[j];std::cout<<(x-y)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Positions 2 and 3 sum to 3."
+            },
+            {
+              "label": "Full range",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,-1,4,2};int n=(int)a.size();\nlong long bit[32]={0};for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];long long x=0,y=0;for(int j=4;j>0;j-=j&-j)x+=bit[j];for(int j=1-1;j>0;j-=j&-j)y+=bit[j];std::cout<<(x-y)<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "All values sum to 8."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "library": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "complexity": "O(log n) range query after build; O(n) storage.",
+          "pitfall": "Negative indices can hide off-by-one mistakes.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "a=[3,-1,4,2]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\ndef pref(j):\n    s=0\n    while j:s+=bit[j];j-=j&-j\n    return s\nprint(pref(3)-pref(2-1))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Positions 2 and 3 sum to 3."
+            },
+            {
+              "label": "Full range",
+              "code": "a=[3,-1,4,2]\nn=len(a)\nbit=[0]*(n+1)\nfor i,x in enumerate(a,1):\n    j=i\n    while j<=n:bit[j]+=x;j+=j&-j\ndef pref(j):\n    s=0\n    while j:s+=bit[j];j-=j&-j\n    return s\nprint(pref(4)-pref(1-1))\n",
+              "illustrative_output": "8\n",
+              "reasoning": "All values sum to 8."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "library": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "complexity": "O(log n) range query after build; O(n) storage.",
+          "pitfall": "Use long when aggregate values exceed int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Interior",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,-1,4,2};int n=a.length;\nlong[] bit=new long[32];for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];long x=0,y=0;for(int j=3;j>0;j-=j&-j)x+=bit[j];for(int j=2-1;j>0;j-=j&-j)y+=bit[j];System.out.println(x-y);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Positions 2 and 3 sum to 3."
+            },
+            {
+              "label": "Full range",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,-1,4,2};int n=a.length;\nlong[] bit=new long[32];for(int i=1;i<=n;i++)for(int j=i;j<=n;j+=j&-j)bit[j]+=a[i-1];long x=0,y=0;for(int j=4;j>0;j-=j&-j)x+=bit[j];for(int j=1-1;j>0;j-=j&-j)y+=bit[j];System.out.println(x-y);\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "All values sum to 8."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.prefix.15.v3.practice",
+        "question": "Predict the exact output of \"Full range\".",
+        "options": [
+          "3",
+          "No output",
+          "An error occurs",
+          "8"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Remove the elements strictly before l.",
+          "Prefix zero equals zero."
+        ],
+        "explanation": "All values sum to 8."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.prefix.15.v3.check",
+        "question": "Which prefix must be subtracted for inclusive [l,r]?",
+        "options": [
+          "prefix(l-1)",
+          "prefix(l)",
+          "prefix(r-1)",
+          "prefix(r+1)"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Remove the elements strictly before l.",
+          "Prefix zero equals zero."
+        ],
+        "explanation": "Fenwick range sums use two prefix queries: inclusive one-based [l,r] equals prefix(r)-prefix(l-1). Both use current block sums, so point updates remain reflected."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test singleton, negative values and first-position ranges after updates."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.prefix.16.v3",
+    "lesson_id": "kinetic.dsa.pattern.prefix.16.v3",
+    "planning_id": "expand.pattern.prefix.16",
+    "title": "Segment tree point replacement and range sum",
+    "version": "1.0.0",
+    "skill_id": "dsa.segment_tree",
+    "srs_concept_tag": "dsa.segment_tree",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An iterative segment tree stores leaves at positions base+i, with base a power of two at least n. Parents hold combined sums. A point replacement recomputes ancestors; half-open range query takes disjoint boundary nodes while moving upward.",
+    "concept_explanation": {
+      "title": "Segment tree point replacement and range sum",
+      "text": "An iterative segment tree stores leaves at positions base+i, with base a power of two at least n. Parents hold combined sums. A point replacement recomputes ancestors; half-open range query takes disjoint boundary nodes while moving upward."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Segment tree point replacement and range sum",
+      "Generalize range query endpoints and compare with direct range sums after updates."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,4,1,3]\nn=len(a)\nb=1\nwhile b<n:b*=2\nt=[0]*(2*b);t[b:b+n]=a\nfor i in range(b-1,0,-1):t[i]=t[2*i]+t[2*i+1]\np=b+1;t[p]=10;p//=2\nwhile p:t[p]=t[2*p]+t[2*p+1];p//=2\nl,r=b+1,b+3;s=0\nwhile l<r:\n    if l%2:s+=t[l];l+=1\n    if r%2:r-=1;s+=t[r]\n    l//=2;r//=2\nprint(s)\n",
+      "expected_stdout": "11\n",
+      "explanation": "An iterative segment tree stores leaves at positions base+i, with base a power of two at least n. Parents hold combined sums. A point replacement recomputes ancestors; half-open range query takes disjoint boundary nodes while moving upward.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Middle replacement",
+          "code": "a=[2,4,1,3]\nn=len(a)\nb=1\nwhile b<n:b*=2\nt=[0]*(2*b);t[b:b+n]=a\nfor i in range(b-1,0,-1):t[i]=t[2*i]+t[2*i+1]\np=b+1;t[p]=10;p//=2\nwhile p:t[p]=t[2*p]+t[2*p+1];p//=2\nl,r=b+1,b+3;s=0\nwhile l<r:\n    if l%2:s+=t[l];l+=1\n    if r%2:r-=1;s+=t[r]\n    l//=2;r//=2\nprint(s)\n",
+          "illustrative_output": "11\n",
+          "reasoning": "Replace index 1 by 10, query [1,3) gives 11."
+        },
+        {
+          "label": "Outside query",
+          "code": "a=[2,4,1,3]\nn=len(a)\nb=1\nwhile b<n:b*=2\nt=[0]*(2*b);t[b:b+n]=a\nfor i in range(b-1,0,-1):t[i]=t[2*i]+t[2*i+1]\np=b+3;t[p]=10;p//=2\nwhile p:t[p]=t[2*p]+t[2*p+1];p//=2\nl,r=b+1,b+3;s=0\nwhile l<r:\n    if l%2:s+=t[l];l+=1\n    if r%2:r-=1;s+=t[r]\n    l//=2;r//=2\nprint(s)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Replace index 3, query [1,3) stays 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "library": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "complexity": "O(n) build, O(log n) point update and range query, O(n) storage.",
+          "pitfall": "Check array capacity and index conventions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Middle replacement",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,4,1,3};int n=4;\nint b=1;while(b<n)b*=2;long long t[64]={0};for(int i=0;i<n;i++)t[b+i]=a[i];for(int i=b-1;i>0;i--)t[i]=t[2*i]+t[2*i+1];int p=b+1;t[p]=10;for(p/=2;p>0;p/=2)t[p]=t[2*p]+t[2*p+1];int l=b+1,r=b+3;long long sum=0;while(l<r){if(l%2==1)sum+=t[l++];if(r%2==1)sum+=t[--r];l/=2;r/=2;}printf(\"%lld\\n\",(long long)(sum));\nreturn 0;}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "Replace index 1 by 10, query [1,3) gives 11."
+            },
+            {
+              "label": "Outside query",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={2,4,1,3};int n=4;\nint b=1;while(b<n)b*=2;long long t[64]={0};for(int i=0;i<n;i++)t[b+i]=a[i];for(int i=b-1;i>0;i--)t[i]=t[2*i]+t[2*i+1];int p=b+3;t[p]=10;for(p/=2;p>0;p/=2)t[p]=t[2*p]+t[2*p+1];int l=b+1,r=b+3;long long sum=0;while(l<r){if(l%2==1)sum+=t[l++];if(r%2==1)sum+=t[--r];l/=2;r/=2;}printf(\"%lld\\n\",(long long)(sum));\nreturn 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Replace index 3, query [1,3) stays 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "library": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "complexity": "O(n) build, O(log n) point update and range query, O(n) storage.",
+          "pitfall": "Don't confuse zero-based inputs and one-based Fenwick indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Middle replacement",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,1,3};int n=(int)a.size();\nint b=1;while(b<n)b*=2;long long t[64]={0};for(int i=0;i<n;i++)t[b+i]=a[i];for(int i=b-1;i>0;i--)t[i]=t[2*i]+t[2*i+1];int p=b+1;t[p]=10;for(p/=2;p>0;p/=2)t[p]=t[2*p]+t[2*p+1];int l=b+1,r=b+3;long long sum=0;while(l<r){if(l%2==1)sum+=t[l++];if(r%2==1)sum+=t[--r];l/=2;r/=2;}std::cout<<(sum)<<\"\\n\";\n}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "Replace index 1 by 10, query [1,3) gives 11."
+            },
+            {
+              "label": "Outside query",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,1,3};int n=(int)a.size();\nint b=1;while(b<n)b*=2;long long t[64]={0};for(int i=0;i<n;i++)t[b+i]=a[i];for(int i=b-1;i>0;i--)t[i]=t[2*i]+t[2*i+1];int p=b+3;t[p]=10;for(p/=2;p>0;p/=2)t[p]=t[2*p]+t[2*p+1];int l=b+1,r=b+3;long long sum=0;while(l<r){if(l%2==1)sum+=t[l++];if(r%2==1)sum+=t[--r];l/=2;r/=2;}std::cout<<(sum)<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Replace index 3, query [1,3) stays 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "library": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "complexity": "O(n) build, O(log n) point update and range query, O(n) storage.",
+          "pitfall": "Negative indices can hide off-by-one mistakes.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Middle replacement",
+              "code": "a=[2,4,1,3]\nn=len(a)\nb=1\nwhile b<n:b*=2\nt=[0]*(2*b);t[b:b+n]=a\nfor i in range(b-1,0,-1):t[i]=t[2*i]+t[2*i+1]\np=b+1;t[p]=10;p//=2\nwhile p:t[p]=t[2*p]+t[2*p+1];p//=2\nl,r=b+1,b+3;s=0\nwhile l<r:\n    if l%2:s+=t[l];l+=1\n    if r%2:r-=1;s+=t[r]\n    l//=2;r//=2\nprint(s)\n",
+              "illustrative_output": "11\n",
+              "reasoning": "Replace index 1 by 10, query [1,3) gives 11."
+            },
+            {
+              "label": "Outside query",
+              "code": "a=[2,4,1,3]\nn=len(a)\nb=1\nwhile b<n:b*=2\nt=[0]*(2*b);t[b:b+n]=a\nfor i in range(b-1,0,-1):t[i]=t[2*i]+t[2*i+1]\np=b+3;t[p]=10;p//=2\nwhile p:t[p]=t[2*p]+t[2*p+1];p//=2\nl,r=b+1,b+3;s=0\nwhile l<r:\n    if l%2:s+=t[l];l+=1\n    if r%2:r-=1;s+=t[r]\n    l//=2;r//=2\nprint(s)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Replace index 3, query [1,3) stays 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "library": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "complexity": "O(n) build, O(log n) point update and range query, O(n) storage.",
+          "pitfall": "Use long when aggregate values exceed int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Middle replacement",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,1,3};int n=a.length;\nint b=1;while(b<n)b*=2;long[] t=new long[64];for(int i=0;i<n;i++)t[b+i]=a[i];for(int i=b-1;i>0;i--)t[i]=t[2*i]+t[2*i+1];int p=b+1;t[p]=10;for(p/=2;p>0;p/=2)t[p]=t[2*p]+t[2*p+1];int l=b+1,r=b+3;long sum=0;while(l<r){if(l%2==1)sum+=t[l++];if(r%2==1)sum+=t[--r];l/=2;r/=2;}System.out.println(sum);\n}}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "Replace index 1 by 10, query [1,3) gives 11."
+            },
+            {
+              "label": "Outside query",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,1,3};int n=a.length;\nint b=1;while(b<n)b*=2;long[] t=new long[64];for(int i=0;i<n;i++)t[b+i]=a[i];for(int i=b-1;i>0;i--)t[i]=t[2*i]+t[2*i+1];int p=b+3;t[p]=10;for(p/=2;p>0;p/=2)t[p]=t[2*p]+t[2*p+1];int l=b+1,r=b+3;long sum=0;while(l<r){if(l%2==1)sum+=t[l++];if(r%2==1)sum+=t[--r];l/=2;r/=2;}System.out.println(sum);\n}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Replace index 3, query [1,3) stays 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.prefix.16.v3.practice",
+        "question": "Predict the exact output of \"Outside query\".",
+        "options": [
+          "5",
+          "11",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Parent sums depend on both child sums.",
+          "Only nodes on the leaf-to-root path change."
+        ],
+        "explanation": "Replace index 3, query [1,3) stays 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.prefix.16.v3.check",
+        "question": "Why recompute ancestors after replacing one leaf?",
+        "options": [
+          "Every leaf must change",
+          "Their aggregate includes the changed leaf",
+          "The array length changes",
+          "All other nodes become unreachable"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Parent sums depend on both child sums.",
+          "Only nodes on the leaf-to-root path change."
+        ],
+        "explanation": "An iterative segment tree stores leaves at positions base+i, with base a power of two at least n. Parents hold combined sums. A point replacement recomputes ancestors; half-open range query takes disjoint boundary nodes while moving upward."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generalize range query endpoints and compare with direct range sums after updates."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.14.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.14.v3",
+    "planning_id": "expand.pattern.binary-search.14",
+    "title": "Search globally sorted rectangular matrix",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "If each row is sorted and every row starts at or above the previous row's final value, the flattened row-major sequence is sorted. Binary-search logical positions and map a found index back to row and column.",
+    "concept_explanation": {
+      "title": "Search globally sorted rectangular matrix",
+      "text": "If each row is sorted and every row starts at or above the previous row's final value, the flattened row-major sequence is sorted. Binary-search logical positions and map a found index back to row and column."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Search globally sorted rectangular matrix",
+      "Implement on actual 2D rows without flattening or copying."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,5,7,9,11]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<9:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==9 else -1)\n",
+      "expected_stdout": "4\n",
+      "explanation": "If each row is sorted and every row starts at or above the previous row's final value, the flattened row-major sequence is sorted. Binary-search logical positions and map a found index back to row and column.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Present",
+          "code": "a=[1,3,5,7,9,11]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<9:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==9 else -1)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "9 occupies flat index 4 (row 1, column 1 for three columns)."
+        },
+        {
+          "label": "Missing",
+          "code": "a=[1,3,5,7,9,11]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<8:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==8 else -1)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "No equality at the insertion boundary."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "library": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "complexity": "O(log(RC)) comparisons, O(1) scalar state.",
+          "pitfall": "Check array capacity and index conventions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,3,5,7,9,11};int n=6;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<9)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l<n&&a[l]==9?l:-1));\nreturn 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "9 occupies flat index 4 (row 1, column 1 for three columns)."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,3,5,7,9,11};int n=6;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<8)l=m+1;else r=m;}printf(\"%lld\\n\",(long long)(l<n&&a[l]==8?l:-1));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No equality at the insertion boundary."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "library": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "complexity": "O(log(RC)) comparisons, O(1) scalar state.",
+          "pitfall": "Don't confuse zero-based inputs and one-based Fenwick indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,5,7,9,11};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<9)l=m+1;else r=m;}std::cout<<(l<n&&a[l]==9?l:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "9 occupies flat index 4 (row 1, column 1 for three columns)."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,5,7,9,11};int n=(int)a.size();\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<8)l=m+1;else r=m;}std::cout<<(l<n&&a[l]==8?l:-1)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No equality at the insertion boundary."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "library": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "complexity": "O(log(RC)) comparisons, O(1) scalar state.",
+          "pitfall": "Negative indices can hide off-by-one mistakes.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "a=[1,3,5,7,9,11]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<9:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==9 else -1)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "9 occupies flat index 4 (row 1, column 1 for three columns)."
+            },
+            {
+              "label": "Missing",
+              "code": "a=[1,3,5,7,9,11]\nn=len(a)\nl,r=0,n\nwhile l<r:\n    m=l+(r-l)//2\n    if a[m]<8:l=m+1\n    else:r=m\nprint(l if l<n and a[l]==8 else -1)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No equality at the insertion boundary."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "library": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "complexity": "O(log(RC)) comparisons, O(1) scalar state.",
+          "pitfall": "Use long when aggregate values exceed int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Present",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,5,7,9,11};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<9)l=m+1;else r=m;}System.out.println(l<n&&a[l]==9?l:-1);\n}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "9 occupies flat index 4 (row 1, column 1 for three columns)."
+            },
+            {
+              "label": "Missing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,5,7,9,11};int n=a.length;\nint l=0,r=n;while(l<r){int m=l+(r-l)/2;if(a[m]<8)l=m+1;else r=m;}System.out.println(l<n&&a[l]==8?l:-1);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "No equality at the insertion boundary."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.14.v3.practice",
+        "question": "Predict the exact output of \"Missing\".",
+        "options": [
+          "4",
+          "No output",
+          "-1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check the end of one row against the next row's start.",
+          "Convert flat index using division and remainder."
+        ],
+        "explanation": "No equality at the insertion boundary."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.14.v3.check",
+        "question": "What additional property permits flattened binary search?",
+        "options": [
+          "Only each column is sorted",
+          "All rows have identical values",
+          "Every row has one cell",
+          "Row boundaries preserve global nondecreasing order"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check the end of one row against the next row's start.",
+          "Convert flat index using division and remainder."
+        ],
+        "explanation": "If each row is sorted and every row starts at or above the previous row's final value, the flattened row-major sequence is sorted. Binary-search logical positions and map a found index back to row and column."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement on actual 2D rows without flattening or copying."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.binary-search.15.v3",
+    "lesson_id": "kinetic.dsa.pattern.binary-search.15.v3",
+    "planning_id": "expand.pattern.binary-search.15",
+    "title": "Search row-and-column monotone matrix",
+    "version": "1.0.0",
+    "skill_id": "dsa.binary_search",
+    "srs_concept_tag": "dsa.binary_search",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For rows and columns individually nondecreasing, top-right search eliminates one row or column per comparison. If the current value is too large, move left; if too small, move down. Global flattened ordering is not required.",
+    "concept_explanation": {
+      "title": "Search row-and-column monotone matrix",
+      "text": "For rows and columns individually nondecreasing, top-right search eliminates one row or column per comparison. If the current value is too large, move left; if too small, move down. Global flattened ordering is not required."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Search row-and-column monotone matrix",
+      "Trace a rectangular monotone matrix whose flattened order is not sorted."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,4,7,2,5,8,3,6,9]\nn=len(a)\nr,c=0,3-1;b=-1\nwhile r<n//3 and c>=0:\n    v=a[r*3+c]\n    if v==6:b=r*3+c;break\n    if v>6:c-=1\n    else:r+=1\nprint(b)\n",
+      "expected_stdout": "7\n",
+      "explanation": "For rows and columns individually nondecreasing, top-right search eliminates one row or column per comparison. If the current value is too large, move left; if too small, move down. Global flattened ordering is not required.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Found",
+          "code": "a=[1,4,7,2,5,8,3,6,9]\nn=len(a)\nr,c=0,3-1;b=-1\nwhile r<n//3 and c>=0:\n    v=a[r*3+c]\n    if v==6:b=r*3+c;break\n    if v>6:c-=1\n    else:r+=1\nprint(b)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "6 is at flat index 7."
+        },
+        {
+          "label": "Missing",
+          "code": "a=[1,4,7,2,5,8,3,6,9]\nn=len(a)\nr,c=0,3-1;b=-1\nwhile r<n//3 and c>=0:\n    v=a[r*3+c]\n    if v==10:b=r*3+c;break\n    if v>10:c-=1\n    else:r+=1\nprint(b)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Eliminate every row."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "library": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "complexity": "O(R+C) time, O(1) state.",
+          "pitfall": "Check array capacity and index conventions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Found",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={1,4,7,2,5,8,3,6,9};int n=9;\nint r=0,c=3-1,b=-1;while(r<n/3&&c>=0){int v=a[r*3+c];if(v==6){b=r*3+c;break;}if(v>6)c--;else r++;}printf(\"%lld\\n\",(long long)(b));\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "6 is at flat index 7."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={1,4,7,2,5,8,3,6,9};int n=9;\nint r=0,c=3-1,b=-1;while(r<n/3&&c>=0){int v=a[r*3+c];if(v==10){b=r*3+c;break;}if(v>10)c--;else r++;}printf(\"%lld\\n\",(long long)(b));\nreturn 0;}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Eliminate every row."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "library": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "complexity": "O(R+C) time, O(1) state.",
+          "pitfall": "Don't confuse zero-based inputs and one-based Fenwick indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Found",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,4,7,2,5,8,3,6,9};int n=(int)a.size();\nint r=0,c=3-1,b=-1;while(r<n/3&&c>=0){int v=a[r*3+c];if(v==6){b=r*3+c;break;}if(v>6)c--;else r++;}std::cout<<(b)<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "6 is at flat index 7."
+            },
+            {
+              "label": "Missing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,4,7,2,5,8,3,6,9};int n=(int)a.size();\nint r=0,c=3-1,b=-1;while(r<n/3&&c>=0){int v=a[r*3+c];if(v==10){b=r*3+c;break;}if(v>10)c--;else r++;}std::cout<<(b)<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Eliminate every row."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "library": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "complexity": "O(R+C) time, O(1) state.",
+          "pitfall": "Negative indices can hide off-by-one mistakes.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Found",
+              "code": "a=[1,4,7,2,5,8,3,6,9]\nn=len(a)\nr,c=0,3-1;b=-1\nwhile r<n//3 and c>=0:\n    v=a[r*3+c]\n    if v==6:b=r*3+c;break\n    if v>6:c-=1\n    else:r+=1\nprint(b)\n",
+              "illustrative_output": "7\n",
+              "reasoning": "6 is at flat index 7."
+            },
+            {
+              "label": "Missing",
+              "code": "a=[1,4,7,2,5,8,3,6,9]\nn=len(a)\nr,c=0,3-1;b=-1\nwhile r<n//3 and c>=0:\n    v=a[r*3+c]\n    if v==10:b=r*3+c;break\n    if v>10:c-=1\n    else:r+=1\nprint(b)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Eliminate every row."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "library": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "complexity": "O(R+C) time, O(1) state.",
+          "pitfall": "Use long when aggregate values exceed int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Found",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,4,7,2,5,8,3,6,9};int n=a.length;\nint r=0,c=3-1,b=-1;while(r<n/3&&c>=0){int v=a[r*3+c];if(v==6){b=r*3+c;break;}if(v>6)c--;else r++;}System.out.println(b);\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "6 is at flat index 7."
+            },
+            {
+              "label": "Missing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,4,7,2,5,8,3,6,9};int n=a.length;\nint r=0,c=3-1,b=-1;while(r<n/3&&c>=0){int v=a[r*3+c];if(v==10){b=r*3+c;break;}if(v>10)c--;else r++;}System.out.println(b);\n}}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Eliminate every row."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.15.v3.practice",
+        "question": "Predict the exact output of \"Missing\".",
+        "options": [
+          "7",
+          "No output",
+          "An error occurs",
+          "-1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Values to the left are no larger.",
+          "Advance down to potentially larger values."
+        ],
+        "explanation": "Eliminate every row."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.binary-search.15.v3.check",
+        "question": "At top-right, what can be excluded if current value is smaller than target?",
+        "options": [
+          "The remaining part of the current row",
+          "Every lower row",
+          "Every remaining column",
+          "The entire matrix"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Values to the left are no larger.",
+          "Advance down to potentially larger values."
+        ],
+        "explanation": "For rows and columns individually nondecreasing, top-right search eliminates one row or column per comparison. If the current value is too large, move left; if too small, move down. Global flattened ordering is not required."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a rectangular monotone matrix whose flattened order is not sorted."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.13.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.13.v3",
+    "planning_id": "expand.pattern.sorting.13",
+    "title": "Stable LSD radix passes",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Least-significant-digit radix sort stably groups by each decimal digit from least to most significant. Stability preserves the ordering established by earlier digit passes. Fixtures contain nonnegative integers below 1000.",
+    "concept_explanation": {
+      "title": "Stable LSD radix passes",
+      "text": "Least-significant-digit radix sort stably groups by each decimal digit from least to most significant. Stability preserves the ordering established by earlier digit passes. Fixtures contain nonnegative integers below 1000."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stable LSD radix passes",
+      "Generalize digit count and define a policy for negative numbers."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[170,45,75,90,2,24,802,66]\nn=len(a)\nfor e in (1,10,100):\n    bins=[[] for _ in range(10)]\n    for x in a:bins[x//e%10].append(x)\n    a=[x for b in bins for x in b]\nprint(*a)\n",
+      "expected_stdout": "2 24 45 66 75 90 170 802\n",
+      "explanation": "Least-significant-digit radix sort stably groups by each decimal digit from least to most significant. Stability preserves the ordering established by earlier digit passes. Fixtures contain nonnegative integers below 1000.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three digits",
+          "code": "a=[170,45,75,90,2,24,802,66]\nn=len(a)\nfor e in (1,10,100):\n    bins=[[] for _ in range(10)]\n    for x in a:bins[x//e%10].append(x)\n    a=[x for b in bins for x in b]\nprint(*a)\n",
+          "illustrative_output": "2 24 45 66 75 90 170 802\n",
+          "reasoning": "Three stable digit passes yield ascending order."
+        },
+        {
+          "label": "Equal keys",
+          "code": "a=[21,12,21,2]\nn=len(a)\nfor e in (1,10,100):\n    bins=[[] for _ in range(10)]\n    for x in a:bins[x//e%10].append(x)\n    a=[x for b in bins for x in b]\nprint(*a)\n",
+          "illustrative_output": "2 12 21 21\n",
+          "reasoning": "Both copies remain."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "library": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "complexity": "O(d(n+base)) time and O(n+base) extra storage.",
+          "pitfall": "Check array capacity and index conventions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three digits",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[8]={170,45,75,90,2,24,802,66};int n=8;\nint out[32]={0};for(int e=1;e<1000;e*=10){int f[10]={0};for(int i=0;i<n;i++)f[a[i]/e%10]++;for(int j=1;j<10;j++)f[j]+=f[j-1];for(int i=n-1;i>=0;i--)out[--f[a[i]/e%10]]=a[i];for(int i=0;i<n;i++)a[i]=out[i];}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 24 45 66 75 90 170 802\n",
+              "reasoning": "Three stable digit passes yield ascending order."
+            },
+            {
+              "label": "Equal keys",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={21,12,21,2};int n=4;\nint out[32]={0};for(int e=1;e<1000;e*=10){int f[10]={0};for(int i=0;i<n;i++)f[a[i]/e%10]++;for(int j=1;j<10;j++)f[j]+=f[j-1];for(int i=n-1;i>=0;i--)out[--f[a[i]/e%10]]=a[i];for(int i=0;i<n;i++)a[i]=out[i];}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 12 21 21\n",
+              "reasoning": "Both copies remain."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "library": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "complexity": "O(d(n+base)) time and O(n+base) extra storage.",
+          "pitfall": "Don't confuse zero-based inputs and one-based Fenwick indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three digits",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={170,45,75,90,2,24,802,66};int n=(int)a.size();\nint out[32]={0};for(int e=1;e<1000;e*=10){int f[10]={0};for(int i=0;i<n;i++)f[a[i]/e%10]++;for(int j=1;j<10;j++)f[j]+=f[j-1];for(int i=n-1;i>=0;i--)out[--f[a[i]/e%10]]=a[i];for(int i=0;i<n;i++)a[i]=out[i];}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 24 45 66 75 90 170 802\n",
+              "reasoning": "Three stable digit passes yield ascending order."
+            },
+            {
+              "label": "Equal keys",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={21,12,21,2};int n=(int)a.size();\nint out[32]={0};for(int e=1;e<1000;e*=10){int f[10]={0};for(int i=0;i<n;i++)f[a[i]/e%10]++;for(int j=1;j<10;j++)f[j]+=f[j-1];for(int i=n-1;i>=0;i--)out[--f[a[i]/e%10]]=a[i];for(int i=0;i<n;i++)a[i]=out[i];}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 12 21 21\n",
+              "reasoning": "Both copies remain."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "library": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "complexity": "O(d(n+base)) time and O(n+base) extra storage.",
+          "pitfall": "Negative indices can hide off-by-one mistakes.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three digits",
+              "code": "a=[170,45,75,90,2,24,802,66]\nn=len(a)\nfor e in (1,10,100):\n    bins=[[] for _ in range(10)]\n    for x in a:bins[x//e%10].append(x)\n    a=[x for b in bins for x in b]\nprint(*a)\n",
+              "illustrative_output": "2 24 45 66 75 90 170 802\n",
+              "reasoning": "Three stable digit passes yield ascending order."
+            },
+            {
+              "label": "Equal keys",
+              "code": "a=[21,12,21,2]\nn=len(a)\nfor e in (1,10,100):\n    bins=[[] for _ in range(10)]\n    for x in a:bins[x//e%10].append(x)\n    a=[x for b in bins for x in b]\nprint(*a)\n",
+              "illustrative_output": "2 12 21 21\n",
+              "reasoning": "Both copies remain."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "library": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "complexity": "O(d(n+base)) time and O(n+base) extra storage.",
+          "pitfall": "Use long when aggregate values exceed int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three digits",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={170,45,75,90,2,24,802,66};int n=a.length;\nint[] out=new int[32];for(int e=1;e<1000;e*=10){int[] f=new int[10];for(int i=0;i<n;i++)f[a[i]/e%10]++;for(int j=1;j<10;j++)f[j]+=f[j-1];for(int i=n-1;i>=0;i--)out[--f[a[i]/e%10]]=a[i];for(int i=0;i<n;i++)a[i]=out[i];}for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(\" \");System.out.print(a[outputIndex]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 24 45 66 75 90 170 802\n",
+              "reasoning": "Three stable digit passes yield ascending order."
+            },
+            {
+              "label": "Equal keys",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={21,12,21,2};int n=a.length;\nint[] out=new int[32];for(int e=1;e<1000;e*=10){int[] f=new int[10];for(int i=0;i<n;i++)f[a[i]/e%10]++;for(int j=1;j<10;j++)f[j]+=f[j-1];for(int i=n-1;i>=0;i--)out[--f[a[i]/e%10]]=a[i];for(int i=0;i<n;i++)a[i]=out[i];}for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(\" \");System.out.print(a[outputIndex]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 12 21 21\n",
+              "reasoning": "Both copies remain."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.13.v3.practice",
+        "question": "Predict the exact output of \"Equal keys\".",
+        "options": [
+          "2 24 45 66 75 90 170 802",
+          "2 12 21 21",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Earlier passes establish ordering by less-significant digits.",
+          "Equal current digits must retain that order."
+        ],
+        "explanation": "Both copies remain."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.13.v3.check",
+        "question": "Why must each digit pass be stable?",
+        "options": [
+          "To remove equal values",
+          "To make every number one digit",
+          "To preserve lower-digit order among equal current digits",
+          "To avoid inspecting higher digits"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Earlier passes establish ordering by less-significant digits.",
+          "Equal current digits must retain that order."
+        ],
+        "explanation": "Least-significant-digit radix sort stably groups by each decimal digit from least to most significant. Stability preserves the ordering established by earlier digit passes. Fixtures contain nonnegative integers below 1000."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generalize digit count and define a policy for negative numbers."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.sorting.14.v3",
+    "lesson_id": "kinetic.dsa.pattern.sorting.14.v3",
+    "planning_id": "expand.pattern.sorting.14",
+    "title": "Count inversions during merge",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An inversion is a pair i<j with a[i]>a[j]. During merge of two sorted runs, if the right value is smaller than the current left value, it forms inversions with every remaining left value. Equal values are not inversions.",
+    "concept_explanation": {
+      "title": "Count inversions during merge",
+      "text": "An inversion is a pair i<j with a[i]>a[j]. During merge of two sorted runs, if the right value is smaller than the current left value, it forms inversions with every remaining left value. Equal values are not inversions."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count inversions during merge",
+      "Compare merge count with exhaustive pair enumeration for small arrays."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,4,1,3,5]\nn=len(a)\nw=1;inv=0;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1;inv+=m-i\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(inv)\n",
+      "expected_stdout": "3\n",
+      "explanation": "An inversion is a pair i<j with a[i]>a[j]. During merge of two sorted runs, if the right value is smaller than the current left value, it forms inversions with every remaining left value. Equal values are not inversions.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed",
+          "code": "a=[2,4,1,3,5]\nn=len(a)\nw=1;inv=0;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1;inv+=m-i\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(inv)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Inversions are (2,1),(4,1),(4,3)."
+        },
+        {
+          "label": "Duplicates",
+          "code": "a=[2,2,1]\nn=len(a)\nw=1;inv=0;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1;inv+=m-i\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(inv)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Both twos exceed the one; equal twos do not count."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "library": "C17: explicit bounded arrays and signed indices; allocate general structures based on n.",
+          "complexity": "O(n log n) time and O(n) extra buffer.",
+          "pitfall": "Check array capacity and index conventions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={2,4,1,3,5};int n=5;\nint tmp[32]={0};long long inv=0;for(int w=1;w<n;w*=2)for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r){if(a[i]<=a[j])tmp[k++]=a[i++];else{tmp[k++]=a[j++];inv+=m-i;}}while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}printf(\"%lld\\n\",(long long)(inv));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Inversions are (2,1),(4,1),(4,3)."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,2,1};int n=3;\nint tmp[32]={0};long long inv=0;for(int w=1;w<n;w*=2)for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r){if(a[i]<=a[j])tmp[k++]=a[i++];else{tmp[k++]=a[j++];inv+=m-i;}}while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}printf(\"%lld\\n\",(long long)(inv));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both twos exceed the one; equal twos do not count."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "library": "C++17: vector and standard sorting/searching utilities; manual structures expose invariants.",
+          "complexity": "O(n log n) time and O(n) extra buffer.",
+          "pitfall": "Don't confuse zero-based inputs and one-based Fenwick indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,4,1,3,5};int n=(int)a.size();\nint tmp[32]={0};long long inv=0;for(int w=1;w<n;w*=2)for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r){if(a[i]<=a[j])tmp[k++]=a[i++];else{tmp[k++]=a[j++];inv+=m-i;}}while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}std::cout<<(inv)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Inversions are (2,1),(4,1),(4,3)."
+            },
+            {
+              "label": "Duplicates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,2,1};int n=(int)a.size();\nint tmp[32]={0};long long inv=0;for(int w=1;w<n;w*=2)for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r){if(a[i]<=a[j])tmp[k++]=a[i++];else{tmp[k++]=a[j++];inv+=m-i;}}while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}std::cout<<(inv)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both twos exceed the one; equal twos do not count."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "library": "Python: list and integer index operations; avoid unnecessary slicing in loops.",
+          "complexity": "O(n log n) time and O(n) extra buffer.",
+          "pitfall": "Negative indices can hide off-by-one mistakes.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "a=[2,4,1,3,5]\nn=len(a)\nw=1;inv=0;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1;inv+=m-i\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(inv)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Inversions are (2,1),(4,1),(4,3)."
+            },
+            {
+              "label": "Duplicates",
+              "code": "a=[2,2,1]\nn=len(a)\nw=1;inv=0;tmp=[0]*n\nwhile w<n:\n    for l in range(0,n,2*w):\n        m,r=min(l+w,n),min(l+2*w,n);i,j,k=l,m,l\n        while i<m and j<r:\n            if a[i]<=a[j]:tmp[k]=a[i];i+=1\n            else:tmp[k]=a[j];j+=1;inv+=m-i\n            k+=1\n        while i<m:tmp[k]=a[i];i+=1;k+=1\n        while j<r:tmp[k]=a[j];j+=1;k+=1\n        for k in range(l,r):a[k]=tmp[k]\n    w*=2\nprint(inv)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both twos exceed the one; equal twos do not count."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "library": "Java17: int[] or long[] with explicit indices; Arrays helpers for static sorting and search.",
+          "complexity": "O(n log n) time and O(n) extra buffer.",
+          "pitfall": "Use long when aggregate values exceed int range.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,4,1,3,5};int n=a.length;\nint[] tmp=new int[32];long inv=0;for(int w=1;w<n;w*=2)for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r){if(a[i]<=a[j])tmp[k++]=a[i++];else{tmp[k++]=a[j++];inv+=m-i;}}while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}System.out.println(inv);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Inversions are (2,1),(4,1),(4,3)."
+            },
+            {
+              "label": "Duplicates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,2,1};int n=a.length;\nint[] tmp=new int[32];long inv=0;for(int w=1;w<n;w*=2)for(int l=0;l<n;l+=2*w){int m=l+w<n?l+w:n,r=l+2*w<n?l+2*w:n,i=l,j=m,k=l;while(i<m&&j<r){if(a[i]<=a[j])tmp[k++]=a[i++];else{tmp[k++]=a[j++];inv+=m-i;}}while(i<m)tmp[k++]=a[i++];while(j<r)tmp[k++]=a[j++];for(k=l;k<r;k++)a[k]=tmp[k];}System.out.println(inv);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both twos exceed the one; equal twos do not count."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.14.v3.practice",
+        "question": "Predict the exact output of \"Duplicates\".",
+        "options": [
+          "3",
+          "No output",
+          "2",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The left run is sorted.",
+          "Every remaining left value is at least a[i]."
+        ],
+        "explanation": "Both twos exceed the one; equal twos do not count."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.sorting.14.v3.check",
+        "question": "When a right-run value is strictly smaller than a[i], how many cross inversions arise?",
+        "options": [
+          "One always",
+          "r-j",
+          "m+l",
+          "m-i, the number of unconsumed left values"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The left run is sorted.",
+          "Every remaining left value is at least a[i]."
+        ],
+        "explanation": "An inversion is a pair i<j with a[i]>a[j]. During merge of two sorted runs, if the right value is smaller than the current left value, it forms inversions with every remaining left value. Equal values are not inversions."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare merge count with exhaustive pair enumeration for small arrays."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
