@@ -2,7 +2,7 @@ import { requestWithRetry as request } from "./request";
 import type { ExperiencePort, LinkTarget, Screen, Command, Skill, StudyProfile, ActivityCard } from "@/components/learning/experience/contracts";
 import type { DailyPlan } from "@/components/learning/PreparationWorkspace";
 
-type EvidenceRow = { skill_id: string; name: string; domain: string; mastery_level: unknown; distinct_questions: number };
+type EvidenceRow = { skill_id: string; name: string; domain: string; mastery_level: unknown; status?:string; distinct_questions: number };
 type Evidence = { skills: EvidenceRow[]; reviews_due: number | null; completed_missions: number | null; independent_attempts: number | null; as_of: string };
 
 function canonicalLevel(value: unknown): number | null {
@@ -10,7 +10,7 @@ function canonicalLevel(value: unknown): number | null {
   return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 5 ? value : null;
 }
 function mapSkill(row: EvidenceRow): Skill {
-  const mastery = canonicalLevel(row.mastery_level);
+  const mastery = row.distinct_questions===0 ? null : canonicalLevel(row.mastery_level);
   return {
     id: row.skill_id, title: row.name, domain: row.domain, mastery,
     independent_count: row.distinct_questions,
