@@ -147,6 +147,7 @@ class DailyPlan:
     targets: List[dict] = field(default_factory=list)
     excluded: Dict[str, str] = field(default_factory=dict)
     eligible_catalog_count: int = 0
+    revision: int = 0
 
 
 class _Signal:
@@ -212,6 +213,9 @@ class DailyPlanner:
         # ── Budget ─────────────────────────────────────────────────────
         weekly = preferences.get("weekday_minutes")
         default_budget = weekly[target_date.weekday()] if isinstance(weekly, list) and len(weekly) == 7 and all(type(v) is int and 0 <= v <= 720 for v in weekly) else [30, 30, 30, 30, 30, 0, 0][target_date.weekday()]
+        override = preferences.get("daily_budget_override") or {}
+        if override.get("date") == target_date.isoformat() and type(override.get("minutes")) is int and 0 <= override["minutes"] <= 720:
+            default_budget = override["minutes"]
         budget = default_budget if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
@@ -293,6 +297,7 @@ class DailyPlanner:
             targets=display_targets,
             excluded=dict(schedule.excluded),
             eligible_catalog_count=len(snapshot["records"]),
+            revision=int(override.get("revision",0)) if override.get("date")==target_date.isoformat() else 0,
         )
 
     async def load_snapshot(self, user_id: str, *, session=None) -> dict:
@@ -563,7 +568,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
         "status": status,
         "catalog_count": plan.eligible_catalog_count,
         "excluded_counts": dict(Counter(plan.excluded.values())),
-        "revision": 1,
+        "revision": plan.revision,
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
         "accounted_minutes": plan.accounted_minutes,

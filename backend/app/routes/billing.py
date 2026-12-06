@@ -144,15 +144,10 @@ async def upgrade_plan(payload: dict, user=Depends(get_current_user)):
 
 @router.post("/trial/start")
 async def start_trial_endpoint(user=Depends(get_current_user)):
-    """Start a 7-day free trial."""
-    from app.services.trial import start_trial
-    result = await start_trial(user["id"])
-    return {"success": True, "data": result}
+    checkout_unavailable()
 
 
 @router.post("/trial/check")
 async def check_trial(user=Depends(get_current_user)):
     """Check trial status."""
-    from app.services.trial import get_trial_status
-    result = await get_trial_status(user["id"])
-    return {"success": True, "data": result}
+    return {"success": True, "data": {"available": False, "active": False, "plan": user.get("plan","free")}}

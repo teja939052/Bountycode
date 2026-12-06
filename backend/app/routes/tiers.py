@@ -63,46 +63,18 @@ TIER_LIMITS = {
 
 @router.get("/limits")
 async def get_tier_limits(user=Depends(get_current_user)):
-    """Get tier limits for the user's current plan."""
-    async with get_session() as session:
-        user_repo = UserRepository(session)
-        user = await user_repo.get_by_id(user["id"])
-    
-    plan = user.plan if user else "free"
-    limits = TIER_LIMITS.get(plan, TIER_LIMITS["free"])
-    
-    # Get current usage from the usage service
-    usage = await get_usage_stats(user["id"])
-    
-    # Calculate remaining usage
-    remaining = {}
-    for key, limit in limits.items():
-        usage_key = key.replace("_per_month", "").replace("_per_day", " per day").replace("_per_week", " per week")
-        used = usage.get(key, 0)
-        remaining[key] = max(0, limit - used) if isinstance(limit, int) else "unlimited"
-    
-    return {
-        "plan": plan,
-        "limits": limits,
-        "usage": usage,
-        "remaining": remaining,
-    }
+    usage=await get_usage_stats(user["id"])
+    plan=usage["plan"]
+    limits=TIER_LIMITS.get(plan,TIER_LIMITS["free"])
+    mapping={"interviews_per_month":"interviews_used","resume_reviews_per_month":"resumes_used","aptitude_tests_per_month":"aptitude_used","mock_interviews_per_month":"company_mocks_used"}
+    remaining={k: max(0,limits[k]-usage[v]) if type(limits[k]) is int and type(usage.get(v)) is int else None for k,v in mapping.items()}
+    return {"plan":plan,"limits":limits,"usage":usage,"remaining":remaining}
 
 
 @router.post("/check-usage")
-async def check_usage(request: dict, user=Depends(get_current_user)):
-    """Check if user can use a feature based on their plan and usage."""
-    feature = request.get("feature")
-    amount = request.get("amount", 1)
-    
-    async with get_session() as session:
-        user_repo = UserRepository(session)
-        user = await user_repo.get_by_id(user["id"])
-    
-    if not user or user.plan in ("pro", "lifetime"):
-        return {"allowed": True, "reason": ""}
-    
-    # Check usage limits
-    allowed, reason = check_and_reset_monthly_usage(user["id"], feature)
-    
-    return {"allowed": allowed, "reason": reason}
+async def check_usage(request:dict,user=Depends(get_current_user)):
+    from app.services.usage import can_use_feature
+    if type(request.get("amount",1)) is not int or request.get("amount",1)!=1:
+        raise HTTPException(422,"Only a single feature usage check is supported")
+    allowed,reason=await can_use_feature(user["id"],request.get("feature"))
+    return {"allowed":allowed,"reason":reason}

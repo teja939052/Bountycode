@@ -94,6 +94,13 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
                         initial=await today()
                         assert initial["next_action_id"] is None
+                        budget_req={"date":initial["date"],"revision":initial["revision"],"minutes":90}
+                        budget_saved=await client.put("/api/v1/study/today/budget",json=budget_req)
+                        assert budget_saved.status_code==200,budget_saved.text
+                        assert budget_saved.json()["budget_minutes"]==90
+                        assert (await client.get("/api/v1/study/today")).json()["data"]["budget_minutes"]==90
+                        assert (await client.put("/api/v1/study/today/budget",json=budget_req)).status_code==200
+                        assert (await client.put("/api/v1/study/today/budget",json={**budget_req,"minutes":60})).status_code==409
                         # Deliberately isolated publication fixtures for actual repo content.
                         approvals={x["lesson_id"]:{**x,"decision":"APPROVED","reviewer":"TEST FIXTURE",
                             "review_evidence":"isolated test only","reviewed_at":"2026-12-06"}
