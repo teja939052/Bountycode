@@ -50,6 +50,8 @@ def _build_database_url() -> str:
         if url.startswith("postgresql://"):
             url = "postgresql+asyncpg://" + url[len("postgresql://"):]
         return url
+    if settings.APP_ENVIRONMENT == "production":
+        raise RuntimeError("SUPABASE_DB_URL must be configured in production")
     return "postgresql+asyncpg://postgres:postgres@localhost:5432/bountycode"
 
 
@@ -135,6 +137,12 @@ async def init_db() -> None:
 
     In production, schema is managed by Supabase CLI migrations.
     """
+    engine = get_engine()
+    if settings.APP_ENVIRONMENT == "production":
+        async with engine.connect() as conn:
+            await conn.execute(text("SELECT 1"))
+        logger.info("Production database connectivity verified; schema managed by migrations")
+        return
     engine = get_engine()
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
