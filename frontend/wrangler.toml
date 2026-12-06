@@ -1,3 +1,7 @@
 name = "bountycode"
 compatibility_date = "2024-01-01"
 pages_build_output_dir = "./dist"
+
+# Only the public API origin belongs in Pages; all credentials stay on Render.
+[env.production.vars]
+API_URL = "https://bountycode-api.onrender.com"
