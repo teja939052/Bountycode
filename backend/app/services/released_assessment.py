@@ -57,7 +57,7 @@ def _valid(q, skill):
 def _repair_context(row):
     mission_id = row.simulation_states.get("repair_mission_id")
     review_id = row.simulation_states.get("review_card_id")
-    return {**({"repair_mission_id": mission_id, "repair_resolution_verified": False} if mission_id else {}),
+    return {**({"repair_mission_id": mission_id, "repair_resolution_verified": bool((row.step_results or {}).get("result", {}).get("repair_resolution_verified", False))} if mission_id else {}),
             **({"review_card_id": review_id} if review_id else {})}
 
 
@@ -76,6 +76,7 @@ async def start(session, uid, skill, *, repair_mission_id=None, review_card_id=N
     installed = (await session.execute(select(Skill.id).where(Skill.name == skill, Skill.is_active.is_(True)))).scalar_one_or_none()
     if installed is None:
         raise HTTPException(409, "Skill is not installed")
+    mission = None
     if repair_mission_id is not None:
         mission = (await session.execute(select(RepairMission).where(
             RepairMission.id == repair_mission_id, RepairMission.user_id == uid,
@@ -110,6 +111,12 @@ async def start(session, uid, skill, *, repair_mission_id=None, review_card_id=N
     seen = await _seen(session,uid)
     reserved = await reserved_assessment_items(session, skill)
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
+    if mission is not None:
+        from app.services.evidence_aggregate import independent_rows
+        from app.services.retrieval_policy import linked_failures, targeted_retest_eligible
+        prior = await independent_rows(session, uid, installed)
+        failures = await linked_failures(session, uid, mission)
+        reserved = sorted(reserved, key=lambda q: (not targeted_retest_eligible(q, failures, prior), q["id"]))
     if card is not None:
         from app.services.evidence_aggregate import independent_rows
         from app.services.retrieval_policy import delayed_eligible
@@ -180,6 +187,7 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
         "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],
         "retention_verified":result.get("retention_verified", False),
+        "repair_resolution_verified":result.get("repair_resolution_verified", False),
         "misconception_candidate":result.get("misconception_candidate"),
         "open_repair_id":result.get("repair_id")}
     row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
