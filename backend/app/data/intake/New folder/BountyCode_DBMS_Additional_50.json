@@ -1,0 +1,1678 @@
+{
+  "metadata": {
+    "title": "BountyCode DBMS Additional 50",
+    "subject": "DBMS",
+    "total_questions": 50,
+    "id_range": [
+      "DBMS-251",
+      "DBMS-300"
+    ],
+    "baseline_count": 250,
+    "scope": "Additional questions only; unverified and unpublished",
+    "exact_duplicate_count": 0,
+    "validation_counts": {
+      "draft_manual_review_required": 43,
+      "selected_computational_check_passed": 7
+    },
+    "semantic_review": "Pending independent review; automated similarity screening is not proof of uniqueness."
+  },
+  "questions": [
+    {
+      "id": "DBMS-251",
+      "subject": "DBMS",
+      "topic": "Modeling and integrity",
+      "skill_id": "dbms.additional.251",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A sensor can be calibrated several times per day. Its business identifier never changes. How should the model distinguish the sensor from a calibration event?",
+      "hints": [
+        "Identify what repeats and what persists.",
+        "Use a separate event key and reference to the stable sensor."
+      ],
+      "correct_answer": "Sensor(SensorID PK,...) and Calibration(CalibrationID PK,SensorID FK,CalibratedAt,Result,...). A timestamp alone is not necessarily unique.",
+      "explanation": "The entity's identity should not be overwritten by later events; the event table preserves repeated history.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-252",
+      "subject": "DBMS",
+      "topic": "Modeling and integrity",
+      "skill_id": "dbms.additional.252",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A policy has one current version and many immutable prior versions. How can the database ensure the current pointer refers to a version of that same policy?",
+      "hints": [
+        "A version ID alone does not prove ownership.",
+        "Make the policy-version pair a referenced key."
+      ],
+      "correct_answer": "Store PolicyVersion(PolicyID,VersionID,...), unique on the pair; Policy(PolicyID,CurrentVersionID) references that pair. Use a nullable pointer or deferred constraints during creation.",
+      "explanation": "The composite FK prevents a policy from pointing at another policy's version. Immutability needs separately enforced write rules.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-253",
+      "subject": "DBMS",
+      "topic": "Modeling and integrity",
+      "skill_id": "dbms.additional.253",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A person may supply both billing and shipping addresses, with one address reused in either role. How do you model role-specific references without duplicating addresses?",
+      "hints": [
+        "Separate address identity from its use.",
+        "Name the role on each reference or assignment."
+      ],
+      "correct_answer": "Address(AddressID PK,...); Account(AccountID PK,BillingAddressID FK,ShippingAddressID FK) or AccountAddress(AccountID,Role,AddressID) keyed by AccountID and Role.",
+      "explanation": "Role-specific references distinguish two meanings of the same relationship; an address can be shared without copying its contents.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-254",
+      "subject": "DBMS",
+      "topic": "Modeling and integrity",
+      "skill_id": "dbms.additional.254",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A database must record that a user's age was unknown versus explicitly withheld. Why is one nullable age column insufficient?",
+      "hints": [
+        "Both situations would have the same stored NULL.",
+        "Model the reason for absence explicitly."
+      ],
+      "correct_answer": "Use nullable Age and a separate status such as KNOWN, UNKNOWN, WITHHELD, with constraints tying status to presence of age.",
+      "explanation": "A single NULL does not encode different business meanings. Explicit state prevents conflating missing and suppressed data.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-255",
+      "subject": "DBMS",
+      "topic": "Modeling and integrity",
+      "skill_id": "dbms.additional.255",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A derived account tier is stored alongside the authoritative lifetime spending total. Identify the invariant and decide when to store the tier.",
+      "hints": [
+        "A value may be reproducible rather than authoritative.",
+        "Consider update atomicity and query costs."
+      ],
+      "correct_answer": "Define tier=f(spending). Derive at read time when inexpensive, or maintain a materialized value atomically or with explicit freshness guarantees.",
+      "explanation": "Storing derived data introduces possible inconsistency; the choice depends on latency, update patterns and correctness requirements.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-256",
+      "subject": "DBMS",
+      "topic": "Modeling and integrity",
+      "skill_id": "dbms.additional.256",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A table stores user IDs and a flag 'is_current' for several address revisions. Why does a unique key on (UserID,is_current) prevent more than one old address?",
+      "hints": [
+        "The false flag also participates in uniqueness.",
+        "Distinguish a one-current constraint from a unique flag combination."
+      ],
+      "correct_answer": "The key allows at most one true and one false row per user. Use a current pointer, a supported conditional unique index, or an equivalent transactional invariant instead.",
+      "explanation": "Uniqueness applies to every indexed combination, not just the intended true rows.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-257",
+      "subject": "DBMS",
+      "topic": "Modeling and integrity",
+      "skill_id": "dbms.additional.257",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "A contract has both the time its terms were valid in the real world and the time the system learned those terms. Explain a schema capable of answering historical questions along both dimensions.",
+      "hints": [
+        "Late corrections can change what is believed about a past date.",
+        "Keep valid-time and system-recorded-time intervals separately."
+      ],
+      "correct_answer": "Use bitemporal revisions with ContractID, ValidFrom/To, RecordedFrom/To and terms. Query both intervals for a requested effective date and knowledge date.",
+      "explanation": "Valid time models business reality; system time models stored knowledge. A late correction preserves previous recorded beliefs rather than overwriting them.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-258",
+      "subject": "DBMS",
+      "topic": "Relational theory",
+      "skill_id": "dbms.additional.258",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "R(A,B) contains (1,x),(2,y); S(B,C) contains (x,p),(x,q). Is A a key of the natural join result?",
+      "hints": [
+        "One R row can match multiple S rows.",
+        "Enumerate the joined tuples."
+      ],
+      "correct_answer": "No. The result is (1,x,p),(1,x,q); A=1 repeats.",
+      "explanation": "A key of one input is not automatically a key after a one-to-many join.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "passed": true
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-259",
+      "subject": "DBMS",
+      "topic": "Relational theory",
+      "skill_id": "dbms.additional.259",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "R(A,B,C) has F={A→B}. Does the relation R necessarily satisfy A→C if there are only two tuples and their A values differ?",
+      "hints": [
+        "A sample can satisfy dependencies vacuously.",
+        "Distinguish a current instance from a schema-level invariant."
+      ],
+      "correct_answer": "The current two-row instance satisfies A→C, but the dependency does not follow from F; future rows with equal A and distinct C may be valid.",
+      "explanation": "Functional dependencies are constraints over all legal instances, not empirical conclusions from one data sample.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-260",
+      "subject": "DBMS",
+      "topic": "Relational theory",
+      "skill_id": "dbms.additional.260",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A projection from a relation of 12 distinct tuples onto two attributes produces 7 distinct tuples. Can the original relation be reconstructed uniquely from the projection?",
+      "hints": [
+        "Some tuples collapsed after other attributes were discarded.",
+        "Ask what information remains about omitted columns."
+      ],
+      "correct_answer": "No, in general. The projection loses omitted attribute values and may merge tuples.",
+      "explanation": "Relational projection is not invertible unless additional constraints and retained information uniquely determine omitted values.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-261",
+      "subject": "DBMS",
+      "topic": "Relational theory",
+      "skill_id": "dbms.additional.261",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "R(A,B,C,D) has candidate keys AB and AC, and B→D. Determine whether the relation is in 2NF if D is non-prime.",
+      "hints": [
+        "Consider a proper subset of every candidate key.",
+        "Check whether D depends on B alone."
+      ],
+      "correct_answer": "Not in 2NF. B is a proper subset of AB and determines non-prime D.",
+      "explanation": "2NF forbids partial dependencies of non-prime attributes on any candidate key, not merely the chosen primary key.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-262",
+      "subject": "DBMS",
+      "topic": "Relational theory",
+      "skill_id": "dbms.additional.262",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Relation R has three rows with distinct identifiers 1, 2, 3. Relation S has four rows referencing R identifier 1 and two referencing R identifier 2. Compare the cardinalities of R inner joined to S and the left semijoin of R with S.",
+      "hints": [
+        "The ordinary join emits every matching pair.",
+        "The semijoin returns a qualifying left row only once."
+      ],
+      "correct_answer": "Inner join: 6 rows. Left semijoin: 2 rows.",
+      "explanation": "The inner join repeats R identifiers according to their match counts; a semijoin only tests existence and preserves the qualifying R rows.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "passed": true
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-263",
+      "subject": "DBMS",
+      "topic": "Relational theory",
+      "skill_id": "dbms.additional.263",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "Two mandatory foreign keys form a cycle: A must reference B and B must reference A. Both tables are empty. How can the first valid mutually referencing pair be inserted?",
+      "hints": [
+        "An immediate constraint can reject either insertion order.",
+        "Consider checking the complete final state at commit rather than each insert."
+      ],
+      "correct_answer": "If supported, declare both constraints deferrable and defer them in a transaction, insert both rows with their final keys, and commit only when both references resolve. Otherwise redesign initialization or the relationship.",
+      "explanation": "The final pair is referentially valid but cannot be reached by either immediate insertion order. Deferral solves the bootstrap problem without weakening the committed invariant.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-264",
+      "subject": "DBMS",
+      "topic": "Relational theory",
+      "skill_id": "dbms.additional.264",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A relation stores the same facts twice in inverse directions: FRIEND(A,B) and FRIEND(B,A) for an undirected friendship. What canonical-key rule avoids duplication?",
+      "hints": [
+        "The pair is unordered in the domain.",
+        "Store the lesser ID first."
+      ],
+      "correct_answer": "Require A<B and primary key (A,B), normalize endpoint order before writing.",
+      "explanation": "The rule makes one physical representation per unordered pair and also excludes self-friendships.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-265",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.265",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "T1 reads X and writes Y; T2 reads Y and writes Z; T3 reads Z and writes X, with all reads happening before all writes. Build the conflict graph.",
+      "hints": [
+        "Only conflicts between distinct transactions on the same item create edges.",
+        "The earlier reader must precede the later writer for each item."
+      ],
+      "correct_answer": "T1→T3 (X), T2→T1 (Y), T3→T2 (Z). The cycle means not conflict serializable.",
+      "explanation": "All three edges are read-before-write dependencies; the resulting directed cycle precludes a serial topological order.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "passed": true
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-266",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.266",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Two transactions each hold a shared lock on row R and then both request an exclusive lock on R. What deadlock can occur?",
+      "hints": [
+        "Each exclusive upgrade conflicts with the other's shared lock.",
+        "Build the wait-for edges for upgrade requests."
+      ],
+      "correct_answer": "Each waits for the other to release its shared lock; a cycle occurs. Detect and abort one transaction, or use a locking protocol that controls upgrades.",
+      "explanation": "Shared-to-exclusive conversion can deadlock even when only one data item is involved.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-267",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.267",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why do intention locks help when a database supports locks on tables and individual rows?",
+      "hints": [
+        "A table lock must account for descendant locks.",
+        "Avoid scanning every locked row when requesting a table lock."
+      ],
+      "correct_answer": "Intention locks advertise lower-level locking plans at ancestors, allowing compatibility checks at a coarser granularity.",
+      "explanation": "Multi-granularity locking coordinates row and table access while preserving efficient conflict detection.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-268",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.268",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "A transaction reads an absent key and then inserts it if missing. Another performs the same sequence. Why may locking existing rows not suffice?",
+      "hints": [
+        "No row exists for the first lookup to lock.",
+        "Think of key-range protection or uniqueness enforcement."
+      ],
+      "correct_answer": "Both can see absence and attempt insertion. A unique key enforces the invariant; serializable predicate/range locking or an atomic insert/conflict handling may be required for the complete operation.",
+      "explanation": "An absence check concerns a predicate, not just the current row set. Retry or handle the uniqueness violation correctly.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-269",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.269",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A compare-and-swap update includes WHERE version=7 and changes version to 8. What should the service do if it updates zero rows?",
+      "hints": [
+        "Zero rows may signal concurrent change or deletion.",
+        "Avoid treating failure as success; reload the current state."
+      ],
+      "correct_answer": "Detect the conflict, reload and revalidate or return a conflict response; retry only if the business operation remains valid.",
+      "explanation": "Optimistic concurrency relies on checking the affected row count and preserving version monotonicity.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-270",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.270",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A transaction takes two minutes because it calls an external payment API while holding row locks. Explain the effect and a better boundary.",
+      "hints": [
+        "Long-lived locks delay other writers.",
+        "Keep remote I/O outside the local transaction where possible."
+      ],
+      "correct_answer": "Commit a durable pending operation first, call the external service with an idempotency key, then finalize using a short transaction and reconciliation.",
+      "explanation": "A database transaction cannot make an unrelated HTTP service atomic; durable state transitions and retries handle the gap.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-271",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.271",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "An MVCC engine retains old row versions while one reporting transaction stays open for hours. Why can storage usage grow despite stable logical row count?",
+      "hints": [
+        "Old versions may still be visible to the report's snapshot.",
+        "Garbage collection needs a safe visibility horizon."
+      ],
+      "correct_answer": "The long snapshot can prevent reclamation of versions that it might still read. Bound reporting transaction duration or use suitable replicas/snapshots.",
+      "explanation": "Version reclamation is constrained by active snapshots; logical updates can create physical version churn.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-272",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.272",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is a serialization-failure retry normally required to replay the entire transaction rather than just its final UPDATE?",
+      "hints": [
+        "Earlier reads may have influenced the write.",
+        "The new transaction must use a fresh consistent view."
+      ],
+      "correct_answer": "Roll back and repeat the full read/validate/write unit, preserving idempotency of external effects.",
+      "explanation": "Retrying only the last statement can reuse stale decisions and violate the intended transaction logic.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-273",
+      "subject": "DBMS",
+      "topic": "Transactions and concurrency",
+      "skill_id": "dbms.additional.273",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A worker receives a job after its database transaction commits but the acknowledgement is lost. Why does exactly-once delivery not follow from ACID?",
+      "hints": [
+        "The message transport and database commit have different boundaries.",
+        "Consider duplicate delivery and a durable processed-event identifier."
+      ],
+      "correct_answer": "Use at-least-once delivery with an idempotent consumer that records the event ID and effects atomically, plus reconciliation if external systems are involved.",
+      "explanation": "A local commit is not a guarantee that the broker recorded the acknowledgement.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-274",
+      "subject": "DBMS",
+      "topic": "Recovery and durability",
+      "skill_id": "dbms.additional.274",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A client times out after sending COMMIT and cannot tell whether the database committed. What safe retry mechanism resolves this ambiguity?",
+      "hints": [
+        "Timeout is not proof of rollback.",
+        "Persist a request identity with its result inside the original transaction."
+      ],
+      "correct_answer": "Use a durable unique operation key and lookup the committed result before retrying; reject a different payload under the same key.",
+      "explanation": "The ambiguous outcome is resolved by the authoritative stored operation rather than blindly applying it again.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-275",
+      "subject": "DBMS",
+      "topic": "Recovery and durability",
+      "skill_id": "dbms.additional.275",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can an acknowledged commit be lost if the database is configured to acknowledge before the durable log flush?",
+      "hints": [
+        "A process or power failure can discard volatile buffers.",
+        "Distinguish acknowledgement from persistent storage."
+      ],
+      "correct_answer": "The commit record may not reach durable storage before failure. Use durability settings appropriate to the required guarantee.",
+      "explanation": "Asynchronous commit may trade latency for a bounded risk of losing acknowledged work; exact guarantees depend on the engine.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-276",
+      "subject": "DBMS",
+      "topic": "Recovery and durability",
+      "skill_id": "dbms.additional.276",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A backup file exists and its checksum matches. Why is that not enough evidence that recovery works?",
+      "hints": [
+        "A readable file may still be incomplete or incompatible.",
+        "Test restoration and business invariants."
+      ],
+      "correct_answer": "Restore in an isolated environment, replay required logs, verify schema/data and application behavior, and measure actual recovery time.",
+      "explanation": "Checksums detect some corruption, but not missing backups, credentials, restore procedures or business-level failures.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-277",
+      "subject": "DBMS",
+      "topic": "Recovery and durability",
+      "skill_id": "dbms.additional.277",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A full backup takes 40 minutes and log replay takes 18 minutes. Database startup and validation take 12 more minutes sequentially. What is the measured recovery time?",
+      "hints": [
+        "Add all stages on the critical path.",
+        "Do not confuse recovery time with lost-data interval."
+      ],
+      "correct_answer": "70 minutes.",
+      "explanation": "40+18+12=70; if the target RTO is below that, the observed recovery misses it.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "passed": true
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-278",
+      "subject": "DBMS",
+      "topic": "Recovery and durability",
+      "skill_id": "dbms.additional.278",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "A standby uses synchronous replication to a remote site. Explain why this still does not replace point-in-time backups.",
+      "hints": [
+        "Replication can propagate logically bad operations.",
+        "Think of an accidental DELETE that commits on both sites."
+      ],
+      "correct_answer": "Synchronous replication can protect against certain hardware/site failures but can copy corruption or operator errors. Independent retained backups and log history enable recovery to an earlier point.",
+      "explanation": "Availability copies and historical recovery solve different failure classes.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-279",
+      "subject": "DBMS",
+      "topic": "Storage and indexing",
+      "skill_id": "dbms.additional.279",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A B-tree leaf page can store 80 entries at 100% occupancy, but the planned average occupancy is 75%. Estimate leaf pages for 12,000 entries.",
+      "hints": [
+        "Compute expected entries per page.",
+        "Divide by effective occupancy and round up."
+      ],
+      "correct_answer": "200 leaf pages.",
+      "explanation": "80×0.75=60 entries/page; 12,000/60=200. Actual occupancy varies with workload.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "passed": true
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-280",
+      "subject": "DBMS",
+      "topic": "Storage and indexing",
+      "skill_id": "dbms.additional.280",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "An index covers all columns requested by a query. Why might an engine still access the base table?",
+      "hints": [
+        "Coverage is about available column values, not all visibility metadata.",
+        "Consider MVCC visibility or stale index state."
+      ],
+      "correct_answer": "The engine may need base-row visibility checks, locking or additional storage metadata; index-only behavior depends on the implementation and state.",
+      "explanation": "A covering index makes an index-only plan possible but does not guarantee it.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-281",
+      "subject": "DBMS",
+      "topic": "Storage and indexing",
+      "skill_id": "dbms.additional.281",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A workload queries only unprocessed jobs, 1% of rows. Explain the purpose and trade-off of a conditional or partial index where supported.",
+      "hints": [
+        "Index only the rows used by the query.",
+        "Updates may move rows into or out of the indexed subset."
+      ],
+      "correct_answer": "An index restricted to unprocessed rows can be much smaller and faster for matching predicates, but requires predicate compatibility and maintenance on state changes.",
+      "explanation": "Conditional indexing is engine-dependent; it can reduce storage and scanning, not eliminate all maintenance.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-282",
+      "subject": "DBMS",
+      "topic": "Storage and indexing",
+      "skill_id": "dbms.additional.282",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why might a low-cardinality status column alone have an index that is rarely used for a query returning 95% of rows?",
+      "hints": [
+        "Accessing nearly all rows through an index may be expensive.",
+        "Compare random fetches with a sequential scan."
+      ],
+      "correct_answer": "A full scan can be cheaper than index traversal plus many row lookups. Selectivity, coverage, clustering and cost estimates determine the plan.",
+      "explanation": "An index is an option for the optimizer, not a command to use it.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-283",
+      "subject": "DBMS",
+      "topic": "Storage and indexing",
+      "skill_id": "dbms.additional.283",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A query filters on LOWER(email). Why might an ordinary index on email not accelerate the search?",
+      "hints": [
+        "The indexed key differs from the searched expression.",
+        "Consider normalization or an expression index."
+      ],
+      "correct_answer": "Store a consistently normalized value or use a supported expression index matching LOWER(email); ordinary index use depends on optimizer capabilities and collation.",
+      "explanation": "The index must support the actual comparison semantics, including case and normalization rules.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-284",
+      "subject": "DBMS",
+      "topic": "Storage and indexing",
+      "skill_id": "dbms.additional.284",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "A storage engine uses an LSM tree. Compare its write path and read path with an in-place B-tree at a high level.",
+      "hints": [
+        "Updates are first buffered and later merged.",
+        "Reads may consult several sorted runs."
+      ],
+      "correct_answer": "LSM engines buffer writes and flush immutable sorted runs, later compacting them; reads may consult multiple runs and filters. B-trees typically update pages and split them as needed.",
+      "explanation": "LSM designs trade write batching for compaction and possible read/space amplification; actual performance depends on workload and implementation.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-285",
+      "subject": "DBMS",
+      "topic": "Storage and indexing",
+      "skill_id": "dbms.additional.285",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A Bloom filter says that key K is not present in an immutable run. Can the engine skip that run? What if it says present?",
+      "hints": [
+        "One direction has a stronger guarantee.",
+        "Distinguish false positives from false negatives."
+      ],
+      "correct_answer": "For a correctly maintained standard Bloom filter, negative means absent; positive means possibly present and requires lookup.",
+      "explanation": "False positives waste work but do not make the engine return a nonexistent key as found.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-286",
+      "subject": "DBMS",
+      "topic": "Storage and indexing",
+      "skill_id": "dbms.additional.286",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A page cache has 10,000 reads, including 9,700 cache hits. Calculate hit rate and misses.",
+      "hints": [
+        "Use all read requests as denominator.",
+        "Subtract hits from total."
+      ],
+      "correct_answer": "97% hit rate; 300 misses.",
+      "explanation": "9700/10000=0.97; 10000−9700=300. A hit ratio alone does not measure total latency.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "passed": true
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-287",
+      "subject": "DBMS",
+      "topic": "Query optimization",
+      "skill_id": "dbms.additional.287",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "An optimizer replaces LEFT JOIN followed by WHERE right.id IS NOT NULL with an INNER JOIN. When is this transformation valid?",
+      "hints": [
+        "The filter rejects unmatched rows.",
+        "Assume right.id is non-null for matched rows."
+      ],
+      "correct_answer": "If right.id is guaranteed non-null on matches, the result equals an inner join under the same join predicate.",
+      "explanation": "Unmatched left rows have NULL-extended right columns and fail the filter; nullable real right IDs would require extra filtering.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-288",
+      "subject": "DBMS",
+      "topic": "Query optimization",
+      "skill_id": "dbms.additional.288",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A query needs only five rows in a defined ordering. Why can an ordered index reduce sort work?",
+      "hints": [
+        "The index may already provide the order.",
+        "Check filtering and order compatibility."
+      ],
+      "correct_answer": "A compatible index can supply rows in order and permit early termination once five qualifying rows are obtained.",
+      "explanation": "A sort of all candidates is unnecessary when the plan can produce the correct ordering directly.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-289",
+      "subject": "DBMS",
+      "topic": "Query optimization",
+      "skill_id": "dbms.additional.289",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A join estimates 10 rows and actually emits 5,000. Compute the actual-to-estimated cardinality ratio.",
+      "hints": [
+        "Use actual divided by estimated.",
+        "The ratio measures underestimation."
+      ],
+      "correct_answer": "500 times.",
+      "explanation": "5000/10=500; such a discrepancy may contribute to poor join choice or memory allocation.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "selected_computational_check_passed",
+        "passed": true
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-290",
+      "subject": "DBMS",
+      "topic": "Query optimization",
+      "skill_id": "dbms.additional.290",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "Why can a hash aggregate exceed memory despite a small input row count estimate?",
+      "hints": [
+        "Memory depends on number of groups and per-group state.",
+        "Consider wide keys or large aggregate states."
+      ],
+      "correct_answer": "Underestimated distinct groups, wide keys and large per-group states may exhaust memory, causing spilling or failure. Inspect actual group cardinality and memory behavior.",
+      "explanation": "Input row count alone is not sufficient to size hash aggregation reliably.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-291",
+      "subject": "DBMS",
+      "topic": "Query optimization",
+      "skill_id": "dbms.additional.291",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A query reads 100 MB in 0.2 seconds of CPU but spends 4 seconds waiting for disk. What optimization target is most direct?",
+      "hints": [
+        "Find the dominant observed latency component.",
+        "CPU tuning cannot remove a much larger I/O wait."
+      ],
+      "correct_answer": "Reduce data read or improve I/O locality/cache efficiency, and measure again.",
+      "explanation": "The observed bottleneck is I/O, not CPU. Confirm it with plan and wait metrics rather than assuming indexes always help.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-292",
+      "subject": "DBMS",
+      "topic": "Distributed systems",
+      "skill_id": "dbms.additional.292",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why does consistent hashing reduce data movement when adding a shard compared with changing key mod N to key mod (N+1)?",
+      "hints": [
+        "Only a portion of the key-space should move.",
+        "Think about ownership of adjacent intervals on a ring."
+      ],
+      "correct_answer": "Consistent hashing reassigns affected ranges to the new shard, rather than changing nearly every modulo mapping.",
+      "explanation": "With balanced virtual nodes, expected movement is roughly the new shard's share; actual skew depends on placement and workload.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-293",
+      "subject": "DBMS",
+      "topic": "Distributed systems",
+      "skill_id": "dbms.additional.293",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "A replicated system uses N=5 replicas, writes wait for W=3 and reads for R=3. Does this guarantee linearizability by itself?",
+      "hints": [
+        "Read and write quorums intersect, but timing and version selection matter.",
+        "Consider concurrent writes and failures."
+      ],
+      "correct_answer": "R+W=6>5 ensures overlap for successful fixed-membership quorums, but alone does not guarantee linearizability; ordering, version rules, concurrent writes and failure handling matter.",
+      "explanation": "Intersection is a necessary ingredient for some quorum protocols, not a complete consistency proof.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-294",
+      "subject": "DBMS",
+      "topic": "Distributed systems",
+      "skill_id": "dbms.additional.294",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Two replicas accept writes with local wall-clock timestamps, then pick the latest timestamp during merge. Why can clock skew lose a real-time later update?",
+      "hints": [
+        "Machine clocks may disagree.",
+        "Compare event order with recorded time."
+      ],
+      "correct_answer": "The truly later update may carry an earlier timestamp and be discarded. Use an appropriate conflict-resolution protocol, logical versions or stronger coordination when ordering matters.",
+      "explanation": "Last-write-wins is a policy, not proof that wall-clock order matches causality.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-295",
+      "subject": "DBMS",
+      "topic": "Distributed systems",
+      "skill_id": "dbms.additional.295",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A sharded store balances row count perfectly but one tenant sends 80% of all requests. What scaling issue remains?",
+      "hints": [
+        "Equal storage does not mean equal load.",
+        "Consider access frequency skew."
+      ],
+      "correct_answer": "A hot shard can dominate CPU, I/O or locks despite equal row counts. Use workload-aware partitioning, caching, subpartitioning or rate controls where appropriate.",
+      "explanation": "Workload distribution, not just bytes or rows, determines capacity bottlenecks.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-296",
+      "subject": "DBMS",
+      "topic": "Analytics modeling",
+      "skill_id": "dbms.additional.296",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Explain a fact table's grain in a warehouse and why mixing order-level and line-level totals in the same fact is dangerous.",
+      "hints": [
+        "Define what one row represents before choosing measures.",
+        "Repeated order totals can be summed once per line accidentally."
+      ],
+      "correct_answer": "The grain is the exact meaning of one fact row. Use separate facts or allocate measures consistently to one grain.",
+      "explanation": "Mixed-grain measures can create double counting and ambiguous aggregation.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-297",
+      "subject": "DBMS",
+      "topic": "Analytics modeling",
+      "skill_id": "dbms.additional.297",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why might daily account balance be classified as a semi-additive measure?",
+      "hints": [
+        "A balance can be summed across accounts at one moment.",
+        "Summing snapshots across dates counts the same money repeatedly."
+      ],
+      "correct_answer": "Balances are generally additive across compatible accounts but not across time; use last balance or an explicitly defined time statistic.",
+      "explanation": "Semi-additive measures require dimension-aware aggregation.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-298",
+      "subject": "DBMS",
+      "topic": "Analytics modeling",
+      "skill_id": "dbms.additional.298",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A product changes category. How does a Type 2 slowly changing dimension differ from Type 1?",
+      "hints": [
+        "One policy overwrites history; one preserves it.",
+        "Think of separate dimension surrogate keys for versions."
+      ],
+      "correct_answer": "Type 1 overwrites the category; Type 2 inserts a version with validity interval and retains the old one. Facts reference the applicable version.",
+      "explanation": "Type 2 preserves historical categorization; overlapping version intervals must be prevented.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-299",
+      "subject": "DBMS",
+      "topic": "Analytics modeling",
+      "skill_id": "dbms.additional.299",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A dashboard refreshes from a snapshot at 09:00 and labels every metric as real-time at 09:45. What is wrong and what metadata should it show?",
+      "hints": [
+        "Freshness and query latency are different.",
+        "Track source cutoff time and refresh time."
+      ],
+      "correct_answer": "The data may be 45 minutes stale. Expose source watermark, refresh time and freshness SLA; label delayed or failed refreshes.",
+      "explanation": "A fast query does not imply fresh source data, and source lag may exceed refresh lag.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    },
+    {
+      "id": "DBMS-300",
+      "subject": "DBMS",
+      "topic": "Database operations",
+      "skill_id": "dbms.additional.300",
+      "skill_mapping_status": "proposed_not_repo_verified",
+      "question_type": "conceptual_response",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A migration adds a mandatory column to a large live table. Why might a staged nullable-add, backfill, validate, enforce sequence be safer than an immediate change?",
+      "hints": [
+        "Old writers may not supply the column.",
+        "Avoid a prolonged blocking change and verify backfill completeness."
+      ],
+      "correct_answer": "Add compatibly, deploy writers that populate it, backfill in bounded batches, validate all rows and then enforce NOT NULL when safe.",
+      "explanation": "Exact locking and rewrite behavior is engine-specific; staged deployment reduces compatibility and operational risk.",
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": "AI-assisted additional draft, original records unchanged",
+      "evaluation": {
+        "kind": "reference_response_review",
+        "production_eligible": false,
+        "requires_server_side_grading": true,
+        "requires_human_review": true
+      },
+      "validation": {
+        "status": "draft_manual_review_required"
+      },
+      "dataset_ids": [],
+      "originality_status": "EXACT_DUPLICATE_CHECKED_SEMANTIC_REVIEW_REQUIRED",
+      "similarity_candidates": []
+    }
+  ]
+}

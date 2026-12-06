@@ -1,0 +1,3753 @@
+{
+  "metadata": {
+    "title": "BountyCode Python Additional 100",
+    "subject": "python",
+    "total_questions": 100,
+    "id_range": "PY-301 to PY-400",
+    "python_baseline": "3.13",
+    "section_counts": {
+      "short_answer": 40,
+      "output_prediction": 30,
+      "debugging": 20,
+      "coding": 10
+    },
+    "trust_state": "UNVERIFIED",
+    "serving_state": "UNPUBLISHED",
+    "source_bank": "BountyCode_Python_300.json",
+    "source_record_count": 300,
+    "validation_summary": {
+      "exact_duplicate_question_stems_within_batch": 0,
+      "exact_duplicate_question_stems_against_original": 0,
+      "similarity_method": "casefolded whitespace-normalized question stems; normalized Indel similarity >= 0.66, length ratio >= 0.6",
+      "similarity_candidates": [
+        {
+          "new_id": "PY-360",
+          "other_id": "PY-342",
+          "score": 0.677
+        }
+      ],
+      "similarity_candidate_disposition": "PY-360 vs PY-342: manually inspected; different learning objectives (custom addition vs buffer sharing), no exact or substantive match in that pair.",
+      "semantic_review": "Pending; similarity screening is not proof of semantic uniqueness. Related concepts intentionally may be tested in different formats.",
+      "output_programs_passed": 30,
+      "original_bug_harnesses_failed_as_expected": 20,
+      "corrected_harnesses_passed": 20,
+      "coding_function_cases_passed": 41,
+      "total_executed_checks": 111,
+      "runtime": "3.13.5",
+      "original_files_unchanged": true,
+      "repository_compatibility": "Not tested",
+      "human_review": "Pending"
+    }
+  },
+  "questions": [
+    {
+      "id": "PY-301",
+      "subject": "python",
+      "topic": "Numeric types",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A billing service receives decimal amounts as strings. Why does constructing Decimal from the parsed float rather than the original string preserve the wrong value?",
+      "correct_answer": "Construct Decimal directly from the string. Decimal(float_value) exactly represents the already rounded binary floating-point value.",
+      "explanation": "The source of the discrepancy is the conversion to binary floating point, not a later Decimal arithmetic operation. Decimal('0.1') is exactly one tenth; Decimal(0.1) is not.",
+      "hints": [
+        "Trace the two conversions before arithmetic.",
+        "Consider whether one tenth has a finite binary expansion."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-302",
+      "subject": "python",
+      "topic": "Numeric types",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A report needs to compare calculated measurements within a relative tolerance and also near zero. What two tolerances does math.isclose expose, and why is the absolute one important?",
+      "correct_answer": "rel_tol and abs_tol. A nonzero absolute tolerance permits small absolute differences near zero.",
+      "explanation": "The check uses abs(a-b) <= max(rel_tol * max(abs(a), abs(b)), abs_tol). A relative tolerance below one alone generally cannot make a nonzero value close to zero.",
+      "hints": [
+        "Consider the scale of the operands when one is zero.",
+        "What threshold can remain positive even when both numbers are tiny?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-303",
+      "subject": "python",
+      "topic": "Text and Unicode",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Two visually identical customer names contain different Unicode code-point sequences. How can a program compare canonical equivalents without discarding their accents?",
+      "correct_answer": "Normalize both strings with unicodedata.normalize('NFC', value) before comparison.",
+      "explanation": "Canonical composition gives equivalent sequences a common representation. NFC does not perform case folding or remove accents. It is not a general solution for visually confusable characters.",
+      "hints": [
+        "Inspect code points rather than displayed glyphs.",
+        "Look for canonical composition rather than transliteration."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-304",
+      "subject": "python",
+      "topic": "Text and Unicode",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A case-insensitive multilingual lookup fails for the German word Straße and STRASSE when lower() is used. What normalization of case is more appropriate?",
+      "correct_answer": "Apply str.casefold() to both strings, and choose a consistent Unicode normalization policy if canonical equivalents also matter.",
+      "explanation": "Casefold is designed for caseless matching and can expand characters such as ß into ss. It does not remove accents and is not locale-specific collation.",
+      "hints": [
+        "Does every case transformation preserve string length?",
+        "Consider a Unicode operation specifically intended for caseless matching."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-305",
+      "subject": "python",
+      "topic": "Text and binary data",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A network message has a four-byte length header but the payload is Unicode text. Which length should the sender place in the header if the protocol specifies bytes?",
+      "correct_answer": "Encode the text using the agreed encoding, then use len(encoded_payload).",
+      "explanation": "Python str length counts Unicode code points, not UTF-8 bytes. For example, 'é' has length 1 but encodes to two UTF-8 bytes.",
+      "hints": [
+        "Identify the unit used on the wire.",
+        "At which step does the string become a byte sequence?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-306",
+      "subject": "python",
+      "topic": "Text and binary data",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A parser must modify one byte of a binary message in place. Why choose bytearray over bytes, and what can memoryview provide?",
+      "correct_answer": "bytearray is mutable; memoryview can expose a view of supported buffer storage without making a copy.",
+      "explanation": "bytes is immutable. A writable memoryview of a bytearray can update the same backing buffer. A view of bytes is read-only, and a live view can restrict resizing.",
+      "hints": [
+        "Separate changing a byte from resizing a buffer.",
+        "Distinguish ownership of the storage from a view into it."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-307",
+      "subject": "python",
+      "topic": "Data model",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A custom value object defines __eq__ but not __hash__. Why may inserting it into a set fail even though its fields are immutable?",
+      "correct_answer": "Defining __eq__ without an explicit __hash__ normally sets __hash__ to None; the object is unhashable.",
+      "explanation": "Python prevents accidentally retaining identity-based hashing with value equality. An appropriate hash must be consistent with equality and remain stable while the object is used as a key.",
+      "hints": [
+        "Consider what a set needs besides equality.",
+        "Would equal values necessarily have equal identity hashes?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-308",
+      "subject": "python",
+      "topic": "Data model",
+      "question_type": "short_answer",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "When implementing __eq__ for a Money class, why return NotImplemented for an unsupported operand type rather than raising NotImplementedError?",
+      "correct_answer": "NotImplemented lets the comparison machinery try the other operand's implementation or use its equality fallback.",
+      "explanation": "NotImplemented is a special singleton used by binary operation dispatch; NotImplementedError is an exception. For equality, if neither implementation handles the operands, identity-based fallback is used.",
+      "hints": [
+        "Distinguish a special return value from an exception.",
+        "Think about reflected operation dispatch."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-309",
+      "subject": "python",
+      "topic": "Data model",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A container defines both __bool__ and __len__. Which method determines bool(container), and what must it return?",
+      "correct_answer": "__bool__ takes precedence and must return a bool. If absent, __len__ is used; if neither is present, instances are truthy by default.",
+      "explanation": "A zero length is not decisive when __bool__ explicitly returns True. An invalid return type from __bool__ raises TypeError.",
+      "hints": [
+        "Consider the special-method lookup order.",
+        "Which method directly defines truth testing?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-310",
+      "subject": "python",
+      "topic": "Data model",
+      "question_type": "short_answer",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "Why does assigning obj.__len__ = lambda: 10 not necessarily change len(obj) for a normal user-defined class?",
+      "correct_answer": "Implicit special-method lookup for len(obj) uses the type, not the instance dictionary.",
+      "explanation": "An explicit obj.__len__() call can find the instance attribute, but len(obj) uses the special method on the class. This distinction avoids interference with interpreter-level operation dispatch.",
+      "hints": [
+        "Compare ordinary attribute access with an implicit built-in operation.",
+        "Ask where special methods are looked up."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-311",
+      "subject": "python",
+      "topic": "Functions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A function definition contains a bare * between its parameters. How does that affect API compatibility when adding a new optional parameter after it?",
+      "correct_answer": "Parameters after the bare * are keyword-only; adding an optional one does not consume an existing positional argument slot.",
+      "explanation": "Keyword-only parameters allow call sites to express options by name. Existing callers remain compatible if the new parameter has a suitable default and other behavior is unchanged.",
+      "hints": [
+        "Consider how existing positional calls bind.",
+        "Look at the role of the separator rather than *args."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-312",
+      "subject": "python",
+      "topic": "Functions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can using a unique object sentinel distinguish an omitted optional argument from an explicit None?",
+      "correct_answer": "Create the sentinel once with object() and compare with is; None can then remain a valid supplied value.",
+      "explanation": "A default of None collapses two cases into one. A private unique sentinel preserves the distinction without relying on equality to an ordinary user value.",
+      "hints": [
+        "There are three states, not two.",
+        "Look for an identity-based marker unavailable to ordinary callers."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-313",
+      "subject": "python",
+      "topic": "Functions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A function returns a closure over a configuration dictionary. Why can a later mutation of that dictionary change the closure's result even when no nonlocal assignment occurs?",
+      "correct_answer": "The closure retains access to the object via its captured binding, and mutation changes that same object.",
+      "explanation": "nonlocal is needed for rebinding a nonlocal variable, not for mutating the object it refers to. Capturing a name does not automatically snapshot mutable data.",
+      "hints": [
+        "Separate rebinding a name from changing an object.",
+        "Think about what references the closure retains."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-314",
+      "subject": "python",
+      "topic": "Functions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A cached function depends on a mutable global exchange rate although its only argument is an amount. Why is caching just by amount incorrect?",
+      "correct_answer": "The exchange rate is part of the effective input; changing it can make a cached answer stale. Pass a rate/version explicitly or invalidate the cache.",
+      "explanation": "lru_cache does not track external dependencies. Cache correctness requires the cache key and invalidation policy to cover all factors that affect the result.",
+      "hints": [
+        "List the inputs that actually influence the output.",
+        "Ask whether a cache hit reads the current global value."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-315",
+      "subject": "python",
+      "topic": "Iterators",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A lazy pipeline needs to inspect whether its input is empty without losing the first item. How can it preserve a successfully read item?",
+      "correct_answer": "Use next(it, sentinel) on a single iterator; if not empty, prepend the item with itertools.chain((first,), it).",
+      "explanation": "Iterators are stateful and advancing one consumes an item. Chaining the saved item back avoids materializing the entire source or restarting a non-repeatable stream.",
+      "hints": [
+        "Track the iterator's position after inspection.",
+        "Consider joining one saved element with the remaining stream."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-316",
+      "subject": "python",
+      "topic": "Iterators",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A developer calls itertools.groupby on unsorted transaction records and expects one group per customer across the whole file. Why is the expectation incorrect?",
+      "correct_answer": "groupby groups consecutive equal keys, not all matching keys globally. Sort by the key first or use a suitable accumulation strategy.",
+      "explanation": "The underlying iterator is shared by group iterators. Materializing a group before advancing may be necessary if the data must be retained.",
+      "hints": [
+        "Compare adjacent runs with global buckets.",
+        "Consider what happens when a key reappears later."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-317",
+      "subject": "python",
+      "topic": "Iterators",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can itertools.tee cause substantial memory consumption when two consumers process the same stream at very different speeds?",
+      "correct_answer": "tee must buffer items consumed by the faster iterator until the slower iterator catches up.",
+      "explanation": "The extra storage depends on consumer lag. tee avoids eagerly copying the complete input but is not a bounded-memory broadcast mechanism.",
+      "hints": [
+        "Imagine the faster consumer requests a thousand items first.",
+        "Where must the unread values for the slower consumer remain?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-318",
+      "subject": "python",
+      "topic": "Context managers",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "When a custom __exit__ returns True while handling an exception, what happens to that exception?",
+      "correct_answer": "The exception is suppressed and execution continues after the with statement.",
+      "explanation": "__exit__ receives exception information. A truthy return suppresses it; False or None normally propagates it. Suppress only failures deliberately handled by the manager.",
+      "hints": [
+        "Focus on the return value of __exit__, not __enter__.",
+        "Consider whether the caller's except block will execute."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-319",
+      "subject": "python",
+      "topic": "Context managers",
+      "question_type": "short_answer",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "A task opens a variable number of files, and opening the fifth can fail. How can contextlib.ExitStack simplify cleanup?",
+      "correct_answer": "Enter each file context using stack.enter_context inside a with ExitStack() block.",
+      "explanation": "Already registered context exits are invoked in reverse order when the stack exits, even if a subsequent open fails. This works for a dynamically sized set of resources.",
+      "hints": [
+        "A fixed number of nested with statements is inconvenient.",
+        "Think of a stack of registered cleanup callbacks."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-320",
+      "subject": "python",
+      "topic": "Object model",
+      "question_type": "short_answer",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "A non-data descriptor and an instance attribute have the same name. Which takes precedence in ordinary instance lookup, and how would a data descriptor differ?",
+      "correct_answer": "The instance attribute takes precedence over a non-data descriptor; a data descriptor normally takes precedence over the instance dictionary.",
+      "explanation": "A data descriptor defines __set__ or __delete__ in addition to the relevant lookup protocol. Functions are non-data descriptors; properties are data descriptors even without a setter.",
+      "hints": [
+        "Consider the presence of __set__ or __delete__.",
+        "Compare a class function with a property."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-321",
+      "subject": "python",
+      "topic": "Object model",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A dataclass constructor receives a temporary configuration value used only to compute a stored field. How can the constructor accept that value without storing it as a normal dataclass field?",
+      "correct_answer": "Declare the input using dataclasses.InitVar and receive it in __post_init__.",
+      "explanation": "An InitVar is an initialization-only pseudo-field. The generated initializer passes its value to __post_init__, but dataclasses.fields excludes it from the stored field list. Use a regular field for the derived value.",
+      "hints": [
+        "Separate inputs to initialization from persistent state.",
+        "Look for the dataclass mechanism that forwards a temporary parameter to post-initialization."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-322",
+      "subject": "python",
+      "topic": "Object model",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Can a frozen dataclass containing a list be treated as deeply immutable? Explain.",
+      "correct_answer": "No. Frozen restricts normal field assignment/deletion, but the list can still be mutated.",
+      "explanation": "The field binding is protected by generated methods; the referenced object is not recursively frozen. A hashable immutable design may require a tuple of immutable values.",
+      "hints": [
+        "Distinguish a field binding from its contents.",
+        "What operations can still be performed on a referenced list?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-323",
+      "subject": "python",
+      "topic": "Object model",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A class implements __getattr__ to provide fallback attributes. Why is it not called for an ordinary existing attribute?",
+      "correct_answer": "__getattr__ is invoked only after normal attribute lookup fails with AttributeError.",
+      "explanation": "Existing attributes resolve normally through __getattribute__. A fallback implementation should raise AttributeError for genuinely unknown names so hasattr and other callers behave correctly.",
+      "hints": [
+        "Think about lookup failure rather than every access.",
+        "Which lookup method is invoked unconditionally?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-324",
+      "subject": "python",
+      "topic": "Exceptions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A parser catches ValueError and uses bare raise inside the handler instead of raise exc. What is the benefit?",
+      "correct_answer": "Bare raise re-raises the currently handled exception without adding the explicit re-raise location to its traceback.",
+      "explanation": "Both can propagate the same exception object, but the explicit raise exc form adds the new raise point. A bare raise outside an active handler is an error.",
+      "hints": [
+        "Consider the diagnostic stack, not only the exception type.",
+        "Which form refers to the exception already being handled?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-325",
+      "subject": "python",
+      "topic": "Exceptions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A finally block returns a fallback result while the try block raises an error. Why can that hide production failures?",
+      "correct_answer": "A return from finally overrides the pending exception or earlier return.",
+      "explanation": "finally executes as control leaves the protected block. Returning from cleanup suppresses an error that callers may need to detect; cleanup should usually finish without returning a replacement result.",
+      "hints": [
+        "Track the pending control transfer when finally starts.",
+        "Which action becomes the final transfer out of the function?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-326",
+      "subject": "python",
+      "topic": "Exceptions",
+      "question_type": "short_answer",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "Several concurrent tasks fail independently in an asyncio.TaskGroup. Why may a caller need except* rather than one ordinary except clause?",
+      "correct_answer": "TaskGroup may raise an ExceptionGroup. except* handles matching subgroups while unmatched exceptions continue to propagate.",
+      "explanation": "Structured concurrency can aggregate multiple failures. except* selects matching leaf exceptions without forcing the caller to discard unrelated failures; an ordinary except handles the group as one object.",
+      "hints": [
+        "Think about more than one exception at once.",
+        "Consider matching individual exception types within a group."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-327",
+      "subject": "python",
+      "topic": "Files and serialization",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A service must replace a configuration file without exposing half-written content. What pattern can provide atomic replacement on the same filesystem?",
+      "correct_answer": "Write a temporary file in the target directory, close or flush it appropriately, then use os.replace to replace the target.",
+      "explanation": "A same-filesystem rename/replacement can make the new name visible atomically where supported. Atomic visibility is separate from crash durability; durability may require syncing file and directory on suitable platforms.",
+      "hints": [
+        "Avoid truncating the live file before writing the new data.",
+        "Consider switching the filename after the new file is complete."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-328",
+      "subject": "python",
+      "topic": "Files and serialization",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why should Python's csv module normally open text files with newline='' for reading and writing CSV?",
+      "correct_answer": "It lets csv manage newline handling itself, including quoted embedded newlines and line terminators.",
+      "explanation": "Text newline translation can interfere with the CSV parser/writer, especially on Windows. Supply an explicit encoding as appropriate for the file.",
+      "hints": [
+        "CSV records can contain embedded line breaks inside quotes.",
+        "Which layer should interpret record boundaries?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-329",
+      "subject": "python",
+      "topic": "Files and serialization",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A JSON round trip changes a dictionary's integer keys into strings. Why does this happen, and how can an API preserve key types?",
+      "correct_answer": "JSON object member names are strings. Use a list of typed key-value pairs or a documented encoding with explicit decoding.",
+      "explanation": "json.dumps accepts certain non-string keys and converts them to JSON member names; json.loads reconstructs string keys. A typed representation avoids ambiguity such as 1 versus '1'.",
+      "hints": [
+        "Compare the JSON data model with a Python dict.",
+        "Consider representing mappings without JSON object member names."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-330",
+      "subject": "python",
+      "topic": "Imports and packaging",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can a local file named json.py break a script that imports the standard-library json module?",
+      "correct_answer": "The import search can find the local file earlier on sys.path, shadowing the standard-library package.",
+      "explanation": "The exact resolution depends on the import environment and sys.modules cache. Rename the conflicting file and check module.__file__ when diagnosing the issue.",
+      "hints": [
+        "Consider where imports search first.",
+        "Check whether the imported module came from the expected directory."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-331",
+      "subject": "python",
+      "topic": "Imports and packaging",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is python -m pip install often safer than running pip install directly on a machine with several Python environments?",
+      "correct_answer": "It invokes pip using the selected Python interpreter, reducing the chance of installing into another environment.",
+      "explanation": "An executable named pip on PATH may belong to another interpreter. python -m pip still depends on choosing the intended python executable or activated environment.",
+      "hints": [
+        "Compare which interpreter runs each command.",
+        "Look for a way to invoke a module through a specific interpreter."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-332",
+      "subject": "python",
+      "topic": "Typing",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A function is annotated to accept list[int], but the caller passes a list of strings. Does ordinary Python automatically reject it?",
+      "correct_answer": "No. Annotations by themselves do not enforce runtime argument types.",
+      "explanation": "Static analyzers can detect mismatches; runtime validation requires explicit checks or a validating library. Generic annotations describe the intended interface rather than automatically inspecting each element.",
+      "hints": [
+        "Distinguish static analysis from execution.",
+        "Ask what happens when no type checker is run."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-333",
+      "subject": "python",
+      "topic": "Typing",
+      "question_type": "short_answer",
+      "difficulty": "hard",
+      "estimated_time_seconds": 90,
+      "question": "Why should a read-only consumer often accept Sequence[Animal] instead of list[Animal] if callers have lists of Dog objects?",
+      "correct_answer": "Sequence is a covariant read-only interface in the static type system; mutable list is invariant.",
+      "explanation": "If list[Dog] were accepted as list[Animal], the recipient could insert a Cat into it. Sequence exposes read operations without that mutable-list contract; it does not itself guarantee the underlying object is immutable.",
+      "hints": [
+        "Imagine a consumer inserting a different Animal subtype.",
+        "Separate read-only access from permission to mutate the container."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-334",
+      "subject": "python",
+      "topic": "Concurrency",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "An async endpoint calls time.sleep(2) inside its coroutine. Why can this delay unrelated requests on the same event loop?",
+      "correct_answer": "time.sleep blocks the event-loop thread; await asyncio.sleep(2) yields control while waiting.",
+      "explanation": "A coroutine only allows other tasks to progress when it yields control. Blocking synchronous work needs an asynchronous alternative or appropriate offloading.",
+      "hints": [
+        "Consider the thread executing the event loop.",
+        "Does the sleep operation suspend a task or the entire thread?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-335",
+      "subject": "python",
+      "topic": "Concurrency",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A worker starts a background asyncio task but never awaits it or retrieves its result. What failure-reporting problem can arise?",
+      "correct_answer": "Exceptions may go unobserved by the caller, and task lifecycle or cancellation may not be managed correctly.",
+      "explanation": "Retain and await tasks or use structured concurrency such as TaskGroup. A fire-and-forget operation requires explicit supervision rather than assuming success.",
+      "hints": [
+        "Consider who receives an exception from the task.",
+        "Think about tying a task's lifetime to its owning operation."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-336",
+      "subject": "python",
+      "topic": "Concurrency",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A producer and consumer use queue.Queue. Why should each successful get be paired with task_done if the program uses join?",
+      "correct_answer": "join waits for the unfinished-task count to reach zero; task_done acknowledges completion of an item.",
+      "explanation": "get removes an item but does not decrement the unfinished-task count. Pair task_done with each processed get, typically using finally, and define error handling deliberately.",
+      "hints": [
+        "Removing an item is not equivalent to finishing work.",
+        "Track the separate completion counter."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-337",
+      "subject": "python",
+      "topic": "Testing",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A module imports fetch with from client import fetch. When testing a function in that module, where should unittest.mock.patch normally target?",
+      "correct_answer": "Patch the fetch name in the module under test, where the code looks it up.",
+      "explanation": "Patching client.fetch after the importing module has bound its own name may not replace that binding. Mock the lookup site, not necessarily the original definition.",
+      "hints": [
+        "Identify the name the function actually resolves at runtime.",
+        "Consider what from-import does to the importing namespace."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-338",
+      "subject": "python",
+      "topic": "Testing",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "A function's tests pass for a few examples but fail on empty inputs and duplicates. How can property-based tests complement example tests?",
+      "correct_answer": "Define invariants and generate varied inputs, then compare with an oracle or check those invariants.",
+      "explanation": "Examples document specific behavior; generated cases explore combinations and can reveal boundary defects. Reproducible seeds and independently justified properties help diagnose failures; testing is not a proof.",
+      "hints": [
+        "What must be true for every valid input?",
+        "Consider comparing against a simpler trustworthy implementation."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-339",
+      "subject": "python",
+      "topic": "Performance",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can sys.getsizeof(a_nested_list) substantially underestimate the total memory retained by that structure?",
+      "correct_answer": "It measures the shallow size of the object, not the full graph of referenced objects.",
+      "explanation": "Nested elements and shared references are separate allocations. A deep-size estimator must traverse references carefully and avoid counting shared objects or cycles twice.",
+      "hints": [
+        "Distinguish the list's storage from the objects it points to.",
+        "Consider an element referenced from two places."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-340",
+      "subject": "python",
+      "topic": "Security and reliability",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is random.Random unsuitable for generating password-reset tokens even if its seed is hard to guess?",
+      "correct_answer": "It is designed for simulation, not cryptographic unpredictability. Use secrets.token_urlsafe or another cryptographically secure generator.",
+      "explanation": "The random module's deterministic pseudorandom generator is not a security primitive. Reset tokens also need expiry, safe storage and one-time use in a real system.",
+      "hints": [
+        "Consider whether observing outputs could expose generator state.",
+        "Look for the standard library intended for security-sensitive randomness."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "NOT_EXECUTED",
+        "reason": "Conceptual response; independent review pending"
+      }
+    },
+    {
+      "id": "PY-341",
+      "subject": "python",
+      "topic": "Numeric types",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Trace the result of changing a local Decimal precision. What two lines are printed?",
+      "correct_answer": "0.143\n0.142857",
+      "explanation": "The first division rounds to three significant digits and the second to six. localcontext restores the surrounding context on exit.",
+      "hints": [
+        "Precision controls significant digits rather than decimal places.",
+        "Follow the precision of the active context at each division."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from decimal import Decimal, localcontext, getcontext\ngetcontext().prec = 6\nwith localcontext() as ctx:\n    ctx.prec = 3\n    print(Decimal(1) / Decimal(7))\nprint(Decimal(1) / Decimal(7))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "0.143\n0.142857\n",
+        "actual_stdout": "0.143\n0.142857\n"
+      }
+    },
+    {
+      "id": "PY-342",
+      "subject": "python",
+      "topic": "Byte buffers",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What values are printed after modifying the view of this byte buffer?",
+      "correct_answer": "b'azc' b'abc'",
+      "explanation": "The slice of bytearray created before the write is a copy. The memoryview modifies the original buffer at index 1.",
+      "hints": [
+        "Track the separate copy and the view.",
+        "Which variable shares the original storage?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "buf = bytearray(b'abc')\nsnapshot = buf[:]\nview = memoryview(buf)\nview[1] = ord('z')\nprint(bytes(buf), bytes(snapshot))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "b'azc' b'abc'\n",
+        "actual_stdout": "b'azc' b'abc'\n"
+      }
+    },
+    {
+      "id": "PY-343",
+      "subject": "python",
+      "topic": "Text processing",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 120,
+      "question": "What does the strip call remove from this identifier?",
+      "correct_answer": "report",
+      "explanation": "strip removes any of the supplied characters from both ends, rather than matching the whole argument as a prefix or suffix.",
+      "hints": [
+        "Read the argument as a set of characters.",
+        "Stop stripping at the first character outside that set."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "print('xx-report-x'.strip('x-'))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "report\n",
+        "actual_stdout": "report\n"
+      }
+    },
+    {
+      "id": "PY-344",
+      "subject": "python",
+      "topic": "Text processing",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What string remains when removeprefix and removesuffix are applied in this order?",
+      "correct_answer": "pre:item",
+      "explanation": "removeprefix removes one exact leading occurrence; removesuffix removes one exact trailing occurrence.",
+      "hints": [
+        "Each method handles an exact substring once.",
+        "Apply the prefix removal before the suffix removal."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "s = 'pre:pre:item:end'\nprint(s.removeprefix('pre:').removesuffix(':end'))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "pre:item\n",
+        "actual_stdout": "pre:item\n"
+      }
+    },
+    {
+      "id": "PY-345",
+      "subject": "python",
+      "topic": "Function arguments",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Which values are collected in the dictionary when a positional-only name also appears as a keyword?",
+      "correct_answer": "10 {'item': 20, 'urgent': True}",
+      "explanation": "The positional-only item parameter receives 10. Its name is not reserved for keyword binding, so item=20 enters extras.",
+      "hints": [
+        "Notice the slash in the function signature.",
+        "Track the positional slot separately from the keyword dictionary."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def pack(item, /, **extras):\n    print(item, extras)\npack(10, item=20, urgent=True)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "10 {'item': 20, 'urgent': True}\n",
+        "actual_stdout": "10 {'item': 20, 'urgent': True}\n"
+      }
+    },
+    {
+      "id": "PY-346",
+      "subject": "python",
+      "topic": "Function arguments",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What is the output when a local variable is rebound after a function's default was created?",
+      "correct_answer": "5 9",
+      "explanation": "The default expression is evaluated at definition time. The later explicit argument uses the current value.",
+      "hints": [
+        "Record the value of limit when def executes.",
+        "Compare an omitted argument with an explicit one."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "limit = 5\ndef report(cap=limit):\n    return cap\nlimit = 9\nprint(report(), report(limit))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "5 9\n",
+        "actual_stdout": "5 9\n"
+      }
+    },
+    {
+      "id": "PY-347",
+      "subject": "python",
+      "topic": "Scope",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What does the outer variable contain after the comprehension finishes?",
+      "correct_answer": "[0, 1, 4] 99",
+      "explanation": "The comprehension iteration variable has its own scope in Python 3, so the surrounding i remains 99.",
+      "hints": [
+        "Distinguish the comprehension target from the surrounding variable.",
+        "The loop is not an ordinary for statement in the outer scope."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "i = 99\nvalues = [i*i for i in range(3)]\nprint(values, i)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "[0, 1, 4] 99\n",
+        "actual_stdout": "[0, 1, 4] 99\n"
+      }
+    },
+    {
+      "id": "PY-348",
+      "subject": "python",
+      "topic": "Generators",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Trace the print statements when the generator is created and advanced twice.",
+      "correct_answer": "created\nstart\n3\nresume\n4",
+      "explanation": "Calling a generator function creates the generator without running its body. Each next resumes until the following yield.",
+      "hints": [
+        "Mark when the body begins executing.",
+        "Pause execution at each yield."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def source():\n    print('start')\n    yield 3\n    print('resume')\n    yield 4\ng = source()\nprint('created')\nprint(next(g))\nprint(next(g))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "created\nstart\n3\nresume\n4\n",
+        "actual_stdout": "created\nstart\n3\nresume\n4\n"
+      }
+    },
+    {
+      "id": "PY-349",
+      "subject": "python",
+      "topic": "Generators",
+      "question_type": "output_prediction",
+      "difficulty": "hard",
+      "estimated_time_seconds": 120,
+      "question": "What value is observed from StopIteration when this generator finishes?",
+      "correct_answer": "ready\n7",
+      "explanation": "A return value in a generator becomes StopIteration.value, rather than another yielded item.",
+      "hints": [
+        "Separate yielded data from termination metadata.",
+        "Look at the exception raised by the second next."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def produce():\n    yield 'ready'\n    return 7\ng = produce()\nprint(next(g))\ntry:\n    next(g)\nexcept StopIteration as exc:\n    print(exc.value)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "ready\n7\n",
+        "actual_stdout": "ready\n7\n"
+      }
+    },
+    {
+      "id": "PY-350",
+      "subject": "python",
+      "topic": "Generators",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What does closing the suspended generator print?",
+      "correct_answer": "open\n1\nclose",
+      "explanation": "close raises GeneratorExit at the suspended yield; the finally block runs. The second yield is not reached.",
+      "hints": [
+        "Identify the generator's suspension point.",
+        "Cleanup still runs on generator termination."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def stream():\n    print('open')\n    try:\n        yield 1\n        yield 2\n    finally:\n        print('close')\ng = stream()\nprint(next(g))\ng.close()",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "open\n1\nclose\n",
+        "actual_stdout": "open\n1\nclose\n"
+      }
+    },
+    {
+      "id": "PY-351",
+      "subject": "python",
+      "topic": "Itertools",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What elements are left after takewhile stops at the first rejected item?",
+      "correct_answer": "[2, 4] [6, 8]",
+      "explanation": "takewhile consumes the first failing element (5), but does not yield it. The underlying iterator then starts at 6.",
+      "hints": [
+        "Track both accepted and rejected items.",
+        "The first failing item is read from the iterator."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from itertools import takewhile\nit = iter([2, 4, 5, 6, 8])\nprint(list(takewhile(lambda x: x % 2 == 0, it)), list(it))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "[2, 4] [6, 8]\n",
+        "actual_stdout": "[2, 4] [6, 8]\n"
+      }
+    },
+    {
+      "id": "PY-352",
+      "subject": "python",
+      "topic": "Itertools",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What pairs result when the two inputs have unequal lengths?",
+      "correct_answer": "[(1, 'x'), (2, '?'), (3, '?')]",
+      "explanation": "zip_longest continues until the longest iterable is exhausted, using the supplied fillvalue for missing items.",
+      "hints": [
+        "Find the longer input.",
+        "Use the fillvalue only for the exhausted input."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from itertools import zip_longest\nprint(list(zip_longest([1, 2, 3], ['x'], fillvalue='?')))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "[(1, 'x'), (2, '?'), (3, '?')]\n",
+        "actual_stdout": "[(1, 'x'), (2, '?'), (3, '?')]\n"
+      }
+    },
+    {
+      "id": "PY-353",
+      "subject": "python",
+      "topic": "Dictionaries",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What key order is observed after updating and then deleting and reinserting a key?",
+      "correct_answer": "['a', 'c', 'b']",
+      "explanation": "Updating a value preserves the key's position. Deleting and reinserting b creates a new entry at the end.",
+      "hints": [
+        "Track insertion order rather than alphabetical order.",
+        "Notice that one key is actually removed."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "d = {'a': 1, 'b': 2, 'c': 3}\nd['a'] = 8\ndel d['b']\nd['b'] = 9\nprint(list(d))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "['a', 'c', 'b']\n",
+        "actual_stdout": "['a', 'c', 'b']\n"
+      }
+    },
+    {
+      "id": "PY-354",
+      "subject": "python",
+      "topic": "Dictionaries",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Does a saved dictionary keys view reflect later mutations? Give the printed list.",
+      "correct_answer": "['b', 'c']",
+      "explanation": "dict.keys returns a dynamic view. After a is deleted and c inserted, iterating the view reflects the current keys.",
+      "hints": [
+        "A view is not necessarily a snapshot.",
+        "Apply both mutations before converting to list."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "d = {'a': 1, 'b': 2}\nkeys = d.keys()\nd['c'] = 3\ndel d['a']\nprint(list(keys))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "['b', 'c']\n",
+        "actual_stdout": "['b', 'c']\n"
+      }
+    },
+    {
+      "id": "PY-355",
+      "subject": "python",
+      "topic": "Collections",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "How does a bounded deque handle insertion beyond its capacity?",
+      "correct_answer": "[4, 2, 3]",
+      "explanation": "Appending 3 discards the oldest leftmost value 1. Removing 9 frees one slot; appendleft(4) produces [4, 2, 3] without another eviction.",
+      "hints": [
+        "Keep track of maxlen and size after every operation.",
+        "Apply the explicit removal before the final insertion."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from collections import deque\nq = deque([1, 2, 9], maxlen=3)\nq.append(3)\nq.remove(9)\nq.appendleft(4)\nprint(list(q))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "[4, 2, 3]\n",
+        "actual_stdout": "[4, 2, 3]\n"
+      }
+    },
+    {
+      "id": "PY-356",
+      "subject": "python",
+      "topic": "Collections",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Trace the differences between Counter subtraction and subtract().",
+      "correct_answer": "{'b': 1}\n{'a': -2, 'b': 1}",
+      "explanation": "Binary subtraction discards zero and negative results. The mutating subtract method retains signed counts.",
+      "hints": [
+        "Calculate both per-key differences.",
+        "One API represents a positive multiset; the other retains deficits."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from collections import Counter\na = Counter(a=1, b=3)\nb = Counter(a=3, b=2)\nprint(dict(a - b))\na.subtract(b)\nprint(dict(a))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "{'b': 1}\n{'a': -2, 'b': 1}\n",
+        "actual_stdout": "{'b': 1}\n{'a': -2, 'b': 1}\n"
+      }
+    },
+    {
+      "id": "PY-357",
+      "subject": "python",
+      "topic": "Class attributes",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What is printed before and after deleting the instance's shadowing attribute?",
+      "correct_answer": "9 3\n3",
+      "explanation": "Assignment to a.level creates an instance attribute. Deleting it exposes the class attribute again.",
+      "hints": [
+        "Separate the instance namespace from the class namespace.",
+        "After deletion, normal lookup continues to the class."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "class Config:\n    level = 3\na, b = Config(), Config()\na.level = 9\nprint(a.level, b.level)\ndel a.level\nprint(a.level)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "9 3\n3\n",
+        "actual_stdout": "9 3\n3\n"
+      }
+    },
+    {
+      "id": "PY-358",
+      "subject": "python",
+      "topic": "Class creation",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What subclass names are registered by the hook in this program?",
+      "correct_answer": "['CSV', 'JSON']",
+      "explanation": "__init_subclass__ runs on class creation for each direct or indirect subclass that inherits the hook; constructing instances is not needed.",
+      "hints": [
+        "Look at when class statements execute.",
+        "The hook receives the newly defined class."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "class Parser:\n    registry = []\n    def __init_subclass__(cls, **kw):\n        super().__init_subclass__(**kw)\n        Parser.registry.append(cls.__name__)\nclass CSV(Parser):\n    pass\nclass JSON(Parser):\n    pass\nprint(Parser.registry)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "['CSV', 'JSON']\n",
+        "actual_stdout": "['CSV', 'JSON']\n"
+      }
+    },
+    {
+      "id": "PY-359",
+      "subject": "python",
+      "topic": "Dataclasses",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What does the generated comparison ignore in these two dataclass instances?",
+      "correct_answer": "True False",
+      "explanation": "compare=False excludes note from the generated equality operation. Direct field comparison still sees the different notes.",
+      "hints": [
+        "Inspect the field configuration.",
+        "Compare whole-object equality separately from note equality."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from dataclasses import dataclass, field\n@dataclass\nclass Ticket:\n    number: int\n    note: str = field(compare=False)\na = Ticket(4, 'open')\nb = Ticket(4, 'closed')\nprint(a == b, a.note == b.note)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "True False\n",
+        "actual_stdout": "True False\n"
+      }
+    },
+    {
+      "id": "PY-360",
+      "subject": "python",
+      "topic": "Data model",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What values are printed when adding these two custom objects?",
+      "correct_answer": "12 5 7",
+      "explanation": "__add__ constructs a new object from the sum, leaving the two operands unchanged.",
+      "hints": [
+        "Read the return value of __add__.",
+        "Check whether it assigns to either operand."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "class Score:\n    def __init__(self, n):\n        self.n = n\n    def __add__(self, other):\n        return Score(self.n + other.n)\na, b = Score(5), Score(7)\nprint((a+b).n, a.n, b.n)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "12 5 7\n",
+        "actual_stdout": "12 5 7\n"
+      }
+    },
+    {
+      "id": "PY-361",
+      "subject": "python",
+      "topic": "Context management",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What is the order of messages during normal ExitStack cleanup?",
+      "correct_answer": "work\nsecond\nfirst",
+      "explanation": "ExitStack invokes registered callbacks in reverse order of registration.",
+      "hints": [
+        "Think about stack order.",
+        "Cleanup occurs after the body finishes."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from contextlib import ExitStack\nwith ExitStack() as stack:\n    stack.callback(print, 'first')\n    stack.callback(print, 'second')\n    print('work')",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "work\nsecond\nfirst\n",
+        "actual_stdout": "work\nsecond\nfirst\n"
+      }
+    },
+    {
+      "id": "PY-362",
+      "subject": "python",
+      "topic": "Exceptions",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Which branch executes when a specific exception matches an earlier broad handler?",
+      "correct_answer": "broad",
+      "explanation": "Exception handlers are tried in order; KeyError is a subclass of LookupError, so the first handler catches it.",
+      "hints": [
+        "Compare the exception hierarchy.",
+        "The first matching handler wins."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "try:\n    raise KeyError('missing')\nexcept LookupError:\n    print('broad')\nexcept KeyError:\n    print('specific')",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "broad\n",
+        "actual_stdout": "broad\n"
+      }
+    },
+    {
+      "id": "PY-363",
+      "subject": "python",
+      "topic": "Exceptions",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What does the function return when finally changes a local variable after evaluating the return expression?",
+      "correct_answer": "4",
+      "explanation": "The return expression is evaluated before finally runs. Rebinding n in finally does not change the already evaluated integer result.",
+      "hints": [
+        "Record the pending return value.",
+        "A local rebinding is not itself another return."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def calculate():\n    n = 4\n    try:\n        return n\n    finally:\n        n = 10\nprint(calculate())",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "4\n",
+        "actual_stdout": "4\n"
+      }
+    },
+    {
+      "id": "PY-364",
+      "subject": "python",
+      "topic": "Exceptions",
+      "question_type": "output_prediction",
+      "difficulty": "hard",
+      "estimated_time_seconds": 120,
+      "question": "Which two messages result from handling different leaves of an exception group?",
+      "correct_answer": "values 2\ntypes 1",
+      "explanation": "except* creates matching subgroups; the two ValueError leaves go to the first handler and the TypeError leaf goes to the second.",
+      "hints": [
+        "Count matching leaves by exception class.",
+        "Both except* handlers can execute."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "try:\n    raise ExceptionGroup('batch', [ValueError(), TypeError(), ValueError()])\nexcept* ValueError as group:\n    print('values', len(group.exceptions))\nexcept* TypeError as group:\n    print('types', len(group.exceptions))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "values 2\ntypes 1\n",
+        "actual_stdout": "values 2\ntypes 1\n"
+      }
+    },
+    {
+      "id": "PY-365",
+      "subject": "python",
+      "topic": "Regular expressions",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What does re.findall return when the pattern contains two capturing groups?",
+      "correct_answer": "[('x', '12'), ('y', '3')]",
+      "explanation": "With multiple capturing groups, findall returns tuples of group contents rather than full matches.",
+      "hints": [
+        "Count the capturing groups.",
+        "Match each letter and its following digits."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "import re\nprint(re.findall(r'([a-z])(\\d+)', 'x12 y3'))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "[('x', '12'), ('y', '3')]\n",
+        "actual_stdout": "[('x', '12'), ('y', '3')]\n"
+      }
+    },
+    {
+      "id": "PY-366",
+      "subject": "python",
+      "topic": "Binary formats",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What hexadecimal string results from packing this integer in big-endian byte order?",
+      "correct_answer": "0102",
+      "explanation": "The >H format packs an unsigned two-byte integer with the most significant byte first. 258 is hexadecimal 0x0102.",
+      "hints": [
+        "Convert 258 into hexadecimal.",
+        "The > marker controls the byte order."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "import struct\nprint(struct.pack('>H', 258).hex())",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "0102\n",
+        "actual_stdout": "0102\n"
+      }
+    },
+    {
+      "id": "PY-367",
+      "subject": "python",
+      "topic": "Date and time",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What calendar date results from adding two days across February in this leap year?",
+      "correct_answer": "2024-03-01",
+      "explanation": "2024 has February 29. Two days after February 28 is March 1.",
+      "hints": [
+        "Check the leap-year calendar.",
+        "Advance one day at a time."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from datetime import date, timedelta\nprint(date(2024, 2, 28) + timedelta(days=2))",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "2024-03-01\n",
+        "actual_stdout": "2024-03-01\n"
+      }
+    },
+    {
+      "id": "PY-368",
+      "subject": "python",
+      "topic": "Standard library",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What does the bounded cache report after repeated calls for two keys?",
+      "correct_answer": "2 1 2",
+      "explanation": "Only the first call for each distinct key executes the body. The second call for 2 is a hit, with two misses and two stored entries.",
+      "hints": [
+        "Track the argument keys and their first appearance.",
+        "Read hits, misses and current size in the printed order."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from functools import lru_cache\n@lru_cache(maxsize=2)\ndef square(x):\n    return x*x\nsquare(2)\nsquare(2)\nsquare(3)\ninfo = square.cache_info()\nprint(info.misses, info.hits, info.currsize)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "2 1 2\n",
+        "actual_stdout": "2 1 2\n"
+      }
+    },
+    {
+      "id": "PY-369",
+      "subject": "python",
+      "topic": "Async programming",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What result ordering is guaranteed by gather for these two awaitables?",
+      "correct_answer": "['first', 'second']",
+      "explanation": "gather returns results in input-awaitable order, irrespective of task completion order. No claim about scheduling order is needed.",
+      "hints": [
+        "Distinguish result position from completion timing.",
+        "Look at the argument order to gather."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "import asyncio\nasync def job(label):\n    await asyncio.sleep(0)\n    return label\nasync def main():\n    print(await asyncio.gather(job('first'), job('second')))\nasyncio.run(main())",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "['first', 'second']\n",
+        "actual_stdout": "['first', 'second']\n"
+      }
+    },
+    {
+      "id": "PY-370",
+      "subject": "python",
+      "topic": "Mocking",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What does the mock's call count include when its second call raises?",
+      "correct_answer": "10\nfailed\n2",
+      "explanation": "side_effect supplies the first return value and raises the second exception. The mock records both calls, even the one raising.",
+      "hints": [
+        "Follow the side_effect sequence.",
+        "A recorded call need not return successfully."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from unittest.mock import Mock\nf = Mock(side_effect=[10, ValueError('bad')])\nprint(f())\ntry:\n    f()\nexcept ValueError:\n    print('failed')\nprint(f.call_count)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "isolated module namespace stdout comparison",
+        "expected_stdout": "10\nfailed\n2\n",
+        "actual_stdout": "10\nfailed\n2\n"
+      }
+    },
+    {
+      "id": "PY-371",
+      "subject": "python",
+      "topic": "Aliasing",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair build_rows so each of its n rows can be modified independently. The test harness changes the first cell after construction.",
+      "correct_answer": "The repeated inner list is shared by every row; create each row separately.",
+      "explanation": "The outer multiplication repeats references, not nested objects. A comprehension allocates a fresh row for each iteration.",
+      "hints": [
+        "Trace what happens to other rows when one cell changes.",
+        "Move inner-list construction into the repeating operation."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def build_rows(n):\n    return [[0, 0]] * n",
+      "reference_solution": "def build_rows(n):\n    return [[0, 0] for _ in range(n)]",
+      "validation_harness": "a = build_rows(3)\na[0][0] = 7\nassert a == [[7, 0], [0, 0], [0, 0]]\nassert build_rows(0) == []",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-372",
+      "subject": "python",
+      "topic": "Mutability",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the function so it returns a sorted copy and leaves the caller's list unchanged.",
+      "correct_answer": "Use sorted(values) instead of assigning the return value of values.sort().",
+      "explanation": "list.sort mutates the original list and returns None. sorted returns a new list.",
+      "hints": [
+        "Check both the return value and the caller's data.",
+        "Which sorting API creates a separate list?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def ordered(values):\n    return values.sort()",
+      "reference_solution": "def ordered(values):\n    return sorted(values)",
+      "validation_harness": "a = [3, 1, 2]\nassert ordered(a) == [1, 2, 3]\nassert a == [3, 1, 2]\nassert ordered([]) == []",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-373",
+      "subject": "python",
+      "topic": "Closure binding",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the callback factory so each returned zero-argument callback returns the integer from its own iteration.",
+      "correct_answer": "Bind i at creation time using a default parameter in each lambda.",
+      "explanation": "The original closures share the loop variable binding and see its final value. Each default expression is evaluated when its lambda is created.",
+      "hints": [
+        "Inspect the callbacks after the loop ends.",
+        "Capture a value at callback construction time rather than reading the loop binding later."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def callbacks(n):\n    return [lambda: i for i in range(n)]",
+      "reference_solution": "def callbacks(n):\n    return [lambda i=i: i for i in range(n)]",
+      "validation_harness": "assert [f() for f in callbacks(4)] == [0, 1, 2, 3]\nassert callbacks(0) == []",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-374",
+      "subject": "python",
+      "topic": "Iteration safety",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the filter so it returns all positive values without modifying the input, even when consecutive elements are nonpositive.",
+      "correct_answer": "Construct a new list with a comprehension.",
+      "explanation": "Removing during iteration shifts subsequent elements and can skip adjacent rejected values. It also changes the caller's list.",
+      "hints": [
+        "Track the list index after removing an item.",
+        "Build the requested output instead of deleting from the source."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def positives(values):\n    for x in values:\n        if x <= 0:\n            values.remove(x)\n    return values",
+      "reference_solution": "def positives(values):\n    return [x for x in values if x > 0]",
+      "validation_harness": "a = [0, -2, 1, -3, -4, 5]\nassert positives(a) == [1, 5]\nassert a == [0, -2, 1, -3, -4, 5]\nassert positives([]) == []",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-375",
+      "subject": "python",
+      "topic": "Dictionary mutation",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Remove zero-count entries from a supplied dictionary in place. Repair the loop so it does not change the size of a dictionary while iterating over its live view.",
+      "correct_answer": "Iterate over list(counts) when deleting keys.",
+      "explanation": "A dictionary iterator cannot safely continue after arbitrary size-changing mutations. A key snapshot allows deletion from the original mapping.",
+      "hints": [
+        "Identify the live object being iterated.",
+        "Separate the iteration source from the mapping being modified."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def prune(counts):\n    for key in counts:\n        if counts[key] == 0:\n            del counts[key]",
+      "reference_solution": "def prune(counts):\n    for key in list(counts):\n        if counts[key] == 0:\n            del counts[key]",
+      "validation_harness": "a = {'a': 0, 'b': 2, 'c': 0}\nassert prune(a) is None\nassert a == {'b': 2}\nb = {}\nprune(b)\nassert b == {}",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "RuntimeError: dictionary changed size during iteration"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-376",
+      "subject": "python",
+      "topic": "Heap interface",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the job queue so equal-priority jobs are extracted in arrival order. Payloads are dictionaries and must not be compared.",
+      "correct_answer": "Include a unique increasing sequence number between priority and payload in each heap entry.",
+      "explanation": "Tuple ordering compares later elements when earlier ones tie. A unique sequence number resolves ties before comparison reaches a dictionary.",
+      "hints": [
+        "Consider two tuples whose first fields are equal.",
+        "Add a sortable tie-breaker that represents arrival order."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "import heapq\ndef order_jobs(jobs):\n    heap = []\n    for priority, payload in jobs:\n        heapq.heappush(heap, (priority, payload))\n    return [heapq.heappop(heap)[1] for _ in jobs]",
+      "reference_solution": "import heapq\ndef order_jobs(jobs):\n    heap = []\n    for i, (priority, payload) in enumerate(jobs):\n        heapq.heappush(heap, (priority, i, payload))\n    return [heapq.heappop(heap)[2] for _ in jobs]",
+      "validation_harness": "assert order_jobs([(2, {'id': 'a'}), (1, {'id': 'b'}), (1, {'id': 'c'})]) == [{'id': 'b'}, {'id': 'c'}, {'id': 'a'}]\nassert order_jobs([]) == []",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "TypeError: '<' not supported between instances of 'dict' and 'dict'"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-377",
+      "subject": "python",
+      "topic": "Iterator consumption",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the function so it reports the count and total from a one-shot iterable of integers, traversing it only once.",
+      "correct_answer": "Accumulate count and total in the same loop.",
+      "explanation": "The first pass exhausts a generator, so sum on that same iterator sees no elements. One pass supports both generators and repeatable iterables.",
+      "hints": [
+        "Check the source after counting finishes.",
+        "Can both statistics be updated for each element?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def stats(values):\n    return sum(1 for _ in values), sum(values)",
+      "reference_solution": "def stats(values):\n    count = total = 0\n    for value in values:\n        count += 1\n        total += value\n    return count, total",
+      "validation_harness": "assert stats(iter([3, -1, 5])) == (3, 7)\nassert stats(iter([])) == (0, 0)\nassert stats([2, 4]) == (2, 6)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-378",
+      "subject": "python",
+      "topic": "Generator protocol",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair a generator that explicitly raises StopIteration at its normal end. It must yield all valid readings and then terminate normally.",
+      "correct_answer": "Use return, or let the generator body end naturally.",
+      "explanation": "PEP 479 converts StopIteration escaping from a generator body to RuntimeError. A return ends a generator using the supported protocol.",
+      "hints": [
+        "Distinguish normal exhaustion from raising an exception within the generator.",
+        "How does an ordinary generator function signal completion?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def readings():\n    yield 10\n    yield 20\n    raise StopIteration",
+      "reference_solution": "def readings():\n    yield 10\n    yield 20",
+      "validation_harness": "assert list(readings()) == [10, 20]",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "RuntimeError: generator raised StopIteration"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-379",
+      "subject": "python",
+      "topic": "Unicode",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair clip so its argument is a UTF-8 byte string containing at most one character, and it returns the decoded character or empty string. The result must not be truncated at a byte boundary.",
+      "correct_answer": "Decode the complete valid UTF-8 byte sequence instead of slicing to one byte first.",
+      "explanation": "A Unicode character may require multiple bytes. Taking only the first byte can produce an incomplete UTF-8 sequence.",
+      "hints": [
+        "Check how many bytes represent a non-ASCII character.",
+        "Apply character-level operations after decoding."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def clip(data):\n    return data[:1].decode('utf-8')",
+      "reference_solution": "def clip(data):\n    return data.decode('utf-8')",
+      "validation_harness": "assert clip('é'.encode()) == 'é'\nassert clip('🙂'.encode()) == '🙂'\nassert clip(b'A') == 'A'\nassert clip(b'') == ''",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc3 in position 0: unexpected end of data"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-380",
+      "subject": "python",
+      "topic": "Text parsing",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the filename helper so it removes exactly one .txt suffix, leaving unrelated trailing characters intact.",
+      "correct_answer": "Use str.removesuffix('.txt').",
+      "explanation": "rstrip treats its argument as a set of removable characters, not as a literal suffix. removesuffix matches the complete substring.",
+      "hints": [
+        "Test a name ending in a single t rather than .txt.",
+        "Look for an exact-substring removal method."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def stem(name):\n    return name.rstrip('.txt')",
+      "reference_solution": "def stem(name):\n    return name.removesuffix('.txt')",
+      "validation_harness": "assert stem('report.txt') == 'report'\nassert stem('text') == 'text'\nassert stem('a.txt.txt') == 'a.txt'\nassert stem('') == ''",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-381",
+      "subject": "python",
+      "topic": "Regular expressions",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the literal search so an arbitrary user-supplied substring is matched as text, not interpreted as a regex pattern.",
+      "correct_answer": "Escape the needle with re.escape before passing it to re.search (or use the in operator).",
+      "explanation": "Regex metacharacters such as dot and brackets have special meaning. Escaping them makes them literal.",
+      "hints": [
+        "Consider a search for the text a.b in axb.",
+        "Which operation escapes regular-expression metacharacters?"
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "import re\ndef contains(text, needle):\n    return re.search(needle, text) is not None",
+      "reference_solution": "import re\ndef contains(text, needle):\n    return re.search(re.escape(needle), text) is not None",
+      "validation_harness": "assert not contains('axb', 'a.b')\nassert contains('a.b', 'a.b')\nassert contains('[', '[')\nassert contains('abc', '')",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-382",
+      "subject": "python",
+      "topic": "Dataclasses",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the Ticket definition so omitted tags create independent empty lists on each instance.",
+      "correct_answer": "Use dataclasses.field(default_factory=list).",
+      "explanation": "A list default is rejected by dataclasses as a mutable default. The factory is called once for each instance without an explicit tags value.",
+      "hints": [
+        "Find the field initialized from a mutable object.",
+        "Provide a constructor callable instead of one precreated list."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from dataclasses import dataclass\n@dataclass\nclass Ticket:\n    tags: list = []",
+      "reference_solution": "from dataclasses import dataclass, field\n@dataclass\nclass Ticket:\n    tags: list = field(default_factory=list)",
+      "validation_harness": "a, b = Ticket(), Ticket()\na.tags.append('urgent')\nassert b.tags == []\nassert a.tags == ['urgent']\nassert Ticket(['x']).tags == ['x']",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "ValueError: mutable default <class 'list'> for field tags is not allowed: use default_factory"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-383",
+      "subject": "python",
+      "topic": "Object model",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the setter so assigning price updates the backing attribute, and negative prices raise ValueError without changing the previous value.",
+      "correct_answer": "Write to self._price rather than self.price inside the setter.",
+      "explanation": "Assignment to self.price invokes the same property setter recursively. The backing attribute avoids re-entering the descriptor.",
+      "hints": [
+        "Trace which method self.price = value calls.",
+        "Identify a different attribute to store the actual state."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "class Product:\n    def __init__(self, price):\n        self.price = price\n    @property\n    def price(self):\n        return self._price\n    @price.setter\n    def price(self, value):\n        if value < 0:\n            raise ValueError('negative')\n        self.price = value",
+      "reference_solution": "class Product:\n    def __init__(self, price):\n        self.price = price\n    @property\n    def price(self):\n        return self._price\n    @price.setter\n    def price(self, value):\n        if value < 0:\n            raise ValueError('negative')\n        self._price = value",
+      "validation_harness": "p = Product(4)\np.price = 8\nassert p.price == 8\ntry:\n    p.price = -1\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('negative price accepted')\nassert p.price == 8",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "RecursionError: maximum recursion depth exceeded"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-384",
+      "subject": "python",
+      "topic": "Exceptions",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the parser so only invalid integer text returns None. A callback error, including ValueError, must propagate to its caller.",
+      "correct_answer": "Limit the try block to int(text), and call the callback outside it.",
+      "explanation": "A broad protected region incorrectly catches exceptions from unrelated operations. Isolating conversion preserves the distinction between invalid input and a callback failure.",
+      "hints": [
+        "Which statements are currently protected by except ValueError?",
+        "Move the operation whose failures must propagate outside the try block."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def parse_then(text, callback):\n    try:\n        n = int(text)\n        return callback(n)\n    except ValueError:\n        return None",
+      "reference_solution": "def parse_then(text, callback):\n    try:\n        n = int(text)\n    except ValueError:\n        return None\n    return callback(n)",
+      "validation_harness": "assert parse_then('2', lambda n: n + 1) == 3\nassert parse_then('bad', lambda n: n) is None\ndef fail(n):\n    raise ValueError('callback failure')\ntry:\n    parse_then('2', fail)\nexcept ValueError as exc:\n    assert str(exc) == 'callback failure'\nelse:\n    raise AssertionError('swallowed callback error')",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError: swallowed callback error"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-385",
+      "subject": "python",
+      "topic": "Dates and times",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the function to parse an ISO-8601 timestamp with an explicit offset and return an aware datetime representing the same instant in UTC.",
+      "correct_answer": "Use astimezone(timezone.utc), not replace(tzinfo=timezone.utc).",
+      "explanation": "replace changes the timezone label without adjusting the clock time. astimezone converts the instant to the destination timezone.",
+      "hints": [
+        "Compare noon at +05:30 with noon at UTC.",
+        "Find the operation that preserves the represented instant."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from datetime import datetime, timezone\ndef to_utc(text):\n    return datetime.fromisoformat(text).replace(tzinfo=timezone.utc)",
+      "reference_solution": "from datetime import datetime, timezone\ndef to_utc(text):\n    return datetime.fromisoformat(text).astimezone(timezone.utc)",
+      "validation_harness": "assert to_utc('2024-01-02T12:00:00+05:30').isoformat() == '2024-01-02T06:30:00+00:00'\nassert to_utc('2024-01-01T23:00:00-02:00').isoformat() == '2024-01-02T01:00:00+00:00'",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-386",
+      "subject": "python",
+      "topic": "JSON parsing",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair load_enabled so only the JSON boolean true is accepted, not the string \"false\" or numeric 1.",
+      "correct_answer": "Test whether the parsed value is True using identity.",
+      "explanation": "bool(value) treats many nonboolean values as true; equality would also accept integer 1. Identity against True enforces this narrow contract.",
+      "hints": [
+        "Compare a truthy string with an actual boolean.",
+        "Use a check that distinguishes True from 1."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "import json\ndef load_enabled(text):\n    return bool(json.loads(text))",
+      "reference_solution": "import json\ndef load_enabled(text):\n    return json.loads(text) is True",
+      "validation_harness": "assert load_enabled('true') is True\nassert load_enabled('false') is False\nassert load_enabled('\"false\"') is False\nassert load_enabled('1') is False\nassert load_enabled('null') is False",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-387",
+      "subject": "python",
+      "topic": "Async programming",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair combined so it awaits two asynchronous functions and returns the sum of their integer results rather than trying to add coroutine objects.",
+      "correct_answer": "Await both calls before adding their results; gather is an optional alternative.",
+      "explanation": "Calling async def returns a coroutine object. Its result is available only after execution through await or task scheduling.",
+      "hints": [
+        "What type is returned immediately by an async function call?",
+        "Obtain both integer results before doing arithmetic."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "async def combined(a, b):\n    return a() + b()",
+      "reference_solution": "async def combined(a, b):\n    return await a() + await b()",
+      "validation_harness": "import asyncio\nasync def a():\n    return 3\nasync def b():\n    return 4\nassert asyncio.run(combined(a, b)) == 7",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "TypeError: unsupported operand type(s) for +: 'coroutine' and 'coroutine'"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-388",
+      "subject": "python",
+      "topic": "Resource cleanup",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the function so the supplied context manager is exited even when reading raises an exception. Return the read value when successful.",
+      "correct_answer": "Use the with statement to enter and exit the manager.",
+      "explanation": "Calling __enter__ manually without guaranteed cleanup misses __exit__ on failures. with applies the context-manager protocol on both paths.",
+      "hints": [
+        "Trace the code after read() raises.",
+        "Use a language construct that guarantees the corresponding exit call."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def read_from(manager):\n    stream = manager.__enter__()\n    result = stream.read()\n    manager.__exit__(None, None, None)\n    return result",
+      "reference_solution": "def read_from(manager):\n    with manager as stream:\n        return stream.read()",
+      "validation_harness": "from unittest.mock import MagicMock\nm = MagicMock()\nm.__enter__.return_value.read.side_effect = OSError('read failure')\nm.__exit__.return_value = False\ntry:\n    read_from(m)\nexcept OSError:\n    pass\nelse:\n    raise AssertionError('expected OSError')\nassert m.__exit__.call_count == 1\nassert m.__exit__.call_args.args[0] is OSError\nm = MagicMock()\nm.__enter__.return_value.read.return_value = 'ok'\nassert read_from(m) == 'ok'\nassert m.__exit__.call_count == 1",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-389",
+      "subject": "python",
+      "topic": "Sorting",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair order_records to sort by descending score, then ascending name, while preserving input order for equal score/name pairs.",
+      "correct_answer": "Use a tuple key (-score, name) with the default ascending sort.",
+      "explanation": "reverse=True reverses the ordering of every component, including name. Negating the numeric primary key changes only the score ordering; Python sorting is stable.",
+      "hints": [
+        "Consider two records with the same score.",
+        "Transform only the key component that needs descending order."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "def order_records(records):\n    return sorted(records, key=lambda r: (r['score'], r['name']), reverse=True)",
+      "reference_solution": "def order_records(records):\n    return sorted(records, key=lambda r: (-r['score'], r['name']))",
+      "validation_harness": "a = [{'score': 5, 'name': 'B'}, {'score': 5, 'name': 'A'}, {'score': 9, 'name': 'Z'}]\nassert [r['name'] for r in order_records(a)] == ['Z', 'A', 'B']\nassert order_records([]) == []",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "AssertionError"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-390",
+      "subject": "python",
+      "topic": "Binary search library",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 180,
+      "question": "Repair the membership test using bisect_left. Values are sorted integers, and a target can lie beyond the right boundary.",
+      "correct_answer": "Check that the insertion index is within bounds and the element equals the target.",
+      "explanation": "bisect_left returns an insertion position, not necessarily a matching index. That position can equal len(values).",
+      "hints": [
+        "Consider a target larger than every element.",
+        "Validate both the index and the value before reporting success."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "human_review",
+      "code": "from bisect import bisect_left\ndef contains_sorted(values, target):\n    return values[bisect_left(values, target)] == target",
+      "reference_solution": "from bisect import bisect_left\ndef contains_sorted(values, target):\n    i = bisect_left(values, target)\n    return i < len(values) and values[i] == target",
+      "validation_harness": "assert contains_sorted([1, 3, 3], 3)\nassert not contains_sorted([1, 3, 3], 2)\nassert not contains_sorted([1, 3, 3], 4)\nassert not contains_sorted([], 0)",
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "checks": [
+          {
+            "check": "original program fails regression harness",
+            "result": "PASS",
+            "observed_error": "IndexError: list index out of range"
+          },
+          {
+            "check": "corrected program passes regression harness",
+            "result": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PY-391",
+      "subject": "python",
+      "topic": "CSV parsing",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(text): text is a valid CSV document with header name,amount. Return a list of [name, amount_as_int] rows in file order. Quoted names may contain commas or newlines. An empty body gives [].",
+      "correct_answer": "Use csv.DictReader on io.StringIO and convert the amount explicitly.",
+      "explanation": "The CSV parser understands quoting and record boundaries; splitting lines or commas manually fails on embedded delimiters.",
+      "hints": [
+        "Use a parser that handles quoted fields.",
+        "Read named columns rather than relying on manual splitting."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "import csv\nimport io\ndef solve(text):\n    rows = csv.DictReader(io.StringIO(text, newline=''))\n    return [[row['name'], int(row['amount'])] for row in rows]",
+      "starter_code": "def solve(text):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            "name,amount\nAlice,10\n\"B, C\",-2\n"
+          ],
+          "expected": [
+            [
+              "Alice",
+              10
+            ],
+            [
+              "B, C",
+              -2
+            ]
+          ]
+        },
+        {
+          "args": [
+            "name,amount\n"
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            "name,amount\n\"x\ny\",0\n"
+          ],
+          "expected": [
+            [
+              "x\ny",
+              0
+            ]
+          ]
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "id": "PY-392",
+      "subject": "python",
+      "topic": "Itertools",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(values, size) to return a list of consecutive batches of at most size integers, preserving order. size is a positive integer. Keep the final short batch. Input is a list of at most 10000 integers.",
+      "correct_answer": "Use itertools.batched or successive slices.",
+      "explanation": "batched consumes size items at a time and yields a tuple per batch. Converting each tuple to a list provides the requested output.",
+      "hints": [
+        "Think about nonoverlapping chunks, not sliding windows.",
+        "Use the final partial batch rather than discarding it."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "from itertools import batched\ndef solve(values, size):\n    return [list(chunk) for chunk in batched(values, size)]",
+      "starter_code": "def solve(values, size):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            2
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              5
+            ]
+          ]
+        },
+        {
+          "args": [
+            [],
+            3
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              7
+            ],
+            4
+          ],
+          "expected": [
+            [
+              7
+            ]
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2
+            ],
+            1
+          ],
+          "expected": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ]
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "id": "PY-393",
+      "subject": "python",
+      "topic": "Regular expressions",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(text) to return all ASCII identifiers in the text. An identifier is a maximal run of ASCII letters, digits or underscores that begins with an ASCII letter or underscore. Ignore runs beginning with a digit. Preserve occurrence order and duplicates. Other characters are separators.",
+      "correct_answer": "Find maximal allowed-character runs, then discard those starting with a digit.",
+      "explanation": "Matching maximal runs before filtering avoids incorrectly extracting the alphabetic suffix of an invalid digit-leading token.",
+      "hints": [
+        "First tokenize into maximal runs.",
+        "Validate the first character of each entire run."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "import re\ndef solve(text):\n    return [token for token in re.findall(r'[A-Za-z0-9_]+', text)\n            if not token[0].isdigit()]",
+      "starter_code": "def solve(text):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            "x 2bad _ok a12; x"
+          ],
+          "expected": [
+            "x",
+            "_ok",
+            "a12",
+            "x"
+          ]
+        },
+        {
+          "args": [
+            "123"
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            ""
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            "abcédef - _ 9_"
+          ],
+          "expected": [
+            "abc",
+            "def",
+            "_"
+          ]
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "id": "PY-394",
+      "subject": "python",
+      "topic": "Decimal arithmetic",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(amounts) where amounts is a list of decimal strings with at most six integral and four fractional digits, and at most 1000 entries. Sum exactly, then round the total to two decimal places using ROUND_HALF_UP. Return a string with exactly two fractional digits; normalize negative zero to 0.00.",
+      "correct_answer": "Parse directly with Decimal and quantize the sum to Decimal('0.01').",
+      "explanation": "Use a local context with sufficient precision for the stated bounds. Round the final total, not the separate inputs. Explicitly normalize zero so the sign is consistent.",
+      "hints": [
+        "Separate decimal parsing from rounding.",
+        "Round once after summing all entries."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "from decimal import Decimal, localcontext, ROUND_HALF_UP\ndef solve(amounts):\n    with localcontext() as ctx:\n        ctx.prec = 24\n        total = sum(map(Decimal, amounts), Decimal(0))\n        total = total.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)\n        return format(abs(total) if total == 0 else total, '.2f')",
+      "starter_code": "def solve(amounts):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            [
+              "0.005",
+              "0.005"
+            ]
+          ],
+          "expected": "0.01"
+        },
+        {
+          "args": [
+            [
+              "2.675"
+            ]
+          ],
+          "expected": "2.68"
+        },
+        {
+          "args": [
+            [
+              "-2.675"
+            ]
+          ],
+          "expected": "-2.68"
+        },
+        {
+          "args": [
+            [
+              "-0.004"
+            ]
+          ],
+          "expected": "0.00"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": "0.00"
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "PY-395",
+      "subject": "python",
+      "topic": "Date arithmetic",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(start, end) for ISO dates YYYY-MM-DD, start <= end. Return the number of Monday-to-Friday days in the inclusive date range; holidays are not excluded. The span is at most 3660 days.",
+      "correct_answer": "Parse date objects and iterate inclusively, counting weekdays with weekday() < 5.",
+      "explanation": "datetime handles month and year transitions. weekday returns 0 for Monday and 6 for Sunday, so the first five indices qualify.",
+      "hints": [
+        "Use calendar dates rather than arithmetic on day-of-month fields.",
+        "Check the inclusive endpoint and weekday numbering."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "from datetime import date, timedelta\ndef solve(start, end):\n    current = date.fromisoformat(start)\n    last = date.fromisoformat(end)\n    count = 0\n    while True:\n        count += current.weekday() < 5\n        if current == last:\n            return count\n        current += timedelta(days=1)",
+      "starter_code": "def solve(start, end):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            "2024-02-29",
+            "2024-03-03"
+          ],
+          "expected": 2
+        },
+        {
+          "args": [
+            "2024-03-02",
+            "2024-03-02"
+          ],
+          "expected": 0
+        },
+        {
+          "args": [
+            "2024-03-04",
+            "2024-03-04"
+          ],
+          "expected": 1
+        },
+        {
+          "args": [
+            "2023-12-29",
+            "2024-01-02"
+          ],
+          "expected": 3
+        },
+        {
+          "args": [
+            "9999-12-31",
+            "9999-12-31"
+          ],
+          "expected": 1
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "PY-396",
+      "subject": "python",
+      "topic": "Binary data",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(values) for a list of unsigned 16-bit integers. Encode each into exactly two big-endian bytes, concatenate the bytes, and return the lowercase hexadecimal string. An empty list returns an empty string.",
+      "correct_answer": "Use int.to_bytes(2, 'big') for each value, join the bytes, then call hex().",
+      "explanation": "The fixed length preserves leading zero bytes; big-endian puts the most significant byte first. The output is twice the byte length in hex characters.",
+      "hints": [
+        "A hexadecimal string is a representation of bytes.",
+        "Use a fixed-width binary conversion before joining."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "def solve(values):\n    return b''.join(v.to_bytes(2, 'big') for v in values).hex()",
+      "starter_code": "def solve(values):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            [
+              1,
+              258,
+              65535
+            ]
+          ],
+          "expected": "00010102ffff"
+        },
+        {
+          "args": [
+            [
+              0
+            ]
+          ],
+          "expected": "0000"
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            [
+              256,
+              255
+            ]
+          ],
+          "expected": "010000ff"
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 4,
+        "total": 4
+      }
+    },
+    {
+      "id": "PY-397",
+      "subject": "python",
+      "topic": "URL handling",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(url) to return a dictionary mapping decoded query-parameter names to lists of decoded values, preserving the occurrence order within each list. Input is a valid URL with UTF-8 percent encoding and form-style query encoding. Keep blank values and repeated keys; ignore fragments.",
+      "correct_answer": "Extract the query with urllib.parse.urlsplit, then call parse_qs with keep_blank_values=True.",
+      "explanation": "urlsplit separates the fragment from the query. parse_qs decodes percent escapes and form-style plus signs and accumulates repeated values.",
+      "hints": [
+        "A fragment is not part of the query string.",
+        "Use the standard query decoder with blank-value retention enabled."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "from urllib.parse import urlsplit, parse_qs\ndef solve(url):\n    return parse_qs(urlsplit(url).query, keep_blank_values=True,\n                    encoding='utf-8', errors='strict')",
+      "starter_code": "def solve(url):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            "https://example.test/?q=a+b&q=x%2By&tag=#ignore"
+          ],
+          "expected": {
+            "q": [
+              "a b",
+              "x+y"
+            ],
+            "tag": [
+              ""
+            ]
+          }
+        },
+        {
+          "args": [
+            "https://example.test/path#x?y=1"
+          ],
+          "expected": {}
+        },
+        {
+          "args": [
+            "https://example.test/?name=%C3%A9"
+          ],
+          "expected": {
+            "name": [
+              "é"
+            ]
+          }
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "id": "PY-398",
+      "subject": "python",
+      "topic": "Statistics",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(values, window) to return the moving arithmetic mean of each complete window in a list of integers. window is positive. Return [] if window exceeds length. Use an O(n) running total, and return floats. Values have magnitude at most 10000 and length at most 10000.",
+      "correct_answer": "Maintain the sum of the active window, subtracting the outgoing value and adding the incoming value.",
+      "explanation": "Recomputing each sum takes O(n*window). A running integer total produces each mean with one division, with O(1) auxiliary space excluding the result.",
+      "hints": [
+        "Reuse information from the previous complete window.",
+        "Identify the entering and leaving indices."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "def solve(values, window):\n    if window > len(values):\n        return []\n    total = sum(values[i] for i in range(window))\n    result = [total / window]\n    for i in range(window, len(values)):\n        total += values[i] - values[i-window]\n        result.append(total / window)\n    return result",
+      "starter_code": "def solve(values, window):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            [
+              2,
+              4,
+              6,
+              8
+            ],
+            2
+          ],
+          "expected": [
+            3.0,
+            5.0,
+            7.0
+          ]
+        },
+        {
+          "args": [
+            [],
+            1
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              1
+            ],
+            2
+          ],
+          "expected": []
+        },
+        {
+          "args": [
+            [
+              -4,
+              0,
+              4
+            ],
+            1
+          ],
+          "expected": [
+            -4.0,
+            0.0,
+            4.0
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              2,
+              3
+            ],
+            3
+          ],
+          "expected": [
+            2.0
+          ]
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 5,
+        "total": 5
+      }
+    },
+    {
+      "id": "PY-399",
+      "subject": "python",
+      "topic": "Dictionaries and records",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(records) for a list of [name, version, payload] entries where version is an integer and payload a string. Return a dictionary of name to payload for the highest version seen per name; the later record wins ties. Do not mutate the input.",
+      "correct_answer": "Track the best version and payload for each key, updating on greater-than-or-equal version.",
+      "explanation": "The tie rule requires replacing equal versions too. A single scan avoids sorting all records and uses O(k) auxiliary storage for k distinct names.",
+      "hints": [
+        "Keep metadata that is needed for deciding updates.",
+        "Compare version first and explicitly handle equal versions."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "def solve(records):\n    best = {}\n    for name, version, payload in records:\n        if name not in best or version >= best[name][0]:\n            best[name] = (version, payload)\n    return {name: item[1] for name, item in best.items()}",
+      "starter_code": "def solve(records):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            [
+              [
+                "a",
+                2,
+                "old"
+              ],
+              [
+                "b",
+                1,
+                "B"
+              ],
+              [
+                "a",
+                1,
+                "stale"
+              ],
+              [
+                "a",
+                2,
+                "new"
+              ]
+            ]
+          ],
+          "expected": {
+            "a": "new",
+            "b": "B"
+          }
+        },
+        {
+          "args": [
+            []
+          ],
+          "expected": {}
+        },
+        {
+          "args": [
+            [
+              [
+                "x",
+                -3,
+                "a"
+              ],
+              [
+                "x",
+                -2,
+                "b"
+              ]
+            ]
+          ],
+          "expected": {
+            "x": "b"
+          }
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 3,
+        "total": 3
+      }
+    },
+    {
+      "id": "PY-400",
+      "subject": "python",
+      "topic": "Standard-library text processing",
+      "question_type": "coding",
+      "difficulty": "medium",
+      "estimated_time_seconds": 300,
+      "question": "Implement solve(text) to return the longest common prefix of the nonempty lines in a string, treating lines according to str.splitlines and retaining spaces. Return an empty string when no nonempty lines exist. Comparison is case-sensitive.",
+      "correct_answer": "Use os.path.commonprefix on the nonempty lines, or compare character positions manually.",
+      "explanation": "commonprefix is character-based despite its location in os.path. This is appropriate for arbitrary strings, not for checking shared filesystem directories.",
+      "hints": [
+        "An empty line is excluded, but a line containing spaces is not.",
+        "Find a shared character prefix, not a path component."
+      ],
+      "options": [],
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_authored",
+        "batch": "PY-301–PY-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_mode": "function_return",
+      "reference_solution": "from os.path import commonprefix\ndef solve(text):\n    return commonprefix([line for line in text.splitlines() if line])",
+      "starter_code": "def solve(text):\n    pass",
+      "input_specification": "Call solve with the positional arguments described in the problem. Arguments satisfy the stated domain.",
+      "output_specification": "Return the requested Python value; do not print. See examples in the test cases.",
+      "constraints": "See the problem statement. Inputs are valid and fit in memory.",
+      "test_cases": [
+        {
+          "args": [
+            "cat\ncar\ncap\n"
+          ],
+          "expected": "ca"
+        },
+        {
+          "args": [
+            "\n\n"
+          ],
+          "expected": ""
+        },
+        {
+          "args": [
+            "  x\n  y"
+          ],
+          "expected": "  "
+        },
+        {
+          "args": [
+            "one"
+          ],
+          "expected": "one"
+        },
+        {
+          "args": [
+            "A\na"
+          ],
+          "expected": ""
+        }
+      ],
+      "local_validation": {
+        "status": "PASS",
+        "runtime": "3.13.5",
+        "check": "function-return comparison and input preservation",
+        "passed": 5,
+        "total": 5
+      }
+    }
+  ]
+}

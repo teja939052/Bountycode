@@ -1,0 +1,2911 @@
+{
+  "metadata": {
+    "title": "BountyCode C++ Additional 100",
+    "subject": "cpp_programming",
+    "total_questions": 100,
+    "id_range": "CPP-301 to CPP-400",
+    "section_counts": {
+      "conceptual_and_applied": 50,
+      "output_prediction": 40,
+      "debugging_and_repair": 10
+    },
+    "generation_note": "Additional separate bank. Original 300-question bank remains unchanged.",
+    "trust_state": "UNVERIFIED",
+    "serving_state": "UNPUBLISHED"
+  },
+  "questions": [
+    {
+      "id": "CPP-301",
+      "subject": "cpp_programming",
+      "topic": "References and value categories",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can a non-const lvalue reference not bind to a temporary object?",
+      "options": [],
+      "correct_answer": "Because a temporary is an rvalue with a short lifetime, and allowing a non-const lvalue reference to bind to it would permit mutation through a reference meant for stable named objects.",
+      "explanation": "Non-const lvalue references bind to modifiable lvalues. Temporaries can instead bind to const lvalue references or rvalue references.",
+      "hints": [
+        "Think about object lifetime and mutability.",
+        "Which references can bind to rvalues?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-302",
+      "subject": "cpp_programming",
+      "topic": "Move semantics",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "When is std::move actually useful?",
+      "options": [],
+      "correct_answer": "It is useful when you want to treat a named object as an rvalue so that move construction or move assignment becomes eligible.",
+      "explanation": "std::move does not move by itself; it only casts to an rvalue reference. Movement happens only if the receiving operation supports it.",
+      "hints": [
+        "std::move is only a cast.",
+        "What operation must exist on the destination type?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-303",
+      "subject": "cpp_programming",
+      "topic": "RAII",
+      "question_type": "short_answer",
+      "difficulty": "easy",
+      "estimated_time_seconds": 60,
+      "question": "What is the main benefit of RAII in C++?",
+      "options": [],
+      "correct_answer": "Resources are tied to object lifetime, so they are released automatically in destructors even when exceptions occur.",
+      "explanation": "RAII makes cleanup deterministic and greatly reduces resource leaks.",
+      "hints": [
+        "Think about constructors and destructors."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-304",
+      "subject": "cpp_programming",
+      "topic": "Smart pointers",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "When should std::unique_ptr be preferred over std::shared_ptr?",
+      "options": [],
+      "correct_answer": "When exactly one object should own the resource.",
+      "explanation": "unique_ptr expresses exclusive ownership and avoids reference-count overhead. shared_ptr should be used only when shared lifetime is really needed.",
+      "hints": [
+        "Which smart pointer models exclusive ownership?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-305",
+      "subject": "cpp_programming",
+      "topic": "Smart pointers",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can cyclic ownership cause a memory leak with std::shared_ptr?",
+      "options": [],
+      "correct_answer": "Because the reference counts in a cycle never drop to zero, so the objects are never destroyed.",
+      "explanation": "A cycle such as A owning B and B owning A keeps both counts positive forever. weak_ptr is used to break such cycles.",
+      "hints": [
+        "What makes a shared_ptr-managed object get deleted?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-306",
+      "subject": "cpp_programming",
+      "topic": "Templates",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why are most function templates defined in header files?",
+      "options": [],
+      "correct_answer": "Because the compiler usually must see the full template definition at the point of instantiation.",
+      "explanation": "Templates are instantiated where they are used, so their definitions are typically placed in headers.",
+      "hints": [
+        "Think about when code for a template is generated."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-307",
+      "subject": "cpp_programming",
+      "topic": "Templates",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What problem does template argument deduction solve?",
+      "options": [],
+      "correct_answer": "It lets the compiler infer template parameters from call arguments so the caller often need not spell them out.",
+      "explanation": "For example, std::max(3, 5) lets the compiler infer the template type automatically.",
+      "hints": [
+        "What information is available at the call site?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-308",
+      "subject": "cpp_programming",
+      "topic": "Const correctness",
+      "question_type": "short_answer",
+      "difficulty": "easy",
+      "estimated_time_seconds": 60,
+      "question": "What does it mean for a member function to be declared const?",
+      "options": [],
+      "correct_answer": "It promises not to modify the logical state of the object through this.",
+      "explanation": "Inside a const member function, this is treated like a pointer to const, so non-mutable data members cannot be modified.",
+      "hints": [
+        "How is this viewed inside a const member function?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-309",
+      "subject": "cpp_programming",
+      "topic": "Const correctness",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why might a data member be declared mutable?",
+      "options": [],
+      "correct_answer": "To allow modification inside const member functions for state that is not part of the object\u2019s logical value, such as a cache or mutex.",
+      "explanation": "mutable supports logical constness and should be used carefully.",
+      "hints": [
+        "Think about caches and synchronization."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-310",
+      "subject": "cpp_programming",
+      "topic": "STL containers",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why does std::vector reallocation invalidate iterators and references?",
+      "options": [],
+      "correct_answer": "Because the elements may be moved to a new storage block, making old addresses invalid.",
+      "explanation": "When vector grows and reallocates, the previous storage is released and old iterators, pointers and references no longer refer to current elements.",
+      "hints": [
+        "What happens to the underlying array when capacity grows?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-311",
+      "subject": "cpp_programming",
+      "topic": "STL containers",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "When should std::deque be preferred over std::vector?",
+      "options": [],
+      "correct_answer": "When efficient insertion and deletion at both ends are important.",
+      "explanation": "deque supports fast push_front and push_back, while vector focuses on contiguous storage and efficient growth at the back.",
+      "hints": [
+        "Compare operations at the front of the container."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-312",
+      "subject": "cpp_programming",
+      "topic": "Associative containers",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the practical difference between std::map and std::unordered_map?",
+      "options": [],
+      "correct_answer": "map stores keys in sorted order with logarithmic operations, while unordered_map uses hashing and gives average constant-time access without sorted order.",
+      "explanation": "Choose map when ordering matters; choose unordered_map when fast average lookup matters more than order.",
+      "hints": [
+        "Does the container keep keys sorted?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-313",
+      "subject": "cpp_programming",
+      "topic": "Algorithms",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "What must be true before using std::binary_search on a range?",
+      "options": [],
+      "correct_answer": "The range must already be ordered according to the same comparator, typically sorted.",
+      "explanation": "binary_search assumes the range is sorted under the ordering being used.",
+      "hints": [
+        "Think about the precondition of binary search."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-314",
+      "subject": "cpp_programming",
+      "topic": "Algorithms",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "How does std::lower_bound differ from std::find?",
+      "options": [],
+      "correct_answer": "lower_bound performs binary search on a sorted range to find the first element not less than a value, while find linearly looks for an exact match.",
+      "explanation": "lower_bound is logarithmic on sorted ranges; find is linear but works on unsorted ranges too.",
+      "hints": [
+        "One requires ordering; the other does not."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-315",
+      "subject": "cpp_programming",
+      "topic": "Exceptions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why should destructors generally not throw exceptions?",
+      "options": [],
+      "correct_answer": "Because throwing during stack unwinding can cause std::terminate.",
+      "explanation": "If another exception is already active, letting a second exception escape a destructor terminates the program.",
+      "hints": [
+        "What happens if an exception escapes while another exception is being handled?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-316",
+      "subject": "cpp_programming",
+      "topic": "Exceptions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "What is stack unwinding?",
+      "options": [],
+      "correct_answer": "It is the process of destroying automatic objects as execution leaves scopes after an exception is thrown.",
+      "explanation": "During unwinding, local objects are destroyed in reverse order of construction.",
+      "hints": [
+        "What happens to local objects after throw?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-317",
+      "subject": "cpp_programming",
+      "topic": "Inheritance",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What makes a base class destructor effectively mandatory to mark virtual?",
+      "options": [],
+      "correct_answer": "Deleting a derived object through a base-class pointer is safe only if the base destructor is virtual.",
+      "explanation": "Without a virtual destructor, only the base part may be destroyed, which is undefined behavior.",
+      "hints": [
+        "Think about polymorphic deletion."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-318",
+      "subject": "cpp_programming",
+      "topic": "Inheritance",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "What is meant by object slicing in C++?",
+      "options": [],
+      "correct_answer": "It is the loss of the derived part of an object when it is copied into a base-class object by value.",
+      "explanation": "Copying Derived into Base retains only the Base subobject. References or pointers are needed for polymorphism.",
+      "hints": [
+        "Does a Base object have storage for Derived-only members?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-319",
+      "subject": "cpp_programming",
+      "topic": "Polymorphism",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is override useful in derived classes?",
+      "options": [],
+      "correct_answer": "It asks the compiler to verify that a virtual function from the base is actually being overridden.",
+      "explanation": "override prevents bugs caused by accidental mismatches in the derived signature.",
+      "hints": [
+        "Think about compile-time checking of virtual functions."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-320",
+      "subject": "cpp_programming",
+      "topic": "Special member functions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does the Rule of Zero recommend in C++ class design?",
+      "options": [],
+      "correct_answer": "It is the guideline that classes should ideally need no user-defined destructor, copy/move constructor or copy/move assignment operator.",
+      "explanation": "If members already manage resources safely, the class can often rely on compiler-generated special members.",
+      "hints": [
+        "What happens when you build your class from well-behaved RAII members?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-321",
+      "subject": "cpp_programming",
+      "topic": "Special member functions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "When does the Rule of Five become relevant?",
+      "options": [],
+      "correct_answer": "When a class directly manages a resource and defines one of the destructor, copy/move constructor or copy/move assignment operators, it often needs to consider all five.",
+      "explanation": "These operations are closely related for resource-owning classes.",
+      "hints": [
+        "Think about resource-owning classes."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-322",
+      "subject": "cpp_programming",
+      "topic": "Initialization",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why is uniform initialization with braces useful?",
+      "options": [],
+      "correct_answer": "It gives a consistent syntax and helps prevent narrowing conversions.",
+      "explanation": "For example, int x{3.5}; is rejected, making certain bugs visible at compile time.",
+      "hints": [
+        "What kind of conversion does brace initialization reject?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-323",
+      "subject": "cpp_programming",
+      "topic": "Initialization",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why are data members initialized in declaration order rather than initializer-list order?",
+      "options": [],
+      "correct_answer": "Because the language defines a single fixed order based on member declaration to avoid ambiguity and surprises.",
+      "explanation": "The written order in the constructor initializer list does not control actual initialization order.",
+      "hints": [
+        "Where are members listed in the class definition?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-324",
+      "subject": "cpp_programming",
+      "topic": "Type deduction",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the difference between auto and decltype?",
+      "options": [],
+      "correct_answer": "auto deduces a type from an initializer value, while decltype yields a type based on an expression\u2019s type rules.",
+      "explanation": "decltype is useful when the exact type of an expression, including references, matters.",
+      "hints": [
+        "One uses an initializer; the other inspects an expression."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-325",
+      "subject": "cpp_programming",
+      "topic": "Type deduction",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can auto sometimes remove references and top-level const?",
+      "options": [],
+      "correct_answer": "Because auto deduction usually follows template type-deduction rules for by-value parameters.",
+      "explanation": "For example, const int x = 5; auto y = x; makes y an int.",
+      "hints": [
+        "Think about by-value template parameter deduction."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-326",
+      "subject": "cpp_programming",
+      "topic": "Lambdas",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does capturing by reference in a lambda imply?",
+      "options": [],
+      "correct_answer": "The lambda stores references to outside variables, so changes affect the originals and those originals must outlive the lambda use.",
+      "explanation": "Reference capture is efficient but can be dangerous if the lambda escapes the scope of the captured variables.",
+      "hints": [
+        "Think about lifetime of captured variables."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-327",
+      "subject": "cpp_programming",
+      "topic": "Lambdas",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "When is a lambda with an empty capture list convertible to a function pointer?",
+      "options": [],
+      "correct_answer": "When it has no captures at all.",
+      "explanation": "Captureless lambdas can decay to function pointers with matching signatures, while capturing lambdas cannot.",
+      "hints": [
+        "What extra state does a capturing lambda need?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-328",
+      "subject": "cpp_programming",
+      "topic": "Concurrency basics",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is std::lock_guard useful?",
+      "options": [],
+      "correct_answer": "It locks a mutex on construction and unlocks it automatically on destruction.",
+      "explanation": "This RAII style makes synchronization exception-safe and reduces forgotten unlocks.",
+      "hints": [
+        "Think about exception-safe unlocking."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-329",
+      "subject": "cpp_programming",
+      "topic": "Concurrency basics",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is accessing shared data without synchronization dangerous?",
+      "options": [],
+      "correct_answer": "Because it can create a data race, and a data race causes undefined behavior.",
+      "explanation": "The C++ memory model treats unsynchronized conflicting accesses as undefined.",
+      "hints": [
+        "What does the standard say about data races?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-330",
+      "subject": "cpp_programming",
+      "topic": "Preprocessor and macros",
+      "question_type": "short_answer",
+      "difficulty": "easy",
+      "estimated_time_seconds": 60,
+      "question": "Why are inline functions often safer than macros?",
+      "options": [],
+      "correct_answer": "They obey scope and type rules and avoid multiple-evaluation pitfalls.",
+      "explanation": "Macros are textual substitution; inline functions are true functions checked by the compiler.",
+      "hints": [
+        "Think about argument evaluation."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-331",
+      "subject": "cpp_programming",
+      "topic": "Preprocessor and macros",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why do header files use include guards?",
+      "options": [],
+      "correct_answer": "It prevents the same header from being processed multiple times in one translation unit.",
+      "explanation": "Without include guards, repeated inclusion can cause redefinition errors.",
+      "hints": [
+        "What problem appears when the same declarations are seen repeatedly?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-332",
+      "subject": "cpp_programming",
+      "topic": "Memory management",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is mixing new with free or malloc with delete incorrect?",
+      "options": [],
+      "correct_answer": "Because each allocation API must be paired with its matching deallocation API.",
+      "explanation": "Mixing them causes undefined behavior.",
+      "hints": [
+        "Which deallocator belongs with new?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-333",
+      "subject": "cpp_programming",
+      "topic": "Memory management",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What problem does std::make_unique solve beyond convenience?",
+      "options": [],
+      "correct_answer": "It improves exception safety and avoids repeating the type name.",
+      "explanation": "make_unique creates the object and wraps it in a unique_ptr in a single expression.",
+      "hints": [
+        "Think about exception safety in complex expressions."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-334",
+      "subject": "cpp_programming",
+      "topic": "Strings",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why should std::string usually be preferred to raw C strings in modern C++?",
+      "options": [],
+      "correct_answer": "It manages memory automatically and provides safer, richer operations.",
+      "explanation": "std::string knows its size and integrates well with the standard library.",
+      "hints": [
+        "Which representation knows its own length?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-335",
+      "subject": "cpp_programming",
+      "topic": "Casting",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "When is dynamic_cast useful?",
+      "options": [],
+      "correct_answer": "When you need checked downcasting in a polymorphic class hierarchy at runtime.",
+      "explanation": "dynamic_cast can safely detect that an object is not of the requested derived type.",
+      "hints": [
+        "Which cast performs a runtime check?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-336",
+      "subject": "cpp_programming",
+      "topic": "Casting",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why is reinterpret_cast considered dangerous?",
+      "options": [],
+      "correct_answer": "It can reinterpret bits as an unrelated type and easily lead to non-portable or undefined behavior.",
+      "explanation": "reinterpret_cast bypasses ordinary type safety and should be reserved for low-level, justified cases.",
+      "hints": [
+        "Does it preserve ordinary type safety?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-337",
+      "subject": "cpp_programming",
+      "topic": "Namespaces",
+      "question_type": "short_answer",
+      "difficulty": "easy",
+      "estimated_time_seconds": 60,
+      "question": "Why should using namespace std; be avoided in headers?",
+      "options": [],
+      "correct_answer": "Because it pollutes the namespace of every file including that header and can create name conflicts.",
+      "explanation": "Headers should not force global namespace pollution on their users.",
+      "hints": [
+        "Who is affected when a header adds names to global scope?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-338",
+      "subject": "cpp_programming",
+      "topic": "Function overloading",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why can default arguments combined with overloading create ambiguity?",
+      "options": [],
+      "correct_answer": "Because more than one overload may become viable after omitted arguments are filled in.",
+      "explanation": "Overload resolution can then fail because multiple candidates match equally well.",
+      "hints": [
+        "Think about what the compiler sees after defaults are applied."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-339",
+      "subject": "cpp_programming",
+      "topic": "STL iterators",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "What is the advantage of using algorithms with iterators instead of writing container-specific loops everywhere?",
+      "options": [],
+      "correct_answer": "It promotes generic code that works with many containers and separates algorithms from container implementations.",
+      "explanation": "Iterators let the same algorithm work with vector, list, deque and more.",
+      "hints": [
+        "Which abstraction lets the same algorithm work on many containers?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-340",
+      "subject": "cpp_programming",
+      "topic": "Compilation model",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is a translation unit in the traditional C++ compilation model?",
+      "options": [],
+      "correct_answer": "It is the source file after preprocessing, including header inclusion and macro expansion.",
+      "explanation": "Each translation unit is compiled separately before linking.",
+      "hints": [
+        "At what stage have includes already been expanded?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-341",
+      "subject": "cpp_programming",
+      "topic": "Linking",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why does defining a non-inline function in a header usually cause multiple definition errors?",
+      "options": [],
+      "correct_answer": "Because each translation unit including that header gets its own definition.",
+      "explanation": "The linker then sees multiple definitions of the same symbol.",
+      "hints": [
+        "How many source files may include the same header?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-342",
+      "subject": "cpp_programming",
+      "topic": "constexpr",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does constexpr indicate for a function?",
+      "options": [],
+      "correct_answer": "It allows the function to be evaluated at compile time when given constant-expression inputs, while still being callable at runtime.",
+      "explanation": "constexpr enables stronger compile-time computation subject to the language rules.",
+      "hints": [
+        "Can the same function also run at runtime?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-343",
+      "subject": "cpp_programming",
+      "topic": "Ranges / views basics",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why are views in the ranges library considered lightweight?",
+      "options": [],
+      "correct_answer": "Because they usually describe lazy traversal or transformation of an underlying range instead of owning copied elements.",
+      "explanation": "Views support composable pipelines without eager copying.",
+      "hints": [
+        "Do views normally own their elements?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-344",
+      "subject": "cpp_programming",
+      "topic": "Files and streams",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why should an fstream state be checked after opening a file?",
+      "options": [],
+      "correct_answer": "Because opening can fail, and later reads or writes would otherwise operate on a bad stream state.",
+      "explanation": "Checking the stream verifies that the file is actually ready for use.",
+      "hints": [
+        "Can file opening fail even when the syntax is correct?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-345",
+      "subject": "cpp_programming",
+      "topic": "Input/output",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why might std::getline appear to skip input immediately after using operator>>?",
+      "options": [],
+      "correct_answer": "Because operator>> leaves the trailing newline in the input buffer, and getline consumes it as an empty line.",
+      "explanation": "A common fix is to discard the pending newline before calling getline.",
+      "hints": [
+        "What character remains unread after extracting an integer?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-346",
+      "subject": "cpp_programming",
+      "topic": "Operator overloading",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why should operator<< for printing usually return std::ostream&?",
+      "options": [],
+      "correct_answer": "So output operations can be chained and the original stream is preserved.",
+      "explanation": "Returning the stream enables expressions like std::cout << a << b.",
+      "hints": [
+        "What allows chaining of two << operations?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-347",
+      "subject": "cpp_programming",
+      "topic": "Comparisons",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why should equality operators usually be consistent with ordering comparisons?",
+      "options": [],
+      "correct_answer": "Because inconsistent definitions make algorithms and ordered containers unreliable.",
+      "explanation": "If a == b but ordering says otherwise, sorted algorithms and associative containers can behave unexpectedly.",
+      "hints": [
+        "Should two equal values ever compare as one strictly less than the other?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-348",
+      "subject": "cpp_programming",
+      "topic": "Performance and copies",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why can passing a large std::vector by const reference be preferable to passing by value?",
+      "options": [],
+      "correct_answer": "It avoids an unnecessary copy while still preventing modification through the parameter.",
+      "explanation": "Copying large containers can be expensive; const reference is usually more efficient for read-only access.",
+      "hints": [
+        "What cost does pass-by-value introduce?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-349",
+      "subject": "cpp_programming",
+      "topic": "Pointers",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "What is a dangling pointer in C++?",
+      "options": [],
+      "correct_answer": "A dangling pointer is a pointer that still holds an address to an object whose lifetime has already ended.",
+      "explanation": "Dereferencing a dangling pointer is undefined behavior because the pointer no longer refers to a valid object.",
+      "hints": [
+        "Think about what happens after an object is destroyed or goes out of scope."
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-350",
+      "subject": "cpp_programming",
+      "topic": "Vector capacity",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 75,
+      "question": "Why might calling std::vector::reserve before many push_back operations improve performance?",
+      "options": [],
+      "correct_answer": "It can reduce the number of reallocations by allocating enough capacity in advance.",
+      "explanation": "Fewer reallocations mean fewer element moves or copies and fewer invalidations of iterators and references.",
+      "hints": [
+        "What extra work happens every time capacity must grow?"
+      ],
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-351",
+      "subject": "cpp_programming",
+      "topic": "References and functions",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following program involving pass-by-reference?",
+      "options": [],
+      "correct_answer": "5 5",
+      "explanation": "f receives a by-reference parameter, so incrementing x also changes a.",
+      "hints": [
+        "Track the single variable a through the function call."
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nint f(int &x){ x += 2; return x; }\nint main(){ int a = 3; cout << f(a) << \" \" << a << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "5 5\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-352",
+      "subject": "cpp_programming",
+      "topic": "Templates",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following program using a function template?",
+      "options": [],
+      "correct_answer": "8 3",
+      "explanation": "twice(4) yields 8 and twice(1.5) yields 3.0, which default stream formatting prints as 3.",
+      "hints": [
+        "Evaluate the template separately for int and double."
+      ],
+      "code": "#include <iostream>\nusing namespace std;\ntemplate <typename T>\nT twice(T x){ return x + x; }\nint main(){ cout << twice(4) << \" \" << twice(1.5) << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "8 3\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-353",
+      "subject": "cpp_programming",
+      "topic": "Vectors",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following vector program?",
+      "options": [],
+      "correct_answer": "4 7",
+      "explanation": "The vector becomes {1,2,3,7}; its size is 4 and the last element is 7.",
+      "hints": [
+        "What is v.back() before push_back?"
+      ],
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<int> v{1,2,3}; v.push_back(v.back()+4); cout << v.size() << \" \" << v[3] << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "4 7\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-354",
+      "subject": "cpp_programming",
+      "topic": "Strings",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following string program?",
+      "options": [],
+      "correct_answer": "abced",
+      "explanation": "Inserting b at index 1 makes abce; appending d yields abced.",
+      "hints": [
+        "Apply string insert first, then +=."
+      ],
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main(){ string s = \"ace\"; s.insert(1, \"b\"); s += 'd'; cout << s << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "abced\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-355",
+      "subject": "cpp_programming",
+      "topic": "Maps",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following map program?",
+      "options": [],
+      "correct_answer": "a1b2c3",
+      "explanation": "std::map iterates in key order, so the pairs print as a1, b2 and c3.",
+      "hints": [
+        "Does std::map preserve insertion order or key order?"
+      ],
+      "code": "#include <iostream>\n#include <map>\nusing namespace std;\nint main(){ map<char,int> m{{'b',2},{'a',1}}; m['c']=m['a']+m['b']; for(auto &p:m) cout << p.first << p.second; cout << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "a1b2c3\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-356",
+      "subject": "cpp_programming",
+      "topic": "Lambdas",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following lambda example?",
+      "options": [],
+      "correct_answer": "8",
+      "explanation": "The lambda captures x by value as 5 and adds 3.",
+      "hints": [
+        "What value of x is captured?"
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nint main(){ int x = 5; auto g = [x](int y){ return x + y; }; cout << g(3) << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "8\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-357",
+      "subject": "cpp_programming",
+      "topic": "References and const",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following const-reference program?",
+      "options": [],
+      "correct_answer": "14",
+      "explanation": "r refers to a, so r * 2 is 14.",
+      "hints": [
+        "A const reference can bind to a const object."
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nint main(){ const int a = 7; const int &r = a; cout << r * 2 << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "14\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-358",
+      "subject": "cpp_programming",
+      "topic": "Algorithms",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following program using sort, binary_search and lower_bound?",
+      "options": [],
+      "correct_answer": "1 2",
+      "explanation": "After sorting, v is {1,2,3,4}; 3 is found, and its lower_bound index is 2.",
+      "hints": [
+        "Sort first. Then locate 3."
+      ],
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ vector<int> v{4,1,3,2}; sort(v.begin(), v.end()); cout << binary_search(v.begin(), v.end(), 3) << \" \" << lower_bound(v.begin(), v.end(), 3)-v.begin() << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "1 2\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-359",
+      "subject": "cpp_programming",
+      "topic": "Deques",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following deque program?",
+      "options": [],
+      "correct_answer": "5 4",
+      "explanation": "The deque becomes {1,2,3,4}; front+back = 5 and size = 4.",
+      "hints": [
+        "Track front and back after each push."
+      ],
+      "code": "#include <iostream>\n#include <deque>\nusing namespace std;\nint main(){ deque<int> d{2,3}; d.push_front(1); d.push_back(4); cout << d.front()+d.back() << \" \" << d.size() << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "5 4\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-360",
+      "subject": "cpp_programming",
+      "topic": "Structured bindings",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following structured-binding program?",
+      "options": [],
+      "correct_answer": "6",
+      "explanation": "Structured binding copies the tuple elements into a, b and c.",
+      "hints": [
+        "Sum the unpacked values."
+      ],
+      "code": "#include <iostream>\n#include <tuple>\nusing namespace std;\nint main(){ tuple<int,int,int> t{1,2,3}; auto [a,b,c] = t; cout << a+b+c << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "6\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-361",
+      "subject": "cpp_programming",
+      "topic": "Move semantics",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following move-semantics example?",
+      "options": [],
+      "correct_answer": "2 1",
+      "explanation": "t takes the contents of s. In the library implementation used for validation, the moved-from string becomes empty, so the output is 2 1.",
+      "hints": [
+        "What definitely happens to t?",
+        "What does this implementation do to s?"
+      ],
+      "code": "#include <iostream>\n#include <utility>\n#include <string>\nusing namespace std;\nint main(){ string s = \"hi\"; string t = move(s); cout << t.size() << \" \" << (s.empty() ? 1 : 0) << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "2 1\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-362",
+      "subject": "cpp_programming",
+      "topic": "Sets",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following set program?",
+      "options": [],
+      "correct_answer": "3 123",
+      "explanation": "A set keeps unique sorted elements: {1,2,3}.",
+      "hints": [
+        "Does std::set keep duplicates?"
+      ],
+      "code": "#include <iostream>\n#include <set>\nusing namespace std;\nint main(){ set<int> s{3,1,3,2}; cout << s.size() << \" \"; for(int x:s) cout << x; cout << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "3 123\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-363",
+      "subject": "cpp_programming",
+      "topic": "Overloading",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following overload-resolution program?",
+      "options": [],
+      "correct_answer": "ID",
+      "explanation": "f(3) calls the int overload; f(3.0) calls the double overload.",
+      "hints": [
+        "Pick the best-matching overload each time."
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nvoid f(int){ cout << \"I\"; }\nvoid f(double){ cout << \"D\"; }\nint main(){ f(3); f(3.0); cout << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "ID\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-364",
+      "subject": "cpp_programming",
+      "topic": "Static locals",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following program with a static local variable?",
+      "options": [],
+      "correct_answer": "1 2 3",
+      "explanation": "The static local variable retains its value between calls.",
+      "hints": [
+        "Does x get recreated on every call?"
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nint nextv(){ static int x = 1; return x++; }\nint main(){ cout << nextv() << \" \" << nextv() << \" \" << nextv() << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "1 2 3\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-365",
+      "subject": "cpp_programming",
+      "topic": "Inheritance",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following virtual-dispatch program?",
+      "options": [],
+      "correct_answer": "D",
+      "explanation": "Dynamic dispatch calls Derived::show through the base pointer.",
+      "hints": [
+        "Is show virtual?"
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nstruct Base{ virtual void show(){ cout << \"B\"; } };\nstruct Derived: Base{ void show() override { cout << \"D\"; } };\nint main(){ Base* p = new Derived; p->show(); delete p; cout << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "D\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-366",
+      "subject": "cpp_programming",
+      "topic": "Strings",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following program using find and rfind?",
+      "options": [],
+      "correct_answer": "2 4",
+      "explanation": "The first occurrence of na starts at 2 and the last starts at 4.",
+      "hints": [
+        "Search for the substring from the left and then from the right."
+      ],
+      "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main(){ string s = \"banana\"; cout << s.find(\"na\") << \" \" << s.rfind(\"na\") << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "2 4\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-367",
+      "subject": "cpp_programming",
+      "topic": "Pairs",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following pair program?",
+      "options": [],
+      "correct_answer": "5,2",
+      "explanation": "The first and second members are swapped.",
+      "hints": [
+        "Which two members are swapped?"
+      ],
+      "code": "#include <iostream>\n#include <utility>\nusing namespace std;\nint main(){ pair<int,int> p{2,5}; swap(p.first,p.second); cout << p.first << \",\" << p.second << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "5,2\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-368",
+      "subject": "cpp_programming",
+      "topic": "Accumulation",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following accumulate example?",
+      "options": [],
+      "correct_answer": "20",
+      "explanation": "accumulate starts from 10 and adds 1+2+3+4.",
+      "hints": [
+        "What is the initial value?"
+      ],
+      "code": "#include <iostream>\n#include <vector>\n#include <numeric>\nusing namespace std;\nint main(){ vector<int> v{1,2,3,4}; cout << accumulate(v.begin(), v.end(), 10) << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "20\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-369",
+      "subject": "cpp_programming",
+      "topic": "Erase-remove idiom",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following erase-remove program?",
+      "options": [],
+      "correct_answer": "2 13",
+      "explanation": "All 2s are removed, leaving {1,3}.",
+      "hints": [
+        "What vector remains after removing every 2?"
+      ],
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ vector<int> v{1,2,2,3,2}; v.erase(remove(v.begin(),v.end(),2), v.end()); cout << v.size() << \" \"; for(int x:v) cout << x; cout << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "2 13\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-370",
+      "subject": "cpp_programming",
+      "topic": "Queues",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following queue program?",
+      "options": [],
+      "correct_answer": "4 7",
+      "explanation": "Before pop the front is 4; after removing it, the front is 7.",
+      "hints": [
+        "Queues remove from the front."
+      ],
+      "code": "#include <iostream>\n#include <queue>\nusing namespace std;\nint main(){ queue<int> q; q.push(4); q.push(7); cout << q.front() << \" \"; q.pop(); cout << q.front() << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "4 7\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-371",
+      "subject": "cpp_programming",
+      "topic": "Stacks",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following stack program?",
+      "options": [],
+      "correct_answer": "2 3",
+      "explanation": "Stacks are LIFO; top is 2, then after popping, top becomes 3.",
+      "hints": [
+        "Stacks pop the most recent element."
+      ],
+      "code": "#include <iostream>\n#include <stack>\nusing namespace std;\nint main(){ stack<int> st; st.push(1); st.push(3); st.push(2); cout << st.top() << \" \"; st.pop(); cout << st.top() << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "2 3\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-372",
+      "subject": "cpp_programming",
+      "topic": "Priority queues",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following priority_queue program?",
+      "options": [],
+      "correct_answer": "7 4",
+      "explanation": "A default priority_queue is a max-heap.",
+      "hints": [
+        "Does the default priority_queue give the smallest or largest element first?"
+      ],
+      "code": "#include <iostream>\n#include <queue>\nusing namespace std;\nint main(){ priority_queue<int> pq; for(int x: {4,1,7,3}) pq.push(x); cout << pq.top() << \" \"; pq.pop(); cout << pq.top() << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "7 4\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-373",
+      "subject": "cpp_programming",
+      "topic": "Rvalue references",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following overload example with lvalues and rvalues?",
+      "options": [],
+      "correct_answer": "LR",
+      "explanation": "x is an lvalue; 5 is an rvalue.",
+      "hints": [
+        "Which overload accepts an lvalue?"
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nvoid f(int&){ cout << \"L\"; }\nvoid f(int&&){ cout << \"R\"; }\nint main(){ int x = 5; f(x); f(5); cout << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "LR\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-374",
+      "subject": "cpp_programming",
+      "topic": "Function objects",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following function-object program?",
+      "options": [],
+      "correct_answer": "13",
+      "explanation": "Add is a function object with operator().",
+      "hints": [
+        "This object behaves like a function call."
+      ],
+      "code": "#include <iostream>\nstruct Add{ int operator()(int a,int b) const { return a+b; } };\nint main(){ Add add; std::cout << add(6,7) << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "13\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-375",
+      "subject": "cpp_programming",
+      "topic": "Booleans",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following boolean-expression program?",
+      "options": [],
+      "correct_answer": "1",
+      "explanation": "The boolean expression is true, and bool is printed as 1 by default.",
+      "hints": [
+        "What does cout print for true without boolalpha?"
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nint main(){ bool ok = !false && (3 < 5); cout << ok << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "1\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-376",
+      "subject": "cpp_programming",
+      "topic": "Character handling",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following cctype program?",
+      "options": [],
+      "correct_answer": "A 0",
+      "explanation": "toupper makes A, and isdigit returns false for 'a'.",
+      "hints": [
+        "One result is a character, the other is a boolean-like integer."
+      ],
+      "code": "#include <iostream>\n#include <cctype>\nusing namespace std;\nint main(){ char ch = 'a'; cout << char(toupper(ch)) << \" \" << isdigit(ch) << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "A 0\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-377",
+      "subject": "cpp_programming",
+      "topic": "Arrays and pointers",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following array-pointer program?",
+      "options": [],
+      "correct_answer": "4 6",
+      "explanation": "p points to the first array element; *(p+1) is 4 and p[2] is 6.",
+      "hints": [
+        "Remember that p[i] means *(p+i)."
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nint main(){ int a[3]={2,4,6}; int* p=a; cout << *(p+1) << \" \" << p[2] << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "4 6\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-378",
+      "subject": "cpp_programming",
+      "topic": "Enums",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following enum program?",
+      "options": [],
+      "correct_answer": "5",
+      "explanation": "Unscoped enums stream as their underlying integer values.",
+      "hints": [
+        "What numeric value was assigned to GREEN?"
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nenum Color { RED=2, GREEN=5, BLUE=6 };\nint main(){ Color c = GREEN; cout << c << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "5\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-379",
+      "subject": "cpp_programming",
+      "topic": "Constructors",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following constructor example?",
+      "options": [],
+      "correct_answer": "9",
+      "explanation": "The constructor initializes x to 9.",
+      "hints": [
+        "Check the member initializer list."
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nstruct Box{ int x; Box(int v): x(v) {} };\nint main(){ Box b(9); cout << b.x << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "9\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-380",
+      "subject": "cpp_programming",
+      "topic": "Range-for",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following range-for loop?",
+      "options": [],
+      "correct_answer": "12",
+      "explanation": "The loop sums 2+4+6.",
+      "hints": [
+        "Compute the total of the three elements."
+      ],
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<int> v{2,4,6}; int sum=0; for(int x:v) sum+=x; cout << sum << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "12\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-381",
+      "subject": "cpp_programming",
+      "topic": "String streams",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following istringstream example?",
+      "options": [],
+      "correct_answer": "30",
+      "explanation": "The string stream parses 10 and 20, whose sum is 30.",
+      "hints": [
+        "What numbers are extracted?"
+      ],
+      "code": "#include <iostream>\n#include <sstream>\nusing namespace std;\nint main(){ istringstream in(\"10 20\"); int a,b; in>>a>>b; cout << a+b << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "30\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-382",
+      "subject": "cpp_programming",
+      "topic": "Bit operations",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following bitwise-operations program?",
+      "options": [],
+      "correct_answer": "12 2",
+      "explanation": "6<<1 is 12. In binary, 6 is 110 and 3 is 011, so x&3 is 010 = 2.",
+      "hints": [
+        "Work in binary."
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nint main(){ int x = 6; cout << (x<<1) << \" \" << (x&3) << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "12 2\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-383",
+      "subject": "cpp_programming",
+      "topic": "Recursion",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following recursive-function program?",
+      "options": [],
+      "correct_answer": "24",
+      "explanation": "The function computes 4! recursively.",
+      "hints": [
+        "Expand the recursive calls."
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nint f(int n){ return n<=1 ? 1 : n*f(n-1); }\nint main(){ cout << f(4) << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "24\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-384",
+      "subject": "cpp_programming",
+      "topic": "Namespaces",
+      "question_type": "output_prediction",
+      "difficulty": "easy",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following program using namespaces?",
+      "options": [],
+      "correct_answer": "8",
+      "explanation": "Qualified names select the two different x variables, whose sum is 8.",
+      "hints": [
+        "Add the values from the two namespaces."
+      ],
+      "code": "#include <iostream>\nnamespace A{ int x = 3; }\nnamespace B{ int x = 5; }\nint main(){ std::cout << A::x + B::x << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "8\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-385",
+      "subject": "cpp_programming",
+      "topic": "Nested vectors",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following 2D-vector program?",
+      "options": [],
+      "correct_answer": "5",
+      "explanation": "m[1][0] is 3 and m[0][1] is 2.",
+      "hints": [
+        "Locate the two indexed elements."
+      ],
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<vector<int>> m{{1,2},{3,4}}; cout << m[1][0] + m[0][1] << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "5\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-386",
+      "subject": "cpp_programming",
+      "topic": "Unique pointers",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following unique_ptr program?",
+      "options": [],
+      "correct_answer": "42",
+      "explanation": "p owns an int initialized to 42.",
+      "hints": [
+        "Dereference the unique_ptr."
+      ],
+      "code": "#include <iostream>\n#include <memory>\nusing namespace std;\nint main(){ auto p = make_unique<int>(42); cout << *p << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "42\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-387",
+      "subject": "cpp_programming",
+      "topic": "Shared pointers",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following shared_ptr program?",
+      "options": [],
+      "correct_answer": "2 7",
+      "explanation": "p and q share ownership, so the use count is 2 and the stored value is 7.",
+      "hints": [
+        "How many shared_ptr objects point to the same int?"
+      ],
+      "code": "#include <iostream>\n#include <memory>\nusing namespace std;\nint main(){ auto p = make_shared<int>(7); auto q = p; cout << p.use_count() << \" \" << *q << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "2 7\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-388",
+      "subject": "cpp_programming",
+      "topic": "Initializer lists",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following vector front/back example?",
+      "options": [],
+      "correct_answer": "5 7",
+      "explanation": "front is 5 and back is 7.",
+      "hints": [
+        "Read the first and last elements."
+      ],
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){ vector<int> v{5,6,7}; cout << v.front() << \" \" << v.back() << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "5 7\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-389",
+      "subject": "cpp_programming",
+      "topic": "Comparators",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following descending-sort program?",
+      "options": [],
+      "correct_answer": "4321",
+      "explanation": "greater<int>() sorts the vector in descending order.",
+      "hints": [
+        "What order does greater<int>() impose?"
+      ],
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main(){ vector<int> v{3,1,4,2}; sort(v.begin(),v.end(),greater<int>()); for(int x:v) cout << x; cout << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "4321\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-390",
+      "subject": "cpp_programming",
+      "topic": "Inheritance and construction",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the output of the following base-derived constructor example?",
+      "options": [],
+      "correct_answer": "AB",
+      "explanation": "The base subobject is constructed before the derived object.",
+      "hints": [
+        "Which constructor runs first, base or derived?"
+      ],
+      "code": "#include <iostream>\nusing namespace std;\nstruct A{ A(){ cout << \"A\"; } };\nstruct B: A{ B(){ cout << \"B\"; } };\nint main(){ B b; cout << \"\\n\"; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [
+          {
+            "compiler": "g++17",
+            "expected_stdout": "AB\n",
+            "status": "PASS"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    {
+      "id": "CPP-391",
+      "subject": "cpp_programming",
+      "topic": "Memory management",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "The following code allocates an array and deallocates it incorrectly. What is the correct fix?",
+      "options": [],
+      "correct_answer": "Use delete[] p; instead of delete p;",
+      "explanation": "Memory allocated with new[] must be released with delete[].",
+      "hints": [
+        "Match array allocation with the correct delete form."
+      ],
+      "code": "int *p = new int[5];\n/* use p */\ndelete p;",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-392",
+      "subject": "cpp_programming",
+      "topic": "Pointers and lifetime",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "This function returns the address of a local variable. What should be changed?",
+      "options": [],
+      "correct_answer": "Do not return the address of a local variable; return by value or redesign ownership appropriately.",
+      "explanation": "x is destroyed when the function returns, so the returned pointer would dangle.",
+      "hints": [
+        "What is the lifetime of x?"
+      ],
+      "code": "int* bad(){\n    int x = 10;\n    return &x;\n}",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-393",
+      "subject": "cpp_programming",
+      "topic": "Strings",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Why is this code invalid, and what is a correct replacement?",
+      "options": [],
+      "correct_answer": "A string literal must not be modified; use std::string s = \"hello\"; s[0] = 'H'; or a writable char array such as char p[] = \"hello\";.",
+      "explanation": "String literals are not writable. Modifying them is undefined behavior.",
+      "hints": [
+        "Is the memory backing a string literal writable?"
+      ],
+      "code": "char* p = \"hello\";\np[0] = 'H';",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-394",
+      "subject": "cpp_programming",
+      "topic": "Input/output",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What is the correct format specifier for printing a long long with printf in this snippet?",
+      "options": [],
+      "correct_answer": "Use %lld.",
+      "explanation": "%d is for int, not long long. A mismatched format specifier causes undefined behavior.",
+      "hints": [
+        "Which type does %d expect?"
+      ],
+      "code": "long long x = 42;\nprintf(\"%d\\n\", x);",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-395",
+      "subject": "cpp_programming",
+      "topic": "STL iterators",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "This loop erases vector elements incorrectly. How should it be fixed?",
+      "options": [],
+      "correct_answer": "Assign the return value of erase back to the iterator, for example it = v.erase(it); and only increment when no erase happens.",
+      "explanation": "vector::erase invalidates the erased iterator and returns the next valid iterator.",
+      "hints": [
+        "What does erase return?"
+      ],
+      "code": "for (auto it = v.begin(); it != v.end(); ++it) {\n    if (*it % 2 == 0) v.erase(it);\n}",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-396",
+      "subject": "cpp_programming",
+      "topic": "Classes",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What special member is missing from this base class for safe polymorphic deletion?",
+      "options": [],
+      "correct_answer": "A virtual destructor.",
+      "explanation": "Deleting a derived object through a base pointer requires a virtual destructor in the base class.",
+      "hints": [
+        "What operation is being performed through the base pointer?"
+      ],
+      "code": "struct Base {\n    void f();\n};\nBase* p = new Derived();\ndelete p;",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-397",
+      "subject": "cpp_programming",
+      "topic": "Headers and linking",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What is the issue with this header content?",
+      "options": [],
+      "correct_answer": "Defining a non-inline function in a header can cause multiple-definition errors; either mark it inline or move the definition to a source file.",
+      "explanation": "Each translation unit including the header receives its own definition.",
+      "hints": [
+        "How many source files may include the same header?"
+      ],
+      "code": "// util.h\nint add(int a, int b) { return a + b; }",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-398",
+      "subject": "cpp_programming",
+      "topic": "Containers",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Why is this vector access unsafe, and what should be used for checked access?",
+      "options": [],
+      "correct_answer": "v[5] is out of bounds and causes undefined behavior; use v.at(5) when you want checked access.",
+      "explanation": "operator[] does not perform bounds checking.",
+      "hints": [
+        "Which vector accessor checks bounds?"
+      ],
+      "code": "std::vector<int> v{1,2,3};\nstd::cout << v[5];",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-399",
+      "subject": "cpp_programming",
+      "topic": "Move semantics",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What is the core mistake in this move constructor?",
+      "options": [],
+      "correct_answer": "The moved-from object is not put into a safe state; after taking ownership, set other.p = nullptr.",
+      "explanation": "Otherwise both objects may later try to free the same resource.",
+      "hints": [
+        "What happens when both destructors run?"
+      ],
+      "code": "struct A {\n    int* p;\n    A(A&& other) { p = other.p; }\n};",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    },
+    {
+      "id": "CPP-400",
+      "subject": "cpp_programming",
+      "topic": "Templates",
+      "question_type": "debugging",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "What keyword is missing in this dependent-name context?",
+      "options": [],
+      "correct_answer": "typename",
+      "explanation": "In a template, a nested dependent name that denotes a type must be prefixed with typename.",
+      "hints": [
+        "The compiler cannot assume a dependent name refers to a type."
+      ],
+      "code": "template <class T>\nvoid f() {\n    T::value_type x;\n}",
+      "provenance": {
+        "batch": "CPP-301\u2013CPP-400",
+        "type": "generated"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "checks": [],
+        "status": "DRAFT"
+      }
+    }
+  ]
+}
