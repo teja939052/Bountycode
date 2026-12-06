@@ -35,9 +35,11 @@ def test_draft_curriculum_identity_and_release_boundary():
         else:
             expected[pid] = {"topic": unit["title"], "domain": "ct"}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 212
+    assert len(lessons) >= 241
     ct_authored = [u for u in ct_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(ct_authored) == expansion["progress"]["ct_units_authored"]
+    assert len(ct_authored) >= 70
+    assert expansion["integration_gate"]["status"] == "REQUIRED_PER_BATCH"
     for unit in ct_authored:
         row = lessons[unit["draft_lesson_id"]]
         assert row["planning_id"] == unit["planning_id"]
