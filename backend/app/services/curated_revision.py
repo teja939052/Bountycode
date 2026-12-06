@@ -171,10 +171,13 @@ def question(item_id):
                   for e in examples if isinstance(e,dict)]
     else:examples=[]
     return {**item,"question":plain(raw.get("question") or raw.get("prompt") or raw.get("text")),
-            "code":plain(raw.get("question_code") or raw.get("code_snippet") or raw.get("starter_code")),
+            "code":plain(raw.get("question_code") or raw.get("code_snippet") or raw.get("starter_code") or raw.get("code")),
             "options":options(raw),"hints":strings(raw.get("hints")),"examples":examples,
             "dataset_ids":strings(raw.get("dataset_ids"))+strings(raw.get("dataset_id")),
             "reference_available":True}
+
+def first_present(raw,*keys):
+    return next((raw[k] for k in keys if k in raw and raw[k] is not None and raw[k]!=""),None)
 
 def answer(item_id,language=""):
     found=inventory()[0].get(item_id)
@@ -188,8 +191,8 @@ def answer(item_id,language=""):
                 implementations[lang]=value["source"]
     # Source answer letters are preserved, not silently regraded.
     return {"id":item_id,"answer":plain(raw.get("correct_answer") or raw.get("answer_text") or raw.get("answer") or raw.get("reference_solution") or raw.get("solution")),
-            "answer_key":plain(raw.get("correct_option_id") or raw.get("answer_key") or raw.get("correct_index")),
+            "answer_key":plain(first_present(raw,"correct_option_id","answer_key","correct_index")),
             "explanation":plain(raw.get("explanation") or raw.get("solution") or raw.get("reference_solution")),
             "reference_implementations":{k:v for k,v in implementations.items() if not language or k==language},
-            "reference_code":plain(raw.get("reference_code") or raw.get("solution_code") or raw.get("corrected_code") or raw.get("reference_solution")),
+            "reference_code":plain(raw.get("reference_code") or raw.get("solution_code") or raw.get("corrected_code") or raw.get("repaired_code")),
             "graded":False,"mode":"reference_review"}
