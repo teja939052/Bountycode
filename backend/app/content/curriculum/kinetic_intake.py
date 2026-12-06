@@ -71,6 +71,7 @@ DRAFT_FILES = (
     INTAKE / "kinetic_quant_v2_extension.json",
     INTAKE / "kinetic_interview_v2_extension.json",
     INTAKE / "kinetic_batch09_cross_subject_drafts.json",
+    INTAKE / "kinetic_dsa_v5_hashing_pointers_dp.json",
 )
 
 def load_kinetic_intake():

@@ -98,7 +98,7 @@ def test_draft_curriculum_identity_and_release_boundary():
         assert pid.startswith("batch09.") and pid not in expected
         expected[pid] = {"topic": row["title"], "domain": row["domain"]}
     authored_patterns = [u for u in pattern_units if u["status"] == "DRAFT_AUTHORED"]
-    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 276
+    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 294
     assert len(pattern_units) == expansion["progress"]["pattern_subskills_planned"] == expansion["targets"]["dsa_patterns"] == 330
     assert expansion["targets"]["dsa_patterns"] == 330
     for unit in authored_patterns:
