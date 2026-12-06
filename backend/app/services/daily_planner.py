@@ -573,8 +573,10 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
     """One response contract for Today and Week, with honest empty states."""
     if plan.study_budget_minutes == 0:
         status = "rest_day"
-    elif plan.tasks:
+    elif plan.next_action is not None:
         status = "ready"
+    elif plan.accounted_minutes > 0:
+        status = "completed_available"
     elif plan.eligible_catalog_count == 0:
         status = "no_released_content"
     else:
@@ -624,6 +626,8 @@ async def get_weekly_plan(user_id: str, start: date) -> list[dict]:
             snapshot={**snapshot, "forecast_excluded": frozenset(forecast_excluded)})
         view = serialize_daily_plan(plan)
         view["forecast_only"] = offset > 0
+        if offset > 0 and view["status"] == "no_eligible_activity" and forecast_excluded:
+            view["status"] = "awaiting_progress"
         days.append(view)
         # Forecast reservations are NOT completions and cannot unlock prerequisites.
         forecast_excluded.update(t.id for t in plan.tasks if t.status == "planned")
