@@ -1,0 +1,318 @@
+[
+  {
+    "slug": "kinetic.cpp.002.v2",
+    "lesson_id": "kinetic.cpp.002.v2",
+    "planning_id": "plan.cpp.002",
+    "version": "1.0.0",
+    "skill_id": "cpp.encapsulation",
+    "srs_concept_tag": "cpp.encapsulation",
+    "title": "Const correctness",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Const correctness makes read-only access explicit.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Const correctness",
+      "Write a const member function that computes the total of two fields and a nonconst mutator."
+    ],
+    "concept_explanation": {
+      "title": "Const correctness",
+      "text": "Const correctness makes read-only access explicit. A const reference avoids copying while forbidding modification through that reference. A const member function can be called on a const object and cannot ordinarily modify its non-mutable data members."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C++17 program",
+      "code": "#include <iostream>\nstruct Score { int value; int get() const { return value; } };\nint main(){\n    const Score s{8}; std::cout << s.get() << '\\n';\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the qualified names, argument binding and return values. Expected stdout: 8.",
+      "expected_stdout": "8\n",
+      "compile_standard": "c++17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.002.v2.practice",
+        "question": "Which declaration permits calling get on a const Score? ",
+        "options": [
+          "int get() const",
+          "int get()",
+          "void get(int)",
+          "int& get()"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the member function's qualifier after the parameter list.",
+          "Use the declared C++ types and interface."
+        ],
+        "explanation": "A const member function provides const-qualified access."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.002.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "Compilation fails",
+          "8"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the declared functions and argument types.",
+          "Trace the output expression."
+        ],
+        "explanation": "Expected stdout: 8."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Write a const member function that computes the total of two fields and a nonconst mutator."
+    },
+    "source_provenance": {
+      "source": "Original authored C++17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.003.v2",
+    "lesson_id": "kinetic.cpp.003.v2",
+    "planning_id": "plan.cpp.003",
+    "version": "1.0.0",
+    "skill_id": "cpp.operator_overloading",
+    "srs_concept_tag": "cpp.operator_overloading",
+    "title": "Overloads",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Function overloads share a name but differ in parameter lists.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Overloads",
+      "Add a long overload, then predict which function each typed literal selects."
+    ],
+    "concept_explanation": {
+      "title": "Overloads",
+      "text": "Function overloads share a name but differ in parameter lists. Overload resolution chooses the best viable function for the argument types; return type alone does not distinguish otherwise identical declarations. Exact matches are typically preferred over conversions."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C++17 program",
+      "code": "#include <iostream>\nint twice(int x){return 2*x;}\ndouble twice(double x){return 2*x;}\nint main(){\n    std::cout << twice(3) << ' ' << twice(1.25) << '\\n';\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the qualified names, argument binding and return values. Expected stdout: 6 2.5.",
+      "expected_stdout": "6 2.5\n",
+      "compile_standard": "c++17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.003.v2.practice",
+        "question": "Which overload is selected by twice(2.0)?",
+        "options": [
+          "double overload",
+          "Both",
+          "Neither",
+          "int overload"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The literal 2.0 has type double.",
+          "Use the declared C++ types and interface."
+        ],
+        "explanation": "The double overload is an exact match."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.003.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "Compilation fails",
+          "6 2.5",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the declared functions and argument types.",
+          "Trace the output expression."
+        ],
+        "explanation": "Expected stdout: 6 2.5."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Add a long overload, then predict which function each typed literal selects."
+    },
+    "source_provenance": {
+      "source": "Original authored C++17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.004.v2",
+    "lesson_id": "kinetic.cpp.004.v2",
+    "planning_id": "plan.cpp.004",
+    "version": "1.0.0",
+    "skill_id": "cpp.classes_objects",
+    "srs_concept_tag": "cpp.classes_objects",
+    "title": "Default arguments",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "A default argument supplies an omitted trailing argument at the call site.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Default arguments",
+      "Create a function with two default trailing parameters and check calls providing zero, one or both optional values."
+    ],
+    "concept_explanation": {
+      "title": "Default arguments",
+      "text": "A default argument supplies an omitted trailing argument at the call site. Provide defaults in a visible declaration; explicitly supplied arguments override them. Defaults can make otherwise different overloads ambiguous, so design interfaces carefully."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C++17 program",
+      "code": "#include <iostream>\nint scale(int x,int factor=2){return x*factor;}\nint main(){\n    std::cout << scale(4) << ' ' << scale(4,3) << '\\n';\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the qualified names, argument binding and return values. Expected stdout: 8 12.",
+      "expected_stdout": "8 12\n",
+      "compile_standard": "c++17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.004.v2.practice",
+        "question": "What does scale(5,1) return?",
+        "options": [
+          "6",
+          "2",
+          "10",
+          "5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The provided factor replaces the default.",
+          "Use the declared C++ types and interface."
+        ],
+        "explanation": "Five times one is five."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.004.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "Compilation fails",
+          "8 12",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the declared functions and argument types.",
+          "Trace the output expression."
+        ],
+        "explanation": "Expected stdout: 8 12."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Create a function with two default trailing parameters and check calls providing zero, one or both optional values."
+    },
+    "source_provenance": {
+      "source": "Original authored C++17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.cpp.005.v2",
+    "lesson_id": "kinetic.cpp.005.v2",
+    "planning_id": "plan.cpp.005",
+    "version": "1.0.0",
+    "skill_id": "cpp.namespaces",
+    "srs_concept_tag": "cpp.namespaces",
+    "title": "Namespaces",
+    "domain": "cpp",
+    "language": "cpp",
+    "description": "Namespaces group names and prevent unrelated declarations from colliding.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Namespaces",
+      "Define two namespaces with a shared function name and call each unambiguously."
+    ],
+    "concept_explanation": {
+      "title": "Namespaces",
+      "text": "Namespaces group names and prevent unrelated declarations from colliding. A qualified name such as library::count identifies the intended declaration. Prefer explicit qualification over broad using directives in headers."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C++17 program",
+      "code": "#include <iostream>\nnamespace left { int count(){return 3;} }\nnamespace right { int count(){return 7;} }\nint main(){\n    std::cout << left::count()+right::count() << '\\n';\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the qualified names, argument binding and return values. Expected stdout: 10.",
+      "expected_stdout": "10\n",
+      "compile_standard": "c++17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.cpp.005.v2.practice",
+        "question": "Which call selects the right namespace function?",
+        "options": [
+          "std::count()",
+          "count() always",
+          "right::count()",
+          "left::count()"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Qualify with the namespace before ::.",
+          "Use the declared C++ types and interface."
+        ],
+        "explanation": "The qualified name refers to right's function."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.cpp.005.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "10",
+          "0",
+          "1",
+          "Compilation fails"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the declared functions and argument types.",
+          "Trace the output expression."
+        ],
+        "explanation": "Expected stdout: 10."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Define two namespaces with a shared function name and call each unambiguously."
+    },
+    "source_provenance": {
+      "source": "Original authored C++17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  }
+]
