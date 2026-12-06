@@ -37,6 +37,10 @@ from app.content.curriculum_quarantine import is_servable
 from app.content.lesson_access import lesson_available
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.services.skill_taxonomy import is_canonical, all_canonical_ids
+from app.services.question_store import find as released_questions
+from app.services.released_assessment import catalog as assessment_catalog
+from app.models.learning import Skill
+from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
 
 logger = logging.getLogger(__name__)
@@ -241,13 +245,13 @@ class DailyPlanner:
             tasks.append(DailyTask(
                 id=mission.action_id,
                 type=mission.kind,
-                title=(get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id),
+                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
                 description=mission.content_id,
                 reason="; ".join(mission.reason),
                 estimated_minutes=mission.estimated_minutes,
                 skill_id=mission.skill_id,
                 priority="high" if mission.action_id == schedule.next_action_id else "medium",
-                to=f"/lessons/{mission.content_id}" if mission.kind == "lesson" else None,
+                to=(f"/lessons/{mission.content_id}" if mission.kind == "lesson" else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "assessment" else f"/prepare/practice/{mission.content_id}" if mission.kind == "practice" else None),
                 content_id=mission.content_id,
                 content_version=mission.content_version,
                 domain=mission.domain,
@@ -307,7 +311,13 @@ class DailyPlanner:
 
 
         records = self._build_catalog_records(skills, preferences=preferences)
-        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records}
+        # One release snapshot per request, not per forecast day. Only installed skills can collect evidence.
+        async with get_session_factory()() as session:
+            installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
+            questions = await released_questions(session=session)
+            checks = await assessment_catalog(session, UUID(user_id))
+        records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
+        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
@@ -414,6 +424,43 @@ class DailyPlanner:
             ))
         return records
 
+    def _build_question_records(self, questions, checks, installed, skills, preferences):
+        """Only schedule formats connected to actual student-facing routes.
+        Independent checks with no measured skill history remain discoverable
+        from the lesson handoff; no compulsory upfront diagnosis.
+        """
+        records = []
+        for q in questions:
+            sid = q.get("skill_id")
+            if sid not in installed or not is_canonical(sid) or q.get("format") != "single":
+                continue
+            lang = q.get("language")
+            if lang not in (None, "c", "cpp", "python", "java"):
+                continue
+            mins = q.get("estimated_minutes")
+            if type(mins) is not int or not 1 <= mins <= 120:
+                continue
+            if not q.get("id") or not q.get("version"):
+                continue
+            prereqs = tuple(SKILL_PREREQUISITES.get(sid, {}).get("prerequisites", []))
+            records.append(CatalogRecord(action_id="practice_" + q["id"], content_id=q["id"],
+                version=q["version"], skill_id=sid, domain=sid.split(".",1)[0], kind="practice",
+                minutes=mins, trust="TRUSTED", publication="PUBLISHED", available=True,
+                quality=.9, difficulty_fit=self._difficulty_fit(q.get("difficulty","beginner"),preferences),
+                prerequisites=prereqs, language=lang))
+        # A skill-level assessment catalog delegates item selection to the
+        # owned assessment runtime. It does not expose reserved question IDs.
+        for check in checks:
+            sid = check.get("skill_id")
+            if sid not in installed or not is_canonical(sid) or check.get("available", 0) <= 0:
+                continue
+            records.append(CatalogRecord(action_id="assessment_" + sid, content_id="assessment:" + sid,
+                version="assessment-session-v1", skill_id=sid, domain=sid.split(".",1)[0], kind="assessment",
+                minutes=5, trust="TRUSTED", publication="PUBLISHED", available=True,
+                quality=.9, difficulty_fit=.8,
+                prerequisites=tuple(SKILL_PREREQUISITES.get(sid, {}).get("prerequisites", []))))
+        return records
+
     def _mastery_levels(self, skills: List[dict]) -> Dict[str, int]:
         """Read the canonical evidence writer's persisted level; never derive it from BKT."""
         levels = {}
@@ -492,6 +539,8 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
                 "kind": t.type,
                 "content_id": t.content_id,
                 "version": t.content_version,
+                "skill_id": t.skill_id,
+                "to": t.to,
                 "estimated_minutes": t.estimated_minutes,
                 "status": "planned",
                 "reason": t.reason.split("; ") if t.reason else [],
