@@ -61,7 +61,7 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
     records=[r for r in snapshot["records"] if r.skill_id in weights and r.language in (None,language,"sql")]
     sections={}
     activities=[]
-    public={q["id"]:q for q in await question_store.find()}
+    public={q["id"]:q for q in snapshot["questions"]}
     for r in records:
         sid=r.skill_id
         entry=sections.setdefault(r.domain,{"domain":r.domain,"skills":set(),"released_lessons":0,
@@ -94,6 +94,10 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
             "reason":"Already completed" if complete else "Learn required foundations first" if not ready else
                      "Source company tag (not verified past-exam attribution)" if relation=="source_company_tag" else
                      "Shared skill preparation"})
+    # Show missing coverage too, even when no items have been released.
+    for domain_key in {sid.split(".",1)[0] for sid in weights}:
+        sections.setdefault(domain_key,{"domain":domain_key,"skills":set(),"released_lessons":0,
+            "released_practice":0,"available_checks":0,"eligible_activities":0})
     summaries=[{**v,"skills":len(v["skills"])} for _,v in sorted(sections.items())]
     filtered=[a for a in activities if not domain or a["domain"]==domain]
     filtered.sort(key=lambda a:(not a["launchable"],levels.get(a["skill_id"],0),
