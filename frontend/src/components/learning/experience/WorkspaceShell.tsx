@@ -1,6 +1,6 @@
 import React,{useEffect,useRef} from 'react';
 import {gsap} from 'gsap';
-import {BookOpen, CalendarDays, Code2, Building2, ClipboardCheck, MessagesSquare, ChartNoAxesCombined, Settings2} from 'lucide-react';
+import {BookOpen, CalendarDays, Code2, Building2, ClipboardCheck, MessagesSquare, BarChart3, Settings2} from 'lucide-react';
 import './workspace.css';
 import type {Area} from './contracts';
 const icons={today:CalendarDays,journey:BookOpen,practice:Code2,companies:Building2,assessments:ClipboardCheck,interview:MessagesSquare,progress:ChartNoAxesCombined,profile:Settings2};
