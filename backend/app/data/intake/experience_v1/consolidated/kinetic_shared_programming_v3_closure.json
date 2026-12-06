@@ -1,0 +1,2916 @@
+[
+  {
+    "slug": "kinetic.beginner.shared-numeric-contracts.01.v3",
+    "lesson_id": "kinetic.beginner.shared-numeric-contracts.01.v3",
+    "planning_id": "expand.foundation.shared-numeric-contracts.01",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Integer quotient and remainder identity",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Integer quotient and remainder identity",
+      "Modify one input in the worked example for integer quotient and remainder identity, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Integer quotient and remainder identity",
+      "text": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division.",
+      "code": "a,b=17,5; print(b*(a//b)+a%b)\n",
+      "expected_stdout": "17\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "a,b=17,5; print(b*(a//b)+a%b)\n",
+          "illustrative_output": "17\n",
+          "reasoning": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division."
+        },
+        {
+          "label": "Changed input",
+          "code": "a,b=29,6; print(a%b)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-numeric-contracts.01.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\na,b=29,6; print(a%b)",
+        "options": [
+          "17",
+          "No output",
+          "Runtime error",
+          "5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Track quotient and remainder separately.",
+          "Check reconstruction and remainder bounds."
+        ],
+        "explanation": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division. For the given input, stdout is \"5\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-numeric-contracts.01.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\na,b=40,7; print(a//b)",
+        "options": [
+          "No output",
+          "Runtime error",
+          "5",
+          "17"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Track quotient and remainder separately.",
+          "Check reconstruction and remainder bounds."
+        ],
+        "explanation": "For nonnegative integers a and positive b, a=b*q+r with q=floor(a/b), 0<=r<b; check language rules for signed division. For the given input, stdout is \"5\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for integer quotient and remainder identity, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-numeric-contracts.02.v3",
+    "lesson_id": "kinetic.beginner.shared-numeric-contracts.02.v3",
+    "planning_id": "expand.foundation.shared-numeric-contracts.02",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Explicit rounding versus truncation",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explicit rounding versus truncation",
+      "Modify one input in the worked example for explicit rounding versus truncation, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Explicit rounding versus truncation",
+      "text": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values.",
+      "code": "print(int(3.8),round(3.8))\n",
+      "expected_stdout": "3 4\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(int(3.8),round(3.8))\n",
+          "illustrative_output": "3 4\n",
+          "reasoning": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(int(-2.8))\n",
+          "illustrative_output": "-2\n",
+          "reasoning": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-numeric-contracts.02.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(-2.8))",
+        "options": [
+          "2",
+          "No output",
+          "-2",
+          "3 4"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish truncation from rounding to nearest.",
+          "For a tie, apply the stated rule."
+        ],
+        "explanation": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values. For the given input, stdout is \"-2\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-numeric-contracts.02.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(round(2.5))",
+        "options": [
+          "No output",
+          "2",
+          "3 4",
+          "-2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Distinguish truncation from rounding to nearest.",
+          "For a tie, apply the stated rule."
+        ],
+        "explanation": "Truncation discards the fractional part toward zero; rounding follows a specified rounding rule. Python round uses ties-to-even for exact halfway values. For the given input, stdout is \"2\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for explicit rounding versus truncation, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-numeric-contracts.03.v3",
+    "lesson_id": "kinetic.beginner.shared-numeric-contracts.03.v3",
+    "planning_id": "expand.foundation.shared-numeric-contracts.03",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Absolute distance on a number line",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Absolute difference measures nonnegative separation between two numbers and is symmetric.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Absolute distance on a number line",
+      "Modify one input in the worked example for absolute distance on a number line, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Absolute distance on a number line",
+      "text": "Absolute difference measures nonnegative separation between two numbers and is symmetric."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Absolute difference measures nonnegative separation between two numbers and is symmetric.",
+      "code": "print(abs(3-8))\n",
+      "expected_stdout": "5\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(abs(3-8))\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Absolute difference measures nonnegative separation between two numbers and is symmetric."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(abs(-7-2))\n",
+          "illustrative_output": "9\n",
+          "reasoning": "Absolute difference measures nonnegative separation between two numbers and is symmetric."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-numeric-contracts.03.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(abs(-7-2))",
+        "options": [
+          "No output",
+          "9",
+          "5",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Subtract one coordinate from the other.",
+          "Discard the sign of the difference."
+        ],
+        "explanation": "Absolute difference measures nonnegative separation between two numbers and is symmetric. For the given input, stdout is \"9\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-numeric-contracts.03.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(abs(4-4))",
+        "options": [
+          "0",
+          "5",
+          "9",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Subtract one coordinate from the other.",
+          "Discard the sign of the difference."
+        ],
+        "explanation": "Absolute difference measures nonnegative separation between two numbers and is symmetric. For the given input, stdout is \"0\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for absolute distance on a number line, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-numeric-contracts.04.v3",
+    "lesson_id": "kinetic.beginner.shared-numeric-contracts.04.v3",
+    "planning_id": "expand.foundation.shared-numeric-contracts.04",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Clamp into a closed interval",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Clamp into a closed interval",
+      "Modify one input in the worked example for clamp into a closed interval, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Clamp into a closed interval",
+      "text": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval.",
+      "code": "print(max(0,min(17,10)))\n",
+      "expected_stdout": "10\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(max(0,min(17,10)))\n",
+          "illustrative_output": "10\n",
+          "reasoning": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(max(2,min(-3,9)))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-numeric-contracts.04.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(max(2,min(-3,9)))",
+        "options": [
+          "2",
+          "10",
+          "7",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare against the lower and upper limits.",
+          "A value inside the interval is unchanged."
+        ],
+        "explanation": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval. For the given input, stdout is \"2\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-numeric-contracts.04.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(max(2,min(7,9)))",
+        "options": [
+          "10",
+          "2",
+          "No output",
+          "7"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare against the lower and upper limits.",
+          "A value inside the interval is unchanged."
+        ],
+        "explanation": "For lower<=upper, max(lower,min(value,upper)) returns the nearest value within the closed interval. For the given input, stdout is \"7\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for clamp into a closed interval, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-predicate-design.01.v3",
+    "lesson_id": "kinetic.beginner.shared-predicate-design.01.v3",
+    "planning_id": "expand.foundation.shared-predicate-design.01",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Exclusive condition with booleans",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exclusive condition with booleans",
+      "Modify one input in the worked example for exclusive condition with booleans, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Exclusive condition with booleans",
+      "text": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true.",
+      "code": "print(int(True != True))\n",
+      "expected_stdout": "0\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(int(True != True))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(int(True != False))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-predicate-design.01.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(True != False))",
+        "options": [
+          "0",
+          "No output",
+          "Runtime error",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Evaluate each operand separately.",
+          "The two truth values must differ."
+        ],
+        "explanation": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true. For the given input, stdout is \"1\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-predicate-design.01.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(False != False))",
+        "options": [
+          "No output",
+          "Runtime error",
+          "0",
+          "1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Evaluate each operand separately.",
+          "The two truth values must differ."
+        ],
+        "explanation": "Exclusive OR of two Boolean values is true when they differ; inclusive OR allows both true. For the given input, stdout is \"0\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for exclusive condition with booleans, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-predicate-design.02.v3",
+    "lesson_id": "kinetic.beginner.shared-predicate-design.02.v3",
+    "planning_id": "expand.foundation.shared-predicate-design.02",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Implication as a Boolean predicate",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "P implies Q is equivalent to not P or Q and is false only when P true and Q false.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Implication as a Boolean predicate",
+      "Modify one input in the worked example for implication as a boolean predicate, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Implication as a Boolean predicate",
+      "text": "P implies Q is equivalent to not P or Q and is false only when P true and Q false."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "P implies Q is equivalent to not P or Q and is false only when P true and Q false.",
+      "code": "p,q=True,False; print(int(not p or q))\n",
+      "expected_stdout": "0\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "p,q=True,False; print(int(not p or q))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "P implies Q is equivalent to not P or Q and is false only when P true and Q false."
+        },
+        {
+          "label": "Changed input",
+          "code": "p,q=False,False; print(int(not p or q))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "P implies Q is equivalent to not P or Q and is false only when P true and Q false."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-predicate-design.02.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\np,q=False,False; print(int(not p or q))",
+        "options": [
+          "No output",
+          "Runtime error",
+          "1",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Identify antecedent and consequent.",
+          "Only a true antecedent with false consequent violates implication."
+        ],
+        "explanation": "P implies Q is equivalent to not P or Q and is false only when P true and Q false. For the given input, stdout is \"1\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-predicate-design.02.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\np,q=True,True; print(int(not p or q))",
+        "options": [
+          "Runtime error",
+          "1",
+          "0",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify antecedent and consequent.",
+          "Only a true antecedent with false consequent violates implication."
+        ],
+        "explanation": "P implies Q is equivalent to not P or Q and is false only when P true and Q false. For the given input, stdout is \"1\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for implication as a boolean predicate, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-predicate-design.03.v3",
+    "lesson_id": "kinetic.beginner.shared-predicate-design.03.v3",
+    "planning_id": "expand.foundation.shared-predicate-design.03",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Check all elements with a universal predicate",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Check all elements with a universal predicate",
+      "Modify one input in the worked example for check all elements with a universal predicate, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Check all elements with a universal predicate",
+      "text": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all.",
+      "code": "print(int(all(x>0 for x in [2,4,6])))\n",
+      "expected_stdout": "1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(int(all(x>0 for x in [2,4,6])))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(int(all(x>0 for x in [2,0,6])))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-predicate-design.03.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(all(x>0 for x in [2,0,6])))",
+        "options": [
+          "Runtime error",
+          "0",
+          "1",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Search for a counterexample.",
+          "No counterexample exists in an empty collection."
+        ],
+        "explanation": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all. For the given input, stdout is \"0\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-predicate-design.03.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(all(x>0 for x in [])))",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "Runtime error"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Search for a counterexample.",
+          "No counterexample exists in an empty collection."
+        ],
+        "explanation": "A universal predicate holds when every element satisfies it; it is true on empty input by the conventional mathematical rule used by Python all. For the given input, stdout is \"1\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for check all elements with a universal predicate, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-predicate-design.04.v3",
+    "lesson_id": "kinetic.beginner.shared-predicate-design.04.v3",
+    "planning_id": "expand.foundation.shared-predicate-design.04",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Check any element with an existential predicate",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "An existential predicate holds when at least one element satisfies it; it is false on empty input.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Check any element with an existential predicate",
+      "Modify one input in the worked example for check any element with an existential predicate, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Check any element with an existential predicate",
+      "text": "An existential predicate holds when at least one element satisfies it; it is false on empty input."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "An existential predicate holds when at least one element satisfies it; it is false on empty input.",
+      "code": "print(int(any(x%2==0 for x in [1,3,4])))\n",
+      "expected_stdout": "1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(int(any(x%2==0 for x in [1,3,4])))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "An existential predicate holds when at least one element satisfies it; it is false on empty input."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(int(any(x%2==0 for x in [1,3,5])))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "An existential predicate holds when at least one element satisfies it; it is false on empty input."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-predicate-design.04.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(any(x%2==0 for x in [1,3,5])))",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "Runtime error"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Search for one qualifying witness.",
+          "No witness exists in an empty collection."
+        ],
+        "explanation": "An existential predicate holds when at least one element satisfies it; it is false on empty input. For the given input, stdout is \"0\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-predicate-design.04.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int(any(x%2==0 for x in [])))",
+        "options": [
+          "1",
+          "No output",
+          "Runtime error",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Search for one qualifying witness.",
+          "No witness exists in an empty collection."
+        ],
+        "explanation": "An existential predicate holds when at least one element satisfies it; it is false on empty input. For the given input, stdout is \"0\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for check any element with an existential predicate, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-decision-contracts.01.v3",
+    "lesson_id": "kinetic.beginner.shared-decision-contracts.01.v3",
+    "planning_id": "expand.foundation.shared-decision-contracts.01",
+    "version": "1.0.0",
+    "skill_id": "coding.branching",
+    "srs_concept_tag": "coding.branching",
+    "title": "Guard clause before unsafe calculation",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Guard clause before unsafe calculation",
+      "Modify one input in the worked example for guard clause before unsafe calculation, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Guard clause before unsafe calculation",
+      "text": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit.",
+      "code": "def f(x):\n    if x==0: return -1\n    return 12//x\nprint(f(0))\n",
+      "expected_stdout": "-1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "def f(x):\n    if x==0: return -1\n    return 12//x\nprint(f(0))\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit."
+        },
+        {
+          "label": "Changed input",
+          "code": "def f(x):\n    if x==0: return -1\n    return 12//x\nprint(f(3))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-decision-contracts.01.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef f(x):\n    if x==0: return -1\n    return 12//x\nprint(f(3))",
+        "options": [
+          "-1",
+          "6",
+          "No output",
+          "4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Follow the guard before evaluating division.",
+          "Return immediately when guard matches."
+        ],
+        "explanation": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit. For the given input, stdout is \"4\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-decision-contracts.01.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef f(x):\n    if x==0: return -1\n    return 12//x\nprint(f(2))",
+        "options": [
+          "4",
+          "No output",
+          "6",
+          "-1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Follow the guard before evaluating division.",
+          "Return immediately when guard matches."
+        ],
+        "explanation": "Check invalid or absent inputs before operations requiring their validity; early return keeps normal path explicit. For the given input, stdout is \"6\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for guard clause before unsafe calculation, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-decision-contracts.02.v3",
+    "lesson_id": "kinetic.beginner.shared-decision-contracts.02.v3",
+    "planning_id": "expand.foundation.shared-decision-contracts.02",
+    "version": "1.0.0",
+    "skill_id": "coding.branching",
+    "srs_concept_tag": "coding.branching",
+    "title": "Classify sign into exhaustive cases",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "An if/elif/else chain can partition numeric input into negative, zero and positive categories.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Classify sign into exhaustive cases",
+      "Modify one input in the worked example for classify sign into exhaustive cases, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Classify sign into exhaustive cases",
+      "text": "An if/elif/else chain can partition numeric input into negative, zero and positive categories."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "An if/elif/else chain can partition numeric input into negative, zero and positive categories.",
+      "code": "x=-8; print(-1 if x<0 else (0 if x==0 else 1))\n",
+      "expected_stdout": "-1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "x=-8; print(-1 if x<0 else (0 if x==0 else 1))\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "An if/elif/else chain can partition numeric input into negative, zero and positive categories."
+        },
+        {
+          "label": "Changed input",
+          "code": "x=0; print(-1 if x<0 else (0 if x==0 else 1))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "An if/elif/else chain can partition numeric input into negative, zero and positive categories."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-decision-contracts.02.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nx=0; print(-1 if x<0 else (0 if x==0 else 1))",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "-1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check negative and zero separately.",
+          "The remaining case is positive."
+        ],
+        "explanation": "An if/elif/else chain can partition numeric input into negative, zero and positive categories. For the given input, stdout is \"0\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-decision-contracts.02.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nx=13; print(-1 if x<0 else (0 if x==0 else 1))",
+        "options": [
+          "No output",
+          "1",
+          "-1",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Check negative and zero separately.",
+          "The remaining case is positive."
+        ],
+        "explanation": "An if/elif/else chain can partition numeric input into negative, zero and positive categories. For the given input, stdout is \"1\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for classify sign into exhaustive cases, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-decision-contracts.03.v3",
+    "lesson_id": "kinetic.beginner.shared-decision-contracts.03.v3",
+    "planning_id": "expand.foundation.shared-decision-contracts.03",
+    "version": "1.0.0",
+    "skill_id": "coding.branching",
+    "srs_concept_tag": "coding.branching",
+    "title": "Priority of overlapping conditions",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Priority of overlapping conditions",
+      "Modify one input in the worked example for priority of overlapping conditions, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Priority of overlapping conditions",
+      "text": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases.",
+      "code": "x=95; print(3 if x>=90 else (2 if x>=60 else 1))\n",
+      "expected_stdout": "3\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "x=95; print(3 if x>=90 else (2 if x>=60 else 1))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases."
+        },
+        {
+          "label": "Changed input",
+          "code": "x=70; print(3 if x>=90 else (2 if x>=60 else 1))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-decision-contracts.03.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nx=70; print(3 if x>=90 else (2 if x>=60 else 1))",
+        "options": [
+          "No output",
+          "2",
+          "3",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Evaluate conditions from first to last.",
+          "Stop after the first matching branch."
+        ],
+        "explanation": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases. For the given input, stdout is \"2\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-decision-contracts.03.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nx=59; print(3 if x>=90 else (2 if x>=60 else 1))",
+        "options": [
+          "1",
+          "3",
+          "2",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Evaluate conditions from first to last.",
+          "Stop after the first matching branch."
+        ],
+        "explanation": "An ordered conditional chain selects the first true branch; specific cases may need to precede broad cases. For the given input, stdout is \"1\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for priority of overlapping conditions, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-decision-contracts.04.v3",
+    "lesson_id": "kinetic.beginner.shared-decision-contracts.04.v3",
+    "planning_id": "expand.foundation.shared-decision-contracts.04",
+    "version": "1.0.0",
+    "skill_id": "coding.branching",
+    "srs_concept_tag": "coding.branching",
+    "title": "Mutually exclusive classification by remainder",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Mutually exclusive classification by remainder",
+      "Modify one input in the worked example for mutually exclusive classification by remainder, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Mutually exclusive classification by remainder",
+      "text": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes.",
+      "code": "print(14%3)\n",
+      "expected_stdout": "2\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(14%3)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(15%3)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-decision-contracts.04.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(15%3)",
+        "options": [
+          "0",
+          "2",
+          "1",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Divide by the positive modulus.",
+          "Identify the nonnegative remainder class."
+        ],
+        "explanation": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes. For the given input, stdout is \"0\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-decision-contracts.04.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(16%3)",
+        "options": [
+          "2",
+          "0",
+          "No output",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Divide by the positive modulus.",
+          "Identify the nonnegative remainder class."
+        ],
+        "explanation": "A normalized remainder modulo positive m partitions integers into m disjoint residue classes. For the given input, stdout is \"1\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for mutually exclusive classification by remainder, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-iteration-shapes.01.v3",
+    "lesson_id": "kinetic.beginner.shared-iteration-shapes.01.v3",
+    "planning_id": "expand.foundation.shared-iteration-shapes.01",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "title": "Enumerate paired index and value",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "An indexed traversal provides both current position and value, enabling positional calculations.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Enumerate paired index and value",
+      "Modify one input in the worked example for enumerate paired index and value, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Enumerate paired index and value",
+      "text": "An indexed traversal provides both current position and value, enabling positional calculations."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "An indexed traversal provides both current position and value, enabling positional calculations.",
+      "code": "print(sum(i*x for i,x in enumerate([2,3,4])))\n",
+      "expected_stdout": "11\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(sum(i*x for i,x in enumerate([2,3,4])))\n",
+          "illustrative_output": "11\n",
+          "reasoning": "An indexed traversal provides both current position and value, enabling positional calculations."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(sum(i*x for i,x in enumerate([5,1,2])))\n",
+          "illustrative_output": "5\n",
+          "reasoning": "An indexed traversal provides both current position and value, enabling positional calculations."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-iteration-shapes.01.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(sum(i*x for i,x in enumerate([5,1,2])))",
+        "options": [
+          "11",
+          "0",
+          "No output",
+          "5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Indices begin at zero.",
+          "Multiply each value by its own index."
+        ],
+        "explanation": "An indexed traversal provides both current position and value, enabling positional calculations. For the given input, stdout is \"5\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-iteration-shapes.01.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(sum(i*x for i,x in enumerate([9])))",
+        "options": [
+          "5",
+          "No output",
+          "0",
+          "11"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Indices begin at zero.",
+          "Multiply each value by its own index."
+        ],
+        "explanation": "An indexed traversal provides both current position and value, enabling positional calculations. For the given input, stdout is \"0\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for enumerate paired index and value, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-iteration-shapes.02.v3",
+    "lesson_id": "kinetic.beginner.shared-iteration-shapes.02.v3",
+    "planning_id": "expand.foundation.shared-iteration-shapes.02",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "title": "Zip corresponding positions",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Zip corresponding positions",
+      "Modify one input in the worked example for zip corresponding positions, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Zip corresponding positions",
+      "text": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default.",
+      "code": "print(sum(x*y for x,y in zip([2,3],[4,5])))\n",
+      "expected_stdout": "23\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(sum(x*y for x,y in zip([2,3],[4,5])))\n",
+          "illustrative_output": "23\n",
+          "reasoning": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(sum(x*y for x,y in zip([1,2,3],[4,5])))\n",
+          "illustrative_output": "14\n",
+          "reasoning": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-iteration-shapes.02.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(sum(x*y for x,y in zip([1,2,3],[4,5])))",
+        "options": [
+          "No output",
+          "Runtime error",
+          "14",
+          "23"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Pair elements at equal positions.",
+          "Stop when either sequence is exhausted."
+        ],
+        "explanation": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default. For the given input, stdout is \"14\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-iteration-shapes.02.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(sum(x*y for x,y in zip([7],[2,3])))",
+        "options": [
+          "Runtime error",
+          "14",
+          "23",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Pair elements at equal positions.",
+          "Stop when either sequence is exhausted."
+        ],
+        "explanation": "A paired traversal combines corresponding elements; Python zip stops at the shortest input by default. For the given input, stdout is \"14\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for zip corresponding positions, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-iteration-shapes.03.v3",
+    "lesson_id": "kinetic.beginner.shared-iteration-shapes.03.v3",
+    "planning_id": "expand.foundation.shared-iteration-shapes.03",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "title": "Enumerate unordered distinct position pairs",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "For each i, iterate j>i to cover every unordered pair once without self-pairs.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Enumerate unordered distinct position pairs",
+      "Modify one input in the worked example for enumerate unordered distinct position pairs, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Enumerate unordered distinct position pairs",
+      "text": "For each i, iterate j>i to cover every unordered pair once without self-pairs."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "For each i, iterate j>i to cover every unordered pair once without self-pairs.",
+      "code": "print(sum(1 for i in range(4) for j in range(i+1,4)))\n",
+      "expected_stdout": "6\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(sum(1 for i in range(4) for j in range(i+1,4)))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "For each i, iterate j>i to cover every unordered pair once without self-pairs."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(sum(1 for i in range(5) for j in range(i+1,5)))\n",
+          "illustrative_output": "10\n",
+          "reasoning": "For each i, iterate j>i to cover every unordered pair once without self-pairs."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-iteration-shapes.03.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(sum(1 for i in range(5) for j in range(i+1,5)))",
+        "options": [
+          "No output",
+          "10",
+          "6",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The inner loop begins after i.",
+          "Count each distinct position pair once."
+        ],
+        "explanation": "For each i, iterate j>i to cover every unordered pair once without self-pairs. For the given input, stdout is \"10\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-iteration-shapes.03.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(sum(1 for i in range(1) for j in range(i+1,1)))",
+        "options": [
+          "0",
+          "6",
+          "10",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The inner loop begins after i.",
+          "Count each distinct position pair once."
+        ],
+        "explanation": "For each i, iterate j>i to cover every unordered pair once without self-pairs. For the given input, stdout is \"0\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for enumerate unordered distinct position pairs, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-iteration-shapes.04.v3",
+    "lesson_id": "kinetic.beginner.shared-iteration-shapes.04.v3",
+    "planning_id": "expand.foundation.shared-iteration-shapes.04",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "title": "Accumulate a running maximum trace",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "After each item, append the maximum observed so far; initialize from first element for nonempty input.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Accumulate a running maximum trace",
+      "Modify one input in the worked example for accumulate a running maximum trace, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Accumulate a running maximum trace",
+      "text": "After each item, append the maximum observed so far; initialize from first element for nonempty input."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "After each item, append the maximum observed so far; initialize from first element for nonempty input.",
+      "code": "a=[3,1,5]; m=a[0]; out=[]\nfor x in a:\n    m=max(m,x); out.append(m)\nprint(*out)\n",
+      "expected_stdout": "3 3 5\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "a=[3,1,5]; m=a[0]; out=[]\nfor x in a:\n    m=max(m,x); out.append(m)\nprint(*out)\n",
+          "illustrative_output": "3 3 5\n",
+          "reasoning": "After each item, append the maximum observed so far; initialize from first element for nonempty input."
+        },
+        {
+          "label": "Changed input",
+          "code": "a=[-3,-5,-1]; m=a[0]; out=[]\nfor x in a:\n    m=max(m,x); out.append(m)\nprint(*out)\n",
+          "illustrative_output": "-3 -3 -1\n",
+          "reasoning": "After each item, append the maximum observed so far; initialize from first element for nonempty input."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-iteration-shapes.04.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\na=[-3,-5,-1]; m=a[0]; out=[]\nfor x in a:\n    m=max(m,x); out.append(m)\nprint(*out)",
+        "options": [
+          "-3 -3 -1",
+          "3 3 5",
+          "2 2 2",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track best value after each item.",
+          "A smaller next value does not decrease the running maximum."
+        ],
+        "explanation": "After each item, append the maximum observed so far; initialize from first element for nonempty input. For the given input, stdout is \"-3 -3 -1\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-iteration-shapes.04.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\na=[2,2,1]; m=a[0]; out=[]\nfor x in a:\n    m=max(m,x); out.append(m)\nprint(*out)",
+        "options": [
+          "3 3 5",
+          "-3 -3 -1",
+          "No output",
+          "2 2 2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Track best value after each item.",
+          "A smaller next value does not decrease the running maximum."
+        ],
+        "explanation": "After each item, append the maximum observed so far; initialize from first element for nonempty input. For the given input, stdout is \"2 2 2\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for accumulate a running maximum trace, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-function-contracts.01.v3",
+    "lesson_id": "kinetic.beginner.shared-function-contracts.01.v3",
+    "planning_id": "expand.foundation.shared-function-contracts.01",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Positional argument binding order",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Positional argument binding order",
+      "Modify one input in the worked example for positional argument binding order, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Positional argument binding order",
+      "text": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result.",
+      "code": "def sub(a,b): return a-b\nprint(sub(9,4))\n",
+      "expected_stdout": "5\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "def sub(a,b): return a-b\nprint(sub(9,4))\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result."
+        },
+        {
+          "label": "Changed input",
+          "code": "def sub(a,b): return a-b\nprint(sub(4,9))\n",
+          "illustrative_output": "-5\n",
+          "reasoning": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-function-contracts.01.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef sub(a,b): return a-b\nprint(sub(4,9))",
+        "options": [
+          "5",
+          "0",
+          "No output",
+          "-5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Bind first argument to a.",
+          "Subtract the second from the first."
+        ],
+        "explanation": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result. For the given input, stdout is \"-5\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-function-contracts.01.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef sub(a,b): return a-b\nprint(sub(7,7))",
+        "options": [
+          "-5",
+          "No output",
+          "0",
+          "5"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Bind first argument to a.",
+          "Subtract the second from the first."
+        ],
+        "explanation": "Ordinary positional arguments bind to parameters in declaration order; changing order can change a noncommutative result. For the given input, stdout is \"0\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for positional argument binding order, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-function-contracts.02.v3",
+    "lesson_id": "kinetic.beginner.shared-function-contracts.02.v3",
+    "planning_id": "expand.foundation.shared-function-contracts.02",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Named argument binding",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Named argument binding",
+      "Modify one input in the worked example for named argument binding, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Named argument binding",
+      "text": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order.",
+      "code": "def sub(a,b): return a-b\nprint(sub(b=4,a=9))\n",
+      "expected_stdout": "5\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "def sub(a,b): return a-b\nprint(sub(b=4,a=9))\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order."
+        },
+        {
+          "label": "Changed input",
+          "code": "def sub(a,b): return a-b\nprint(sub(a=2,b=8))\n",
+          "illustrative_output": "-6\n",
+          "reasoning": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-function-contracts.02.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef sub(a,b): return a-b\nprint(sub(a=2,b=8))",
+        "options": [
+          "6",
+          "No output",
+          "-6",
+          "5"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Match argument names to parameter names.",
+          "Evaluate subtraction after binding."
+        ],
+        "explanation": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order. For the given input, stdout is \"-6\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-function-contracts.02.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef sub(a,b): return a-b\nprint(sub(b=2,a=8))",
+        "options": [
+          "No output",
+          "6",
+          "5",
+          "-6"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Match argument names to parameter names.",
+          "Evaluate subtraction after binding."
+        ],
+        "explanation": "Python keyword arguments identify parameters by name, so order of named arguments need not match declaration order. For the given input, stdout is \"6\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for named argument binding, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-function-contracts.03.v3",
+    "lesson_id": "kinetic.beginner.shared-function-contracts.03.v3",
+    "planning_id": "expand.foundation.shared-function-contracts.03",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Return multiple related values",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Python tuple return packages multiple values into a single returned object that can be unpacked.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Return multiple related values",
+      "Modify one input in the worked example for return multiple related values, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Return multiple related values",
+      "text": "Python tuple return packages multiple values into a single returned object that can be unpacked."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Python tuple return packages multiple values into a single returned object that can be unpacked.",
+      "code": "def f(x): return x,x*x\na,b=f(3); print(a,b)\n",
+      "expected_stdout": "3 9\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "def f(x): return x,x*x\na,b=f(3); print(a,b)\n",
+          "illustrative_output": "3 9\n",
+          "reasoning": "Python tuple return packages multiple values into a single returned object that can be unpacked."
+        },
+        {
+          "label": "Changed input",
+          "code": "def f(x): return x,x*x\na,b=f(4); print(a,b)\n",
+          "illustrative_output": "4 16\n",
+          "reasoning": "Python tuple return packages multiple values into a single returned object that can be unpacked."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-function-contracts.03.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef f(x): return x,x*x\na,b=f(4); print(a,b)",
+        "options": [
+          "No output",
+          "4 16",
+          "3 9",
+          "-2 4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify first and second tuple elements.",
+          "Unpack in the same order."
+        ],
+        "explanation": "Python tuple return packages multiple values into a single returned object that can be unpacked. For the given input, stdout is \"4 16\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-function-contracts.03.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef f(x): return x,x*x\na,b=f(-2); print(a,b)",
+        "options": [
+          "-2 4",
+          "3 9",
+          "4 16",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify first and second tuple elements.",
+          "Unpack in the same order."
+        ],
+        "explanation": "Python tuple return packages multiple values into a single returned object that can be unpacked. For the given input, stdout is \"-2 4\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for return multiple related values, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-function-contracts.04.v3",
+    "lesson_id": "kinetic.beginner.shared-function-contracts.04.v3",
+    "planning_id": "expand.foundation.shared-function-contracts.04",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Separate validation from computation",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate validation from computation",
+      "Modify one input in the worked example for separate validation from computation, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Separate validation from computation",
+      "text": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable.",
+      "code": "def valid(n): return n>=0\nprint(int(valid(-1)))\n",
+      "expected_stdout": "0\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "def valid(n): return n>=0\nprint(int(valid(-1)))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable."
+        },
+        {
+          "label": "Changed input",
+          "code": "def valid(n): return n>=0\nprint(int(valid(0)))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-function-contracts.04.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef valid(n): return n>=0\nprint(int(valid(0)))",
+        "options": [
+          "1",
+          "0",
+          "No output",
+          "Runtime error"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Find the permitted input range.",
+          "Zero belongs to the nonnegative range."
+        ],
+        "explanation": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable. For the given input, stdout is \"1\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-function-contracts.04.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ndef valid(n): return n>=0\nprint(int(valid(5)))",
+        "options": [
+          "0",
+          "No output",
+          "Runtime error",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Find the permitted input range.",
+          "Zero belongs to the nonnegative range."
+        ],
+        "explanation": "A function may validate preconditions in a dedicated predicate before computing; this makes contract decisions independently testable. For the given input, stdout is \"1\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for separate validation from computation, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-collection-contracts.01.v3",
+    "lesson_id": "kinetic.beginner.shared-collection-contracts.01.v3",
+    "planning_id": "expand.foundation.shared-collection-contracts.01",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "title": "Create a filtered collection",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Create a filtered collection",
+      "Modify one input in the worked example for create a filtered collection, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Create a filtered collection",
+      "text": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension.",
+      "code": "print(*[x for x in [4,1,6,3] if x%2==0])\n",
+      "expected_stdout": "4 6\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(*[x for x in [4,1,6,3] if x%2==0])\n",
+          "illustrative_output": "4 6\n",
+          "reasoning": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(*[x for x in [1,2,3,8] if x%2==0])\n",
+          "illustrative_output": "2 8\n",
+          "reasoning": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-collection-contracts.01.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(*[x for x in [1,2,3,8] if x%2==0])",
+        "options": [
+          "4 6",
+          "8 2 4",
+          "No output",
+          "2 8"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check each element's predicate.",
+          "Keep matches in encounter order."
+        ],
+        "explanation": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension. For the given input, stdout is \"2 8\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-collection-contracts.01.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(*[x for x in [8,5,2,4] if x%2==0])",
+        "options": [
+          "2 8",
+          "No output",
+          "8 2 4",
+          "4 6"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check each element's predicate.",
+          "Keep matches in encounter order."
+        ],
+        "explanation": "Filtering keeps only elements satisfying a predicate, preserving relative order in an ordinary left-to-right list comprehension. For the given input, stdout is \"8 2 4\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for create a filtered collection, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-collection-contracts.02.v3",
+    "lesson_id": "kinetic.beginner.shared-collection-contracts.02.v3",
+    "planning_id": "expand.foundation.shared-collection-contracts.02",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "title": "Transform each collection element",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Transform each collection element",
+      "Modify one input in the worked example for transform each collection element, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Transform each collection element",
+      "text": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count.",
+      "code": "print(*[x*x for x in [2,3,4]])\n",
+      "expected_stdout": "4 9 16\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(*[x*x for x in [2,3,4]])\n",
+          "illustrative_output": "4 9 16\n",
+          "reasoning": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(*[x*x for x in [-2,0,3]])\n",
+          "illustrative_output": "4 0 9\n",
+          "reasoning": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-collection-contracts.02.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(*[x*x for x in [-2,0,3]])",
+        "options": [
+          "1 1 25",
+          "No output",
+          "4 0 9",
+          "4 9 16"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Apply the same operation to each element.",
+          "Do not filter elements out."
+        ],
+        "explanation": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count. For the given input, stdout is \"4 0 9\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-collection-contracts.02.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(*[x*x for x in [1,-1,5]])",
+        "options": [
+          "No output",
+          "1 1 25",
+          "4 9 16",
+          "4 0 9"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Apply the same operation to each element.",
+          "Do not filter elements out."
+        ],
+        "explanation": "Mapping applies a transformation independently to each input element; an ordinary map preserves element count. For the given input, stdout is \"1 1 25\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for transform each collection element, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-collection-contracts.03.v3",
+    "lesson_id": "kinetic.beginner.shared-collection-contracts.03.v3",
+    "planning_id": "expand.foundation.shared-collection-contracts.03",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "title": "Membership without multiplicity",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Membership without multiplicity",
+      "Modify one input in the worked example for membership without multiplicity, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Membership without multiplicity",
+      "text": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members.",
+      "code": "print(len(set([2,2,3,3,4])))\n",
+      "expected_stdout": "3\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(len(set([2,2,3,3,4])))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(len(set([1,1,1])))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-collection-contracts.03.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(len(set([1,1,1])))",
+        "options": [
+          "Runtime error",
+          "1",
+          "3",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "List each distinct value once.",
+          "Count members rather than total occurrences."
+        ],
+        "explanation": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members. For the given input, stdout is \"1\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-collection-contracts.03.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(len(set([4,2,3,2])))",
+        "options": [
+          "3",
+          "1",
+          "No output",
+          "Runtime error"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "List each distinct value once.",
+          "Count members rather than total occurrences."
+        ],
+        "explanation": "Set membership ignores duplicate occurrences; a set of hashable values stores distinct members. For the given input, stdout is \"3\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for membership without multiplicity, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-collection-contracts.04.v3",
+    "lesson_id": "kinetic.beginner.shared-collection-contracts.04.v3",
+    "planning_id": "expand.foundation.shared-collection-contracts.04",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "title": "Dictionary fallback without mutation",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Python dict.get(key,default) returns default for an absent key without inserting it.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dictionary fallback without mutation",
+      "Modify one input in the worked example for dictionary fallback without mutation, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Dictionary fallback without mutation",
+      "text": "Python dict.get(key,default) returns default for an absent key without inserting it."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Python dict.get(key,default) returns default for an absent key without inserting it.",
+      "code": "d={'a':2}; print(d.get('b',7),len(d))\n",
+      "expected_stdout": "7 1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "d={'a':2}; print(d.get('b',7),len(d))\n",
+          "illustrative_output": "7 1\n",
+          "reasoning": "Python dict.get(key,default) returns default for an absent key without inserting it."
+        },
+        {
+          "label": "Changed input",
+          "code": "d={'a':2}; print(d.get('a',7),len(d))\n",
+          "illustrative_output": "2 1\n",
+          "reasoning": "Python dict.get(key,default) returns default for an absent key without inserting it."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-collection-contracts.04.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nd={'a':2}; print(d.get('a',7),len(d))",
+        "options": [
+          "2 1",
+          "7 1",
+          "9 0",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check whether the key exists.",
+          "The lookup does not add missing keys."
+        ],
+        "explanation": "Python dict.get(key,default) returns default for an absent key without inserting it. For the given input, stdout is \"2 1\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-collection-contracts.04.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nd={}; print(d.get('a',9),len(d))",
+        "options": [
+          "7 1",
+          "2 1",
+          "No output",
+          "9 0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check whether the key exists.",
+          "The lookup does not add missing keys."
+        ],
+        "explanation": "Python dict.get(key,default) returns default for an absent key without inserting it. For the given input, stdout is \"9 0\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for dictionary fallback without mutation, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-string-contracts.01.v3",
+    "lesson_id": "kinetic.beginner.shared-string-contracts.01.v3",
+    "planning_id": "expand.foundation.shared-string-contracts.01",
+    "version": "1.0.0",
+    "skill_id": "coding.strings",
+    "srs_concept_tag": "coding.strings",
+    "title": "Join text tokens with a separator",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Join inserts the specified separator between tokens, not before the first or after the last.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Join text tokens with a separator",
+      "Modify one input in the worked example for join text tokens with a separator, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Join text tokens with a separator",
+      "text": "Join inserts the specified separator between tokens, not before the first or after the last."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Join inserts the specified separator between tokens, not before the first or after the last.",
+      "code": "print('-'.join(['a','b','c']))\n",
+      "expected_stdout": "a-b-c\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print('-'.join(['a','b','c']))\n",
+          "illustrative_output": "a-b-c\n",
+          "reasoning": "Join inserts the specified separator between tokens, not before the first or after the last."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(':'.join(['x','y']))\n",
+          "illustrative_output": "x:y\n",
+          "reasoning": "Join inserts the specified separator between tokens, not before the first or after the last."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-string-contracts.01.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(':'.join(['x','y']))",
+        "options": [
+          "a-b-c",
+          "solo",
+          "No output",
+          "x:y"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Place separator only between adjacent tokens.",
+          "A single token has no separator."
+        ],
+        "explanation": "Join inserts the specified separator between tokens, not before the first or after the last. For the given input, stdout is \"x:y\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-string-contracts.01.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint('-'.join(['solo']))",
+        "options": [
+          "x:y",
+          "No output",
+          "solo",
+          "a-b-c"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Place separator only between adjacent tokens.",
+          "A single token has no separator."
+        ],
+        "explanation": "Join inserts the specified separator between tokens, not before the first or after the last. For the given input, stdout is \"solo\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for join text tokens with a separator, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-string-contracts.02.v3",
+    "lesson_id": "kinetic.beginner.shared-string-contracts.02.v3",
+    "planning_id": "expand.foundation.shared-string-contracts.02",
+    "version": "1.0.0",
+    "skill_id": "coding.strings",
+    "srs_concept_tag": "coding.strings",
+    "title": "Split using an explicit delimiter",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Split using an explicit delimiter",
+      "Modify one input in the worked example for split using an explicit delimiter, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Split using an explicit delimiter",
+      "text": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs.",
+      "code": "print(len('a,,b'.split(',')))\n",
+      "expected_stdout": "3\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(len('a,,b'.split(',')))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(len('a,b,c'.split(',')))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-string-contracts.02.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(len('a,b,c'.split(',')))",
+        "options": [
+          "Runtime error",
+          "0",
+          "3",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect adjacent and boundary delimiters.",
+          "Explicit delimiter splitting can produce empty fields."
+        ],
+        "explanation": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs. For the given input, stdout is \"3\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-string-contracts.02.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(len(',x,'.split(',')))",
+        "options": [
+          "0",
+          "3",
+          "No output",
+          "Runtime error"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect adjacent and boundary delimiters.",
+          "Explicit delimiter splitting can produce empty fields."
+        ],
+        "explanation": "Python split with an explicit delimiter preserves empty fields between adjacent delimiters; whitespace splitting differs. For the given input, stdout is \"3\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for split using an explicit delimiter, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-string-contracts.03.v3",
+    "lesson_id": "kinetic.beginner.shared-string-contracts.03.v3",
+    "planning_id": "expand.foundation.shared-string-contracts.03",
+    "version": "1.0.0",
+    "skill_id": "coding.strings",
+    "srs_concept_tag": "coding.strings",
+    "title": "Normalize outer whitespace",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "Python strip removes leading and trailing whitespace by default, not internal spaces.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Normalize outer whitespace",
+      "Modify one input in the worked example for normalize outer whitespace, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Normalize outer whitespace",
+      "text": "Python strip removes leading and trailing whitespace by default, not internal spaces."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "Python strip removes leading and trailing whitespace by default, not internal spaces.",
+      "code": "print(len('  a b  '.strip()))\n",
+      "expected_stdout": "3\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(len('  a b  '.strip()))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Python strip removes leading and trailing whitespace by default, not internal spaces."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(len('   abc '.strip()))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Python strip removes leading and trailing whitespace by default, not internal spaces."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-string-contracts.03.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(len('   abc '.strip()))",
+        "options": [
+          "Runtime error",
+          "3",
+          "4",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Remove whitespace only at both ends.",
+          "Count spaces between non-space characters."
+        ],
+        "explanation": "Python strip removes leading and trailing whitespace by default, not internal spaces. For the given input, stdout is \"3\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-string-contracts.03.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(len(' a  b '.strip()))",
+        "options": [
+          "4",
+          "3",
+          "No output",
+          "Runtime error"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Remove whitespace only at both ends.",
+          "Count spaces between non-space characters."
+        ],
+        "explanation": "Python strip removes leading and trailing whitespace by default, not internal spaces. For the given input, stdout is \"4\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for normalize outer whitespace, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-string-contracts.04.v3",
+    "lesson_id": "kinetic.beginner.shared-string-contracts.04.v3",
+    "planning_id": "expand.foundation.shared-string-contracts.04",
+    "version": "1.0.0",
+    "skill_id": "coding.strings",
+    "srs_concept_tag": "coding.strings",
+    "title": "Exact prefix test",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exact prefix test",
+      "Modify one input in the worked example for exact prefix test, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Exact prefix test",
+      "text": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient.",
+      "code": "print(int('python'.startswith('py')))\n",
+      "expected_stdout": "1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "print(int('python'.startswith('py')))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient."
+        },
+        {
+          "label": "Changed input",
+          "code": "print(int('cpython'.startswith('py')))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-string-contracts.04.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int('cpython'.startswith('py')))",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "Runtime error"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare beginning characters.",
+          "A prefix longer than the string cannot match."
+        ],
+        "explanation": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient. For the given input, stdout is \"0\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-string-contracts.04.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nprint(int('py'.startswith('python')))",
+        "options": [
+          "1",
+          "No output",
+          "Runtime error",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare beginning characters.",
+          "A prefix longer than the string cannot match."
+        ],
+        "explanation": "startswith checks whether a string begins with the given prefix; occurrence later in the string is insufficient. For the given input, stdout is \"0\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for exact prefix test, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-reliable-code.01.v3",
+    "lesson_id": "kinetic.beginner.shared-reliable-code.01.v3",
+    "planning_id": "expand.foundation.shared-reliable-code.01",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Test result with an assertion",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test result with an assertion",
+      "Modify one input in the worked example for test result with an assertion, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Test result with an assertion",
+      "text": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation.",
+      "code": "assert 2+3==5; print('pass')\n",
+      "expected_stdout": "pass\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "assert 2+3==5; print('pass')\n",
+          "illustrative_output": "pass\n",
+          "reasoning": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation."
+        },
+        {
+          "label": "Changed input",
+          "code": "assert len([1,2])==2; print('pass')\n",
+          "illustrative_output": "pass\n",
+          "reasoning": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-reliable-code.01.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nassert len([1,2])==2; print('pass')",
+        "options": [
+          "No output",
+          "Runtime error",
+          "0",
+          "pass"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Evaluate the asserted condition.",
+          "A true assertion permits subsequent output."
+        ],
+        "explanation": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation. For the given input, stdout is \"pass\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-reliable-code.01.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\nassert abs(-4)==4; print('pass')",
+        "options": [
+          "Runtime error",
+          "0",
+          "pass",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Evaluate the asserted condition.",
+          "A true assertion permits subsequent output."
+        ],
+        "explanation": "An assertion checks an expected condition and fails when false under normal Python execution; do not use it for required production input validation. For the given input, stdout is \"pass\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for test result with an assertion, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-reliable-code.02.v3",
+    "lesson_id": "kinetic.beginner.shared-reliable-code.02.v3",
+    "planning_id": "expand.foundation.shared-reliable-code.02",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Classify parse failure with exception handling",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Classify parse failure with exception handling",
+      "Modify one input in the worked example for classify parse failure with exception handling, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Classify parse failure with exception handling",
+      "text": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible.",
+      "code": "try:\n    print(int('12'))\nexcept ValueError:\n    print('invalid')\n",
+      "expected_stdout": "12\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "try:\n    print(int('12'))\nexcept ValueError:\n    print('invalid')\n",
+          "illustrative_output": "12\n",
+          "reasoning": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible."
+        },
+        {
+          "label": "Changed input",
+          "code": "try:\n    print(int('abc'))\nexcept ValueError:\n    print('invalid')\n",
+          "illustrative_output": "invalid\n",
+          "reasoning": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-reliable-code.02.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    print(int('abc'))\nexcept ValueError:\n    print('invalid')",
+        "options": [
+          "-3",
+          "No output",
+          "invalid",
+          "12"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Determine whether text parses as an integer.",
+          "Only ValueError selects the handler."
+        ],
+        "explanation": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible. For the given input, stdout is \"invalid\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-reliable-code.02.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    print(int('-3'))\nexcept ValueError:\n    print('invalid')",
+        "options": [
+          "No output",
+          "-3",
+          "12",
+          "invalid"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Determine whether text parses as an integer.",
+          "Only ValueError selects the handler."
+        ],
+        "explanation": "A targeted exception handler handles a particular expected failure while allowing unrelated failures to remain visible. For the given input, stdout is \"-3\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for classify parse failure with exception handling, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.beginner.shared-reliable-code.03.v3",
+    "lesson_id": "kinetic.beginner.shared-reliable-code.03.v3",
+    "planning_id": "expand.foundation.shared-reliable-code.03",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Ensure cleanup after normal or handled failure",
+    "domain": "shared_programming",
+    "language": "python",
+    "description": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Ensure cleanup after normal or handled failure",
+      "Modify one input in the worked example for ensure cleanup after normal or handled failure, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    ],
+    "concept_explanation": {
+      "title": "Ensure cleanup after normal or handled failure",
+      "text": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee."
+    },
+    "worked_example": {
+      "title": "Trace the programming behavior",
+      "problem": "Predict the output and explain the rule for this concrete example.",
+      "explanation": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee.",
+      "code": "try:\n    print(4//2)\nexcept ZeroDivisionError:\n    print('error')\nfinally:\n    print('done')\n",
+      "expected_stdout": "2\ndone\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Initial example",
+          "code": "try:\n    print(4//2)\nexcept ZeroDivisionError:\n    print('error')\nfinally:\n    print('done')\n",
+          "illustrative_output": "2\ndone\n",
+          "reasoning": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee."
+        },
+        {
+          "label": "Changed input",
+          "code": "try:\n    print(4//0)\nexcept ZeroDivisionError:\n    print('error')\nfinally:\n    print('done')\n",
+          "illustrative_output": "error\ndone\n",
+          "reasoning": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.shared-reliable-code.03.v3.practice",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    print(4//0)\nexcept ZeroDivisionError:\n    print('error')\nfinally:\n    print('done')",
+        "options": [
+          "No output",
+          "error\ndone",
+          "2\ndone",
+          "3\ndone"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Trace the try or matching except path first.",
+          "Then execute finally."
+        ],
+        "explanation": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee. For the given input, stdout is \"error\\ndone\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.shared-reliable-code.03.v3.check",
+        "question": "Predict the exact stdout of this Python 3 program (ignore final newline):\ntry:\n    print(9//3)\nexcept ZeroDivisionError:\n    print('error')\nfinally:\n    print('done')",
+        "options": [
+          "3\ndone",
+          "2\ndone",
+          "error\ndone",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Trace the try or matching except path first.",
+          "Then execute finally."
+        ],
+        "explanation": "A finally clause executes when leaving its try statement through ordinary control flow, including a handled exception; abrupt process termination is an exception to this guarantee. For the given input, stdout is \"3\\ndone\"."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Modify one input in the worked example for ensure cleanup after normal or handled failure, predict the output and run it. Explain the relevant contract and, where applicable, how it differs in other languages."
+    },
+    "source_provenance": {
+      "source": "Original shared programming instruction",
+      "note": "Python reference traces; other languages require separate teaching review."
+    },
+    "review_state": "unverified"
+  }
+]

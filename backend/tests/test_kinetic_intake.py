@@ -324,3 +324,25 @@ def test_placement_expansion_batch12_contract():
             assert len(q["options"]) == len(set(q["options"])) == 4
             assert len(q["hints"]) >= 2
             assert q["explanation"].strip()
+
+
+def test_locked_2050_objective_mapping():
+    plan = json.loads((INTAKE / "kinetic_curriculum_v2_plan.json").read_text(encoding="utf-8"))
+    lessons = load_kinetic_intake()
+    units = [u for g in plan["foundations"] for u in g["units"]]
+    foundation_counts = Counter(g["allocation"] for g in plan["foundations"] for u in g["units"])
+    assert foundation_counts == {"absolute_beginner": 40, "shared_programming": 150}
+    for key in ("computational_thinking", "pseudocode", "c_language", "cpp_language", "python_language", "java_language", "dsa_prerequisites"):
+        group_units = [u for g in plan[key]["groups"] for u in g["units"]]
+        assert len(group_units) == plan[key]["target_units"]
+        units.extend(group_units)
+    units.extend(u for g in plan["patterns"] for u in g["units"])
+    for subject in plan["placement_subjects"]["subjects"]:
+        assert len(subject["units"]) == subject["target_units"]
+        units.extend(subject["units"])
+    assert len(units) == len({u["planning_id"] for u in units}) == len({u["draft_lesson_id"] for u in units}) == 2050
+    for u in units:
+        assert u["status"] == "DRAFT_AUTHORED"
+        row = lessons[u["draft_lesson_id"]]
+        assert row["planning_id"] == u["planning_id"]
+        assert row["trust_status"] == "UNVERIFIED" and row["publication_status"] == "UNPUBLISHED"
