@@ -8473,5 +8473,1055 @@
       "source": "original authored beginner curriculum"
     },
     "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.01.v1",
+    "slug": "kinetic.beginner.debugging.01.v1",
+    "planning_id": "expand.foundation.debugging.01",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Syntax errors",
+    "domain": "shared_programming",
+    "description": "Syntax errors violate the grammar of a language.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Syntax errors",
+      "Find a missing bracket or delimiter in a small program and explain the parser's complaint."
+    ],
+    "concept_explanation": {
+      "title": "Syntax errors",
+      "text": "Syntax errors violate the grammar of a language. The parser cannot interpret the program as written. Read the diagnostic, inspect the indicated location and the preceding lines, and make the smallest correction before running again."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: if x > 0\n    print(x)",
+      "explanation": "The if header lacks its required colon. Add it, then test the intended behavior."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.01.v1.practice",
+        "question": "Which correction addresses this syntax error?",
+        "options": [
+          "Change x to 1",
+          "Add a colon after the condition",
+          "Delete print",
+          "Change > to =="
+        ],
+        "correct_index": 1,
+        "explanation": "Python if headers end with a colon.",
+        "hints": [
+          "Check the header punctuation.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.01.v1.check",
+        "question": "Does fixing syntax establish correct behavior?",
+        "options": [
+          "Only for short code",
+          "No",
+          "Only in Python",
+          "Yes always"
+        ],
+        "correct_index": 1,
+        "explanation": "A syntactically valid program can still give a wrong result.",
+        "hints": [
+          "Separate parsing from the specification.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Find a missing bracket or delimiter in a small program and explain the parser's complaint."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.02.v1",
+    "slug": "kinetic.beginner.debugging.02.v1",
+    "planning_id": "expand.foundation.debugging.02",
+    "version": "1.0.0",
+    "skill_id": "coding.error_handling",
+    "srs_concept_tag": "coding.error_handling",
+    "title": "Runtime errors",
+    "domain": "shared_programming",
+    "description": "A runtime failure happens during execution when an operation cannot complete normally.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Runtime errors",
+      "Construct a failing and a passing input for integer division with a nonzero denominator contract."
+    ],
+    "concept_explanation": {
+      "title": "Runtime errors",
+      "text": "A runtime failure happens during execution when an operation cannot complete normally. The input or current state can determine whether it occurs. Reproduce the failing operation and inspect its preconditions before deciding how to handle it."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: a=[3,5]; i=2; print(a[i]).",
+      "explanation": "Index two is out of bounds, so Python raises IndexError when the access executes."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.02.v1.practice",
+        "question": "What fails in the example?",
+        "options": [
+          "Index access",
+          "The numeric literal",
+          "The print keyword",
+          "The list declaration"
+        ],
+        "correct_index": 0,
+        "explanation": "The access requires an index in range.",
+        "hints": [
+          "Check which operation needs a valid index.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.02.v1.check",
+        "question": "Which guard checks a nonnegative index before accessing a list?",
+        "options": [
+          "i>=len(a)",
+          "i==len(a)",
+          "i<=len(a)",
+          "0<=i<len(a)"
+        ],
+        "correct_index": 3,
+        "explanation": "These are the valid nonnegative indices.",
+        "hints": [
+          "Include zero and exclude length.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Construct a failing and a passing input for integer division with a nonzero denominator contract."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.03.v1",
+    "slug": "kinetic.beginner.debugging.03.v1",
+    "planning_id": "expand.foundation.debugging.03",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Logical errors",
+    "domain": "shared_programming",
+    "description": "A logic error produces behavior inconsistent with the specification even if the program parses and runs.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Logical errors",
+      "Construct two cases that distinguish a wrong formula from its corrected version."
+    ],
+    "concept_explanation": {
+      "title": "Logical errors",
+      "text": "A logic error produces behavior inconsistent with the specification even if the program parses and runs. Start from a known expected result and inspect intermediate values. Do not treat successful execution as a correctness proof."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "For a=4,b=8, average=a+b/2 prints 8. The intended mean is 6.",
+      "explanation": "Operator grouping is wrong. Calculate the full sum before dividing."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.03.v1.practice",
+        "question": "What is the error category?",
+        "options": [
+          "Missing input file",
+          "Network timeout",
+          "Syntax",
+          "Wrong-result logic"
+        ],
+        "correct_index": 3,
+        "explanation": "The formula does not represent the requirement.",
+        "hints": [
+          "The program runs and returns a wrong value.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.03.v1.check",
+        "question": "Which expression computes the mean of these values?",
+        "options": [
+          "a*b/2",
+          "a+b/2",
+          "(a+b)/2",
+          "a-b/2"
+        ],
+        "correct_index": 2,
+        "explanation": "(4+8)/2=6.",
+        "hints": [
+          "Group the full sum first.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Construct two cases that distinguish a wrong formula from its corrected version."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.04.v1",
+    "slug": "kinetic.beginner.debugging.04.v1",
+    "planning_id": "expand.foundation.debugging.04",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Read compiler diagnostics",
+    "domain": "shared_programming",
+    "description": "A compiler diagnostic often includes a file, line, column and message.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read compiler diagnostics",
+      "Explain a real compiler diagnostic in terms of location, cause and minimal repair."
+    ],
+    "concept_explanation": {
+      "title": "Read compiler diagnostics",
+      "text": "A compiler diagnostic often includes a file, line, column and message. Start with the first meaningful error because later errors can be consequences. A location identifies where a problem was detected, not always where it originated."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "C: int x = 3\nprintf(\"%d\", x); inside a function. Diagnostic points near printf.",
+      "explanation": "The declaration is missing a semicolon on the preceding line. Fix that first, then rebuild."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.04.v1.practice",
+        "question": "Where should you also inspect when the message points to printf?",
+        "options": [
+          "Unrelated source files first",
+          "Only the last line",
+          "The preceding declaration",
+          "The monitor settings"
+        ],
+        "correct_index": 2,
+        "explanation": "The first declaration lacks a semicolon.",
+        "hints": [
+          "A missing delimiter can affect parsing of the next statement.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.04.v1.check",
+        "question": "What should you do after fixing the first syntax error?",
+        "options": [
+          "Assume every error is gone",
+          "Disable diagnostics",
+          "Rebuild and inspect remaining diagnostics",
+          "Delete the whole program"
+        ],
+        "correct_index": 2,
+        "explanation": "A rebuild provides fresh evidence.",
+        "hints": [
+          "Check whether subsequent diagnostics persist.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain a real compiler diagnostic in terms of location, cause and minimal repair."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.05.v1",
+    "slug": "kinetic.beginner.debugging.05.v1",
+    "planning_id": "expand.foundation.debugging.05",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Reproduce a bug",
+    "domain": "shared_programming",
+    "description": "Reproducing a bug means obtaining the same incorrect behavior under recorded conditions.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reproduce a bug",
+      "Write a reproducible report for a failed boundary test."
+    ],
+    "concept_explanation": {
+      "title": "Reproduce a bug",
+      "text": "Reproducing a bug means obtaining the same incorrect behavior under recorded conditions. Record exact input, expected result, actual result, relevant program version and environment. Intermittent failures may require repeated or controlled runs."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Search returns −1 for [2,9] with target 9; expected index 1.",
+      "explanation": "The input and expected result form a reproducible regression case."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.05.v1.practice",
+        "question": "Which report is most useful?",
+        "options": [
+          "It is broken",
+          "Search fails for [2,9], target 9, expected 1, got −1",
+          "It looks strange",
+          "The code is long"
+        ],
+        "correct_index": 1,
+        "explanation": "The exact test case and discrepancy are supplied.",
+        "hints": [
+          "Include evidence another person can run.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.05.v1.check",
+        "question": "Why record the program version?",
+        "options": [
+          "Different versions may behave differently",
+          "It replaces input data",
+          "It ensures faster execution",
+          "It makes bugs impossible"
+        ],
+        "correct_index": 0,
+        "explanation": "The version identifies the implementation being tested.",
+        "hints": [
+          "A fix or regression may change behavior.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write a reproducible report for a failed boundary test."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.06.v1",
+    "slug": "kinetic.beginner.debugging.06.v1",
+    "planning_id": "expand.foundation.debugging.06",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Minimal failing input",
+    "domain": "shared_programming",
+    "description": "A minimal failing input removes irrelevant data while preserving the failure.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Minimal failing input",
+      "Reduce a duplicate-counting failure to the smallest useful input you can find."
+    ],
+    "concept_explanation": {
+      "title": "Minimal failing input",
+      "text": "A minimal failing input removes irrelevant data while preserving the failure. Simplification reduces the amount of state to inspect, but must retain the same violated contract. A smallest example is useful evidence, not a proof of the root cause by itself."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A function skips the final element. It fails for [3,5,7,9] target 9, and also [9] target 9.",
+      "explanation": "The singleton isolates the same skipped-final-element behavior."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.06.v1.practice",
+        "question": "Which is a useful smaller failing case?",
+        "options": [
+          "[9] target 9, expected 0",
+          "[9] target 1, expected −1",
+          "[1,9,3] target 9, expected 1",
+          "[] target 9, expected −1"
+        ],
+        "correct_index": 0,
+        "explanation": "A one-element matching list exposes the omission.",
+        "hints": [
+          "Preserve a match at the final position.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.06.v1.check",
+        "question": "What must remain true while simplifying a failing test?",
+        "options": [
+          "The result always becomes correct",
+          "Every original value remains",
+          "The array length never changes",
+          "The failure still occurs"
+        ],
+        "correct_index": 3,
+        "explanation": "Otherwise it no longer demonstrates the bug.",
+        "hints": [
+          "The simplified test must reproduce the issue.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Reduce a duplicate-counting failure to the smallest useful input you can find."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.07.v1",
+    "slug": "kinetic.beginner.debugging.07.v1",
+    "planning_id": "expand.foundation.debugging.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.dry_run_techniques",
+    "srs_concept_tag": "pseudocode.dry_run_techniques",
+    "title": "Trace state manually",
+    "domain": "shared_programming",
+    "description": "A manual trace follows actual execution order and records state at consistent points.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trace state manually",
+      "Trace a counter and an accumulator together over three elements."
+    ],
+    "concept_explanation": {
+      "title": "Trace state manually",
+      "text": "A manual trace follows actual execution order and records state at consistent points. Evaluate each condition, read current values, and apply writes before moving on. A table makes hidden assumptions visible."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "x=2; y=5; x=x+y; y=x-y.",
+      "explanation": "After the first update x=7,y=5; after the next x=7,y=2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.07.v1.practice",
+        "question": "What is x after x=x+y?",
+        "options": [
+          "7",
+          "3",
+          "2",
+          "5"
+        ],
+        "correct_index": 0,
+        "explanation": "2+5=7.",
+        "hints": [
+          "Read both original values before writing.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.07.v1.check",
+        "question": "What is final y?",
+        "options": [
+          "2",
+          "5",
+          "7",
+          "-3"
+        ],
+        "correct_index": 0,
+        "explanation": "7−5=2.",
+        "hints": [
+          "Use updated x=7.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Trace a counter and an accumulator together over three elements."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.08.v1",
+    "slug": "kinetic.beginner.debugging.08.v1",
+    "planning_id": "expand.foundation.debugging.08",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Boundary test cases",
+    "domain": "shared_programming",
+    "description": "Boundary tests exercise values immediately below, at and above a meaningful threshold, within the allowed domain.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boundary test cases",
+      "Create boundary tests for an age range with both endpoints inclusive."
+    ],
+    "concept_explanation": {
+      "title": "Boundary test cases",
+      "text": "Boundary tests exercise values immediately below, at and above a meaningful threshold, within the allowed domain. They detect incorrect comparison operators and index bounds more effectively than only typical examples."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A discount applies when total>=500. Test 499,500,501.",
+      "explanation": "Expected decisions are false,true,true."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.08.v1.practice",
+        "question": "Which distinguishes >=500 from >500?",
+        "options": [
+          "1000",
+          "499",
+          "500",
+          "501"
+        ],
+        "correct_index": 2,
+        "explanation": "Both operators agree away from equality.",
+        "hints": [
+          "Equality is the disputed case.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.08.v1.check",
+        "question": "For nonnegative indices of length n>0, which pair tests the upper edge?",
+        "options": [
+          "0 and 1",
+          "n−1 and n",
+          "n and n+2",
+          "−2 and −1"
+        ],
+        "correct_index": 1,
+        "explanation": "n−1 is valid; n is excluded.",
+        "hints": [
+          "Test last valid and first invalid.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Create boundary tests for an age range with both endpoints inclusive."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.09.v1",
+    "slug": "kinetic.beginner.debugging.09.v1",
+    "planning_id": "expand.foundation.debugging.09",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Empty singleton and duplicate inputs",
+    "domain": "shared_programming",
+    "description": "Empty, singleton and duplicate-containing inputs expose different assumptions.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Empty singleton and duplicate inputs",
+      "Design a small test suite for a function counting target occurrences."
+    ],
+    "concept_explanation": {
+      "title": "Empty singleton and duplicate inputs",
+      "text": "Empty, singleton and duplicate-containing inputs expose different assumptions. Empty input tests initialization and missing values; singleton tests first and last index coincidence; duplicates test tie policy and repeated matches. Respect the function's input contract."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "First-occurrence search: [] target 4 returns −1; [4] returns 0; [4,4] returns 0.",
+      "explanation": "These cases distinguish absence, the smallest valid input and multiple matches."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.09.v1.practice",
+        "question": "Which case tests first-versus-last matching policy?",
+        "options": [
+          "[]",
+          "[4]",
+          "[4,4]",
+          "[1,2] target 9"
+        ],
+        "correct_index": 2,
+        "explanation": "Two matches require a tie policy.",
+        "hints": [
+          "Use multiple matching positions.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.09.v1.check",
+        "question": "Which tests whether an implementation wrongly accesses index zero unconditionally?",
+        "options": [
+          "An array of two equal values",
+          "A sorted sequence of 100 items",
+          "A reversed nonempty sequence",
+          "An empty sequence"
+        ],
+        "correct_index": 3,
+        "explanation": "Empty input exposes the invalid assumption.",
+        "hints": [
+          "No index exists when length is zero.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Design a small test suite for a function counting target occurrences."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.10.v1",
+    "slug": "kinetic.beginner.debugging.10.v1",
+    "planning_id": "expand.foundation.debugging.10",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Counterexample construction",
+    "domain": "shared_programming",
+    "description": "A counterexample is a valid input that disproves a general claim.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Counterexample construction",
+      "Find an unsorted-array counterexample to applying sorted binary search without checking prerequisites."
+    ],
+    "concept_explanation": {
+      "title": "Counterexample construction",
+      "text": "A counterexample is a valid input that disproves a general claim. Identify the claim's assumptions, then choose data that violates the predicted outcome. One counterexample disproves a universal claim, while many successful examples alone do not prove it."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Claim: initializing maximum to zero works for every nonempty integer array. Test [-4,-2].",
+      "explanation": "The incorrect algorithm returns zero, but the greatest element is −2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.10.v1.practice",
+        "question": "Which input disproves the claim?",
+        "options": [
+          "[0]",
+          "[-4,-2]",
+          "[0,7]",
+          "[2,5]"
+        ],
+        "correct_index": 1,
+        "explanation": "Zero is not the maximum of an all-negative array.",
+        "hints": [
+          "Choose values all less than zero.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.10.v1.check",
+        "question": "What does one valid counterexample establish?",
+        "options": [
+          "The corrected algorithm is optimal",
+          "The code has a syntax error",
+          "The algorithm fails on every input",
+          "The universal correctness claim is false"
+        ],
+        "correct_index": 3,
+        "explanation": "It disproves the universal statement, not every possible case.",
+        "hints": [
+          "One violation is enough against 'every input'.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Find an unsorted-array counterexample to applying sorted binary search without checking prerequisites."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.11.v1",
+    "slug": "kinetic.beginner.debugging.11.v1",
+    "planning_id": "expand.foundation.debugging.11",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Assert expected behavior",
+    "domain": "shared_programming",
+    "description": "An assertion expresses a property expected to hold at a point in execution or a test.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Assert expected behavior",
+      "Write assertions for absent, first-match and last-position search cases."
+    ],
+    "concept_explanation": {
+      "title": "Assert expected behavior",
+      "text": "An assertion expresses a property expected to hold at a point in execution or a test. Use an independently derived expected value. Language assertion mechanisms and build settings differ; assertions are not a substitute for required production input validation."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Test: assert first_index([7,3,7],7)==0.",
+      "explanation": "A function returning the last match, two, fails the assertion."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.11.v1.practice",
+        "question": "Which output passes?",
+        "options": [
+          "2",
+          "7",
+          "-1",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "Only zero equals the expected result.",
+        "hints": [
+          "Compare with the expected first index.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.11.v1.check",
+        "question": "Should required validation depend only on assertions that can be disabled?",
+        "options": [
+          "Only when tests pass",
+          "Yes",
+          "No",
+          "Only for input files"
+        ],
+        "correct_index": 2,
+        "explanation": "Required checks must still execute.",
+        "hints": [
+          "Consider a build where assertions are off.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write assertions for absent, first-match and last-position search cases."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.12.v1",
+    "slug": "kinetic.beginner.debugging.12.v1",
+    "planning_id": "expand.foundation.debugging.12",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Time complexity by operation count",
+    "domain": "shared_programming",
+    "description": "Time complexity describes how operation count grows with input size under a defined computational model.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Time complexity by operation count",
+      "Count comparisons for a brute-force duplicate search and explain its worst case."
+    ],
+    "concept_explanation": {
+      "title": "Time complexity by operation count",
+      "text": "Time complexity describes how operation count grows with input size under a defined computational model. Count relevant operations rather than relying on wall-clock time for a single machine. A linear scan performs at most n comparisons; enumerating every unordered pair performs n(n−1)/2 pair visits."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "For n=4, a full scan visits four items while a distinct-pair enumeration visits six pairs.",
+      "explanation": "As n grows, the first count is linear and the second quadratic."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.12.v1.practice",
+        "question": "How many unordered pairs for n=5?",
+        "options": [
+          "25",
+          "5",
+          "10",
+          "20"
+        ],
+        "correct_index": 2,
+        "explanation": "5×4/2=10.",
+        "hints": [
+          "Use n(n−1)/2.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.12.v1.check",
+        "question": "When n doubles from large n, roughly how does quadratic work change?",
+        "options": [
+          "Stays fixed",
+          "Doubles",
+          "Quadruples",
+          "Halves"
+        ],
+        "correct_index": 2,
+        "explanation": "(2n)²=4n².",
+        "hints": [
+          "Square the growth factor.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Count comparisons for a brute-force duplicate search and explain its worst case."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.13.v1",
+    "slug": "kinetic.beginner.debugging.13.v1",
+    "planning_id": "expand.foundation.debugging.13",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Extra space versus input storage",
+    "domain": "shared_programming",
+    "description": "Space analysis distinguishes storage for the input from additional storage needed by an algorithm.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Extra space versus input storage",
+      "Compare an in-place reversal with creating a reversed copy, stating whether output is counted."
+    ],
+    "concept_explanation": {
+      "title": "Extra space versus input storage",
+      "text": "Space analysis distinguishes storage for the input from additional storage needed by an algorithm. State whether output space is counted. A few scalar variables use constant extra space; an auxiliary array whose length grows with n uses linear extra space. Recursive calls can consume stack space."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Sum n integers using only a loop index and a total, without copying the input.",
+      "explanation": "The additional scalar state remains constant regardless of input length."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.13.v1.practice",
+        "question": "Extra space complexity for this iterative sum?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(n²)",
+          "O(log n)"
+        ],
+        "correct_index": 0,
+        "explanation": "The number of scalars is fixed.",
+        "hints": [
+          "Count additional variables, not input cells.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.13.v1.check",
+        "question": "What if the algorithm creates a separate array of n elements?",
+        "options": [
+          "O(n) auxiliary space",
+          "O(n²)",
+          "No space",
+          "Always O(1)"
+        ],
+        "correct_index": 0,
+        "explanation": "Its size is proportional to n.",
+        "hints": [
+          "The new array grows with input size.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare an in-place reversal with creating a reversed copy, stating whether output is counted."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.debugging.14.v1",
+    "slug": "kinetic.beginner.debugging.14.v1",
+    "planning_id": "expand.foundation.debugging.14",
+    "version": "1.0.0",
+    "skill_id": "technical_interview.problem_solving_approach",
+    "srs_concept_tag": "technical_interview.problem_solving_approach",
+    "title": "Explain a solution aloud",
+    "domain": "shared_programming",
+    "description": "Explaining a solution means communicating its contract, approach, invariant or reason for correctness, complexity, and relevant edge cases.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain a solution aloud",
+      "Explain a full solution aloud, including one counterexample to a tempting incorrect approach."
+    ],
+    "concept_explanation": {
+      "title": "Explain a solution aloud",
+      "text": "Explaining a solution means communicating its contract, approach, invariant or reason for correctness, complexity, and relevant edge cases. Use concrete examples to support the reasoning, not to replace it. Speak accurately about what you have proved or tested."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "First-match search: visit from index zero, reject mismatches, return the first match or −1 after exhaustion.",
+      "explanation": "Earlier indices have been checked before each new index. That invariant justifies first occurrence; worst-case time O(n), extra space O(1)."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.debugging.14.v1.practice",
+        "question": "Which statement explains why the returned match is first?",
+        "options": [
+          "Every earlier position was checked and rejected",
+          "The array is always sorted",
+          "It uses a for loop",
+          "The program compiles"
+        ],
+        "correct_index": 0,
+        "explanation": "Earlier matches cannot have been skipped.",
+        "hints": [
+          "Connect the traversal order to the guarantee.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.debugging.14.v1.check",
+        "question": "Which worst-case input may require every comparison?",
+        "options": [
+          "Only a sorted array",
+          "A one-element match always",
+          "A match at index zero",
+          "An absent target"
+        ],
+        "correct_index": 3,
+        "explanation": "An absent target requires exhaustion.",
+        "hints": [
+          "Consider when early termination cannot occur.",
+          "Check the stated contract and use a concrete trace or counterexample."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain a full solution aloud, including one counterexample to a tempting incorrect approach."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
   }
 ]
