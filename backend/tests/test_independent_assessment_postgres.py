@@ -27,6 +27,8 @@ from app.middleware.auth import get_current_user
 
 @pytest.mark.asyncio
 async def test_independent_assessment_roundtrip(monkeypatch):
+    from app.content import lesson_release
+    monkeypatch.setattr(lesson_release,"load_approvals",lambda:{})
     url=os.environ.get("SUPABASE_DB_URL","")
     parsed=urlsplit(url)
     if parsed.hostname not in {"localhost","127.0.0.1"} or parsed.path!="/bountycode_test":
