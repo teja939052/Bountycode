@@ -20,6 +20,7 @@ from fastapi import HTTPException, FastAPI
 from httpx import ASGITransport, AsyncClient
 from app.routes import lessons as lesson_routes, repair as repair_routes
 from app.services import lesson_service
+from app.content.curriculum.kinetic_intake import load_kinetic_intake
 from app.database import get_session
 from app.middleware.auth import get_current_user
 
@@ -94,16 +95,55 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                             "skill_id": skill.name, "status": "available", "assessment_available": 3,
                             "mastery": None, "open_repair_count": 0,
                         }
-                        draft = "kinetic.ct.specify.01.v2"
-                        assert (await client.get("/api/v1/lessons/" + draft)).status_code == 404
-                        assert (await client.get("/api/v1/lessons/" + draft + "/learning-context")).status_code == 404
+                        # Every future authored batch inherits this real API contract.
+                        drafts = load_kinetic_intake()
+                        assert drafts
+                        catalog = await client.get("/api/v1/lessons")
+                        assert catalog.status_code == 200
+                        assert not (set(drafts) & {item["slug"] for item in catalog.json()["lessons"]})
                         monkeypatch.setattr(lesson_service, "preview_enabled", lambda: True)
-                        preview = await client.get("/api/v1/lessons/" + draft + "/learning-context")
-                        assert preview.status_code == 200
-                        assert preview.json()["status"] == "preview_only"
-                        assert preview.json()["assessment_available"] == 0
-                        assert preview.json()["mastery"] is None
+                        catalog = await client.get("/api/v1/lessons")
+                        assert catalog.status_code == 200
+                        assert set(drafts) <= {item["slug"] for item in catalog.json()["lessons"]}
+                        for slug, raw in drafts.items():
+                            base = "/api/v1/lessons/" + slug
+                            public = await client.get(base)
+                            assert public.status_code == 200, slug
+                            dto = public.json()
+                            assert dto["skill_id"] == raw["skill_id"]
+                            assert dto["teaching_mode"] == raw["teaching_mode"]
+                            assert dto["mode"] == "formative"
+                            assert all("correct_index" not in step for step in dto["steps"])
+                            assert all("correct_index" not in q and "hints" not in q
+                                       for q in dto["assessment"]["questions"])
+                            context = await client.get(base + "/learning-context")
+                            assert context.status_code == 200, slug
+                            assert context.json()["status"] == "preview_only"
+                            assert context.json()["assessment_available"] == 0
+                            assert context.json()["mastery"] is None
+                            for practice in raw["interactive_practice"]:
+                                result = await client.post("/api/v1/lessons/step", json={
+                                    "lesson_id": slug, "step_id": practice["id"],
+                                    "answer": str(practice["correct_index"]),
+                                })
+                                assert result.status_code == 200, slug
+                                assert result.json()["correct"] is True
+                                assert result.json()["verified"] is False
+                                assert result.json()["xp_earned"] == 0
+                            result = await client.post("/api/v1/lessons/formative-check", json={
+                                "lesson_id": slug,
+                                "answers": {str(i): q["correct_index"] for i, q in enumerate(raw["assessment"])},
+                            })
+                            assert result.status_code == 200, slug
+                            assert result.json()["passed"] is True
+                            assert result.json()["verified_completion"] is False
                         monkeypatch.setattr(lesson_service, "preview_enabled", lambda: False)
+                        for slug in drafts:
+                            base = "/api/v1/lessons/" + slug
+                            assert (await client.get(base)).status_code == 404, slug
+                            assert (await client.get(base + "/learning-context")).status_code == 404, slug
+                        for model in (LearningAttempt, LearningEvidence, LearnerSkillState, BKTObservation, ReviewCard, RepairMission):
+                            assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 0
                         feedback = await client.post("/api/v1/lessons/formative-check",
                                                      json={"lesson_id": lesson_slug, "answers": {"0": 0}})
                         assert feedback.status_code == 200 and feedback.json()["passed"]
