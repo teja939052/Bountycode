@@ -36,7 +36,7 @@ export default {
         primary: {
           DEFAULT: "#B45309",
           dark: "#92400E",
-          deep: "#78350F"
+          deep: "#78350F",
           soft: "rgba(249, 115, 22, 0.10)",
           softer: "rgba(249, 115, 22, 0.05)",
           glow: "rgba(249, 115, 22, 0.25)",
