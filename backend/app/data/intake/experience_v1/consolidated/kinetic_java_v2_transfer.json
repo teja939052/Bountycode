@@ -1,0 +1,3164 @@
+[
+  {
+    "slug": "kinetic.java.transfer.01.v2",
+    "lesson_id": "kinetic.java.transfer.01.v2",
+    "planning_id": "expand.java.transfer.01",
+    "title": "Compile a source file and inspect bytecode",
+    "version": "1.0.0",
+    "skill_id": "java.bytecode",
+    "srs_concept_tag": "java.bytecode",
+    "domain": "java",
+    "language": "java",
+    "description": "The compiler turns Java source into JVM class-file bytecode.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compile a source file and inspect bytecode",
+      "Compile a small method and inspect its arithmetic instructions with javap -c."
+    ],
+    "concept_explanation": {
+      "title": "Compile a source file and inspect bytecode",
+      "text": "The compiler turns Java source into JVM class-file bytecode. The class-file magic header is CA FE BA BE; javap -c disassembles bytecode rather than reproducing source."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(InputStream s=Main.class.getResourceAsStream(\"Main.class\")){System.out.printf(\"%08X%n\",new DataInputStream(s).readInt());}\n}\n}\n",
+      "expected_stdout": "CAFEBABE\n",
+      "explanation": "The compiler turns Java source into JVM class-file bytecode. The class-file magic header is CA FE BA BE; javap -c disassembles bytecode rather than reproducing source.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(InputStream s=Main.class.getResourceAsStream(\"Main.class\")){System.out.printf(\"%08X%n\",new DataInputStream(s).readInt());}\n}\n}\n",
+          "illustrative_output": "CAFEBABE\n",
+          "reasoning": "The compiler turns Java source into JVM class-file bytecode. The class-file magic header is CA FE BA BE; javap -c disassembles bytecode rather than reproducing source. Case A prints \"CAFEBABE\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(InputStream s=Main.class.getResourceAsStream(\"Main.class\")){System.out.println(new DataInputStream(s).readInt()==0xCAFEBABE);}\n}\n}\n",
+          "illustrative_output": "true\n",
+          "reasoning": "The compiler turns Java source into JVM class-file bytecode. The class-file magic header is CA FE BA BE; javap -c disassembles bytecode rather than reproducing source. Case B prints \"true\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.01.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "true",
+          "CAFEBABE",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Look for the class-file inspection tool.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "The compiler turns Java source into JVM class-file bytecode. The class-file magic header is CA FE BA BE; javap -c disassembles bytecode rather than reproducing source."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.01.v2.check",
+        "question": "Which command disassembles compiled bytecode?",
+        "options": [
+          "javac Main.class",
+          "javap -c Main",
+          "java -c Main",
+          "jar -xf Main.java"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look for the class-file inspection tool.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "The compiler turns Java source into JVM class-file bytecode. The class-file magic header is CA FE BA BE; javap -c disassembles bytecode rather than reproducing source."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compile a small method and inspect its arithmetic instructions with javap -c."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.02.v2",
+    "lesson_id": "kinetic.java.transfer.02.v2",
+    "planning_id": "expand.java.transfer.02",
+    "title": "Run code with an explicit classpath",
+    "version": "1.0.0",
+    "skill_id": "java.jvm_architecture",
+    "srs_concept_tag": "java.jvm_architecture",
+    "domain": "java",
+    "language": "java",
+    "description": "The classpath tells the JVM where to locate application classes and resources.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Run code with an explicit classpath",
+      "Compile a packaged class into out and run it by its fully qualified name."
+    ],
+    "concept_explanation": {
+      "title": "Run code with an explicit classpath",
+      "text": "The classpath tells the JVM where to locate application classes and resources. A directory entry points at the root of the package hierarchy; a fully qualified name identifies the class."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Main.class.getName());\n}\n}\n",
+      "expected_stdout": "Main\n",
+      "explanation": "The classpath tells the JVM where to locate application classes and resources. A directory entry points at the root of the package hierarchy; a fully qualified name identifies the class.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Main.class.getName());\n}\n}\n",
+          "illustrative_output": "Main\n",
+          "reasoning": "The classpath tells the JVM where to locate application classes and resources. A directory entry points at the root of the package hierarchy; a fully qualified name identifies the class. Case A prints \"Main\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(java.util.ArrayList.class.getName());\n}\n}\n",
+          "illustrative_output": "java.util.ArrayList\n",
+          "reasoning": "The classpath tells the JVM where to locate application classes and resources. A directory entry points at the root of the package hierarchy; a fully qualified name identifies the class. Case B prints \"java.util.ArrayList\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.02.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "Main",
+          "java.util.ArrayList",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The classpath root is above pkg.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "The classpath tells the JVM where to locate application classes and resources. A directory entry points at the root of the package hierarchy; a fully qualified name identifies the class."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.02.v2.check",
+        "question": "How do you run pkg.App with compiled classes rooted at out?",
+        "options": [
+          "java -cp out/pkg App",
+          "java out/pkg/App.class",
+          "java -cp out pkg.App",
+          "javac -cp pkg.App"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The classpath root is above pkg.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "The classpath tells the JVM where to locate application classes and resources. A directory entry points at the root of the package hierarchy; a fully qualified name identifies the class."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compile a packaged class into out and run it by its fully qualified name."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.03.v2",
+    "lesson_id": "kinetic.java.transfer.03.v2",
+    "planning_id": "expand.java.transfer.03",
+    "title": "Distinguish JVM stack frames and heap objects",
+    "version": "1.0.0",
+    "skill_id": "java.jvm_architecture",
+    "srs_concept_tag": "java.jvm_architecture",
+    "domain": "java",
+    "language": "java",
+    "description": "Each Java method invocation has a separate frame with local values and references.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish JVM stack frames and heap objects",
+      "Draw two call frames and the shared object during a mutation."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish JVM stack frames and heap objects",
+      "text": "Each Java method invocation has a separate frame with local values and references. Objects have logical heap identity; the JVM may optimize physical allocation. Passing references does not copy the object."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Box{int n;} static void edit(Box b){b.n=4;} static void rebind(Box b){b=new Box();b.n=4;}\npublic static void main(String[] args) throws Exception {\nBox b=new Box();edit(b);System.out.println(b.n);\n}\n}\n",
+      "expected_stdout": "4\n",
+      "explanation": "Each Java method invocation has a separate frame with local values and references. Objects have logical heap identity; the JVM may optimize physical allocation. Passing references does not copy the object.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Box{int n;} static void edit(Box b){b.n=4;} static void rebind(Box b){b=new Box();b.n=4;}\npublic static void main(String[] args) throws Exception {\nBox b=new Box();edit(b);System.out.println(b.n);\n}\n}\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Each Java method invocation has a separate frame with local values and references. Objects have logical heap identity; the JVM may optimize physical allocation. Passing references does not copy the object. Case A prints \"4\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Box{int n;} static void edit(Box b){b.n=4;} static void rebind(Box b){b=new Box();b.n=4;}\npublic static void main(String[] args) throws Exception {\nBox b=new Box();rebind(b);System.out.println(b.n);\n}\n}\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Each Java method invocation has a separate frame with local values and references. Objects have logical heap identity; the JVM may optimize physical allocation. Passing references does not copy the object. Case B prints \"0\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.03.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "4",
+          "Compilation fails",
+          "0",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A reference is passed by value, but can identify shared state.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Each Java method invocation has a separate frame with local values and references. Objects have logical heap identity; the JVM may optimize physical allocation. Passing references does not copy the object."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.03.v2.check",
+        "question": "Which change can a caller observe through its original reference?",
+        "options": [
+          "Reassignment of the callee's parameter",
+          "Every local primitive assignment",
+          "Creation of an unrelated object",
+          "Mutation of the shared object"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A reference is passed by value, but can identify shared state.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Each Java method invocation has a separate frame with local values and references. Objects have logical heap identity; the JVM may optimize physical allocation. Passing references does not copy the object."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw two call frames and the shared object during a mutation."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.04.v2",
+    "lesson_id": "kinetic.java.transfer.04.v2",
+    "planning_id": "expand.java.transfer.04",
+    "title": "Handle command-line arguments",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "domain": "java",
+    "language": "java",
+    "description": "The String[] args parameter receives command-line arguments without the program name.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Handle command-line arguments",
+      "Build a command-line sum of two arguments with missing-input handling."
+    ],
+    "concept_explanation": {
+      "title": "Handle command-line arguments",
+      "text": "The String[] args parameter receives command-line arguments without the program name. Check length before indexing and parse numeric arguments explicitly."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic String first(String[] a){return a.length==0?\"missing\":a[0];}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(first(new String[]{\"7\",\"8\"}));\n}\n}\n",
+      "expected_stdout": "7\n",
+      "explanation": "The String[] args parameter receives command-line arguments without the program name. Check length before indexing and parse numeric arguments explicitly.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic String first(String[] a){return a.length==0?\"missing\":a[0];}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(first(new String[]{\"7\",\"8\"}));\n}\n}\n",
+          "illustrative_output": "7\n",
+          "reasoning": "The String[] args parameter receives command-line arguments without the program name. Check length before indexing and parse numeric arguments explicitly. Case A prints \"7\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic String first(String[] a){return a.length==0?\"missing\":a[0];}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(first(new String[]{}));\n}\n}\n",
+          "illustrative_output": "missing\n",
+          "reasoning": "The String[] args parameter receives command-line arguments without the program name. Check length before indexing and parse numeric arguments explicitly. Case B prints \"missing\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.04.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "7",
+          "Compilation fails",
+          "No output",
+          "missing"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The launcher consumes the class name.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "The String[] args parameter receives command-line arguments without the program name. Check length before indexing and parse numeric arguments explicitly."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.04.v2.check",
+        "question": "What is args[0] in java Main 42 hello?",
+        "options": [
+          "42",
+          "Main",
+          "hello",
+          "java"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The launcher consumes the class name.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "The String[] args parameter receives command-line arguments without the program name. Check length before indexing and parse numeric arguments explicitly."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Build a command-line sum of two arguments with missing-input handling."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.05.v2",
+    "lesson_id": "kinetic.java.transfer.05.v2",
+    "planning_id": "expand.java.transfer.05",
+    "title": "Read buffered input efficiently",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "domain": "java",
+    "language": "java",
+    "description": "BufferedReader reads text efficiently in larger blocks and readLine removes line terminators.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read buffered input efficiently",
+      "Read n integers from whitespace-separated lines and check for premature EOF."
+    ],
+    "concept_explanation": {
+      "title": "Read buffered input efficiently",
+      "text": "BufferedReader reads text efficiently in larger blocks and readLine removes line terminators. Tokenization is a separate step; EOF returns null."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(BufferedReader r=new BufferedReader(new StringReader(\"3 4\\n\"))){String[] a=r.readLine().split(\" \");System.out.println(Integer.parseInt(a[0])+Integer.parseInt(a[1]));}\n}\n}\n",
+      "expected_stdout": "7\n",
+      "explanation": "BufferedReader reads text efficiently in larger blocks and readLine removes line terminators. Tokenization is a separate step; EOF returns null.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(BufferedReader r=new BufferedReader(new StringReader(\"3 4\\n\"))){String[] a=r.readLine().split(\" \");System.out.println(Integer.parseInt(a[0])+Integer.parseInt(a[1]));}\n}\n}\n",
+          "illustrative_output": "7\n",
+          "reasoning": "BufferedReader reads text efficiently in larger blocks and readLine removes line terminators. Tokenization is a separate step; EOF returns null. Case A prints \"7\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\ntry(BufferedReader r=new BufferedReader(new StringReader(\"\"))){System.out.println(r.readLine()==null);}\n}\n}\n",
+          "illustrative_output": "true\n",
+          "reasoning": "BufferedReader reads text efficiently in larger blocks and readLine removes line terminators. Tokenization is a separate step; EOF returns null. Case B prints \"true\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.05.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "true",
+          "7",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "EOF differs from a blank line.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "BufferedReader reads text efficiently in larger blocks and readLine removes line terminators. Tokenization is a separate step; EOF returns null."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.05.v2.check",
+        "question": "What does readLine return at EOF with no remaining characters?",
+        "options": [
+          "Empty string always",
+          "null",
+          "0",
+          "An empty array"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "EOF differs from a blank line.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "BufferedReader reads text efficiently in larger blocks and readLine removes line terminators. Tokenization is a separate step; EOF returns null."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Read n integers from whitespace-separated lines and check for premature EOF."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.06.v2",
+    "lesson_id": "kinetic.java.transfer.06.v2",
+    "planning_id": "expand.java.transfer.06",
+    "title": "Format numeric and text output",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "domain": "java",
+    "language": "java",
+    "description": "printf applies format specifiers to values.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Format numeric and text output",
+      "Format a bill with two decimals and a zero-padded order number."
+    ],
+    "concept_explanation": {
+      "title": "Format numeric and text output",
+      "text": "printf applies format specifiers to values. Specify Locale.ROOT when output must use a deterministic decimal point. %n writes a platform line separator."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.printf(Locale.ROOT,\"%.2f%n\",7.5);\n}\n}\n",
+      "expected_stdout": "7.50\n",
+      "explanation": "printf applies format specifiers to values. Specify Locale.ROOT when output must use a deterministic decimal point. %n writes a platform line separator.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.printf(Locale.ROOT,\"%.2f%n\",7.5);\n}\n}\n",
+          "illustrative_output": "7.50\n",
+          "reasoning": "printf applies format specifiers to values. Specify Locale.ROOT when output must use a deterministic decimal point. %n writes a platform line separator. Case A prints \"7.50\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.printf(Locale.ROOT,\"%04d%n\",7);\n}\n}\n",
+          "illustrative_output": "0007\n",
+          "reasoning": "printf applies format specifiers to values. Specify Locale.ROOT when output must use a deterministic decimal point. %n writes a platform line separator. Case B prints \"0007\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.06.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "7.50",
+          "0007",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "f formats floating-point numbers; precision follows the dot.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "printf applies format specifiers to values. Specify Locale.ROOT when output must use a deterministic decimal point. %n writes a platform line separator."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.06.v2.check",
+        "question": "Which specifier prints two decimal places?",
+        "options": [
+          "%2d",
+          "%s2",
+          "%.2f",
+          "%04d"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "f formats floating-point numbers; precision follows the dot.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "printf applies format specifiers to values. Specify Locale.ROOT when output must use a deterministic decimal point. %n writes a platform line separator."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Format a bill with two decimals and a zero-padded order number."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.07.v2",
+    "lesson_id": "kinetic.java.transfer.07.v2",
+    "planning_id": "expand.java.transfer.07",
+    "title": "Use bit shifts and masks",
+    "version": "1.0.0",
+    "skill_id": "dsa.bit_manipulation",
+    "srs_concept_tag": "dsa.bit_manipulation",
+    "domain": "java",
+    "language": "java",
+    "description": "A mask selects bits with &, sets with |, and toggles with ^.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use bit shifts and masks",
+      "Implement a bit flag toggle and a separate test for membership."
+    ],
+    "concept_explanation": {
+      "title": "Use bit shifts and masks",
+      "text": "A mask selects bits with &, sets with |, and toggles with ^. >> sign-extends a signed integer while >>> shifts in zeros. Java int shifts use only the low five bits of the distance."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println((5 & (1<<2))!=0);\n}\n}\n",
+      "expected_stdout": "true\n",
+      "explanation": "A mask selects bits with &, sets with |, and toggles with ^. >> sign-extends a signed integer while >>> shifts in zeros. Java int shifts use only the low five bits of the distance.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println((5 & (1<<2))!=0);\n}\n}\n",
+          "illustrative_output": "true\n",
+          "reasoning": "A mask selects bits with &, sets with |, and toggles with ^. >> sign-extends a signed integer while >>> shifts in zeros. Java int shifts use only the low five bits of the distance. Case A prints \"true\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(5 ^ (1<<2));\n}\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "A mask selects bits with &, sets with |, and toggles with ^. >> sign-extends a signed integer while >>> shifts in zeros. Java int shifts use only the low five bits of the distance. Case B prints \"1\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.07.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "true",
+          "Compilation fails",
+          "1",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "OR with a one forces that position on.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "A mask selects bits with &, sets with |, and toggles with ^. >> sign-extends a signed integer while >>> shifts in zeros. Java int shifts use only the low five bits of the distance."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.07.v2.check",
+        "question": "Which expression sets bit k without changing other bits?",
+        "options": [
+          "x & (1<<k)",
+          "x ^ (1<<k)",
+          "x >> k",
+          "x | (1<<k)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "OR with a one forces that position on.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "A mask selects bits with &, sets with |, and toggles with ^. >> sign-extends a signed integer while >>> shifts in zeros. Java int shifts use only the low five bits of the distance."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a bit flag toggle and a separate test for membership."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.08.v2",
+    "lesson_id": "kinetic.java.transfer.08.v2",
+    "planning_id": "expand.java.transfer.08",
+    "title": "Compare unsigned integer values",
+    "version": "1.0.0",
+    "skill_id": "coding.types",
+    "srs_concept_tag": "coding.types",
+    "domain": "java",
+    "language": "java",
+    "description": "Java int values are signed by default, but Integer.compareUnsigned interprets their 32 bits as unsigned.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compare unsigned integer values",
+      "Sort encoded 32-bit identifiers using unsigned comparison."
+    ],
+    "concept_explanation": {
+      "title": "Compare unsigned integer values",
+      "text": "Java int values are signed by default, but Integer.compareUnsigned interprets their 32 bits as unsigned. Integer.toUnsignedLong exposes the corresponding nonnegative long."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Integer.compare(-1,1)<0);\n}\n}\n",
+      "expected_stdout": "true\n",
+      "explanation": "Java int values are signed by default, but Integer.compareUnsigned interprets their 32 bits as unsigned. Integer.toUnsignedLong exposes the corresponding nonnegative long.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Integer.compare(-1,1)<0);\n}\n}\n",
+          "illustrative_output": "true\n",
+          "reasoning": "Java int values are signed by default, but Integer.compareUnsigned interprets their 32 bits as unsigned. Integer.toUnsignedLong exposes the corresponding nonnegative long. Case A prints \"true\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Integer.compareUnsigned(-1,1)<0);\n}\n}\n",
+          "illustrative_output": "false\n",
+          "reasoning": "Java int values are signed by default, but Integer.compareUnsigned interprets their 32 bits as unsigned. Integer.toUnsignedLong exposes the corresponding nonnegative long. Case B prints \"false\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.08.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "true",
+          "Compilation fails",
+          "No output",
+          "false"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "All 32 bits of -1 are set.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Java int values are signed by default, but Integer.compareUnsigned interprets their 32 bits as unsigned. Integer.toUnsignedLong exposes the corresponding nonnegative long."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.08.v2.check",
+        "question": "What is Integer.toUnsignedLong(-1)?",
+        "options": [
+          "4294967295",
+          "-1",
+          "2147483647",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "All 32 bits of -1 are set.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Java int values are signed by default, but Integer.compareUnsigned interprets their 32 bits as unsigned. Integer.toUnsignedLong exposes the corresponding nonnegative long."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sort encoded 32-bit identifiers using unsigned comparison."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.09.v2",
+    "lesson_id": "kinetic.java.transfer.09.v2",
+    "planning_id": "expand.java.transfer.09",
+    "title": "Construct defensively copied arrays",
+    "version": "1.0.0",
+    "skill_id": "coding.arrays",
+    "srs_concept_tag": "coding.arrays",
+    "domain": "java",
+    "language": "java",
+    "description": "Defensive copying at construction prevents external array aliases from altering internal state.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Construct defensively copied arrays",
+      "Create an immutable vector wrapper with defensive copies."
+    ],
+    "concept_explanation": {
+      "title": "Construct defensively copied arrays",
+      "text": "Defensive copying at construction prevents external array aliases from altering internal state. Return another copy if exposing the array would otherwise break encapsulation."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Box{private final int[] a;Box(int[] x){a=x.clone();}int first(){return a[0];}int[] copy(){return a.clone();}}\npublic static void main(String[] args) throws Exception {\nint[] x={3};Box b=new Box(x);x[0]=9;System.out.println(b.first());\n}\n}\n",
+      "expected_stdout": "3\n",
+      "explanation": "Defensive copying at construction prevents external array aliases from altering internal state. Return another copy if exposing the array would otherwise break encapsulation.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Box{private final int[] a;Box(int[] x){a=x.clone();}int first(){return a[0];}int[] copy(){return a.clone();}}\npublic static void main(String[] args) throws Exception {\nint[] x={3};Box b=new Box(x);x[0]=9;System.out.println(b.first());\n}\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Defensive copying at construction prevents external array aliases from altering internal state. Return another copy if exposing the array would otherwise break encapsulation. Case A prints \"3\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Box{private final int[] a;Box(int[] x){a=x.clone();}int first(){return a[0];}int[] copy(){return a.clone();}}\npublic static void main(String[] args) throws Exception {\nBox b=new Box(new int[]{3});int[] x=b.copy();x[0]=8;System.out.println(b.first());\n}\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Defensive copying at construction prevents external array aliases from altering internal state. Return another copy if exposing the array would otherwise break encapsulation. Case B prints \"3\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.09.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "3",
+          "Compilation fails",
+          "No output",
+          "null"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Both directions can leak the same array reference.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Defensive copying at construction prevents external array aliases from altering internal state. Return another copy if exposing the array would otherwise break encapsulation."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.09.v2.check",
+        "question": "Why copy both on input and output?",
+        "options": [
+          "Make every int immutable",
+          "Prevent external aliases from mutating stored state",
+          "Force garbage collection",
+          "Avoid all allocations"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Both directions can leak the same array reference.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Defensive copying at construction prevents external array aliases from altering internal state. Return another copy if exposing the array would otherwise break encapsulation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create an immutable vector wrapper with defensive copies."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.10.v2",
+    "lesson_id": "kinetic.java.transfer.10.v2",
+    "planning_id": "expand.java.transfer.10",
+    "title": "Sort primitive arrays and search sorted data",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "java",
+    "language": "java",
+    "description": "Arrays.sort sorts primitive arrays in place.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sort primitive arrays and search sorted data",
+      "Sort a copy and locate a given key while preserving the input."
+    ],
+    "concept_explanation": {
+      "title": "Sort primitive arrays and search sorted data",
+      "text": "Arrays.sort sorts primitive arrays in place. Arrays.binarySearch requires the array be sorted under the same ordering; an existing key returns a matching index, not necessarily the first duplicate."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nint[] a={5,1,3};Arrays.sort(a);System.out.println(Arrays.toString(a));\n}\n}\n",
+      "expected_stdout": "[1, 3, 5]\n",
+      "explanation": "Arrays.sort sorts primitive arrays in place. Arrays.binarySearch requires the array be sorted under the same ordering; an existing key returns a matching index, not necessarily the first duplicate.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nint[] a={5,1,3};Arrays.sort(a);System.out.println(Arrays.toString(a));\n}\n}\n",
+          "illustrative_output": "[1, 3, 5]\n",
+          "reasoning": "Arrays.sort sorts primitive arrays in place. Arrays.binarySearch requires the array be sorted under the same ordering; an existing key returns a matching index, not necessarily the first duplicate. Case A prints \"[1, 3, 5]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nint[] a={5,1,3};Arrays.sort(a);System.out.println(Arrays.binarySearch(a,3));\n}\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Arrays.sort sorts primitive arrays in place. Arrays.binarySearch requires the array be sorted under the same ordering; an existing key returns a matching index, not necessarily the first duplicate. Case B prints \"1\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.10.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[1, 3, 5]",
+          "1",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each discarded half must be provably irrelevant.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Arrays.sort sorts primitive arrays in place. Arrays.binarySearch requires the array be sorted under the same ordering; an existing key returns a matching index, not necessarily the first duplicate."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.10.v2.check",
+        "question": "What must hold before calling binarySearch on an int array?",
+        "options": [
+          "All values are unique",
+          "The array is reversed",
+          "The array is sorted ascending",
+          "The array is nonempty"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Each discarded half must be provably irrelevant.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Arrays.sort sorts primitive arrays in place. Arrays.binarySearch requires the array be sorted under the same ordering; an existing key returns a matching index, not necessarily the first duplicate."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sort a copy and locate a given key while preserving the input."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.11.v2",
+    "lesson_id": "kinetic.java.transfer.11.v2",
+    "planning_id": "expand.java.transfer.11",
+    "title": "Trace array binary-search insertion points",
+    "version": "1.0.0",
+    "skill_id": "dsa.boundary_search",
+    "srs_concept_tag": "dsa.boundary_search",
+    "domain": "java",
+    "language": "java",
+    "description": "Arrays.binarySearch returns -(insertion point)-1 for an absent key.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trace array binary-search insertion points",
+      "Find where 0, 5 and 10 would be inserted in [1,4,8]."
+    ],
+    "concept_explanation": {
+      "title": "Trace array binary-search insertion points",
+      "text": "Arrays.binarySearch returns -(insertion point)-1 for an absent key. Recover the point with -result-1; do not interpret every negative result as index -1."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Arrays.binarySearch(new int[]{1,4,8},3));\n}\n}\n",
+      "expected_stdout": "-2\n",
+      "explanation": "Arrays.binarySearch returns -(insertion point)-1 for an absent key. Recover the point with -result-1; do not interpret every negative result as index -1.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Arrays.binarySearch(new int[]{1,4,8},3));\n}\n}\n",
+          "illustrative_output": "-2\n",
+          "reasoning": "Arrays.binarySearch returns -(insertion point)-1 for an absent key. Recover the point with -result-1; do not interpret every negative result as index -1. Case A prints \"-2\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nint r=Arrays.binarySearch(new int[]{1,4,8},9);System.out.println(-r-1);\n}\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Arrays.binarySearch returns -(insertion point)-1 for an absent key. Recover the point with -result-1; do not interpret every negative result as index -1. Case B prints \"3\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.11.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "-2",
+          "Compilation fails",
+          "3",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Undo the negative encoding.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Arrays.binarySearch returns -(insertion point)-1 for an absent key. Recover the point with -result-1; do not interpret every negative result as index -1."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.11.v2.check",
+        "question": "If binarySearch returns -4, what is the insertion point?",
+        "options": [
+          "4",
+          "-4",
+          "5",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Undo the negative encoding.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Arrays.binarySearch returns -(insertion point)-1 for an absent key. Recover the point with -result-1; do not interpret every negative result as index -1."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find where 0, 5 and 10 would be inserted in [1,4,8]."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.12.v2",
+    "lesson_id": "kinetic.java.transfer.12.v2",
+    "planning_id": "expand.java.transfer.12",
+    "title": "Maintain a bounded top-K priority queue",
+    "version": "1.0.0",
+    "skill_id": "dsa.heap_selection",
+    "srs_concept_tag": "dsa.heap_selection",
+    "domain": "java",
+    "language": "java",
+    "description": "To retain k largest values, keep a min-priority queue of capacity k.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Maintain a bounded top-K priority queue",
+      "Return the k largest scores while retaining duplicate scores."
+    ],
+    "concept_explanation": {
+      "title": "Maintain a bounded top-K priority queue",
+      "text": "To retain k largest values, keep a min-priority queue of capacity k. Remove its smallest member when a better candidate arrives; handle k=0 separately."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> top(int[] a,int k){PriorityQueue<Integer> q=new PriorityQueue<>();if(k<=0)return List.of();for(int x:a){q.offer(x);if(q.size()>k)q.poll();}return q.stream().sorted().toList();}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(top(new int[]{4,1,7,5},2));\n}\n}\n",
+      "expected_stdout": "[5, 7]\n",
+      "explanation": "To retain k largest values, keep a min-priority queue of capacity k. Remove its smallest member when a better candidate arrives; handle k=0 separately.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> top(int[] a,int k){PriorityQueue<Integer> q=new PriorityQueue<>();if(k<=0)return List.of();for(int x:a){q.offer(x);if(q.size()>k)q.poll();}return q.stream().sorted().toList();}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(top(new int[]{4,1,7,5},2));\n}\n}\n",
+          "illustrative_output": "[5, 7]\n",
+          "reasoning": "To retain k largest values, keep a min-priority queue of capacity k. Remove its smallest member when a better candidate arrives; handle k=0 separately. Case A prints \"[5, 7]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> top(int[] a,int k){PriorityQueue<Integer> q=new PriorityQueue<>();if(k<=0)return List.of();for(int x:a){q.offer(x);if(q.size()>k)q.poll();}return q.stream().sorted().toList();}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(top(new int[]{4,1,7,5},0));\n}\n}\n",
+          "illustrative_output": "[]\n",
+          "reasoning": "To retain k largest values, keep a min-priority queue of capacity k. Remove its smallest member when a better candidate arrives; handle k=0 separately. Case B prints \"[]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.12.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[5, 7]",
+          "Compilation fails",
+          "No output",
+          "[]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The head is the current minimum.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "To retain k largest values, keep a min-priority queue of capacity k. Remove its smallest member when a better candidate arrives; handle k=0 separately."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.12.v2.check",
+        "question": "Which element is evicted from a full min-heap?",
+        "options": [
+          "The smallest retained candidate",
+          "The largest candidate",
+          "The last inserted candidate",
+          "An arbitrary index"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The head is the current minimum.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "To retain k largest values, keep a min-priority queue of capacity k. Remove its smallest member when a better candidate arrives; handle k=0 separately."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return the k largest scores while retaining duplicate scores."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.13.v2",
+    "lesson_id": "kinetic.java.transfer.13.v2",
+    "planning_id": "expand.java.transfer.13",
+    "title": "Build a frequency table with HashMap",
+    "version": "1.0.0",
+    "skill_id": "dsa.frequency_counting",
+    "srs_concept_tag": "dsa.frequency_counting",
+    "domain": "java",
+    "language": "java",
+    "description": "A frequency map associates each value with its count.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Build a frequency table with HashMap",
+      "Find the number of occurrences of a query ID across a log."
+    ],
+    "concept_explanation": {
+      "title": "Build a frequency table with HashMap",
+      "text": "A frequency map associates each value with its count. In Java, merge(key,1,Integer::sum) initializes missing keys and increments existing ones. Map iteration order is not generally guaranteed."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic Map<Integer,Integer> freq(int[] a){Map<Integer,Integer> m=new HashMap<>();for(int x:a)m.merge(x,1,Integer::sum);return m;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(freq(new int[]{2,2,3}).get(2));\n}\n}\n",
+      "expected_stdout": "2\n",
+      "explanation": "A frequency map associates each value with its count. In Java, merge(key,1,Integer::sum) initializes missing keys and increments existing ones. Map iteration order is not generally guaranteed.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic Map<Integer,Integer> freq(int[] a){Map<Integer,Integer> m=new HashMap<>();for(int x:a)m.merge(x,1,Integer::sum);return m;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(freq(new int[]{2,2,3}).get(2));\n}\n}\n",
+          "illustrative_output": "2\n",
+          "reasoning": "A frequency map associates each value with its count. In Java, merge(key,1,Integer::sum) initializes missing keys and increments existing ones. Map iteration order is not generally guaranteed. Case A prints \"2\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic Map<Integer,Integer> freq(int[] a){Map<Integer,Integer> m=new HashMap<>();for(int x:a)m.merge(x,1,Integer::sum);return m;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(freq(new int[]{}).getOrDefault(2,0));\n}\n}\n",
+          "illustrative_output": "0\n",
+          "reasoning": "A frequency map associates each value with its count. In Java, merge(key,1,Integer::sum) initializes missing keys and increments existing ones. Map iteration order is not generally guaranteed. Case B prints \"0\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.13.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "0",
+          "2",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Lookup and insertion are distinct.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "A frequency map associates each value with its count. In Java, merge(key,1,Integer::sum) initializes missing keys and increments existing ones. Map iteration order is not generally guaranteed."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.13.v2.check",
+        "question": "How do you get zero for an absent key without inserting it?",
+        "options": [
+          "put(key,0)",
+          "getOrDefault(key,0)",
+          "remove(key)",
+          "get(key) then unbox without checking"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Lookup and insertion are distinct.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "A frequency map associates each value with its count. In Java, merge(key,1,Integer::sum) initializes missing keys and increments existing ones. Map iteration order is not generally guaranteed."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find the number of occurrences of a query ID across a log."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.14.v2",
+    "lesson_id": "kinetic.java.transfer.14.v2",
+    "planning_id": "expand.java.transfer.14",
+    "title": "Use a monotonic deque for window maxima",
+    "version": "1.0.0",
+    "skill_id": "dsa.sliding_window",
+    "srs_concept_tag": "dsa.sliding_window",
+    "domain": "java",
+    "language": "java",
+    "description": "A decreasing deque of candidate indices supports a rolling maximum.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use a monotonic deque for window maxima",
+      "Trace deque indices for [4,4,1,3] with k=2."
+    ],
+    "concept_explanation": {
+      "title": "Use a monotonic deque for window maxima",
+      "text": "A decreasing deque of candidate indices supports a rolling maximum. Expire indices outside the window, remove weaker tail candidates, then read the maximum at the front. Each index enters and leaves at most once."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> max(int[] a,int k){Deque<Integer> q=new ArrayDeque<>();List<Integer> r=new ArrayList<>();if(k<=0||k>a.length)return r;for(int i=0;i<a.length;i++){while(!q.isEmpty()&&q.peekFirst()<=i-k)q.pollFirst();while(!q.isEmpty()&&a[q.peekLast()]<=a[i])q.pollLast();q.offerLast(i);if(i>=k-1)r.add(a[q.peekFirst()]);}return r;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(max(new int[]{2,1,4,3},2));\n}\n}\n",
+      "expected_stdout": "[2, 4, 4]\n",
+      "explanation": "A decreasing deque of candidate indices supports a rolling maximum. Expire indices outside the window, remove weaker tail candidates, then read the maximum at the front. Each index enters and leaves at most once.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> max(int[] a,int k){Deque<Integer> q=new ArrayDeque<>();List<Integer> r=new ArrayList<>();if(k<=0||k>a.length)return r;for(int i=0;i<a.length;i++){while(!q.isEmpty()&&q.peekFirst()<=i-k)q.pollFirst();while(!q.isEmpty()&&a[q.peekLast()]<=a[i])q.pollLast();q.offerLast(i);if(i>=k-1)r.add(a[q.peekFirst()]);}return r;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(max(new int[]{2,1,4,3},2));\n}\n}\n",
+          "illustrative_output": "[2, 4, 4]\n",
+          "reasoning": "A decreasing deque of candidate indices supports a rolling maximum. Expire indices outside the window, remove weaker tail candidates, then read the maximum at the front. Each index enters and leaves at most once. Case A prints \"[2, 4, 4]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> max(int[] a,int k){Deque<Integer> q=new ArrayDeque<>();List<Integer> r=new ArrayList<>();if(k<=0||k>a.length)return r;for(int i=0;i<a.length;i++){while(!q.isEmpty()&&q.peekFirst()<=i-k)q.pollFirst();while(!q.isEmpty()&&a[q.peekLast()]<=a[i])q.pollLast();q.offerLast(i);if(i>=k-1)r.add(a[q.peekFirst()]);}return r;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(max(new int[]{2,2,1},2));\n}\n}\n",
+          "illustrative_output": "[2, 2]\n",
+          "reasoning": "A decreasing deque of candidate indices supports a rolling maximum. Expire indices outside the window, remove weaker tail candidates, then read the maximum at the front. Each index enters and leaves at most once. Case B prints \"[2, 2]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.14.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[2, 4, 4]",
+          "[2, 2]",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A value alone may belong to multiple positions.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "A decreasing deque of candidate indices supports a rolling maximum. Expire indices outside the window, remove weaker tail candidates, then read the maximum at the front. Each index enters and leaves at most once."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.14.v2.check",
+        "question": "Why store indices rather than only values?",
+        "options": [
+          "To avoid all comparisons",
+          "To sort the whole array",
+          "To detect expiration by position",
+          "To make duplicates impossible"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A value alone may belong to multiple positions.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "A decreasing deque of candidate indices supports a rolling maximum. Expire indices outside the window, remove weaker tail candidates, then read the maximum at the front. Each index enters and leaves at most once."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace deque indices for [4,4,1,3] with k=2."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.15.v2",
+    "lesson_id": "kinetic.java.transfer.15.v2",
+    "planning_id": "expand.java.transfer.15",
+    "title": "Use ArrayDeque for breadth-first traversal",
+    "version": "1.0.0",
+    "skill_id": "dsa.bfs",
+    "srs_concept_tag": "dsa.bfs",
+    "domain": "java",
+    "language": "java",
+    "description": "A FIFO ArrayDeque holds vertices waiting to be explored.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use ArrayDeque for breadth-first traversal",
+      "Trace BFS on a diamond graph with two paths to the same vertex."
+    ],
+    "concept_explanation": {
+      "title": "Use ArrayDeque for breadth-first traversal",
+      "text": "A FIFO ArrayDeque holds vertices waiting to be explored. Mark vertices visited at enqueue time so converging edges do not enqueue the same vertex repeatedly."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> bfs(List<List<Integer>> g,int s){boolean[] seen=new boolean[g.size()];Deque<Integer> q=new ArrayDeque<>();List<Integer> r=new ArrayList<>();seen[s]=true;q.add(s);while(!q.isEmpty()){int u=q.remove();r.add(u);for(int v:g.get(u))if(!seen[v]){seen[v]=true;q.add(v);}}return r;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(bfs(List.of(List.of(1,2),List.of(2),List.of()),0));\n}\n}\n",
+      "expected_stdout": "[0, 1, 2]\n",
+      "explanation": "A FIFO ArrayDeque holds vertices waiting to be explored. Mark vertices visited at enqueue time so converging edges do not enqueue the same vertex repeatedly.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> bfs(List<List<Integer>> g,int s){boolean[] seen=new boolean[g.size()];Deque<Integer> q=new ArrayDeque<>();List<Integer> r=new ArrayList<>();seen[s]=true;q.add(s);while(!q.isEmpty()){int u=q.remove();r.add(u);for(int v:g.get(u))if(!seen[v]){seen[v]=true;q.add(v);}}return r;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(bfs(List.of(List.of(1,2),List.of(2),List.of()),0));\n}\n}\n",
+          "illustrative_output": "[0, 1, 2]\n",
+          "reasoning": "A FIFO ArrayDeque holds vertices waiting to be explored. Mark vertices visited at enqueue time so converging edges do not enqueue the same vertex repeatedly. Case A prints \"[0, 1, 2]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic List<Integer> bfs(List<List<Integer>> g,int s){boolean[] seen=new boolean[g.size()];Deque<Integer> q=new ArrayDeque<>();List<Integer> r=new ArrayList<>();seen[s]=true;q.add(s);while(!q.isEmpty()){int u=q.remove();r.add(u);for(int v:g.get(u))if(!seen[v]){seen[v]=true;q.add(v);}}return r;}\npublic static void main(String[] args) throws Exception {\nSystem.out.println(bfs(List.of(List.of(1),List.of(0),List.of()),2));\n}\n}\n",
+          "illustrative_output": "[2]\n",
+          "reasoning": "A FIFO ArrayDeque holds vertices waiting to be explored. Mark vertices visited at enqueue time so converging edges do not enqueue the same vertex repeatedly. Case B prints \"[2]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.15.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[0, 1, 2]",
+          "Compilation fails",
+          "[2]",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Prevent duplicate queued work.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "A FIFO ArrayDeque holds vertices waiting to be explored. Mark vertices visited at enqueue time so converging edges do not enqueue the same vertex repeatedly."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.15.v2.check",
+        "question": "When should a vertex be marked visited in this BFS?",
+        "options": [
+          "Only after all vertices finish",
+          "After each outgoing edge regardless of state",
+          "Never",
+          "When enqueued"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Prevent duplicate queued work.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "A FIFO ArrayDeque holds vertices waiting to be explored. Mark vertices visited at enqueue time so converging edges do not enqueue the same vertex repeatedly."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace BFS on a diamond graph with two paths to the same vertex."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.16.v2",
+    "lesson_id": "kinetic.java.transfer.16.v2",
+    "planning_id": "expand.java.transfer.16",
+    "title": "Design a consistent equals and hashCode implementation",
+    "version": "1.0.0",
+    "skill_id": "java.classes_objects_java",
+    "srs_concept_tag": "java.classes_objects_java",
+    "domain": "java",
+    "language": "java",
+    "description": "equals and hashCode must agree: equal objects must have equal hashes.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Design a consistent equals and hashCode implementation",
+      "Implement a key based on immutable row and column fields."
+    ],
+    "concept_explanation": {
+      "title": "Design a consistent equals and hashCode implementation",
+      "text": "equals and hashCode must agree: equal objects must have equal hashes. Unequal objects may collide. A value type should compare the same stable fields in both methods."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic final class Key{final int n;Key(int n){this.n=n;}public boolean equals(Object o){return o instanceof Key k && n==k.n;}public int hashCode(){return Integer.hashCode(n);}}\npublic static void main(String[] args) throws Exception {\nKey a=new Key(4),b=new Key(4);System.out.println(a.equals(b)+\":\"+(a.hashCode()==b.hashCode()));\n}\n}\n",
+      "expected_stdout": "true:true\n",
+      "explanation": "equals and hashCode must agree: equal objects must have equal hashes. Unequal objects may collide. A value type should compare the same stable fields in both methods.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic final class Key{final int n;Key(int n){this.n=n;}public boolean equals(Object o){return o instanceof Key k && n==k.n;}public int hashCode(){return Integer.hashCode(n);}}\npublic static void main(String[] args) throws Exception {\nKey a=new Key(4),b=new Key(4);System.out.println(a.equals(b)+\":\"+(a.hashCode()==b.hashCode()));\n}\n}\n",
+          "illustrative_output": "true:true\n",
+          "reasoning": "equals and hashCode must agree: equal objects must have equal hashes. Unequal objects may collide. A value type should compare the same stable fields in both methods. Case A prints \"true:true\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic final class Key{final int n;Key(int n){this.n=n;}public boolean equals(Object o){return o instanceof Key k && n==k.n;}public int hashCode(){return Integer.hashCode(n);}}\npublic static void main(String[] args) throws Exception {\nSet<Key>s=new HashSet<>();s.add(new Key(4));s.add(new Key(4));System.out.println(s.size());\n}\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "equals and hashCode must agree: equal objects must have equal hashes. Unequal objects may collide. A value type should compare the same stable fields in both methods. Case B prints \"1\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.16.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "true:true",
+          "Compilation fails",
+          "No output",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Hash collections first narrow candidates by hash.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "equals and hashCode must agree: equal objects must have equal hashes. Unequal objects may collide. A value type should compare the same stable fields in both methods."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.16.v2.check",
+        "question": "Which implication is required?",
+        "options": [
+          "a.equals(b) implies equal hash codes",
+          "Equal hashes imply equals",
+          "Different references imply different hashes",
+          "Equal values must be identical references"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Hash collections first narrow candidates by hash.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "equals and hashCode must agree: equal objects must have equal hashes. Unequal objects may collide. A value type should compare the same stable fields in both methods."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a key based on immutable row and column fields."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.17.v2",
+    "lesson_id": "kinetic.java.transfer.17.v2",
+    "planning_id": "expand.java.transfer.17",
+    "title": "Use immutable keys in hash collections",
+    "version": "1.0.0",
+    "skill_id": "java.collections_framework",
+    "srs_concept_tag": "java.collections_framework",
+    "domain": "java",
+    "language": "java",
+    "description": "Hash collection keys should keep equality-relevant fields stable while stored.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use immutable keys in hash collections",
+      "Represent a visited grid position as an immutable key."
+    ],
+    "concept_explanation": {
+      "title": "Use immutable keys in hash collections",
+      "text": "Hash collection keys should keep equality-relevant fields stable while stored. A record containing immutable components makes a useful value key; a record containing mutable components is not automatically safe."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nrecord Cell(int row,int col){}\npublic static void main(String[] args) throws Exception {\nMap<Cell,String>m=new HashMap<>();m.put(new Cell(1,2),\"x\");System.out.println(m.get(new Cell(1,2)));\n}\n}\n",
+      "expected_stdout": "x\n",
+      "explanation": "Hash collection keys should keep equality-relevant fields stable while stored. A record containing immutable components makes a useful value key; a record containing mutable components is not automatically safe.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nrecord Cell(int row,int col){}\npublic static void main(String[] args) throws Exception {\nMap<Cell,String>m=new HashMap<>();m.put(new Cell(1,2),\"x\");System.out.println(m.get(new Cell(1,2)));\n}\n}\n",
+          "illustrative_output": "x\n",
+          "reasoning": "Hash collection keys should keep equality-relevant fields stable while stored. A record containing immutable components makes a useful value key; a record containing mutable components is not automatically safe. Case A prints \"x\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nrecord Cell(int row,int col){}\npublic static void main(String[] args) throws Exception {\nMap<Cell,String>m=new HashMap<>();m.put(new Cell(1,2),\"x\");System.out.println(m.containsKey(new Cell(2,1)));\n}\n}\n",
+          "illustrative_output": "false\n",
+          "reasoning": "Hash collection keys should keep equality-relevant fields stable while stored. A record containing immutable components makes a useful value key; a record containing mutable components is not automatically safe. Case B prints \"false\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.17.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "false",
+          "x",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The collection assumes stable key behavior.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Hash collection keys should keep equality-relevant fields stable while stored. A record containing immutable components makes a useful value key; a record containing mutable components is not automatically safe."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.17.v2.check",
+        "question": "Why is changing equality-relevant fields of a stored key unsafe?",
+        "options": [
+          "The map automatically rehashes the key",
+          "Lookup may use a different hash or equality result",
+          "The value becomes final",
+          "The key is always deleted"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The collection assumes stable key behavior.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Hash collection keys should keep equality-relevant fields stable while stored. A record containing immutable components makes a useful value key; a record containing mutable components is not automatically safe."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Represent a visited grid position as an immutable key."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.18.v2",
+    "lesson_id": "kinetic.java.transfer.18.v2",
+    "planning_id": "expand.java.transfer.18",
+    "title": "Handle nulls with Objects.equals",
+    "version": "1.0.0",
+    "skill_id": "java.classes_objects_java",
+    "srs_concept_tag": "java.classes_objects_java",
+    "domain": "java",
+    "language": "java",
+    "description": "Objects.equals(a,b) returns true when both references are null, false when exactly one is null, and otherwise delegates to a.equals(b)..",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Handle nulls with Objects.equals",
+      "Compare optional middle names without NullPointerException."
+    ],
+    "concept_explanation": {
+      "title": "Handle nulls with Objects.equals",
+      "text": "Objects.equals(a,b) returns true when both references are null, false when exactly one is null, and otherwise delegates to a.equals(b)."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Objects.equals(null,null));\n}\n}\n",
+      "expected_stdout": "true\n",
+      "explanation": "Objects.equals(a,b) returns true when both references are null, false when exactly one is null, and otherwise delegates to a.equals(b).",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Objects.equals(null,null));\n}\n}\n",
+          "illustrative_output": "true\n",
+          "reasoning": "Objects.equals(a,b) returns true when both references are null, false when exactly one is null, and otherwise delegates to a.equals(b). Case A prints \"true\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Objects.equals(null,\"x\"));\n}\n}\n",
+          "illustrative_output": "false\n",
+          "reasoning": "Objects.equals(a,b) returns true when both references are null, false when exactly one is null, and otherwise delegates to a.equals(b). Case B prints \"false\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.18.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "true",
+          "false",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The helper handles null before invoking a method.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Objects.equals(a,b) returns true when both references are null, false when exactly one is null, and otherwise delegates to a.equals(b)."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.18.v2.check",
+        "question": "Which comparison handles two nullable references safely?",
+        "options": [
+          "a.equals(b) without a guard",
+          "a.hashCode()==b.hashCode()",
+          "Objects.equals(a,b)",
+          "a.toString().equals(b.toString())"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The helper handles null before invoking a method.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Objects.equals(a,b) returns true when both references are null, false when exactly one is null, and otherwise delegates to a.equals(b)."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare optional middle names without NullPointerException."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.19.v2",
+    "lesson_id": "kinetic.java.transfer.19.v2",
+    "planning_id": "expand.java.transfer.19",
+    "title": "Use an access-order LinkedHashMap cache",
+    "version": "1.0.0",
+    "skill_id": "java.collections_framework",
+    "srs_concept_tag": "java.collections_framework",
+    "domain": "java",
+    "language": "java",
+    "description": "Access-order LinkedHashMap moves accessed entries toward the most-recent end.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use an access-order LinkedHashMap cache",
+      "Trace a capacity-two cache with reads and writes."
+    ],
+    "concept_explanation": {
+      "title": "Use an access-order LinkedHashMap cache",
+      "text": "Access-order LinkedHashMap moves accessed entries toward the most-recent end. Override removeEldestEntry to bound capacity. This map is not automatically thread-safe."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Cache extends LinkedHashMap<Integer,String>{Cache(){super(4,.75f,true);}protected boolean removeEldestEntry(Map.Entry<Integer,String> e){return size()>2;}}\npublic static void main(String[] args) throws Exception {\nCache c=new Cache();c.put(1,\"a\");c.put(2,\"b\");c.get(1);c.put(3,\"c\");System.out.println(c.keySet());\n}\n}\n",
+      "expected_stdout": "[1, 3]\n",
+      "explanation": "Access-order LinkedHashMap moves accessed entries toward the most-recent end. Override removeEldestEntry to bound capacity. This map is not automatically thread-safe.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Cache extends LinkedHashMap<Integer,String>{Cache(){super(4,.75f,true);}protected boolean removeEldestEntry(Map.Entry<Integer,String> e){return size()>2;}}\npublic static void main(String[] args) throws Exception {\nCache c=new Cache();c.put(1,\"a\");c.put(2,\"b\");c.get(1);c.put(3,\"c\");System.out.println(c.keySet());\n}\n}\n",
+          "illustrative_output": "[1, 3]\n",
+          "reasoning": "Access-order LinkedHashMap moves accessed entries toward the most-recent end. Override removeEldestEntry to bound capacity. This map is not automatically thread-safe. Case A prints \"[1, 3]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Cache extends LinkedHashMap<Integer,String>{Cache(){super(4,.75f,true);}protected boolean removeEldestEntry(Map.Entry<Integer,String> e){return size()>2;}}\npublic static void main(String[] args) throws Exception {\nCache c=new Cache();c.put(1,\"a\");c.put(2,\"b\");c.put(3,\"c\");System.out.println(c.keySet());\n}\n}\n",
+          "illustrative_output": "[2, 3]\n",
+          "reasoning": "Access-order LinkedHashMap moves accessed entries toward the most-recent end. Override removeEldestEntry to bound capacity. This map is not automatically thread-safe. Case B prints \"[2, 3]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.19.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[1, 3]",
+          "Compilation fails",
+          "[2, 3]",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The oldest access sits at the first end.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Access-order LinkedHashMap moves accessed entries toward the most-recent end. Override removeEldestEntry to bound capacity. This map is not automatically thread-safe."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.19.v2.check",
+        "question": "Which entry is evicted in an access-order LRU cache?",
+        "options": [
+          "Highest numeric key",
+          "Most recently accessed",
+          "Random key",
+          "Least recently accessed"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The oldest access sits at the first end.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Access-order LinkedHashMap moves accessed entries toward the most-recent end. Override removeEldestEntry to bound capacity. This map is not automatically thread-safe."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a capacity-two cache with reads and writes."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.20.v2",
+    "lesson_id": "kinetic.java.transfer.20.v2",
+    "planning_id": "expand.java.transfer.20",
+    "title": "Use navigable map range views",
+    "version": "1.0.0",
+    "skill_id": "java.collections_framework",
+    "srs_concept_tag": "java.collections_framework",
+    "domain": "java",
+    "language": "java",
+    "description": "NavigableMap.subMap exposes a range view with explicit inclusive/exclusive flags.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use navigable map range views",
+      "Query bookings starting in a half-open time range."
+    ],
+    "concept_explanation": {
+      "title": "Use navigable map range views",
+      "text": "NavigableMap.subMap exposes a range view with explicit inclusive/exclusive flags. It is backed by the original map, so legal updates through the view affect the original."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nTreeMap<Integer,String>m=new TreeMap<>();m.put(1,\"a\");m.put(3,\"b\");m.put(5,\"c\");System.out.println(m.subMap(1,true,5,false).keySet());\n}\n}\n",
+      "expected_stdout": "[1, 3]\n",
+      "explanation": "NavigableMap.subMap exposes a range view with explicit inclusive/exclusive flags. It is backed by the original map, so legal updates through the view affect the original.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nTreeMap<Integer,String>m=new TreeMap<>();m.put(1,\"a\");m.put(3,\"b\");m.put(5,\"c\");System.out.println(m.subMap(1,true,5,false).keySet());\n}\n}\n",
+          "illustrative_output": "[1, 3]\n",
+          "reasoning": "NavigableMap.subMap exposes a range view with explicit inclusive/exclusive flags. It is backed by the original map, so legal updates through the view affect the original. Case A prints \"[1, 3]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nTreeMap<Integer,String>m=new TreeMap<>();m.put(1,\"a\");m.put(3,\"b\");m.subMap(1,true,3,true).put(3,\"z\");System.out.println(m.get(3));\n}\n}\n",
+          "illustrative_output": "z\n",
+          "reasoning": "NavigableMap.subMap exposes a range view with explicit inclusive/exclusive flags. It is backed by the original map, so legal updates through the view affect the original. Case B prints \"z\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.20.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[1, 3]",
+          "Compilation fails",
+          "No output",
+          "z"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Include the left endpoint and exclude the right.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "NavigableMap.subMap exposes a range view with explicit inclusive/exclusive flags. It is backed by the original map, so legal updates through the view affect the original."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.20.v2.check",
+        "question": "Which flags represent [lo,hi)?",
+        "options": [
+          "true,false",
+          "false,true",
+          "false,false",
+          "true,true"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Include the left endpoint and exclude the right.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "NavigableMap.subMap exposes a range view with explicit inclusive/exclusive flags. It is backed by the original map, so legal updates through the view affect the original."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Query bookings starting in a half-open time range."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.21.v2",
+    "lesson_id": "kinetic.java.transfer.21.v2",
+    "planning_id": "expand.java.transfer.21",
+    "title": "Flatten nested collections with flatMap",
+    "version": "1.0.0",
+    "skill_id": "java.streams_lambda",
+    "srs_concept_tag": "java.streams_lambda",
+    "domain": "java",
+    "language": "java",
+    "description": "flatMap maps each source element to a stream and concatenates those streams.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Flatten nested collections with flatMap",
+      "Flatten groups of student names before filtering."
+    ],
+    "concept_explanation": {
+      "title": "Flatten nested collections with flatMap",
+      "text": "flatMap maps each source element to a stream and concatenates those streams. map instead preserves one result per element, possibly nested."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(List.of(List.of(1,2),List.of(3)).stream().flatMap(List::stream).toList());\n}\n}\n",
+      "expected_stdout": "[1, 2, 3]\n",
+      "explanation": "flatMap maps each source element to a stream and concatenates those streams. map instead preserves one result per element, possibly nested.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(List.of(List.of(1,2),List.of(3)).stream().flatMap(List::stream).toList());\n}\n}\n",
+          "illustrative_output": "[1, 2, 3]\n",
+          "reasoning": "flatMap maps each source element to a stream and concatenates those streams. map instead preserves one result per element, possibly nested. Case A prints \"[1, 2, 3]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(List.of(List.of(1,2),List.of(3)).stream().map(List::size).toList());\n}\n}\n",
+          "illustrative_output": "[2, 1]\n",
+          "reasoning": "flatMap maps each source element to a stream and concatenates those streams. map instead preserves one result per element, possibly nested. Case B prints \"[2, 1]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.21.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[2, 1]",
+          "[1, 2, 3]",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "One input list can produce many elements.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "flatMap maps each source element to a stream and concatenates those streams. map instead preserves one result per element, possibly nested."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.21.v2.check",
+        "question": "Which operation flattens a stream of lists into a stream of elements?",
+        "options": [
+          "map(List::size)",
+          "flatMap(List::stream)",
+          "distinct()",
+          "count()"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "One input list can produce many elements.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "flatMap maps each source element to a stream and concatenates those streams. map instead preserves one result per element, possibly nested."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Flatten groups of student names before filtering."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.22.v2",
+    "lesson_id": "kinetic.java.transfer.22.v2",
+    "planning_id": "expand.java.transfer.22",
+    "title": "Reduce stream elements with an identity",
+    "version": "1.0.0",
+    "skill_id": "java.streams_lambda",
+    "srs_concept_tag": "java.streams_lambda",
+    "domain": "java",
+    "language": "java",
+    "description": "reduce combines elements with an associative operator and a neutral identity.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reduce stream elements with an identity",
+      "Compute the product of a nonempty or empty list with a documented identity."
+    ],
+    "concept_explanation": {
+      "title": "Reduce stream elements with an identity",
+      "text": "reduce combines elements with an associative operator and a neutral identity. For addition use 0; for multiplication use 1. A wrong identity can distort even an empty input."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(List.of(2,3,4).stream().reduce(0,Integer::sum));\n}\n}\n",
+      "expected_stdout": "9\n",
+      "explanation": "reduce combines elements with an associative operator and a neutral identity. For addition use 0; for multiplication use 1. A wrong identity can distort even an empty input.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(List.of(2,3,4).stream().reduce(0,Integer::sum));\n}\n}\n",
+          "illustrative_output": "9\n",
+          "reasoning": "reduce combines elements with an associative operator and a neutral identity. For addition use 0; for multiplication use 1. A wrong identity can distort even an empty input. Case A prints \"9\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(List.<Integer>of().stream().reduce(1,(a,b)->a*b));\n}\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "reduce combines elements with an associative operator and a neutral identity. For addition use 0; for multiplication use 1. A wrong identity can distort even an empty input. Case B prints \"1\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.22.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "9",
+          "1",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Combining the identity with any value must preserve that value.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "reduce combines elements with an associative operator and a neutral identity. For addition use 0; for multiplication use 1. A wrong identity can distort even an empty input."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.22.v2.check",
+        "question": "What is the neutral identity for multiplication?",
+        "options": [
+          "0",
+          "-1",
+          "1",
+          "2"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Combining the identity with any value must preserve that value.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "reduce combines elements with an associative operator and a neutral identity. For addition use 0; for multiplication use 1. A wrong identity can distort even an empty input."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compute the product of a nonempty or empty list with a documented identity."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.23.v2",
+    "lesson_id": "kinetic.java.transfer.23.v2",
+    "planning_id": "expand.java.transfer.23",
+    "title": "Distinguish map and flatMap on Optional",
+    "version": "1.0.0",
+    "skill_id": "java.streams_lambda",
+    "srs_concept_tag": "java.streams_lambda",
+    "domain": "java",
+    "language": "java",
+    "description": "Optional.map wraps a non-null transformed value into Optional.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish map and flatMap on Optional",
+      "Chain a user lookup and optional email lookup."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish map and flatMap on Optional",
+      "text": "Optional.map wraps a non-null transformed value into Optional. flatMap accepts a function already returning Optional and avoids nested Optional containers."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Optional.of(\"7\").map(Integer::parseInt).orElse(0));\n}\n}\n",
+      "expected_stdout": "7\n",
+      "explanation": "Optional.map wraps a non-null transformed value into Optional. flatMap accepts a function already returning Optional and avoids nested Optional containers.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Optional.of(\"7\").map(Integer::parseInt).orElse(0));\n}\n}\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Optional.map wraps a non-null transformed value into Optional. flatMap accepts a function already returning Optional and avoids nested Optional containers. Case A prints \"7\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nSystem.out.println(Optional.of(\"7\").flatMap(s->Optional.of(Integer.parseInt(s))).orElse(0));\n}\n}\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Optional.map wraps a non-null transformed value into Optional. flatMap accepts a function already returning Optional and avoids nested Optional containers. Case B prints \"7\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.23.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "Compilation fails",
+          "No output",
+          "7",
+          "null"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Avoid wrapping an existing Optional inside another.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Optional.map wraps a non-null transformed value into Optional. flatMap accepts a function already returning Optional and avoids nested Optional containers."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.23.v2.check",
+        "question": "Which operation chains a lookup that returns Optional<T>?",
+        "options": [
+          "map always",
+          "get without checking",
+          "orElse only",
+          "flatMap"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Avoid wrapping an existing Optional inside another.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Optional.map wraps a non-null transformed value into Optional. flatMap accepts a function already returning Optional and avoids nested Optional containers."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Chain a user lookup and optional email lookup."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.24.v2",
+    "lesson_id": "kinetic.java.transfer.24.v2",
+    "planning_id": "expand.java.transfer.24",
+    "title": "Read a UTF-8 file line by line",
+    "version": "1.0.0",
+    "skill_id": "coding.files",
+    "srs_concept_tag": "coding.files",
+    "domain": "java",
+    "language": "java",
+    "description": "Files.newBufferedReader with UTF-8 reads text line by line without loading an entire file.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read a UTF-8 file line by line",
+      "Count nonblank UTF-8 file lines without reading the whole file."
+    ],
+    "concept_explanation": {
+      "title": "Read a UTF-8 file line by line",
+      "text": "Files.newBufferedReader with UTF-8 reads text line by line without loading an entire file. A try-with-resources block closes the reader on exit."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nPath p=Files.createTempFile(\"bc\",\".txt\");try{Files.writeString(p,\"a\\nb\\n\");try(BufferedReader r=Files.newBufferedReader(p,java.nio.charset.StandardCharsets.UTF_8)){System.out.println(r.readLine()+r.readLine());}}finally{Files.deleteIfExists(p);}\n}\n}\n",
+      "expected_stdout": "ab\n",
+      "explanation": "Files.newBufferedReader with UTF-8 reads text line by line without loading an entire file. A try-with-resources block closes the reader on exit.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nPath p=Files.createTempFile(\"bc\",\".txt\");try{Files.writeString(p,\"a\\nb\\n\");try(BufferedReader r=Files.newBufferedReader(p,java.nio.charset.StandardCharsets.UTF_8)){System.out.println(r.readLine()+r.readLine());}}finally{Files.deleteIfExists(p);}\n}\n}\n",
+          "illustrative_output": "ab\n",
+          "reasoning": "Files.newBufferedReader with UTF-8 reads text line by line without loading an entire file. A try-with-resources block closes the reader on exit. Case A prints \"ab\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nPath p=Files.createTempFile(\"bc\",\".txt\");try(BufferedReader r=Files.newBufferedReader(p)){System.out.println(r.readLine()==null);}finally{Files.deleteIfExists(p);}\n}\n}\n",
+          "illustrative_output": "true\n",
+          "reasoning": "Files.newBufferedReader with UTF-8 reads text line by line without loading an entire file. A try-with-resources block closes the reader on exit. Case B prints \"true\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.24.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "ab",
+          "Compilation fails",
+          "No output",
+          "true"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check the EOF sentinel before using the line.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Files.newBufferedReader with UTF-8 reads text line by line without loading an entire file. A try-with-resources block closes the reader on exit."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.24.v2.check",
+        "question": "Which method returns null when no line remains?",
+        "options": [
+          "readLine()",
+          "ready()",
+          "close()",
+          "toString()"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check the EOF sentinel before using the line.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Files.newBufferedReader with UTF-8 reads text line by line without loading an entire file. A try-with-resources block closes the reader on exit."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count nonblank UTF-8 file lines without reading the whole file."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.25.v2",
+    "lesson_id": "kinetic.java.transfer.25.v2",
+    "planning_id": "expand.java.transfer.25",
+    "title": "Append records with explicit file options",
+    "version": "1.0.0",
+    "skill_id": "coding.files",
+    "srs_concept_tag": "coding.files",
+    "domain": "java",
+    "language": "java",
+    "description": "Files.writeString normally truncates an existing file.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Append records with explicit file options",
+      "Append two complete log records to a temporary path."
+    ],
+    "concept_explanation": {
+      "title": "Append records with explicit file options",
+      "text": "Files.writeString normally truncates an existing file. Use CREATE and APPEND options for append-only text writes. Concurrent writes require a separate coordination contract."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nPath p=Files.createTempFile(\"bc\",\".txt\");try{Files.writeString(p,\"A\");Files.writeString(p,\"B\",StandardOpenOption.APPEND);System.out.println(Files.readString(p));}finally{Files.deleteIfExists(p);}\n}\n}\n",
+      "expected_stdout": "AB\n",
+      "explanation": "Files.writeString normally truncates an existing file. Use CREATE and APPEND options for append-only text writes. Concurrent writes require a separate coordination contract.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nPath p=Files.createTempFile(\"bc\",\".txt\");try{Files.writeString(p,\"A\");Files.writeString(p,\"B\",StandardOpenOption.APPEND);System.out.println(Files.readString(p));}finally{Files.deleteIfExists(p);}\n}\n}\n",
+          "illustrative_output": "AB\n",
+          "reasoning": "Files.writeString normally truncates an existing file. Use CREATE and APPEND options for append-only text writes. Concurrent writes require a separate coordination contract. Case A prints \"AB\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nPath p=Files.createTempFile(\"bc\",\".txt\");try{Files.writeString(p,\"A\");Files.writeString(p,\"B\");System.out.println(Files.readString(p));}finally{Files.deleteIfExists(p);}\n}\n}\n",
+          "illustrative_output": "B\n",
+          "reasoning": "Files.writeString normally truncates an existing file. Use CREATE and APPEND options for append-only text writes. Concurrent writes require a separate coordination contract. Case B prints \"B\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.25.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "B",
+          "AB",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Avoid truncation when retaining records.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Files.writeString normally truncates an existing file. Use CREATE and APPEND options for append-only text writes. Concurrent writes require a separate coordination contract."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.25.v2.check",
+        "question": "Which options append and create when absent?",
+        "options": [
+          "TRUNCATE_EXISTING only",
+          "CREATE, APPEND",
+          "READ",
+          "CREATE_NEW only"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Avoid truncation when retaining records.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Files.writeString normally truncates an existing file. Use CREATE and APPEND options for append-only text writes. Concurrent writes require a separate coordination contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Append two complete log records to a temporary path."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.26.v2",
+    "lesson_id": "kinetic.java.transfer.26.v2",
+    "planning_id": "expand.java.transfer.26",
+    "title": "Handle suppressed exceptions on resource close",
+    "version": "1.0.0",
+    "skill_id": "java.exception_handling_java",
+    "srs_concept_tag": "java.exception_handling_java",
+    "domain": "java",
+    "language": "java",
+    "description": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Handle suppressed exceptions on resource close",
+      "Trace two failing resource closures when the try body also fails."
+    ],
+    "concept_explanation": {
+      "title": "Handle suppressed exceptions on resource close",
+      "text": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed. getSuppressed exposes the additional failures."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class R implements AutoCloseable{public void close()throws IOException{throw new IOException(\"close\");}}\npublic static void main(String[] args) throws Exception {\ntry(R r=new R()){throw new IOException(\"body\");}catch(IOException e){System.out.println(e.getMessage()+\":\"+e.getSuppressed()[0].getMessage());}\n}\n}\n",
+      "expected_stdout": "body:close\n",
+      "explanation": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed. getSuppressed exposes the additional failures.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class R implements AutoCloseable{public void close()throws IOException{throw new IOException(\"close\");}}\npublic static void main(String[] args) throws Exception {\ntry(R r=new R()){throw new IOException(\"body\");}catch(IOException e){System.out.println(e.getMessage()+\":\"+e.getSuppressed()[0].getMessage());}\n}\n}\n",
+          "illustrative_output": "body:close\n",
+          "reasoning": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed. getSuppressed exposes the additional failures. Case A prints \"body:close\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class R implements AutoCloseable{public void close()throws IOException{throw new IOException(\"close\");}}\npublic static void main(String[] args) throws Exception {\ntry(R r=new R()){}catch(IOException e){System.out.println(e.getMessage()+\":\"+e.getSuppressed().length);}\n}\n}\n",
+          "illustrative_output": "close:0\n",
+          "reasoning": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed. getSuppressed exposes the additional failures. Case B prints \"close:0\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.26.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "body:close",
+          "close:0",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The first exception is preserved.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed. getSuppressed exposes the additional failures."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.26.v2.check",
+        "question": "Where do secondary close failures appear?",
+        "options": [
+          "getCause() always",
+          "getStackTrace()[0]",
+          "getSuppressed()",
+          "System.out automatically"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The first exception is preserved.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "If a try body throws and a resource close also throws, the body exception remains primary and the close exception is suppressed. getSuppressed exposes the additional failures."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace two failing resource closures when the try body also fails."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.27.v2",
+    "lesson_id": "kinetic.java.transfer.27.v2",
+    "planning_id": "expand.java.transfer.27",
+    "title": "Create a custom checked exception",
+    "version": "1.0.0",
+    "skill_id": "java.exception_handling_java",
+    "srs_concept_tag": "java.exception_handling_java",
+    "domain": "java",
+    "language": "java",
+    "description": "A custom checked exception extends Exception rather than RuntimeException.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Create a custom checked exception",
+      "Implement a checked exception for an invalid booking date."
+    ],
+    "concept_explanation": {
+      "title": "Create a custom checked exception",
+      "text": "A custom checked exception extends Exception rather than RuntimeException. Declare or catch it when it may escape; choose meaningful domain names and messages."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Invalid extends Exception{Invalid(){super(\"invalid\");}} static int positive(int n)throws Invalid{if(n<=0)throw new Invalid();return n;}\npublic static void main(String[] args) throws Exception {\ntry{System.out.println(positive(3));}catch(Invalid e){System.out.println(e.getMessage());}\n}\n}\n",
+      "expected_stdout": "3\n",
+      "explanation": "A custom checked exception extends Exception rather than RuntimeException. Declare or catch it when it may escape; choose meaningful domain names and messages.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Invalid extends Exception{Invalid(){super(\"invalid\");}} static int positive(int n)throws Invalid{if(n<=0)throw new Invalid();return n;}\npublic static void main(String[] args) throws Exception {\ntry{System.out.println(positive(3));}catch(Invalid e){System.out.println(e.getMessage());}\n}\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "A custom checked exception extends Exception rather than RuntimeException. Declare or catch it when it may escape; choose meaningful domain names and messages. Case A prints \"3\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic class Invalid extends Exception{Invalid(){super(\"invalid\");}} static int positive(int n)throws Invalid{if(n<=0)throw new Invalid();return n;}\npublic static void main(String[] args) throws Exception {\ntry{System.out.println(positive(0));}catch(Invalid e){System.out.println(e.getMessage());}\n}\n}\n",
+          "illustrative_output": "invalid\n",
+          "reasoning": "A custom checked exception extends Exception rather than RuntimeException. Declare or catch it when it may escape; choose meaningful domain names and messages. Case B prints \"invalid\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.27.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "3",
+          "Compilation fails",
+          "invalid",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Checked exceptions are subject to compiler handling rules.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "A custom checked exception extends Exception rather than RuntimeException. Declare or catch it when it may escape; choose meaningful domain names and messages."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.27.v2.check",
+        "question": "Which superclass makes this custom exception checked?",
+        "options": [
+          "RuntimeException",
+          "Error",
+          "Object",
+          "Exception (not RuntimeException)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Checked exceptions are subject to compiler handling rules.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "A custom checked exception extends Exception rather than RuntimeException. Declare or catch it when it may escape; choose meaningful domain names and messages."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement a checked exception for an invalid booking date."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.28.v2",
+    "lesson_id": "kinetic.java.transfer.28.v2",
+    "planning_id": "expand.java.transfer.28",
+    "title": "Use try-catch exception propagation",
+    "version": "1.0.0",
+    "skill_id": "java.exception_handling_java",
+    "srs_concept_tag": "java.exception_handling_java",
+    "domain": "java",
+    "language": "java",
+    "description": "An uncaught exception propagates through caller frames until an applicable handler is found.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use try-catch exception propagation",
+      "Trace an exception through three methods with cleanup in the middle."
+    ],
+    "concept_explanation": {
+      "title": "Use try-catch exception propagation",
+      "text": "An uncaught exception propagates through caller frames until an applicable handler is found. finally runs during normal unwinding. Catch only exceptions you can handle meaningfully."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic void f(){throw new IllegalArgumentException(\"bad\");} static void g(){try{f();}finally{System.out.print(\"cleanup \");}}\npublic static void main(String[] args) throws Exception {\ntry{g();}catch(IllegalArgumentException e){System.out.println(e.getMessage());}\n}\n}\n",
+      "expected_stdout": "cleanup bad\n",
+      "explanation": "An uncaught exception propagates through caller frames until an applicable handler is found. finally runs during normal unwinding. Catch only exceptions you can handle meaningfully.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic void f(){throw new IllegalArgumentException(\"bad\");} static void g(){try{f();}finally{System.out.print(\"cleanup \");}}\npublic static void main(String[] args) throws Exception {\ntry{g();}catch(IllegalArgumentException e){System.out.println(e.getMessage());}\n}\n}\n",
+          "illustrative_output": "cleanup bad\n",
+          "reasoning": "An uncaught exception propagates through caller frames until an applicable handler is found. finally runs during normal unwinding. Catch only exceptions you can handle meaningfully. Case A prints \"cleanup bad\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic void f(){throw new IllegalArgumentException(\"bad\");} static void g(){try{f();}finally{System.out.print(\"cleanup \");}}\npublic static void main(String[] args) throws Exception {\ntry{f();}catch(RuntimeException e){System.out.println(\"handled\");}\n}\n}\n",
+          "illustrative_output": "handled\n",
+          "reasoning": "An uncaught exception propagates through caller frames until an applicable handler is found. finally runs during normal unwinding. Catch only exceptions you can handle meaningfully. Case B prints \"handled\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.28.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "cleanup bad",
+          "Compilation fails",
+          "No output",
+          "handled"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The handler must match the thrown type or a superclass.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "An uncaught exception propagates through caller frames until an applicable handler is found. finally runs during normal unwinding. Catch only exceptions you can handle meaningfully."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.28.v2.check",
+        "question": "Which catch can handle IllegalArgumentException?",
+        "options": [
+          "catch(RuntimeException e)",
+          "catch(IOException e)",
+          "catch(ArithmeticException e)",
+          "catch(Error e)"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The handler must match the thrown type or a superclass.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "An uncaught exception propagates through caller frames until an applicable handler is found. finally runs during normal unwinding. Catch only exceptions you can handle meaningfully."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace an exception through three methods with cleanup in the middle."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.29.v2",
+    "lesson_id": "kinetic.java.transfer.29.v2",
+    "planning_id": "expand.java.transfer.29",
+    "title": "Create a thread-safe counter with AtomicInteger",
+    "version": "1.0.0",
+    "skill_id": "java.multithreading",
+    "srs_concept_tag": "java.multithreading",
+    "domain": "java",
+    "language": "java",
+    "description": "AtomicInteger.incrementAndGet performs an atomic read-modify-write.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Create a thread-safe counter with AtomicInteger",
+      "Count completed worker tasks using an atomic counter."
+    ],
+    "concept_explanation": {
+      "title": "Create a thread-safe counter with AtomicInteger",
+      "text": "AtomicInteger.incrementAndGet performs an atomic read-modify-write. A plain shared int increment is not atomic. Multiple related invariants may still require a lock."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nvar n=new java.util.concurrent.atomic.AtomicInteger();Thread a=new Thread(()->{for(int i=0;i<100;i++)n.incrementAndGet();});Thread b=new Thread(()->{for(int i=0;i<100;i++)n.incrementAndGet();});a.start();b.start();a.join();b.join();System.out.println(n.get());\n}\n}\n",
+      "expected_stdout": "200\n",
+      "explanation": "AtomicInteger.incrementAndGet performs an atomic read-modify-write. A plain shared int increment is not atomic. Multiple related invariants may still require a lock.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nvar n=new java.util.concurrent.atomic.AtomicInteger();Thread a=new Thread(()->{for(int i=0;i<100;i++)n.incrementAndGet();});Thread b=new Thread(()->{for(int i=0;i<100;i++)n.incrementAndGet();});a.start();b.start();a.join();b.join();System.out.println(n.get());\n}\n}\n",
+          "illustrative_output": "200\n",
+          "reasoning": "AtomicInteger.incrementAndGet performs an atomic read-modify-write. A plain shared int increment is not atomic. Multiple related invariants may still require a lock. Case A prints \"200\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nvar n=new java.util.concurrent.atomic.AtomicInteger(3);System.out.println(n.getAndIncrement()+\":\"+n.get());\n}\n}\n",
+          "illustrative_output": "3:4\n",
+          "reasoning": "AtomicInteger.incrementAndGet performs an atomic read-modify-write. A plain shared int increment is not atomic. Multiple related invariants may still require a lock. Case B prints \"3:4\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.29.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "3:4",
+          "200",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check whether the name says get before or after increment.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "AtomicInteger.incrementAndGet performs an atomic read-modify-write. A plain shared int increment is not atomic. Multiple related invariants may still require a lock."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.29.v2.check",
+        "question": "Which method returns the new incremented value?",
+        "options": [
+          "getAndIncrement()",
+          "incrementAndGet()",
+          "get()",
+          "set(0)"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Check whether the name says get before or after increment.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "AtomicInteger.incrementAndGet performs an atomic read-modify-write. A plain shared int increment is not atomic. Multiple related invariants may still require a lock."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count completed worker tasks using an atomic counter."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.30.v2",
+    "lesson_id": "kinetic.java.transfer.30.v2",
+    "planning_id": "expand.java.transfer.30",
+    "title": "Use volatile visibility without assuming atomic increment",
+    "version": "1.0.0",
+    "skill_id": "java.multithreading",
+    "srs_concept_tag": "java.multithreading",
+    "domain": "java",
+    "language": "java",
+    "description": "A volatile write happens-before subsequent reads of the same variable.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use volatile visibility without assuming atomic increment",
+      "Use a volatile cancellation flag; use an atomic counter for increments."
+    ],
+    "concept_explanation": {
+      "title": "Use volatile visibility without assuming atomic increment",
+      "text": "A volatile write happens-before subsequent reads of the same variable. This supports visibility but does not make compound operations such as count++ atomic."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic volatile boolean ready;\npublic static void main(String[] args) throws Exception {\nThread t=new Thread(()->{while(!ready)Thread.onSpinWait();System.out.println(\"seen\");});t.start();ready=true;t.join();\n}\n}\n",
+      "expected_stdout": "seen\n",
+      "explanation": "A volatile write happens-before subsequent reads of the same variable. This supports visibility but does not make compound operations such as count++ atomic.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic volatile boolean ready;\npublic static void main(String[] args) throws Exception {\nThread t=new Thread(()->{while(!ready)Thread.onSpinWait();System.out.println(\"seen\");});t.start();ready=true;t.join();\n}\n}\n",
+          "illustrative_output": "seen\n",
+          "reasoning": "A volatile write happens-before subsequent reads of the same variable. This supports visibility but does not make compound operations such as count++ atomic. Case A prints \"seen\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic volatile boolean ready;\npublic static void main(String[] args) throws Exception {\nready=true;System.out.println(ready);\n}\n}\n",
+          "illustrative_output": "true\n",
+          "reasoning": "A volatile write happens-before subsequent reads of the same variable. This supports visibility but does not make compound operations such as count++ atomic. Case B prints \"true\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.30.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "seen",
+          "true",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Increment includes reading, computing and writing.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "A volatile write happens-before subsequent reads of the same variable. This supports visibility but does not make compound operations such as count++ atomic."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.30.v2.check",
+        "question": "Does volatile int count make count++ atomic?",
+        "options": [
+          "Yes always",
+          "Only on a multicore CPU",
+          "No",
+          "Only when count starts at zero"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Increment includes reading, computing and writing.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "A volatile write happens-before subsequent reads of the same variable. This supports visibility but does not make compound operations such as count++ atomic."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a volatile cancellation flag; use an atomic counter for increments."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.31.v2",
+    "lesson_id": "kinetic.java.transfer.31.v2",
+    "planning_id": "expand.java.transfer.31",
+    "title": "Coordinate workers with CountDownLatch",
+    "version": "1.0.0",
+    "skill_id": "java.multithreading",
+    "srs_concept_tag": "java.multithreading",
+    "domain": "java",
+    "language": "java",
+    "description": "CountDownLatch blocks await until its count reaches zero.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Coordinate workers with CountDownLatch",
+      "Wait for two initialization workers using a latch of two."
+    ],
+    "concept_explanation": {
+      "title": "Coordinate workers with CountDownLatch",
+      "text": "CountDownLatch blocks await until its count reaches zero. countDown reduces the count, and a latch cannot be reset. It supports deterministic coordination without arbitrary sleep durations."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nCountDownLatch l=new CountDownLatch(1);Thread t=new Thread(()->{System.out.print(\"work \");l.countDown();});t.start();l.await();System.out.println(\"done\");t.join();\n}\n}\n",
+      "expected_stdout": "work done\n",
+      "explanation": "CountDownLatch blocks await until its count reaches zero. countDown reduces the count, and a latch cannot be reset. It supports deterministic coordination without arbitrary sleep durations.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nCountDownLatch l=new CountDownLatch(1);Thread t=new Thread(()->{System.out.print(\"work \");l.countDown();});t.start();l.await();System.out.println(\"done\");t.join();\n}\n}\n",
+          "illustrative_output": "work done\n",
+          "reasoning": "CountDownLatch blocks await until its count reaches zero. countDown reduces the count, and a latch cannot be reset. It supports deterministic coordination without arbitrary sleep durations. Case A prints \"work done\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nCountDownLatch l=new CountDownLatch(2);l.countDown();System.out.println(l.getCount());\n}\n}\n",
+          "illustrative_output": "1\n",
+          "reasoning": "CountDownLatch blocks await until its count reaches zero. countDown reduces the count, and a latch cannot be reset. It supports deterministic coordination without arbitrary sleep durations. Case B prints \"1\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.31.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "work done",
+          "Compilation fails",
+          "1",
+          "No output"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Track the remaining count.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "CountDownLatch blocks await until its count reaches zero. countDown reduces the count, and a latch cannot be reset. It supports deterministic coordination without arbitrary sleep durations."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.31.v2.check",
+        "question": "When does await return normally without a timeout?",
+        "options": [
+          "After one millisecond",
+          "When any thread starts",
+          "After one countDown regardless of initial count",
+          "When count reaches zero"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Track the remaining count.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "CountDownLatch blocks await until its count reaches zero. countDown reduces the count, and a latch cannot be reset. It supports deterministic coordination without arbitrary sleep durations."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Wait for two initialization workers using a latch of two."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.32.v2",
+    "lesson_id": "kinetic.java.transfer.32.v2",
+    "planning_id": "expand.java.transfer.32",
+    "title": "Cancel a Future cooperatively",
+    "version": "1.0.0",
+    "skill_id": "java.multithreading",
+    "srs_concept_tag": "java.multithreading",
+    "domain": "java",
+    "language": "java",
+    "description": "Future.cancel(true) may interrupt a running task; the task must cooperate by handling interruption or checking it.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cancel a Future cooperatively",
+      "Design a worker that exits when interrupted and releases resources."
+    ],
+    "concept_explanation": {
+      "title": "Cancel a Future cooperatively",
+      "text": "Future.cancel(true) may interrupt a running task; the task must cooperate by handling interruption or checking it. get on a cancelled future throws CancellationException. Cancellation is not a forced thread kill."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nFutureTask<Integer> f=new FutureTask<>(()->7);System.out.println(f.cancel(true)+\":\"+f.isCancelled());\n}\n}\n",
+      "expected_stdout": "true:true\n",
+      "explanation": "Future.cancel(true) may interrupt a running task; the task must cooperate by handling interruption or checking it. get on a cancelled future throws CancellationException. Cancellation is not a forced thread kill.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nFutureTask<Integer> f=new FutureTask<>(()->7);System.out.println(f.cancel(true)+\":\"+f.isCancelled());\n}\n}\n",
+          "illustrative_output": "true:true\n",
+          "reasoning": "Future.cancel(true) may interrupt a running task; the task must cooperate by handling interruption or checking it. get on a cancelled future throws CancellationException. Cancellation is not a forced thread kill. Case A prints \"true:true\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nFutureTask<Integer> f=new FutureTask<>(()->7);f.cancel(true);try{f.get();}catch(CancellationException e){System.out.println(\"cancelled\");}\n}\n}\n",
+          "illustrative_output": "cancelled\n",
+          "reasoning": "Future.cancel(true) may interrupt a running task; the task must cooperate by handling interruption or checking it. get on a cancelled future throws CancellationException. Cancellation is not a forced thread kill. Case B prints \"cancelled\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.32.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "true:true",
+          "Compilation fails",
+          "No output",
+          "cancelled"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The boolean requests interruption, not termination.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Future.cancel(true) may interrupt a running task; the task must cooperate by handling interruption or checking it. get on a cancelled future throws CancellationException. Cancellation is not a forced thread kill."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.32.v2.check",
+        "question": "What may cancel(true) request for an already running task?",
+        "options": [
+          "Interruption",
+          "Forced JVM termination",
+          "Guaranteed immediate thread death",
+          "Automatic restart"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The boolean requests interruption, not termination.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Future.cancel(true) may interrupt a running task; the task must cooperate by handling interruption or checking it. get on a cancelled future throws CancellationException. Cancellation is not a forced thread kill."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design a worker that exits when interrupted and releases resources."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.33.v2",
+    "lesson_id": "kinetic.java.transfer.33.v2",
+    "planning_id": "expand.java.transfer.33",
+    "title": "Test boundary inputs with table-driven assertions",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "domain": "java",
+    "language": "java",
+    "description": "Table-driven tests pair distinct inputs with expected outcomes.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test boundary inputs with table-driven assertions",
+      "Build table-driven tests for a score validator including 0 and 100."
+    ],
+    "concept_explanation": {
+      "title": "Test boundary inputs with table-driven assertions",
+      "text": "Table-driven tests pair distinct inputs with expected outcomes. Include boundaries, typical cases and invalid cases under a clear contract. An assertion loop should identify failing inputs."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic int clamp(int n){return Math.max(0,Math.min(n,10));}\npublic static void main(String[] args) throws Exception {\nint[][] cases={{-1,0},{0,0},{5,5},{10,10},{11,10}};for(int[] c:cases)assert clamp(c[0])==c[1]:c[0];System.out.println(cases.length);\n}\n}\n",
+      "expected_stdout": "5\n",
+      "explanation": "Table-driven tests pair distinct inputs with expected outcomes. Include boundaries, typical cases and invalid cases under a clear contract. An assertion loop should identify failing inputs.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic int clamp(int n){return Math.max(0,Math.min(n,10));}\npublic static void main(String[] args) throws Exception {\nint[][] cases={{-1,0},{0,0},{5,5},{10,10},{11,10}};for(int[] c:cases)assert clamp(c[0])==c[1]:c[0];System.out.println(cases.length);\n}\n}\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Table-driven tests pair distinct inputs with expected outcomes. Include boundaries, typical cases and invalid cases under a clear contract. An assertion loop should identify failing inputs. Case A prints \"5\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic int clamp(int n){return Math.max(0,Math.min(n,10));}\npublic static void main(String[] args) throws Exception {\ntry{assert clamp(11)==11:\"upper boundary\";}catch(AssertionError e){System.out.println(e.getMessage());}\n}\n}\n",
+          "illustrative_output": "upper boundary\n",
+          "reasoning": "Table-driven tests pair distinct inputs with expected outcomes. Include boundaries, typical cases and invalid cases under a clear contract. An assertion loop should identify failing inputs. Case B prints \"upper boundary\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.33.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "upper boundary",
+          "5",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Pick the nearest value outside the interval.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "Table-driven tests pair distinct inputs with expected outcomes. Include boundaries, typical cases and invalid cases under a clear contract. An assertion loop should identify failing inputs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.33.v2.check",
+        "question": "Which test input directly checks just above the upper boundary 10?",
+        "options": [
+          "5",
+          "11",
+          "0",
+          "-100"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Pick the nearest value outside the interval.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "Table-driven tests pair distinct inputs with expected outcomes. Include boundaries, typical cases and invalid cases under a clear contract. An assertion loop should identify failing inputs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Build table-driven tests for a score validator including 0 and 100."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.java.transfer.34.v2",
+    "lesson_id": "kinetic.java.transfer.34.v2",
+    "planning_id": "expand.java.transfer.34",
+    "title": "Build and test a small Java placement task",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "domain": "java",
+    "language": "java",
+    "description": "A small placement task should state its contract, select a data structure and test edge cases.",
+    "difficulty": "intermediate",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Build and test a small Java placement task",
+      "Implement first unique character for ASCII input and test empty/all-duplicate cases."
+    ],
+    "concept_explanation": {
+      "title": "Build and test a small Java placement task",
+      "text": "A small placement task should state its contract, select a data structure and test edge cases. For first unique value, count frequencies then scan in original order; use OptionalInt for absence."
+    },
+    "worked_example": {
+      "title": "Trace and compare",
+      "problem": "Predict the result before revealing the changed case.",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic OptionalInt unique(int[] a){Map<Integer,Integer>m=new HashMap<>();for(int x:a)m.merge(x,1,Integer::sum);for(int x:a)if(m.get(x)==1)return OptionalInt.of(x);return OptionalInt.empty();}\npublic static void main(String[] args) throws Exception {\nassert unique(new int[]{2,3,2,4}).orElse(-1)==3;System.out.println(unique(new int[]{2,3,2,4}).getAsInt());\n}\n}\n",
+      "expected_stdout": "3\n",
+      "explanation": "A small placement task should state its contract, select a data structure and test edge cases. For first unique value, count frequencies then scan in original order; use OptionalInt for absence.",
+      "compile_standard": "java17",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic OptionalInt unique(int[] a){Map<Integer,Integer>m=new HashMap<>();for(int x:a)m.merge(x,1,Integer::sum);for(int x:a)if(m.get(x)==1)return OptionalInt.of(x);return OptionalInt.empty();}\npublic static void main(String[] args) throws Exception {\nassert unique(new int[]{2,3,2,4}).orElse(-1)==3;System.out.println(unique(new int[]{2,3,2,4}).getAsInt());\n}\n}\n",
+          "illustrative_output": "3\n",
+          "reasoning": "A small placement task should state its contract, select a data structure and test edge cases. For first unique value, count frequencies then scan in original order; use OptionalInt for absence. Case A prints \"3\"."
+        },
+        {
+          "label": "Case B",
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\nstatic OptionalInt unique(int[] a){Map<Integer,Integer>m=new HashMap<>();for(int x:a)m.merge(x,1,Integer::sum);for(int x:a)if(m.get(x)==1)return OptionalInt.of(x);return OptionalInt.empty();}\npublic static void main(String[] args) throws Exception {\nassert unique(new int[]{2,2}).isEmpty();System.out.println(unique(new int[]{2,2}).isEmpty());\n}\n}\n",
+          "illustrative_output": "true\n",
+          "reasoning": "A small placement task should state its contract, select a data structure and test edge cases. For first unique value, count frequencies then scan in original order; use OptionalInt for absence. Case B prints \"true\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.java.transfer.34.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "3",
+          "true",
+          "Compilation fails",
+          "No output"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Counts answer uniqueness, input order answers first.",
+          "Trace the changed code, including its boundary or error path."
+        ],
+        "explanation": "A small placement task should state its contract, select a data structure and test edge cases. For first unique value, count frequencies then scan in original order; use OptionalInt for absence."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.java.transfer.34.v2.check",
+        "question": "Why scan the original array after building frequencies?",
+        "options": [
+          "HashMap sorts keys ascending",
+          "To remove every duplicate",
+          "To preserve first-occurrence order",
+          "To guarantee constant memory"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Counts answer uniqueness, input order answers first.",
+          "Apply the stated contract to the question."
+        ],
+        "explanation": "A small placement task should state its contract, select a data structure and test edge cases. For first unique value, count frequencies then scan in original order; use OptionalInt for absence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement first unique character for ASCII input and test empty/all-duplicate cases."
+    },
+    "source_provenance": {
+      "source": "Original Java 17 placement-oriented instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
