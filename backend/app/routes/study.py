@@ -202,10 +202,28 @@ async def get_study_evidence(user=Depends(get_current_user)):
     """Return recorded learner evidence without substituting readiness estimates."""
     from datetime import datetime, timezone
     from app.services.skill_assessment import get_user_skills
-    uid = str(user["id"])
-    skills = await get_user_skills(uid)
-    return {"skills": skills, "reviews_due": None,
-            "completed_missions": None, "independent_attempts": None,
+    from app.services.skill_taxonomy import is_canonical
+    from app.services.evidence_aggregate import independent_rows
+    from app.repositories.learning import ReviewCardRepository
+    from app.models.learning import RepairMission, Skill
+    uid = UUID(str(user["id"]))
+    skills = await get_user_skills(str(uid))
+    # The workspace uses canonical skill identity; retain the database UUID in id.
+    skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".", 1)[0]}
+              for s in skills if is_canonical(s.get("name", ""))]
+    async with get_session_factory()() as session:
+        independent_attempts = len(await independent_rows(session, uid))
+        reviews_due = await ReviewCardRepository(session).count_due(uid)
+        repair_rows = (await session.execute(
+            select(RepairMission, Skill.name).join(Skill, Skill.id == RepairMission.skill_id)
+            .where(RepairMission.user_id == uid, RepairMission.status.in_(["open", "in_progress"]))
+            .order_by(RepairMission.created_at, RepairMission.id)
+        )).all()
+        repairs = [{"mission_id": str(m.id), "skill_id": name, "title": m.title,
+                    "status": m.status, "estimated_minutes": m.estimated_minutes}
+                   for m, name in repair_rows if is_canonical(name)]
+    return {"skills": skills, "reviews_due": reviews_due, "repairs": repairs,
+            "completed_missions": None, "independent_attempts": independent_attempts,
             "as_of": datetime.now(timezone.utc).isoformat()}
 
 
