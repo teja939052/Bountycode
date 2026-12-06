@@ -898,5 +898,1055 @@
       "source": "original authored beginner curriculum"
     },
     "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.computer-model.04.v1",
+    "slug": "kinetic.beginner.computer-model.04.v1",
+    "planning_id": "expand.foundation.computer-model.04",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.computer_architecture",
+    "srs_concept_tag": "cs_fundamentals.computer_architecture",
+    "title": "Bits and bytes",
+    "domain": "shared_programming",
+    "description": "Computers represent information with bits, each having two possible states.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bits and bytes",
+      "Represent 13 using four unsigned binary bits."
+    ],
+    "concept_explanation": {
+      "title": "Bits and bytes",
+      "text": "Computers represent information with bits, each having two possible states. Eight bits make a byte. With n bits there are 2^n possible bit patterns, but the interpretation of those patterns depends on the representation."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "The four-bit pattern 1011 interpreted as an unsigned binary integer has value 8+0+2+1=11.",
+      "explanation": "Position weights double from right to left: 1,2,4,8."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.computer-model.04.v1.practice",
+        "question": "How many different patterns can three bits represent?",
+        "options": [
+          "3",
+          "6",
+          "8",
+          "9"
+        ],
+        "correct_index": 2,
+        "explanation": "Position weights double from right to left: 1,2,4,8.",
+        "hints": [
+          "Each bit has two choices.",
+          "Multiply the number of choices for each of the three positions."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.computer-model.04.v1.check",
+        "question": "How many bits are in two bytes?",
+        "options": [
+          "8",
+          "16",
+          "2",
+          "32"
+        ],
+        "correct_index": 1,
+        "explanation": "Each byte has eight bits.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Represent 13 using four unsigned binary bits."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.computer-model.05.v1",
+    "slug": "kinetic.beginner.computer-model.05.v1",
+    "planning_id": "expand.foundation.computer-model.05",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.computer_architecture",
+    "srs_concept_tag": "cs_fundamentals.computer_architecture",
+    "title": "Source code versus machine instructions",
+    "domain": "shared_programming",
+    "description": "Source code is a human-readable description of computation.",
+    "difficulty": "beginner",
+    "est_minutes": 5,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "concise_explanation",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Source code versus machine instructions",
+      "Explain why changing compiler optimization may change machine code without changing intended behavior."
+    ],
+    "concept_explanation": {
+      "title": "Source code versus machine instructions",
+      "text": "Source code is a human-readable description of computation. A processor executes machine instructions defined by its instruction set. A language implementation translates or otherwise executes the source using machine-level operations; one source statement need not correspond to one instruction."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "A statement such as total = price * quantity can require loads, arithmetic and a store in a compiled program.",
+      "explanation": "The source expresses the intent; implementation and optimization determine the actual instruction sequence."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.computer-model.05.v1.practice",
+        "question": "Which is written primarily for human authors?",
+        "options": [
+          "Machine instruction encoding",
+          "Source code",
+          "Processor electrical signals",
+          "CPU register contents"
+        ],
+        "correct_index": 1,
+        "explanation": "The source expresses the intent; implementation and optimization determine the actual instruction sequence.",
+        "hints": [
+          "Think about readable names and expressions.",
+          "Distinguish what the programmer writes from what the processor executes."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.computer-model.05.v1.check",
+        "question": "Must one source line produce exactly one machine instruction?",
+        "options": [
+          "Yes",
+          "Only in C",
+          "No",
+          "Only on a laptop"
+        ],
+        "correct_index": 2,
+        "explanation": "Translation may produce multiple, fewer or no corresponding instructions.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain why changing compiler optimization may change machine code without changing intended behavior."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.computer-model.06.v1",
+    "slug": "kinetic.beginner.computer-model.06.v1",
+    "planning_id": "expand.foundation.computer-model.06",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.computer_architecture",
+    "srs_concept_tag": "cs_fundamentals.computer_architecture",
+    "title": "Compiler versus interpreter",
+    "domain": "shared_programming",
+    "description": "A compiler translates a program into another representation before that representation is executed.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compiler versus interpreter",
+      "Compare a C executable with a typical Python script run in terms of build and execution steps."
+    ],
+    "concept_explanation": {
+      "title": "Compiler versus interpreter",
+      "text": "A compiler translates a program into another representation before that representation is executed. An interpreter executes a representation of a program. Real language implementations combine techniques: bytecode compilation, interpretation and just-in-time compilation may coexist."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "A typical C build creates an executable; CPython commonly compiles Python source into bytecode that its virtual machine executes.",
+      "explanation": "Both translation and execution matter. A language name alone does not guarantee one execution strategy."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.computer-model.06.v1.practice",
+        "question": "What does a compiler primarily do?",
+        "options": [
+          "Translate code into another representation",
+          "Replace the CPU",
+          "Store only user passwords",
+          "Display all program output"
+        ],
+        "correct_index": 0,
+        "explanation": "Both translation and execution matter. A language name alone does not guarantee one execution strategy.",
+        "hints": [
+          "Separate translation from running the program.",
+          "Think of source code becoming another form."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.computer-model.06.v1.check",
+        "question": "Can an implementation use both compilation and interpretation?",
+        "options": [
+          "Never",
+          "Only for assembly",
+          "Yes",
+          "Only for database queries"
+        ],
+        "correct_index": 2,
+        "explanation": "Bytecode-based runtimes illustrate combined approaches.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare a C executable with a typical Python script run in terms of build and execution steps."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.computer-model.07.v1",
+    "slug": "kinetic.beginner.computer-model.07.v1",
+    "planning_id": "expand.foundation.computer-model.07",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Build, run and inspect output",
+    "domain": "shared_programming",
+    "description": "A beginner needs a reliable feedback loop: write a small program, save it, build it if required, run it with known input, and compare its output with an expected result.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Build, run and inspect output",
+      "Create three test inputs for a program that doubles a number."
+    ],
+    "concept_explanation": {
+      "title": "Build, run and inspect output",
+      "text": "A beginner needs a reliable feedback loop: write a small program, save it, build it if required, run it with known input, and compare its output with an expected result. A successful build does not establish that the result is correct."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "A program meant to print 2+3 builds successfully but prints 6.",
+      "explanation": "The build succeeded, but execution revealed a logic error. An expected output gives us a check."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.computer-model.07.v1.practice",
+        "question": "What should you compare after running a sum program with inputs 2 and 3?",
+        "options": [
+          "File size",
+          "Actual output with expected 5",
+          "Editor theme",
+          "Processor model"
+        ],
+        "correct_index": 1,
+        "explanation": "The build succeeded, but execution revealed a logic error. An expected output gives us a check.",
+        "hints": [
+          "Decide the expected result before running.",
+          "Check whether the observed output matches it."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.computer-model.07.v1.check",
+        "question": "Does successful compilation prove all program outputs are correct?",
+        "options": [
+          "Always",
+          "Only for small programs",
+          "Only in Java",
+          "No"
+        ],
+        "correct_index": 3,
+        "explanation": "Compilation alone cannot establish the required behavior.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Create three test inputs for a program that doubles a number."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.computer-model.08.v1",
+    "slug": "kinetic.beginner.computer-model.08.v1",
+    "planning_id": "expand.foundation.computer-model.08",
+    "version": "1.0.0",
+    "skill_id": "coding.debugging",
+    "srs_concept_tag": "coding.debugging",
+    "title": "Compile-time versus runtime errors",
+    "domain": "shared_programming",
+    "description": "Some problems are reported while translating code; others arise when a program executes.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compile-time versus runtime errors",
+      "Classify one syntax problem, one runtime failure and one wrong-result example."
+    ],
+    "concept_explanation": {
+      "title": "Compile-time versus runtime errors",
+      "text": "Some problems are reported while translating code; others arise when a program executes. A third category is wrong behavior without an execution failure. The classification depends on the language and implementation, so inspect the actual diagnostic rather than assuming every error is a syntax error."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "In Python, a missing closing parenthesis in a source file may raise SyntaxError during compilation. Dividing by zero when execution reaches that expression raises ZeroDivisionError.",
+      "explanation": "The first prevents normal execution of the malformed source; the second depends on executing a failing operation."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.computer-model.08.v1.practice",
+        "question": "What is an example of a runtime error in Python?",
+        "options": [
+          "An unmatched parenthesis in source",
+          "ZeroDivisionError when 8/0 executes",
+          "A correctly printed sum",
+          "A comment"
+        ],
+        "correct_index": 1,
+        "explanation": "The first prevents normal execution of the malformed source; the second depends on executing a failing operation.",
+        "hints": [
+          "Ask whether the program has reached an operation during execution.",
+          "A valid expression can fail for a particular value."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.computer-model.08.v1.check",
+        "question": "A program runs and prints 7 instead of expected 8. What should you investigate?",
+        "options": [
+          "Only syntax",
+          "Only screen brightness",
+          "Its logic and input assumptions",
+          "Whether all comments are removed"
+        ],
+        "correct_index": 2,
+        "explanation": "Running without an exception does not guarantee correctness.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Classify one syntax problem, one runtime failure and one wrong-result example."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.02.v1",
+    "slug": "kinetic.beginner.state.02.v1",
+    "planning_id": "expand.foundation.state.02",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Name versus value",
+    "domain": "shared_programming",
+    "description": "A variable name is an identifier used to refer to a value or object.",
+    "difficulty": "beginner",
+    "est_minutes": 5,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "concise_explanation",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Name versus value",
+      "Draw a state table for two separate counters that start with the same value."
+    ],
+    "concept_explanation": {
+      "title": "Name versus value",
+      "text": "A variable name is an identifier used to refer to a value or object. Names can differ even when values are equal; a name and its value are not interchangeable. The storage and binding semantics vary by language."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "In pseudocode, apples ← 5; oranges ← 5. Later apples ← 6.",
+      "explanation": "Initially the names have equal integer values. Updating apples does not by itself update oranges."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.02.v1.practice",
+        "question": "What is oranges after the final assignment?",
+        "options": [
+          "6",
+          "5",
+          "11",
+          "Unknown"
+        ],
+        "correct_index": 1,
+        "explanation": "Initially the names have equal integer values. Updating apples does not by itself update oranges.",
+        "hints": [
+          "Track each named state separately.",
+          "Only apples is assigned in the final statement."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.02.v1.check",
+        "question": "Which is the identifier in score ← 10?",
+        "options": [
+          "10",
+          "←",
+          "score",
+          "Both score and 10"
+        ],
+        "correct_index": 2,
+        "explanation": "The identifier names the assignment target.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Draw a state table for two separate counters that start with the same value."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.03.v1",
+    "slug": "kinetic.beginner.state.03.v1",
+    "planning_id": "expand.foundation.state.03",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Assignment direction",
+    "domain": "shared_programming",
+    "description": "In this pseudocode notation, target ← expression means evaluate the expression and write its value to the named target.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Assignment direction",
+      "Explain why reversing the assignment direction changes the result."
+    ],
+    "concept_explanation": {
+      "title": "Assignment direction",
+      "text": "In this pseudocode notation, target ← expression means evaluate the expression and write its value to the named target. Unlike a mathematical equation, it is directional. We read existing values before changing the target."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "a ← 2; b ← 9; a ← b",
+      "explanation": "a becomes 9 and b remains 9. The assignment does not move or erase the source value."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.03.v1.practice",
+        "question": "What does a ← b update?",
+        "options": [
+          "Only b",
+          "Both names",
+          "Only a",
+          "Neither"
+        ],
+        "correct_index": 2,
+        "explanation": "a becomes 9 and b remains 9. The assignment does not move or erase the source value.",
+        "hints": [
+          "Find the name on the left of the arrow.",
+          "Read the source value without changing its binding."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.03.v1.check",
+        "question": "If a=4 and b=8, what happens after b ← a?",
+        "options": [
+          "a=8,b=8",
+          "a=4,b=4",
+          "a=8,b=4",
+          "a=4,b=8"
+        ],
+        "correct_index": 1,
+        "explanation": "Read a and assign that value to b.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain why reversing the assignment direction changes the result."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.05.v1",
+    "slug": "kinetic.beginner.state.05.v1",
+    "planning_id": "expand.foundation.state.05",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Trace a sequence of assignments",
+    "domain": "shared_programming",
+    "description": "A dry run records state after each executed instruction.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trace a sequence of assignments",
+      "Construct a trace table for a running total and a separate count."
+    ],
+    "concept_explanation": {
+      "title": "Trace a sequence of assignments",
+      "text": "A dry run records state after each executed instruction. Later expressions read the most recent state. Write one row per assignment to avoid mistakenly using the original values."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "x ← 2; y ← x+3; x ← y-1; y ← x+y",
+      "explanation": "The states are (2, unassigned), (2,5), (4,5), (4,9)."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.05.v1.practice",
+        "question": "What is x after the third assignment?",
+        "options": [
+          "2",
+          "5",
+          "4",
+          "9"
+        ],
+        "correct_index": 2,
+        "explanation": "The states are (2, unassigned), (2,5), (4,5), (4,9).",
+        "hints": [
+          "First compute y from x=2.",
+          "Then subtract one from the current y."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.05.v1.check",
+        "question": "What is the final y?",
+        "options": [
+          "7",
+          "5",
+          "4",
+          "9"
+        ],
+        "correct_index": 3,
+        "explanation": "The final expression adds current x=4 and y=5.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Construct a trace table for a running total and a separate count."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.07.v1",
+    "slug": "kinetic.beginner.state.07.v1",
+    "planning_id": "expand.foundation.state.07",
+    "version": "1.0.0",
+    "skill_id": "coding.types",
+    "srs_concept_tag": "coding.types",
+    "title": "Integer versus floating point",
+    "domain": "shared_programming",
+    "description": "Integer types represent whole numbers within their supported range.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Integer versus floating point",
+      "Choose representations for item counts, measured temperatures and money in minor units."
+    ],
+    "concept_explanation": {
+      "title": "Integer versus floating point",
+      "text": "Integer types represent whole numbers within their supported range. Floating-point types represent many real-number approximations with finite precision. The choice affects arithmetic and representation. Decimal-looking values are not automatically exact."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "A count of 7 students needs a whole number. A measured height of 1.75 metres needs fractional information.",
+      "explanation": "Use a suitable integer type for counts and an appropriate numeric representation for measurements."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.07.v1.practice",
+        "question": "Which value naturally requires fractional information?",
+        "options": [
+          "Number of chairs",
+          "Array length",
+          "Height 1.75 metres",
+          "Number of attempts"
+        ],
+        "correct_index": 2,
+        "explanation": "Use a suitable integer type for counts and an appropriate numeric representation for measurements.",
+        "hints": [
+          "Ask whether a whole number preserves the required value.",
+          "Look for a measurement with a fractional part."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.07.v1.check",
+        "question": "Which statement is generally true about binary floating point?",
+        "options": [
+          "Every decimal fraction is exact",
+          "Some decimal fractions are approximated",
+          "It stores only integers",
+          "It cannot represent zero"
+        ],
+        "correct_index": 1,
+        "explanation": "Finite binary precision cannot represent every decimal fraction exactly.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Choose representations for item counts, measured temperatures and money in minor units."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.08.v1",
+    "slug": "kinetic.beginner.state.08.v1",
+    "planning_id": "expand.foundation.state.08",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Boolean values",
+    "domain": "shared_programming",
+    "description": "A Boolean represents truth or falsity.",
+    "difficulty": "beginner",
+    "est_minutes": 5,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "concise_explanation",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boolean values",
+      "Write Boolean conditions for whether a password meets a minimum length and whether an account is active."
+    ],
+    "concept_explanation": {
+      "title": "Boolean values",
+      "text": "A Boolean represents truth or falsity. Conditions use truth values to decide actions. Language syntax and truthiness differ, but a Boolean is a useful explicit answer to a yes-or-no question."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "eligible = (age >= 18). For age 17, eligible is false.",
+      "explanation": "The comparison produces a truth value, not the age itself."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.08.v1.practice",
+        "question": "What truth value does 9 > 4 produce?",
+        "options": [
+          "False",
+          "9",
+          "True",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "The comparison produces a truth value, not the age itself.",
+        "hints": [
+          "Read the comparison as a yes-or-no question.",
+          "Check whether nine exceeds four."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.08.v1.check",
+        "question": "For age 18, what is age >= 18?",
+        "options": [
+          "False",
+          "True",
+          "Undefined",
+          "17"
+        ],
+        "correct_index": 1,
+        "explanation": "The equality boundary is included by >=.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write Boolean conditions for whether a password meets a minimum length and whether an account is active."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.09.v1",
+    "slug": "kinetic.beginner.state.09.v1",
+    "planning_id": "expand.foundation.state.09",
+    "version": "1.0.0",
+    "skill_id": "coding.strings",
+    "srs_concept_tag": "coding.strings",
+    "title": "Characters versus strings",
+    "domain": "shared_programming",
+    "description": "A character represents a textual element in a language-specific type or encoding model; a string is a sequence of text elements.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Characters versus strings",
+      "Compare how a C null-terminated string and a Python str represent simple text."
+    ],
+    "concept_explanation": {
+      "title": "Characters versus strings",
+      "text": "A character represents a textual element in a language-specific type or encoding model; a string is a sequence of text elements. C, C++, Java and Python represent characters and strings differently. Python has no separate char type, and a visible Unicode character may occupy multiple code units."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "For simple ASCII text, the string \"cat\" contains the elements c, a and t.",
+      "explanation": "Individual elements can be inspected, while the whole sequence is used as text. Length semantics vary beyond ASCII."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.09.v1.practice",
+        "question": "How many ASCII characters appear in cat?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "Individual elements can be inspected, while the whole sequence is used as text. Length semantics vary beyond ASCII.",
+        "hints": [
+          "Count each letter.",
+          "Do not count quotation marks used to delimit the literal."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.09.v1.check",
+        "question": "Which language lacks a separate built-in char type?",
+        "options": [
+          "C",
+          "C++",
+          "Java",
+          "Python"
+        ],
+        "correct_index": 3,
+        "explanation": "Python represents a single text code point as a length-one str.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare how a C null-terminated string and a Python str represent simple text."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.10.v1",
+    "slug": "kinetic.beginner.state.10.v1",
+    "planning_id": "expand.foundation.state.10",
+    "version": "1.0.0",
+    "skill_id": "coding.types",
+    "srs_concept_tag": "coding.types",
+    "title": "Type conversion",
+    "domain": "shared_programming",
+    "description": "Type conversion changes a value's representation or type according to language rules.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Type conversion",
+      "Explain why converting input text may require handling invalid input."
+    ],
+    "concept_explanation": {
+      "title": "Type conversion",
+      "text": "Type conversion changes a value's representation or type according to language rules. Conversion may lose information or fail. For explicit beginner examples, distinguish parsing text from converting numeric values."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "In Python, int(\"12\") gives integer 12, while int(3.9) gives 3 by truncation toward zero.",
+      "explanation": "The first parses a numeric string. The second removes the fractional part according to the specified conversion."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.10.v1.practice",
+        "question": "What does Python int(\"12\") return?",
+        "options": [
+          "The string \"12\"",
+          "Integer 12",
+          "Integer 1",
+          "An error"
+        ],
+        "correct_index": 1,
+        "explanation": "The first parses a numeric string. The second removes the fractional part according to the specified conversion.",
+        "hints": [
+          "The function requests an integer representation.",
+          "The supplied text is a valid integer literal."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.10.v1.check",
+        "question": "What does Python int(-3.9) return?",
+        "options": [
+          "-4",
+          "4",
+          "-3",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "Conversion truncates toward zero, not toward negative infinity.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain why converting input text may require handling invalid input."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.11.v1",
+    "slug": "kinetic.beginner.state.11.v1",
+    "planning_id": "expand.foundation.state.11",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Integer division",
+    "domain": "shared_programming",
+    "description": "For nonnegative integers, division with an integer quotient discards the remainder.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Integer division",
+      "Compare the negative integer-division result in C and Python."
+    ],
+    "concept_explanation": {
+      "title": "Integer division",
+      "text": "For nonnegative integers, division with an integer quotient discards the remainder. C, C++ and Java integer division truncates toward zero; Python // floors and / produces true division. Negative operands reveal the difference."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "7 divided by 3 gives quotient 2 and remainder 1. In Python 7//3 is 2 and 7/3 is approximately 2.3333.",
+      "explanation": "Choose the operator and operand types based on the output contract."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.11.v1.practice",
+        "question": "How many complete groups of 3 fit in 7 items?",
+        "options": [
+          "3",
+          "2",
+          "1",
+          "2.3333"
+        ],
+        "correct_index": 1,
+        "explanation": "Choose the operator and operand types based on the output contract.",
+        "hints": [
+          "Count complete groups only.",
+          "Two groups use six items."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.11.v1.check",
+        "question": "What is Python -7 // 3?",
+        "options": [
+          "-2",
+          "2",
+          "-3",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "Python floor division rounds the quotient down.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare the negative integer-division result in C and Python."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.12.v1",
+    "slug": "kinetic.beginner.state.12.v1",
+    "planning_id": "expand.foundation.state.12",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Remainder",
+    "domain": "shared_programming",
+    "description": "The remainder tells what is left after dividing into complete groups.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Remainder",
+      "Trace a circular index through positions 0,1,2,3 repeatedly."
+    ],
+    "concept_explanation": {
+      "title": "Remainder",
+      "text": "The remainder tells what is left after dividing into complete groups. For nonnegative dividend a and positive divisor b, a = b*q+r with 0 ≤ r < b. Language conventions differ for negative operands."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "17 divided by 5 has quotient 3 and remainder 2.",
+      "explanation": "The identity is 17 = 5×3+2. Remainders support parity and cyclic positions."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.12.v1.practice",
+        "question": "What is 19 mod 4 under these assumptions?",
+        "options": [
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        "correct_index": 1,
+        "explanation": "The identity is 17 = 5×3+2. Remainders support parity and cyclic positions.",
+        "hints": [
+          "Find the greatest multiple of four not exceeding 19.",
+          "Subtract 16 from 19."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.12.v1.check",
+        "question": "Which nonnegative integer is odd?",
+        "options": [
+          "8",
+          "12",
+          "15",
+          "20"
+        ],
+        "correct_index": 2,
+        "explanation": "Its remainder modulo two is one.",
+        "hints": [
+          "Reconstruct the relevant rule from memory.",
+          "Check the operation and its boundary or representation."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Trace a circular index through positions 0,1,2,3 repeatedly."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
   }
 ]
