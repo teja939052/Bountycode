@@ -69,7 +69,13 @@ jobs:
       - name: Usage and formative lesson regressions
         run: python -m pytest -q tests/test_usage.py tests/test_lesson_access.py tests/test_formative_lesson_boundary.py tests/test_lesson_runtime_formative_actions.py tests/test_kinetic_intake.py
 
-      - name: Authored C and C++ compiler regressions
+      - name: Set up Java 17 for authored teaching examples
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Authored C, C++, Python and Java compiler regressions
         run: python -m pytest -q tests/test_kinetic_language_examples.py
 
       - name: Independent assessment and mastery contracts
