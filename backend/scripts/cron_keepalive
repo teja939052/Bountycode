@@ -1,0 +1,34 @@
+# ============================================================================
+# BountyCode Keep-Alive Cron Configuration
+# ============================================================================
+# 
+# This cron job pings the Render backend every 10 seconds to prevent
+# inactivity sleep on the free tier.
+#
+# INSTALLATION:
+#   1. Copy this file to /etc/cron.d/bountycode-keepalive
+#   2. Make it executable: chmod +x /etc/cron.d/bountycode-keepalive
+#   3. Ensure the cron service is running: service cron start
+#
+# NOTE: Replace YOUR_APP_NAME with your actual Render app name
+#       Or set BOUNTYCODE_API_URL environment variable
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# CRON SCHEDULE - Every 10 seconds
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+# Standard cron only supports 1-minute granularity.
+# For 10-second intervals, we use multiple entries with sleep delays.
+# Cron runs every minute, then we sleep for 0, 10, 20, 30, 40, 50 seconds.
+
+* * * * * /bin/bash -c 'sleep 0;  /backend/scripts/keepalive.sh'
+* * * * * /bin/bash -c 'sleep 10; /backend/scripts/keepalive.sh'
+* * * * * /bin/bash -c 'sleep 20; /backend/scripts/keepalive.sh'
+* * * * * /bin/bash -c 'sleep 30; /backend/scripts/keepalive.sh'
+* * * * * /bin/bash -c 'sleep 40; /backend/scripts/keepalive.sh'
+* * * * * /bin/bash -c 'sleep 50; /backend/scripts/keepalive.sh'
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# ALTERNATIVE: Single command with sleep loop (if cron supports it)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# * * * * * /bin/bash -c 'for i in $(seq 0 10 59); do sleep $i; /backend/scripts/keepalive.sh; done'
