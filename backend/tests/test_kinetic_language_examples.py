@@ -120,10 +120,10 @@ def test_multilingual_dsa_coverage_and_parity():
     from app.content.lesson_public import public_lesson_content
     from app.content.lesson_access import lesson_available
     assert len(coverage["language_contract"]["first_enriched_lesson_ids"]) == 10
-    assert len(LENS_EXAMPLES) == 3072
+    assert len(LENS_EXAMPLES) == 3216
     all_lens_ids = {slug for slug, row in LESSONS.items() if row.get("worked_example", {}).get("language_lenses")}
     assert set(coverage["language_contract"]["first_enriched_lesson_ids"]) <= all_lens_ids
-    assert len(all_lens_ids) == (PLAN["progress"]["dsa_prerequisite_four_language_lessons"] + PLAN["progress"]["dsa_pattern_four_language_lessons"]) == 384
+    assert len(all_lens_ids) == (PLAN["progress"]["dsa_prerequisite_four_language_lessons"] + PLAN["progress"]["dsa_pattern_four_language_lessons"]) == 402
     for slug in sorted(all_lens_ids):
         row = LESSONS[slug]
         lenses = row["worked_example"]["language_lenses"]
