@@ -1,0 +1,2925 @@
+[
+  {
+    "slug": "kinetic.c.control.01.v2",
+    "lesson_id": "kinetic.c.control.01.v2",
+    "planning_id": "expand.c.control.01",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Short-circuit evaluation in C",
+    "domain": "c",
+    "language": "c",
+    "description": "Use the left operand of && to guard the right operand's precondition.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Short-circuit evaluation in C",
+      "Guard an array access with an index range check before the access."
+    ],
+    "concept_explanation": {
+      "title": "Short-circuit evaluation in C",
+      "text": "Use the left operand of && to guard the right operand's precondition. C evaluates && and || left-to-right and skips the right operand when the result is already determined."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=0; printf(\"%d\\n\",n!=0 && 12/n>2);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 0.",
+      "expected_stdout": "0\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.control.01.v2.practice",
+        "question": "For n=3, what does the condition produce?",
+        "options": [
+          "0",
+          "1",
+          "4",
+          "12"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Check nonzero, then evaluate 12/3>2.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The divisor is nonzero and the quotient exceeds two."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.01.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "Undefined behavior for this valid example",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 0."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Guard an array access with an index range check before the access."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.control.02.v2",
+    "lesson_id": "kinetic.c.control.02.v2",
+    "planning_id": "expand.c.control.02",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Postfix versus prefix increment",
+    "domain": "c",
+    "language": "c",
+    "description": "Prefix increment changes an object and yields its new value; postfix increment yields its old value and increments the object.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Postfix versus prefix increment",
+      "Rewrite an expression with multiple modifications of x as separate statements."
+    ],
+    "concept_explanation": {
+      "title": "Postfix versus prefix increment",
+      "text": "Prefix increment changes an object and yields its new value; postfix increment yields its old value and increments the object. Separate modifications into full expressions rather than combining multiple unsequenced accesses."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=3; int a=x++; int b=++x; printf(\"%d %d %d\\n\",a,b,x);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 3 5 5.",
+      "expected_stdout": "3 5 5\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.control.02.v2.practice",
+        "question": "Starting x=8, execute int y=++x;. What is y?",
+        "options": [
+          "9",
+          "10",
+          "7",
+          "8"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Prefix increments before producing its value.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The new x and y are both nine."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.02.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "3 5 5",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 3 5 5."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Rewrite an expression with multiple modifications of x as separate statements."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.control.03.v2",
+    "lesson_id": "kinetic.c.control.03.v2",
+    "planning_id": "expand.c.control.03",
+    "version": "1.0.0",
+    "skill_id": "coding.conditionals",
+    "srs_concept_tag": "coding.conditionals",
+    "title": "Switch fallthrough and break",
+    "domain": "c",
+    "language": "c",
+    "description": "C case labels mark entry positions.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Switch fallthrough and break",
+      "Insert break after case one and compare both inputs."
+    ],
+    "concept_explanation": {
+      "title": "Switch fallthrough and break",
+      "text": "C case labels mark entry positions. Without break, execution can continue into the next case body, which may be deliberate. Mark intentional fallthrough and avoid accidental effects."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=1,s=0; switch(n){case 1:s+=2; /* fall through */ case 2:s+=3;break;default:s=9;} printf(\"%d\\n\",s);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 5.",
+      "expected_stdout": "5\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.control.03.v2.practice",
+        "question": "What does the same switch produce for n=2?",
+        "options": [
+          "5",
+          "9",
+          "2",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Enter directly at case two.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Only the addition of three runs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.03.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "5",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 5."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Insert break after case one and compare both inputs."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.control.04.v2",
+    "lesson_id": "kinetic.c.control.04.v2",
+    "planning_id": "expand.c.control.04",
+    "version": "1.0.0",
+    "skill_id": "coding.nested_loops",
+    "srs_concept_tag": "coding.nested_loops",
+    "title": "Nested loop bounds",
+    "domain": "c",
+    "language": "c",
+    "description": "A dependent inner bound changes the number of operations per outer visit.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Nested loop bounds",
+      "Explain why enumerating i<j visits every unordered distinct pair once."
+    ],
+    "concept_explanation": {
+      "title": "Nested loop bounds",
+      "text": "A dependent inner bound changes the number of operations per outer visit. Count each inner range; a strict j<i excludes pairs with equal indices."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int count=0; for(int i=0;i<4;i++)for(int j=0;j<i;j++)count++; printf(\"%d\\n\",count);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 6.",
+      "expected_stdout": "6\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.control.04.v2.practice",
+        "question": "For the same loops with i<5, how many visits?",
+        "options": [
+          "25",
+          "5",
+          "10",
+          "15"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Sum 0+1+2+3+4.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Ten inner visits occur."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.04.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "6",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 6."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Explain why enumerating i<j visits every unordered distinct pair once."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.control.05.v2",
+    "lesson_id": "kinetic.c.control.05.v2",
+    "planning_id": "expand.c.control.05",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "title": "Loop termination and update order",
+    "domain": "c",
+    "language": "c",
+    "description": "Choose a progress measure before implementing a loop.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Loop termination and update order",
+      "Prove termination of a loop that repeatedly divides a positive number by two."
+    ],
+    "concept_explanation": {
+      "title": "Loop termination and update order",
+      "text": "Choose a progress measure before implementing a loop. A decrementing positive integer reaches zero when each execution reduces it by one. Printing before and after the update gives different traces."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=3,c=0; while(n>0){--n;c++;} printf(\"%d %d\\n\",n,c);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 0 3.",
+      "expected_stdout": "0 3\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.control.05.v2.practice",
+        "question": "If initial n=0, how many body visits?",
+        "options": [
+          "0",
+          "1",
+          "3",
+          "Infinite"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The test happens before the body.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Zero is not greater than zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.control.05.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "0 3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 0 3."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Prove termination of a loop that repeatedly divides a positive number by two."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.017.v2",
+    "lesson_id": "kinetic.c.017.v2",
+    "planning_id": "plan.c.017",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Functions",
+    "domain": "c",
+    "language": "c",
+    "description": "A function encapsulates a computation behind a typed interface.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Functions",
+      "Write a function for perimeter and test different dimensions."
+    ],
+    "concept_explanation": {
+      "title": "Functions",
+      "text": "A function encapsulates a computation behind a typed interface. Its caller supplies arguments and receives a result. Separating pure calculation from printing enables independent tests."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int area(int w,int h){return w*h;}\nint main(void) {\n    printf(\"%d\\n\",area(4,6));\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 24.",
+      "expected_stdout": "24\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.017.v2.practice",
+        "question": "What does area(2,9) return?",
+        "options": [
+          "18",
+          "29",
+          "2",
+          "11"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Multiply the two bound arguments.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Two times nine is eighteen."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.017.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "24",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 24."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Write a function for perimeter and test different dimensions."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.018.v2",
+    "lesson_id": "kinetic.c.018.v2",
+    "planning_id": "plan.c.018",
+    "version": "1.0.0",
+    "skill_id": "coding.parameters",
+    "srs_concept_tag": "coding.parameters",
+    "title": "Prototypes",
+    "domain": "c",
+    "language": "c",
+    "description": "A C prototype gives the compiler the function's return type and parameter types.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prototypes",
+      "Declare and define a two-int function, then test a mismatched call through compiler diagnostics."
+    ],
+    "concept_explanation": {
+      "title": "Prototypes",
+      "text": "A C prototype gives the compiler the function's return type and parameter types. Use (void) for no parameters in C17, rather than an empty parameter list which does not specify parameter types in a declaration."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int value(void);\nstatic int value(void){return 13;}\nint main(void) {\n    printf(\"%d\\n\",value());\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 13.",
+      "expected_stdout": "13\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.018.v2.practice",
+        "question": "Which declaration specifies a function taking no arguments in C17?",
+        "options": [
+          "void f(int);",
+          "int f(int);",
+          "int f();",
+          "int f(void);"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The parameter list must explicitly specify no parameters.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "(void) establishes that contract."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.018.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "13",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 13."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Declare and define a two-int function, then test a mismatched call through compiler diagnostics."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.019.v2",
+    "lesson_id": "kinetic.c.019.v2",
+    "planning_id": "plan.c.019",
+    "version": "1.0.0",
+    "skill_id": "coding.recursion",
+    "srs_concept_tag": "coding.recursion",
+    "title": "Recursion",
+    "domain": "c",
+    "language": "c",
+    "description": "A recursive call has separate parameter state.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursion",
+      "Trace a product recurrence with a base case returning one."
+    ],
+    "concept_explanation": {
+      "title": "Recursion",
+      "text": "A recursive call has separate parameter state. Give a reachable base case and prove that each recursive argument progresses toward it. Pending additions happen as returns unwind."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int sum(int n){return n==0?0:n+sum(n-1);}\nint main(void) {\n    printf(\"%d\\n\",sum(4));\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 10.",
+      "expected_stdout": "10\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.019.v2.practice",
+        "question": "How many calls including the base call for sum(3)?",
+        "options": [
+          "6",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "List arguments 3,2,1,0.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "There are four invocations."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.019.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "10",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 10."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Trace a product recurrence with a base case returning one."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.020.v2",
+    "lesson_id": "kinetic.c.020.v2",
+    "planning_id": "plan.c.020",
+    "version": "1.0.0",
+    "skill_id": "coding.scope",
+    "srs_concept_tag": "coding.scope",
+    "title": "Scope",
+    "domain": "c",
+    "language": "c",
+    "description": "A block introduces a scope; an inner declaration can shadow an outer object.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Scope",
+      "Create two nested blocks with separate names and track which binding each use resolves to."
+    ],
+    "concept_explanation": {
+      "title": "Scope",
+      "text": "A block introduces a scope; an inner declaration can shadow an outer object. The inner name denotes a distinct object rather than modifying the outer binding."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=8; {int x=2; printf(\"%d \",x);} printf(\"%d\\n\",x);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 2 8.",
+      "expected_stdout": "2 8\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.020.v2.practice",
+        "question": "What prints outside the block if the inner declaration becomes x=2;?",
+        "options": [
+          "8",
+          "2",
+          "0",
+          "Undefined"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Without int, assignment targets the outer object.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The outer value changes to two."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.020.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "2 8"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 2 8."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Create two nested blocks with separate names and track which binding each use resolves to."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.021.v2",
+    "lesson_id": "kinetic.c.021.v2",
+    "planning_id": "plan.c.021",
+    "version": "1.0.0",
+    "skill_id": "coding.memory_model",
+    "srs_concept_tag": "coding.memory_model",
+    "title": "Storage duration",
+    "domain": "c",
+    "language": "c",
+    "description": "Automatic objects normally exist during execution of their block; static-storage-duration objects exist for the whole program.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Storage duration",
+      "Explain why returning an address of an automatic local is invalid after return."
+    ],
+    "concept_explanation": {
+      "title": "Storage duration",
+      "text": "Automatic objects normally exist during execution of their block; static-storage-duration objects exist for the whole program. A static local has block scope but preserves its stored value between calls."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int next(void){static int x=0;return ++x;}\nint main(void) {\n    int a=next(); int b=next(); printf(\"%d %d\\n\",a,b);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 1 2.",
+      "expected_stdout": "1 2\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.021.v2.practice",
+        "question": "If x is an automatic local initialized to zero on each call, output?",
+        "options": [
+          "0 1",
+          "1 1",
+          "2 2",
+          "1 2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each call creates and initializes a new local.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Both calls return one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.021.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "1 2",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 1 2."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Explain why returning an address of an automatic local is invalid after return."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.functions.01.v2",
+    "lesson_id": "kinetic.c.functions.01.v2",
+    "planning_id": "expand.c.functions.01",
+    "version": "1.0.0",
+    "skill_id": "coding.parameters",
+    "srs_concept_tag": "coding.parameters",
+    "title": "Pass an integer by value",
+    "domain": "c",
+    "language": "c",
+    "description": "C passes arguments by value.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pass an integer by value",
+      "Use n=f(n) to explicitly save the computed result."
+    ],
+    "concept_explanation": {
+      "title": "Pass an integer by value",
+      "text": "C passes arguments by value. Assigning an ordinary integer parameter changes only the callee's local copy. To update the caller's object, use a pointer or return the new value."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int f(int x){x+=5;return x;}\nint main(void) {\n    int n=2; int result=f(n); printf(\"%d %d\\n\",n,result);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 2 7.",
+      "expected_stdout": "2 7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.functions.01.v2.practice",
+        "question": "If n=9 and the result is ignored, what remains in n?",
+        "options": [
+          "5",
+          "0",
+          "14",
+          "9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The callee modifies a copy.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The caller's n remains nine."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.functions.01.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "2 7",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 2 7."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Use n=f(n) to explicitly save the computed result."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.functions.02.v2",
+    "lesson_id": "kinetic.c.functions.02.v2",
+    "planning_id": "expand.c.functions.02",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Return an output through a pointer",
+    "domain": "c",
+    "language": "c",
+    "description": "An output parameter is a pointer to an object the caller allows the function to modify.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Return an output through a pointer",
+      "Add another output parameter for the remainder and define the behavior for null inputs."
+    ],
+    "concept_explanation": {
+      "title": "Return an output through a pointer",
+      "text": "An output parameter is a pointer to an object the caller allows the function to modify. Return a separate status if the function may fail; do not write through a null or invalid pointer."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int split(int n,int *out){if(!out)return 0;*out=n/2;return 1;}\nint main(void) {\n    int q=0; int ok=split(9,&q); printf(\"%d %d\\n\",ok,q);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 1 4.",
+      "expected_stdout": "1 4\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.functions.02.v2.practice",
+        "question": "What status does split(9,NULL) return?",
+        "options": [
+          "9",
+          "0",
+          "1",
+          "4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The null check executes before dereferencing.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The function reports failure."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.functions.02.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1 4",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 1 4."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Add another output parameter for the remainder and define the behavior for null inputs."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.functions.03.v2",
+    "lesson_id": "kinetic.c.functions.03.v2",
+    "planning_id": "expand.c.functions.03",
+    "version": "1.0.0",
+    "skill_id": "coding.scope",
+    "srs_concept_tag": "coding.scope",
+    "title": "Static local state across calls",
+    "domain": "c",
+    "language": "c",
+    "description": "Static local variables are initialized once, and preserve values across calls.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Static local state across calls",
+      "Replace hidden state with an explicit counter pointer and test two independent counters."
+    ],
+    "concept_explanation": {
+      "title": "Static local state across calls",
+      "text": "Static local variables are initialized once, and preserve values across calls. Use them only when hidden persistent state is part of the contract. They can make repeated tests depend on call order."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int visits(void){static int n=10;n+=2;return n;}\nint main(void) {\n    int a=visits(); int b=visits(); printf(\"%d %d\\n\",a,b);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 12 14.",
+      "expected_stdout": "12 14\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.functions.03.v2.practice",
+        "question": "What is the third return in this process?",
+        "options": [
+          "10",
+          "12",
+          "14",
+          "16"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The static value survives the first two calls.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The next increment produces sixteen."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.functions.03.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "12 14"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 12 14."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Replace hidden state with an explicit counter pointer and test two independent counters."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.functions.04.v2",
+    "lesson_id": "kinetic.c.functions.04.v2",
+    "planning_id": "expand.c.functions.04",
+    "version": "1.0.0",
+    "skill_id": "coding.recursion",
+    "srs_concept_tag": "coding.recursion",
+    "title": "Recursive base case and stack state",
+    "domain": "c",
+    "language": "c",
+    "description": "Recursive frames retain their local values until the call returns.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursive base case and stack state",
+      "Draw the pending local values for f(4) and derive its return."
+    ],
+    "concept_explanation": {
+      "title": "Recursive base case and stack state",
+      "text": "Recursive frames retain their local values until the call returns. A base case prevents another invocation. The caller resumes its pending computation after the deeper call completes."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int f(int n){if(n==0)return 1;int local=n+1;return local*f(n-1);}\nint main(void) {\n    printf(\"%d\\n\",f(3));\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 24.",
+      "expected_stdout": "24\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.functions.04.v2.practice",
+        "question": "What does f(2) return?",
+        "options": [
+          "3",
+          "6",
+          "9",
+          "2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The base is one; multiply by two then three.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The product is six."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.functions.04.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "24",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 24."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Draw the pending local values for f(4) and derive its return."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.022.v2",
+    "lesson_id": "kinetic.c.022.v2",
+    "planning_id": "plan.c.022",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Arrays",
+    "domain": "c",
+    "language": "c",
+    "description": "A C array is a fixed number of contiguous elements of one type.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Arrays",
+      "Initialize an array of five counts, update two positions, and trace the result."
+    ],
+    "concept_explanation": {
+      "title": "Arrays",
+      "text": "A C array is a fixed number of contiguous elements of one type. Indices start at zero. Initializers fill supplied elements and zero-initialize remaining elements in this declaration."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[4]={2,5}; a[2]=a[0]+a[1]; printf(\"%d %d\\n\",a[2],a[3]);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7 0.",
+      "expected_stdout": "7 0\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.022.v2.practice",
+        "question": "What is the final valid index of a[4]?",
+        "options": [
+          "4",
+          "5",
+          "0",
+          "3"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Indices start at zero.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The last index is length minus one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.022.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "7 0",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7 0."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Initialize an array of five counts, update two positions, and trace the result."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.023.v2",
+    "lesson_id": "kinetic.c.023.v2",
+    "planning_id": "plan.c.023",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Multidimensional arrays",
+    "domain": "c",
+    "language": "c",
+    "description": "A rectangular C array int m[R][C] is an array of R arrays of C int elements.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Multidimensional arrays",
+      "Sum a rectangular matrix using its two dimensions separately."
+    ],
+    "concept_explanation": {
+      "title": "Multidimensional arrays",
+      "text": "A rectangular C array int m[R][C] is an array of R arrays of C int elements. Access m[r][c] using both bounds. Row-first traversal visits the inner arrays in their stored order."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int m[2][3]={{1,2,3},{4,5,6}}; printf(\"%d\\n\",m[1][2]);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 6.",
+      "expected_stdout": "6\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.023.v2.practice",
+        "question": "Which coordinate holds 2?",
+        "options": [
+          "[2][0]",
+          "[1][0]",
+          "[0][1]",
+          "[1][1]"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Find the first row and second column.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Row zero, column one holds two."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.023.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "6",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 6."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Sum a rectangular matrix using its two dimensions separately."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.024.v2",
+    "lesson_id": "kinetic.c.024.v2",
+    "planning_id": "plan.c.024",
+    "version": "1.0.0",
+    "skill_id": "c.strings_c",
+    "srs_concept_tag": "c.strings_c",
+    "title": "Strings",
+    "domain": "c",
+    "language": "c",
+    "description": "A C string is a sequence of characters ending in a null character.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Strings",
+      "Compare sizeof and strlen for a larger initialized char buffer."
+    ],
+    "concept_explanation": {
+      "title": "Strings",
+      "text": "A C string is a sequence of characters ending in a null character. A char array holding a string needs capacity for its characters plus the terminator. strlen counts characters before the first null."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char s[]=\"code\"; printf(\"%zu %zu\\n\",strlen(s),sizeof s);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 4 5.",
+      "expected_stdout": "4 5\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.024.v2.practice",
+        "question": "How many char slots are needed to store \"exam\" as a string?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "8"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Reserve one extra slot for the terminator.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Four letters plus one null character require five slots."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.024.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "4 5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 4 5."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Compare sizeof and strlen for a larger initialized char buffer."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.arrays.01.v2",
+    "lesson_id": "kinetic.c.arrays.01.v2",
+    "planning_id": "expand.c.arrays.01",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Array length before decay",
+    "domain": "c",
+    "language": "c",
+    "description": "At the declaration scope, sizeof array / sizeof array[0] yields the element count.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Array length before decay",
+      "Pass an explicit size_t length computed in the caller."
+    ],
+    "concept_explanation": {
+      "title": "Array length before decay",
+      "text": "At the declaration scope, sizeof array / sizeof array[0] yields the element count. After passing it as an ordinary array parameter, the parameter is adjusted to a pointer and sizeof no longer measures the array."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={3,8,1,9}; printf(\"%zu\\n\",sizeof a/sizeof a[0]);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 4.",
+      "expected_stdout": "4\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.arrays.01.v2.practice",
+        "question": "Why is sizeof parameter / sizeof parameter[0] wrong for int parameter[]?",
+        "options": [
+          "C arrays always have one element",
+          "sizeof returns a string",
+          "The array is copied",
+          "The parameter is an int*"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Look at the adjusted parameter type.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The size of a pointer does not encode the number of elements."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.01.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "4",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 4."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Pass an explicit size_t length computed in the caller."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.arrays.02.v2",
+    "lesson_id": "kinetic.c.arrays.02.v2",
+    "planning_id": "expand.c.arrays.02",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Pass array with explicit length",
+    "domain": "c",
+    "language": "c",
+    "description": "An array parameter is adjusted to a pointer; pass a separate element count.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pass array with explicit length",
+      "Define and test the input contract for total(NULL,0) and reject NULL with positive length."
+    ],
+    "concept_explanation": {
+      "title": "Pass array with explicit length",
+      "text": "An array parameter is adjusted to a pointer; pass a separate element count. The callee must access only the range that the caller guarantees is valid."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int total(const int *a,size_t n){int s=0;for(size_t i=0;i<n;i++)s+=a[i];return s;}\nint main(void) {\n    int a[]={4,7,9}; printf(\"%d\\n\",total(a,2));\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 11.",
+      "expected_stdout": "11\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.arrays.02.v2.practice",
+        "question": "What does total(a,0) return?",
+        "options": [
+          "20",
+          "Error always",
+          "0",
+          "4"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The loop has zero visits.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The sum identity remains zero."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.02.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "11",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 11."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Define and test the input contract for total(NULL,0) and reject NULL with positive length."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.arrays.03.v2",
+    "lesson_id": "kinetic.c.arrays.03.v2",
+    "planning_id": "expand.c.arrays.03",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Find first and last positions",
+    "domain": "c",
+    "language": "c",
+    "description": "A first-match index is updated only once; a last-match index can be updated on every match.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Find first and last positions",
+      "Return first and last matching positions for absent, singleton and duplicate-heavy arrays."
+    ],
+    "concept_explanation": {
+      "title": "Find first and last positions",
+      "text": "A first-match index is updated only once; a last-match index can be updated on every match. Keep an absence marker or a separate found flag. This example uses small int indices."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={4,8,4,4},first=-1,last=-1; for(int i=0;i<4;i++)if(a[i]==4){if(first==-1)first=i;last=i;} printf(\"%d %d\\n\",first,last);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 0 3.",
+      "expected_stdout": "0 3\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.arrays.03.v2.practice",
+        "question": "For target 8, what is the pair?",
+        "options": [
+          "-1 -1",
+          "0 3",
+          "1 1",
+          "1 3"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Only index one matches.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "First and last coincide."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.03.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0 3",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 0 3."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Return first and last matching positions for absent, singleton and duplicate-heavy arrays."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.arrays.04.v2",
+    "lesson_id": "kinetic.c.arrays.04.v2",
+    "planning_id": "expand.c.arrays.04",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Shift elements with spare capacity",
+    "domain": "c",
+    "language": "c",
+    "description": "Insert into a buffer with spare capacity by moving the suffix from right to left.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Shift elements with spare capacity",
+      "Check capacity and index before shifting; trace front insertion."
+    ],
+    "concept_explanation": {
+      "title": "Shift elements with spare capacity",
+      "text": "Insert into a buffer with spare capacity by moving the suffix from right to left. Each read must occur before its slot is overwritten. The physical array has fixed capacity; logical length is tracked separately."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[4]={2,4,6}; for(int j=3;j>1;j--)a[j]=a[j-1]; a[1]=9; printf(\"%d %d %d %d\\n\",a[0],a[1],a[2],a[3]);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 2 9 4 6.",
+      "expected_stdout": "2 9 4 6\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.arrays.04.v2.practice",
+        "question": "How many existing elements move when inserting at logical length?",
+        "options": [
+          "0",
+          "1",
+          "length",
+          "length+1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Appending needs no suffix shift if capacity exists.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The new slot is already at the end."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.04.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "2 9 4 6"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 2 9 4 6."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Check capacity and index before shifting; trace front insertion."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.arrays.05.v2",
+    "lesson_id": "kinetic.c.arrays.05.v2",
+    "planning_id": "expand.c.arrays.05",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Copy overlapping buffers with memmove",
+    "domain": "c",
+    "language": "c",
+    "description": "memmove copies a byte range correctly even when source and destination overlap.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Copy overlapping buffers with memmove",
+      "Delete an array element by moving the remaining suffix left using memmove."
+    ],
+    "concept_explanation": {
+      "title": "Copy overlapping buffers with memmove",
+      "text": "memmove copies a byte range correctly even when source and destination overlap. memcpy requires nonoverlapping ranges. Compute the byte count from element count and element size, and ensure both ranges are valid."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={1,2,3,0}; memmove(a+1,a,3*sizeof a[0]); printf(\"%d %d %d %d\\n\",a[0],a[1],a[2],a[3]);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 1 1 2 3.",
+      "expected_stdout": "1 1 2 3\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.arrays.05.v2.practice",
+        "question": "Which routine is appropriate for overlapping regions?",
+        "options": [
+          "memmove",
+          "strlen",
+          "strcmp",
+          "memcpy"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The copy must preserve source bytes despite overlap.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "memmove has the required overlap semantics."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.05.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "1 1 2 3",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 1 1 2 3."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Delete an array element by moving the remaining suffix left using memmove."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.arrays.06.v2",
+    "lesson_id": "kinetic.c.arrays.06.v2",
+    "planning_id": "expand.c.arrays.06",
+    "version": "1.0.0",
+    "skill_id": "c.strings_c",
+    "srs_concept_tag": "c.strings_c",
+    "title": "Compare strings with strcmp",
+    "domain": "c",
+    "language": "c",
+    "description": "strcmp compares two null-terminated strings lexicographically as unsigned characters.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compare strings with strcmp",
+      "Compare two same-length strings that differ in their final character."
+    ],
+    "concept_explanation": {
+      "title": "Compare strings with strcmp",
+      "text": "strcmp compares two null-terminated strings lexicographically as unsigned characters. Its sign expresses less, equal or greater; exact nonzero values are not specified. Comparing char pointers with == compares addresses, not string contents."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char a[]=\"cat\",b[]=\"cat\"; printf(\"%d\\n\",strcmp(a,b)==0);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 1.",
+      "expected_stdout": "1\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.arrays.06.v2.practice",
+        "question": "Which condition tests content equality?",
+        "options": [
+          "strlen(a)==strlen(b) always",
+          "sizeof a==sizeof b",
+          "a==b",
+          "strcmp(a,b)==0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Use the comparison function's zero result.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Equal contents produce zero from strcmp."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.06.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "Undefined behavior for this valid example",
+          "1",
+          "0",
+          "-1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 1."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Compare two same-length strings that differ in their final character."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.arrays.07.v2",
+    "lesson_id": "kinetic.c.arrays.07.v2",
+    "planning_id": "expand.c.arrays.07",
+    "version": "1.0.0",
+    "skill_id": "c.strings_c",
+    "srs_concept_tag": "c.strings_c",
+    "title": "Bound string concatenation",
+    "domain": "c",
+    "language": "c",
+    "description": "Concatenation requires enough destination capacity for both string lengths and the null terminator.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bound string concatenation",
+      "Handle the exact-fit case and the one-byte-too-small case without overflow."
+    ],
+    "concept_explanation": {
+      "title": "Bound string concatenation",
+      "text": "Concatenation requires enough destination capacity for both string lengths and the null terminator. Verify the available space before strcat; never assume capacity from strlen alone."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    char dest[8]=\"ab\"; const char *src=\"cd\"; if(strlen(src)<sizeof dest-strlen(dest))strcat(dest,src); puts(dest);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: abcd.",
+      "expected_stdout": "abcd\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.arrays.07.v2.practice",
+        "question": "What minimum capacity stores \"abc\" plus \"de\" as a string?",
+        "options": [
+          "7",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Count five characters and one terminator.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Six char slots are required."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.arrays.07.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "abcd",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: abcd."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Handle the exact-fit case and the one-byte-too-small case without overflow."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.026.v2",
+    "lesson_id": "kinetic.c.026.v2",
+    "planning_id": "plan.c.026",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Pointer types",
+    "domain": "c",
+    "language": "c",
+    "description": "A pointer type identifies the kind of object it can point to.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pointer types",
+      "Declare pointers to int and double and explain why their dereference types differ."
+    ],
+    "concept_explanation": {
+      "title": "Pointer types",
+      "text": "A pointer type identifies the kind of object it can point to. The pointee type determines dereferencing and pointer arithmetic. Initialize pointers with a valid address or null before use."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=7; int *p=&n; printf(\"%d\\n\",*p);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
+      "expected_stdout": "7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.026.v2.practice",
+        "question": "What is the type of &n when n is int?",
+        "options": [
+          "int",
+          "int*",
+          "char*",
+          "void"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Address-of produces a pointer to the object type.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "&n has type int*."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.026.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "7"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Declare pointers to int and double and explain why their dereference types differ."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.027.v2",
+    "lesson_id": "kinetic.c.027.v2",
+    "planning_id": "plan.c.027",
+    "version": "1.0.0",
+    "skill_id": "c.memory_addresses",
+    "srs_concept_tag": "c.memory_addresses",
+    "title": "Address and dereference",
+    "domain": "c",
+    "language": "c",
+    "description": "The address-of operator obtains an object's address.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Address and dereference",
+      "Trace two valid pointers to the same object and writes through each."
+    ],
+    "concept_explanation": {
+      "title": "Address and dereference",
+      "text": "The address-of operator obtains an object's address. Dereference through a valid pointer accesses the object at that address. A write through the pointer changes that object, not a separate copy."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int n=4; int *p=&n; *p+=6; printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 10.",
+      "expected_stdout": "10\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.027.v2.practice",
+        "question": "What does p=&n establish?",
+        "options": [
+          "p points to n",
+          "n becomes a pointer",
+          "p becomes null",
+          "p stores a copy of n"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Address and value are different.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The pointer designates n."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.027.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "10",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 10."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Trace two valid pointers to the same object and writes through each."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.028.v2",
+    "lesson_id": "kinetic.c.028.v2",
+    "planning_id": "plan.c.028",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Pointer arithmetic",
+    "domain": "c",
+    "language": "c",
+    "description": "Pointer arithmetic is scaled in units of the pointed-to type, and must stay within the same array or its one-past position.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pointer arithmetic",
+      "Traverse an array with a pointer and a valid one-past end sentinel."
+    ],
+    "concept_explanation": {
+      "title": "Pointer arithmetic",
+      "text": "Pointer arithmetic is scaled in units of the pointed-to type, and must stay within the same array or its one-past position. Adding one to an int pointer advances one int element, not one byte."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={3,8,5}; int *p=a; p+=2; printf(\"%d\\n\",*p);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 5.",
+      "expected_stdout": "5\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.028.v2.practice",
+        "question": "What does *(a+1) yield for the example?",
+        "options": [
+          "5",
+          "1",
+          "3",
+          "8"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Advance by one element from the start.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Index one holds eight."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.028.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "5",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 5."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Traverse an array with a pointer and a valid one-past end sentinel."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.029.v2",
+    "lesson_id": "kinetic.c.029.v2",
+    "planning_id": "plan.c.029",
+    "version": "1.0.0",
+    "skill_id": "c.arrays_c",
+    "srs_concept_tag": "c.arrays_c",
+    "title": "Array decay",
+    "domain": "c",
+    "language": "c",
+    "description": "In most expressions an array is converted to a pointer to its first element.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Array decay",
+      "Compare sizeof a and sizeof p without assuming pointer size."
+    ],
+    "concept_explanation": {
+      "title": "Array decay",
+      "text": "In most expressions an array is converted to a pointer to its first element. Exceptions include sizeof and unary &. Pointer arithmetic and array indexing are connected, but a pointer variable is not an array object."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={7,2,4}; int *p=a; printf(\"%d %d\\n\",p[0],*(p+2));\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7 4.",
+      "expected_stdout": "7 4\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.029.v2.practice",
+        "question": "Which expression gives the complete array size in its declaration scope?",
+        "options": [
+          "strlen(a)",
+          "sizeof p",
+          "sizeof a",
+          "sizeof *p"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "sizeof does not decay its array operand.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "sizeof a measures all three elements."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.029.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "7 4",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7 4."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Compare sizeof a and sizeof p without assuming pointer size."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.030.v2",
+    "lesson_id": "kinetic.c.030.v2",
+    "planning_id": "plan.c.030",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Pointer parameters",
+    "domain": "c",
+    "language": "c",
+    "description": "C function arguments are copied, including pointers.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pointer parameters",
+      "Implement a swap of two int objects through pointer parameters."
+    ],
+    "concept_explanation": {
+      "title": "Pointer parameters",
+      "text": "C function arguments are copied, including pointers. A copied pointer still designates the same object, so a valid dereference can mutate caller-owned state. Reassigning the parameter itself does not reassign the caller's pointer."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic void increment(int *p){++*p;}\nint main(void) {\n    int n=6; increment(&n); printf(\"%d\\n\",n);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 7.",
+      "expected_stdout": "7\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.030.v2.practice",
+        "question": "Which call supplies a pointer to integer n?",
+        "options": [
+          "increment(n)",
+          "increment(&n)",
+          "increment(*n)",
+          "increment(sizeof n)"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use address-of to obtain int*.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "&n identifies the object to update."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.030.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "7"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 7."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Implement a swap of two int objects through pointer parameters."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.031.v2",
+    "lesson_id": "kinetic.c.031.v2",
+    "planning_id": "plan.c.031",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Double pointers",
+    "domain": "c",
+    "language": "c",
+    "description": "A pointer-to-pointer stores the address of a pointer object.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Double pointers",
+      "Repoint p through pp from one int to another and trace the final target."
+    ],
+    "concept_explanation": {
+      "title": "Double pointers",
+      "text": "A pointer-to-pointer stores the address of a pointer object. Dereferencing once obtains that pointer; dereferencing twice accesses the pointed-to object if both levels are valid."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=3; int *p=&x; int **pp=&p; **pp=8; printf(\"%d\\n\",x);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 8.",
+      "expected_stdout": "8\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.031.v2.practice",
+        "question": "What is *pp in this example?",
+        "options": [
+          "The integer x itself",
+          "Always NULL",
+          "The address of pp",
+          "The pointer p's stored value"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Dereference exactly one level.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "It is the int* pointing at x."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.031.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "8",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 8."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Repoint p through pp from one int to another and trace the final target."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.032.v2",
+    "lesson_id": "kinetic.c.032.v2",
+    "planning_id": "plan.c.032",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Const pointers",
+    "domain": "c",
+    "language": "c",
+    "description": "const int *p permits reading the int through p but not writing it through that expression; int *const p fixes the pointer object itself.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Const pointers",
+      "Write separate examples of read-only access and a non-reassignable pointer."
+    ],
+    "concept_explanation": {
+      "title": "Const pointers",
+      "text": "const int *p permits reading the int through p but not writing it through that expression; int *const p fixes the pointer object itself. They constrain different parts of the declaration."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int x=4,y=9; const int *p=&x; p=&y; printf(\"%d\\n\",*p);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 9.",
+      "expected_stdout": "9\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.032.v2.practice",
+        "question": "Which declaration fixes the pointer but allows mutation of its int target?",
+        "options": [
+          "const int *const p",
+          "int p",
+          "const int *p",
+          "int *const p"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The const after * qualifies the pointer.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "int *const p cannot be reassigned."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.032.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "9",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 9."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Write separate examples of read-only access and a non-reassignable pointer."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.033.v2",
+    "lesson_id": "kinetic.c.033.v2",
+    "planning_id": "plan.c.033",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Function pointers",
+    "domain": "c",
+    "language": "c",
+    "description": "A function pointer designates a function with a compatible type.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Function pointers",
+      "Add a doubling callback and invoke both callbacks through apply."
+    ],
+    "concept_explanation": {
+      "title": "Function pointers",
+      "text": "A function pointer designates a function with a compatible type. It can be passed as a callback. Call only through a compatible function pointer; a cast does not repair incompatible calling conventions."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int square(int x){return x*x;}\nstatic int apply(int (*f)(int),int x){return f(x);}\nint main(void) {\n    printf(\"%d\\n\",apply(square,5));\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 25.",
+      "expected_stdout": "25\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.033.v2.practice",
+        "question": "What parameter type accepts a function taking int and returning int?",
+        "options": [
+          "void *f always",
+          "int *f",
+          "int (*f)(int)",
+          "int f"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Parentheses bind * to the parameter name.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The declared pointer targets a matching function type."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.033.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "25",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 25."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Add a doubling callback and invoke both callbacks through apply."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.pointers.01.v2",
+    "lesson_id": "kinetic.c.pointers.01.v2",
+    "planning_id": "expand.c.pointers.01",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Null checks and pointer contracts",
+    "domain": "c",
+    "language": "c",
+    "description": "Null means a pointer does not designate an object or function.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Null checks and pointer contracts",
+      "Specify null behavior for a function that reads an optional configuration value."
+    ],
+    "concept_explanation": {
+      "title": "Null checks and pointer contracts",
+      "text": "Null means a pointer does not designate an object or function. Check the pointer before dereferencing if null is permitted by the interface. Null checking alone does not prove nonnull pointers are valid."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic int read_or(const int *p,int fallback){return p?*p:fallback;}\nint main(void) {\n    printf(\"%d\\n\",read_or(NULL,-1));\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: -1.",
+      "expected_stdout": "-1\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.pointers.01.v2.practice",
+        "question": "What happens when a valid pointer to 8 is passed?",
+        "options": [
+          "-1",
+          "0",
+          "8",
+          "Error"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The true conditional operand reads the object.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "It returns eight."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.01.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "Undefined behavior for this valid example",
+          "-1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: -1."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Specify null behavior for a function that reads an optional configuration value."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.pointers.02.v2",
+    "lesson_id": "kinetic.c.pointers.02.v2",
+    "planning_id": "expand.c.pointers.02",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "One-past pointer is not dereferenceable",
+    "domain": "c",
+    "language": "c",
+    "description": "The one-past pointer can serve as an end sentinel for an array.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "One-past pointer is not dereferenceable",
+      "Explain why p<=a+3 is wrong as a dereferencing loop condition."
+    ],
+    "concept_explanation": {
+      "title": "One-past pointer is not dereferenceable",
+      "text": "The one-past pointer can serve as an end sentinel for an array. It may be formed and compared within that array, but it must not be dereferenced. Stop before reaching it."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={2,4,6}; int s=0; for(int *p=a;p!=a+3;p++)s+=*p; printf(\"%d\\n\",s);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 12.",
+      "expected_stdout": "12\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.pointers.02.v2.practice",
+        "question": "Which expression is safe to form but not dereference?",
+        "options": [
+          "a+2",
+          "a+3",
+          "a+0",
+          "a+1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The array has three elements.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "a+3 is the one-past pointer."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.02.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "1",
+          "-1",
+          "12",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 12."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Explain why p<=a+3 is wrong as a dereferencing loop condition."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.pointers.03.v2",
+    "lesson_id": "kinetic.c.pointers.03.v2",
+    "planning_id": "expand.c.pointers.03",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Pointer to an array versus array of pointers",
+    "domain": "c",
+    "language": "c",
+    "description": "int (*p)[3] is a pointer to an array of three ints; int *p[3] is an array of three pointers to int.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pointer to an array versus array of pointers",
+      "Declare an array of two int pointers separately and explain how it differs."
+    ],
+    "concept_explanation": {
+      "title": "Pointer to an array versus array of pointers",
+      "text": "int (*p)[3] is a pointer to an array of three ints; int *p[3] is an array of three pointers to int. Parentheses change declarator binding, which changes the type and pointer arithmetic."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int m[2][3]={{1,2,3},{4,5,6}}; int (*p)[3]=m; printf(\"%d\\n\",p[1][1]);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 5.",
+      "expected_stdout": "5\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.pointers.03.v2.practice",
+        "question": "What does p+1 designate?",
+        "options": [
+          "The last column",
+          "An unrelated allocation",
+          "The next single int",
+          "The next row of three ints"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The pointed-to type is an array of three ints.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "Advancing one pointer step reaches row one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.03.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "-1",
+          "5",
+          "0",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 5."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Declare an array of two int pointers separately and explain how it differs."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.pointers.04.v2",
+    "lesson_id": "kinetic.c.pointers.04.v2",
+    "planning_id": "expand.c.pointers.04",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Pointer comparison within one array",
+    "domain": "c",
+    "language": "c",
+    "description": "Relational comparison and subtraction of pointers are meaningful within the same array (including one-past, subject to representability).",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pointer comparison within one array",
+      "Use pointer subtraction to find a valid index, and explain its same-array precondition."
+    ],
+    "concept_explanation": {
+      "title": "Pointer comparison within one array",
+      "text": "Relational comparison and subtraction of pointers are meaningful within the same array (including one-past, subject to representability). Do not use relational comparisons to order arbitrary unrelated objects."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\n\nint main(void) {\n    int a[]={1,2,3,4}; int *p=a+1,*q=a+3; printf(\"%td %d\\n\",q-p,p<q);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 2 1.",
+      "expected_stdout": "2 1\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.pointers.04.v2.practice",
+        "question": "What does q-p count?",
+        "options": [
+          "Always one",
+          "Bytes",
+          "Elements between positions",
+          "The value of q"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Pointer subtraction within an array uses element units.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The difference is two elements."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.04.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "2 1",
+          "0",
+          "1",
+          "-1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 2 1."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Use pointer subtraction to find a valid index, and explain its same-array precondition."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.c.pointers.05.v2",
+    "lesson_id": "kinetic.c.pointers.05.v2",
+    "planning_id": "expand.c.pointers.05",
+    "version": "1.0.0",
+    "skill_id": "c.pointers",
+    "srs_concept_tag": "c.pointers",
+    "title": "Pointer-to-pointer output parameter",
+    "domain": "c",
+    "language": "c",
+    "description": "Use a pointer-to-pointer when a function must update a caller's pointer object.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pointer-to-pointer output parameter",
+      "Implement a function that sets a caller's output pointer only on success."
+    ],
+    "concept_explanation": {
+      "title": "Pointer-to-pointer output parameter",
+      "text": "Use a pointer-to-pointer when a function must update a caller's pointer object. The address of the pointer is passed by value; writing through it changes the caller's pointer."
+    },
+    "worked_example": {
+      "title": "Run and trace a complete C17 program",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n#include <stdint.h>\n#include <inttypes.h>\n#include <stdbool.h>\n#include <errno.h>\n#include <stddef.h>\n#include <assert.h>\nstatic void select_value(int **out,int *target){*out=target;}\nint main(void) {\n    int a=2,b=9; int *p=&a; select_value(&p,&b); printf(\"%d\\n\",*p);\n    return 0;\n}\n",
+      "problem": "Predict stdout before compiling.",
+      "explanation": "Trace the state and the final output statement. Expected stdout: 9.",
+      "expected_stdout": "9\n",
+      "compile_standard": "c17"
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.c.pointers.05.v2.practice",
+        "question": "If select_value instead accepted int *out and assigned out=target, what would caller p still point to?",
+        "options": [
+          "b",
+          "a",
+          "NULL",
+          "Both"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Reassignment would affect only the copied parameter.",
+          "Apply the contract to the changed example, not just the original output."
+        ],
+        "explanation": "The caller's pointer would remain unchanged."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.c.pointers.05.v2.check",
+        "question": "Which output matches the worked program?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the actual printf or puts statement.",
+          "Trace the state immediately before the output statement."
+        ],
+        "explanation": "Expected stdout: 9."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the mechanism independently",
+      "problem": "Implement a function that sets a caller's output pointer only on success."
+    },
+    "source_provenance": {
+      "source": "Original authored C17 placement preparation; not employer-attributed"
+    },
+    "review_state": "unverified"
+  }
+]
