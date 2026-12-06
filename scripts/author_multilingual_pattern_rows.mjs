@@ -30,7 +30,7 @@ export function buildRows(plan,groupId,specs,settings={}){
   }
   text=text.replaceAll("WIDE","long").replaceAll("CAST","(long)").replaceAll("ABS","Math.abs");
   text=text.replace(/RESULT\(([^;\n]+?)\);/g,(_,x)=>'System.out.println('+x+');');
-  text=text.replaceAll("ARRAYOUT",'for(int i=0;i<n;i++){if(i>0)System.out.print(" ");System.out.print(a[i]);}System.out.println();');
+  text=text.replaceAll("ARRAYOUT",'for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(" ");System.out.print(a[outputIndex]);}System.out.println();');
   return "import java.util.*;\npublic class Main{"+(custom.javadecl||"")+"\npublic static void main(String[] args){int[] a={"+a.join(",")+"};int n=a.length;\n"+text+"\n}}\n";
  };
  const lenses=Object.fromEntries(Object.keys(standards).map((lang,i)=>[lang,{overview:libs[i],library:libs[i],complexity:cost,pitfall:pitfalls[i],compile_standard:standards[lang],teaching_cases:fixtures.map(([label,a,k,out,why,m])=>({label,code:build(lang,a,k,m),illustrative_output:String(out)+"\n",reasoning:why}))}]));
