@@ -568,6 +568,163 @@ CANONICAL_SKILL_DOMAINS: Dict[str, Dict[str, str]] = {
     },
 }
 
+# Existing curriculum graph competencies, previously absent from the registry.
+# Preserve language-specific and granular competencies rather than collapsing
+# them into broad domains. Only exact synonyms use the explicit alias table.
+GRAPH_SKILL_ADDITIONS = {
+    "c": {
+        "variables": "C variables and types",
+        "operators": "C operators",
+        "conditionals": "C conditionals",
+        "loops": "C loops",
+        "functions": "C functions",
+        "undefined_behavior": "C undefined behavior"
+    },
+    "python": {
+        "variables": "Python variables",
+        "iterators": "Python iterators",
+        "functions": "Python functions",
+        "lists": "Python lists",
+        "dictionaries": "Python dictionaries",
+        "sets": "Python sets",
+        "strings": "Python strings",
+        "conditionals": "Python conditionals",
+        "loops": "Python loops",
+        "scope": "Python scope",
+        "expressions": "Python expressions",
+        "comparisons": "Python comparisons",
+        "boolean": "Python boolean logic",
+        "branching": "Python branching",
+        "while": "Python while loops",
+        "for_loops": "Python for loops",
+        "nested_loops": "Python nested loops",
+        "loop_control": "Python loop control",
+        "arrays": "Python arrays",
+        "return_values": "Python return values",
+        "composition": "Python composition",
+        "data_organization": "Python data organization",
+        "collections": "Python collections",
+        "oop_classes": "Python OOP classes",
+        "inheritance": "Python inheritance",
+        "oop": "Python OOP concepts",
+        "recursion": "Python recursion",
+        "debugging": "Python debugging"
+    },
+    "java": {
+        "strings": "Java strings",
+        "arrays": "Java arrays",
+        "packages": "Java packages"
+    },
+    "dsa": {
+        "complexity": "Time and Space Complexity",
+        "big_o": "Big O Notation",
+        "linear_search": "Linear Search",
+        "sorting_basic": "Basic Sorting (Bubble, Selection, Insertion)",
+        "sorting_efficient": "Efficient Sorting (Merge, Quick)",
+        "linked_list_singly": "Singly Linked List",
+        "linked_list_doubly": "Doubly Linked List",
+        "linked_list_circular": "Circular Linked List",
+        "queue": "Queue",
+        "deque": "Deque",
+        "binary_tree": "Binary Tree",
+        "binary_heap": "Binary Heap",
+        "graph_traversal": "Graph Traversal (BFS/DFS)",
+        "shortest_path": "Shortest Path Algorithms",
+        "mathematical": "Mathematical Algorithms",
+        "mixed_problems": "Mixed and Unfamiliar Problems",
+        "invariants": "Loop Invariants"
+    },
+    "aptitude": {
+        "simplification": "Simplification",
+        "ratio_proportion": "Ratio and Proportion",
+        "averages": "Averages",
+        "time_work": "Time and Work",
+        "speed_time_distance": "Speed, Time and Distance",
+        "ages": "Problems on Ages",
+        "geometry": "Geometry",
+        "mensuration": "Mensuration"
+    },
+    "reasoning": {
+        "number_series": "Number Series",
+        "classification": "Classification",
+        "logical_deductions": "Logical Deductions",
+        "logical_puzzles": "Logical Puzzles",
+        "input_output": "Input-Output Reasoning",
+        "nonverbal_reasoning": "Nonverbal Reasoning"
+    },
+    "pseudocode": {
+        "variables_state": "Pseudocode Variables and State",
+        "arithmetic_expressions": "Pseudocode Arithmetic Expressions",
+        "comparisons_conditions": "Pseudocode Comparisons and Conditions",
+        "boolean_logic": "Pseudocode Boolean Logic",
+        "nested_conditions": "Pseudocode Nested Conditions",
+        "iteration": "Pseudocode Iteration",
+        "nested_loops": "Pseudocode Nested Loops",
+        "arrays": "Pseudocode Arrays",
+        "strings": "Pseudocode Strings",
+        "functions": "Pseudocode Functions",
+        "recursion": "Pseudocode Recursion",
+        "bitwise": "Pseudocode Bitwise Operations",
+        "output_prediction": "Pseudocode Output Prediction",
+        "dry_running": "Pseudocode Dry Running",
+        "bug_identification": "Pseudocode Bug Identification",
+        "algorithm_correctness": "Pseudocode Algorithm Correctness",
+        "complexity": "Pseudocode Complexity Analysis"
+    },
+    "computational_thinking": {
+        "understanding_problems": "Understanding Problems",
+        "inputs_outputs": "Identifying Inputs and Outputs",
+        "sequential_execution": "Sequential Execution",
+        "variables_state": "Values, Variables and State",
+        "arithmetic_expressions": "Arithmetic Expressions",
+        "boolean_logic": "Boolean Logic",
+        "comparisons_conditions": "Comparisons and Conditions",
+        "logical_operators": "Logical Operators",
+        "short_circuit": "Short-Circuit Evaluation",
+        "decision_making": "Decision-Making",
+        "iteration": "Iteration and Repetition",
+        "loop_boundaries": "Loop Boundaries",
+        "counters_accumulators": "Counters and Accumulators",
+        "nested_iteration": "Nested Iteration",
+        "functions_decomposition": "Functions and Decomposition",
+        "parameters_return": "Parameters and Return Values",
+        "scope_state": "Scope and State Changes",
+        "pseudocode": "Pseudocode",
+        "dry_running": "Dry Running and Tracing",
+        "debugging": "Debugging",
+        "test_case_construction": "Test-Case Construction",
+        "boundary_conditions": "Boundary Conditions",
+        "algorithm_correctness": "Algorithm Correctness",
+        "invariants": "Invariants",
+        "time_space_complexity": "Introductory Time and Space Complexity",
+        "comparing_alternatives": "Comparing Alternative Solutions",
+        "applying_to_unfamiliar": "Applying Computational Thinking to Unfamiliar Problems"
+    }
+}
+for _domain, _skills in GRAPH_SKILL_ADDITIONS.items():
+    CANONICAL_SKILL_DOMAINS[_domain].update(_skills)
+
+GRAPH_SKILL_ALIASES = {
+    "dsa.prefix_sums": "dsa.prefix_sum",
+    "dsa.binary_search_tree": "dsa.bst",
+    "dsa.trie": "dsa.tries",
+    "dsa.disjoint_set": "dsa.union_find",
+    "dsa.dynamic_programming": "dsa.dp",
+    "aptitude.percentages": "aptitude.percentage_fundamentals",
+    "aptitude.mixtures_allegations": "aptitude.mixtures_alligation",
+    "reasoning.ranking_ordering": "reasoning.ordering_ranking",
+    "python.dicts": "python.dictionaries"
+}
+
+
+def graph_skill_id(value):
+    """Resolve exact canonical identities or reviewed graph spelling aliases only."""
+    if not isinstance(value, str):
+        return None
+    key = GRAPH_SKILL_ALIASES.get(value, value)
+    return key if is_canonical(key) else None
+
+
 
 def _build_reverse_index() -> Dict[str, str]:
     """Build {any_name: canonical_id} for all known synonyms."""
