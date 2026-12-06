@@ -483,7 +483,7 @@ class DailyPlanner:
             value = skill.get("mastery_level")
             if isinstance(value, str) and value in {f"level_{n}" for n in range(6)}:
                 value = int(value[-1])
-            levels[skill["skill_id"]] = value if type(value) is int and 0 <= value <= 5 else 0
+            levels[skill["skill_id"]] = value if type(value) is int and 0 <= value <= 5 and int(skill.get("distinct_questions", 0)) >= 6 else 0
         return levels
 
     def _difficulty_fit(self, difficulty: str, preferences: Optional[dict] = None) -> float:
