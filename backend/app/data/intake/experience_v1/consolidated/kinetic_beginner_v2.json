@@ -5775,6 +5775,231 @@
     "review_state": "unverified"
   },
   {
+    "lesson_id": "kinetic.beginner.functions.01.v1",
+    "slug": "kinetic.beginner.functions.01.v1",
+    "planning_id": "expand.foundation.functions.01",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Function purpose",
+    "domain": "shared_programming",
+    "description": "A function gives a computation a name and an interface.",
+    "difficulty": "beginner",
+    "est_minutes": 5,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "concise_explanation",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Function purpose",
+      "Separate an attendance calculation from input reading and output formatting."
+    ],
+    "concept_explanation": {
+      "title": "Function purpose",
+      "text": "A function gives a computation a name and an interface. It lets callers reuse behavior without repeating its implementation. Start with the responsibility: what inputs are needed, what output should be returned, and what state may change?"
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A bill program uses subtotal(price,quantity) for each item instead of repeating multiplication throughout the program.",
+      "explanation": "The named computation can be tested separately and reused with different arguments."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.01.v1.practice",
+        "question": "What is the main benefit of extracting a repeated calculation?",
+        "options": [
+          "It guarantees constant time",
+          "Reusable named behavior",
+          "It removes every bug",
+          "It makes input unnecessary"
+        ],
+        "correct_index": 1,
+        "explanation": "One implementation can serve many calls.",
+        "hints": [
+          "Think about reuse and responsibility.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.01.v1.check",
+        "question": "Which responsibility suits a small calculation function?",
+        "options": [
+          "Calculate tax, read files, display menus and reset passwords",
+          "Choose a random answer",
+          "Change unrelated globals",
+          "Calculate the tax for a given subtotal and rate"
+        ],
+        "correct_index": 3,
+        "explanation": "A focused interface is easier to test.",
+        "hints": [
+          "Choose one coherent computation.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Separate an attendance calculation from input reading and output formatting."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.02.v1",
+    "slug": "kinetic.beginner.functions.02.v1",
+    "planning_id": "expand.foundation.functions.02",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Definition and call",
+    "domain": "shared_programming",
+    "description": "Defining a function describes its body; calling it executes that body.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Definition and call",
+      "Define a function computing rectangle area, then call it for two inputs."
+    ],
+    "concept_explanation": {
+      "title": "Definition and call",
+      "text": "Defining a function describes its body; calling it executes that body. A call transfers control to the function, initializes its parameters and later returns control to the caller. The exact declaration and definition syntax varies by language."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: def square(x): return x*x. Later y=square(4).",
+      "explanation": "The definition creates a callable function. The call evaluates its body and returns 16."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.02.v1.practice",
+        "question": "What value is assigned to y?",
+        "options": [
+          "8",
+          "16",
+          "None",
+          "4"
+        ],
+        "correct_index": 1,
+        "explanation": "4×4=16.",
+        "hints": [
+          "Substitute the argument into the calculation.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.02.v1.check",
+        "question": "Does defining square necessarily execute its body?",
+        "options": [
+          "Only if x is zero",
+          "Always twice",
+          "Yes",
+          "No"
+        ],
+        "correct_index": 3,
+        "explanation": "The body runs when invoked.",
+        "hints": [
+          "Distinguish definition from call.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Define a function computing rectangle area, then call it for two inputs."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.03.v1",
+    "slug": "kinetic.beginner.functions.03.v1",
+    "planning_id": "expand.foundation.functions.03",
+    "version": "1.0.0",
+    "skill_id": "coding.parameters",
+    "srs_concept_tag": "coding.parameters",
+    "title": "Parameters versus arguments",
+    "domain": "shared_programming",
+    "description": "Parameters are the names in a function's interface; arguments are the values or expressions supplied at a call.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Parameters versus arguments",
+      "Construct two calls to a function where changing argument order changes the result."
+    ],
+    "concept_explanation": {
+      "title": "Parameters versus arguments",
+      "text": "Parameters are the names in a function's interface; arguments are the values or expressions supplied at a call. Position or named-argument rules determine which argument binds to which parameter. Subtraction makes order visible."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: def difference(a,b): return a-b. Call difference(9,4).",
+      "explanation": "a receives 9 and b receives 4; the result is 5."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.03.v1.practice",
+        "question": "Which is a parameter in this definition?",
+        "options": [
+          "a",
+          "5",
+          "9",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "a names an input in the interface.",
+        "hints": [
+          "Look at the definition, not the call.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.03.v1.check",
+        "question": "What does difference(4,9) return?",
+        "options": [
+          "0",
+          "5",
+          "-5",
+          "13"
+        ],
+        "correct_index": 2,
+        "explanation": "4−9=−5.",
+        "hints": [
+          "The first argument binds to a.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Construct two calls to a function where changing argument order changes the result."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
     "lesson_id": "kinetic.beginner.functions.04.v1",
     "slug": "kinetic.beginner.functions.04.v1",
     "planning_id": "expand.foundation.functions.04",
@@ -5843,6 +6068,756 @@
     "transfer_task": {
       "title": "Transfer to a new situation",
       "problem": "Separate a calculation function from the function that formats and prints its result."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.05.v1",
+    "slug": "kinetic.beginner.functions.05.v1",
+    "planning_id": "expand.foundation.functions.05",
+    "version": "1.0.0",
+    "skill_id": "coding.scope",
+    "srs_concept_tag": "coding.scope",
+    "title": "Local scope",
+    "domain": "shared_programming",
+    "description": "Local scope limits which names are visible.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Local scope",
+      "Use two functions that independently declare a local variable named total."
+    ],
+    "concept_explanation": {
+      "title": "Local scope",
+      "text": "Local scope limits which names are visible. A function's local variable normally cannot be accessed by name from an unrelated caller. A local name may shadow a name outside the function; this is not automatically a modification of the outer binding."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: x=10; def f(): x=3; return x. Then y=f().",
+      "explanation": "f returns 3; outer x remains 10."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.05.v1.practice",
+        "question": "What is y?",
+        "options": [
+          "None",
+          "10",
+          "3",
+          "13"
+        ],
+        "correct_index": 2,
+        "explanation": "The returned local x is three.",
+        "hints": [
+          "Use the local binding inside f.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.05.v1.check",
+        "question": "What is outer x after the call?",
+        "options": [
+          "3",
+          "10",
+          "13",
+          "Undefined"
+        ],
+        "correct_index": 1,
+        "explanation": "Outer x remains ten.",
+        "hints": [
+          "Local assignment does not rebind the outer name.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Use two functions that independently declare a local variable named total."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.06.v1",
+    "slug": "kinetic.beginner.functions.06.v1",
+    "planning_id": "expand.foundation.functions.06",
+    "version": "1.0.0",
+    "skill_id": "coding.scope",
+    "srs_concept_tag": "coding.scope",
+    "title": "Global scope",
+    "domain": "shared_programming",
+    "description": "Global scope refers to names outside a function in the relevant module or program context.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Global scope",
+      "Rewrite cost(n) as cost(n,rate), then test two rates."
+    ],
+    "concept_explanation": {
+      "title": "Global scope",
+      "text": "Global scope refers to names outside a function in the relevant module or program context. Access and modification rules vary by language. In Python, assigning a global name from inside a function requires global if rebinding that module-level name is intended. Prefer explicit parameters and returns when practical."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: rate=2; def cost(n): return n*rate. cost(5).",
+      "explanation": "The function reads the module-level rate and returns 10. Changing rate later changes the dependency."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.06.v1.practice",
+        "question": "What does cost(5) return with rate=2?",
+        "options": [
+          "7",
+          "10",
+          "5",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "5×2=10.",
+        "hints": [
+          "Multiply by the global value.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.06.v1.check",
+        "question": "Which change makes the rate dependency explicit?",
+        "options": [
+          "Remove the return",
+          "Pass rate as a parameter",
+          "Declare every variable global",
+          "Rename cost"
+        ],
+        "correct_index": 1,
+        "explanation": "A parameter avoids a hidden dependency.",
+        "hints": [
+          "Expose inputs in the interface.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Rewrite cost(n) as cost(n,rate), then test two rates."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.07.v1",
+    "slug": "kinetic.beginner.functions.07.v1",
+    "planning_id": "expand.foundation.functions.07",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Call stack basics",
+    "domain": "shared_programming",
+    "description": "A call stack tracks active function calls.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Call stack basics",
+      "Draw the active frames for a three-function call chain."
+    ],
+    "concept_explanation": {
+      "title": "Call stack basics",
+      "text": "A call stack tracks active function calls. Each ordinary call has its own local state and return point. When the callee returns, its caller resumes. This mental model is especially useful before recursion; actual implementations may optimize physical stack use."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "main calls twicePlusOne(4); twicePlusOne calls twice(4), then adds 1.",
+      "explanation": "twice returns 8; twicePlusOne resumes and returns 9 to main."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.07.v1.practice",
+        "question": "Which call returns first?",
+        "options": [
+          "twicePlusOne",
+          "twice",
+          "All simultaneously",
+          "main"
+        ],
+        "correct_index": 1,
+        "explanation": "twice returns to its caller.",
+        "hints": [
+          "The deepest active call finishes first in this example.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.07.v1.check",
+        "question": "What value reaches main?",
+        "options": [
+          "9",
+          "None",
+          "4",
+          "8"
+        ],
+        "correct_index": 0,
+        "explanation": "8+1=9.",
+        "hints": [
+          "Use the inner result before adding one.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Draw the active frames for a three-function call chain."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.08.v1",
+    "slug": "kinetic.beginner.functions.08.v1",
+    "planning_id": "expand.foundation.functions.08",
+    "version": "1.0.0",
+    "skill_id": "coding.composition",
+    "srs_concept_tag": "coding.composition",
+    "title": "Composition",
+    "domain": "shared_programming",
+    "description": "Function composition uses one computation's output as another computation's input.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Composition",
+      "Compose a function that computes subtotal with a function that applies a discount."
+    ],
+    "concept_explanation": {
+      "title": "Composition",
+      "text": "Function composition uses one computation's output as another computation's input. Check the output type and contract before passing it onward. Composition can express a sequence of transformations clearly."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "double(x)=2x; addOne(x)=x+1; addOne(double(3)).",
+      "explanation": "The inner call returns 6; the outer call returns 7."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.08.v1.practice",
+        "question": "What is addOne(double(3))?",
+        "options": [
+          "6",
+          "5",
+          "8",
+          "7"
+        ],
+        "correct_index": 3,
+        "explanation": "Double three, then add one.",
+        "hints": [
+          "Evaluate the inner call first.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.08.v1.check",
+        "question": "What is double(addOne(3))?",
+        "options": [
+          "4",
+          "7",
+          "8",
+          "6"
+        ],
+        "correct_index": 2,
+        "explanation": "Add one to three, then double.",
+        "hints": [
+          "Reverse the transformation order.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compose a function that computes subtotal with a function that applies a discount."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.09.v1",
+    "slug": "kinetic.beginner.functions.09.v1",
+    "planning_id": "expand.foundation.functions.09",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Pure versus state-changing functions",
+    "domain": "shared_programming",
+    "description": "A pure function returns a result determined by its inputs and produces no observable side effects.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pure versus state-changing functions",
+      "Separate a pure discount calculation from a function writing the receipt."
+    ],
+    "concept_explanation": {
+      "title": "Pure versus state-changing functions",
+      "text": "A pure function returns a result determined by its inputs and produces no observable side effects. A state-changing function may update an object, file or other external state. Side effects are sometimes necessary; isolate them so calculation logic remains easier to reason about."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "square(x) returns x*x; appendItem(items,x) mutates items.",
+      "explanation": "The first can be pure; the second changes a caller-visible collection."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.09.v1.practice",
+        "question": "Which behavior is a side effect?",
+        "options": [
+          "Reading a parameter",
+          "Returning x*x",
+          "Adding two integers locally",
+          "Appending to a supplied list"
+        ],
+        "correct_index": 3,
+        "explanation": "Mutation changes the supplied collection.",
+        "hints": [
+          "Find a change observable outside the calculation.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.09.v1.check",
+        "question": "Why are pure calculations often easier to test?",
+        "options": [
+          "No dependency on programming language",
+          "Same inputs give same result without observable side effects",
+          "They never throw errors",
+          "They always run faster"
+        ],
+        "correct_index": 1,
+        "explanation": "Tests can focus on input and output.",
+        "hints": [
+          "Think about reproducibility.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Separate a pure discount calculation from a function writing the receipt."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.10.v1",
+    "slug": "kinetic.beginner.functions.10.v1",
+    "planning_id": "expand.foundation.functions.10",
+    "version": "1.0.0",
+    "skill_id": "coding.parameters",
+    "srs_concept_tag": "coding.parameters",
+    "title": "Value and reference semantics by language",
+    "domain": "shared_programming",
+    "description": "Parameter passing is language-specific.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Value and reference semantics by language",
+      "Compare a C++ reference parameter with an ordinary copied integer parameter."
+    ],
+    "concept_explanation": {
+      "title": "Value and reference semantics by language",
+      "text": "Parameter passing is language-specific. C passes values; pointers can provide indirect access. C++ supports references and value parameters. Java passes values, including copied object references. Python binds parameter names to argument objects; mutating a shared mutable object differs from rebinding the local name."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: def f(a): a.append(2); a=[9]. Call f(x) where x=[1].",
+      "explanation": "Appending changes the shared list. Rebinding the local name a does not rebind x; x is [1,2]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.10.v1.practice",
+        "question": "What is x after f(x)?",
+        "options": [
+          "[1]",
+          "[9]",
+          "[1,2]",
+          "[2,9]"
+        ],
+        "correct_index": 2,
+        "explanation": "The append affects the original list.",
+        "hints": [
+          "Distinguish mutation from rebinding.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.10.v1.check",
+        "question": "In Java, does assigning a parameter to a different object reassign the caller's variable?",
+        "options": [
+          "No",
+          "Only for arrays",
+          "Only for strings",
+          "Always"
+        ],
+        "correct_index": 0,
+        "explanation": "Rebinding the local copy leaves the caller's variable unchanged.",
+        "hints": [
+          "The reference value is copied.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare a C++ reference parameter with an ordinary copied integer parameter."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.11.v1",
+    "slug": "kinetic.beginner.functions.11.v1",
+    "planning_id": "expand.foundation.functions.11",
+    "version": "1.0.0",
+    "skill_id": "coding.parameters",
+    "srs_concept_tag": "coding.parameters",
+    "title": "Default arguments where supported",
+    "domain": "shared_programming",
+    "description": "Default arguments supply a value when the caller omits an optional argument in languages supporting this feature.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Default arguments where supported",
+      "Design a function with an optional numeric tax rate and explain the default."
+    ],
+    "concept_explanation": {
+      "title": "Default arguments where supported",
+      "text": "Default arguments supply a value when the caller omits an optional argument in languages supporting this feature. Python and C++ support defaults with different rules. Java typically uses overloads; C has no built-in default arguments. In Python, default expressions are evaluated when the definition executes, so mutable defaults require care."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: def multiply(x,factor=2): return x*factor. Calls multiply(3) and multiply(3,4).",
+      "explanation": "The omitted factor uses 2; the supplied factor overrides it, giving 6 and 12."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.11.v1.practice",
+        "question": "What does multiply(3) return?",
+        "options": [
+          "5",
+          "6",
+          "12",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "3×2=6.",
+        "hints": [
+          "Use the default when omitted.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.11.v1.check",
+        "question": "What does multiply(3,4) return?",
+        "options": [
+          "7",
+          "Error",
+          "6",
+          "12"
+        ],
+        "correct_index": 3,
+        "explanation": "3×4=12.",
+        "hints": [
+          "The explicit value replaces the default.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Design a function with an optional numeric tax rate and explain the default."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.12.v1",
+    "slug": "kinetic.beginner.functions.12.v1",
+    "planning_id": "expand.foundation.functions.12",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "title": "Input contract",
+    "domain": "shared_programming",
+    "description": "A function contract describes valid inputs, promised outputs and relevant side effects or errors.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Input contract",
+      "Specify inputs, outputs and empty-input behavior for a search function."
+    ],
+    "concept_explanation": {
+      "title": "Input contract",
+      "text": "A function contract describes valid inputs, promised outputs and relevant side effects or errors. An algorithm may only be correct for its preconditions. The caller must satisfy them or the function must handle violations according to its documented contract."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "maximum(a) requires a nonempty sequence and returns its greatest element.",
+      "explanation": "Initializing best=a[0] is justified only when at least one element exists."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.12.v1.practice",
+        "question": "Which input violates that precondition?",
+        "options": [
+          "[]",
+          "[7,7]",
+          "[3]",
+          "[-2,-1]"
+        ],
+        "correct_index": 0,
+        "explanation": "The empty sequence has no first element.",
+        "hints": [
+          "Check the length requirement.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.12.v1.check",
+        "question": "What should the function do for invalid input?",
+        "options": [
+          "Return a random element",
+          "Always invent zero",
+          "Follow the documented error or alternative contract",
+          "Ignore it silently"
+        ],
+        "correct_index": 2,
+        "explanation": "Behavior must follow the agreed contract.",
+        "hints": [
+          "There is no universal default.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Specify inputs, outputs and empty-input behavior for a search function."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.13.v1",
+    "slug": "kinetic.beginner.functions.13.v1",
+    "planning_id": "expand.foundation.functions.13",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Function unit tests",
+    "domain": "shared_programming",
+    "description": "A unit test checks a small behavior against an expected result derived from the contract.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Function unit tests",
+      "Write tests for a function returning the first index of a target."
+    ],
+    "concept_explanation": {
+      "title": "Function unit tests",
+      "text": "A unit test checks a small behavior against an expected result derived from the contract. Include ordinary cases and boundaries. Choose cases that distinguish common wrong implementations; do not simply repeat examples the function already passed."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "absValue(x) should return the nonnegative magnitude. Test inputs −3,0,4 with outputs 3,0,4.",
+      "explanation": "Negative, zero and positive cases exercise different possibilities."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.13.v1.practice",
+        "question": "Which test exposes an implementation that always returns x?",
+        "options": [
+          "x=8",
+          "x=4",
+          "x=0",
+          "x=-3"
+        ],
+        "correct_index": 3,
+        "explanation": "−3 should return positive three.",
+        "hints": [
+          "Find where identity differs from magnitude.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.13.v1.check",
+        "question": "What makes a test useful?",
+        "options": [
+          "It has no assertion",
+          "Its expected result is independent of the implementation",
+          "It always passes",
+          "It repeats the same positive input"
+        ],
+        "correct_index": 1,
+        "explanation": "Compare observed output with the contract.",
+        "hints": [
+          "A test needs a trustworthy expectation.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write tests for a function returning the first index of a target."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.14.v1",
+    "slug": "kinetic.beginner.functions.14.v1",
+    "planning_id": "expand.foundation.functions.14",
+    "version": "1.0.0",
+    "skill_id": "coding.return_values",
+    "srs_concept_tag": "coding.return_values",
+    "title": "Early return",
+    "domain": "shared_programming",
+    "description": "Return ends the current function call and optionally passes a result to its caller.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Early return",
+      "Compare early return for first occurrence with scanning all values for a count."
+    ],
+    "concept_explanation": {
+      "title": "Early return",
+      "text": "Return ends the current function call and optionally passes a result to its caller. An early return can handle invalid cases or a successful search immediately. Later statements in that call do not execute. It does not inherently terminate the whole program."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: def first_positive(a): for each x in a, if x>0 return x; after loop return None. Input [-4,5,8].",
+      "explanation": "The first positive is 5; the later 8 is not visited by that function."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.14.v1.practice",
+        "question": "What is returned?",
+        "options": [
+          "8",
+          "5",
+          "None",
+          "-4"
+        ],
+        "correct_index": 1,
+        "explanation": "Return ends the current call.",
+        "hints": [
+          "Stop when the first positive is found.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.14.v1.check",
+        "question": "What should happen for [-2,0] under this contract?",
+        "options": [
+          "Return -2",
+          "Return None",
+          "Loop forever",
+          "Return zero"
+        ],
+        "correct_index": 1,
+        "explanation": "The fallback after exhaustion executes.",
+        "hints": [
+          "No positive value satisfies the condition.",
+          "Trace the argument bindings, local state and returned value using the stated language rules."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare early return for first occurrence with scanning all values for a count."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
