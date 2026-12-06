@@ -18,7 +18,8 @@ import {beginnerLoopLabs} from "./beginnerLoops";
 import {beginnerCollectionLabs} from "./beginnerCollections";
 import {ctReasoningLabs} from "./ctReasoning";
 import {pseudocodeLabs} from "./pseudocodeLabs";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs].map(d=>[d.id,d]));
+import {cMemoryLabs} from "./cMemoryLabs";
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
@@ -53,6 +54,11 @@ const bySlug:Readonly<Record<string,string>>={
  "kinetic.pseudo.iteration.08.v2":"pseudo-output-order",
  "kinetic.pseudo.bits.01.v2":"pseudo-bit-mask",
  "kinetic.pseudo.calls.09.v2":"pseudo-recursive-output",
+ "kinetic.c.027.v2":"c-pointer-write",
+ "kinetic.c.031.v2":"c-double-pointer",
+ "kinetic.c.041.v2":"c-realloc-path",
+ "kinetic.c.054.v2":"c-queue-wrap",
+ "kinetic.c.arrays.04.v2":"beginner-shift-insert",
  "kinetic.quant.016.v1":"weighted-mean","kinetic.os.005.v1":"fcfs","kinetic.os.022.v1":"fifo-pages",
  "kinetic.cn.008.v1":"cidr-subnet","kinetic.sql.004.v1":"sql-null","kinetic.sql.008.v1":"sql-having",
  "kinetic.git_se.002.v1":"git-staging","kinetic.verbal.001.v1":"subject-agreement","kinetic.dsa.007.v1":"difference-array",
