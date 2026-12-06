@@ -29,7 +29,8 @@ import { ToastProvider } from "./components/Toast";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { JuiceProvider, useJuice } from "./juice/JuiceProvider";
 import CookieBanner from "./components/CookieBanner";
-import Landing from "./pages/Landing";
+import LaunchLanding from "./pages/LaunchLanding";
+import LaunchAuth from "./pages/LaunchAuth";
 import LaunchDashboard, { PreviewOnboarding } from "./pages/LaunchDashboard";
 
 const AuthLayout = lazy(() => import("./components/AuthLayout"));
@@ -47,8 +48,7 @@ import { experienceApi } from "@/services/api/experience";
 import type { Area } from "@/components/learning/experience/contracts";
 
 import {
-  Login,
-  Register,
+
   OnboardingFlow,
   Dashboard,
   Interview,
@@ -179,9 +179,9 @@ function AnimatedRoutes() {
 
   return (
     <Routes location={location} key={location.pathname}>
-      <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/" element={<LaunchLanding />} />
+      <Route path="/login" element={<LaunchAuth key="login" mode="login" />} />
+      <Route path="/register" element={<LaunchAuth key="register" mode="register" />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 <Route path="/pricing" element={<Pricing />} />
@@ -798,6 +798,8 @@ function PageSuspense({ children }) {
 }
 
 function AppContent() {
+  const launchLocation = useLocation();
+  const focusedLaunch = ["/", "/login", "/register", "/onboarding"].includes(launchLocation.pathname);
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({
@@ -891,9 +893,9 @@ function AppContent() {
   return (
     <>
       <div className="min-h-screen flex flex-col relative">
-        <CustomCursor />
+        {!focusedLaunch && <CustomCursor />}
         <div className="relative z-10 flex flex-col min-h-screen">
-          {location.pathname !== "/" && <Navbar />}
+          {!focusedLaunch && <Navbar />}
           <main className="flex-1" id="main-content" role="main">
             <PageSuspense>
               <RouteErrorBoundary>
@@ -901,10 +903,10 @@ function AppContent() {
               </RouteErrorBoundary>
             </PageSuspense>
           </main>
-          <Footer />
+          {!focusedLaunch && <Footer />}
           <CookieBanner />
           <Suspense fallback={null}>
-            <Onboarding />
+            {!focusedLaunch && <Onboarding />}
             <XPPopup
               show={xpPopup.show}
               xpGained={xpPopup.xp}
@@ -925,7 +927,7 @@ function AppContent() {
             />
           </Suspense>
           <Suspense fallback={null}>
-            <BottomNav />
+            {!focusedLaunch && <BottomNav />}
           </Suspense>
         </div>
         <div className="h-16 md:hidden" />
