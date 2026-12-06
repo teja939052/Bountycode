@@ -28,6 +28,8 @@ DRAFT_FILES = (
     INTAKE / "kinetic_java_v2_transfer.json",
     INTAKE / "kinetic_dsa_prerequisites_v2_core.json",
     INTAKE / "kinetic_dsa_prerequisites_v2_reasoning.json",
+    INTAKE / "kinetic_dsa_v3_numeric_prerequisites.json",
+    INTAKE / "kinetic_dsa_v3_reasoning_prerequisites.json",
 )
 
 def load_kinetic_intake():
