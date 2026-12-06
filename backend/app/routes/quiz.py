@@ -19,6 +19,11 @@ def _quiz_time_expired(quiz: dict, now: datetime = None) -> bool:
         return False
     if isinstance(created_at, str):
         created_at = datetime.fromisoformat(created_at)
+    # Historical PostgreSQL values may be naive UTC; never mix timezone awareness.
+    if created_at.tzinfo is None:
+        created_at = created_at.replace(tzinfo=timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
     elapsed = (now - created_at).total_seconds()
     return elapsed > time_limit
 
