@@ -1,0 +1,902 @@
+[
+  {
+    "lesson_id": "kinetic.beginner.computer-model.01.v1",
+    "slug": "kinetic.beginner.computer-model.01.v1",
+    "planning_id": "expand.foundation.computer-model.01",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.computer_architecture",
+    "srs_concept_tag": "cs_fundamentals.computer_architecture",
+    "title": "Hardware versus software",
+    "domain": "shared_programming",
+    "description": "You do not need to build a computer to program it, but you need to distinguish the machine from the instructions.",
+    "difficulty": "beginner",
+    "est_minutes": 5,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "concise_explanation",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Hardware versus software",
+      "Explain why the same computer can run a text editor and a calculator."
+    ],
+    "concept_explanation": {
+      "title": "Hardware versus software",
+      "text": "You do not need to build a computer to program it, but you need to distinguish the machine from the instructions. Hardware is the physical equipment; software describes operations executed using that equipment. An application may be changed without replacing the hardware."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "A calculator app receives two numbers, asks the processor to perform addition and displays the result.",
+      "explanation": "The processor and display are hardware; the calculator's instructions are software."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.computer-model.01.v1.practice",
+        "question": "Which is hardware?",
+        "options": [
+          "A sorting algorithm",
+          "A Python script",
+          "A CPU",
+          "An application menu"
+        ],
+        "correct_index": 2,
+        "explanation": "The processor and display are hardware; the calculator's instructions are software.",
+        "hints": [
+          "Think of a physically manufactured component.",
+          "Distinguish an instruction from the machine executing it."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.computer-model.01.v1.check",
+        "question": "Changing the calculator's addition rule normally requires changing what?",
+        "options": [
+          "Software",
+          "CPU silicon",
+          "Screen glass",
+          "Power supply"
+        ],
+        "correct_index": 0,
+        "explanation": "The rule is encoded in instructions, not the physical display.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "The rule is encoded in instructions, not the physical display."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain why the same computer can run a text editor and a calculator."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.computer-model.02.v1",
+    "slug": "kinetic.beginner.computer-model.02.v1",
+    "planning_id": "expand.foundation.computer-model.02",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.cpu_memory_hierarchy",
+    "srs_concept_tag": "cs_fundamentals.cpu_memory_hierarchy",
+    "title": "CPU, memory and storage",
+    "domain": "shared_programming",
+    "description": "A program needs instructions and working data while executing.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "CPU, memory and storage",
+      "Trace how a stored program becomes an executing process."
+    ],
+    "concept_explanation": {
+      "title": "CPU, memory and storage",
+      "text": "A program needs instructions and working data while executing. The CPU performs operations, registers and main memory hold active state, and persistent storage preserves files across ordinary power-off. Real hardware includes caches and many layers; start with this useful distinction."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "Open a saved document, edit it without saving, then save it.",
+      "explanation": "The saved file is in persistent storage; the active editing state is held in memory and may be lost if power fails before saving."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.computer-model.02.v1.practice",
+        "question": "Where is the active, unsaved editing state primarily kept?",
+        "options": [
+          "Printer",
+          "Main memory",
+          "Network cable",
+          "CPU clock"
+        ],
+        "correct_index": 1,
+        "explanation": "The saved file is in persistent storage; the active editing state is held in memory and may be lost if power fails before saving.",
+        "hints": [
+          "Separate a saved file from current program state.",
+          "Think about what may be lost when power is removed."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.computer-model.02.v1.check",
+        "question": "Which component primarily executes arithmetic instructions?",
+        "options": [
+          "Persistent storage",
+          "Keyboard",
+          "CPU",
+          "Display"
+        ],
+        "correct_index": 2,
+        "explanation": "The CPU executes instructions; storage preserves data.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "The CPU executes instructions; storage preserves data."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Trace how a stored program becomes an executing process."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.computer-model.03.v1",
+    "slug": "kinetic.beginner.computer-model.03.v1",
+    "planning_id": "expand.foundation.computer-model.03",
+    "version": "1.0.0",
+    "skill_id": "coding.input_output",
+    "srs_concept_tag": "coding.input_output",
+    "title": "Input, processing and output",
+    "domain": "shared_programming",
+    "description": "A program can be viewed as an input–process–output transformation.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Input, processing and output",
+      "Specify inputs, processing and output for an attendance-percentage program."
+    ],
+    "concept_explanation": {
+      "title": "Input, processing and output",
+      "text": "A program can be viewed as an input–process–output transformation. Its input is data supplied to it, processing follows explicit rules, and output communicates the result. This view helps turn everyday problems into a specification before writing syntax."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "A bill calculator receives price 80 and quantity 3, multiplies them, and displays 240.",
+      "explanation": "The inputs are price and quantity. Multiplication is processing. The displayed total is the output."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.computer-model.03.v1.practice",
+        "question": "Which is the processing operation?",
+        "options": [
+          "Entering 80",
+          "Multiplying 80 by 3",
+          "Displaying 240",
+          "Opening the app"
+        ],
+        "correct_index": 1,
+        "explanation": "The inputs are price and quantity. Multiplication is processing. The displayed total is the output.",
+        "hints": [
+          "Identify the step that changes input into output.",
+          "Look for the operation producing the result."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.computer-model.03.v1.check",
+        "question": "If price is 50 and quantity is 4, what output follows the same rule?",
+        "options": [
+          "54",
+          "46",
+          "200",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "Multiply price by quantity.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Multiply price by quantity."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Specify inputs, processing and output for an attendance-percentage program."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.01.v1",
+    "slug": "kinetic.beginner.state.01.v1",
+    "planning_id": "expand.foundation.state.01",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Literal versus variable",
+    "domain": "shared_programming",
+    "description": "A literal writes a concrete value directly in source code, such as 7 or \"hello\".",
+    "difficulty": "beginner",
+    "est_minutes": 5,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "concise_explanation",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Literal versus variable",
+      "Explain how naming a tax rate avoids repeating a magic number."
+    ],
+    "concept_explanation": {
+      "title": "Literal versus variable",
+      "text": "A literal writes a concrete value directly in source code, such as 7 or \"hello\". A variable is a named binding that lets later instructions refer to a value. The exact storage model varies by language, but reading and assigning names is a common mental model."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "score = 7; bonus = 3; total = score + bonus",
+      "explanation": "7 and 3 are integer literals. score and bonus are names. total receives the calculated value 10."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.01.v1.practice",
+        "question": "Which token is an integer literal?",
+        "options": [
+          "score",
+          "total",
+          "7",
+          "bonus"
+        ],
+        "correct_index": 2,
+        "explanation": "7 and 3 are integer literals. score and bonus are names. total receives the calculated value 10.",
+        "hints": [
+          "Look for a value written directly.",
+          "A name refers to a value but is not itself the literal."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.01.v1.check",
+        "question": "What value does total receive?",
+        "options": [
+          "73",
+          "7",
+          "3",
+          "10"
+        ],
+        "correct_index": 3,
+        "explanation": "Read the values of score and bonus, then add them.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Read the values of score and bonus, then add them."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain how naming a tax rate avoids repeating a magic number."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.04.v1",
+    "slug": "kinetic.beginner.state.04.v1",
+    "planning_id": "expand.foundation.state.04",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Reassignment",
+    "domain": "shared_programming",
+    "description": "Assignment evaluates its right-hand expression using the current state, then changes the target binding or storage location.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reassignment",
+      "Dry-run a balance that receives a deposit and then a withdrawal."
+    ],
+    "concept_explanation": {
+      "title": "Reassignment",
+      "text": "Assignment evaluates its right-hand expression using the current state, then changes the target binding or storage location. A later assignment can replace an earlier value. It is an operation in time, not an algebraic equation that must remain true forever."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "x = 4; x = x + 2; x = x * 3",
+      "explanation": "The states are 4, then 6, then 18. Each right-hand expression uses the value from the preceding state."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.04.v1.practice",
+        "question": "What is x immediately after x = x + 2?",
+        "options": [
+          "4",
+          "2",
+          "6",
+          "12"
+        ],
+        "correct_index": 2,
+        "explanation": "The states are 4, then 6, then 18. Each right-hand expression uses the value from the preceding state.",
+        "hints": [
+          "Evaluate the right side before writing.",
+          "Use the current value 4."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.04.v1.check",
+        "question": "What is x after all three assignments?",
+        "options": [
+          "18",
+          "6",
+          "12",
+          "24"
+        ],
+        "correct_index": 0,
+        "explanation": "The final expression uses 6, not the original 4.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "The final expression uses 6, not the original 4."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Dry-run a balance that receives a deposit and then a withdrawal."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.06.v1",
+    "slug": "kinetic.beginner.state.06.v1",
+    "planning_id": "expand.foundation.state.06",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Swap with a temporary",
+    "domain": "shared_programming",
+    "description": "To exchange two values using ordinary sequential assignment, save one value before overwriting it.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Swap with a temporary",
+      "Use the same swap operation to explain one adjacent swap in bubble sort."
+    ],
+    "concept_explanation": {
+      "title": "Swap with a temporary",
+      "text": "To exchange two values using ordinary sequential assignment, save one value before overwriting it. The temporary variable preserves information that would otherwise be lost. Some languages support parallel assignment; the temporary technique illustrates the universal state transition."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "a=3; b=8; temp=a; a=b; b=temp",
+      "explanation": "temp retains 3, a becomes 8, and b becomes 3. The original pair is preserved with its positions exchanged."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.06.v1.practice",
+        "question": "After temp=a and a=b, what is temp?",
+        "options": [
+          "8",
+          "3",
+          "11",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "temp retains 3, a becomes 8, and b becomes 3. The original pair is preserved with its positions exchanged.",
+        "hints": [
+          "Track the saved value before a changes.",
+          "A copied integer value does not change when a is reassigned."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.06.v1.check",
+        "question": "Why does a=b; b=a fail to swap distinct integers?",
+        "options": [
+          "It reverses twice",
+          "It changes their types",
+          "It loses the original a before b is assigned",
+          "It always causes overflow"
+        ],
+        "correct_index": 2,
+        "explanation": "Both assignments end up using the original b.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Both assignments end up using the original b."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Use the same swap operation to explain one adjacent swap in bubble sort."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.02.v1",
+    "slug": "kinetic.beginner.expressions.02.v1",
+    "planning_id": "expand.foundation.expressions.02",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Expression precedence",
+    "domain": "shared_programming",
+    "description": "Operator precedence decides how an expression groups when parentheses are absent.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Expression precedence",
+      "Add parentheses to make a complex bill calculation unambiguous."
+    ],
+    "concept_explanation": {
+      "title": "Expression precedence",
+      "text": "Operator precedence decides how an expression groups when parentheses are absent. Multiplication normally binds more tightly than addition in C, C++, Python and Java. Parentheses explicitly change grouping. Evaluation order of side effects is a separate language-specific issue."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "2 + 3 * 4 versus (2 + 3) * 4",
+      "explanation": "The first expression gives 14; parentheses make the second give 20."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.02.v1.practice",
+        "question": "Evaluate 2 + 3 * 4.",
+        "options": [
+          "20",
+          "14",
+          "24",
+          "9"
+        ],
+        "correct_index": 1,
+        "explanation": "The first expression gives 14; parentheses make the second give 20.",
+        "hints": [
+          "Find which operation binds more tightly.",
+          "Multiply before adding."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.02.v1.check",
+        "question": "Evaluate (2 + 3) * 4.",
+        "options": [
+          "14",
+          "12",
+          "20",
+          "9"
+        ],
+        "correct_index": 2,
+        "explanation": "Parentheses group the addition first.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Parentheses group the addition first."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Add parentheses to make a complex bill calculation unambiguous."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.08.v1",
+    "slug": "kinetic.beginner.expressions.08.v1",
+    "planning_id": "expand.foundation.expressions.08",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Truth tables",
+    "domain": "shared_programming",
+    "description": "Boolean logic combines conditions rather than numbers.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Truth tables",
+      "Create a truth table for a discount available to a member OR a student."
+    ],
+    "concept_explanation": {
+      "title": "Truth tables",
+      "text": "Boolean logic combines conditions rather than numbers. AND is true only when both inputs are true; OR is true when at least one is true; NOT reverses truth. A truth table lists all possible input combinations, making the rule testable."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "Eligible = passedExam AND paidFee. Case: passedExam=true, paidFee=false.",
+      "explanation": "The result is false; both requirements must hold."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.08.v1.practice",
+        "question": "If both inputs are false, what is their OR?",
+        "options": [
+          "True",
+          "False",
+          "Undefined",
+          "Both"
+        ],
+        "correct_index": 1,
+        "explanation": "The result is false; both requirements must hold.",
+        "hints": [
+          "At least one input must be true.",
+          "Neither of these inputs is true."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.08.v1.check",
+        "question": "If passedExam=true and paidFee=false, what is their AND?",
+        "options": [
+          "True",
+          "Depends on language",
+          "False",
+          "1 or 2"
+        ],
+        "correct_index": 2,
+        "explanation": "One unmet requirement makes the conjunction false.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "One unmet requirement makes the conjunction false."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Create a truth table for a discount available to a member OR a student."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.05.v1",
+    "slug": "kinetic.beginner.branching.05.v1",
+    "planning_id": "expand.foundation.branching.05",
+    "version": "1.0.0",
+    "skill_id": "coding.conditionals",
+    "srs_concept_tag": "coding.conditionals",
+    "title": "Mutually exclusive cases",
+    "domain": "shared_programming",
+    "description": "An else-if chain executes at most one matching branch.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Mutually exclusive cases",
+      "Design a non-overlapping classification for scores from 0 to 100."
+    ],
+    "concept_explanation": {
+      "title": "Mutually exclusive cases",
+      "text": "An else-if chain executes at most one matching branch. An ordered chain is useful for mutually exclusive categories. Conditions can overlap numerically; ordering and the control structure decide which action runs."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "if score>=90: grade=A; elif score>=75: grade=B; else: grade=C. score=95.",
+      "explanation": "The first condition succeeds; the second is not evaluated as another branch. Grade is A."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.05.v1.practice",
+        "question": "Which grade is assigned for 95?",
+        "options": [
+          "B",
+          "C",
+          "A",
+          "Both A and B"
+        ],
+        "correct_index": 2,
+        "explanation": "The first condition succeeds; the second is not evaluated as another branch. Grade is A.",
+        "hints": [
+          "Start with the first condition.",
+          "Stop at the first selected branch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.05.v1.check",
+        "question": "What can happen if the first two conditions become independent if statements assigning the same grade variable?",
+        "options": [
+          "Both can run and the later assignment can overwrite the first",
+          "Neither runs",
+          "Always a compile error",
+          "They become mutually exclusive automatically"
+        ],
+        "correct_index": 0,
+        "explanation": "Independent if statements do not exclude one another.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Independent if statements do not exclude one another."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Design a non-overlapping classification for scores from 0 to 100."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.loops.14.v1",
+    "slug": "kinetic.beginner.loops.14.v1",
+    "planning_id": "expand.foundation.loops.14",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "title": "Counter pattern",
+    "domain": "shared_programming",
+    "description": "A counter records how many events satisfy a condition.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Counter pattern",
+      "Write a function to count odd values without summing them."
+    ],
+    "concept_explanation": {
+      "title": "Counter pattern",
+      "text": "A counter records how many events satisfy a condition. Initialize it once before the loop, then increment only for matching items. It is different from an accumulator that sums the actual values."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "a=[2,7,4,9]; count=0; for each x: if x>5: count=count+1",
+      "explanation": "Only 7 and 9 match, so the counter goes 0,0,1,1,2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.loops.14.v1.practice",
+        "question": "What is count after processing the first three values?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "13"
+        ],
+        "correct_index": 1,
+        "explanation": "Only 7 and 9 match, so the counter goes 0,0,1,1,2.",
+        "hints": [
+          "Check the condition for 2, 7 and 4.",
+          "Increment only when a value exceeds 5."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.loops.14.v1.check",
+        "question": "What is the final count?",
+        "options": [
+          "4",
+          "16",
+          "2",
+          "22"
+        ],
+        "correct_index": 2,
+        "explanation": "There are exactly two qualifying values.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "There are exactly two qualifying values."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write a function to count odd values without summing them."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.04.v1",
+    "slug": "kinetic.beginner.functions.04.v1",
+    "planning_id": "expand.foundation.functions.04",
+    "version": "1.0.0",
+    "skill_id": "coding.return_values",
+    "srs_concept_tag": "coding.return_values",
+    "title": "Return versus print",
+    "domain": "shared_programming",
+    "description": "Printing communicates with the user or output stream.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Return versus print",
+      "Separate a calculation function from the function that formats and prints its result."
+    ],
+    "concept_explanation": {
+      "title": "Return versus print",
+      "text": "Printing communicates with the user or output stream. Returning gives a computed value to the caller, which can use it in another expression. A function may do either or both. In Python, a function reaching its end without an explicit return yields None."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "def double(x): return x*2\\ny=double(4)+1",
+      "explanation": "double returns 8, allowing the caller to calculate y=9. No print occurs unless another statement requests it."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.04.v1.practice",
+        "question": "What is y?",
+        "options": [
+          "8",
+          "4",
+          "None",
+          "9"
+        ],
+        "correct_index": 3,
+        "explanation": "double returns 8, allowing the caller to calculate y=9. No print occurs unless another statement requests it.",
+        "hints": [
+          "Evaluate the function result first.",
+          "Add one to the returned value."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.04.v1.check",
+        "question": "If double prints x*2 instead of returning it, what does double(4) return in Python?",
+        "options": [
+          "8",
+          "None",
+          "4",
+          "A string"
+        ],
+        "correct_index": 1,
+        "explanation": "A print call is not a return statement.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "A print call is not a return statement."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Separate a calculation function from the function that formats and prints its result."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.01.v1",
+    "slug": "kinetic.beginner.collections.01.v1",
+    "planning_id": "expand.foundation.collections.01",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Array index versus value",
+    "domain": "shared_programming",
+    "description": "An index identifies a position; a value is what the position contains.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Array index versus value",
+      "Implement first occurrence and count occurrences as separate array functions."
+    ],
+    "concept_explanation": {
+      "title": "Array index versus value",
+      "text": "An index identifies a position; a value is what the position contains. In the zero-based indexed sequence used here, valid indices run from 0 to length minus one. Values can repeat or happen to equal indices without changing this distinction."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "a=[5,0,5,9]; a[1] is 0; a[3] is 9.",
+      "explanation": "The two occurrences of value 5 have indices 0 and 2. Value 0 is stored at index 1."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.01.v1.practice",
+        "question": "Which index stores value 0?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "The two occurrences of value 5 have indices 0 and 2. Value 0 is stored at index 1.",
+        "hints": [
+          "Read the labels of the positions.",
+          "Start counting positions from zero."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.01.v1.check",
+        "question": "What are all indices containing 5?",
+        "options": [
+          "5",
+          "1 and 3",
+          "0 and 2",
+          "0 only"
+        ],
+        "correct_index": 2,
+        "explanation": "Search each position, not the numerical index value.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Search each position, not the numerical index value."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Implement first occurrence and count occurrences as separate array functions."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  }
+]
