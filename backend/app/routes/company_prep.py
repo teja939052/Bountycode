@@ -3,11 +3,10 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 from app.middleware.auth import get_current_user
 from app.services import question_store
-from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, ordered_questions, GENERAL
+from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL
 from app.services.skill_taxonomy import all_canonical_ids
 from app.services.daily_planner import daily_planner
 from app.services.formative_progress import project_history
-from app.services.prerequisite_graph import SKILL_PREREQUISITES
 from app.content.curriculum.registry import get_lesson_dict
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -59,6 +58,8 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
     # Use the exact same released candidates and prerequisite thresholds as Today.
     # Browsing is not a second scheduler, and never writes evidence or grants mastery.
     records=[r for r in snapshot["records"] if r.skill_id in weights and r.language in (None,language,"sql")]
+    known={s.skill_id for s in snapshot["signals"] if s.mastery is not None}
+    practice_ready={r.skill_id for r in records if r.kind=="practice" and (r.content_id,r.version) not in history["completed_content"] and all(levels.get(p,0)>=3 for p in r.prerequisites)}
     sections={}
     activities=[]
     public={q["id"]:q for q in snapshot["questions"]}
@@ -70,7 +71,9 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
         entry[{"lesson":"released_lessons","practice":"released_practice","assessment":"available_checks"}[r.kind]]+=1
         complete=(r.content_id,r.version) in history["completed_content"]
         ready=all(levels.get(p,0)>=3 for p in r.prerequisites)
-        if r.kind in {"practice","assessment"} and not (levels.get(sid,0)>0 or sid in history["taught_skills"]):
+        if r.kind in {"practice","assessment"} and not (sid in known or sid in history["taught_skills"]):
+            ready=False
+        if r.kind=="assessment" and sid not in known and sid in practice_ready and sid not in history["practiced_skills"]:
             ready=False
         relation="shared_pattern"
         if r.kind=="practice":
