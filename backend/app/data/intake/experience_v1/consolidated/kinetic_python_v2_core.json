@@ -1,0 +1,4280 @@
+[
+  {
+    "slug": "kinetic.python.002.v2",
+    "lesson_id": "kinetic.python.002.v2",
+    "planning_id": "plan.python.002",
+    "title": "Numbers",
+    "version": "1.0.0",
+    "skill_id": "coding.types",
+    "srs_concept_tag": "coding.types",
+    "domain": "python",
+    "language": "python",
+    "description": "Python integers have arbitrary precision subject to resources.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Numbers",
+      "Compare floor division with truncation toward zero for signed inputs."
+    ],
+    "concept_explanation": {
+      "title": "Numbers",
+      "text": "Python integers have arbitrary precision subject to resources. Integer // rounds toward negative infinity, and remainder satisfies n == (n//d)*d+n%d for nonzero d."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "n = 7\nprint(n // 3, n % 3)\n",
+      "expected_stdout": "2 1\n",
+      "explanation": "Python integers have arbitrary precision subject to resources. Integer // rounds toward negative infinity, and remainder satisfies n == (n//d)*d+n%d for nonzero d.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 7",
+          "code": "n = 7\nprint(n // 3, n % 3)\n",
+          "illustrative_output": "2 1\n",
+          "reasoning": "Python integers have arbitrary precision subject to resources. Integer // rounds toward negative infinity, and remainder satisfies n == (n//d)*d+n%d for nonzero d. This case prints \"2 1\"."
+        },
+        {
+          "label": "Case B: -7",
+          "code": "n = -7\nprint(n // 3, n % 3)\n",
+          "illustrative_output": "-3 2\n",
+          "reasoning": "Python integers have arbitrary precision subject to resources. Integer // rounds toward negative infinity, and remainder satisfies n == (n//d)*d+n%d for nonzero d. This case prints \"-3 2\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.002.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "2 1",
+          "-3 2",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Round -2.666 downward.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Python integers have arbitrary precision subject to resources. Integer // rounds toward negative infinity, and remainder satisfies n == (n//d)*d+n%d for nonzero d. This case prints \"-3 2\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.002.v2.check",
+        "question": "What is -8 // 3?",
+        "options": [
+          "-3",
+          "2",
+          "3",
+          "-2"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Round -2.666 downward.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Python integers have arbitrary precision subject to resources. Integer // rounds toward negative infinity, and remainder satisfies n == (n//d)*d+n%d for nonzero d."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare floor division with truncation toward zero for signed inputs."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.003.v2",
+    "lesson_id": "kinetic.python.003.v2",
+    "planning_id": "plan.python.003",
+    "title": "Strings",
+    "version": "1.0.0",
+    "skill_id": "coding.strings",
+    "srs_concept_tag": "coding.strings",
+    "domain": "python",
+    "language": "python",
+    "description": "Strings are immutable sequences of Unicode code points.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Strings",
+      "Normalize case before checking whether two words match."
+    ],
+    "concept_explanation": {
+      "title": "Strings",
+      "text": "Strings are immutable sequences of Unicode code points. Methods such as upper return a new string rather than changing the original."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "s = 'cat'\nprint(s.upper(), s)\n",
+      "expected_stdout": "CAT cat\n",
+      "explanation": "Strings are immutable sequences of Unicode code points. Methods such as upper return a new string rather than changing the original.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 'cat'",
+          "code": "s = 'cat'\nprint(s.upper(), s)\n",
+          "illustrative_output": "CAT cat\n",
+          "reasoning": "Strings are immutable sequences of Unicode code points. Methods such as upper return a new string rather than changing the original. This case prints \"CAT cat\"."
+        },
+        {
+          "label": "Case B: 'Exam'",
+          "code": "s = 'Exam'\nprint(s.upper(), s)\n",
+          "illustrative_output": "EXAM Exam\n",
+          "reasoning": "Strings are immutable sequences of Unicode code points. Methods such as upper return a new string rather than changing the original. This case prints \"EXAM Exam\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.003.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "EXAM Exam",
+          "0",
+          "None",
+          "CAT cat"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The original string cannot be mutated.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Strings are immutable sequences of Unicode code points. Methods such as upper return a new string rather than changing the original. This case prints \"EXAM Exam\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.003.v2.check",
+        "question": "Does s.upper() change s itself?",
+        "options": [
+          "Only ASCII",
+          "Only lowercase",
+          "Yes",
+          "No"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The original string cannot be mutated.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Strings are immutable sequences of Unicode code points. Methods such as upper return a new string rather than changing the original."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Normalize case before checking whether two words match."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.004.v2",
+    "lesson_id": "kinetic.python.004.v2",
+    "planning_id": "plan.python.004",
+    "title": "Slicing",
+    "version": "1.0.0",
+    "skill_id": "coding.strings",
+    "srs_concept_tag": "coding.strings",
+    "domain": "python",
+    "language": "python",
+    "description": "A slice uses start, excluded stop and step.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Slicing",
+      "Reverse every second character using slicing."
+    ],
+    "concept_explanation": {
+      "title": "Slicing",
+      "text": "A slice uses start, excluded stop and step. A negative step visits decreasing indices. Slice endpoints are interpreted according to the direction."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "s = 'abcdef'\nprint(s[1:4])\n",
+      "expected_stdout": "bcd\n",
+      "explanation": "A slice uses start, excluded stop and step. A negative step visits decreasing indices. Slice endpoints are interpreted according to the direction.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 1:4",
+          "code": "s = 'abcdef'\nprint(s[1:4])\n",
+          "illustrative_output": "bcd\n",
+          "reasoning": "A slice uses start, excluded stop and step. A negative step visits decreasing indices. Slice endpoints are interpreted according to the direction. This case prints \"bcd\"."
+        },
+        {
+          "label": "Case B: 4:1:-1",
+          "code": "s = 'abcdef'\nprint(s[4:1:-1])\n",
+          "illustrative_output": "edc\n",
+          "reasoning": "A slice uses start, excluded stop and step. A negative step visits decreasing indices. Slice endpoints are interpreted according to the direction. This case prints \"edc\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.004.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "bcd",
+          "edc"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The start equals the excluded stop.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A slice uses start, excluded stop and step. A negative step visits decreasing indices. Slice endpoints are interpreted according to the direction. This case prints \"edc\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.004.v2.check",
+        "question": "What does s[2:2] produce?",
+        "options": [
+          "IndexError",
+          "One character",
+          "Empty string",
+          "Whole string"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The start equals the excluded stop.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A slice uses start, excluded stop and step. A negative step visits decreasing indices. Slice endpoints are interpreted according to the direction."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Reverse every second character using slicing."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.005.v2",
+    "lesson_id": "kinetic.python.005.v2",
+    "planning_id": "plan.python.005",
+    "title": "Lists",
+    "version": "1.0.0",
+    "skill_id": "coding.lists",
+    "srs_concept_tag": "coding.lists",
+    "domain": "python",
+    "language": "python",
+    "description": "A list is a mutable sequence.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Lists",
+      "Merge two lists without accidentally nesting the second."
+    ],
+    "concept_explanation": {
+      "title": "Lists",
+      "text": "A list is a mutable sequence. append adds one object, including a nested list; extend iterates over its argument and appends each element."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "a = [1, 2]\na.append(3)\nprint(a)\n",
+      "expected_stdout": "[1, 2, 3]\n",
+      "explanation": "A list is a mutable sequence. append adds one object, including a nested list; extend iterates over its argument and appends each element.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "a = [1, 2]\na.append(3)\nprint(a)\n",
+          "illustrative_output": "[1, 2, 3]\n",
+          "reasoning": "A list is a mutable sequence. append adds one object, including a nested list; extend iterates over its argument and appends each element. This case prints \"[1, 2, 3]\"."
+        },
+        {
+          "label": "Case B: [3, 4]",
+          "code": "a = [1, 2]\na.append([3, 4])\nprint(a)\n",
+          "illustrative_output": "[1, 2, [3, 4]]\n",
+          "reasoning": "A list is a mutable sequence. append adds one object, including a nested list; extend iterates over its argument and appends each element. This case prints \"[1, 2, [3, 4]]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.005.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "[1, 2, 3]",
+          "[1, 2, [3, 4]]",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish one object from its elements.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A list is a mutable sequence. append adds one object, including a nested list; extend iterates over its argument and appends each element. This case prints \"[1, 2, [3, 4]]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.005.v2.check",
+        "question": "Which method adds each item from an iterable?",
+        "options": [
+          "append",
+          "extend",
+          "pop",
+          "index"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Distinguish one object from its elements.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A list is a mutable sequence. append adds one object, including a nested list; extend iterates over its argument and appends each element."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Merge two lists without accidentally nesting the second."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.006.v2",
+    "lesson_id": "kinetic.python.006.v2",
+    "planning_id": "plan.python.006",
+    "title": "Tuples",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "domain": "python",
+    "language": "python",
+    "description": "The comma forms a singleton tuple; parentheses alone group an expression.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Tuples",
+      "Unpack a pair and explain why tuple immutability does not freeze a contained list."
+    ],
+    "concept_explanation": {
+      "title": "Tuples",
+      "text": "The comma forms a singleton tuple; parentheses alone group an expression. Tuples are immutable sequences, though their elements may refer to mutable objects."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "t = (4)\nprint(type(t).__name__, t)\n",
+      "expected_stdout": "int 4\n",
+      "explanation": "The comma forms a singleton tuple; parentheses alone group an expression. Tuples are immutable sequences, though their elements may refer to mutable objects.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: (4)",
+          "code": "t = (4)\nprint(type(t).__name__, t)\n",
+          "illustrative_output": "int 4\n",
+          "reasoning": "The comma forms a singleton tuple; parentheses alone group an expression. Tuples are immutable sequences, though their elements may refer to mutable objects. This case prints \"int 4\"."
+        },
+        {
+          "label": "Case B: (4,)",
+          "code": "t = (4,)\nprint(type(t).__name__, t)\n",
+          "illustrative_output": "tuple (4,)\n",
+          "reasoning": "The comma forms a singleton tuple; parentheses alone group an expression. Tuples are immutable sequences, though their elements may refer to mutable objects. This case prints \"tuple (4,)\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.006.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "int 4",
+          "tuple (4,)",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look for the comma.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "The comma forms a singleton tuple; parentheses alone group an expression. Tuples are immutable sequences, though their elements may refer to mutable objects. This case prints \"tuple (4,)\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.006.v2.check",
+        "question": "Which is a one-element tuple?",
+        "options": [
+          "(7,)",
+          "[7]",
+          "{7}",
+          "(7)"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Look for the comma.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "The comma forms a singleton tuple; parentheses alone group an expression. Tuples are immutable sequences, though their elements may refer to mutable objects."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Unpack a pair and explain why tuple immutability does not freeze a contained list."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.007.v2",
+    "lesson_id": "kinetic.python.007.v2",
+    "planning_id": "plan.python.007",
+    "title": "Sets",
+    "version": "1.0.0",
+    "skill_id": "coding.sets",
+    "srs_concept_tag": "coding.sets",
+    "domain": "python",
+    "language": "python",
+    "description": "A set retains distinct hashable elements.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sets",
+      "Find distinct common values between two lists."
+    ],
+    "concept_explanation": {
+      "title": "Sets",
+      "text": "A set retains distinct hashable elements. Its iteration order is not a sorted-order contract, so sort explicitly for deterministic ordered output."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "s = {2, 4}\ns.add(2)\nprint(sorted(s))\n",
+      "expected_stdout": "[2, 4]\n",
+      "explanation": "A set retains distinct hashable elements. Its iteration order is not a sorted-order contract, so sort explicitly for deterministic ordered output.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 2",
+          "code": "s = {2, 4}\ns.add(2)\nprint(sorted(s))\n",
+          "illustrative_output": "[2, 4]\n",
+          "reasoning": "A set retains distinct hashable elements. Its iteration order is not a sorted-order contract, so sort explicitly for deterministic ordered output. This case prints \"[2, 4]\"."
+        },
+        {
+          "label": "Case B: 7",
+          "code": "s = {2, 4}\ns.add(7)\nprint(sorted(s))\n",
+          "illustrative_output": "[2, 4, 7]\n",
+          "reasoning": "A set retains distinct hashable elements. Its iteration order is not a sorted-order contract, so sort explicitly for deterministic ordered output. This case prints \"[2, 4, 7]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.007.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "[2, 4, 7]",
+          "0",
+          "None",
+          "[2, 4]"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Empty braces denote a dictionary.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A set retains distinct hashable elements. Its iteration order is not a sorted-order contract, so sort explicitly for deterministic ordered output. This case prints \"[2, 4, 7]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.007.v2.check",
+        "question": "How do you create an empty set?",
+        "options": [
+          "[]",
+          "()",
+          "{}",
+          "set()"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Empty braces denote a dictionary.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A set retains distinct hashable elements. Its iteration order is not a sorted-order contract, so sort explicitly for deterministic ordered output."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find distinct common values between two lists."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.008.v2",
+    "lesson_id": "kinetic.python.008.v2",
+    "planning_id": "plan.python.008",
+    "title": "Dictionaries",
+    "version": "1.0.0",
+    "skill_id": "coding.dicts",
+    "srs_concept_tag": "coding.dicts",
+    "domain": "python",
+    "language": "python",
+    "description": "A dictionary maps hashable keys to values.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dictionaries",
+      "Build a character-frequency dictionary."
+    ],
+    "concept_explanation": {
+      "title": "Dictionaries",
+      "text": "A dictionary maps hashable keys to values. get retrieves a value or a fallback without inserting, and assignment writes the updated key."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "d = {'a': 2}\nk = 'a'\nd[k] = d.get(k, 0) + 1\nprint(sorted(d.items()))\n",
+      "expected_stdout": "[('a', 3)]\n",
+      "explanation": "A dictionary maps hashable keys to values. get retrieves a value or a fallback without inserting, and assignment writes the updated key.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 'a'",
+          "code": "d = {'a': 2}\nk = 'a'\nd[k] = d.get(k, 0) + 1\nprint(sorted(d.items()))\n",
+          "illustrative_output": "[('a', 3)]\n",
+          "reasoning": "A dictionary maps hashable keys to values. get retrieves a value or a fallback without inserting, and assignment writes the updated key. This case prints \"[('a', 3)]\"."
+        },
+        {
+          "label": "Case B: 'b'",
+          "code": "d = {'a': 2}\nk = 'b'\nd[k] = d.get(k, 0) + 1\nprint(sorted(d.items()))\n",
+          "illustrative_output": "[('a', 2), ('b', 1)]\n",
+          "reasoning": "A dictionary maps hashable keys to values. get retrieves a value or a fallback without inserting, and assignment writes the updated key. This case prints \"[('a', 2), ('b', 1)]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.008.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "[('a', 3)]",
+          "[('a', 2), ('b', 1)]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Retrieval and assignment are separate.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A dictionary maps hashable keys to values. get retrieves a value or a fallback without inserting, and assignment writes the updated key. This case prints \"[('a', 2), ('b', 1)]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.008.v2.check",
+        "question": "Does d.get('missing', 0) insert the key?",
+        "options": [
+          "Always raises",
+          "Yes",
+          "No",
+          "Only if fallback is zero"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Retrieval and assignment are separate.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A dictionary maps hashable keys to values. get retrieves a value or a fallback without inserting, and assignment writes the updated key."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Build a character-frequency dictionary."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.009.v2",
+    "lesson_id": "kinetic.python.009.v2",
+    "planning_id": "plan.python.009",
+    "title": "Mutability",
+    "version": "1.0.0",
+    "skill_id": "python.mutable_immutable",
+    "srs_concept_tag": "python.mutable_immutable",
+    "domain": "python",
+    "language": "python",
+    "description": "List in-place concatenation mutates the shared object; tuple concatenation produces a new tuple and rebinds b.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Mutability",
+      "Contrast += and ordinary + on aliases to a list."
+    ],
+    "concept_explanation": {
+      "title": "Mutability",
+      "text": "List in-place concatenation mutates the shared object; tuple concatenation produces a new tuple and rebinds b. Assignment does not copy an object."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "a = [1, 2]\nb = a\nb += [3] if isinstance(b, list) else (3,)\nprint(a, b)\n",
+      "expected_stdout": "[1, 2, 3] [1, 2, 3]\n",
+      "explanation": "List in-place concatenation mutates the shared object; tuple concatenation produces a new tuple and rebinds b. Assignment does not copy an object.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: [1, 2]",
+          "code": "a = [1, 2]\nb = a\nb += [3] if isinstance(b, list) else (3,)\nprint(a, b)\n",
+          "illustrative_output": "[1, 2, 3] [1, 2, 3]\n",
+          "reasoning": "List in-place concatenation mutates the shared object; tuple concatenation produces a new tuple and rebinds b. Assignment does not copy an object. This case prints \"[1, 2, 3] [1, 2, 3]\"."
+        },
+        {
+          "label": "Case B: (1, 2)",
+          "code": "a = (1, 2)\nb = a\nb += [3] if isinstance(b, list) else (3,)\nprint(a, b)\n",
+          "illustrative_output": "(1, 2) (1, 2, 3)\n",
+          "reasoning": "List in-place concatenation mutates the shared object; tuple concatenation produces a new tuple and rebinds b. Assignment does not copy an object. This case prints \"(1, 2) (1, 2, 3)\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.009.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "[1, 2, 3] [1, 2, 3]",
+          "(1, 2) (1, 2, 3)",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Mutation affects the existing object.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "List in-place concatenation mutates the shared object; tuple concatenation produces a new tuple and rebinds b. Assignment does not copy an object. This case prints \"(1, 2) (1, 2, 3)\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.009.v2.check",
+        "question": "Which operation changes a shared list?",
+        "options": [
+          "Rebinding b to a fresh list",
+          "b.append(3)",
+          "Reading len(b)",
+          "Printing b"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Mutation affects the existing object.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "List in-place concatenation mutates the shared object; tuple concatenation produces a new tuple and rebinds b. Assignment does not copy an object."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Contrast += and ordinary + on aliases to a list."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.010.v2",
+    "lesson_id": "kinetic.python.010.v2",
+    "planning_id": "plan.python.010",
+    "title": "Aliasing",
+    "version": "1.0.0",
+    "skill_id": "python.object_references",
+    "srs_concept_tag": "python.object_references",
+    "domain": "python",
+    "language": "python",
+    "description": "Two names can refer to the same list.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Aliasing",
+      "Draw an object-reference diagram for two aliases and a third copy."
+    ],
+    "concept_explanation": {
+      "title": "Aliasing",
+      "text": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "a = [1, 2]\nb = a\nb[0] = 8\nprint(a, b)\n",
+      "expected_stdout": "[8, 2] [8, 2]\n",
+      "explanation": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: a",
+          "code": "a = [1, 2]\nb = a\nb[0] = 8\nprint(a, b)\n",
+          "illustrative_output": "[8, 2] [8, 2]\n",
+          "reasoning": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged. This case prints \"[8, 2] [8, 2]\"."
+        },
+        {
+          "label": "Case B: a.copy()",
+          "code": "a = [1, 2]\nb = a.copy()\nb[0] = 8\nprint(a, b)\n",
+          "illustrative_output": "[1, 2] [8, 2]\n",
+          "reasoning": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged. This case prints \"[1, 2] [8, 2]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.010.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "[8, 2] [8, 2]",
+          "[1, 2] [8, 2]",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Assignment binds names to objects.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged. This case prints \"[1, 2] [8, 2]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.010.v2.check",
+        "question": "What does b=a do?",
+        "options": [
+          "Binds b to the same object",
+          "Freezes a",
+          "Deletes a",
+          "Copies all elements"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Assignment binds names to objects.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Two names can refer to the same list. A shallow copy creates a distinct outer list, so replacing an outer slot of the copy leaves the original slot unchanged."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw an object-reference diagram for two aliases and a third copy."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.011.v2",
+    "lesson_id": "kinetic.python.011.v2",
+    "planning_id": "plan.python.011",
+    "title": "Shallow copy",
+    "version": "1.0.0",
+    "skill_id": "python.object_references",
+    "srs_concept_tag": "python.object_references",
+    "domain": "python",
+    "language": "python",
+    "description": "A shallow copy duplicates the outer container but retains references to nested objects.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Shallow copy",
+      "Copy a nested matrix and test whether editing one cell affects the original."
+    ],
+    "concept_explanation": {
+      "title": "Shallow copy",
+      "text": "A shallow copy duplicates the outer container but retains references to nested objects. Mutating a shared inner list differs from replacing the copied outer slot."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "a = [[1], [2]]\nb = a.copy()\nb[0].append(3)\nprint(a, b)\n",
+      "expected_stdout": "[[1, 3], [2]] [[1, 3], [2]]\n",
+      "explanation": "A shallow copy duplicates the outer container but retains references to nested objects. Mutating a shared inner list differs from replacing the copied outer slot.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: b[0].append(3)",
+          "code": "a = [[1], [2]]\nb = a.copy()\nb[0].append(3)\nprint(a, b)\n",
+          "illustrative_output": "[[1, 3], [2]] [[1, 3], [2]]\n",
+          "reasoning": "A shallow copy duplicates the outer container but retains references to nested objects. Mutating a shared inner list differs from replacing the copied outer slot. This case prints \"[[1, 3], [2]] [[1, 3], [2]]\"."
+        },
+        {
+          "label": "Case B: b[0] = [3]",
+          "code": "a = [[1], [2]]\nb = a.copy()\nb[0] = [3]\nprint(a, b)\n",
+          "illustrative_output": "[[1], [2]] [[3], [2]]\n",
+          "reasoning": "A shallow copy duplicates the outer container but retains references to nested objects. Mutating a shared inner list differs from replacing the copied outer slot. This case prints \"[[1], [2]] [[3], [2]]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.011.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "[[1], [2]] [[3], [2]]",
+          "0",
+          "None",
+          "[[1, 3], [2]] [[1, 3], [2]]"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Only the outer container is newly created.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A shallow copy duplicates the outer container but retains references to nested objects. Mutating a shared inner list differs from replacing the copied outer slot. This case prints \"[[1], [2]] [[3], [2]]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.011.v2.check",
+        "question": "Which objects remain shared immediately after a shallow nested-list copy?",
+        "options": [
+          "Nothing",
+          "All names",
+          "Outer list only",
+          "Inner lists"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Only the outer container is newly created.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A shallow copy duplicates the outer container but retains references to nested objects. Mutating a shared inner list differs from replacing the copied outer slot."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Copy a nested matrix and test whether editing one cell affects the original."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.012.v2",
+    "lesson_id": "kinetic.python.012.v2",
+    "planning_id": "plan.python.012",
+    "title": "Deep copy",
+    "version": "1.0.0",
+    "skill_id": "python.object_references",
+    "srs_concept_tag": "python.object_references",
+    "domain": "python",
+    "language": "python",
+    "description": "deepcopy recursively copies supported nested objects while tracking already-copied objects.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Deep copy",
+      "Compare shallow and deep copies of a list of dictionaries."
+    ],
+    "concept_explanation": {
+      "title": "Deep copy",
+      "text": "deepcopy recursively copies supported nested objects while tracking already-copied objects. A shallow copy shares inner lists. Custom types may define their own copying behavior."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "from copy import copy, deepcopy\na = [[1], [2]]\nb = copy(a)\nb[0].append(3)\nprint(a[0], b[0])\n",
+      "expected_stdout": "[1, 3] [1, 3]\n",
+      "explanation": "deepcopy recursively copies supported nested objects while tracking already-copied objects. A shallow copy shares inner lists. Custom types may define their own copying behavior.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: copy",
+          "code": "from copy import copy, deepcopy\na = [[1], [2]]\nb = copy(a)\nb[0].append(3)\nprint(a[0], b[0])\n",
+          "illustrative_output": "[1, 3] [1, 3]\n",
+          "reasoning": "deepcopy recursively copies supported nested objects while tracking already-copied objects. A shallow copy shares inner lists. Custom types may define their own copying behavior. This case prints \"[1, 3] [1, 3]\"."
+        },
+        {
+          "label": "Case B: deepcopy",
+          "code": "from copy import copy, deepcopy\na = [[1], [2]]\nb = deepcopy(a)\nb[0].append(3)\nprint(a[0], b[0])\n",
+          "illustrative_output": "[1] [1, 3]\n",
+          "reasoning": "deepcopy recursively copies supported nested objects while tracking already-copied objects. A shallow copy shares inner lists. Custom types may define their own copying behavior. This case prints \"[1] [1, 3]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.012.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "[1, 3] [1, 3]",
+          "[1] [1, 3]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The nested mutable objects need independence.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "deepcopy recursively copies supported nested objects while tracking already-copied objects. A shallow copy shares inner lists. Custom types may define their own copying behavior. This case prints \"[1] [1, 3]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.012.v2.check",
+        "question": "Which is appropriate for independent nested lists?",
+        "options": [
+          "id",
+          "Assignment",
+          "deepcopy",
+          "list alias"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The nested mutable objects need independence.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "deepcopy recursively copies supported nested objects while tracking already-copied objects. A shallow copy shares inner lists. Custom types may define their own copying behavior."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare shallow and deep copies of a list of dictionaries."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.013.v2",
+    "lesson_id": "kinetic.python.013.v2",
+    "planning_id": "plan.python.013",
+    "title": "Truthiness",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "domain": "python",
+    "language": "python",
+    "description": "Empty containers are false in Boolean contexts; nonempty lists are true even if their elements are false.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Truthiness",
+      "Distinguish absent data from a valid zero using an explicit None check."
+    ],
+    "concept_explanation": {
+      "title": "Truthiness",
+      "text": "Empty containers are false in Boolean contexts; nonempty lists are true even if their elements are false. or returns an operand, not necessarily a Boolean."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "v = []\nprint(bool(v), v or 'fallback')\n",
+      "expected_stdout": "False fallback\n",
+      "explanation": "Empty containers are false in Boolean contexts; nonempty lists are true even if their elements are false. or returns an operand, not necessarily a Boolean.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: []",
+          "code": "v = []\nprint(bool(v), v or 'fallback')\n",
+          "illustrative_output": "False fallback\n",
+          "reasoning": "Empty containers are false in Boolean contexts; nonempty lists are true even if their elements are false. or returns an operand, not necessarily a Boolean. This case prints \"False fallback\"."
+        },
+        {
+          "label": "Case B: [0]",
+          "code": "v = [0]\nprint(bool(v), v or 'fallback')\n",
+          "illustrative_output": "True [0]\n",
+          "reasoning": "Empty containers are false in Boolean contexts; nonempty lists are true even if their elements are false. or returns an operand, not necessarily a Boolean. This case prints \"True [0]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.013.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "False fallback",
+          "True [0]",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Test container emptiness, not its contents.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Empty containers are false in Boolean contexts; nonempty lists are true even if their elements are false. or returns an operand, not necessarily a Boolean. This case prints \"True [0]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.013.v2.check",
+        "question": "What is bool([False])?",
+        "options": [
+          "False",
+          "True",
+          "None",
+          "TypeError"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Test container emptiness, not its contents.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Empty containers are false in Boolean contexts; nonempty lists are true even if their elements are false. or returns an operand, not necessarily a Boolean."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Distinguish absent data from a valid zero using an explicit None check."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.014.v2",
+    "lesson_id": "kinetic.python.014.v2",
+    "planning_id": "plan.python.014",
+    "title": "Operators",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "domain": "python",
+    "language": "python",
+    "description": "Exponentiation and multiplication are different operations.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Operators",
+      "Compare (-3)**2 with -3**2."
+    ],
+    "concept_explanation": {
+      "title": "Operators",
+      "text": "Exponentiation and multiplication are different operations. ** binds more tightly than multiplication; parentheses clarify intended grouping. Python's ^ is bitwise XOR, not exponentiation."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "a = 3\nprint(a ** 2, a * 2)\n",
+      "expected_stdout": "9 6\n",
+      "explanation": "Exponentiation and multiplication are different operations. ** binds more tightly than multiplication; parentheses clarify intended grouping. Python's ^ is bitwise XOR, not exponentiation.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "a = 3\nprint(a ** 2, a * 2)\n",
+          "illustrative_output": "9 6\n",
+          "reasoning": "Exponentiation and multiplication are different operations. ** binds more tightly than multiplication; parentheses clarify intended grouping. Python's ^ is bitwise XOR, not exponentiation. This case prints \"9 6\"."
+        },
+        {
+          "label": "Case B: 5",
+          "code": "a = 5\nprint(a ** 2, a * 2)\n",
+          "illustrative_output": "25 10\n",
+          "reasoning": "Exponentiation and multiplication are different operations. ** binds more tightly than multiplication; parentheses clarify intended grouping. Python's ^ is bitwise XOR, not exponentiation. This case prints \"25 10\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.014.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "9 6",
+          "25 10",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use exponentiation.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Exponentiation and multiplication are different operations. ** binds more tightly than multiplication; parentheses clarify intended grouping. Python's ^ is bitwise XOR, not exponentiation. This case prints \"25 10\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.014.v2.check",
+        "question": "Which computes the square of x?",
+        "options": [
+          "x**2",
+          "x*2",
+          "x//2",
+          "x^2"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Use exponentiation.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Exponentiation and multiplication are different operations. ** binds more tightly than multiplication; parentheses clarify intended grouping. Python's ^ is bitwise XOR, not exponentiation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare (-3)**2 with -3**2."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.015.v2",
+    "lesson_id": "kinetic.python.015.v2",
+    "planning_id": "plan.python.015",
+    "title": "Branching",
+    "version": "1.0.0",
+    "skill_id": "coding.conditions",
+    "srs_concept_tag": "coding.conditions",
+    "domain": "python",
+    "language": "python",
+    "description": "if/elif/else tests branches in order and executes the first true branch.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Branching",
+      "Write a boundary-tested grading function."
+    ],
+    "concept_explanation": {
+      "title": "Branching",
+      "text": "if/elif/else tests branches in order and executes the first true branch. Put narrower overlapping thresholds before broader ones."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "x = 80\nif x >= 80:\n    print('high')\nelif x >= 60:\n    print('pass')\nelse:\n    print('retry')\n",
+      "expected_stdout": "high\n",
+      "explanation": "if/elif/else tests branches in order and executes the first true branch. Put narrower overlapping thresholds before broader ones.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 80",
+          "code": "x = 80\nif x >= 80:\n    print('high')\nelif x >= 60:\n    print('pass')\nelse:\n    print('retry')\n",
+          "illustrative_output": "high\n",
+          "reasoning": "if/elif/else tests branches in order and executes the first true branch. Put narrower overlapping thresholds before broader ones. This case prints \"high\"."
+        },
+        {
+          "label": "Case B: 60",
+          "code": "x = 60\nif x >= 80:\n    print('high')\nelif x >= 60:\n    print('pass')\nelse:\n    print('retry')\n",
+          "illustrative_output": "pass\n",
+          "reasoning": "if/elif/else tests branches in order and executes the first true branch. Put narrower overlapping thresholds before broader ones. This case prints \"pass\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.015.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "pass",
+          "0",
+          "None",
+          "high"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Neither threshold is met.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "if/elif/else tests branches in order and executes the first true branch. Put narrower overlapping thresholds before broader ones. This case prints \"pass\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.015.v2.check",
+        "question": "What happens for x=59?",
+        "options": [
+          "retry",
+          "Both pass and retry",
+          "high",
+          "pass"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Neither threshold is met.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "if/elif/else tests branches in order and executes the first true branch. Put narrower overlapping thresholds before broader ones."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write a boundary-tested grading function."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.016.v2",
+    "lesson_id": "kinetic.python.016.v2",
+    "planning_id": "plan.python.016",
+    "title": "Loops",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "domain": "python",
+    "language": "python",
+    "description": "for iterates over an iterable's elements.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Loops",
+      "Count and sum qualifying values separately."
+    ],
+    "concept_explanation": {
+      "title": "Loops",
+      "text": "for iterates over an iterable's elements. A conditional accumulator changes only on matching elements. An empty or nonmatching input preserves the initial identity."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "total = 0\nfor x in [1,2,4]:\n    if x % 2 == 0:\n        total += x\nprint(total)\n",
+      "expected_stdout": "6\n",
+      "explanation": "for iterates over an iterable's elements. A conditional accumulator changes only on matching elements. An empty or nonmatching input preserves the initial identity.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: [1,2,4]",
+          "code": "total = 0\nfor x in [1,2,4]:\n    if x % 2 == 0:\n        total += x\nprint(total)\n",
+          "illustrative_output": "6\n",
+          "reasoning": "for iterates over an iterable's elements. A conditional accumulator changes only on matching elements. An empty or nonmatching input preserves the initial identity. This case prints \"6\"."
+        },
+        {
+          "label": "Case B: [1,3,5]",
+          "code": "total = 0\nfor x in [1,3,5]:\n    if x % 2 == 0:\n        total += x\nprint(total)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "for iterates over an iterable's elements. A conditional accumulator changes only on matching elements. An empty or nonmatching input preserves the initial identity. This case prints \"0\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.016.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "Error",
+          "6",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "No updates execute.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "for iterates over an iterable's elements. A conditional accumulator changes only on matching elements. An empty or nonmatching input preserves the initial identity. This case prints \"0\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.016.v2.check",
+        "question": "What is the sum of even values in an empty list?",
+        "options": [
+          "Error",
+          "None",
+          "0",
+          "1"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "No updates execute.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "for iterates over an iterable's elements. A conditional accumulator changes only on matching elements. An empty or nonmatching input preserves the initial identity."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count and sum qualifying values separately."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.017.v2",
+    "lesson_id": "kinetic.python.017.v2",
+    "planning_id": "plan.python.017",
+    "title": "Range",
+    "version": "1.0.0",
+    "skill_id": "coding.for_loops",
+    "srs_concept_tag": "coding.for_loops",
+    "domain": "python",
+    "language": "python",
+    "description": "range represents an arithmetic sequence with excluded stop.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Range",
+      "Express indices from n-1 down to zero using range."
+    ],
+    "concept_explanation": {
+      "title": "Range",
+      "text": "range represents an arithmetic sequence with excluded stop. A negative step moves downward. A zero step is invalid."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "print(list(range(1, 5, 2)))\n",
+      "expected_stdout": "[1, 3]\n",
+      "explanation": "range represents an arithmetic sequence with excluded stop. A negative step moves downward. A zero step is invalid.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 1, 5, 2",
+          "code": "print(list(range(1, 5, 2)))\n",
+          "illustrative_output": "[1, 3]\n",
+          "reasoning": "range represents an arithmetic sequence with excluded stop. A negative step moves downward. A zero step is invalid. This case prints \"[1, 3]\"."
+        },
+        {
+          "label": "Case B: 5, 1, -2",
+          "code": "print(list(range(5, 1, -2)))\n",
+          "illustrative_output": "[5, 3]\n",
+          "reasoning": "range represents an arithmetic sequence with excluded stop. A negative step moves downward. A zero step is invalid. This case prints \"[5, 3]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.017.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "[1, 3]",
+          "[5, 3]",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The starting value equals stop.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "range represents an arithmetic sequence with excluded stop. A negative step moves downward. A zero step is invalid. This case prints \"[5, 3]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.017.v2.check",
+        "question": "What does list(range(4, 4)) return?",
+        "options": [
+          "[4]",
+          "[]",
+          "[0,4]",
+          "Error"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The starting value equals stop.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "range represents an arithmetic sequence with excluded stop. A negative step moves downward. A zero step is invalid."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Express indices from n-1 down to zero using range."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.019.v2",
+    "lesson_id": "kinetic.python.019.v2",
+    "planning_id": "plan.python.019",
+    "title": "Functions",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "domain": "python",
+    "language": "python",
+    "description": "Functions bind arguments to parameters and return results.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Functions",
+      "Compose two functions and test their returned values."
+    ],
+    "concept_explanation": {
+      "title": "Functions",
+      "text": "Functions bind arguments to parameters and return results. Returning is different from printing; the returned value can be combined with other expressions."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "def f(x):\n    return x * 2 + 1\nprint(f(3))\n",
+      "expected_stdout": "7\n",
+      "explanation": "Functions bind arguments to parameters and return results. Returning is different from printing; the returned value can be combined with other expressions.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "def f(x):\n    return x * 2 + 1\nprint(f(3))\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Functions bind arguments to parameters and return results. Returning is different from printing; the returned value can be combined with other expressions. This case prints \"7\"."
+        },
+        {
+          "label": "Case B: 7",
+          "code": "def f(x):\n    return x * 2 + 1\nprint(f(7))\n",
+          "illustrative_output": "15\n",
+          "reasoning": "Functions bind arguments to parameters and return results. Returning is different from printing; the returned value can be combined with other expressions. This case prints \"15\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.019.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "7",
+          "15",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Python supplies a default return value.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Functions bind arguments to parameters and return results. Returning is different from printing; the returned value can be combined with other expressions. This case prints \"15\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.019.v2.check",
+        "question": "What is returned by a function with no return statement?",
+        "options": [
+          "None",
+          "Empty string",
+          "Its last printed value",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Python supplies a default return value.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Functions bind arguments to parameters and return results. Returning is different from printing; the returned value can be combined with other expressions."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compose two functions and test their returned values."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.020.v2",
+    "lesson_id": "kinetic.python.020.v2",
+    "planning_id": "plan.python.020",
+    "title": "Arguments",
+    "version": "1.0.0",
+    "skill_id": "coding.parameters",
+    "srs_concept_tag": "coding.parameters",
+    "domain": "python",
+    "language": "python",
+    "description": "Python supports positional and keyword arguments and defaults.",
+    "difficulty": "beginner",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Arguments",
+      "Design a function accepting optional keyword configuration."
+    ],
+    "concept_explanation": {
+      "title": "Arguments",
+      "text": "Python supports positional and keyword arguments and defaults. Keyword names bind to parameters; an omitted optional parameter uses its default. Avoid assigning a parameter twice."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "def area(w, h=2):\n    return w * h\nprint(area(4))\n",
+      "expected_stdout": "8\n",
+      "explanation": "Python supports positional and keyword arguments and defaults. Keyword names bind to parameters; an omitted optional parameter uses its default. Avoid assigning a parameter twice.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 4",
+          "code": "def area(w, h=2):\n    return w * h\nprint(area(4))\n",
+          "illustrative_output": "8\n",
+          "reasoning": "Python supports positional and keyword arguments and defaults. Keyword names bind to parameters; an omitted optional parameter uses its default. Avoid assigning a parameter twice. This case prints \"8\"."
+        },
+        {
+          "label": "Case B: h=5, w=4",
+          "code": "def area(w, h=2):\n    return w * h\nprint(area(h=5, w=4))\n",
+          "illustrative_output": "20\n",
+          "reasoning": "Python supports positional and keyword arguments and defaults. Keyword names bind to parameters; an omitted optional parameter uses its default. Avoid assigning a parameter twice. This case prints \"20\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.020.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "20",
+          "0",
+          "None",
+          "8"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The first positional argument already binds w.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Python supports positional and keyword arguments and defaults. Keyword names bind to parameters; an omitted optional parameter uses its default. Avoid assigning a parameter twice. This case prints \"20\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.020.v2.check",
+        "question": "Which call supplies w twice?",
+        "options": [
+          "area(w=3,h=4)",
+          "area(3,4)",
+          "area(3)",
+          "area(3,w=4)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The first positional argument already binds w.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Python supports positional and keyword arguments and defaults. Keyword names bind to parameters; an omitted optional parameter uses its default. Avoid assigning a parameter twice."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design a function accepting optional keyword configuration."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.022.v2",
+    "lesson_id": "kinetic.python.022.v2",
+    "planning_id": "plan.python.022",
+    "title": "Scope",
+    "version": "1.0.0",
+    "skill_id": "coding.scope",
+    "srs_concept_tag": "coding.scope",
+    "domain": "python",
+    "language": "python",
+    "description": "Assignment inside a function normally makes a name local unless declared global or nonlocal.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Scope",
+      "Repair a function that reads a name before assigning it locally."
+    ],
+    "concept_explanation": {
+      "title": "Scope",
+      "text": "Assignment inside a function normally makes a name local unless declared global or nonlocal. Reading an unassigned local raises UnboundLocalError. A local assignment does not rebind the module name."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "x = 10\ndef f():\n    x = 3\n    return x\nprint(f(), x)\n",
+      "expected_stdout": "3 10\n",
+      "explanation": "Assignment inside a function normally makes a name local unless declared global or nonlocal. Reading an unassigned local raises UnboundLocalError. A local assignment does not rebind the module name.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: x = 3",
+          "code": "x = 10\ndef f():\n    x = 3\n    return x\nprint(f(), x)\n",
+          "illustrative_output": "3 10\n",
+          "reasoning": "Assignment inside a function normally makes a name local unless declared global or nonlocal. Reading an unassigned local raises UnboundLocalError. A local assignment does not rebind the module name. This case prints \"3 10\"."
+        },
+        {
+          "label": "Case B: return x",
+          "code": "x = 10\ndef f():\n    return x\n    return x\nprint(f(), x)\n",
+          "illustrative_output": "10 10\n",
+          "reasoning": "Assignment inside a function normally makes a name local unless declared global or nonlocal. Reading an unassigned local raises UnboundLocalError. A local assignment does not rebind the module name. This case prints \"10 10\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.022.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "3 10",
+          "10 10"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Look at function-local binding.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Assignment inside a function normally makes a name local unless declared global or nonlocal. Reading an unassigned local raises UnboundLocalError. A local assignment does not rebind the module name. This case prints \"10 10\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.022.v2.check",
+        "question": "Does x=3 inside f change module x here?",
+        "options": [
+          "Only if int",
+          "Yes",
+          "No",
+          "Only on second call"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Look at function-local binding.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Assignment inside a function normally makes a name local unless declared global or nonlocal. Reading an unassigned local raises UnboundLocalError. A local assignment does not rebind the module name."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Repair a function that reads a name before assigning it locally."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.023.v2",
+    "lesson_id": "kinetic.python.023.v2",
+    "planning_id": "plan.python.023",
+    "title": "Closures",
+    "version": "1.0.0",
+    "skill_id": "coding.scope",
+    "srs_concept_tag": "coding.scope",
+    "domain": "python",
+    "language": "python",
+    "description": "A closure can retain access to bindings from an enclosing function after that function returns.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Closures",
+      "Create two independent multiplier closures."
+    ],
+    "concept_explanation": {
+      "title": "Closures",
+      "text": "A closure can retain access to bindings from an enclosing function after that function returns. Each make call creates its own enclosing binding."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "def make(n):\n    def add(x):\n        return x + n\n    return add\nf = make(2)\nprint(f(4))\n",
+      "expected_stdout": "6\n",
+      "explanation": "A closure can retain access to bindings from an enclosing function after that function returns. Each make call creates its own enclosing binding.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 2",
+          "code": "def make(n):\n    def add(x):\n        return x + n\n    return add\nf = make(2)\nprint(f(4))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "A closure can retain access to bindings from an enclosing function after that function returns. Each make call creates its own enclosing binding. This case prints \"6\"."
+        },
+        {
+          "label": "Case B: 8",
+          "code": "def make(n):\n    def add(x):\n        return x + n\n    return add\nf = make(8)\nprint(f(4))\n",
+          "illustrative_output": "12\n",
+          "reasoning": "A closure can retain access to bindings from an enclosing function after that function returns. Each make call creates its own enclosing binding. This case prints \"12\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.023.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "6",
+          "12",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Follow lexical nesting.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A closure can retain access to bindings from an enclosing function after that function returns. Each make call creates its own enclosing binding. This case prints \"12\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.023.v2.check",
+        "question": "Where does n in add come from?",
+        "options": [
+          "A new global",
+          "Enclosing make scope",
+          "An implicit parameter",
+          "The caller's local variable"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Follow lexical nesting.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A closure can retain access to bindings from an enclosing function after that function returns. Each make call creates its own enclosing binding."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create two independent multiplier closures."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.024.v2",
+    "lesson_id": "kinetic.python.024.v2",
+    "planning_id": "plan.python.024",
+    "title": "Lambda",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "domain": "python",
+    "language": "python",
+    "description": "lambda creates a callable with one expression body.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Lambda",
+      "Use a lambda as a sort key for a pair."
+    ],
+    "concept_explanation": {
+      "title": "Lambda",
+      "text": "lambda creates a callable with one expression body. It returns the expression's value. For complex logic, a named def is often clearer."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "f = lambda x: x + 1\nprint(f(4))\n",
+      "expected_stdout": "5\n",
+      "explanation": "lambda creates a callable with one expression body. It returns the expression's value. For complex logic, a named def is often clearer.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: x + 1",
+          "code": "f = lambda x: x + 1\nprint(f(4))\n",
+          "illustrative_output": "5\n",
+          "reasoning": "lambda creates a callable with one expression body. It returns the expression's value. For complex logic, a named def is often clearer. This case prints \"5\"."
+        },
+        {
+          "label": "Case B: x * x",
+          "code": "f = lambda x: x * x\nprint(f(4))\n",
+          "illustrative_output": "16\n",
+          "reasoning": "lambda creates a callable with one expression body. It returns the expression's value. For complex logic, a named def is often clearer. This case prints \"16\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.024.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "5",
+          "16",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A lambda body is an expression.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "lambda creates a callable with one expression body. It returns the expression's value. For complex logic, a named def is often clearer. This case prints \"16\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.024.v2.check",
+        "question": "Can a lambda body contain a normal multi-statement suite?",
+        "options": [
+          "No",
+          "Only loops",
+          "Only try blocks",
+          "Yes"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A lambda body is an expression.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "lambda creates a callable with one expression body. It returns the expression's value. For complex logic, a named def is often clearer."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a lambda as a sort key for a pair."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.025.v2",
+    "lesson_id": "kinetic.python.025.v2",
+    "planning_id": "plan.python.025",
+    "title": "Decorators",
+    "version": "1.0.0",
+    "skill_id": "python.decorators",
+    "srs_concept_tag": "python.decorators",
+    "domain": "python",
+    "language": "python",
+    "description": "A decorator transforms a function at definition time.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Decorators",
+      "Create a wrapper using functools.wraps and count calls."
+    ],
+    "concept_explanation": {
+      "title": "Decorators",
+      "text": "A decorator transforms a function at definition time. @double_result is equivalent to rebinding f to double_result(f). The wrapper calls the original and changes its return value."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "def double_result(f):\n    def wrapper(x):\n        return 2 * f(x)\n    return wrapper\n@double_result\ndef f(x):\n    return x + 1\nprint(f(3))\n",
+      "expected_stdout": "8\n",
+      "explanation": "A decorator transforms a function at definition time. @double_result is equivalent to rebinding f to double_result(f). The wrapper calls the original and changes its return value.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "def double_result(f):\n    def wrapper(x):\n        return 2 * f(x)\n    return wrapper\n@double_result\ndef f(x):\n    return x + 1\nprint(f(3))\n",
+          "illustrative_output": "8\n",
+          "reasoning": "A decorator transforms a function at definition time. @double_result is equivalent to rebinding f to double_result(f). The wrapper calls the original and changes its return value. This case prints \"8\"."
+        },
+        {
+          "label": "Case B: 7",
+          "code": "def double_result(f):\n    def wrapper(x):\n        return 2 * f(x)\n    return wrapper\n@double_result\ndef f(x):\n    return x + 1\nprint(f(7))\n",
+          "illustrative_output": "16\n",
+          "reasoning": "A decorator transforms a function at definition time. @double_result is equivalent to rebinding f to double_result(f). The wrapper calls the original and changes its return value. This case prints \"16\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.025.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "16",
+          "0",
+          "None",
+          "8"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Separate decoration from wrapper calls.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A decorator transforms a function at definition time. @double_result is equivalent to rebinding f to double_result(f). The wrapper calls the original and changes its return value. This case prints \"16\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.025.v2.check",
+        "question": "When is the decorator applied?",
+        "options": [
+          "Every time the body returns",
+          "Never",
+          "When the definition executes",
+          "Only after program exit"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Separate decoration from wrapper calls.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A decorator transforms a function at definition time. @double_result is equivalent to rebinding f to double_result(f). The wrapper calls the original and changes its return value."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create a wrapper using functools.wraps and count calls."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.026.v2",
+    "lesson_id": "kinetic.python.026.v2",
+    "planning_id": "plan.python.026",
+    "title": "Iterators",
+    "version": "1.0.0",
+    "skill_id": "python.generators",
+    "srs_concept_tag": "python.generators",
+    "domain": "python",
+    "language": "python",
+    "description": "An iterator produces successive values through next.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Iterators",
+      "Consume a list iterator partly, then convert its remainder to a list."
+    ],
+    "concept_explanation": {
+      "title": "Iterators",
+      "text": "An iterator produces successive values through next. Once exhausted it raises StopIteration. Iterating the same iterator again does not automatically restart it."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "it = iter([2, 5])\nprint(next(it))\n",
+      "expected_stdout": "2\n",
+      "explanation": "An iterator produces successive values through next. Once exhausted it raises StopIteration. Iterating the same iterator again does not automatically restart it.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: next(it)",
+          "code": "it = iter([2, 5])\nprint(next(it))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "An iterator produces successive values through next. Once exhausted it raises StopIteration. Iterating the same iterator again does not automatically restart it. This case prints \"2\"."
+        },
+        {
+          "label": "Case B: (next(it), next(it))",
+          "code": "it = iter([2, 5])\nprint((next(it), next(it)))\n",
+          "illustrative_output": "(2, 5)\n",
+          "reasoning": "An iterator produces successive values through next. Once exhausted it raises StopIteration. Iterating the same iterator again does not automatically restart it. This case prints \"(2, 5)\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.026.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "2",
+          "(2, 5)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Use the iterator protocol.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "An iterator produces successive values through next. Once exhausted it raises StopIteration. Iterating the same iterator again does not automatically restart it. This case prints \"(2, 5)\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.026.v2.check",
+        "question": "What does next on an exhausted iterator raise?",
+        "options": [
+          "None",
+          "IndexError",
+          "StopIteration",
+          "KeyError"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Use the iterator protocol.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "An iterator produces successive values through next. Once exhausted it raises StopIteration. Iterating the same iterator again does not automatically restart it."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Consume a list iterator partly, then convert its remainder to a list."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.028.v2",
+    "lesson_id": "kinetic.python.028.v2",
+    "planning_id": "plan.python.028",
+    "title": "Exceptions",
+    "version": "1.0.0",
+    "skill_id": "coding.exceptions",
+    "srs_concept_tag": "coding.exceptions",
+    "domain": "python",
+    "language": "python",
+    "description": "Exceptions interrupt normal execution and propagate to a compatible handler.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exceptions",
+      "Parse multiple integers while reporting malformed entries."
+    ],
+    "concept_explanation": {
+      "title": "Exceptions",
+      "text": "Exceptions interrupt normal execution and propagate to a compatible handler. Catch the specific exception expected from an operation; avoid broad suppression."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "try:\n    print(int('42'))\nexcept ValueError:\n    print('invalid')\n",
+      "expected_stdout": "42\n",
+      "explanation": "Exceptions interrupt normal execution and propagate to a compatible handler. Catch the specific exception expected from an operation; avoid broad suppression.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: '42'",
+          "code": "try:\n    print(int('42'))\nexcept ValueError:\n    print('invalid')\n",
+          "illustrative_output": "42\n",
+          "reasoning": "Exceptions interrupt normal execution and propagate to a compatible handler. Catch the specific exception expected from an operation; avoid broad suppression. This case prints \"42\"."
+        },
+        {
+          "label": "Case B: 'x'",
+          "code": "try:\n    print(int('x'))\nexcept ValueError:\n    print('invalid')\n",
+          "illustrative_output": "invalid\n",
+          "reasoning": "Exceptions interrupt normal execution and propagate to a compatible handler. Catch the specific exception expected from an operation; avoid broad suppression. This case prints \"invalid\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.028.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "42",
+          "invalid",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The string has an invalid numeric value.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Exceptions interrupt normal execution and propagate to a compatible handler. Catch the specific exception expected from an operation; avoid broad suppression. This case prints \"invalid\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.028.v2.check",
+        "question": "What does int('x') raise?",
+        "options": [
+          "ValueError",
+          "KeyError",
+          "StopIteration",
+          "ZeroDivisionError"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The string has an invalid numeric value.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Exceptions interrupt normal execution and propagate to a compatible handler. Catch the specific exception expected from an operation; avoid broad suppression."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Parse multiple integers while reporting malformed entries."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.029.v2",
+    "lesson_id": "kinetic.python.029.v2",
+    "planning_id": "plan.python.029",
+    "title": "Context managers",
+    "version": "1.0.0",
+    "skill_id": "python.context_managers",
+    "srs_concept_tag": "python.context_managers",
+    "domain": "python",
+    "language": "python",
+    "description": "A context manager controls entry and exit from a with block.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Context managers",
+      "Use a context manager to read a file and handle a read error."
+    ],
+    "concept_explanation": {
+      "title": "Context managers",
+      "text": "A context manager controls entry and exit from a with block. File-like resources close at exit even when the block raises, according to their context-manager contract."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "from io import StringIO\nwith StringIO('cat') as f:\n    print(f.read())\nprint(f.closed)\n",
+      "expected_stdout": "cat\nTrue\n",
+      "explanation": "A context manager controls entry and exit from a with block. File-like resources close at exit even when the block raises, according to their context-manager contract.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 'cat'",
+          "code": "from io import StringIO\nwith StringIO('cat') as f:\n    print(f.read())\nprint(f.closed)\n",
+          "illustrative_output": "cat\nTrue\n",
+          "reasoning": "A context manager controls entry and exit from a with block. File-like resources close at exit even when the block raises, according to their context-manager contract. This case prints \"cat\\nTrue\"."
+        },
+        {
+          "label": "Case B: 'exam'",
+          "code": "from io import StringIO\nwith StringIO('exam') as f:\n    print(f.read())\nprint(f.closed)\n",
+          "illustrative_output": "exam\nTrue\n",
+          "reasoning": "A context manager controls entry and exit from a with block. File-like resources close at exit even when the block raises, according to their context-manager contract. This case prints \"exam\\nTrue\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.029.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "cat\nTrue",
+          "exam\nTrue",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The manager performs cleanup on exit.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A context manager controls entry and exit from a with block. File-like resources close at exit even when the block raises, according to their context-manager contract. This case prints \"exam\\nTrue\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.029.v2.check",
+        "question": "Which operation is guaranteed for this StringIO after the with block?",
+        "options": [
+          "Its content becomes global",
+          "It is reopened",
+          "Its name is deleted",
+          "It is closed"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The manager performs cleanup on exit.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A context manager controls entry and exit from a with block. File-like resources close at exit even when the block raises, according to their context-manager contract."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use a context manager to read a file and handle a read error."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.030.v2",
+    "lesson_id": "kinetic.python.030.v2",
+    "planning_id": "plan.python.030",
+    "title": "Files",
+    "version": "1.0.0",
+    "skill_id": "coding.files",
+    "srs_concept_tag": "coding.files",
+    "domain": "python",
+    "language": "python",
+    "description": "Text file operations decode or encode characters using a chosen encoding.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Files",
+      "Read a file line by line and count nonempty lines."
+    ],
+    "concept_explanation": {
+      "title": "Files",
+      "text": "Text file operations decode or encode characters using a chosen encoding. Specify UTF-8 when the format requires it. write_text replaces existing file contents."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "from pathlib import Path\np = Path('sample.txt')\np.write_text('hello', encoding='utf-8')\nprint(p.read_text(encoding='utf-8'))\n",
+      "expected_stdout": "hello\n",
+      "explanation": "Text file operations decode or encode characters using a chosen encoding. Specify UTF-8 when the format requires it. write_text replaces existing file contents.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 'hello'",
+          "code": "from pathlib import Path\np = Path('sample.txt')\np.write_text('hello', encoding='utf-8')\nprint(p.read_text(encoding='utf-8'))\n",
+          "illustrative_output": "hello\n",
+          "reasoning": "Text file operations decode or encode characters using a chosen encoding. Specify UTF-8 when the format requires it. write_text replaces existing file contents. This case prints \"hello\"."
+        },
+        {
+          "label": "Case B: 'world'",
+          "code": "from pathlib import Path\np = Path('sample.txt')\np.write_text('world', encoding='utf-8')\nprint(p.read_text(encoding='utf-8'))\n",
+          "illustrative_output": "world\n",
+          "reasoning": "Text file operations decode or encode characters using a chosen encoding. Specify UTF-8 when the format requires it. write_text replaces existing file contents. This case prints \"world\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.030.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "world",
+          "0",
+          "None",
+          "hello"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Distinguish writing from appending.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Text file operations decode or encode characters using a chosen encoding. Specify UTF-8 when the format requires it. write_text replaces existing file contents. This case prints \"world\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.030.v2.check",
+        "question": "Does write_text append by default?",
+        "options": [
+          "Only on Windows",
+          "Only for UTF-8",
+          "Yes",
+          "No, it replaces"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Distinguish writing from appending.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Text file operations decode or encode characters using a chosen encoding. Specify UTF-8 when the format requires it. write_text replaces existing file contents."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Read a file line by line and count nonempty lines."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.031.v2",
+    "lesson_id": "kinetic.python.031.v2",
+    "planning_id": "plan.python.031",
+    "title": "Modules",
+    "version": "1.0.0",
+    "skill_id": "coding.modules",
+    "srs_concept_tag": "coding.modules",
+    "domain": "python",
+    "language": "python",
+    "description": "Import loads a module and binds a name in the current scope.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Modules",
+      "Compare import math with from math import isqrt."
+    ],
+    "concept_explanation": {
+      "title": "Modules",
+      "text": "Import loads a module and binds a name in the current scope. Qualified access such as math.isqrt makes origin explicit. isqrt returns the integer square root for nonnegative integers."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "import math\nprint(math.isqrt(15))\n",
+      "expected_stdout": "3\n",
+      "explanation": "Import loads a module and binds a name in the current scope. Qualified access such as math.isqrt makes origin explicit. isqrt returns the integer square root for nonnegative integers.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 15",
+          "code": "import math\nprint(math.isqrt(15))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Import loads a module and binds a name in the current scope. Qualified access such as math.isqrt makes origin explicit. isqrt returns the integer square root for nonnegative integers. This case prints \"3\"."
+        },
+        {
+          "label": "Case B: 16",
+          "code": "import math\nprint(math.isqrt(16))\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Import loads a module and binds a name in the current scope. Qualified access such as math.isqrt makes origin explicit. isqrt returns the integer square root for nonnegative integers. This case prints \"4\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.031.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "3",
+          "4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Use the module namespace.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Import loads a module and binds a name in the current scope. Qualified access such as math.isqrt makes origin explicit. isqrt returns the integer square root for nonnegative integers. This case prints \"4\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.031.v2.check",
+        "question": "Which name accesses isqrt after import math?",
+        "options": [
+          "import.isqrt",
+          "isqrt always",
+          "math.isqrt",
+          "math->isqrt"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Use the module namespace.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Import loads a module and binds a name in the current scope. Qualified access such as math.isqrt makes origin explicit. isqrt returns the integer square root for nonnegative integers."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare import math with from math import isqrt."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.032.v2",
+    "lesson_id": "kinetic.python.032.v2",
+    "planning_id": "plan.python.032",
+    "title": "Packages",
+    "version": "1.0.0",
+    "skill_id": "python.pip_modules",
+    "srs_concept_tag": "python.pip_modules",
+    "domain": "python",
+    "language": "python",
+    "description": "Packages organize modules under a common import namespace.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Packages",
+      "Create a local package with __init__.py and a helper module."
+    ],
+    "concept_explanation": {
+      "title": "Packages",
+      "text": "Packages organize modules under a common import namespace. Dotted import paths can address submodules. These runnable examples use standard library modules; installed package names need not equal import names."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "import importlib\nm = importlib.import_module('json')\nprint(m.__name__)\n",
+      "expected_stdout": "json\n",
+      "explanation": "Packages organize modules under a common import namespace. Dotted import paths can address submodules. These runnable examples use standard library modules; installed package names need not equal import names.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 'json'",
+          "code": "import importlib\nm = importlib.import_module('json')\nprint(m.__name__)\n",
+          "illustrative_output": "json\n",
+          "reasoning": "Packages organize modules under a common import namespace. Dotted import paths can address submodules. These runnable examples use standard library modules; installed package names need not equal import names. This case prints \"json\"."
+        },
+        {
+          "label": "Case B: 'math'",
+          "code": "import importlib\nm = importlib.import_module('math')\nprint(m.__name__)\n",
+          "illustrative_output": "math\n",
+          "reasoning": "Packages organize modules under a common import namespace. Dotted import paths can address submodules. These runnable examples use standard library modules; installed package names need not equal import names. This case prints \"math\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.032.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "json",
+          "math",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distribution and import identities are different.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Packages organize modules under a common import namespace. Dotted import paths can address submodules. These runnable examples use standard library modules; installed package names need not equal import names. This case prints \"math\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.032.v2.check",
+        "question": "Does pip distribution name always equal import package name?",
+        "options": [
+          "Yes",
+          "No",
+          "Only on Linux",
+          "Only with Python 3"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Distribution and import identities are different.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Packages organize modules under a common import namespace. Dotted import paths can address submodules. These runnable examples use standard library modules; installed package names need not equal import names."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create a local package with __init__.py and a helper module."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.033.v2",
+    "lesson_id": "kinetic.python.033.v2",
+    "planning_id": "plan.python.033",
+    "title": "Classes",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "domain": "python",
+    "language": "python",
+    "description": "A class defines behavior and a way to initialize instances.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Classes",
+      "Create two boxes and mutate only one."
+    ],
+    "concept_explanation": {
+      "title": "Classes",
+      "text": "A class defines behavior and a way to initialize instances. A bound method receives the instance as self. Each Box stores its own n."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "class Box:\n    def __init__(self, n):\n        self.n = n\n    def get(self):\n        return self.n\nprint(Box(3).get())\n",
+      "expected_stdout": "3\n",
+      "explanation": "A class defines behavior and a way to initialize instances. A bound method receives the instance as self. Each Box stores its own n.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "class Box:\n    def __init__(self, n):\n        self.n = n\n    def get(self):\n        return self.n\nprint(Box(3).get())\n",
+          "illustrative_output": "3\n",
+          "reasoning": "A class defines behavior and a way to initialize instances. A bound method receives the instance as self. Each Box stores its own n. This case prints \"3\"."
+        },
+        {
+          "label": "Case B: 8",
+          "code": "class Box:\n    def __init__(self, n):\n        self.n = n\n    def get(self):\n        return self.n\nprint(Box(8).get())\n",
+          "illustrative_output": "8\n",
+          "reasoning": "A class defines behavior and a way to initialize instances. A bound method receives the instance as self. Each Box stores its own n. This case prints \"8\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.033.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "3",
+          "8",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A bound method receives its object.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A class defines behavior and a way to initialize instances. A bound method receives the instance as self. Each Box stores its own n. This case prints \"8\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.033.v2.check",
+        "question": "What does self refer to in get?",
+        "options": [
+          "The instance",
+          "A global int",
+          "The module",
+          "The class name"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A bound method receives its object.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A class defines behavior and a way to initialize instances. A bound method receives the instance as self. Each Box stores its own n."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create two boxes and mutate only one."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.034.v2",
+    "lesson_id": "kinetic.python.034.v2",
+    "planning_id": "plan.python.034",
+    "title": "Instance attributes",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "domain": "python",
+    "language": "python",
+    "description": "Instance attributes belong to particular objects.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Instance attributes",
+      "Give each student instance an independent list of scores."
+    ],
+    "concept_explanation": {
+      "title": "Instance attributes",
+      "text": "Instance attributes belong to particular objects. Assigning one instance's n does not change another's attribute binding."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "class Box:\n    def __init__(self, n):\n        self.n = n\na, b = Box(1), Box(2)\na.n = 9\nprint(a.n, b.n)\n",
+      "expected_stdout": "9 2\n",
+      "explanation": "Instance attributes belong to particular objects. Assigning one instance's n does not change another's attribute binding.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: a",
+          "code": "class Box:\n    def __init__(self, n):\n        self.n = n\na, b = Box(1), Box(2)\na.n = 9\nprint(a.n, b.n)\n",
+          "illustrative_output": "9 2\n",
+          "reasoning": "Instance attributes belong to particular objects. Assigning one instance's n does not change another's attribute binding. This case prints \"9 2\"."
+        },
+        {
+          "label": "Case B: b",
+          "code": "class Box:\n    def __init__(self, n):\n        self.n = n\na, b = Box(1), Box(2)\nb.n = 9\nprint(a.n, b.n)\n",
+          "illustrative_output": "1 9\n",
+          "reasoning": "Instance attributes belong to particular objects. Assigning one instance's n does not change another's attribute binding. This case prints \"1 9\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.034.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "1 9",
+          "0",
+          "None",
+          "9 2"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The assignment targets self.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Instance attributes belong to particular objects. Assigning one instance's n does not change another's attribute binding. This case prints \"1 9\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.034.v2.check",
+        "question": "Which statement creates an instance attribute?",
+        "options": [
+          "import Box",
+          "print(Box)",
+          "self.n = n",
+          "class Box: alone"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The assignment targets self.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Instance attributes belong to particular objects. Assigning one instance's n does not change another's attribute binding."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Give each student instance an independent list of scores."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.035.v2",
+    "lesson_id": "kinetic.python.035.v2",
+    "planning_id": "plan.python.035",
+    "title": "Class attributes",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "domain": "python",
+    "language": "python",
+    "description": "A class attribute is accessed on the class and can be shared across instances.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Class attributes",
+      "Compare a class counter with per-instance values."
+    ],
+    "concept_explanation": {
+      "title": "Class attributes",
+      "text": "A class attribute is accessed on the class and can be shared across instances. Assignment to an instance attribute of the same name may shadow the class attribute."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "class Counter:\n    total = 0\n    def __init__(self):\n        Counter.total += 1\nfor _ in range(2):\n    Counter()\nprint(Counter.total)\n",
+      "expected_stdout": "2\n",
+      "explanation": "A class attribute is accessed on the class and can be shared across instances. Assignment to an instance attribute of the same name may shadow the class attribute.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 2",
+          "code": "class Counter:\n    total = 0\n    def __init__(self):\n        Counter.total += 1\nfor _ in range(2):\n    Counter()\nprint(Counter.total)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "A class attribute is accessed on the class and can be shared across instances. Assignment to an instance attribute of the same name may shadow the class attribute. This case prints \"2\"."
+        },
+        {
+          "label": "Case B: 5",
+          "code": "class Counter:\n    total = 0\n    def __init__(self):\n        Counter.total += 1\nfor _ in range(5):\n    Counter()\nprint(Counter.total)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "A class attribute is accessed on the class and can be shared across instances. Assignment to an instance attribute of the same name may shadow the class attribute. This case prints \"5\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.035.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "2",
+          "5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Inspect the assignment target.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A class attribute is accessed on the class and can be shared across instances. Assignment to an instance attribute of the same name may shadow the class attribute. This case prints \"5\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.035.v2.check",
+        "question": "Where is total updated here?",
+        "options": [
+          "On the module only",
+          "On each separate instance",
+          "On Counter itself",
+          "On a local list"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Inspect the assignment target.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A class attribute is accessed on the class and can be shared across instances. Assignment to an instance attribute of the same name may shadow the class attribute."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare a class counter with per-instance values."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.036.v2",
+    "lesson_id": "kinetic.python.036.v2",
+    "planning_id": "plan.python.036",
+    "title": "Inheritance",
+    "version": "1.0.0",
+    "skill_id": "coding.inheritance",
+    "srs_concept_tag": "coding.inheritance",
+    "domain": "python",
+    "language": "python",
+    "description": "A subclass can inherit and override methods.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inheritance",
+      "Use super() to extend a base method instead of replacing all its behavior."
+    ],
+    "concept_explanation": {
+      "title": "Inheritance",
+      "text": "A subclass can inherit and override methods. Attribute lookup selects the implementation according to the object's class and method resolution order."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "class Base:\n    def value(self):\n        return 1\nclass Child(Base):\n    def value(self):\n        return 2\nobj = Base()\nprint(obj.value())\n",
+      "expected_stdout": "1\n",
+      "explanation": "A subclass can inherit and override methods. Attribute lookup selects the implementation according to the object's class and method resolution order.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: Base",
+          "code": "class Base:\n    def value(self):\n        return 1\nclass Child(Base):\n    def value(self):\n        return 2\nobj = Base()\nprint(obj.value())\n",
+          "illustrative_output": "1\n",
+          "reasoning": "A subclass can inherit and override methods. Attribute lookup selects the implementation according to the object's class and method resolution order. This case prints \"1\"."
+        },
+        {
+          "label": "Case B: Child",
+          "code": "class Base:\n    def value(self):\n        return 1\nclass Child(Base):\n    def value(self):\n        return 2\nobj = Child()\nprint(obj.value())\n",
+          "illustrative_output": "2\n",
+          "reasoning": "A subclass can inherit and override methods. Attribute lookup selects the implementation according to the object's class and method resolution order. This case prints \"2\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.036.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "1",
+          "2",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The subclass defines the same method name.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A subclass can inherit and override methods. Attribute lookup selects the implementation according to the object's class and method resolution order. This case prints \"2\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.036.v2.check",
+        "question": "What does Child().value() call?",
+        "options": [
+          "Base.value always",
+          "Child.value",
+          "Both automatically",
+          "Neither"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The subclass defines the same method name.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A subclass can inherit and override methods. Attribute lookup selects the implementation according to the object's class and method resolution order."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use super() to extend a base method instead of replacing all its behavior."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.037.v2",
+    "lesson_id": "kinetic.python.037.v2",
+    "planning_id": "plan.python.037",
+    "title": "MRO",
+    "version": "1.0.0",
+    "skill_id": "python.multiple_inheritance",
+    "srs_concept_tag": "python.multiple_inheritance",
+    "domain": "python",
+    "language": "python",
+    "description": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "MRO",
+      "Inspect a diamond hierarchy and trace cooperative super calls."
+    ],
+    "concept_explanation": {
+      "title": "MRO",
+      "text": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance. The simple independent bases here resolve in the listed order. More complex hierarchies require inspecting the MRO."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "class A:\n    def f(self): return 'A'\nclass B:\n    def f(self): return 'B'\nclass C(A, B): pass\nprint(C().f())\n",
+      "expected_stdout": "A\n",
+      "explanation": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance. The simple independent bases here resolve in the listed order. More complex hierarchies require inspecting the MRO.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: A, B",
+          "code": "class A:\n    def f(self): return 'A'\nclass B:\n    def f(self): return 'B'\nclass C(A, B): pass\nprint(C().f())\n",
+          "illustrative_output": "A\n",
+          "reasoning": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance. The simple independent bases here resolve in the listed order. More complex hierarchies require inspecting the MRO. This case prints \"A\"."
+        },
+        {
+          "label": "Case B: B, A",
+          "code": "class A:\n    def f(self): return 'A'\nclass B:\n    def f(self): return 'B'\nclass C(B, A): pass\nprint(C().f())\n",
+          "illustrative_output": "B\n",
+          "reasoning": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance. The simple independent bases here resolve in the listed order. More complex hierarchies require inspecting the MRO. This case prints \"B\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.037.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "A",
+          "B",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look for the resolution-order tuple.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance. The simple independent bases here resolve in the listed order. More complex hierarchies require inspecting the MRO. This case prints \"B\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.037.v2.check",
+        "question": "Which attribute exposes the class's resolution order?",
+        "options": [
+          "__dict__ only",
+          "__name__",
+          "__len__",
+          "__mro__"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Look for the resolution-order tuple.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Python uses a consistent method resolution order (C3 linearization) for multiple inheritance. The simple independent bases here resolve in the listed order. More complex hierarchies require inspecting the MRO."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Inspect a diamond hierarchy and trace cooperative super calls."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.038.v2",
+    "lesson_id": "kinetic.python.038.v2",
+    "planning_id": "plan.python.038",
+    "title": "Properties",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "domain": "python",
+    "language": "python",
+    "description": "property exposes a method through attribute syntax.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Properties",
+      "Add a setter that validates a nonnegative side."
+    ],
+    "concept_explanation": {
+      "title": "Properties",
+      "text": "property exposes a method through attribute syntax. A getter can compute a derived value without requiring caller parentheses. A property with no setter cannot be assigned normally."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "class Square:\n    def __init__(self, s): self.s = s\n    @property\n    def area(self): return self.s * self.s\nprint(Square(3).area)\n",
+      "expected_stdout": "9\n",
+      "explanation": "property exposes a method through attribute syntax. A getter can compute a derived value without requiring caller parentheses. A property with no setter cannot be assigned normally.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "class Square:\n    def __init__(self, s): self.s = s\n    @property\n    def area(self): return self.s * self.s\nprint(Square(3).area)\n",
+          "illustrative_output": "9\n",
+          "reasoning": "property exposes a method through attribute syntax. A getter can compute a derived value without requiring caller parentheses. A property with no setter cannot be assigned normally. This case prints \"9\"."
+        },
+        {
+          "label": "Case B: 5",
+          "code": "class Square:\n    def __init__(self, s): self.s = s\n    @property\n    def area(self): return self.s * self.s\nprint(Square(5).area)\n",
+          "illustrative_output": "25\n",
+          "reasoning": "property exposes a method through attribute syntax. A getter can compute a derived value without requiring caller parentheses. A property with no setter cannot be assigned normally. This case prints \"25\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.038.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "25",
+          "0",
+          "None",
+          "9"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The decorator creates attribute access.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "property exposes a method through attribute syntax. A getter can compute a derived value without requiring caller parentheses. A property with no setter cannot be assigned normally. This case prints \"25\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.038.v2.check",
+        "question": "How do you access this computed area?",
+        "options": [
+          "obj->area",
+          "Square.area(obj)",
+          "obj.area",
+          "obj.area()"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The decorator creates attribute access.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "property exposes a method through attribute syntax. A getter can compute a derived value without requiring caller parentheses. A property with no setter cannot be assigned normally."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add a setter that validates a nonnegative side."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.039.v2",
+    "lesson_id": "kinetic.python.039.v2",
+    "planning_id": "plan.python.039",
+    "title": "Dataclasses",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "domain": "python",
+    "language": "python",
+    "description": "A dataclass can generate initialization, representation and equality methods from declared fields.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dataclasses",
+      "Use default_factory for an independent list in each dataclass instance."
+    ],
+    "concept_explanation": {
+      "title": "Dataclasses",
+      "text": "A dataclass can generate initialization, representation and equality methods from declared fields. Type annotations identify fields but do not automatically enforce runtime types."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "from dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\nprint(Point(2, 4))\n",
+      "expected_stdout": "Point(x=2, y=4)\n",
+      "explanation": "A dataclass can generate initialization, representation and equality methods from declared fields. Type annotations identify fields but do not automatically enforce runtime types.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 2",
+          "code": "from dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\nprint(Point(2, 4))\n",
+          "illustrative_output": "Point(x=2, y=4)\n",
+          "reasoning": "A dataclass can generate initialization, representation and equality methods from declared fields. Type annotations identify fields but do not automatically enforce runtime types. This case prints \"Point(x=2, y=4)\"."
+        },
+        {
+          "label": "Case B: 8",
+          "code": "from dataclasses import dataclass\n@dataclass\nclass Point:\n    x: int\n    y: int\nprint(Point(8, 4))\n",
+          "illustrative_output": "Point(x=8, y=4)\n",
+          "reasoning": "A dataclass can generate initialization, representation and equality methods from declared fields. Type annotations identify fields but do not automatically enforce runtime types. This case prints \"Point(x=8, y=4)\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.039.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "Point(x=2, y=4)",
+          "Point(x=8, y=4)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The decorator generates common data-holder methods.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A dataclass can generate initialization, representation and equality methods from declared fields. Type annotations identify fields but do not automatically enforce runtime types. This case prints \"Point(x=8, y=4)\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.039.v2.check",
+        "question": "What does dataclass generate by default for these fields?",
+        "options": [
+          "Runtime type enforcement",
+          "An __init__",
+          "A network API",
+          "A database table"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The decorator generates common data-holder methods.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A dataclass can generate initialization, representation and equality methods from declared fields. Type annotations identify fields but do not automatically enforce runtime types."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Use default_factory for an independent list in each dataclass instance."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.040.v2",
+    "lesson_id": "kinetic.python.040.v2",
+    "planning_id": "plan.python.040",
+    "title": "Type hints",
+    "version": "1.0.0",
+    "skill_id": "coding.type_checking",
+    "srs_concept_tag": "coding.type_checking",
+    "domain": "python",
+    "language": "python",
+    "description": "Python type annotations express intended types for readers and static tools.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Type hints",
+      "Add explicit validation or run a static type checker."
+    ],
+    "concept_explanation": {
+      "title": "Type hints",
+      "text": "Python type annotations express intended types for readers and static tools. Ordinary Python calls do not enforce them automatically. The runtime behavior follows the actual object and operations."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "def double(x: int) -> int:\n    return x * 2\nprint(double(3))\n",
+      "expected_stdout": "6\n",
+      "explanation": "Python type annotations express intended types for readers and static tools. Ordinary Python calls do not enforce them automatically. The runtime behavior follows the actual object and operations.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "def double(x: int) -> int:\n    return x * 2\nprint(double(3))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Python type annotations express intended types for readers and static tools. Ordinary Python calls do not enforce them automatically. The runtime behavior follows the actual object and operations. This case prints \"6\"."
+        },
+        {
+          "label": "Case B: 'a'",
+          "code": "def double(x: int) -> int:\n    return x * 2\nprint(double('a'))\n",
+          "illustrative_output": "aa\n",
+          "reasoning": "Python type annotations express intended types for readers and static tools. Ordinary Python calls do not enforce them automatically. The runtime behavior follows the actual object and operations. This case prints \"aa\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.040.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "6",
+          "aa",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Annotations are not runtime validators by default.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Python type annotations express intended types for readers and static tools. Ordinary Python calls do not enforce them automatically. The runtime behavior follows the actual object and operations. This case prints \"aa\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.040.v2.check",
+        "question": "Does an annotation alone reject double('a') at runtime?",
+        "options": [
+          "Yes",
+          "No",
+          "Only for str",
+          "Only in functions"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Annotations are not runtime validators by default.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Python type annotations express intended types for readers and static tools. Ordinary Python calls do not enforce them automatically. The runtime behavior follows the actual object and operations."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add explicit validation or run a static type checker."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.041.v2",
+    "lesson_id": "kinetic.python.041.v2",
+    "planning_id": "plan.python.041",
+    "title": "Equality and identity",
+    "version": "1.0.0",
+    "skill_id": "python.object_references",
+    "srs_concept_tag": "python.object_references",
+    "domain": "python",
+    "language": "python",
+    "description": "== compares equality under the object's protocol; is tests identity.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Equality and identity",
+      "Compare equal lists and aliases without relying on integer interning."
+    ],
+    "concept_explanation": {
+      "title": "Equality and identity",
+      "text": "== compares equality under the object's protocol; is tests identity. Distinct lists can have equal contents. Use is None for the singleton None check."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "a = [1, 2]\nb = a\nprint(a == b, a is b)\n",
+      "expected_stdout": "True True\n",
+      "explanation": "== compares equality under the object's protocol; is tests identity. Distinct lists can have equal contents. Use is None for the singleton None check.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: a",
+          "code": "a = [1, 2]\nb = a\nprint(a == b, a is b)\n",
+          "illustrative_output": "True True\n",
+          "reasoning": "== compares equality under the object's protocol; is tests identity. Distinct lists can have equal contents. Use is None for the singleton None check. This case prints \"True True\"."
+        },
+        {
+          "label": "Case B: [1, 2]",
+          "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)\n",
+          "illustrative_output": "True False\n",
+          "reasoning": "== compares equality under the object's protocol; is tests identity. Distinct lists can have equal contents. Use is None for the singleton None check. This case prints \"True False\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.041.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "True True",
+          "True False",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identity is separate from value equality.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "== compares equality under the object's protocol; is tests identity. Distinct lists can have equal contents. Use is None for the singleton None check. This case prints \"True False\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.041.v2.check",
+        "question": "Which operator checks whether two names refer to one object?",
+        "options": [
+          "is",
+          "in",
+          "!=",
+          "=="
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identity is separate from value equality.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "== compares equality under the object's protocol; is tests identity. Distinct lists can have equal contents. Use is None for the singleton None check."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare equal lists and aliases without relying on integer interning."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.042.v2",
+    "lesson_id": "kinetic.python.042.v2",
+    "planning_id": "plan.python.042",
+    "title": "Hashability",
+    "version": "1.0.0",
+    "skill_id": "python.mutable_immutable",
+    "srs_concept_tag": "python.mutable_immutable",
+    "domain": "python",
+    "language": "python",
+    "description": "Hashable objects have a stable hash during their lifetime and equal objects must have equal hashes.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Hashability",
+      "Represent a coordinate as a tuple key."
+    ],
+    "concept_explanation": {
+      "title": "Hashability",
+      "text": "Hashable objects have a stable hash during their lifetime and equal objects must have equal hashes. A tuple is hashable only if its elements are hashable; lists are not hashable."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "v = (1, 2)\ntry:\n    d = {v: 1}\n    print(len(d))\nexcept TypeError:\n    print('unhashable')\n",
+      "expected_stdout": "1\n",
+      "explanation": "Hashable objects have a stable hash during their lifetime and equal objects must have equal hashes. A tuple is hashable only if its elements are hashable; lists are not hashable.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: (1, 2)",
+          "code": "v = (1, 2)\ntry:\n    d = {v: 1}\n    print(len(d))\nexcept TypeError:\n    print('unhashable')\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Hashable objects have a stable hash during their lifetime and equal objects must have equal hashes. A tuple is hashable only if its elements are hashable; lists are not hashable. This case prints \"1\"."
+        },
+        {
+          "label": "Case B: [1, 2]",
+          "code": "v = [1, 2]\ntry:\n    d = {v: 1}\n    print(len(d))\nexcept TypeError:\n    print('unhashable')\n",
+          "illustrative_output": "unhashable\n",
+          "reasoning": "Hashable objects have a stable hash during their lifetime and equal objects must have equal hashes. A tuple is hashable only if its elements are hashable; lists are not hashable. This case prints \"unhashable\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.042.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "unhashable",
+          "0",
+          "None",
+          "1"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check each nested element's hashability.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Hashable objects have a stable hash during their lifetime and equal objects must have equal hashes. A tuple is hashable only if its elements are hashable; lists are not hashable. This case prints \"unhashable\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.042.v2.check",
+        "question": "Is a tuple containing a list hashable?",
+        "options": [
+          "Only if list empty",
+          "Only if sorted",
+          "Always",
+          "No"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check each nested element's hashability.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Hashable objects have a stable hash during their lifetime and equal objects must have equal hashes. A tuple is hashable only if its elements are hashable; lists are not hashable."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Represent a coordinate as a tuple key."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.043.v2",
+    "lesson_id": "kinetic.python.043.v2",
+    "planning_id": "plan.python.043",
+    "title": "Sorting",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "domain": "python",
+    "language": "python",
+    "description": "sorted creates a new list and accepts a key function.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sorting",
+      "Sort students by descending score then ascending ID."
+    ],
+    "concept_explanation": {
+      "title": "Sorting",
+      "text": "sorted creates a new list and accepts a key function. Python sorting is stable, preserving original order for equal keys. The input remains unchanged."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "a = [(2,'b'), (1,'c'), (2,'a')]\nprint(sorted(a, key=lambda p: p[0]))\n",
+      "expected_stdout": "[(1, 'c'), (2, 'b'), (2, 'a')]\n",
+      "explanation": "sorted creates a new list and accepts a key function. Python sorting is stable, preserving original order for equal keys. The input remains unchanged.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 0",
+          "code": "a = [(2,'b'), (1,'c'), (2,'a')]\nprint(sorted(a, key=lambda p: p[0]))\n",
+          "illustrative_output": "[(1, 'c'), (2, 'b'), (2, 'a')]\n",
+          "reasoning": "sorted creates a new list and accepts a key function. Python sorting is stable, preserving original order for equal keys. The input remains unchanged. This case prints \"[(1, 'c'), (2, 'b'), (2, 'a')]\"."
+        },
+        {
+          "label": "Case B: 1",
+          "code": "a = [(2,'b'), (1,'c'), (2,'a')]\nprint(sorted(a, key=lambda p: p[1]))\n",
+          "illustrative_output": "[(2, 'a'), (2, 'b'), (1, 'c')]\n",
+          "reasoning": "sorted creates a new list and accepts a key function. Python sorting is stable, preserving original order for equal keys. The input remains unchanged. This case prints \"[(2, 'a'), (2, 'b'), (1, 'c')]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.043.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "[(1, 'c'), (2, 'b'), (2, 'a')]",
+          "[(2, 'a'), (2, 'b'), (1, 'c')]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Recall stability.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "sorted creates a new list and accepts a key function. Python sorting is stable, preserving original order for equal keys. The input remains unchanged. This case prints \"[(2, 'a'), (2, 'b'), (1, 'c')]\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.043.v2.check",
+        "question": "What is guaranteed for equal sort keys?",
+        "options": [
+          "Same object identity",
+          "Original relative order",
+          "Reversed order",
+          "Deduplication"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Recall stability.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "sorted creates a new list and accepts a key function. Python sorting is stable, preserving original order for equal keys. The input remains unchanged."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sort students by descending score then ascending ID."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.044.v2",
+    "lesson_id": "kinetic.python.044.v2",
+    "planning_id": "plan.python.044",
+    "title": "Collections",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "domain": "python",
+    "language": "python",
+    "description": "Counter maps elements to counts and returns zero for missing keys when indexed.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Collections",
+      "Compare two words by their character counts."
+    ],
+    "concept_explanation": {
+      "title": "Collections",
+      "text": "Counter maps elements to counts and returns zero for missing keys when indexed. It is useful for frequencies; it does not require sorting all input values."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "from collections import Counter\nc = Counter('banana')\nprint(c['a'], c['z'])\n",
+      "expected_stdout": "3 0\n",
+      "explanation": "Counter maps elements to counts and returns zero for missing keys when indexed. It is useful for frequencies; it does not require sorting all input values.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 'banana'",
+          "code": "from collections import Counter\nc = Counter('banana')\nprint(c['a'], c['z'])\n",
+          "illustrative_output": "3 0\n",
+          "reasoning": "Counter maps elements to counts and returns zero for missing keys when indexed. It is useful for frequencies; it does not require sorting all input values. This case prints \"3 0\"."
+        },
+        {
+          "label": "Case B: 'apple'",
+          "code": "from collections import Counter\nc = Counter('apple')\nprint(c['a'], c['z'])\n",
+          "illustrative_output": "1 0\n",
+          "reasoning": "Counter maps elements to counts and returns zero for missing keys when indexed. It is useful for frequencies; it does not require sorting all input values. This case prints \"1 0\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.044.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "None",
+          "3 0",
+          "1 0",
+          "0"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Count occurrences of b.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Counter maps elements to counts and returns zero for missing keys when indexed. It is useful for frequencies; it does not require sorting all input values. This case prints \"1 0\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.044.v2.check",
+        "question": "What does Counter('aba')['b'] return?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count occurrences of b.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Counter maps elements to counts and returns zero for missing keys when indexed. It is useful for frequencies; it does not require sorting all input values."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare two words by their character counts."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.045.v2",
+    "lesson_id": "kinetic.python.045.v2",
+    "planning_id": "plan.python.045",
+    "title": "Heapq",
+    "version": "1.0.0",
+    "skill_id": "coding.data_structures",
+    "srs_concept_tag": "coding.data_structures",
+    "domain": "python",
+    "language": "python",
+    "description": "heapq maintains a min-heap in a list.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Heapq",
+      "Keep the largest k values using a bounded min-heap."
+    ],
+    "concept_explanation": {
+      "title": "Heapq",
+      "text": "heapq maintains a min-heap in a list. The root is minimal, but the whole list is not necessarily sorted. heappop removes and returns the minimum."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "import heapq\nh = [5, 2, 8]\nheapq.heapify(h)\nheapq.heappush(h, 1)\nprint(heapq.heappop(h))\n",
+      "expected_stdout": "1\n",
+      "explanation": "heapq maintains a min-heap in a list. The root is minimal, but the whole list is not necessarily sorted. heappop removes and returns the minimum.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 1",
+          "code": "import heapq\nh = [5, 2, 8]\nheapq.heapify(h)\nheapq.heappush(h, 1)\nprint(heapq.heappop(h))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "heapq maintains a min-heap in a list. The root is minimal, but the whole list is not necessarily sorted. heappop removes and returns the minimum. This case prints \"1\"."
+        },
+        {
+          "label": "Case B: 7",
+          "code": "import heapq\nh = [5, 2, 8]\nheapq.heapify(h)\nheapq.heappush(h, 7)\nprint(heapq.heappop(h))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "heapq maintains a min-heap in a list. The root is minimal, but the whole list is not necessarily sorted. heappop removes and returns the minimum. This case prints \"2\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.045.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "1",
+          "2",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Heap order is weaker than total order.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "heapq maintains a min-heap in a list. The root is minimal, but the whole list is not necessarily sorted. heappop removes and returns the minimum. This case prints \"2\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.045.v2.check",
+        "question": "Does heapify fully sort the list?",
+        "options": [
+          "No",
+          "Only distinct numbers",
+          "Only length three",
+          "Yes"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Heap order is weaker than total order.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "heapq maintains a min-heap in a list. The root is minimal, but the whole list is not necessarily sorted. heappop removes and returns the minimum."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Keep the largest k values using a bounded min-heap."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.046.v2",
+    "lesson_id": "kinetic.python.046.v2",
+    "planning_id": "plan.python.046",
+    "title": "Bisect",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "domain": "python",
+    "language": "python",
+    "description": "bisect_left and bisect_right return insertion boundaries in sorted data.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bisect",
+      "Count values in an inclusive numeric interval using two bounds."
+    ],
+    "concept_explanation": {
+      "title": "Bisect",
+      "text": "bisect_left and bisect_right return insertion boundaries in sorted data. Their difference counts equal elements. Searching is logarithmic for a list, but insertion may shift elements."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "from bisect import bisect_left, bisect_right\na = [1, 3, 3, 7]\nx = 3\nprint(bisect_left(a,x), bisect_right(a,x))\n",
+      "expected_stdout": "1 3\n",
+      "explanation": "bisect_left and bisect_right return insertion boundaries in sorted data. Their difference counts equal elements. Searching is logarithmic for a list, but insertion may shift elements.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "from bisect import bisect_left, bisect_right\na = [1, 3, 3, 7]\nx = 3\nprint(bisect_left(a,x), bisect_right(a,x))\n",
+          "illustrative_output": "1 3\n",
+          "reasoning": "bisect_left and bisect_right return insertion boundaries in sorted data. Their difference counts equal elements. Searching is logarithmic for a list, but insertion may shift elements. This case prints \"1 3\"."
+        },
+        {
+          "label": "Case B: 5",
+          "code": "from bisect import bisect_left, bisect_right\na = [1, 3, 3, 7]\nx = 5\nprint(bisect_left(a,x), bisect_right(a,x))\n",
+          "illustrative_output": "3 3\n",
+          "reasoning": "bisect_left and bisect_right return insertion boundaries in sorted data. Their difference counts equal elements. Searching is logarithmic for a list, but insertion may shift elements. This case prints \"3 3\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.046.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "3 3",
+          "0",
+          "None",
+          "1 3"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Skip equal values.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "bisect_left and bisect_right return insertion boundaries in sorted data. Their difference counts equal elements. Searching is logarithmic for a list, but insertion may shift elements. This case prints \"3 3\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.046.v2.check",
+        "question": "What is bisect_right(a,3) here?",
+        "options": [
+          "3",
+          "4",
+          "1",
+          "2"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Skip equal values.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "bisect_left and bisect_right return insertion boundaries in sorted data. Their difference counts equal elements. Searching is logarithmic for a list, but insertion may shift elements."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count values in an inclusive numeric interval using two bounds."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.047.v2",
+    "lesson_id": "kinetic.python.047.v2",
+    "planning_id": "plan.python.047",
+    "title": "Recursion",
+    "version": "1.0.0",
+    "skill_id": "coding.recursion",
+    "srs_concept_tag": "coding.recursion",
+    "domain": "python",
+    "language": "python",
+    "description": "Recursion creates calls with separate local state.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recursion",
+      "Trace a recursive product and compare an iterative implementation."
+    ],
+    "concept_explanation": {
+      "title": "Recursion",
+      "text": "Recursion creates calls with separate local state. A reachable base case and progress ensure mathematical termination on the stated nonnegative domain; Python also has a recursion limit."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "def total(n):\n    if n == 0: return 0\n    return n + total(n-1)\nprint(total(3))\n",
+      "expected_stdout": "6\n",
+      "explanation": "Recursion creates calls with separate local state. A reachable base case and progress ensure mathematical termination on the stated nonnegative domain; Python also has a recursion limit.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "def total(n):\n    if n == 0: return 0\n    return n + total(n-1)\nprint(total(3))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Recursion creates calls with separate local state. A reachable base case and progress ensure mathematical termination on the stated nonnegative domain; Python also has a recursion limit. This case prints \"6\"."
+        },
+        {
+          "label": "Case B: 5",
+          "code": "def total(n):\n    if n == 0: return 0\n    return n + total(n-1)\nprint(total(5))\n",
+          "illustrative_output": "15\n",
+          "reasoning": "Recursion creates calls with separate local state. A reachable base case and progress ensure mathematical termination on the stated nonnegative domain; Python also has a recursion limit. This case prints \"15\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.047.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "0",
+          "None",
+          "6",
+          "15"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Read the base case.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Recursion creates calls with separate local state. A reachable base case and progress ensure mathematical termination on the stated nonnegative domain; Python also has a recursion limit. This case prints \"15\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.047.v2.check",
+        "question": "What happens at n=0?",
+        "options": [
+          "Loops forever",
+          "Returns 0 without another call",
+          "Calls -1",
+          "Returns None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Read the base case.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Recursion creates calls with separate local state. A reachable base case and progress ensure mathematical termination on the stated nonnegative domain; Python also has a recursion limit."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a recursive product and compare an iterative implementation."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.048.v2",
+    "lesson_id": "kinetic.python.048.v2",
+    "planning_id": "plan.python.048",
+    "title": "Testing",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "domain": "python",
+    "language": "python",
+    "description": "Tests compare actual behavior with contract-derived expectations.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Testing",
+      "Add equality and reversed-order regression tests."
+    ],
+    "concept_explanation": {
+      "title": "Testing",
+      "text": "Tests compare actual behavior with contract-derived expectations. assert is useful for regression tests but may be removed with optimization. Production validation should not depend on assert."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "def maximum(a,b): return a if a>b else b\nassert maximum(2,5) == 5\nprint('passed')\n",
+      "expected_stdout": "passed\n",
+      "explanation": "Tests compare actual behavior with contract-derived expectations. assert is useful for regression tests but may be removed with optimization. Production validation should not depend on assert.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 2,5",
+          "code": "def maximum(a,b): return a if a>b else b\nassert maximum(2,5) == 5\nprint('passed')\n",
+          "illustrative_output": "passed\n",
+          "reasoning": "Tests compare actual behavior with contract-derived expectations. assert is useful for regression tests but may be removed with optimization. Production validation should not depend on assert. This case prints \"passed\"."
+        },
+        {
+          "label": "Case B: -4,-2",
+          "code": "def maximum(a,b): return a if a>b else b\nassert maximum(-4,-2) == -2\nprint('passed')\n",
+          "illustrative_output": "passed\n",
+          "reasoning": "Tests compare actual behavior with contract-derived expectations. assert is useful for regression tests but may be removed with optimization. Production validation should not depend on assert. This case prints \"passed\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.048.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "Error",
+          "passed",
+          "0",
+          "None"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Both values must be negative.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Tests compare actual behavior with contract-derived expectations. assert is useful for regression tests but may be removed with optimization. Production validation should not depend on assert. This case prints \"passed\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.048.v2.check",
+        "question": "Which input catches an implementation returning 0 for all negative inputs?",
+        "options": [
+          "(2,5)",
+          "(-4,-2)",
+          "(0,0)",
+          "(1,1)"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Both values must be negative.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "Tests compare actual behavior with contract-derived expectations. assert is useful for regression tests but may be removed with optimization. Production validation should not depend on assert."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add equality and reversed-order regression tests."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.049.v2",
+    "lesson_id": "kinetic.python.049.v2",
+    "planning_id": "plan.python.049",
+    "title": "Virtual environments",
+    "version": "1.0.0",
+    "skill_id": "python.virtual_environments",
+    "srs_concept_tag": "python.virtual_environments",
+    "domain": "python",
+    "language": "python",
+    "description": "A virtual environment provides an isolated interpreter context and package installation location.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Virtual environments",
+      "Create a venv and inspect the interpreter and pip paths before and after activation."
+    ],
+    "concept_explanation": {
+      "title": "Virtual environments",
+      "text": "A virtual environment provides an isolated interpreter context and package installation location. sys.prefix and sys.base_prefix can help identify it; their exact values depend on the environment. These cases inspect the prefix types, not whether CI runs in a venv."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "import sys\nprint(isinstance(sys.prefix, str))\n",
+      "expected_stdout": "True\n",
+      "explanation": "A virtual environment provides an isolated interpreter context and package installation location. sys.prefix and sys.base_prefix can help identify it; their exact values depend on the environment. These cases inspect the prefix types, not whether CI runs in a venv.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: isinstance(sys.prefix, str)",
+          "code": "import sys\nprint(isinstance(sys.prefix, str))\n",
+          "illustrative_output": "True\n",
+          "reasoning": "A virtual environment provides an isolated interpreter context and package installation location. sys.prefix and sys.base_prefix can help identify it; their exact values depend on the environment. These cases inspect the prefix types, not whether CI runs in a venv. This case prints \"True\"."
+        },
+        {
+          "label": "Case B: isinstance(sys.base_prefix, str)",
+          "code": "import sys\nprint(isinstance(sys.base_prefix, str))\n",
+          "illustrative_output": "True\n",
+          "reasoning": "A virtual environment provides an isolated interpreter context and package installation location. sys.prefix and sys.base_prefix can help identify it; their exact values depend on the environment. These cases inspect the prefix types, not whether CI runs in a venv. This case prints \"True\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.049.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "True",
+          "0",
+          "None",
+          "Error"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Compare active and base interpreter prefixes.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A virtual environment provides an isolated interpreter context and package installation location. sys.prefix and sys.base_prefix can help identify it; their exact values depend on the environment. These cases inspect the prefix types, not whether CI runs in a venv. This case prints \"True\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.049.v2.check",
+        "question": "How can you identify the active virtual environment in ordinary CPython?",
+        "options": [
+          "Check if Python has lists",
+          "Check current date",
+          "Use len(sys.argv) only",
+          "Compare sys.prefix and sys.base_prefix"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare active and base interpreter prefixes.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "A virtual environment provides an isolated interpreter context and package installation location. sys.prefix and sys.base_prefix can help identify it; their exact values depend on the environment. These cases inspect the prefix types, not whether CI runs in a venv."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create a venv and inspect the interpreter and pip paths before and after activation."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.050.v2",
+    "lesson_id": "kinetic.python.050.v2",
+    "planning_id": "plan.python.050",
+    "title": "Async basics",
+    "version": "1.0.0",
+    "skill_id": "coding.functions",
+    "srs_concept_tag": "coding.functions",
+    "domain": "python",
+    "language": "python",
+    "description": "An async def call creates a coroutine object.",
+    "difficulty": "intermediate",
+    "est_minutes": 10,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Async basics",
+      "Await two small coroutines and compare sequential awaiting with gather."
+    ],
+    "concept_explanation": {
+      "title": "Async basics",
+      "text": "An async def call creates a coroutine object. It runs when awaited or scheduled by an event loop. await can suspend the coroutine; it does not automatically make CPU work parallel."
+    },
+    "worked_example": {
+      "title": "Compare two Python examples",
+      "problem": "Select a case, predict output and compare.",
+      "code": "import asyncio\nasync def f(n):\n    await asyncio.sleep(0)\n    return n * 2\nprint(asyncio.run(f(3)))\n",
+      "expected_stdout": "6\n",
+      "explanation": "An async def call creates a coroutine object. It runs when awaited or scheduled by an event loop. await can suspend the coroutine; it does not automatically make CPU work parallel.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A: 3",
+          "code": "import asyncio\nasync def f(n):\n    await asyncio.sleep(0)\n    return n * 2\nprint(asyncio.run(f(3)))\n",
+          "illustrative_output": "6\n",
+          "reasoning": "An async def call creates a coroutine object. It runs when awaited or scheduled by an event loop. await can suspend the coroutine; it does not automatically make CPU work parallel. This case prints \"6\"."
+        },
+        {
+          "label": "Case B: 7",
+          "code": "import asyncio\nasync def f(n):\n    await asyncio.sleep(0)\n    return n * 2\nprint(asyncio.run(f(7)))\n",
+          "illustrative_output": "14\n",
+          "reasoning": "An async def call creates a coroutine object. It runs when awaited or scheduled by an event loop. await can suspend the coroutine; it does not automatically make CPU work parallel. This case prints \"14\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.050.v2.practice",
+        "question": "Predict Case B's output.",
+        "options": [
+          "14",
+          "0",
+          "None",
+          "6"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Calling async def does not run its body to completion.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "An async def call creates a coroutine object. It runs when awaited or scheduled by an event loop. await can suspend the coroutine; it does not automatically make CPU work parallel. This case prints \"14\"."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.050.v2.check",
+        "question": "What does f(3) return before awaiting?",
+        "options": [
+          "A thread",
+          "None",
+          "6",
+          "A coroutine object"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Calling async def does not run its body to completion.",
+          "Trace the relevant Python operation on the stated input."
+        ],
+        "explanation": "An async def call creates a coroutine object. It runs when awaited or scheduled by an event loop. await can suspend the coroutine; it does not automatically make CPU work parallel."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Await two small coroutines and compare sequential awaiting with gather."
+    },
+    "source_provenance": {
+      "source": "Original Python placement-oriented teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
