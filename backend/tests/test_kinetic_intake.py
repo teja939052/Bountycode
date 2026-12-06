@@ -34,8 +34,26 @@ def test_draft_curriculum_identity_and_release_boundary():
             assert expected[pid]["domain"] == "ct"
         else:
             expected[pid] = {"topic": unit["title"], "domain": "ct"}
+    pseudo = expansion["pseudocode"]
+    assert pseudo["target_units"] == expansion["targets"]["pseudocode"] == 90
+    pseudo_units = [u for group in pseudo["groups"] for u in group["units"]]
+    assert len(pseudo_units) == len({u["planning_id"] for u in pseudo_units}) == 90
+    for unit in pseudo_units:
+        pid = unit["planning_id"]
+        if pid in expected:
+            assert expected[pid]["topic"] == unit["title"]
+            assert expected[pid]["domain"] == "pseudocode"
+        else:
+            expected[pid] = {"topic": unit["title"], "domain": "pseudocode"}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 261
+    assert len(lessons) >= 289
+    pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
+    assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
+    assert len(pseudo_authored) >= 30
+    for unit in pseudo_authored:
+        row = lessons[unit["draft_lesson_id"]]
+        assert row["planning_id"] == unit["planning_id"]
+        assert row["teaching_mode"] == unit["teaching_mode"]
     ct_authored = [u for u in ct_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(ct_authored) == expansion["progress"]["ct_units_authored"]
     assert len(ct_authored) == 90
