@@ -74,7 +74,9 @@ def test_draft_curriculum_identity_and_release_boundary():
             expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "dsa"}
     lessons = load_kinetic_intake()
     authored_patterns = [u for u in pattern_units if u["status"] == "DRAFT_AUTHORED"]
-    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 126
+    assert len(authored_patterns) == expansion["progress"]["pattern_subskills_authored"] == 276
+    assert len(pattern_units) == expansion["progress"]["pattern_subskills_planned"] == 276
+    assert expansion["targets"]["dsa_patterns"] == 330
     for unit in authored_patterns:
         row = lessons[unit["draft_lesson_id"]]
         assert row["planning_id"] == unit["planning_id"]
@@ -190,6 +192,14 @@ def test_draft_curriculum_identity_and_release_boundary():
         row = lessons[slug]
         assert row["domain"] == "dsa"
         assert set(row["worked_example"]["language_lenses"]) == {"c", "cpp", "python", "java"}
+    batch7 = expansion["production_batches"][6]
+    assert batch7["target_new_units"] == batch7["new_units"] == 150
+    assert len(set(batch7["lesson_ids"])) == len(batch7["lesson_ids"]) == 150
+    assert not ({slug for b in expansion["production_batches"][:6] for slug in b["lesson_ids"]} & set(batch7["lesson_ids"]))
+    assert Counter(lessons[slug]["domain"] for slug in batch7["lesson_ids"]) == {"dsa": 150}
+    assert all(lessons[slug]["planning_id"].startswith("expand.pattern.") for slug in batch7["lesson_ids"])
+    assert all(set(lessons[slug]["worked_example"]["language_lenses"]) == {"c", "cpp", "python", "java"} for slug in batch7["lesson_ids"])
+    assert sum(len(lens["teaching_cases"]) for slug in batch7["lesson_ids"] for lens in lessons[slug]["worked_example"]["language_lenses"].values()) == 1200
     pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
     assert len(pseudo_authored) == 90
