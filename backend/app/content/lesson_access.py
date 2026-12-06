@@ -5,7 +5,15 @@ database release resolver. Preview permission never authorizes mastery.
 """
 from app.config import get_settings
 from app.content.curriculum_quarantine import is_servable
-from app.services.skill_taxonomy import is_canonical
+from app.services.skill_taxonomy import graph_skill_id
+
+
+def lesson_skill_id(raw):
+    """Exact authored identity or explicit graph alias; never guess by suffix."""
+    if not isinstance(raw, dict):
+        return None
+    return next((sid for value in (raw.get("skill_id"), raw.get("canonical_skill"), raw.get("srs_concept_tag"))
+                 if (sid := graph_skill_id(value)) is not None), None)
 
 
 def lesson_available(raw, slug: str, *, preview: bool = False) -> bool:
@@ -21,8 +29,7 @@ def lesson_available(raw, slug: str, *, preview: bool = False) -> bool:
     if preview:
         return True
     version = raw.get("content_version", raw.get("version"))
-    skill = next((s for s in (raw.get("skill_id"), raw.get("canonical_skill"), raw.get("srs_concept_tag"))
-                  if isinstance(s, str) and is_canonical(s)), None)
+    skill = lesson_skill_id(raw)
     return bool(trust == "TRUSTED" and publication == "PUBLISHED" and skill
                 and ((type(version) is int and version > 0) or (isinstance(version, str) and version.strip())))
 
