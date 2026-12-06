@@ -2711,7 +2711,7 @@
     "expanded_foundation_units_planned": 127,
     "expanded_foundation_drafts": 127,
     "legacy_cross_subject_drafts": 46,
-    "combined_intake_drafts": 667,
+    "combined_intake_drafts": 749,
     "pattern_subskills_planned": 260,
     "note": "Draft intake counts are not a verified or deduplicated global curriculum completion percentage. Existing lessons and legacy versus expanded planning overlap still require reconciliation.",
     "ct_units_planned": 90,
@@ -2727,7 +2727,10 @@
     "c_v2_intake_drafts": 96,
     "python_units_planned": 110,
     "python_units_authored": 110,
-    "python_v2_units_authored": 106
+    "python_v2_units_authored": 106,
+    "java_units_planned": 120,
+    "java_units_authored": 86,
+    "java_v2_units_authored": 82
   },
   "computational_thinking": {
     "status": "DRAFT_AUTHORED",
@@ -6319,14 +6322,99 @@
       "batch_id": "language-batch-04",
       "target_new_units": 100,
       "baseline_intake": 649,
-      "new_units": 18,
+      "new_units": 100,
       "by_domain": {
-        "python": 18
+        "python": 18,
+        "java": 82
       },
       "files": [
-        "kinetic_python_v2_transfer.json"
+        "kinetic_python_v2_transfer.json",
+        "kinetic_java_v2_core.json",
+        "kinetic_java_v2_application.json"
       ],
       "lesson_ids": [
+        "kinetic.java.002.v2",
+        "kinetic.java.003.v2",
+        "kinetic.java.004.v2",
+        "kinetic.java.005.v2",
+        "kinetic.java.006.v2",
+        "kinetic.java.007.v2",
+        "kinetic.java.008.v2",
+        "kinetic.java.009.v2",
+        "kinetic.java.010.v2",
+        "kinetic.java.012.v2",
+        "kinetic.java.013.v2",
+        "kinetic.java.014.v2",
+        "kinetic.java.015.v2",
+        "kinetic.java.016.v2",
+        "kinetic.java.017.v2",
+        "kinetic.java.019.v2",
+        "kinetic.java.020.v2",
+        "kinetic.java.021.v2",
+        "kinetic.java.022.v2",
+        "kinetic.java.024.v2",
+        "kinetic.java.025.v2",
+        "kinetic.java.026.v2",
+        "kinetic.java.027.v2",
+        "kinetic.java.028.v2",
+        "kinetic.java.029.v2",
+        "kinetic.java.030.v2",
+        "kinetic.java.031.v2",
+        "kinetic.java.032.v2",
+        "kinetic.java.033.v2",
+        "kinetic.java.034.v2",
+        "kinetic.java.035.v2",
+        "kinetic.java.036.v2",
+        "kinetic.java.037.v2",
+        "kinetic.java.038.v2",
+        "kinetic.java.039.v2",
+        "kinetic.java.040.v2",
+        "kinetic.java.041.v2",
+        "kinetic.java.042.v2",
+        "kinetic.java.043.v2",
+        "kinetic.java.044.v2",
+        "kinetic.java.045.v2",
+        "kinetic.java.046.v2",
+        "kinetic.java.047.v2",
+        "kinetic.java.048.v2",
+        "kinetic.java.049.v2",
+        "kinetic.java.application.01.v2",
+        "kinetic.java.application.02.v2",
+        "kinetic.java.application.03.v2",
+        "kinetic.java.application.04.v2",
+        "kinetic.java.application.05.v2",
+        "kinetic.java.application.06.v2",
+        "kinetic.java.application.07.v2",
+        "kinetic.java.application.08.v2",
+        "kinetic.java.application.09.v2",
+        "kinetic.java.application.10.v2",
+        "kinetic.java.application.11.v2",
+        "kinetic.java.application.12.v2",
+        "kinetic.java.application.13.v2",
+        "kinetic.java.application.14.v2",
+        "kinetic.java.application.15.v2",
+        "kinetic.java.application.16.v2",
+        "kinetic.java.application.17.v2",
+        "kinetic.java.application.18.v2",
+        "kinetic.java.application.19.v2",
+        "kinetic.java.application.20.v2",
+        "kinetic.java.application.21.v2",
+        "kinetic.java.application.22.v2",
+        "kinetic.java.application.23.v2",
+        "kinetic.java.application.24.v2",
+        "kinetic.java.application.25.v2",
+        "kinetic.java.application.26.v2",
+        "kinetic.java.application.27.v2",
+        "kinetic.java.application.28.v2",
+        "kinetic.java.application.29.v2",
+        "kinetic.java.application.30.v2",
+        "kinetic.java.application.31.v2",
+        "kinetic.java.application.32.v2",
+        "kinetic.java.application.33.v2",
+        "kinetic.java.application.34.v2",
+        "kinetic.java.application.35.v2",
+        "kinetic.java.application.36.v2",
+        "kinetic.java.application.37.v2",
         "kinetic.python.transfer.01.v2",
         "kinetic.python.transfer.02.v2",
         "kinetic.python.transfer.03.v2",
@@ -6346,10 +6434,10 @@
         "kinetic.python.transfer.17.v2",
         "kinetic.python.transfer.18.v2"
       ],
-      "status": "PARTIAL_DRAFT_AUTHORED_PENDING_CI_AND_REVIEW",
-      "compiler_examples": 36,
-      "teaching_cases": 36,
-      "verification": "Static row checks only; Python execution, API and PostgreSQL smoke CI pending; 82 additional units remain in this batch."
+      "status": "DRAFT_AUTHORED_PENDING_CI_AND_REVIEW",
+      "compiler_examples": 200,
+      "teaching_cases": 200,
+      "verification": "Static identities, legacy titles and canonical mappings checked. Java 17 and Python execution, authenticated API/PostgreSQL smoke and human review pending."
     }
   ],
   "python_language": {
@@ -7179,6 +7267,800 @@
             "status": "DRAFT_AUTHORED",
             "draft_lesson_id": "kinetic.python.transfer.18.v2",
             "teaching_mode": "worked_example"
+          }
+        ]
+      }
+    ]
+  },
+  "java_language": {
+    "target_units": 120,
+    "status": "PARTIAL_DRAFT_AUTHORED",
+    "scope": "86 authored outcomes including 4 reused drafts; 34 remaining application outcomes. Original placement-oriented Java 17 practice, not employer-attributed.",
+    "groups": [
+      {
+        "id": "legacy_core",
+        "units": [
+          {
+            "planning_id": "plan.java.001",
+            "title": "JVM JDK JRE",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.001.v1",
+            "teaching_mode": "concise_explanation"
+          },
+          {
+            "planning_id": "plan.java.002",
+            "title": "Primitive types",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.002.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.003",
+            "title": "Conversions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.003.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.004",
+            "title": "Operators",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.004.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.005",
+            "title": "Strings",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.005.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.006",
+            "title": "StringBuilder",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.006.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.007",
+            "title": "Arrays",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.007.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.008",
+            "title": "Control flow",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.008.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.009",
+            "title": "Methods",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.009.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.010",
+            "title": "Overloading",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.010.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.011",
+            "title": "Pass by value",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.011.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.012",
+            "title": "References",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.012.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.013",
+            "title": "Classes",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.013.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.014",
+            "title": "Constructors",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.014.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.015",
+            "title": "Static members",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.015.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.016",
+            "title": "Access modifiers",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.016.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.017",
+            "title": "Inheritance",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.017.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.018",
+            "title": "Overriding",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.018.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.019",
+            "title": "Dynamic dispatch",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.019.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.020",
+            "title": "Abstract classes",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.020.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.021",
+            "title": "Interfaces",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.021.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.022",
+            "title": "Object equality",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.022.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.023",
+            "title": "HashCode",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.023.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.024",
+            "title": "Exceptions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.024.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.025",
+            "title": "Checked exceptions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.025.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.026",
+            "title": "Generics",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.026.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.027",
+            "title": "Wildcards",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.027.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.028",
+            "title": "ArrayList",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.028.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.029",
+            "title": "LinkedList",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.029.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.030",
+            "title": "HashMap",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.030.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.031",
+            "title": "TreeMap",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.031.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.032",
+            "title": "HashSet",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.032.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.033",
+            "title": "TreeSet",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.033.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.034",
+            "title": "Deque",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.034.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.035",
+            "title": "PriorityQueue",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.035.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.036",
+            "title": "Comparable",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.036.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.037",
+            "title": "Comparator",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.037.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.038",
+            "title": "Iterators",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.038.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.039",
+            "title": "Streams",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.039.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.040",
+            "title": "Lambda",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.040.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.041",
+            "title": "Optional",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.041.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.042",
+            "title": "File IO",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.042.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.043",
+            "title": "Try with resources",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.043.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.044",
+            "title": "Packages",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.044.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.045",
+            "title": "Threads",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.045.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.046",
+            "title": "Synchronization",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.046.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.047",
+            "title": "Memory model basics",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.047.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.048",
+            "title": "Garbage collection",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.048.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.java.049",
+            "title": "Testing",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.049.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "application",
+        "units": [
+          {
+            "planning_id": "expand.java.application.01",
+            "title": "Detect arithmetic overflow",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.01.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.02",
+            "title": "Distinguish UTF-16 units from code points",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.02.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.03",
+            "title": "Understand string constant interning",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.03.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.04",
+            "title": "Split on literal delimiters safely",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.04.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.05",
+            "title": "Use half-open substring ranges",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.05.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.06",
+            "title": "Parse numbers with explicit error handling",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.06.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.07",
+            "title": "Read tokens and line boundaries with Scanner",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.07.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.08",
+            "title": "Copy arrays without sharing storage",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.08.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.09",
+            "title": "Traverse ragged two-dimensional arrays",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.09.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.10",
+            "title": "Modify array elements through indices",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.10.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.11",
+            "title": "Return a value from switch expressions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.11.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.12",
+            "title": "Guard unsafe expressions with short circuit",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.12.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.13",
+            "title": "Infer local variable types with var",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.13.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.14",
+            "title": "Separate final references from immutable objects",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.14.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.15",
+            "title": "Handle nullable wrapper unboxing",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.15.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.16",
+            "title": "Compare wrapper values without identity assumptions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.16.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.17",
+            "title": "Accept variable-length method arguments",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.17.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.18",
+            "title": "Trace recursion with a shrinking argument",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.18.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.19",
+            "title": "Use records for value-oriented data",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.19.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.20",
+            "title": "Model a fixed set of states using enum",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.20.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.21",
+            "title": "Initialize parent state using super arguments",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.21.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.22",
+            "title": "Distinguish hidden fields from overridden methods",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.22.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.23",
+            "title": "Distinguish static hiding from dynamic dispatch",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.23.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.24",
+            "title": "Resolve interface default-method conflicts",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.24.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.25",
+            "title": "Use method references with a functional target",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.25.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.26",
+            "title": "Constrain generic types with upper bounds",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.26.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.27",
+            "title": "Understand generic type erasure",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.27.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.28",
+            "title": "Choose the intended List.remove overload",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.28.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.29",
+            "title": "Distinguish unmodifiable List.of from mutable copies",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.29.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.30",
+            "title": "Understand fixed-size Arrays.asList views",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.30.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.31",
+            "title": "Accumulate map counts using merge",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.31.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.32",
+            "title": "Group values with computeIfAbsent",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.32.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.33",
+            "title": "Preserve insertion order with LinkedHashMap",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.33.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.34",
+            "title": "Avoid comparator subtraction overflow",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.34.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.35",
+            "title": "Remove duplicate stream elements by equality",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.35.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.36",
+            "title": "Partition a stream by a predicate",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.36.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.java.application.37",
+            "title": "Retrieve asynchronous results with Future",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.java.application.37.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "placement_transfer",
+        "units": [
+          {
+            "planning_id": "expand.java.transfer.01",
+            "title": "Compile a source file and inspect bytecode",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.02",
+            "title": "Run code with an explicit classpath",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.03",
+            "title": "Distinguish JVM stack frames and heap objects",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.04",
+            "title": "Handle command-line arguments",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.05",
+            "title": "Read buffered input efficiently",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.06",
+            "title": "Format numeric and text output",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.07",
+            "title": "Use bit shifts and masks",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.08",
+            "title": "Compare unsigned integer values",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.09",
+            "title": "Construct defensively copied arrays",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.10",
+            "title": "Sort primitive arrays and search sorted data",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.11",
+            "title": "Trace array binary-search insertion points",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.12",
+            "title": "Maintain a bounded top-K priority queue",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.13",
+            "title": "Build a frequency table with HashMap",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.14",
+            "title": "Use a monotonic deque for window maxima",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.15",
+            "title": "Use ArrayDeque for breadth-first traversal",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.16",
+            "title": "Design a consistent equals and hashCode implementation",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.17",
+            "title": "Use immutable keys in hash collections",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.18",
+            "title": "Handle nulls with Objects.equals",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.19",
+            "title": "Use an access-order LinkedHashMap cache",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.20",
+            "title": "Use navigable map range views",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.21",
+            "title": "Flatten nested collections with flatMap",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.22",
+            "title": "Reduce stream elements with an identity",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.23",
+            "title": "Distinguish map and flatMap on Optional",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.24",
+            "title": "Read a UTF-8 file line by line",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.25",
+            "title": "Append records with explicit file options",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.26",
+            "title": "Handle suppressed exceptions on resource close",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.27",
+            "title": "Create a custom checked exception",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.28",
+            "title": "Use try-catch exception propagation",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.29",
+            "title": "Create a thread-safe counter with AtomicInteger",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.30",
+            "title": "Use volatile visibility without assuming atomic increment",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.31",
+            "title": "Coordinate workers with CountDownLatch",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.32",
+            "title": "Cancel a Future cooperatively",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.33",
+            "title": "Test boundary inputs with table-driven assertions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.java.transfer.34",
+            "title": "Build and test a small Java placement task",
+            "status": "PLANNED"
           }
         ]
       }
