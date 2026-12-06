@@ -298,11 +298,15 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
     pool = filtered
 
     missions: list[Mission] = []
+    new_teaching_skills = set()
     while pool and remaining > 0:
         eligible = []
         for c, utility, reasons, obligation in pool:
             if c.content_key in used_content or (c.obligation_id and c.obligation_id in used_obligations):
                 excluded[c.action_id] = "duplicate_activity_or_obligation"
+            elif (c.kind == "lesson" and c.skill_id in new_teaching_skills and
+                  (context.evidence.get(c.skill_id) is None or context.evidence[c.skill_id].mastery_probability is None)):
+                excluded[c.action_id] = "await_formative_progress"
             elif c.estimated_minutes > remaining:
                 excluded[c.action_id] = "exceeds_remaining_budget"
             else:
@@ -324,6 +328,8 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
         missions.append(Mission(c.action_id, c.skill_id, c.domain, c.kind, c.content_id,
                                 c.content_version, c.estimated_minutes, c.obligation_id, reasons, round(marginal, 10)))
         remaining -= c.estimated_minutes
+        if c.kind == "lesson":
+            new_teaching_skills.add(c.skill_id)
         domain_counts[c.domain] += 1
         skill_counts[c.skill_id] += 1
         used_content.add(c.content_key)
