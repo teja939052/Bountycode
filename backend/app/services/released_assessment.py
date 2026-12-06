@@ -140,7 +140,7 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     if prior:
         if prior != {"operation_id":str(operation_id),"option_id":option_id}:
             raise HTTPException(409,"Assessment already answered")
-        return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"]}
+        return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"], **_repair_context(row)}
     q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=version,lock=True, allow_reserved=True)
     if not _valid(q,row.simulation_states["skill_id"]):
         raise HTTPException(409,"Assessment release no longer available")
