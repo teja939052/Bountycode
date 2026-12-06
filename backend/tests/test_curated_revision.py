@@ -53,3 +53,19 @@ def test_hybrid_patterns_are_complete_and_exact():
         assert result["total"]==p["questions"]
         assert all(q["pattern"]==p["pattern"] for q in result["items"])
         assert question(p["worked_example_id"])["pattern"]==p["pattern"]
+
+
+def test_topic_binding_is_domain_scoped_and_never_generic():
+    from app.services.curated_revision import revision_skill,company_coverage,revision_version
+    assert revision_skill({"topic":"Percentages"},"aptitude")=="aptitude.percentage_fundamentals"
+    assert revision_skill({"topic":"Arrays"},"dsa")=="dsa.arrays"
+    assert revision_skill({"topic":"unknown"},"dsa") is None
+    assert len(company_coverage())==20
+    assert len(revision_version("curated-06:DSA-001"))==64
+    assert revision_version("not-a-source")==None
+
+def test_format_filter_matches_exact_catalog():
+    first=browse(limit=1)["items"][0]
+    result=browse(question_format=first["format"],limit=100)
+    assert result["total"]>0
+    assert all(q["format"]==first["format"] for q in result["items"])
