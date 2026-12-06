@@ -10,11 +10,19 @@ from app.content.curriculum.kinetic_intake import INTAKE, load_kinetic_intake
 
 PLAN = json.loads((INTAKE / "kinetic_curriculum_v2_plan.json").read_text(encoding="utf-8"))
 LESSONS = load_kinetic_intake()
-BATCH_IDS = PLAN["production_batches"][0]["lesson_ids"]
+BATCH_IDS = [slug for batch in PLAN["production_batches"] for slug in batch["lesson_ids"]]
+EXAMPLES = [
+    (slug, index, case["code"], case["illustrative_output"])
+    for slug in BATCH_IDS
+    for index, case in enumerate(LESSONS[slug]["worked_example"].get("teaching_cases") or [
+        {"code": LESSONS[slug]["worked_example"]["code"],
+         "illustrative_output": LESSONS[slug]["worked_example"]["expected_stdout"]}
+    ])
+]
 
 
-@pytest.mark.parametrize("slug", BATCH_IDS)
-def test_language_worked_example(slug, tmp_path):
+@pytest.mark.parametrize("slug,index,code,expected", EXAMPLES, ids=[f"{s}-case{i}" for s,i,_,_ in EXAMPLES])
+def test_language_worked_example(slug, index, code, expected, tmp_path):
     row = LESSONS[slug]
     example = row["worked_example"]
     is_cpp = row["language"] == "cpp"
@@ -22,7 +30,7 @@ def test_language_worked_example(slug, tmp_path):
     assert compiler, "The mandatory compiler verification requires GCC and G++"
     source = tmp_path / ("lesson.cpp" if is_cpp else "lesson.c")
     binary = tmp_path / "lesson"
-    source.write_text(example["code"], encoding="utf-8")
+    source.write_text(code, encoding="utf-8")
     flags = ["-std=" + example["compile_standard"], "-Wall", "-Wextra", "-Wpedantic",
              "-Werror=format"]
     if not is_cpp:
@@ -34,7 +42,7 @@ def test_language_worked_example(slug, tmp_path):
                             capture_output=True, text=True, timeout=3,
                             cwd=tmp_path, env={**os.environ, "LC_ALL": "C"})
     assert result.returncode == 0, result.stderr
-    assert result.stdout == example["expected_stdout"]
+    assert result.stdout == expected
     assert not result.stderr
 
 
