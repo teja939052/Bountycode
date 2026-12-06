@@ -1,0 +1,3898 @@
+{
+  "metadata": {
+    "title": "BountyCode Java Additional 100",
+    "subject": "java",
+    "total_questions": 100,
+    "id_range": "JAVA-301 to JAVA-400",
+    "java_version": 21,
+    "section_counts": {
+      "short_answer": 50,
+      "output_prediction": 30,
+      "compile_error_repair": 10,
+      "coding": 10
+    },
+    "baseline_records": 300,
+    "exact_duplicate_stems": 0,
+    "skill_id_overlap": 0,
+    "similarity_flags": [
+      [
+        "JAVA-373",
+        "JAVA-372",
+        0.772
+      ]
+    ],
+    "status": "DRAFT",
+    "trust_state": "UNVERIFIED",
+    "serving_state": "UNPUBLISHED",
+    "notes": "Separate expansion only. Similarity screening is not proof of semantic uniqueness. Method harnesses are local candidates, not production judge contracts.",
+    "similarity_review": [
+      {
+        "ids": [
+          "JAVA-372",
+          "JAVA-373"
+        ],
+        "finding": "Distinct objectives: nonparticipating group vs region start index; shared Matcher syntax."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "JAVA-301",
+      "subject": "java",
+      "topic": "Class initialization",
+      "skill_id_candidate": "java.constant_inlining",
+      "question_type": "short_answer",
+      "question": "A library changes a public static final int initialized with a literal. Why might an already compiled client print the old value?",
+      "hints": [
+        "Think about client bytecode.",
+        "Distinguish constants from runtime field reads."
+      ],
+      "correct_answer": "The constant may have been inlined; recompile the client.",
+      "explanation": "Primitive or String constant variables can be embedded in callers. Replacing the library does not change embedded values.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-302",
+      "subject": "java",
+      "topic": "Class initialization",
+      "skill_id_candidate": "java.initialization_failure",
+      "question_type": "short_answer",
+      "question": "A static initializer throws an ordinary RuntimeException. What can the first and later active uses of the class report?",
+      "hints": [
+        "The JVM remembers failed initialization.",
+        "Compare the triggering thread with a later attempt."
+      ],
+      "correct_answer": "ExceptionInInitializerError initially; NoClassDefFoundError on subsequent initialization attempts.",
+      "explanation": "The class becomes erroneous in its defining loader; this differs from a missing class file.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-303",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.constructor_escape",
+      "question_type": "short_answer",
+      "question": "Why avoid registering this with a shared event bus before a constructor finishes?",
+      "hints": [
+        "The listener may be invoked immediately.",
+        "Consider uninitialized fields."
+      ],
+      "correct_answer": "The partially initialized object can escape before its invariants are established.",
+      "explanation": "Construct the entire object first, then publish it through a suitable synchronization mechanism.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-304",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.protected_receiver",
+      "question_type": "short_answer",
+      "question": "A subclass in a different package can read an inherited protected field on itself. Why can reading that field on an arbitrary base instance fail compilation?",
+      "hints": [
+        "Protected is not public across packages.",
+        "Inspect the receiver's compile-time type."
+      ],
+      "correct_answer": "Cross-package subclass access requires an appropriately typed subclass receiver, not an arbitrary base reference.",
+      "explanation": "For an instance field, the qualifying expression's type must be the accessing subclass or a subtype, subject to the protected access rules.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-305",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.inner_class_retention",
+      "question_type": "short_answer",
+      "question": "Why can a long-lived non-static inner object keep its enclosing object alive?",
+      "hints": [
+        "Consider the enclosing instance.",
+        "How can it access outer fields?"
+      ],
+      "correct_answer": "It can retain a reference to the enclosing object.",
+      "explanation": "Use a static nested class if no enclosing instance is needed; explicit references can still retain objects.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-306",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.bridge_methods",
+      "question_type": "short_answer",
+      "question": "Why may reflection reveal a synthetic bridge method in a class implementing a generic interface?",
+      "hints": [
+        "Compare erased and specialized signatures.",
+        "Dispatch must remain compatible."
+      ],
+      "correct_answer": "The compiler can generate an adapter for the erased signature.",
+      "explanation": "A specialized String-returning method may need a bridge returning Object to preserve polymorphic dispatch.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-307",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.enumset_selection",
+      "question_type": "short_answer",
+      "question": "Which collection suits a set of enabled flags drawn from a fixed enum?",
+      "hints": [
+        "The universe is finite.",
+        "Think about bit representations."
+      ],
+      "correct_answer": "EnumSet.",
+      "explanation": "It is specialized for one enum type, uses compact bit-vector representations and iterates in declaration order.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-308",
+      "subject": "java",
+      "topic": "Types",
+      "skill_id_candidate": "java.reifiable_types",
+      "question_type": "short_answer",
+      "question": "Why can an Object be tested with instanceof List<?> but not instanceof List<String>?",
+      "hints": [
+        "Consider surviving runtime type information.",
+        "Which form requires checking an erased type argument?"
+      ],
+      "correct_answer": "List<?> is reifiable; List<String> is not.",
+      "explanation": "The wildcard test establishes List membership but cannot establish that elements are Strings.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-309",
+      "subject": "java",
+      "topic": "Types",
+      "skill_id_candidate": "java.generic_exception",
+      "question_type": "short_answer",
+      "question": "Why can a Java class not declare class Failure<T> extends Exception?",
+      "hints": [
+        "Consider catch dispatch at runtime.",
+        "Generic type arguments are erased."
+      ],
+      "correct_answer": "A generic class may not directly or indirectly extend Throwable.",
+      "explanation": "Use a non-generic exception with typed fields or an ordinary generic result type instead.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-310",
+      "subject": "java",
+      "topic": "Types",
+      "skill_id_candidate": "java.capture_helper",
+      "question_type": "short_answer",
+      "question": "How can a generic helper swap two elements of a List<?> without an unchecked cast?",
+      "hints": [
+        "The values come from the same list.",
+        "Give its unknown type a temporary name."
+      ],
+      "correct_answer": "Capture the wildcard as T in a helper <T> void swap(List<T> xs,...).",
+      "explanation": "The helper reads and writes values of the same captured type without knowing the concrete type.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-311",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.identity_map",
+      "question_type": "short_answer",
+      "question": "A graph-copy operation must distinguish two nodes that compare equal. What map can memoize by identity?",
+      "hints": [
+        "Value equality is not the goal.",
+        "Consider reference comparison."
+      ],
+      "correct_answer": "IdentityHashMap.",
+      "explanation": "It compares keys and values by reference identity rather than ordinary equality, so it is not a general replacement for HashMap.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-312",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.weak_map_values",
+      "question_type": "short_answer",
+      "question": "Why might a WeakHashMap entry remain when its value strongly references its own key?",
+      "hints": [
+        "Draw a path from the map to its value.",
+        "A weak reference is not the only path."
+      ],
+      "correct_answer": "The strongly held value can keep the key reachable.",
+      "explanation": "Weak keys do not make values weak. Avoid a strong path back to the key if automatic removal is required.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-313",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.copy_on_write",
+      "question_type": "short_answer",
+      "question": "Which list fits frequent iteration, rare writes and stable reader snapshots?",
+      "hints": [
+        "Readers need a stable array.",
+        "Writers can pay a copy cost."
+      ],
+      "correct_answer": "CopyOnWriteArrayList.",
+      "explanation": "Mutations copy backing storage; iterators see the snapshot captured at creation and do not support iterator mutation.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-314",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.entry_lifetime",
+      "question_type": "short_answer",
+      "question": "Why should an entry obtained from Map.entrySet iteration not be treated as a durable independent record?",
+      "hints": [
+        "An entry may be backed by the map.",
+        "Consider later modifications."
+      ],
+      "correct_answer": "Its behavior after backing-map modification is generally unspecified, except supported setValue through that entry.",
+      "explanation": "Copy key and value to an independent record or SimpleImmutableEntry for durable use.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-315",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.navigable_neighbors",
+      "question_type": "short_answer",
+      "question": "For a TreeSet of appointment times, how do floor and lower differ at an existing time?",
+      "hints": [
+        "Both search downward.",
+        "Check equality."
+      ],
+      "correct_answer": "floor permits equality; lower requires a strictly smaller value.",
+      "explanation": "Both return null when no qualifying entry exists; ceiling and higher are upward counterparts.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-316",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.map_compute_if_absent_null",
+      "question_type": "short_answer",
+      "question": "A cache loader used by computeIfAbsent returns null. Is the missing key now cached?",
+      "hints": [
+        "Check whether null establishes a mapping.",
+        "Consider a second call."
+      ],
+      "correct_answer": "No new mapping is recorded for a missing key.",
+      "explanation": "Represent a cached negative result explicitly, such as with Optional, if that is the desired policy.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-317",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.bounded_queue_backpressure",
+      "question_type": "short_answer",
+      "question": "Why use timed offer on a bounded BlockingQueue instead of always calling put?",
+      "hints": [
+        "A producer may outpace consumers.",
+        "How long can it afford to wait?"
+      ],
+      "correct_answer": "Timed offer may return false when space is unavailable within its timeout; put waits unless interrupted.",
+      "explanation": "This enables a deadline or overload policy without indefinitely blocking producers.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-318",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.spliterator_split",
+      "question_type": "short_answer",
+      "question": "What does a non-null Spliterator.trySplit result enable?",
+      "hints": [
+        "Divide a traversal into portions.",
+        "Think about parallel decomposition."
+      ],
+      "correct_answer": "The returned spliterator covers a separate portion, leaving the rest to the original.",
+      "explanation": "Splitting can facilitate parallel processing, but does not guarantee balance or parallel execution.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-319",
+      "subject": "java",
+      "topic": "Streams",
+      "skill_id_candidate": "java.collector_characteristics",
+      "question_type": "short_answer",
+      "question": "Why is CONCURRENT incorrect for a custom collector whose accumulator mutates an ordinary ArrayList without coordination?",
+      "hints": [
+        "Threads may share one result container.",
+        "Check simultaneous mutation safety."
+      ],
+      "correct_answer": "CONCURRENT promises support for concurrent accumulation into the same container.",
+      "explanation": "Non-concurrent collectors can still use parallel processing with isolated partial containers and a combiner.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-320",
+      "subject": "java",
+      "topic": "Streams",
+      "skill_id_candidate": "java.stream_close",
+      "question_type": "short_answer",
+      "question": "Why close Files.lines(path) even after a terminal operation?",
+      "hints": [
+        "A stream may own a file.",
+        "Does a terminal operation close it?"
+      ],
+      "correct_answer": "Closing releases the underlying file resource.",
+      "explanation": "Use try-with-resources; a terminal operation does not generally close streams.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-321",
+      "subject": "java",
+      "topic": "Streams",
+      "skill_id_candidate": "java.primitive_boxing",
+      "question_type": "short_answer",
+      "question": "Why might IntStream be useful when processing millions of ints?",
+      "hints": [
+        "Consider wrapper conversions.",
+        "Find primitive aggregation methods."
+      ],
+      "correct_answer": "It avoids boxing and unboxing in the primitive pipeline.",
+      "explanation": "This can reduce overhead, but actual performance depends on the workload.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-322",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.start_visibility",
+      "question_type": "short_answer",
+      "question": "A main thread sets a field then starts a worker reading it. What ordering applies to writes before Thread.start?",
+      "hints": [
+        "Think happens-before.",
+        "Compare start with worker actions."
+      ],
+      "correct_answer": "Actions before start happen-before actions in the started thread.",
+      "explanation": "Later conflicting accesses still require appropriate synchronization.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-323",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.executor_rejection",
+      "question_type": "short_answer",
+      "question": "What happens if a bounded ThreadPoolExecutor with AbortPolicy cannot accept a submitted task?",
+      "hints": [
+        "The queue and workers may both be saturated.",
+        "Check the rejection policy."
+      ],
+      "correct_answer": "Submission throws RejectedExecutionException.",
+      "explanation": "An explicit rejection path lets the caller apply backpressure or return an overload response instead of silently dropping work.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-324",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.condition_await",
+      "question_type": "short_answer",
+      "question": "Why might a bounded queue protected by ReentrantLock use notEmpty and notFull Conditions?",
+      "hints": [
+        "Waiters have different predicates.",
+        "Which waiter can a producer notify?"
+      ],
+      "correct_answer": "Separate wait sets permit targeted notifications.",
+      "explanation": "await releases the associated lock and reacquires it before returning; wait in predicate loops.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-325",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.readwrite_lock",
+      "question_type": "short_answer",
+      "question": "When might ReentrantReadWriteLock be slower despite frequent reads?",
+      "hints": [
+        "Coordination has overhead.",
+        "Consider very short reads."
+      ],
+      "correct_answer": "Small critical sections, frequent writes or contention can outweigh parallel-read benefits.",
+      "explanation": "Measure with a representative workload rather than assuming read/write locking is faster.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-326",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.latch_vs_barrier",
+      "question_type": "short_answer",
+      "question": "Why choose CountDownLatch rather than CyclicBarrier for a main thread waiting until several startup tasks finish once?",
+      "hints": [
+        "One group signals; another waits.",
+        "Is the synchronization point reusable?"
+      ],
+      "correct_answer": "CountDownLatch fits one-shot completion; CyclicBarrier is a reusable rendezvous of participating threads.",
+      "explanation": "countDown need not block; await waits until the count reaches zero. A latch cannot be reset.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-327",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.future_timeout",
+      "question_type": "short_answer",
+      "question": "Does Future.get(timeout,unit) automatically stop a task when it times out?",
+      "hints": [
+        "Waiting and executing are separate.",
+        "Which operation requests cancellation?"
+      ],
+      "correct_answer": "No; the caller stops waiting.",
+      "explanation": "Explicit cancellation is a separate cooperative request and cannot guarantee immediate termination.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-328",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.completion_service",
+      "question_type": "short_answer",
+      "question": "Why choose ExecutorCompletionService for independent tasks of very different durations?",
+      "hints": [
+        "Submission order differs from completion order.",
+        "Avoid waiting for the slowest first task."
+      ],
+      "correct_answer": "It queues completed Futures for consumption in completion order.",
+      "explanation": "take waits for a completed task; get still needs failure handling.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-329",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.long_adder",
+      "question_type": "short_answer",
+      "question": "Why is LongAdder useful for statistics but unsuitable as a unique sequence-number generator?",
+      "hints": [
+        "Updates can be spread across cells.",
+        "Is sum atomic?"
+      ],
+      "correct_answer": "sum is not an atomic snapshot and increment does not return a unique next value.",
+      "explanation": "AtomicLong is more appropriate for allocating sequential numbers atomically.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-330",
+      "subject": "java",
+      "topic": "JVM",
+      "skill_id_candidate": "java.class_unloading",
+      "question_type": "short_answer",
+      "question": "Why might a removed plugin's class loader prevent unloading?",
+      "hints": [
+        "Find external references to the loader.",
+        "Think about threads and caches."
+      ],
+      "correct_answer": "Classes cannot be unloaded while their defining loader remains reachable.",
+      "explanation": "Stop plugin-owned work and remove references; unloading timing is implementation-dependent.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-331",
+      "subject": "java",
+      "topic": "JVM",
+      "skill_id_candidate": "java.string_dedup",
+      "question_type": "short_answer",
+      "question": "Does JVM string deduplication necessarily make equal String objects identical under ==?",
+      "hints": [
+        "Separate storage sharing from object identity.",
+        "What does == test?"
+      ],
+      "correct_answer": "No.",
+      "explanation": "Deduplication can share backing storage while leaving distinct String objects; intern is a separate canonicalization operation.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-332",
+      "subject": "java",
+      "topic": "JVM",
+      "skill_id_candidate": "java.native_memory",
+      "question_type": "short_answer",
+      "question": "Why investigate direct buffers if heap usage is stable but process memory grows?",
+      "hints": [
+        "Heap and process memory differ.",
+        "Consider allocateDirect."
+      ],
+      "correct_answer": "Direct buffers can consume memory outside the ordinary Java heap.",
+      "explanation": "Native allocations, thread stacks and other VM structures can grow independently of heap metrics.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-333",
+      "subject": "java",
+      "topic": "JVM",
+      "skill_id_candidate": "java.gc_reachability_fence",
+      "question_type": "short_answer",
+      "question": "What problem does Reference.reachabilityFence address in native-resource wrappers?",
+      "hints": [
+        "An object may become unreachable before physical method return.",
+        "Consider reachability-based cleanup."
+      ],
+      "correct_answer": "It keeps an object strongly reachable until the specified point.",
+      "explanation": "This prevents premature reachability-based cleanup during a native operation; it is not locking or explicit resource closure.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-334",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.buffer_state",
+      "question_type": "short_answer",
+      "question": "After writing to a ByteBuffer, why flip before reading?",
+      "hints": [
+        "Track position and limit.",
+        "The written count becomes a boundary."
+      ],
+      "correct_answer": "flip sets limit to the current position and position to zero, discarding the mark.",
+      "explanation": "This prepares relative reads of the written region rather than the remaining write space.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-335",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.read_short",
+      "question_type": "short_answer",
+      "question": "Why must a protocol reader handle InputStream.read(byte[]) returning a short positive count?",
+      "hints": [
+        "Data can arrive in fragments.",
+        "Compare returned count with buffer length."
+      ],
+      "correct_answer": "A successful read can fill only part of the buffer.",
+      "explanation": "Loop until the desired length or EOF, or use a readFully-style API; -1 indicates EOF.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-336",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.atomic_move",
+      "question_type": "short_answer",
+      "question": "Why request ATOMIC_MOVE when moving a completed temporary configuration file?",
+      "hints": [
+        "Readers should not see an intermediate move state.",
+        "Filesystem support matters."
+      ],
+      "correct_answer": "It requests an atomic filesystem move.",
+      "explanation": "Handle AtomicMoveNotSupportedException. Atomic movement does not alone guarantee durability or portable replacement behavior for an existing target.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-337",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.decoder_errors",
+      "question_type": "short_answer",
+      "question": "How can UTF-8 ingestion reject malformed input bytes instead of replacing them?",
+      "hints": [
+        "Configure a decoder.",
+        "Consider coding error actions."
+      ],
+      "correct_answer": "Use CharsetDecoder with CodingErrorAction.REPORT for malformed and unmappable input.",
+      "explanation": "Decoding can then throw CharacterCodingException instead of substituting replacement text.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-338",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.buffered_flush",
+      "question_type": "short_answer",
+      "question": "Does flushing a BufferedWriter guarantee bytes are durable after a power failure?",
+      "hints": [
+        "Consider multiple buffering layers.",
+        "Distinguish flush from filesystem sync."
+      ],
+      "correct_answer": "No; flush pushes buffered characters toward the underlying destination, not necessarily persistent storage.",
+      "explanation": "Durability requires a storage-specific sync policy such as FileChannel.force where supported; it also depends on the filesystem and device.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-339",
+      "subject": "java",
+      "topic": "Regex",
+      "skill_id_candidate": "java.regex_replacement_literal",
+      "question_type": "short_answer",
+      "question": "A user supplies a regex replacement containing dollar signs and backslashes. How can Matcher.replaceAll insert it literally?",
+      "hints": [
+        "Replacement syntax differs from regex syntax.",
+        "Look for a Matcher quoting utility."
+      ],
+      "correct_answer": "Use Matcher.quoteReplacement on the replacement.",
+      "explanation": "Pattern.quote protects pattern text; quoteReplacement protects replacement syntax.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-340",
+      "subject": "java",
+      "topic": "Regex",
+      "skill_id_candidate": "java.pattern_reuse",
+      "question_type": "short_answer",
+      "question": "Can several threads share a compiled Pattern and one Matcher concurrently?",
+      "hints": [
+        "One stores the pattern, one tracks traversal.",
+        "Which has mutable state?"
+      ],
+      "correct_answer": "Pattern is thread-safe; Matcher is not.",
+      "explanation": "Create separate matchers for each operation rather than concurrently sharing a matcher.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-341",
+      "subject": "java",
+      "topic": "Date and time",
+      "skill_id_candidate": "java.zone_overlap",
+      "question_type": "short_answer",
+      "question": "Why can one LocalDateTime refer to two Instants during a daylight-saving fall-back?",
+      "hints": [
+        "One wall-clock hour repeats.",
+        "Check valid offsets."
+      ],
+      "correct_answer": "The local time can be valid with two distinct zone offsets.",
+      "explanation": "Disambiguate with an explicit offset or policy; store Instant for an unambiguous event.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-342",
+      "subject": "java",
+      "topic": "Date and time",
+      "skill_id_candidate": "java.clock_injection",
+      "question_type": "short_answer",
+      "question": "Why inject Clock into a service checking an expiry date?",
+      "hints": [
+        "Tests should not depend on the real wall clock.",
+        "Try a fixed clock near the boundary."
+      ],
+      "correct_answer": "A supplied Clock makes time queries controllable and deterministic in tests.",
+      "explanation": "It also allows the intended time zone to be explicit for date-based rules.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-343",
+      "subject": "java",
+      "topic": "Date and time",
+      "skill_id_candidate": "java.elapsed_nano",
+      "question_type": "short_answer",
+      "question": "Which Java time source suits measuring elapsed duration inside one JVM, rather than recording a calendar timestamp?",
+      "hints": [
+        "Wall-clock adjustments can distort elapsed time.",
+        "Only differences matter."
+      ],
+      "correct_answer": "System.nanoTime, taking differences between readings.",
+      "explanation": "Its origin is arbitrary; use Instant for calendar timestamps instead.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-344",
+      "subject": "java",
+      "topic": "Numeric APIs",
+      "skill_id_candidate": "java.decimal_division",
+      "question_type": "short_answer",
+      "question": "Why can BigDecimal.ONE.divide(new BigDecimal(\"3\")) throw despite a nonzero divisor?",
+      "hints": [
+        "Think about a nonterminating decimal.",
+        "Was a rounding policy supplied?"
+      ],
+      "correct_answer": "The exact decimal quotient cannot terminate and no rounding policy was specified.",
+      "explanation": "Supply an appropriate scale and RoundingMode or MathContext if approximation is acceptable.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-345",
+      "subject": "java",
+      "topic": "Numeric APIs",
+      "skill_id_candidate": "java.floor_division",
+      "question_type": "short_answer",
+      "question": "Why use Math.floorDiv(-1,10) rather than -1/10 for signed grid coordinates?",
+      "hints": [
+        "Consider bins below zero.",
+        "Compare two rounding directions."
+      ],
+      "correct_answer": "floorDiv returns -1 while ordinary division returns 0.",
+      "explanation": "Floor division rounds toward negative infinity, keeping negative coordinates in their mathematical bins.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-346",
+      "subject": "java",
+      "topic": "Testing",
+      "skill_id_candidate": "java.parameterized_cases",
+      "question_type": "short_answer",
+      "question": "Why use parameterized tests for a Java parser with many independent invalid inputs?",
+      "hints": [
+        "The assertion structure is repeated.",
+        "Each input needs its own result."
+      ],
+      "correct_answer": "Parameterized tests run the same test logic for distinct data cases and report each case separately.",
+      "explanation": "This removes duplicated test bodies without concealing which input failed; include meaningful boundary and malformed cases.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-347",
+      "subject": "java",
+      "topic": "Testing",
+      "skill_id_candidate": "java.test_isolation",
+      "question_type": "short_answer",
+      "question": "Tests pass individually but fail when run in reverse order. What should a Java developer investigate?",
+      "hints": [
+        "Look for shared mutable fixtures.",
+        "What survives across tests?"
+      ],
+      "correct_answer": "Static state, shared files, global properties or leaked mocks may couple tests.",
+      "explanation": "Reset or isolate fixtures and resources and verify independence across execution orders.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-348",
+      "subject": "java",
+      "topic": "JDBC",
+      "skill_id_candidate": "java.resultset_cursor",
+      "question_type": "short_answer",
+      "question": "Why call next before reading the first column of a new ResultSet?",
+      "hints": [
+        "The cursor begins before the first row.",
+        "Check the movement result."
+      ],
+      "correct_answer": "next positions the cursor on a row and reports whether one exists.",
+      "explanation": "Read only when positioned on a valid row; an empty result returns false immediately.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-349",
+      "subject": "java",
+      "topic": "JDBC",
+      "skill_id_candidate": "java.was_null",
+      "question_type": "short_answer",
+      "question": "Why use ResultSet.wasNull after getInt on a nullable SQL column?",
+      "hints": [
+        "A primitive cannot represent SQL NULL.",
+        "What is returned for NULL?"
+      ],
+      "correct_answer": "getInt returns zero for NULL, so wasNull distinguishes it from a real zero.",
+      "explanation": "Call wasNull after the relevant getter, or use an appropriate nullable getObject mapping.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-350",
+      "subject": "java",
+      "topic": "JDBC",
+      "skill_id_candidate": "java.batch_transaction",
+      "question_type": "short_answer",
+      "question": "Does executing a JDBC batch automatically make its statements one atomic transaction?",
+      "hints": [
+        "Batching and committing differ.",
+        "Consider auto-commit and mid-batch failure."
+      ],
+      "correct_answer": "No; explicit transaction boundaries are needed when atomicity is required.",
+      "explanation": "Batching can reduce round trips. Connection settings and database transaction support determine commit and rollback behavior.",
+      "difficulty": "medium",
+      "estimated_seconds": 90,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "JAVA-351",
+      "subject": "java",
+      "topic": "Class initialization",
+      "skill_id_candidate": "java.class_literal",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: class literal versus active use (Java 21).",
+      "hints": [
+        "Find the first active use.",
+        "A constant can be inlined."
+      ],
+      "correct_answer": "A4I8",
+      "explanation": "A.class and a constant read do not initialize A; the nonconstant static field read does.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(A.class.getSimpleName()+A.N); System.out.print(A.x);",
+      "private_test_harness_support": "static class A { static { System.out.print(\"I\"); } static final int N=4; static int x=8; }",
+      "code_context": "main_method_body",
+      "expected_stdout": "A4I8",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "A4I8",
+            "actual": "A4I8",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "static class A { static { System.out.print(\"I\"); } static final int N=4; static int x=8; }"
+    },
+    {
+      "id": "JAVA-352",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.instance_initializer_order",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: per-instance initialization (Java 21).",
+      "hints": [
+        "Separate static from instance work.",
+        "Trace each construction separately."
+      ],
+      "correct_answer": "F3CF3C",
+      "explanation": "Field initializer, instance initializer block and constructor body execute for each object in that order.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "new A(); new A();",
+      "private_test_harness_support": "static class A { int n=init(); int init(){System.out.print(\"F\");return 3;} {System.out.print(n);} A(){System.out.print(\"C\");} }",
+      "code_context": "main_method_body",
+      "expected_stdout": "F3CF3C",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "F3CF3C",
+            "actual": "F3CF3C",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "static class A { int n=init(); int init(){System.out.print(\"F\");return 3;} {System.out.print(n);} A(){System.out.print(\"C\");} }"
+    },
+    {
+      "id": "JAVA-353",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.qualified_outer_this",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: qualified outer this (Java 21).",
+      "hints": [
+        "There are two objects.",
+        "Inspect the qualifier."
+      ],
+      "correct_answer": "9,4",
+      "explanation": "Unqualified x denotes B's field, while A.this accesses the enclosing A object.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "new A().new B().show();",
+      "private_test_harness_support": "static class A { int x=4; class B { int x=9; void show(){System.out.print(x+\",\"+A.this.x);} } }",
+      "code_context": "main_method_body",
+      "expected_stdout": "9,4",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "9,4",
+            "actual": "9,4",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "static class A { int x=4; class B { int x=9; void show(){System.out.print(x+\",\"+A.this.x);} } }"
+    },
+    {
+      "id": "JAVA-354",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.varargs_priority",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: fixed arity versus varargs (Java 21).",
+      "hints": [
+        "Which overloads are applicable?",
+        "Varargs packs arguments into an array."
+      ],
+      "correct_answer": "fixed,var:2",
+      "explanation": "One int matches fixed arity in an earlier overload phase; two require varargs.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(f(7)+\",\"+f(7,8));",
+      "private_test_harness_support": "static String f(int x){return \"fixed\";} static String f(int... x){return \"var:\"+x.length;}",
+      "code_context": "main_method_body",
+      "expected_stdout": "fixed,var:2",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "fixed,var:2",
+            "actual": "fixed,var:2",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "static String f(int x){return \"fixed\";} static String f(int... x){return \"var:\"+x.length;}"
+    },
+    {
+      "id": "JAVA-355",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.default_method_precedence",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: inherited class method versus default (Java 21).",
+      "hints": [
+        "Find the class method.",
+        "A default is a fallback."
+      ],
+      "correct_answer": "A",
+      "explanation": "An inherited concrete class method takes precedence over an interface default.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(new B().name());",
+      "private_test_harness_support": "interface I { default String name(){return \"I\";} } static class A {public String name(){return \"A\";}} static class B extends A implements I {}",
+      "code_context": "main_method_body",
+      "expected_stdout": "A",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "A",
+            "actual": "A",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "interface I { default String name(){return \"I\";} } static class A {public String name(){return \"A\";}} static class B extends A implements I {}"
+    },
+    {
+      "id": "JAVA-356",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.record_custom_accessor",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: a record's explicit accessor (Java 21).",
+      "hints": [
+        "Distinguish stored value from accessor.",
+        "Compare the two stored components."
+      ],
+      "correct_answer": "6,true",
+      "explanation": "The explicit accessor doubles the stored value; generated equality compares component fields.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "R r=new R(3); System.out.print(r.x()+\",\"+r.equals(new R(3)));",
+      "private_test_harness_support": "record R(int x){ public int x(){return x*2;} }",
+      "code_context": "main_method_body",
+      "expected_stdout": "6,true",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "6,true",
+            "actual": "6,true",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "record R(int x){ public int x(){return x*2;} }"
+    },
+    {
+      "id": "JAVA-357",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.enum_map_order",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: EnumMap key order (Java 21).",
+      "hints": [
+        "Check declaration order.",
+        "Include only mapped keys."
+      ],
+      "correct_answer": "[MON, WED]",
+      "explanation": "EnumMap uses enum declaration order, not insertion order.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "Map<Day,Integer> m=new EnumMap<>(Day.class); m.put(Day.WED,3); m.put(Day.MON,1); System.out.print(m.keySet());",
+      "private_test_harness_support": "enum Day { MON,TUE,WED }",
+      "code_context": "main_method_body",
+      "expected_stdout": "[MON, WED]",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "[MON, WED]",
+            "actual": "[MON, WED]",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "enum Day { MON,TUE,WED }"
+    },
+    {
+      "id": "JAVA-358",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.list_iterator_add",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: ListIterator insertion cursor (Java 21).",
+      "hints": [
+        "Draw the cursor after next.",
+        "Which element remains next after add?"
+      ],
+      "correct_answer": "c,[a, b, c]",
+      "explanation": "add inserts before the next element and advances past the inserted element.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "List<String> a=new ArrayList<>(List.of(\"a\",\"c\")); ListIterator<String> i=a.listIterator(); i.next(); i.add(\"b\"); System.out.print(i.next()+\",\"+a);",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "c,[a, b, c]",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "c,[a, b, c]",
+            "actual": "c,[a, b, c]",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-359",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.map_replace_conditional",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: conditional replacement (Java 21).",
+      "hints": [
+        "Track the old value.",
+        "Failed replacement changes nothing."
+      ],
+      "correct_answer": "false,true,9",
+      "explanation": "The first comparison fails; the second matches the old value and replaces it.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "Map<String,Integer> m=new HashMap<>(); m.put(\"p\",2); System.out.print(m.replace(\"p\",3,8)+\",\"+m.replace(\"p\",2,9)+\",\"+m.get(\"p\"));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "false,true,9",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "false,true,9",
+            "actual": "false,true,9",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-360",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.set_add_result",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: Set.add return value (Java 21).",
+      "hints": [
+        "Track membership.",
+        "Duplicates do not change the set."
+      ],
+      "correct_answer": "true,false,true",
+      "explanation": "add reports whether the set changed, not whether the call completed normally.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "Set<String> s=new LinkedHashSet<>(); System.out.print(s.add(\"p\")+\",\"+s.add(\"p\")+\",\"+s.add(\"q\"));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "true,false,true",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "true,false,true",
+            "actual": "true,false,true",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-361",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.navigable_map_range",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: range endpoint inclusivity (Java 21).",
+      "hints": [
+        "Read both boolean flags.",
+        "Keep only eligible keys."
+      ],
+      "correct_answer": "[3, 4]",
+      "explanation": "The lower endpoint is excluded and upper included.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "NavigableMap<Integer,String> m=new TreeMap<>(); m.put(1,\"a\");m.put(2,\"b\");m.put(3,\"c\");m.put(4,\"d\"); System.out.print(m.subMap(2,false,4,true).keySet());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "[3, 4]",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "[3, 4]",
+            "actual": "[3, 4]",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-362",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.collection_rotate",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: rotating a mutable list (Java 21).",
+      "hints": [
+        "Negative distance reverses direction.",
+        "The displaced element wraps around."
+      ],
+      "correct_answer": "[b, c, d, a]",
+      "explanation": "Negative distance rotates left; the list changes in place.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "List<String> a=new ArrayList<>(List.of(\"a\",\"b\",\"c\",\"d\")); Collections.rotate(a,-1); System.out.print(a);",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "[b, c, d, a]",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "[b, c, d, a]",
+            "actual": "[b, c, d, a]",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-363",
+      "subject": "java",
+      "topic": "Streams",
+      "skill_id_candidate": "java.take_drop_while",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: ordered prefix operations (Java 21).",
+      "hints": [
+        "Find the first odd value.",
+        "Everything after it belongs to the remainder."
+      ],
+      "correct_answer": "[2, 4],[1, 6]",
+      "explanation": "Both operate on the longest matching prefix, not a global filter.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "List<Integer> a=List.of(2,4,1,6); System.out.print(a.stream().takeWhile(x->x%2==0).toList()+\",\"+a.stream().dropWhile(x->x%2==0).toList());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "[2, 4],[1, 6]",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "[2, 4],[1, 6]",
+            "actual": "[2, 4],[1, 6]",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-364",
+      "subject": "java",
+      "topic": "Streams",
+      "skill_id_candidate": "java.collector_joining",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: joining with delimiters and wrappers (Java 21).",
+      "hints": [
+        "Separate three arguments.",
+        "No delimiter follows the last value."
+      ],
+      "correct_answer": "[x|y]",
+      "explanation": "The delimiter appears between values; prefix and suffix appear once.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(List.of(\"x\",\"y\").stream().collect(Collectors.joining(\"|\",\"[\",\"]\")));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "[x|y]",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "[x|y]",
+            "actual": "[x|y]",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-365",
+      "subject": "java",
+      "topic": "Streams",
+      "skill_id_candidate": "java.stream_concat_order",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: concatenated encounter order (Java 21).",
+      "hints": [
+        "Write the combined order.",
+        "Apply the limit after concatenating."
+      ],
+      "correct_answer": "[b, a, c]",
+      "explanation": "concat traverses the first stream then the second; limit retains the first three.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(Stream.concat(Stream.of(\"b\",\"a\"),Stream.of(\"c\",\"a\")).limit(3).toList());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "[b, a, c]",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "[b, a, c]",
+            "actual": "[b, a, c]",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-366",
+      "subject": "java",
+      "topic": "Optional",
+      "skill_id_candidate": "java.optional_or",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: optional fallback chain (Java 21).",
+      "hints": [
+        "Check presence after or.",
+        "The final fallback applies only to absence."
+      ],
+      "correct_answer": "backup",
+      "explanation": "or supplies another Optional for absence; the final orElse sees a present value.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(Optional.<String>empty().or(()->Optional.of(\"backup\")).orElse(\"none\"));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "backup",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "backup",
+            "actual": "backup",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-367",
+      "subject": "java",
+      "topic": "Numeric APIs",
+      "skill_id_candidate": "java.decimal_strip_scale",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: negative decimal scale (Java 21).",
+      "hints": [
+        "Scale can be negative.",
+        "Remove all trailing zeros."
+      ],
+      "correct_answer": "1200,-2",
+      "explanation": "Unscaled value 12 with scale -2 represents 1200.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "BigDecimal a=new BigDecimal(\"1200.00\").stripTrailingZeros(); System.out.print(a.toPlainString()+\",\"+a.scale());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "1200,-2",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "1200,-2",
+            "actual": "1200,-2",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-368",
+      "subject": "java",
+      "topic": "Numeric APIs",
+      "skill_id_candidate": "java.unsigned_compare",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: unsigned comparison (Java 21).",
+      "hints": [
+        "Interpret the bits two ways.",
+        "The stored int does not change."
+      ],
+      "correct_answer": "1,-1",
+      "explanation": "Unsigned interpretation makes all-one bits larger than 1, while signed -1 is smaller.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(Integer.compareUnsigned(-1,1)+\",\"+Integer.compare(-1,1));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "1,-1",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "1,-1",
+            "actual": "1,-1",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-369",
+      "subject": "java",
+      "topic": "Numeric APIs",
+      "skill_id_candidate": "java.exact_abs",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: absolute value overflow (Java 21).",
+      "hints": [
+        "Compare both ends of the range.",
+        "Exact checks overflow."
+      ],
+      "correct_answer": "overflow",
+      "explanation": "The positive magnitude of MIN_VALUE is not representable as int.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "try { System.out.print(Math.absExact(Integer.MIN_VALUE)); } catch(ArithmeticException e){System.out.print(\"overflow\");}",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "overflow",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "overflow",
+            "actual": "overflow",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-370",
+      "subject": "java",
+      "topic": "Date and time",
+      "skill_id_candidate": "java.date_adjuster",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: next weekday versus next-or-same (Java 21).",
+      "hints": [
+        "Determine the weekday.",
+        "Is the current day allowed?"
+      ],
+      "correct_answer": "2024-01-01,2024-01-08",
+      "explanation": "January 1 was Monday; nextOrSame accepts today, next requires a later day.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "LocalDate d=LocalDate.of(2024,1,1); System.out.print(d.with(TemporalAdjusters.nextOrSame(DayOfWeek.MONDAY))+\",\"+d.with(TemporalAdjusters.next(DayOfWeek.MONDAY)));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "2024-01-01,2024-01-08",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "2024-01-01,2024-01-08",
+            "actual": "2024-01-01,2024-01-08",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-371",
+      "subject": "java",
+      "topic": "Date and time",
+      "skill_id_candidate": "java.instant_offset",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: offset timestamp conversion (Java 21).",
+      "hints": [
+        "The offset is east of UTC.",
+        "Preserve the instant, not wall time."
+      ],
+      "correct_answer": "2024-01-01T00:00:00Z",
+      "explanation": "Subtract two hours to express the same moment in UTC.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(OffsetDateTime.parse(\"2024-01-01T02:00:00+02:00\").toInstant());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "2024-01-01T00:00:00Z",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "2024-01-01T00:00:00Z",
+            "actual": "2024-01-01T00:00:00Z",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-372",
+      "subject": "java",
+      "topic": "Regex",
+      "skill_id_candidate": "java.matcher_groups",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: unmatched optional capture group (Java 21).",
+      "hints": [
+        "The optional digits need not exist.",
+        "An unmatched group differs from an empty match."
+      ],
+      "correct_answer": "AB,null",
+      "explanation": "Group 1 matches AB; group 2 did not participate and returns null.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "Matcher m=Pattern.compile(\"([A-Z]+)([0-9]+)?\").matcher(\"AB\"); m.matches(); System.out.print(m.group(1)+\",\"+m.group(2));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "AB,null",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "AB,null",
+            "actual": "AB,null",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-373",
+      "subject": "java",
+      "topic": "Regex",
+      "skill_id_candidate": "java.matcher_region",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: matching within a region (Java 21).",
+      "hints": [
+        "Start inclusive, end exclusive.",
+        "Indices refer to full input."
+      ],
+      "correct_answer": "34,4",
+      "explanation": "The region covers b34; start reports the index in the original input.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "Matcher m=Pattern.compile(\"[0-9]+\").matcher(\"a12b34\"); m.region(3,6); m.find(); System.out.print(m.group()+\",\"+m.start());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "34,4",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "34,4",
+            "actual": "34,4",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-374",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.buffer_absolute_read",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: absolute versus relative read (Java 21).",
+      "hints": [
+        "Distinguish indexed from relative.",
+        "Track position after each call."
+      ],
+      "correct_answer": "7,1,6",
+      "explanation": "Absolute get does not advance position; relative get reads index 1.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "ByteBuffer b=ByteBuffer.wrap(new byte[]{5,6,7}); b.position(1); System.out.print(b.get(2)+\",\"+b.position()+\",\"+b.get());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "7,1,6",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "7,1,6",
+            "actual": "7,1,6",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-375",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.buffer_slice_alias",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: shared storage in a buffer slice (Java 21).",
+      "hints": [
+        "Map slice index zero to the original.",
+        "Count remaining bytes."
+      ],
+      "correct_answer": "9,2",
+      "explanation": "The slice shares bytes but has its own cursor; it spans remaining bytes.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "ByteBuffer b=ByteBuffer.wrap(new byte[]{1,2,3}); b.position(1); ByteBuffer s=b.slice(); s.put(0,(byte)9); System.out.print(b.get(1)+\",\"+s.capacity());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "9,2",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "9,2",
+            "actual": "9,2",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-376",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.byte_order",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: reading a short with two byte orders (Java 21).",
+      "hints": [
+        "A short uses two bytes.",
+        "High byte times 256 plus low byte."
+      ],
+      "correct_answer": "258,513",
+      "explanation": "Big-endian high byte is 1; little-endian high byte is 2.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "ByteBuffer b=ByteBuffer.wrap(new byte[]{1,2}); System.out.print(b.getShort(0)+\",\"+b.order(ByteOrder.LITTLE_ENDIAN).getShort(0));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "258,513",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "258,513",
+            "actual": "258,513",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-377",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.path_relativize",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: relative path between siblings (Java 21, Unix-like filesystem).",
+      "hints": [
+        "Find the common prefix.",
+        "Count upward steps."
+      ],
+      "correct_answer": "../c/d",
+      "explanation": "On the specified Unix-like filesystem, go up to a and down through c/d.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(Path.of(\"/a/b\").relativize(Path.of(\"/a/c/d\")).toString().replace(java.io.File.separatorChar,'/'));",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "../c/d",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "../c/d",
+            "actual": "../c/d",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-378",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.semaphore_try",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: nonblocking acquisition (Java 21).",
+      "hints": [
+        "Track permits.",
+        "tryAcquire does not wait."
+      ],
+      "correct_answer": "true,false,1",
+      "explanation": "First call consumes the permit; second fails; release restores it.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "Semaphore s=new Semaphore(1); System.out.print(s.tryAcquire()+\",\"+s.tryAcquire()); s.release(); System.out.print(\",\"+s.availablePermits());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "true,false,1",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "true,false,1",
+            "actual": "true,false,1",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-379",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.future_handle",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: recovering an exceptional future (Java 21).",
+      "hints": [
+        "Which callback argument is non-null?",
+        "Join the recovered stage."
+      ],
+      "correct_answer": "7",
+      "explanation": "handle receives the exception and returns the fallback as a normal result.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "CompletableFuture<Integer> f=CompletableFuture.failedFuture(new IllegalStateException()); System.out.print(f.handle((v,e)->e==null?v:7).join());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "7",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "7",
+            "actual": "7",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-380",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.atomic_stamped",
+      "question_type": "output_prediction",
+      "question": "Predict the exact output: versioned reference comparison (Java 21).",
+      "hints": [
+        "Compare identity and version.",
+        "Failure leaves state unchanged."
+      ],
+      "correct_answer": "false,2",
+      "explanation": "The reference matches but the expected stamp does not, so CAS fails without changing the stamp.",
+      "difficulty": "medium",
+      "estimated_seconds": 120,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "String a=\"A\", b=\"B\"; AtomicStampedReference<String> r=new AtomicStampedReference<>(a,0); r.set(b,1);r.set(a,2); System.out.print(r.compareAndSet(a,b,0,3)+\",\"+r.getStamp());",
+      "private_test_harness_support": "",
+      "code_context": "main_method_body",
+      "expected_stdout": "false,2",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "stdout",
+            "expected": "false,2",
+            "actual": "false,2",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-381",
+      "subject": "java",
+      "topic": "Types",
+      "skill_id_candidate": "java.generic_static_type",
+      "question_type": "compile_error_repair",
+      "question": "Repair the static generic factory without using raw types.",
+      "hints": [
+        "Which parameter belongs to the instance?",
+        "Give the method an independent parameter."
+      ],
+      "correct_answer": "static class Box<T>{ static <U> U echo(U x){return x;} }\nSystem.out.print(Box.echo(\"ok\"));",
+      "explanation": "Class type parameters are unavailable in static contexts. Declare a method type parameter.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(Box.echo(\"ok\"));",
+      "private_test_harness_support": "static class Box<T>{ static T echo(T x){return x;} }",
+      "corrected_declarations": "static class Box<T>{ static <U> U echo(U x){return x;} }",
+      "corrected_code": "System.out.print(Box.echo(\"ok\"));",
+      "expected_stdout": "ok",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmp30bm1e1v/Check.java:3: error: non-static type variable T cannot be referenced from a static context\nstatic class Box<T>{ static T echo(T x){return x;} }\n                                   ^\n/tmp/tmp30bm1e1v/Check.java:3: error: non-static type variable T cannot be referenced from a static context\nstatic class Box<T>{ static T echo(T x){return x;} }\n                            ^\n2 errors"
+          },
+          {
+            "type": "stdout",
+            "expected": "ok",
+            "actual": "ok",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "static class Box<T>{ static T echo(T x){return x;} }"
+    },
+    {
+      "id": "JAVA-382",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.enum_constructor_access",
+      "question_type": "compile_error_repair",
+      "question": "Repair the enum constructor visibility without changing the constant.",
+      "hints": [
+        "Can callers instantiate enum constants?",
+        "Restrict constructor access."
+      ],
+      "correct_answer": "enum Mode { FAST(3); final int n; private Mode(int n){this.n=n;} }\nSystem.out.print(Mode.FAST.n);",
+      "explanation": "Enum constructors cannot be public or protected; private is permitted.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(Mode.FAST.n);",
+      "private_test_harness_support": "enum Mode { FAST(3); final int n; public Mode(int n){this.n=n;} }",
+      "corrected_declarations": "enum Mode { FAST(3); final int n; private Mode(int n){this.n=n;} }",
+      "corrected_code": "System.out.print(Mode.FAST.n);",
+      "expected_stdout": "3",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmp17kxuh4l/Check.java:3: error: modifier public not allowed here\nenum Mode { FAST(3); final int n; public Mode(int n){this.n=n;} }\n                                         ^\n1 error"
+          },
+          {
+            "type": "stdout",
+            "expected": "3",
+            "actual": "3",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "enum Mode { FAST(3); final int n; public Mode(int n){this.n=n;} }"
+    },
+    {
+      "id": "JAVA-383",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.sealed_child_modifier",
+      "question_type": "compile_error_repair",
+      "question": "Repair the permitted subclass with a modifier forbidding further inheritance.",
+      "hints": [
+        "A sealed hierarchy needs an explicit continuation policy.",
+        "Select the one forbidding descendants."
+      ],
+      "correct_answer": "sealed static class Shape permits Dot {} static final class Dot extends Shape {}\nSystem.out.print(new Dot().getClass().getSimpleName());",
+      "explanation": "A direct permitted subclass declares final, sealed or non-sealed; final prevents descendants.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(new Dot().getClass().getSimpleName());",
+      "private_test_harness_support": "sealed static class Shape permits Dot {} static class Dot extends Shape {}",
+      "corrected_declarations": "sealed static class Shape permits Dot {} static final class Dot extends Shape {}",
+      "corrected_code": "System.out.print(new Dot().getClass().getSimpleName());",
+      "expected_stdout": "Dot",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmp1wj_k1dr/Check.java:3: error: sealed, non-sealed or final modifiers expected\nsealed static class Shape permits Dot {} static class Dot extends Shape {}\n                                                ^\n1 error"
+          },
+          {
+            "type": "stdout",
+            "expected": "Dot",
+            "actual": "Dot",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "sealed static class Shape permits Dot {} static class Dot extends Shape {}"
+    },
+    {
+      "id": "JAVA-384",
+      "subject": "java",
+      "topic": "Types",
+      "skill_id_candidate": "java.lambda_target_var",
+      "question_type": "compile_error_repair",
+      "question": "Repair the lambda declaration without changing its behavior.",
+      "hints": [
+        "A lambda needs a target type.",
+        "Choose an int-to-int interface."
+      ],
+      "correct_answer": "IntUnaryOperator fn=x->x+1; System.out.print(fn.applyAsInt(4));",
+      "explanation": "Lambda expressions require a target functional interface; var alone cannot provide one.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "var fn=x->x+1; System.out.print(fn.applyAsInt(4));",
+      "private_test_harness_support": "",
+      "corrected_declarations": "",
+      "corrected_code": "IntUnaryOperator fn=x->x+1; System.out.print(fn.applyAsInt(4));",
+      "expected_stdout": "5",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmpfie3at95/Check.java:5: error: cannot infer type for local variable fn\nvar fn=x->x+1; System.out.print(fn.applyAsInt(4));\n    ^\n  (lambda expression needs an explicit target-type)\n1 error"
+          },
+          {
+            "type": "stdout",
+            "expected": "5",
+            "actual": "5",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-385",
+      "subject": "java",
+      "topic": "Types",
+      "skill_id_candidate": "java.method_reference_bound",
+      "question_type": "compile_error_repair",
+      "question": "Repair the method reference without introducing an explicit lambda.",
+      "hints": [
+        "How many arguments does Supplier.get take?",
+        "Bind a particular object."
+      ],
+      "correct_answer": "String s=\"java\"; Supplier<Integer> f=s::length; System.out.print(f.get());",
+      "explanation": "String::length expects a receiver argument; s::length binds the receiver to fit Supplier.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "String s=\"java\"; Supplier<Integer> f=String::length; System.out.print(f.get());",
+      "private_test_harness_support": "",
+      "corrected_declarations": "",
+      "corrected_code": "String s=\"java\"; Supplier<Integer> f=s::length; System.out.print(f.get());",
+      "expected_stdout": "4",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmp16k98p2y/Check.java:5: error: incompatible types: invalid method reference\nString s=\"java\"; Supplier<Integer> f=String::length; System.out.print(f.get());\n                                     ^\n    unexpected instance method length() found in unbound lookup\n1 error"
+          },
+          {
+            "type": "stdout",
+            "expected": "4",
+            "actual": "4",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-386",
+      "subject": "java",
+      "topic": "Exceptions",
+      "skill_id_candidate": "java.resource_effectively_final",
+      "question_type": "compile_error_repair",
+      "question": "Repair the two reader usages without assigning a new value to the first resource variable.",
+      "hints": [
+        "Look for assignments across its scope.",
+        "Give the second reader its own variable."
+      ],
+      "correct_answer": "StringReader r=new StringReader(\"a\"); try(r){System.out.print((char)r.read());} StringReader other=new StringReader(\"b\"); try(other){System.out.print((char)other.read());}",
+      "explanation": "An existing resource variable in try-with-resources must be final or effectively final.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "StringReader r=new StringReader(\"a\"); try(r){System.out.print((char)r.read());} r=new StringReader(\"b\"); try(r){System.out.print((char)r.read());}",
+      "private_test_harness_support": "",
+      "corrected_declarations": "",
+      "corrected_code": "StringReader r=new StringReader(\"a\"); try(r){System.out.print((char)r.read());} StringReader other=new StringReader(\"b\"); try(other){System.out.print((char)other.read());}",
+      "expected_stdout": "ab",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmpjsq2awj3/Check.java:5: error: variable r used as a try-with-resources resource neither final nor effectively final\nStringReader r=new StringReader(\"a\"); try(r){System.out.print((char)r.read());} r=new StringReader(\"b\"); try(r){System.out.print((char)r.read());}\n                                          ^\n/tmp/tmpjsq2awj3/Check.java:5: error: variable r used as a try-with-resources resource neither final nor effectively final\nStringReader r=new StringReader(\"a\"); try(r){System.out.print(("
+          },
+          {
+            "type": "stdout",
+            "expected": "ab",
+            "actual": "ab",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-387",
+      "subject": "java",
+      "topic": "Language basics",
+      "skill_id_candidate": "java.switch_exhaustive",
+      "question_type": "compile_error_repair",
+      "question": "Repair this integer switch expression with a fallback for all remaining values.",
+      "hints": [
+        "Distinguish runtime value from compile-time coverage.",
+        "Add the remaining case."
+      ],
+      "correct_answer": "int x=2; System.out.print(switch(x){case 1->\"one\";case 2->\"two\";default->\"other\";});",
+      "explanation": "Switch expressions must cover all possible selector values, not just the observed value.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "int x=2; System.out.print(switch(x){case 1->\"one\";case 2->\"two\";});",
+      "private_test_harness_support": "",
+      "corrected_declarations": "",
+      "corrected_code": "int x=2; System.out.print(switch(x){case 1->\"one\";case 2->\"two\";default->\"other\";});",
+      "expected_stdout": "two",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmplrky22ob/Check.java:5: error: the switch expression does not cover all possible input values\nint x=2; System.out.print(switch(x){case 1->\"one\";case 2->\"two\";});\n                          ^\n1 error"
+          },
+          {
+            "type": "stdout",
+            "expected": "two",
+            "actual": "two",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-388",
+      "subject": "java",
+      "topic": "Types",
+      "skill_id_candidate": "java.ambiguous_null_overload",
+      "question_type": "compile_error_repair",
+      "question": "Repair the ambiguous null call to explicitly select the String overload, without changing either overload.",
+      "hints": [
+        "Both reference parameter types accept null.",
+        "Give the argument a compile-time type."
+      ],
+      "correct_answer": "System.out.print(pick((String)null));",
+      "explanation": "String and Integer are unrelated, so neither overload is more specific for null. A String cast makes only the String overload applicable.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(pick(null));",
+      "private_test_harness_support": "static String pick(String s){return \"S\";} static String pick(Integer i){return \"I\";}",
+      "corrected_declarations": "static String pick(String s){return \"S\";} static String pick(Integer i){return \"I\";}",
+      "corrected_code": "System.out.print(pick((String)null));",
+      "expected_stdout": "S",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmpfgsb66s0/Check.java:5: error: reference to pick is ambiguous\nSystem.out.print(pick(null));\n                 ^\n  both method pick(String) in Check and method pick(Integer) in Check match\n1 error"
+          },
+          {
+            "type": "stdout",
+            "expected": "S",
+            "actual": "S",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "static String pick(String s){return \"S\";} static String pick(Integer i){return \"I\";}"
+    },
+    {
+      "id": "JAVA-389",
+      "subject": "java",
+      "topic": "Class design",
+      "skill_id_candidate": "java.constructor_recursive",
+      "question_type": "compile_error_repair",
+      "question": "Repair the constructor delegation cycle while retaining a no-argument constructor that supplies 4.",
+      "hints": [
+        "Trace this(...) calls.",
+        "Ensure one constructor performs the initialization."
+      ],
+      "correct_answer": "static class A{int n; A(){this(4);} A(int n){this.n=n;}}\nSystem.out.print(new A().n);",
+      "explanation": "A constructor cannot directly or indirectly delegate to itself; terminate delegation in the int constructor.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "System.out.print(new A().n);",
+      "private_test_harness_support": "static class A{int n; A(){this(4);} A(int n){this();this.n=n;}}",
+      "corrected_declarations": "static class A{int n; A(){this(4);} A(int n){this.n=n;}}",
+      "corrected_code": "System.out.print(new A().n);",
+      "expected_stdout": "4",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmpmnuk98hw/Check.java:3: error: recursive constructor invocation\nstatic class A{int n; A(){this(4);} A(int n){this();this.n=n;}}\n                                             ^\n1 error"
+          },
+          {
+            "type": "stdout",
+            "expected": "4",
+            "actual": "4",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": "static class A{int n; A(){this(4);} A(int n){this();this.n=n;}}"
+    },
+    {
+      "id": "JAVA-390",
+      "subject": "java",
+      "topic": "Language basics",
+      "skill_id_candidate": "java.text_block_opening",
+      "question_type": "compile_error_repair",
+      "question": "Repair the text block so it represents exactly hi followed by a newline.",
+      "hints": [
+        "Inspect the opening delimiter.",
+        "Include one content newline."
+      ],
+      "correct_answer": "String s=\"\"\"\nhi\n\"\"\"; System.out.print(s.length());",
+      "explanation": "The opening delimiter of a text block must be followed by a line terminator; the closing delimiter on the next line preserves the content newline.",
+      "difficulty": "medium",
+      "estimated_seconds": 180,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "human_review",
+      "code": "String s=\"\"\"hi\"\"\"; System.out.print(s.length());",
+      "private_test_harness_support": "",
+      "corrected_declarations": "",
+      "corrected_code": "String s=\"\"\"\nhi\n\"\"\"; System.out.print(s.length());",
+      "expected_stdout": "3",
+      "code_context": "main_method_body",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "expected_compile_failure",
+            "status": "PASS",
+            "diagnostic": "/tmp/tmpfl2gpl8u/Check.java:5: error: illegal text block open delimiter sequence, missing line terminator\nString s=\"\"\"hi\"\"\"; System.out.print(s.length());\n            ^\n/tmp/tmpfl2gpl8u/Check.java:5: error: illegal text block open delimiter sequence, missing line terminator\nString s=\"\"\"hi\"\"\"; System.out.print(s.length());\n                 ^\n2 errors"
+          },
+          {
+            "type": "stdout",
+            "expected": "3",
+            "actual": "3",
+            "status": "PASS"
+          }
+        ]
+      },
+      "question_declarations": ""
+    },
+    {
+      "id": "JAVA-391",
+      "subject": "java",
+      "topic": "Regex",
+      "skill_id_candidate": "java.mask_literal",
+      "question_type": "coding",
+      "question": "Write static String mask(String text,String token). Replace every literal non-overlapping occurrence of nonempty token with the literal dollar sign. Inputs non-null.",
+      "hints": [
+        "Metacharacters in token are ordinary.",
+        "Choose a literal replacement operation."
+      ],
+      "correct_answer": "static String mask(String text,String token){return text.replace(token,\"$\");}",
+      "explanation": "String.replace treats both arguments literally and replaces non-overlapping matches.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "mask(\"a.b.b\",\".\")",
+          "expected": "a$b$b",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "mask(\"aaaa\",\"aa\")",
+          "expected": "$$",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "mask(\"abc\",\"x\")",
+          "expected": "abc",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "mask(\"a.b.b\",\".\")",
+            "expected": "a$b$b",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "mask(\"aaaa\",\"aa\")",
+            "expected": "$$",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "mask(\"abc\",\"x\")",
+            "expected": "abc",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-392",
+      "subject": "java",
+      "topic": "Numeric APIs",
+      "skill_id_candidate": "java.allocate_cents",
+      "question_type": "coding",
+      "question": "Write static List<Integer> allocate(int cents,int people). Split nonnegative cents among positive people, giving one extra cent to earliest recipients until the remainder is exhausted. Return a new list in recipient order.",
+      "hints": [
+        "Use quotient and remainder.",
+        "Give the first remainder recipients one extra."
+      ],
+      "correct_answer": "static List<Integer> allocate(int cents,int people){List<Integer> r=new ArrayList<>();for(int i=0;i<people;i++)r.add(cents/people+(i<cents%people?1:0));return r;}",
+      "explanation": "Each receives the base amount and exactly remainder people get one more, conserving total. O(people) time and output space.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "allocate(10,3)",
+          "expected": "[4, 3, 3]",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "allocate(2,4)",
+          "expected": "[1, 1, 0, 0]",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "allocate(0,2)",
+          "expected": "[0, 0]",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "allocate(10,3)",
+            "expected": "[4, 3, 3]",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "allocate(2,4)",
+            "expected": "[1, 1, 0, 0]",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "allocate(0,2)",
+            "expected": "[0, 0]",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-393",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.enum_count",
+      "question_type": "coding",
+      "question": "Write static EnumMap<Level,Integer> countLevels(List<Level> xs) for enum Level {LOW,MID,HIGH}. Include all levels, zero for absent ones. Non-null list and elements.",
+      "hints": [
+        "Initialize every enum constant.",
+        "Increment the existing value for each observation."
+      ],
+      "correct_answer": "static EnumMap<Level,Integer> countLevels(List<Level> xs){EnumMap<Level,Integer> m=new EnumMap<>(Level.class);for(Level l:Level.values())m.put(l,0);for(Level l:xs)m.put(l,m.get(l)+1);return m;}",
+      "explanation": "Initialize zero counts then traverse input once. O(n) time and O(1) space for the fixed enum.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "countLevels(List.of(Level.HIGH,Level.LOW,Level.HIGH))",
+          "expected": "{LOW=1, MID=0, HIGH=2}",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "countLevels(List.of())",
+          "expected": "{LOW=0, MID=0, HIGH=0}",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "countLevels(List.of(Level.MID))",
+          "expected": "{LOW=0, MID=1, HIGH=0}",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "enum Level {LOW,MID,HIGH}",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "countLevels(List.of(Level.HIGH,Level.LOW,Level.HIGH))",
+            "expected": "{LOW=1, MID=0, HIGH=2}",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "countLevels(List.of())",
+            "expected": "{LOW=0, MID=0, HIGH=0}",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "countLevels(List.of(Level.MID))",
+            "expected": "{LOW=0, MID=1, HIGH=0}",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-394",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.hex_encode",
+      "question_type": "coding",
+      "question": "Write static String hex(byte[] a) returning lowercase hexadecimal with exactly two characters per byte and no delimiter. Non-null input.",
+      "hints": [
+        "A signed byte still contains eight bits.",
+        "Look at HexFormat."
+      ],
+      "correct_answer": "static String hex(byte[] a){return HexFormat.of().formatHex(a);}",
+      "explanation": "HexFormat defaults to two lowercase digits per byte. O(n) time and output space.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "hex(new byte[]{0,15,-1})",
+          "expected": "000fff",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "hex(new byte[]{})",
+          "expected": "",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "hex(new byte[]{-128,16})",
+          "expected": "8010",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "hex(new byte[]{0,15,-1})",
+            "expected": "000fff",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "hex(new byte[]{})",
+            "expected": "",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "hex(new byte[]{-128,16})",
+            "expected": "8010",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-395",
+      "subject": "java",
+      "topic": "I/O and NIO",
+      "skill_id_candidate": "java.read_u16",
+      "question_type": "coding",
+      "question": "Write static int unsigned16(byte[] a). Input must contain exactly two big-endian bytes, otherwise throw IllegalArgumentException (including null). Return their unsigned 16-bit value.",
+      "hints": [
+        "Mask signed bytes to eight bits.",
+        "Shift the high byte into place."
+      ],
+      "correct_answer": "static int unsigned16(byte[] a){if(a==null||a.length!=2)throw new IllegalArgumentException();return ((a[0]&255)<<8)|(a[1]&255);}",
+      "explanation": "Masking prevents sign extension and shifting positions the high byte. O(1) time and space.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "unsigned16(new byte[]{1,2})",
+          "expected": "258",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "unsigned16(new byte[]{-1,-1})",
+          "expected": "65535",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "unsigned16(new byte[]{0,0})",
+          "expected": "0",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "invalid16(null)",
+          "expected": "true",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "invalid16(new byte[]{1})",
+          "expected": "true",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "static boolean invalid16(byte[] a){try{unsigned16(a);return false;}catch(IllegalArgumentException e){return true;}}",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "unsigned16(new byte[]{1,2})",
+            "expected": "258",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "unsigned16(new byte[]{-1,-1})",
+            "expected": "65535",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "unsigned16(new byte[]{0,0})",
+            "expected": "0",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "invalid16(null)",
+            "expected": "true",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "invalid16(new byte[]{1})",
+            "expected": "true",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-396",
+      "subject": "java",
+      "topic": "Date and time",
+      "skill_id_candidate": "java.billing_month",
+      "question_type": "coding",
+      "question": "Write static LocalDate billingEnd(LocalDate d), returning the final day of d's month including leap years. Input non-null.",
+      "hints": [
+        "Month length depends on the year and month.",
+        "Use a date adjuster."
+      ],
+      "correct_answer": "static LocalDate billingEnd(LocalDate d){return d.with(TemporalAdjusters.lastDayOfMonth());}",
+      "explanation": "The adjuster chooses the final valid ISO calendar day. O(1) time and space.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "billingEnd(LocalDate.of(2024,2,3))",
+          "expected": "2024-02-29",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "billingEnd(LocalDate.of(2023,2,20))",
+          "expected": "2023-02-28",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "billingEnd(LocalDate.of(2024,12,1))",
+          "expected": "2024-12-31",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "billingEnd(LocalDate.of(2024,2,3))",
+            "expected": "2024-02-29",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "billingEnd(LocalDate.of(2023,2,20))",
+            "expected": "2023-02-28",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "billingEnd(LocalDate.of(2024,12,1))",
+            "expected": "2024-12-31",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-397",
+      "subject": "java",
+      "topic": "Strings",
+      "skill_id_candidate": "java.escape_csv_field",
+      "question_type": "coding",
+      "question": "Write static String csvField(String s) for a non-null field: surround it with double quotes if it contains comma, quote, CR or LF; double internal double quotes. Otherwise return unchanged.",
+      "hints": [
+        "First decide whether quoting is necessary.",
+        "Each internal quote becomes two."
+      ],
+      "correct_answer": "static String csvField(String s){if(s.indexOf(',')<0&&s.indexOf('\"')<0&&s.indexOf('\\r')<0&&s.indexOf('\\n')<0)return s;return \"\\\"\"+s.replace(\"\\\"\",\"\\\"\\\"\")+\"\\\"\";}",
+      "explanation": "Implements the specified escaping rule; the caller handles delimiters and record boundaries. O(n) time and space.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "csvField(\"plain\")",
+          "expected": "plain",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "csvField(\"a,b\")",
+          "expected": "\"a,b\"",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "csvField(\"a\\\"b\")",
+          "expected": "\"a\"\"b\"",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "csvField(\"\")",
+          "expected": "",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "csvField(\"plain\")",
+            "expected": "plain",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "csvField(\"a,b\")",
+            "expected": "\"a,b\"",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "csvField(\"a\\\"b\")",
+            "expected": "\"a\"\"b\"",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "csvField(\"\")",
+            "expected": "",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-398",
+      "subject": "java",
+      "topic": "Collections",
+      "skill_id_candidate": "java.reverse_snapshot",
+      "question_type": "coding",
+      "question": "Write static <T> List<T> reverseCopy(List<T> xs) returning a mutable reversed copy. Non-null list, null elements allowed. Do not mutate input.",
+      "hints": [
+        "Copy into mutable storage first.",
+        "Reverse only the copy."
+      ],
+      "correct_answer": "static <T> List<T> reverseCopy(List<T> xs){List<T> r=new ArrayList<>(xs);Collections.reverse(r);return r;}",
+      "explanation": "ArrayList copies references into separate storage; reversing changes only the copy. O(n) time and output space; no deep copying.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "reverseCopy(List.of(1,2,3))",
+          "expected": "[3, 2, 1]",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "reverseCopy(Arrays.asList(\"a\",null))",
+          "expected": "[null, a]",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "reverseCopy(List.of())",
+          "expected": "[]",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "reverseCheck()",
+          "expected": "[1, 2]",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "static String reverseCheck(){List<Integer> a=new ArrayList<>(List.of(1,2));reverseCopy(a).add(9);return a.toString();}",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "reverseCopy(List.of(1,2,3))",
+            "expected": "[3, 2, 1]",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "reverseCopy(Arrays.asList(\"a\",null))",
+            "expected": "[null, a]",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "reverseCopy(List.of())",
+            "expected": "[]",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "reverseCheck()",
+            "expected": "[1, 2]",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-399",
+      "subject": "java",
+      "topic": "Streams",
+      "skill_id_candidate": "java.summarize_int",
+      "question_type": "coding",
+      "question": "Write static String describe(int[] a). Return \"empty\" for zero values, otherwise \"min:max:sum\" with exact long sum. Input non-null.",
+      "hints": [
+        "A primitive stream can summarize in one traversal.",
+        "Check count before reading extrema."
+      ],
+      "correct_answer": "static String describe(int[] a){IntSummaryStatistics s=Arrays.stream(a).summaryStatistics();return s.getCount()==0?\"empty\":s.getMin()+\":\"+s.getMax()+\":\"+s.getSum();}",
+      "explanation": "IntSummaryStatistics tracks minimum, maximum and long sum. O(n) time and O(1) auxiliary space.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "describe(new int[]{-2,5,3})",
+          "expected": "-2:5:6",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "describe(new int[]{})",
+          "expected": "empty",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "describe(new int[]{2147483647,2147483647})",
+          "expected": "2147483647:2147483647:4294967294",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "describe(new int[]{-2,5,3})",
+            "expected": "-2:5:6",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "describe(new int[]{})",
+            "expected": "empty",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "describe(new int[]{2147483647,2147483647})",
+            "expected": "2147483647:2147483647:4294967294",
+            "status": "PASS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "JAVA-400",
+      "subject": "java",
+      "topic": "Concurrency",
+      "skill_id_candidate": "java.permit_guard",
+      "question_type": "coding",
+      "question": "Write static boolean tryRun(Semaphore s,Runnable task). If no permit is immediately obtainable, return false without calling task. Otherwise run task, return true on success and always release the acquired permit. Propagate task exceptions. Non-null inputs.",
+      "hints": [
+        "Use nonblocking acquisition.",
+        "Release in finally only after success."
+      ],
+      "correct_answer": "static boolean tryRun(Semaphore s,Runnable task){if(!s.tryAcquire())return false;try{task.run();return true;}finally{s.release();}}",
+      "explanation": "Early return does not release an unacquired permit; finally restores the permit on every task exit. O(1) overhead excluding task.",
+      "difficulty": "medium",
+      "estimated_seconds": 420,
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "content_version": 1,
+      "provenance": {
+        "origin": "ai_assisted_original",
+        "batch": "JAVA-301–JAVA-400"
+      },
+      "grading_mode": "method_harness_candidate",
+      "test_cases": [
+        {
+          "expression": "permitTest(0,false)",
+          "expected": "false,0,0",
+          "visibility": "sample",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "permitTest(1,false)",
+          "expected": "true,1,1",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        },
+        {
+          "expression": "permitTest(1,true)",
+          "expected": "threw,1,1",
+          "visibility": "private",
+          "expected_kind": "value_display"
+        }
+      ],
+      "private_test_harness_support": "static String permitTest(int n,boolean fail){Semaphore s=new Semaphore(n);AtomicInteger c=new AtomicInteger();String result;try{result=String.valueOf(tryRun(s,()->{c.incrementAndGet();if(fail)throw new IllegalStateException();}));}catch(IllegalStateException ex){result=\"threw\";}return result+\",\"+c.get()+\",\"+s.availablePermits();}",
+      "code_context": "static_method",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "runtime": "OpenJDK 21.0.12.1",
+        "checks": [
+          {
+            "type": "method_case",
+            "expression": "permitTest(0,false)",
+            "expected": "false,0,0",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "permitTest(1,false)",
+            "expected": "true,1,1",
+            "status": "PASS"
+          },
+          {
+            "type": "method_case",
+            "expression": "permitTest(1,true)",
+            "expected": "threw,1,1",
+            "status": "PASS"
+          }
+        ]
+      }
+    }
+  ]
+}

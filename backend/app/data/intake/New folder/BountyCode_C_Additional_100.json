@@ -1,0 +1,3357 @@
+{
+  "metadata": {
+    "subject": "C programming",
+    "standard": "C17",
+    "total_questions": 100,
+    "topic_counts": {
+      "Types and conversions": 12,
+      "Expressions and sequencing": 8,
+      "Pointers and arrays": 15,
+      "Lifetime and allocation": 10,
+      "Structures and layout": 10,
+      "Functions and translation": 11,
+      "Preprocessor and diagnostics": 10,
+      "Library and I/O": 15,
+      "Control flow": 4,
+      "Strings": 5
+    },
+    "question_type_counts": {
+      "short_answer": 50,
+      "output_prediction": 40,
+      "code_repair": 10
+    },
+    "source": "BountyCode_C_400.json",
+    "expansion": {
+      "ids": "C-301–C-400",
+      "new_records": 100,
+      "new_code_programs": 50,
+      "executed_checks": 124,
+      "original_records_preserved": 300
+    },
+    "limitations": [
+      "Extracted without modifying question records. Prior execution results are retained; no new execution testing was performed during extraction.",
+      "Conceptual answers, semantic uniqueness and repository compatibility require review.",
+      "All records remain UNVERIFIED and UNPUBLISHED."
+    ]
+  },
+  "questions": [
+    {
+      "id": "C-301",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is plain char unsuitable for portably storing a negative sentinel?",
+      "options": [],
+      "correct_answer": "Its signedness is implementation-defined; use signed char or int when negative values are required.",
+      "explanation": "A plain char can behave like signed char or unsigned char, so a negative sentinel is not portable.",
+      "hints": [
+        "Consider whether char is signed on every implementation."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-302",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What can go wrong when comparing a negative int with an unsigned int of the same rank?",
+      "options": [],
+      "correct_answer": "The negative value is converted to unsigned and can compare as a large positive number.",
+      "explanation": "The usual arithmetic conversions convert the signed operand to unsigned when both types have the same rank.",
+      "hints": [
+        "Identify the common type before comparing."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-303",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why prefer INT32_MAX to assuming that INT_MAX equals 2147483647?",
+      "options": [],
+      "correct_answer": "int has an implementation-dependent width; INT32_MAX describes int32_t if that type exists.",
+      "explanation": "C guarantees minimum ranges, not identical widths across systems. Exact-width types are optional.",
+      "hints": [
+        "Distinguish an exact-width type from the native int type."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-304",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What happens when a floating-point value outside the representable range of int is cast to int?",
+      "options": [],
+      "correct_answer": "The behavior is undefined.",
+      "explanation": "Conversion discards the fractional part, but the resulting integral value must be representable in the destination type.",
+      "hints": [
+        "Check the destination range before truncation."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-305",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can a decimal value such as 0.1 fail to compare exactly with the result of repeated floating-point addition?",
+      "options": [],
+      "correct_answer": "Many decimal fractions cannot be represented exactly in binary floating point.",
+      "explanation": "Rounding accumulates; an appropriate absolute or relative tolerance depends on the numerical problem.",
+      "hints": [
+        "Think about binary representation."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-306",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does a declaration of _Bool b = 37 guarantee?",
+      "options": [],
+      "correct_answer": "b has value 1.",
+      "explanation": "Conversion to _Bool yields zero when the original scalar compares equal to zero, otherwise one.",
+      "hints": [
+        "Consider conversion to Boolean rather than truncation to one bit."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-307",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why use a suffix such as 1ULL when building a 64-bit bit mask?",
+      "options": [],
+      "correct_answer": "It makes the left operand unsigned long long, which has at least 64 value bits.",
+      "explanation": "Shifting an int by a count outside its width is undefined; use an appropriate unsigned type and a valid count.",
+      "hints": [
+        "Determine the type of the left shift operand before shifting."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-308",
+      "subject": "c_programming",
+      "topic": "Expressions and sequencing",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is i = i++ not a portable way to increment i in C17?",
+      "options": [],
+      "correct_answer": "It has undefined behavior due to unsequenced modifications.",
+      "explanation": "The assignment and increment both modify i without the necessary sequencing; use ++i alone.",
+      "hints": [
+        "Count the modifications to i and ask whether they are sequenced."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-309",
+      "subject": "c_programming",
+      "topic": "Expressions and sequencing",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Does f(g(), h()) guarantee that g runs before h?",
+      "options": [],
+      "correct_answer": "No; the order of evaluating the arguments is unspecified.",
+      "explanation": "Do not use argument order to coordinate side effects. Evaluate them in separate statements if order matters.",
+      "hints": [
+        "Distinguish argument order from statement order."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-310",
+      "subject": "c_programming",
+      "topic": "Expressions and sequencing",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "When can sizeof evaluate an operand instead of just examining its type?",
+      "options": [],
+      "correct_answer": "When the operand has variable length array type.",
+      "explanation": "For non-VLA operand types, sizeof does not evaluate the expression. VLA sizes can require runtime evaluation.",
+      "hints": [
+        "Consider arrays with a runtime-determined bound."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-311",
+      "subject": "c_programming",
+      "topic": "Expressions and sequencing",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why does a conditional expression with an unselected branch containing division by zero not necessarily cause undefined behavior?",
+      "options": [],
+      "correct_answer": "Only the selected second or third operand is evaluated.",
+      "explanation": "If the condition selects a valid expression, the unselected division is not executed, though both operands must meet language constraints.",
+      "hints": [
+        "Determine which branch is evaluated."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-312",
+      "subject": "c_programming",
+      "topic": "Expressions and sequencing",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is wrong with shifting an unsigned int by exactly its bit width?",
+      "options": [],
+      "correct_answer": "The behavior is undefined.",
+      "explanation": "Unsigned arithmetic wrapping does not legalize a shift count greater than or equal to the width of the promoted left operand.",
+      "hints": [
+        "Check the permitted shift-count interval."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-313",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Explain the difference between int *p[4] and int (*p)[4].",
+      "options": [],
+      "correct_answer": "The first is an array of four int pointers; the second is a pointer to an array of four ints.",
+      "explanation": "Array subscripting binds more tightly than the pointer declarator unless parentheses change the binding.",
+      "hints": [
+        "Read outward from the identifier and respect parentheses."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-314",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why cannot a function compute the caller's array length using sizeof a / sizeof a[0] when its parameter is int a[]?",
+      "options": [],
+      "correct_answer": "The parameter is adjusted to int *, so sizeof a measures a pointer.",
+      "explanation": "Pass the element count separately or use a contract with a known bound.",
+      "hints": [
+        "Check what array parameter declarations become."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-315",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "When is subtraction of two int pointers defined?",
+      "options": [],
+      "correct_answer": "They must refer into the same array or one past it, and the difference must fit ptrdiff_t.",
+      "explanation": "The result counts elements, not bytes. Unrelated objects do not support defined pointer subtraction.",
+      "hints": [
+        "Check whether they refer into the same array."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-316",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "How does const int *p differ from int *const p?",
+      "options": [],
+      "correct_answer": "The first prevents modification through p; the second prevents changing the pointer itself.",
+      "explanation": "A pointer to const can be reassigned, while a const pointer must keep its initialized address.",
+      "hints": [
+        "Locate const relative to the star."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-317",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is converting int ** to const int ** unsafe?",
+      "options": [],
+      "correct_answer": "It could allow an int * to point at a const object and permit an attempted modification.",
+      "explanation": "The language does not allow this implicit conversion. Single-level qualification conversion does not generalize safely to nested pointers.",
+      "hints": [
+        "Imagine writing a pointer to a const object through the converted pointer."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-318",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What purpose does the restrict qualifier serve on pointer parameters?",
+      "options": [],
+      "correct_answer": "It expresses an access association contract that can permit optimization.",
+      "explanation": "If an object modified through a restricted pointer is also accessed through incompatible unrelated pointer expressions during the relevant block, the contract can be violated.",
+      "hints": [
+        "Think about aliasing promises to the optimizer."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-319",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is a void * not directly dereferenceable in standard C?",
+      "options": [],
+      "correct_answer": "void is an incomplete type that cannot describe an object value.",
+      "explanation": "Convert to the appropriate object pointer type before reading or writing; arithmetic on void * is a compiler extension, not standard C.",
+      "hints": [
+        "Check whether void describes an object with a size and value."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-320",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does a function pointer declaration int (*op)(int, int) allow?",
+      "options": [],
+      "correct_answer": "op can point to a function accepting two int arguments and returning int.",
+      "explanation": "A compatible function may be assigned and invoked through op; incompatible function calls are not safe.",
+      "hints": [
+        "Separate the return type from the parameter types."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-321",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why must a function not return the address of its automatic local int?",
+      "options": [],
+      "correct_answer": "The object ceases to exist when its block exits.",
+      "explanation": "The returned pointer cannot be used to access a live object. Return a value or use caller-owned storage.",
+      "hints": [
+        "Determine when the local object's lifetime ends."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-322",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the lifetime of a block-scope static object?",
+      "options": [],
+      "correct_answer": "It exists for the entire execution of the program.",
+      "explanation": "Its name has block scope, but its storage duration is static, and its value persists across calls.",
+      "hints": [
+        "Distinguish visibility from storage duration."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-323",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why check count > SIZE_MAX / sizeof *p before malloc(count * sizeof *p)?",
+      "options": [],
+      "correct_answer": "It prevents the size calculation from wrapping to a smaller allocation.",
+      "explanation": "size_t arithmetic is unsigned; a wrapped product may lead to a buffer smaller than the caller expects.",
+      "hints": [
+        "Consider multiplication before allocation."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-324",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "After successful realloc(p, larger_size), can a saved pointer into the old block still be used?",
+      "options": [],
+      "correct_answer": "No; rebuild interior pointers from the returned pointer and saved offsets.",
+      "explanation": "Successful realloc ends the old allocation's lifetime, even if the address appears unchanged.",
+      "hints": [
+        "Consider the lifetime of the original allocation."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-325",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Is malloc(0) guaranteed to return NULL?",
+      "options": [],
+      "correct_answer": "No; it may return NULL or a pointer that must not be used to access an object.",
+      "explanation": "Handle zero elements explicitly. A non-null zero-size allocation can be passed to free.",
+      "hints": [
+        "Check whether zero-size allocation has a single mandated behavior."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-326",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is memset(p, 0, sizeof *p) not a universal replacement for initializing arbitrary pointer or floating-point members to zero?",
+      "options": [],
+      "correct_answer": "All-bits-zero is not guaranteed to represent a null pointer or floating-point zero.",
+      "explanation": "Use typed initialization such as a suitable aggregate initializer when value semantics matter.",
+      "hints": [
+        "Distinguish byte patterns from typed values."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-327",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is free(p + 1) invalid when p was returned by malloc and points to an array?",
+      "options": [],
+      "correct_answer": "free requires NULL or a pointer returned by an allocation function that has not already been freed.",
+      "explanation": "An interior pointer does not identify the original allocation for deallocation.",
+      "hints": [
+        "Identify the exact pointer accepted by free."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-328",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Can an object be inspected byte by byte through unsigned char * without violating aliasing rules?",
+      "options": [],
+      "correct_answer": "Yes, its object representation can be examined through a character type.",
+      "explanation": "Reading representation bytes is permitted; their values can depend on padding, endianness and representation.",
+      "hints": [
+        "Consider the special status of character types."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-329",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is memcmp unsuitable for testing semantic equality of arbitrary structs?",
+      "options": [],
+      "correct_answer": "Equal members do not guarantee equal object representations.",
+      "explanation": "Compare members using their intended equality rules; padding bytes need not be equal.",
+      "hints": [
+        "Consider padding and multiple representations of equal values."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-330",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does offsetof(struct Record, member) measure?",
+      "options": [],
+      "correct_answer": "The byte offset of member from the start of the structure.",
+      "explanation": "stddef.h supplies offsetof for supported members; it cannot be applied to a bit-field.",
+      "hints": [
+        "Think about structure layout rather than field size."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-331",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why can a flexible array member not contribute its requested runtime length to sizeof(struct Packet)?",
+      "options": [],
+      "correct_answer": "sizeof measures the fixed structure portion, possibly including trailing padding.",
+      "explanation": "Allocate extra bytes for the final flexible array and track its logical length separately.",
+      "hints": [
+        "Distinguish the fixed portion from extra allocated storage."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-332",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Can the address-of operator be applied to a structure bit-field?",
+      "options": [],
+      "correct_answer": "No; a bit-field is not an independently addressable object.",
+      "explanation": "Use normal integer members when a field must be passed by pointer.",
+      "hints": [
+        "Think about whether a bit-field is independently addressable."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-333",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why should a binary file not be designed by directly writing raw structs as a portable interchange format?",
+      "options": [],
+      "correct_answer": "Padding, byte order and type representations may differ.",
+      "explanation": "Define an explicit wire format with fixed widths, ordering and validation instead.",
+      "hints": [
+        "Consider layout differences between systems."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-334",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "How do int f(void) and int f() differ as declarations in C17?",
+      "options": [],
+      "correct_answer": "f(void) declares no parameters; f() does not specify the parameter types or count.",
+      "explanation": "A prototype enables checking calls. Use f(void) for an explicitly parameterless function in C17.",
+      "hints": [
+        "Check whether the declaration specifies parameter information."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-335",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why put extern int counter; in a header and exactly one definition in a source file?",
+      "options": [],
+      "correct_answer": "It lets multiple translation units refer to one object without multiple definitions.",
+      "explanation": "A header included by many files should normally contain the declaration, with one source file providing the definition.",
+      "hints": [
+        "Distinguish declaring storage from defining storage."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-336",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Does the inline specifier force a compiler to replace every call with the function body?",
+      "options": [],
+      "correct_answer": "No; it is not a guarantee of call elimination.",
+      "explanation": "Compilers may inline or not. C inline definitions also have linkage rules; static inline is common for header helpers.",
+      "hints": [
+        "Distinguish optimization from language linkage rules."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-337",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why must a variadic function know the expected argument types?",
+      "options": [],
+      "correct_answer": "Variadic arguments are not accompanied by automatic type information.",
+      "explanation": "va_arg must retrieve the correct promoted type according to a separate convention such as a format string.",
+      "hints": [
+        "Consider whether the callee receives runtime type metadata."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-338",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why should a variadic function use va_copy before independently traversing the same argument list twice?",
+      "options": [],
+      "correct_answer": "va_arg advances the list; va_copy creates an independent traversal state.",
+      "explanation": "Initialize and finish each va_list as required, including va_end on the copy.",
+      "hints": [
+        "Consider the state of va_list after va_arg."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-339",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why wrap a multi-statement macro body in do { ... } while (0)?",
+      "options": [],
+      "correct_answer": "It makes the expansion behave syntactically like one statement.",
+      "explanation": "The caller can append a semicolon naturally, and the macro avoids common dangling-else problems.",
+      "hints": [
+        "Imagine using the macro as the sole body of an if followed by else."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-340",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does the # operator do to a macro parameter?",
+      "options": [],
+      "correct_answer": "It stringizes the argument tokens.",
+      "explanation": "The expansion produces a string literal representing the argument spelling, with standard escaping and whitespace rules.",
+      "hints": [
+        "Distinguish textual substitution from string construction."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-341",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does ## do in a macro replacement list?",
+      "options": [],
+      "correct_answer": "It pastes preprocessing tokens together.",
+      "explanation": "The result must form a valid preprocessing token. It is often used to construct names from a prefix and suffix.",
+      "hints": [
+        "Think about constructing an identifier from adjacent tokens."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-342",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why should a macro used in #if be guarded with defined when its existence matters?",
+      "options": [],
+      "correct_answer": "An undefined identifier is replaced by zero in #if after macro expansion.",
+      "explanation": "defined tests existence explicitly and distinguishes an absent macro from one defined to zero.",
+      "hints": [
+        "Consider how undefined identifiers are handled in preprocessor expressions."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-343",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why use memmove instead of memcpy when source and destination byte ranges overlap?",
+      "options": [],
+      "correct_answer": "memmove defines overlapping copies; memcpy requires non-overlapping ranges.",
+      "explanation": "memmove behaves as if copying through a temporary non-overlapping array.",
+      "hints": [
+        "Consider whether copying overwrites data that remains to be read."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-344",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What does snprintf return when its output is truncated but formatting succeeds?",
+      "options": [],
+      "correct_answer": "The number of characters that would have been written excluding the terminating null.",
+      "explanation": "If the result is nonnegative and at least the buffer capacity, truncation occurred.",
+      "hints": [
+        "Distinguish stored characters from required characters."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-345",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why should strtol callers check endptr as well as errno?",
+      "options": [],
+      "correct_answer": "endptr identifies the first unconverted character and whether any conversion occurred.",
+      "explanation": "Set errno to zero before conversion, check ERANGE, then validate the entire required input and target range.",
+      "hints": [
+        "Distinguish conversion failure from trailing invalid input."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-346",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why is while (!feof(fp)) an incorrect general-purpose file-reading loop?",
+      "options": [],
+      "correct_answer": "EOF is detected after a read attempts to go past the end.",
+      "explanation": "Use the return value of the read operation to control processing, then distinguish EOF from errors.",
+      "hints": [
+        "Ask when the EOF indicator becomes set."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-347",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why must fwrite's return value be checked even when the file was opened successfully?",
+      "options": [],
+      "correct_answer": "It reports the number of complete items written, which may be less than requested.",
+      "explanation": "A short write or later flush failure must be handled; opening a stream does not guarantee successful output.",
+      "hints": [
+        "Consider failures during output rather than opening."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-348",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why cast a possibly negative char to unsigned char before passing it to isalpha?",
+      "options": [],
+      "correct_answer": "The argument must be EOF or representable as unsigned char.",
+      "explanation": "A negative plain char that is not EOF violates that contract. Cast actual byte values, but preserve EOF when reading with fgetc.",
+      "hints": [
+        "Check the valid argument domain of ctype functions."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-349",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "What is the purpose of setvbuf, and when may it be called on an opened stream?",
+      "options": [],
+      "correct_answer": "It configures stream buffering after opening and before other operations on the stream.",
+      "explanation": "A caller-provided buffer must remain valid until the stream is closed; check the return value.",
+      "hints": [
+        "Think about buffering before any stream operations."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-350",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "short_answer",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Why use ferror after a loop controlled by fgetc returning EOF?",
+      "options": [],
+      "correct_answer": "ferror distinguishes a read error from ordinary end of file.",
+      "explanation": "fgetc returns EOF for either condition; feof and ferror report the corresponding indicators.",
+      "hints": [
+        "Consider two reasons the same sentinel can occur."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "local_validation": {
+        "status": "DRAFT",
+        "checks": []
+      }
+    },
+    {
+      "id": "C-351",
+      "subject": "c_programming",
+      "topic": "Expressions and sequencing",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Comma operator.",
+      "options": [],
+      "correct_answer": "5 10",
+      "explanation": "The assignment makes x five; the right operand supplies ten as the value of y.",
+      "hints": [
+        "The comma operator sequences the left expression before the right."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint x=2; int y=(x+=3,x*2); printf(\"%d %d\\n\",x,y);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-352",
+      "subject": "c_programming",
+      "topic": "Expressions and sequencing",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Short circuit with side effects.",
+      "options": [],
+      "correct_answer": "0 0",
+      "explanation": "The false left operand determines the result of &&, so x remains zero.",
+      "hints": [
+        "Check whether the right operand is evaluated."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint x=0; int y=0 && ++x; printf(\"%d %d\\n\",x,y);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-353",
+      "subject": "c_programming",
+      "topic": "Expressions and sequencing",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Conditional branch side effects.",
+      "options": [],
+      "correct_answer": "4 7 4",
+      "explanation": "The condition is true; preincrement changes x to four and yields four.",
+      "hints": [
+        "Only one branch runs."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint x=3,y=7; int z=x<y ? ++x : ++y; printf(\"%d %d %d\\n\",x,y,z);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-354",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Negative remainder.",
+      "options": [],
+      "correct_answer": "-3 -2",
+      "explanation": "The remainder satisfies a=(a/b)*b+a%b; it has the sign of the dividend when nonzero.",
+      "hints": [
+        "Integer division truncates toward zero."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nprintf(\"%d %d\\n\",-17/5,-17%5);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-355",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Integer promotion of a byte. Assume UCHAR_MAX <= INT_MAX.",
+      "options": [],
+      "correct_answer": "300",
+      "explanation": "The value 200 is representable as int; on the tested implementation x promotes to int. On other conforming implementations the value of the sum is still 300, but the printf format requires int promotion; assume UCHAR_MAX <= INT_MAX.",
+      "hints": [
+        "Does the addition occur in unsigned char?"
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nunsigned char x=200; printf(\"%d\\n\",x+100);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-356",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Unsigned wrap boundary.",
+      "options": [],
+      "correct_answer": "0",
+      "explanation": "Adding one to UINT_MAX wraps to zero by definition.",
+      "hints": [
+        "Unsigned arithmetic is modulo one more than its maximum value."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#include <limits.h>\nint main(void) {\nunsigned int x=UINT_MAX; printf(\"%u\\n\",x+1u);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-357",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Conversion to Boolean.",
+      "options": [],
+      "correct_answer": "1 0",
+      "explanation": "The nonzero negative operand becomes one; zero becomes zero. Both promote to int for printf.",
+      "hints": [
+        "Boolean conversion tests zero versus nonzero."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\n_Bool a=-9,b=0; printf(\"%d %d\\n\",a,b);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-358",
+      "subject": "c_programming",
+      "topic": "Control flow",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Switch fallthrough with state.",
+      "options": [],
+      "correct_answer": "5",
+      "explanation": "Case two adds two; execution falls into case three and adds three.",
+      "hints": [
+        "Start at the matching label and continue until break."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint x=2,s=0; switch(x){case 1:s+=1;break;case 2:s+=2; /* fall through */ case 3:s+=3;break;default:s=9;} printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-359",
+      "subject": "c_programming",
+      "topic": "Control flow",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Continue in a do loop.",
+      "options": [],
+      "correct_answer": "8",
+      "explanation": "The iterations add 1, 3 and 4; the second iteration skips addition.",
+      "hints": [
+        "A continue in do-while evaluates the loop condition next."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint i=0,s=0; do {++i;if(i==2)continue;s+=i;}while(i<4); printf(\"%d\\n\",s);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-360",
+      "subject": "c_programming",
+      "topic": "Control flow",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Nested-loop break target.",
+      "options": [],
+      "correct_answer": "6",
+      "explanation": "Each of three outer iterations counts j=0 and j=1; break exits only the inner loop.",
+      "hints": [
+        "Which loop owns the break?"
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint n=0;for(int i=0;i<3;++i){for(int j=0;j<4;++j){if(j==2)break;++n;}}printf(\"%d\\n\",n);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-361",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Pointer to row.",
+      "options": [],
+      "correct_answer": "6",
+      "explanation": "p+1 addresses the second row; the next offset selects its third member.",
+      "hints": [
+        "Advance one whole row, then two elements."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint a[2][3]={{1,2,3},{4,5,6}}; int (*p)[3]=a; printf(\"%d\\n\",*(*(p+1)+2));\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-362",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Pointer difference.",
+      "options": [],
+      "correct_answer": "5",
+      "explanation": "Both pointers belong to the same array; the index difference is five.",
+      "hints": [
+        "Pointer subtraction measures elements."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint a[8]={0}; int *p=a+2,*q=a+7;printf(\"%td\\n\",q-p);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-363",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Postincrement on a pointer.",
+      "options": [],
+      "correct_answer": "4 9",
+      "explanation": "The old pointer is dereferenced to obtain four, then p advances to nine.",
+      "hints": [
+        "Postfix increment binds before unary dereference."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint a[]={4,9,12}; int *p=a;int x=*p++;printf(\"%d %d\\n\",x,*p);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-364",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Increment through a pointer.",
+      "options": [],
+      "correct_answer": "5 5",
+      "explanation": "The first array element becomes five and the expression yields five.",
+      "hints": [
+        "The prefix increment operates on the pointed-to value."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint a[]={4,9};int *p=a;int x=++*p;printf(\"%d %d\\n\",x,a[0]);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-365",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Array designators.",
+      "options": [],
+      "correct_answer": "0 7 9",
+      "explanation": "The designators assign indices four and one; the remaining elements are zero.",
+      "hints": [
+        "Unspecified elements of an initialized aggregate are zero-initialized."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint a[6]={[4]=9,[1]=7};printf(\"%d %d %d\\n\",a[0],a[1],a[4]);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-366",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Size of multidimensional row.",
+      "options": [],
+      "correct_answer": "5",
+      "explanation": "The row holds five int objects; dividing its byte size by the element size gives five.",
+      "hints": [
+        "The first operand is an entire row, not a pointer."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint a[3][5];printf(\"%zu\\n\",sizeof a[0]/sizeof a[0][0]);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-367",
+      "subject": "c_programming",
+      "topic": "Strings",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Embedded null.",
+      "options": [],
+      "correct_answer": "2 5",
+      "explanation": "strlen stops at index two, whereas sizeof includes the entire five-byte array.",
+      "hints": [
+        "Find the first terminating null and count all array elements separately."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\nchar s[]={'a','b',0,'c',0};printf(\"%zu %zu\\n\",strlen(s),sizeof s);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-368",
+      "subject": "c_programming",
+      "topic": "Strings",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Overlapping move.",
+      "options": [],
+      "correct_answer": "ababcf",
+      "explanation": "memmove handles overlap; the final f and null are unchanged.",
+      "hints": [
+        "Copy the original first three bytes into indices two through four."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\nchar s[]=\"abcdef\";memmove(s+2,s,3);puts(s);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-369",
+      "subject": "c_programming",
+      "topic": "Strings",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: String search suffix.",
+      "options": [],
+      "correct_answer": "ar",
+      "explanation": "The last a is at index three; puts prints the suffix from that index.",
+      "hints": [
+        "Find the final occurrence of the requested character."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\nchar s[]=\"radar\";char *p=strrchr(s,'a');puts(p);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-370",
+      "subject": "c_programming",
+      "topic": "Strings",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Token boundary with strcspn.",
+      "options": [],
+      "correct_answer": "alpha",
+      "explanation": "The first comma is at index five; replacing it with null terminates the initial token.",
+      "hints": [
+        "strcspn returns the length before any delimiter."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\nchar s[]=\"alpha,beta;gamma\";s[strcspn(s,\",;\")]=0;puts(s);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-371",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Local static state.",
+      "options": [],
+      "correct_answer": "6 8",
+      "explanation": "The first call adds two to four; the second starts with six and adds two.",
+      "hints": [
+        "The same static object survives calls."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint tick(void){static int x=4;return x+=2;}\nint main(void) {\nint a=tick(),b=tick();printf(\"%d %d\\n\",a,b);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-372",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Callback selection.",
+      "options": [],
+      "correct_answer": "5\n11",
+      "explanation": "The first indirect call subtracts and the second adds.",
+      "hints": [
+        "Track the selected function address before each call."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint add(int a,int b){return a+b;} int sub(int a,int b){return a-b;}\nint main(void) {\nint (*op)(int,int)=sub;printf(\"%d\\n\",op(8,3));op=add;printf(\"%d\\n\",op(8,3));\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-373",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Pass a pointer by value.",
+      "options": [],
+      "correct_answer": "1 17",
+      "explanation": "p is redirected to b; the write modifies b, leaving a untouched.",
+      "hints": [
+        "Reassigning the parameter changes its local copy only."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nvoid change(int *p,int *q){p=q;*p=17;}\nint main(void) {\nint a=1,b=2;change(&a,&b);printf(\"%d %d\\n\",a,b);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-374",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Update caller pointer.",
+      "options": [],
+      "correct_answer": "8",
+      "explanation": "The function writes b's address into p in the caller.",
+      "hints": [
+        "A pointer-to-pointer can modify the caller's pointer object."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nvoid choose(int **p,int *q){*p=q;}\nint main(void) {\nint a=2,b=8;int *p=&a;choose(&p,&b);printf(\"%d\\n\",*p);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-375",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Recursive unwind order.",
+      "options": [],
+      "correct_answer": "321123",
+      "explanation": "The descent prints 321; the unwinding prints 123.",
+      "hints": [
+        "Separate actions before and after the recursive call."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nvoid emit(int n){if(n==0)return;printf(\"%d\",n);emit(n-1);printf(\"%d\",n);}\nint main(void) {\nemit(3);puts(\"\");\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-376",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Structure value copy.",
+      "options": [],
+      "correct_answer": "2 10",
+      "explanation": "The two struct objects are independent, so modifying b.x leaves a.x unchanged.",
+      "hints": [
+        "Structure assignment copies the member values."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nstruct Pair{int x,y;};\nint main(void) {\nstruct Pair a={2,8},b=a;b.x=10;printf(\"%d %d\\n\",a.x,b.x);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-377",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Shallow structure copy.",
+      "options": [],
+      "correct_answer": "11 11",
+      "explanation": "Both struct members hold x's address. The write through b.p changes x.",
+      "hints": [
+        "A copied pointer still points at the same object."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nstruct Box{int *p;};\nint main(void) {\nint x=3;struct Box a={&x},b=a;*b.p=11;printf(\"%d %d\\n\",*a.p,x);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-378",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Unsigned bit-field range.",
+      "options": [],
+      "correct_answer": "2",
+      "explanation": "The assignment converts the value to the unsigned three-bit field; 10 modulo 8 is 2.",
+      "hints": [
+        "What is the range of a three-bit unsigned field?"
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nstruct Flags{unsigned int mode:3;};\nint main(void) {\nstruct Flags f={7};unsigned x=10;f.mode=x;printf(\"%u\\n\",(unsigned)f.mode);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-379",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Enumeration progression.",
+      "options": [],
+      "correct_answer": "5 10 11",
+      "explanation": "RUN follows four; FAIL follows the explicitly assigned ten.",
+      "hints": [
+        "An implicit enumerator is one more than its predecessor."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nenum Status{WAIT=4,RUN,DONE=10,FAIL};\nint main(void) {\nprintf(\"%d %d %d\\n\",RUN,DONE,FAIL);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-380",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Macro expansion and precedence.",
+      "options": [],
+      "correct_answer": "11",
+      "explanation": "Expansion is 2+3*2+3, which evaluates to eleven; parenthesizing the macro would avoid this.",
+      "hints": [
+        "Substitute tokens before applying operator precedence."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#define SQUARE(x) x*x\nint main(void) {\nprintf(\"%d\\n\",SQUARE(2+3));\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-381",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Stringizing raw argument.",
+      "options": [],
+      "correct_answer": "NAME",
+      "explanation": "The argument token NAME is stringized literally, not expanded to 42.",
+      "hints": [
+        "A parameter directly used with # is not macro-expanded first."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#define NAME 42\n#define STR(x) #x\nint main(void) {\nputs(STR(NAME));\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-382",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Two-stage stringizing.",
+      "options": [],
+      "correct_answer": "42",
+      "explanation": "EXPAND substitutes 42 into RAW, which stringizes it.",
+      "hints": [
+        "The outer macro expands its parameter before invoking the inner macro."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#define N 42\n#define RAW(x) #x\n#define EXPAND(x) RAW(x)\nint main(void) {\nputs(EXPAND(N));\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-383",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Token concatenation.",
+      "options": [],
+      "correct_answer": "23",
+      "explanation": "CAT(item,7) becomes item7, whose value is 23.",
+      "hints": [
+        "Paste the two argument tokens to form one identifier."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#define CAT(a,b) a##b\nint main(void) {\nint item7=23;printf(\"%d\\n\",CAT(item,7));\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-384",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Defined zero macro.",
+      "options": [],
+      "correct_answer": "defined",
+      "explanation": "ifdef succeeds; if FEATURE evaluates to zero and excludes its body.",
+      "hints": [
+        "Existence and numeric truth are different checks."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#define FEATURE 0\nint main(void) {\n#ifdef FEATURE\nputs(\"defined\");\n#endif\n#if FEATURE\nputs(\"enabled\");\n#endif\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-385",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Truncated formatted output.",
+      "options": [],
+      "correct_answer": "hel 5",
+      "explanation": "Three characters and null fit, but five characters would have been written.",
+      "hints": [
+        "The buffer includes room for its terminator; return length is the untruncated length."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nchar b[4];int n=snprintf(b,sizeof b,\"%s\",\"hello\");printf(\"%s %d\\n\",b,n);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": "/mnt/data/c_expansion_work/C-385.c: In function ‘main’:\n/mnt/data/c_expansion_work/C-385.c:3:38: warning: ‘%s’ directive output truncated writing 5 bytes into a region of size 4 [-Wformat-truncation=]\n    3 | char b[4];int n=snprintf(b,sizeof b,\"%s\",\"hello\");printf(\"%s %d\\n\",b,n);\n      |                                      ^~  ~~~~~~~\n/mnt/data/c_expansion_work/C-385.c:3:17: note: ‘snprintf’ output 6 bytes into a destination of size 4\n    3 | char b[4];int n=snprintf(b,sizeof b,\"%s\",\"hello\");printf(\"%s %d\\n\",b,n);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-386",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Parse with end pointer.",
+      "options": [],
+      "correct_answer": "-12 kg",
+      "explanation": "strtol parses minus twelve and end points to the remaining suffix.",
+      "hints": [
+        "Conversion stops at the first invalid digit."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\nchar *end;long v=strtol(\"-12kg\",&end,10);printf(\"%ld %s\\n\",v,end);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-387",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Limited scanf field width.",
+      "options": [],
+      "correct_answer": "1 abc",
+      "explanation": "One conversion succeeds, reading three characters and adding a null terminator.",
+      "hints": [
+        "Field width limits characters consumed by this conversion."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nchar s[4];int n=sscanf(\"abcdef\",\"%3s\",s);printf(\"%d %s\\n\",n,s);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-388",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Scanset parsing.",
+      "options": [],
+      "correct_answer": "1 abc",
+      "explanation": "Three characters are copied and terminated; the colon stops conversion.",
+      "hints": [
+        "The negated scanset accepts characters until a colon."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nchar s[8];int n=sscanf(\"abc:42\",\"%7[^:]\",s);printf(\"%d %s\\n\",n,s);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-389",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Compound literal lifetime within block.",
+      "options": [],
+      "correct_answer": "12",
+      "explanation": "The array remains alive in its enclosing block and is modifiable.",
+      "hints": [
+        "A block-scope compound literal creates an object with automatic storage duration."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint *p=(int[]){3,5,7};p[1]=12;printf(\"%d\\n\",p[1]);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-390",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "output_prediction",
+      "difficulty": "medium",
+      "estimated_time_seconds": 90,
+      "question": "Predict the exact output: Binary stream round trip. Assume all stream operations succeed.",
+      "options": [],
+      "correct_answer": "0 65 255",
+      "explanation": "The zero byte is ordinary data and all three bytes survive the round trip if the stream operations succeed.",
+      "hints": [
+        "Binary I/O uses explicit lengths, not string termination."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "exact_output_draft",
+      "question_code": "#include <stdio.h>\nint main(void) {\nFILE *f=tmpfile();if(!f)return 1;unsigned char a[]={0,65,255},b[3];if(fwrite(a,1,3,f)!=3||fseek(f,0,SEEK_SET)!=0||fread(b,1,3,f)!=3){fclose(f);return 1;}printf(\"%u %u %u\\n\",(unsigned)b[0],(unsigned)b[1],(unsigned)b[2]);fclose(f);\nreturn 0;\n}\n",
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-391",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Read a double safely.",
+      "options": [],
+      "correct_answer": "Use %lf for double input; printf uses %f for double output because of default promotions.",
+      "explanation": "Use %lf for double input; printf uses %f for double output because of default promotions.",
+      "hints": [
+        "For scanf, distinguish float* from double*."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\n#include <stdio.h>\nint main(void) {\ndouble x; if(scanf(\"%f\",&x)!=1)return 1; printf(\"%.2f\\n\",x);\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\n#include <stdio.h>\nint main(void) {\ndouble x; if(scanf(\"%lf\",&x)!=1)return 1; printf(\"%.2f\\n\",x);\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "2.5\n",
+          "expected": "2.50"
+        },
+        {
+          "input": "-3.25\n",
+          "expected": "-3.25"
+        },
+        {
+          "input": "0\n",
+          "expected": "0.00"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 3,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 3,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-392",
+      "subject": "c_programming",
+      "topic": "Lifetime and allocation",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Allocate enough elements.",
+      "options": [],
+      "correct_answer": "Multiply by sizeof *p. The stated bound makes the requested size safe on the tested implementation.",
+      "explanation": "Multiply by sizeof *p. The stated bound makes the requested size safe on the tested implementation.",
+      "hints": [
+        "malloc expects a byte count, not an element count."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\nint n; if(scanf(\"%d\",&n)!=1||n<1||n>100)return 1; int *p=malloc((size_t)n); if(!p)return 1; for(int i=0;i<n;i++)p[i]=i+1;printf(\"%d\\n\",p[n-1]);free(p);\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\n#include <stdlib.h>\nint main(void) {\nint n; if(scanf(\"%d\",&n)!=1||n<1||n>100)return 1; int *p=malloc((size_t)n*sizeof *p); if(!p)return 1; for(int i=0;i<n;i++)p[i]=i+1;printf(\"%d\\n\",p[n-1]);free(p);\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "1\n",
+          "expected": "1"
+        },
+        {
+          "input": "10\n",
+          "expected": "10"
+        },
+        {
+          "input": "100\n",
+          "expected": "100"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 3,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 3,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-393",
+      "subject": "c_programming",
+      "topic": "Strings",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Preserve a string terminator.",
+      "options": [],
+      "correct_answer": "Copy at most four bytes and append a terminator explicitly.",
+      "explanation": "Copy at most four bytes and append a terminator explicitly.",
+      "hints": [
+        "A full destination may leave no room for the null character."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\n#include <string.h>\nint main(void) {\nchar src[64];if(scanf(\"%63s\",src)!=1)return 1;char dst[5];strncpy(dst,src,sizeof dst);puts(dst);\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\n#include <string.h>\nint main(void) {\nchar src[64];if(scanf(\"%63s\",src)!=1)return 1;char dst[5];size_t n=strlen(src);if(n>sizeof dst-1)n=sizeof dst-1;memcpy(dst,src,n);dst[n]=0;puts(dst);\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "a\n",
+          "expected": "a"
+        },
+        {
+          "input": "abcd\n",
+          "expected": "abcd"
+        },
+        {
+          "input": "abcdef\n",
+          "expected": "abcd"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 3,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 3,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-394",
+      "subject": "c_programming",
+      "topic": "Functions and translation",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Comparator without subtraction overflow.",
+      "options": [],
+      "correct_answer": "Replace cmp with relational comparisons: (x>y)-(x<y). The sorted order check must print one.",
+      "explanation": "Replace cmp with relational comparisons: (x>y)-(x<y). The sorted order check must print one.",
+      "hints": [
+        "The difference of two valid ints need not fit int."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\n#include <stdlib.h>\n#include <limits.h>\nint cmp(const void *a,const void *b){return *(const int*)a-*(const int*)b;}\nint main(void) {\nint a[3]={INT_MAX,0,INT_MIN};qsort(a,3,sizeof a[0],cmp);printf(\"%d\\n\",a[0]==INT_MIN&&a[1]==0&&a[2]==INT_MAX);\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\n#include <stdlib.h>\n#include <limits.h>\nint cmp(const void *a,const void *b){int x=*(const int*)a,y=*(const int*)b;return (x>y)-(x<y);}\nint main(void) {\nint a[3]={INT_MAX,0,INT_MIN};qsort(a,3,sizeof a[0],cmp);printf(\"%d\\n\",a[0]==INT_MIN&&a[1]==0&&a[2]==INT_MAX);\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "",
+          "expected": "1"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-395",
+      "subject": "c_programming",
+      "topic": "Pointers and arrays",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Return a value, not a dead local address.",
+      "options": [],
+      "correct_answer": "Return the int value instead of a pointer to a dead automatic object.",
+      "explanation": "Return the int value instead of a pointer to a dead automatic object.",
+      "hints": [
+        "Check the storage duration of v."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\nint *make(int x){int v=x+1;return &v;}\nint main(void) {\nint x;if(scanf(\"%d\",&x)!=1||x<-1000||x>1000)return 1;printf(\"%d\\n\",*make(x));\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\nint make(int x){return x+1;}\nint main(void) {\nint x;if(scanf(\"%d\",&x)!=1||x<-1000||x>1000)return 1;printf(\"%d\\n\",make(x));\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "0\n",
+          "expected": "1"
+        },
+        {
+          "input": "-5\n",
+          "expected": "-4"
+        },
+        {
+          "input": "1000\n",
+          "expected": "1001"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 3,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 3,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-396",
+      "subject": "c_programming",
+      "topic": "Library and I/O",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Validate numeric suffix.",
+      "options": [],
+      "correct_answer": "Require end to point to the terminating null, besides checking no digits and range errors.",
+      "explanation": "Require end to point to the terminating null, besides checking no digits and range errors.",
+      "hints": [
+        "A successful prefix conversion does not prove the whole token is numeric."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\nint main(void) {\nchar b[64];if(scanf(\"%63s\",b)!=1)return 1;char *end;errno=0;long n=strtol(b,&end,10);if(errno==ERANGE||end==b)puts(\"invalid\");else printf(\"%ld\\n\",n);\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\nint main(void) {\nchar b[64];if(scanf(\"%63s\",b)!=1)return 1;char *end;errno=0;long n=strtol(b,&end,10);if(errno==ERANGE||end==b||*end!=0)puts(\"invalid\");else printf(\"%ld\\n\",n);\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "12kg\n",
+          "expected": "invalid"
+        },
+        {
+          "input": "abc\n",
+          "expected": "invalid"
+        },
+        {
+          "input": "-24\n",
+          "expected": "-24"
+        },
+        {
+          "input": "0\n",
+          "expected": "0"
+        },
+        {
+          "input": "999999999999999999999999999999\n",
+          "expected": "invalid"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 5,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 5,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-397",
+      "subject": "c_programming",
+      "topic": "Control flow",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Reverse traversal with unsigned index.",
+      "options": [],
+      "correct_answer": "Start with the element count and access i-1 only while i is positive.",
+      "explanation": "Start with the element count and access i-1 only while i is positive.",
+      "hints": [
+        "An unsigned index cannot become negative."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\nint main(void) {\nint a[]={2,5,9};size_t n=sizeof a/sizeof a[0];for(size_t i=n-1;i>=0;--i)printf(\"%d \",a[i]);puts(\"\");\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\nint main(void) {\nint a[]={2,5,9};size_t n=sizeof a/sizeof a[0];for(size_t i=n;i>0;--i)printf(\"%d%s\",a[i-1],i==1?\"\\n\":\" \");\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "",
+          "expected": "9 5 2"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-398",
+      "subject": "c_programming",
+      "topic": "Preprocessor and diagnostics",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Replace a repeated-evaluation macro.",
+      "options": [],
+      "correct_answer": "Use a static inline function so the argument is evaluated once. Here r is six and i becomes four.",
+      "explanation": "Use a static inline function so the argument is evaluated once. Here r is six and i becomes four.",
+      "hints": [
+        "Count the number of times the macro substitutes its argument."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\n#define DOUBLE(x) ((x)+(x))\nint main(void) {\nint i=3;int r=DOUBLE(i++);printf(\"%d %d\\n\",r,i);\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\nstatic inline int twice(int x){return x+x;}\nint main(void) {\nint i=3;int r=twice(i++);printf(\"%d %d\\n\",r,i);\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "",
+          "expected": "6 4"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-399",
+      "subject": "c_programming",
+      "topic": "Types and conversions",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Widen before multiplication. Assume 32-bit int.",
+      "options": [],
+      "correct_answer": "Convert one operand before multiplying. Assume int can represent 50000, but its maximum is 2147483647; the original product overflows.",
+      "explanation": "Convert one operand before multiplying. Assume int can represent 50000, but its maximum is 2147483647; the original product overflows.",
+      "hints": [
+        "A cast after multiplication cannot protect the earlier int operation."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\n#include <limits.h>\nint main(void) {\nint a=50000,b=50000;long long area=(long long)(a*b);printf(\"%lld\\n\",area);\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\n#include <limits.h>\nint main(void) {\nint a=50000,b=50000;long long area=(long long)a*b;printf(\"%lld\\n\",area);\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "",
+          "expected": "2500000000"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "C-400",
+      "subject": "c_programming",
+      "topic": "Structures and layout",
+      "question_type": "code_repair",
+      "difficulty": "medium",
+      "estimated_time_seconds": 120,
+      "question": "Identify the defect and repair the C17 program: Avoid copying an owning pointer.",
+      "options": [],
+      "correct_answer": "Allocate independent storage for b, copy the value, and release each allocation exactly once.",
+      "explanation": "Allocate independent storage for b, copy the value, and release each allocation exactly once.",
+      "hints": [
+        "Two owners must not free the same allocation."
+      ],
+      "provenance": {
+        "type": "generated",
+        "batch": "C-301–C-400"
+      },
+      "trust_state": "UNVERIFIED",
+      "serving_state": "UNPUBLISHED",
+      "grading_status": "manual_review_only",
+      "question_code": "#include <stdio.h>\n#include <stdlib.h>\nstruct Box{int *p;};\nint main(void) {\nstruct Box a={malloc(sizeof *a.p)};if(!a.p)return 1;*a.p=7;struct Box b=a;*b.p=9;printf(\"%d %d\\n\",*a.p,*b.p);free(a.p);free(b.p);\nreturn 0;\n}\n",
+      "reference_solution": "#include <stdio.h>\n#include <stdlib.h>\nstruct Box{int *p;};\nint main(void) {\nstruct Box a={malloc(sizeof *a.p)};if(!a.p)return 1;*a.p=7;struct Box b={malloc(sizeof *b.p)};if(!b.p){free(a.p);return 1;}*b.p=*a.p;*b.p=9;printf(\"%d %d\\n\",*a.p,*b.p);free(a.p);free(b.p);\nreturn 0;\n}\n",
+      "visible_test_cases": [
+        {
+          "input": "",
+          "expected": "7 9"
+        }
+      ],
+      "local_validation": {
+        "status": "EXECUTION_TESTED",
+        "checks": [
+          {
+            "compiler": "gcc",
+            "cases_passed": 1,
+            "warnings": ""
+          },
+          {
+            "compiler": "clang",
+            "cases_passed": 1,
+            "warnings": ""
+          }
+        ]
+      }
+    }
+  ]
+}
