@@ -41,6 +41,7 @@ from app.services.question_store import find as released_questions
 from app.services.released_assessment import catalog as assessment_catalog
 from app.models.learning import Skill, LearningSession
 from app.services.formative_progress import project_history, STATE as FORMATIVE_LESSON_STATE
+from app.services.daily_reservations import project_reservations, STATE as RESERVATION_STATE
 from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
 
@@ -127,6 +128,7 @@ class DailyTask:
     content_version: str = ""
     domain: str = ""
     status: str = "planned"
+    mission_id: Optional[str] = None
 
 
 @dataclass
@@ -205,7 +207,7 @@ class DailyPlanner:
                 targets.append(Target(company, role, deadline, skill_weights))
 
         history = project_history(snapshot.get("history", ()), snapshot["records"], day=target_date)
-        existing = history["existing"]
+        existing, active, cancelled = project_reservations(snapshot.get("reservations", ()), snapshot["records"], history, target_date)
 
         # ── Budget ─────────────────────────────────────────────────────
         weekly = preferences.get("weekday_minutes")
@@ -223,7 +225,7 @@ class DailyPlanner:
 
         # ── Catalog records: real versioned content ────────────────────
         forecast_excluded = snapshot.get("forecast_excluded", frozenset())
-        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded]
+        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded and r.action_id not in cancelled]
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -249,9 +251,10 @@ class DailyPlanner:
         tasks: List[DailyTask] = [DailyTask(
             id=m.action_id, type=m.kind, title=((get_lesson_dict(m.content_id) or {}).get("title", m.content_id)
                 if m.kind == "lesson" else snapshot["question_titles"].get(m.content_id, "Guided practice")),
-            description=m.content_id, reason="Completed formative activity; estimated minutes only",
+            description=m.content_id, reason="Resume saved lesson reservation" if m.status=="in_progress" else "Completed formative activity; estimated minutes only",
             estimated_minutes=m.accounted_minutes, skill_id=m.skill_id, domain=m.domain,
-            content_id=m.content_id, content_version=by_id[m.action_id].version, status="completed")
+            content_id=m.content_id, content_version=by_id[m.action_id].version, status=m.status,
+            mission_id=str(active[m.action_id].id) if m.action_id in active else None)
             for m in existing]
         for mission in schedule.missions:
             tasks.append(DailyTask(
@@ -331,10 +334,11 @@ class DailyPlanner:
                 LearningSession.user_id == UUID(user_id), LearningSession.completed.is_(True),
                 LearningSession.state.in_([FORMATIVE_LESSON_STATE, "formative_practice"])
             ))).scalars().all()
+            reservations = (await session.execute(select(LearningSession).where(LearningSession.user_id == UUID(user_id), LearningSession.state == RESERVATION_STATE, LearningSession.completed.is_(False), LearningSession.simulation_states["date"].astext == datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()).order_by(LearningSession.created_at, LearningSession.id))).scalars().all()
             questions = await released_questions(session=session)
             checks = await assessment_catalog(session, UUID(user_id))
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
-        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows}
+        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "reservations": reservations}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
@@ -542,7 +546,9 @@ async def get_daily_plan(
 
 def serialize_daily_plan(plan: DailyPlan) -> dict:
     """One response contract for Today and Week, with honest empty states."""
-    if plan.study_budget_minutes == 0:
+    if plan.next_action is not None and plan.next_action.status == "in_progress":
+        status = "ready"
+    elif plan.study_budget_minutes == 0:
         status = "rest_day"
     elif plan.next_action is not None:
         status = "ready"
@@ -560,7 +566,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
         "accounted_minutes": plan.accounted_minutes,
-        "accounting_mode": "completed_formative_estimates",
+        "accounting_mode": "reserved_estimates" if any(t.status=="in_progress" for t in plan.tasks) else "completed_formative_estimates",
         "scheduled_minutes": plan.total_estimated_minutes,
         "unallocated_minutes": max(0, plan.study_budget_minutes - plan.accounted_minutes - plan.total_estimated_minutes),
         "over_budget_minutes": max(0, plan.accounted_minutes - plan.study_budget_minutes),
@@ -577,6 +583,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
                 "to": t.to,
                 "estimated_minutes": t.estimated_minutes,
                 "status": t.status,
+                "mission_id": t.mission_id,
                 "reason": t.reason.split("; ") if t.reason else [],
             }
             for t in plan.tasks
@@ -601,5 +608,5 @@ async def get_weekly_plan(user_id: str, start: date) -> list[dict]:
             view["status"] = "awaiting_progress"
         days.append(view)
         # Forecast reservations are NOT completions and cannot unlock prerequisites.
-        forecast_excluded.update(t.id for t in plan.tasks if t.status == "planned")
+        forecast_excluded.update(t.id for t in plan.tasks if t.status in {"planned","in_progress"})
     return days

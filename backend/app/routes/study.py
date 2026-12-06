@@ -289,3 +289,48 @@ async def start_due_review(card_id: UUID, user=Depends(get_current_user)):
         result = await start(session, uid, name, review_card_id=card_id)
         await session.commit()
         return result
+
+
+class ReservationStart(BaseModel):
+    action_id: str = Field(min_length=1,max_length=300)
+    version: str = Field(min_length=1,max_length=100)
+    budget_minutes: StrictInt = Field(ge=0,le=720)
+
+class ReservationBookmark(BaseModel):
+    revision: StrictInt = Field(ge=0)
+    step_index: StrictInt = Field(ge=0)
+    phase: str = Field(pattern=r"^(learn|assessment)$")
+
+@router.post("/missions/start")
+async def start_reservation(req: ReservationStart,user=Depends(get_current_user)):
+    from app.services import daily_reservations as reservations
+    async with get_session_factory()() as session:
+        result=await reservations.start(session,UUID(str(user["id"])),req.action_id,req.version,req.budget_minutes)
+        await session.commit()
+        return result
+
+@router.get("/missions/{mission_id}")
+async def get_reservation(mission_id: UUID,user=Depends(get_current_user)):
+    from app.services import daily_reservations as reservations
+    async with get_session_factory()() as session:
+        row=await reservations.owned(session,UUID(str(user["id"])),mission_id)
+        if (row.simulation_states or {}).get("date")!=reservations.today().isoformat() or (row.simulation_states or {}).get("status")!="in_progress":
+            raise HTTPException(409,"Mission is no longer active today")
+        reservations.steps(row)
+        return reservations.view(row)
+
+@router.put("/missions/{mission_id}/bookmark")
+async def bookmark_reservation(mission_id: UUID,req: ReservationBookmark,user=Depends(get_current_user)):
+    from app.services import daily_reservations as reservations
+    async with get_session_factory()() as session:
+        result=await reservations.bookmark(session,UUID(str(user["id"])),mission_id,req.revision,req.step_index,req.phase)
+        await session.commit()
+        return result
+
+@router.post("/missions/{mission_id}/cancel")
+async def cancel_reservation(mission_id: UUID,user=Depends(get_current_user)):
+    from app.services import daily_reservations as reservations
+    async with get_session_factory()() as session:
+        result=await reservations.cancel(session,UUID(str(user["id"])),mission_id)
+        await session.commit()
+        return result
