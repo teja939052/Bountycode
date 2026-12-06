@@ -34,9 +34,9 @@ from app.services.adaptive_action_planner import score_action
 from app.data.company_blueprints import get_blueprint
 from app.content.curriculum.registry import LESSON_REGISTRY, LESSON_SLUGS, get_lesson_dict
 from app.content.curriculum_quarantine import is_servable
-from app.content.lesson_access import lesson_available
+from app.content.lesson_access import lesson_available, lesson_skill_id
 from app.content.lesson_player_adapter import adapt_for_lesson_player
-from app.services.skill_taxonomy import is_canonical, all_canonical_ids
+from app.services.skill_taxonomy import is_canonical, all_canonical_ids, graph_skill_id
 from app.services.question_store import find as released_questions
 from app.services.released_assessment import catalog as assessment_catalog
 from app.models.learning import Skill
@@ -391,16 +391,31 @@ class DailyPlanner:
             publication = str(lesson.get("serving_status", lesson.get("publication_status", ""))).upper()
             if trust != "TRUSTED" or publication != "PUBLISHED":
                 continue
-            skill_id = next((key for key in (lesson.get("skill_id"), lesson.get("canonical_skill"),
-                            lesson.get("srs_concept_tag")) if isinstance(key, str) and is_canonical(key)), None)
+            skill_id = lesson_skill_id(lesson)
             if not skill_id:
                 continue
             version = lesson.get("content_version", lesson.get("version"))
             if not version:
                 continue
             prereqs = set(SKILL_PREREQUISITES.get(skill_id, {}).get("prerequisites", []))
-            prereqs.update(lesson.get("prerequisites") or [])
-            if any(not isinstance(p, str) or not is_canonical(p) for p in prereqs):
+            authored = lesson.get("prerequisites") or []
+            if not isinstance(authored, (list, tuple)):
+                continue
+            resolved = []
+            for ref in authored:
+                if not isinstance(ref, str):
+                    resolved.append(None)
+                    continue
+                sid = graph_skill_id(ref)
+                if sid is None:
+                    previous = get_lesson_dict(ref)
+                    if previous and lesson_available(previous, ref):
+                        sid = lesson_skill_id(previous)
+                resolved.append(sid)
+            if None in resolved:
+                continue
+            prereqs.update(resolved)
+            if skill_id in prereqs or any(not is_canonical(p) for p in prereqs):
                 continue
             minutes = lesson.get("estimated_minutes", lesson.get("est_minutes", 15))
             if type(minutes) is not int or not 1 <= minutes <= 720:
