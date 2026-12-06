@@ -1761,96 +1761,52 @@ async def get_user_prerequisite_learning_step(
     user_id: str,
     target_skill_id: str,
 ) -> Dict[str, Any]:
-    """Build the next teach/diagnose/reassess step from persisted quiz evidence.
+    """Read canonical persisted levels and offer a released learning handoff.
 
-    Only distinct, persisted question-bank events count as independent
-    attempts. Lesson completion, XP and broad subject scores cannot certify
-    prerequisite mastery.
+    The legacy score-based graph builder is kept for compatibility, but
+    learner-facing readiness uses the same level-3 gate as the daily scheduler.
+    Never return a private authored payload or require an upfront diagnostic.
     """
-    from app.database import get_session
-    from app.repositories.learning import LearningAttemptRepository
-    from uuid import UUID
+    from app.services.skill_assessment import get_user_skills
+    from app.content.curriculum.registry import LESSON_SLUGS, get_lesson_dict
+    from app.content.lesson_access import lesson_available, lesson_skill_id
 
-    async with get_session() as session:
-        repo = LearningAttemptRepository(session)
-        evidence_rows = await repo.get_practice_evidence_by_user(
-            UUID(user_id), limit=5000
-        )
-    evidence = aggregate_prerequisite_evidence(evidence_rows)
+    target = graph_skill_id(target_skill_id)
+    if target not in SKILL_PREREQUISITES:
+        return {"plan": {"target_skill_id": target_skill_id, "status": "unknown_skill",
+                         "prerequisites": [], "next_action": "map_curriculum_skill"}, "next_step": None}
+    errors = validate_prerequisite_graph()
+    if errors:
+        return {"plan": {"target_skill_id": target, "status": "invalid_graph",
+                         "graph_errors": errors, "prerequisites": []}, "next_step": None}
 
-    plan = build_prerequisite_plan(target_skill_id, evidence)
-    if plan.get("status") in {"unknown_skill", "invalid_graph"}:
-        return {"plan": plan, "next_step": None}
-
-    blocker = next(
-        (item for item in plan.get("prerequisites", []) if item["status"] != "ready"),
-        None,
-    )
-    if blocker is None:
-        return {
-            "plan": plan,
-            "next_step": {
-                "kind": "teach_target",
-                "skill_id": target_skill_id,
-                "title": plan["target_title"],
-                "content_status": "find_curriculum_lesson",
-            },
-        }
-
-    step_kind = (
-        "teach_and_reassess"
-        if blocker["status"] == "needs_review"
-        else "diagnostic_assessment"
-    )
-    lesson = None
-    lesson_id = None
-    try:
-        from app.data.worlds_data import WORLD_REGISTRY
-        from app.services.curriculum_quality import score_lesson_content
-        from app.services.skill_taxonomy import canonical_skill_id
-        from app.services.study_engine import _get_lesson_content
-
-        for world in WORLD_REGISTRY.values():
-            for town in world.towns:
-                for level in town.levels:
-                    canonical = str(getattr(level, "canonical_skill", "") or "")
-                    if canonical_skill_id(canonical) != blocker["skill_id"]:
-                        continue
-                    candidate = _get_lesson_content(level.id)
-                    if not candidate:
-                        continue
-                    quality = score_lesson_content(candidate)
-                    if quality["status"] == "ready":
-                        lesson = candidate
-                        lesson_id = level.id
-                        break
-                if lesson:
-                    break
-            if lesson:
-                break
-    except Exception:
-        lesson = None
-
-    next_step: Dict[str, Any] = {
-        "kind": step_kind,
-        "skill_id": blocker["skill_id"],
-        "title": blocker["title"],
-        "reason": (
-            "Your persisted results show this prerequisite needs reinforcement."
-            if blocker["status"] == "needs_review"
-            else "We need to check this prerequisite before moving ahead."
-        ),
-        "required_evidence": {
-            "minimum_distinct_questions": MIN_INDEPENDENT_ATTEMPTS,
-            "mastery_score": MASTERY_THRESHOLD,
-        },
-        "content_status": "ready" if lesson else "lesson_authoring_required",
-    }
-    if lesson:
-        next_step["lesson_id"] = lesson_id
-        next_step["lesson"] = lesson
-
-    return {"plan": plan, "next_step": next_step}
+    states = {s["name"]: s for s in await get_user_skills(user_id) if is_canonical(s.get("name"))}
+    items = []
+    for sid in _ordered_prerequisites(target):
+        row = states.get(sid, {})
+        value = row.get("mastery_level")
+        level = int(value[-1]) if isinstance(value, str) and value in {f"level_{i}" for i in range(6)} else value if type(value) is int and 0 <= value <= 5 else 0
+        count = int(row.get("distinct_questions", 0))
+        status = "ready" if level >= 3 and count >= 6 else "not_assessed" if not count else "needs_review"
+        items.append({"skill_id": sid, "title": SKILL_PREREQUISITES[sid]["title"],
+                      "status": status, "mastery_level": level if count else None,
+                      "attempts": count})
+    blockers = [item for item in items if item["status"] != "ready"]
+    next_skill = blockers[0]["skill_id"] if blockers else target
+    next_action = "teach_prerequisite" if blockers else "teach_target"
+    plan = {"target_skill_id": target, "target_title": SKILL_PREREQUISITES[target]["title"],
+            "status": "prerequisite_gap" if blockers else "ready",
+            "prerequisites": items, "blockers": [item["skill_id"] for item in blockers],
+            "minimum_mastery_level": 3, "minimum_independent_attempts": 6,
+            "next_action": next_action}
+    step = {"kind": next_action, "skill_id": next_skill,
+            "title": SKILL_PREREQUISITES[next_skill]["title"], "content_status": "no_released_lesson"}
+    for slug in dict.fromkeys(LESSON_SLUGS):
+        raw = get_lesson_dict(slug)
+        if lesson_skill_id(raw) == next_skill and lesson_available(raw, slug):
+            step.update(content_status="ready", lesson_id=slug)
+            break
+    return {"plan": plan, "next_step": step}
 
 
 async def SKILL_PREREQUISITES_stub(user_id: str) -> dict:
