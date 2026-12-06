@@ -12,6 +12,7 @@ DRAFT_FILES = (
     INTAKE / "kinetic_cross_subject_v1.json",
     INTAKE / "kinetic_beginner_v2.json",
     INTAKE / "kinetic_ct_v2.json",
+    INTAKE / "kinetic_pseudocode_v2.json",
 )
 
 def load_kinetic_intake():
