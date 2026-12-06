@@ -1,0 +1,1434 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.scan.11.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.11.v3",
+    "planning_id": "expand.pattern.scan.11",
+    "title": "Matrix row aggregation",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A rectangular matrix stored in row-major order maps row r and column c to r*cols+c. Aggregate each row independently by resetting its accumulator at the row boundary.",
+    "concept_explanation": {
+      "title": "Matrix row aggregation",
+      "text": "A rectangular matrix stored in row-major order maps row r and column c to r*cols+c. Aggregate each row independently by resetting its accumulator at the row boundary."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Matrix row aggregation",
+      "Return row and column sums in one traversal; reject malformed dimensions."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4,5,6]\nn=len(a)\nprint(*(sum(a[r*3+c] for c in range(3)) for r in range(n//3)))\n",
+      "expected_stdout": "6 15\n",
+      "explanation": "A rectangular matrix stored in row-major order maps row r and column c to r*cols+c. Aggregate each row independently by resetting its accumulator at the row boundary.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Two rows",
+          "code": "a=[1,2,3,4,5,6]\nn=len(a)\nprint(*(sum(a[r*3+c] for c in range(3)) for r in range(n//3)))\n",
+          "illustrative_output": "6 15\n",
+          "reasoning": "Rows have sums 6 and 15."
+        },
+        {
+          "label": "Signed rows",
+          "code": "a=[4,-4,2,-3]\nn=len(a)\nprint(*(sum(a[r*2+c] for c in range(2)) for r in range(n//2)))\n",
+          "illustrative_output": "0 -1\n",
+          "reasoning": "Reset between rows."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "library": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "complexity": "O(rows*cols) time, O(rows) output.",
+          "pitfall": "Check dimensions, capacity, and shift width; use unsigned when interpreting raw bits.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Two rows",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,2,3,4,5,6};int n=6;\nlong long out[32]={0};int rows=n/3;for(int r=0;r<rows;r++)for(int c=0;c<3;c++)out[r]+=a[r*3+c];for(int z=0;z<rows;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "6 15\n",
+              "reasoning": "Rows have sums 6 and 15."
+            },
+            {
+              "label": "Signed rows",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,-4,2,-3};int n=4;\nlong long out[32]={0};int rows=n/2;for(int r=0;r<rows;r++)for(int c=0;c<2;c++)out[r]+=a[r*2+c];for(int z=0;z<rows;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "0 -1\n",
+              "reasoning": "Reset between rows."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "library": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "complexity": "O(rows*cols) time, O(rows) output.",
+          "pitfall": "Avoid overflow in index products and shifts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Two rows",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4,5,6};int n=(int)a.size();\nlong long out[32]={0};int rows=n/3;for(int r=0;r<rows;r++)for(int c=0;c<3;c++)out[r]+=a[r*3+c];for(int z=0;z<rows;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "6 15\n",
+              "reasoning": "Rows have sums 6 and 15."
+            },
+            {
+              "label": "Signed rows",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,-4,2,-3};int n=(int)a.size();\nlong long out[32]={0};int rows=n/2;for(int r=0;r<rows;r++)for(int c=0;c<2;c++)out[r]+=a[r*2+c];for(int z=0;z<rows;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "0 -1\n",
+              "reasoning": "Reset between rows."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "library": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "complexity": "O(rows*cols) time, O(rows) output.",
+          "pitfall": "Negative integers have unbounded sign extension in bitwise operations; define a fixed-width contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Two rows",
+              "code": "a=[1,2,3,4,5,6]\nn=len(a)\nprint(*(sum(a[r*3+c] for c in range(3)) for r in range(n//3)))\n",
+              "illustrative_output": "6 15\n",
+              "reasoning": "Rows have sums 6 and 15."
+            },
+            {
+              "label": "Signed rows",
+              "code": "a=[4,-4,2,-3]\nn=len(a)\nprint(*(sum(a[r*2+c] for c in range(2)) for r in range(n//2)))\n",
+              "illustrative_output": "0 -1\n",
+              "reasoning": "Reset between rows."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "library": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "complexity": "O(rows*cols) time, O(rows) output.",
+          "pitfall": "Java shift distance is masked; validate requested position before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Two rows",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4,5,6};int n=a.length;\nlong[] out=new long[32];int rows=n/3;for(int r=0;r<rows;r++)for(int c=0;c<3;c++)out[r]+=a[r*3+c];for(int z=0;z<rows;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "6 15\n",
+              "reasoning": "Rows have sums 6 and 15."
+            },
+            {
+              "label": "Signed rows",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,-4,2,-3};int n=a.length;\nlong[] out=new long[32];int rows=n/2;for(int r=0;r<rows;r++)for(int c=0;c<2;c++)out[r]+=a[r*2+c];for(int z=0;z<rows;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "0 -1\n",
+              "reasoning": "Reset between rows."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.11.v3.practice",
+        "question": "Predict the exact output of \"Signed rows\".",
+        "options": [
+          "6 15",
+          "No output",
+          "An error occurs",
+          "0 -1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Each complete preceding row has cols cells.",
+          "Reset aggregation at each row."
+        ],
+        "explanation": "Reset between rows."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.11.v3.check",
+        "question": "Which index identifies cell (r,c)?",
+        "options": [
+          "r*cols+c",
+          "c*cols+r",
+          "r+c",
+          "r*rows+c"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Each complete preceding row has cols cells.",
+          "Reset aggregation at each row."
+        ],
+        "explanation": "A rectangular matrix stored in row-major order maps row r and column c to r*cols+c. Aggregate each row independently by resetting its accumulator at the row boundary."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return row and column sums in one traversal; reject malformed dimensions."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.12.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.12.v3",
+    "planning_id": "expand.pattern.scan.12",
+    "title": "Rectangular matrix transpose",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Transpose maps each input cell (r,c) to output (c,r), exchanging row and column counts. For a rectangular row-major matrix, output flat index is c*rows+r; this is not the same as reversing rows.",
+    "concept_explanation": {
+      "title": "Rectangular matrix transpose",
+      "text": "Transpose maps each input cell (r,c) to output (c,r), exchanging row and column counts. For a rectangular row-major matrix, output flat index is c*rows+r; this is not the same as reversing rows."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Rectangular matrix transpose",
+      "Transpose twice and verify original values and dimensions."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4,5,6]\nn=len(a)\nrows=n//3;out=[0]*n\nfor r in range(rows):\n    for c in range(3):out[c*rows+r]=a[r*3+c]\nprint(*out)\n",
+      "expected_stdout": "1 4 2 5 3 6\n",
+      "explanation": "Transpose maps each input cell (r,c) to output (c,r), exchanging row and column counts. For a rectangular row-major matrix, output flat index is c*rows+r; this is not the same as reversing rows.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "2 by 3",
+          "code": "a=[1,2,3,4,5,6]\nn=len(a)\nrows=n//3;out=[0]*n\nfor r in range(rows):\n    for c in range(3):out[c*rows+r]=a[r*3+c]\nprint(*out)\n",
+          "illustrative_output": "1 4 2 5 3 6\n",
+          "reasoning": "Output has three rows of two."
+        },
+        {
+          "label": "1 by 4",
+          "code": "a=[7,2,9,1]\nn=len(a)\nrows=n//4;out=[0]*n\nfor r in range(rows):\n    for c in range(4):out[c*rows+r]=a[r*4+c]\nprint(*out)\n",
+          "illustrative_output": "7 2 9 1\n",
+          "reasoning": "Output has four rows of one."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "library": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "complexity": "O(RC) time and O(RC) output.",
+          "pitfall": "Check dimensions, capacity, and shift width; use unsigned when interpreting raw bits.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "2 by 3",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,2,3,4,5,6};int n=6;\nint out[32]={0};int rows=n/3;for(int r=0;r<rows;r++)for(int c=0;c<3;c++)out[c*rows+r]=a[r*3+c];for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 4 2 5 3 6\n",
+              "reasoning": "Output has three rows of two."
+            },
+            {
+              "label": "1 by 4",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={7,2,9,1};int n=4;\nint out[32]={0};int rows=n/4;for(int r=0;r<rows;r++)for(int c=0;c<4;c++)out[c*rows+r]=a[r*4+c];for(int z=0;z<n;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "7 2 9 1\n",
+              "reasoning": "Output has four rows of one."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "library": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "complexity": "O(RC) time and O(RC) output.",
+          "pitfall": "Avoid overflow in index products and shifts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "2 by 3",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4,5,6};int n=(int)a.size();\nint out[32]={0};int rows=n/3;for(int r=0;r<rows;r++)for(int c=0;c<3;c++)out[c*rows+r]=a[r*3+c];for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 4 2 5 3 6\n",
+              "reasoning": "Output has three rows of two."
+            },
+            {
+              "label": "1 by 4",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={7,2,9,1};int n=(int)a.size();\nint out[32]={0};int rows=n/4;for(int r=0;r<rows;r++)for(int c=0;c<4;c++)out[c*rows+r]=a[r*4+c];for(int z=0;z<n;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "7 2 9 1\n",
+              "reasoning": "Output has four rows of one."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "library": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "complexity": "O(RC) time and O(RC) output.",
+          "pitfall": "Negative integers have unbounded sign extension in bitwise operations; define a fixed-width contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "2 by 3",
+              "code": "a=[1,2,3,4,5,6]\nn=len(a)\nrows=n//3;out=[0]*n\nfor r in range(rows):\n    for c in range(3):out[c*rows+r]=a[r*3+c]\nprint(*out)\n",
+              "illustrative_output": "1 4 2 5 3 6\n",
+              "reasoning": "Output has three rows of two."
+            },
+            {
+              "label": "1 by 4",
+              "code": "a=[7,2,9,1]\nn=len(a)\nrows=n//4;out=[0]*n\nfor r in range(rows):\n    for c in range(4):out[c*rows+r]=a[r*4+c]\nprint(*out)\n",
+              "illustrative_output": "7 2 9 1\n",
+              "reasoning": "Output has four rows of one."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "library": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "complexity": "O(RC) time and O(RC) output.",
+          "pitfall": "Java shift distance is masked; validate requested position before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "2 by 3",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4,5,6};int n=a.length;\nint[] out=new int[32];int rows=n/3;for(int r=0;r<rows;r++)for(int c=0;c<3;c++)out[c*rows+r]=a[r*3+c];for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 4 2 5 3 6\n",
+              "reasoning": "Output has three rows of two."
+            },
+            {
+              "label": "1 by 4",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={7,2,9,1};int n=a.length;\nint[] out=new int[32];int rows=n/4;for(int r=0;r<rows;r++)for(int c=0;c<4;c++)out[c*rows+r]=a[r*4+c];for(int z=0;z<n;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "7 2 9 1\n",
+              "reasoning": "Output has four rows of one."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.12.v3.practice",
+        "question": "Predict the exact output of \"1 by 4\".",
+        "options": [
+          "7 2 9 1",
+          "1 4 2 5 3 6",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Rows become columns.",
+          "Use the new row stride."
+        ],
+        "explanation": "Output has four rows of one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.12.v3.check",
+        "question": "After transposing R×C, what are the output dimensions?",
+        "options": [
+          "R×C always",
+          "C×R",
+          "R×R",
+          "C×C"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Rows become columns.",
+          "Use the new row stride."
+        ],
+        "explanation": "Transpose maps each input cell (r,c) to output (c,r), exchanging row and column counts. For a rectangular row-major matrix, output flat index is c*rows+r; this is not the same as reversing rows."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Transpose twice and verify original values and dimensions."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.13.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.13.v3",
+    "planning_id": "expand.pattern.scan.13",
+    "title": "Spiral boundary traversal",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Spiral traversal maintains inclusive top,bottom,left,right boundaries. Emit top row, right column, bottom row if still present, and left column if still present, shrinking after each pass. Recheck boundaries to prevent duplicate visits in thin residual strips.",
+    "concept_explanation": {
+      "title": "Spiral boundary traversal",
+      "text": "Spiral traversal maintains inclusive top,bottom,left,right boundaries. Emit top row, right column, bottom row if still present, and left column if still present, shrinking after each pass. Recheck boundaries to prevent duplicate visits in thin residual strips."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Spiral boundary traversal",
+      "Trace 3×3 and 1×5 matrices; compare multiset and output length."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4,5,6]\nn=len(a)\nt,b,l,r=0,n//3-1,0,3-1;out=[]\nwhile t<=b and l<=r:\n    for c in range(l,r+1):out.append(a[t*3+c])\n    t+=1\n    for i in range(t,b+1):out.append(a[i*3+r])\n    r-=1\n    if t<=b:\n        for c in range(r,l-1,-1):out.append(a[b*3+c])\n        b-=1\n    if l<=r:\n        for i in range(b,t-1,-1):out.append(a[i*3+l])\n        l+=1\nprint(*out)\n",
+      "expected_stdout": "1 2 3 6 5 4\n",
+      "explanation": "Spiral traversal maintains inclusive top,bottom,left,right boundaries. Emit top row, right column, bottom row if still present, and left column if still present, shrinking after each pass. Recheck boundaries to prevent duplicate visits in thin residual strips.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "2 by 3",
+          "code": "a=[1,2,3,4,5,6]\nn=len(a)\nt,b,l,r=0,n//3-1,0,3-1;out=[]\nwhile t<=b and l<=r:\n    for c in range(l,r+1):out.append(a[t*3+c])\n    t+=1\n    for i in range(t,b+1):out.append(a[i*3+r])\n    r-=1\n    if t<=b:\n        for c in range(r,l-1,-1):out.append(a[b*3+c])\n        b-=1\n    if l<=r:\n        for i in range(b,t-1,-1):out.append(a[i*3+l])\n        l+=1\nprint(*out)\n",
+          "illustrative_output": "1 2 3 6 5 4\n",
+          "reasoning": "Visit outer ring clockwise."
+        },
+        {
+          "label": "Single column",
+          "code": "a=[1,2,3]\nn=len(a)\nt,b,l,r=0,n//1-1,0,1-1;out=[]\nwhile t<=b and l<=r:\n    for c in range(l,r+1):out.append(a[t*1+c])\n    t+=1\n    for i in range(t,b+1):out.append(a[i*1+r])\n    r-=1\n    if t<=b:\n        for c in range(r,l-1,-1):out.append(a[b*1+c])\n        b-=1\n    if l<=r:\n        for i in range(b,t-1,-1):out.append(a[i*1+l])\n        l+=1\nprint(*out)\n",
+          "illustrative_output": "1 2 3\n",
+          "reasoning": "Boundary guards avoid repeated middle cells."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "library": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "complexity": "O(RC) time, O(1) boundary state excluding output.",
+          "pitfall": "Check dimensions, capacity, and shift width; use unsigned when interpreting raw bits.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "2 by 3",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,2,3,4,5,6};int n=6;\nint out[32]={0};int t=0,b=n/3-1,l=0,r=3-1,k=0;while(t<=b&&l<=r){for(int c=l;c<=r;c++)out[k++]=a[t*3+c];t++;for(int i=t;i<=b;i++)out[k++]=a[i*3+r];r--;if(t<=b){for(int c=r;c>=l;c--)out[k++]=a[b*3+c];b--;}if(l<=r){for(int i=b;i>=t;i--)out[k++]=a[i*3+l];l++;}}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3 6 5 4\n",
+              "reasoning": "Visit outer ring clockwise."
+            },
+            {
+              "label": "Single column",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,3};int n=3;\nint out[32]={0};int t=0,b=n/1-1,l=0,r=1-1,k=0;while(t<=b&&l<=r){for(int c=l;c<=r;c++)out[k++]=a[t*1+c];t++;for(int i=t;i<=b;i++)out[k++]=a[i*1+r];r--;if(t<=b){for(int c=r;c>=l;c--)out[k++]=a[b*1+c];b--;}if(l<=r){for(int i=b;i>=t;i--)out[k++]=a[i*1+l];l++;}}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Boundary guards avoid repeated middle cells."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "library": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "complexity": "O(RC) time, O(1) boundary state excluding output.",
+          "pitfall": "Avoid overflow in index products and shifts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "2 by 3",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4,5,6};int n=(int)a.size();\nint out[32]={0};int t=0,b=n/3-1,l=0,r=3-1,k=0;while(t<=b&&l<=r){for(int c=l;c<=r;c++)out[k++]=a[t*3+c];t++;for(int i=t;i<=b;i++)out[k++]=a[i*3+r];r--;if(t<=b){for(int c=r;c>=l;c--)out[k++]=a[b*3+c];b--;}if(l<=r){for(int i=b;i>=t;i--)out[k++]=a[i*3+l];l++;}}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3 6 5 4\n",
+              "reasoning": "Visit outer ring clockwise."
+            },
+            {
+              "label": "Single column",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nint out[32]={0};int t=0,b=n/1-1,l=0,r=1-1,k=0;while(t<=b&&l<=r){for(int c=l;c<=r;c++)out[k++]=a[t*1+c];t++;for(int i=t;i<=b;i++)out[k++]=a[i*1+r];r--;if(t<=b){for(int c=r;c>=l;c--)out[k++]=a[b*1+c];b--;}if(l<=r){for(int i=b;i>=t;i--)out[k++]=a[i*1+l];l++;}}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Boundary guards avoid repeated middle cells."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "library": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "complexity": "O(RC) time, O(1) boundary state excluding output.",
+          "pitfall": "Negative integers have unbounded sign extension in bitwise operations; define a fixed-width contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "2 by 3",
+              "code": "a=[1,2,3,4,5,6]\nn=len(a)\nt,b,l,r=0,n//3-1,0,3-1;out=[]\nwhile t<=b and l<=r:\n    for c in range(l,r+1):out.append(a[t*3+c])\n    t+=1\n    for i in range(t,b+1):out.append(a[i*3+r])\n    r-=1\n    if t<=b:\n        for c in range(r,l-1,-1):out.append(a[b*3+c])\n        b-=1\n    if l<=r:\n        for i in range(b,t-1,-1):out.append(a[i*3+l])\n        l+=1\nprint(*out)\n",
+              "illustrative_output": "1 2 3 6 5 4\n",
+              "reasoning": "Visit outer ring clockwise."
+            },
+            {
+              "label": "Single column",
+              "code": "a=[1,2,3]\nn=len(a)\nt,b,l,r=0,n//1-1,0,1-1;out=[]\nwhile t<=b and l<=r:\n    for c in range(l,r+1):out.append(a[t*1+c])\n    t+=1\n    for i in range(t,b+1):out.append(a[i*1+r])\n    r-=1\n    if t<=b:\n        for c in range(r,l-1,-1):out.append(a[b*1+c])\n        b-=1\n    if l<=r:\n        for i in range(b,t-1,-1):out.append(a[i*1+l])\n        l+=1\nprint(*out)\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Boundary guards avoid repeated middle cells."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "library": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "complexity": "O(RC) time, O(1) boundary state excluding output.",
+          "pitfall": "Java shift distance is masked; validate requested position before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "2 by 3",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4,5,6};int n=a.length;\nint[] out=new int[32];int t=0,b=n/3-1,l=0,r=3-1,k=0;while(t<=b&&l<=r){for(int c=l;c<=r;c++)out[k++]=a[t*3+c];t++;for(int i=t;i<=b;i++)out[k++]=a[i*3+r];r--;if(t<=b){for(int c=r;c>=l;c--)out[k++]=a[b*3+c];b--;}if(l<=r){for(int i=b;i>=t;i--)out[k++]=a[i*3+l];l++;}}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3 6 5 4\n",
+              "reasoning": "Visit outer ring clockwise."
+            },
+            {
+              "label": "Single column",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nint[] out=new int[32];int t=0,b=n/1-1,l=0,r=1-1,k=0;while(t<=b&&l<=r){for(int c=l;c<=r;c++)out[k++]=a[t*1+c];t++;for(int i=t;i<=b;i++)out[k++]=a[i*1+r];r--;if(t<=b){for(int c=r;c>=l;c--)out[k++]=a[b*1+c];b--;}if(l<=r){for(int i=b;i>=t;i--)out[k++]=a[i*1+l];l++;}}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Boundary guards avoid repeated middle cells."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.13.v3.practice",
+        "question": "Predict the exact output of \"Single column\".",
+        "options": [
+          "1 2 3 6 5 4",
+          "1 2 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Consider a single row or column.",
+          "Each cell must be visited exactly once."
+        ],
+        "explanation": "Boundary guards avoid repeated middle cells."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.13.v3.check",
+        "question": "Why recheck bounds after each side?",
+        "options": [
+          "Values are always unique",
+          "Spiral requires sorted cells",
+          "A remaining strip may already have been consumed",
+          "Every matrix has four rows"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Consider a single row or column.",
+          "Each cell must be visited exactly once."
+        ],
+        "explanation": "Spiral traversal maintains inclusive top,bottom,left,right boundaries. Emit top row, right column, bottom row if still present, and left column if still present, shrinking after each pass. Recheck boundaries to prevent duplicate visits in thin residual strips."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace 3×3 and 1×5 matrices; compare multiset and output length."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.14.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.14.v3",
+    "planning_id": "expand.pattern.scan.14",
+    "title": "Clockwise square matrix rotation",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Clockwise rotation of a square matrix maps (r,c) to (c,N-1-r). In-place rotation can transpose across the main diagonal then reverse each row. This two-stage invariant avoids a second matrix.",
+    "concept_explanation": {
+      "title": "Clockwise square matrix rotation",
+      "text": "Clockwise rotation of a square matrix maps (r,c) to (c,N-1-r). In-place rotation can transpose across the main diagonal then reverse each row. This two-stage invariant avoids a second matrix."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Clockwise square matrix rotation",
+      "Rotate four times and verify original input; discuss rectangular output."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4]\nn=len(a)\nm=2\nfor r in range(m):\n    for c in range(r+1,m):a[r*m+c],a[c*m+r]=a[c*m+r],a[r*m+c]\nfor r in range(m):\n    for c in range(m//2):a[r*m+c],a[r*m+m-1-c]=a[r*m+m-1-c],a[r*m+c]\nprint(*a)\n",
+      "expected_stdout": "3 1 4 2\n",
+      "explanation": "Clockwise rotation of a square matrix maps (r,c) to (c,N-1-r). In-place rotation can transpose across the main diagonal then reverse each row. This two-stage invariant avoids a second matrix.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "2 by 2",
+          "code": "a=[1,2,3,4]\nn=len(a)\nm=2\nfor r in range(m):\n    for c in range(r+1,m):a[r*m+c],a[c*m+r]=a[c*m+r],a[r*m+c]\nfor r in range(m):\n    for c in range(m//2):a[r*m+c],a[r*m+m-1-c]=a[r*m+m-1-c],a[r*m+c]\nprint(*a)\n",
+          "illustrative_output": "3 1 4 2\n",
+          "reasoning": "Transpose then reverse each row."
+        },
+        {
+          "label": "3 by 3",
+          "code": "a=[1,2,3,4,5,6,7,8,9]\nn=len(a)\nm=3\nfor r in range(m):\n    for c in range(r+1,m):a[r*m+c],a[c*m+r]=a[c*m+r],a[r*m+c]\nfor r in range(m):\n    for c in range(m//2):a[r*m+c],a[r*m+m-1-c]=a[r*m+m-1-c],a[r*m+c]\nprint(*a)\n",
+          "illustrative_output": "7 4 1 8 5 2 9 6 3\n",
+          "reasoning": "Original left column becomes top row in reverse order."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "library": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "complexity": "O(N²) time and O(1) extra scalar state.",
+          "pitfall": "Check dimensions, capacity, and shift width; use unsigned when interpreting raw bits.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "2 by 2",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,3,4};int n=4;\nint m=2;for(int r=0;r<m;r++)for(int c=r+1;c<m;c++){int x=a[r*m+c];a[r*m+c]=a[c*m+r];a[c*m+r]=x;}for(int r=0;r<m;r++)for(int c=0;c<m/2;c++){int x=a[r*m+c];a[r*m+c]=a[r*m+m-1-c];a[r*m+m-1-c]=x;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 1 4 2\n",
+              "reasoning": "Transpose then reverse each row."
+            },
+            {
+              "label": "3 by 3",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[9]={1,2,3,4,5,6,7,8,9};int n=9;\nint m=3;for(int r=0;r<m;r++)for(int c=r+1;c<m;c++){int x=a[r*m+c];a[r*m+c]=a[c*m+r];a[c*m+r]=x;}for(int r=0;r<m;r++)for(int c=0;c<m/2;c++){int x=a[r*m+c];a[r*m+c]=a[r*m+m-1-c];a[r*m+m-1-c]=x;}for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "7 4 1 8 5 2 9 6 3\n",
+              "reasoning": "Original left column becomes top row in reverse order."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "library": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "complexity": "O(N²) time and O(1) extra scalar state.",
+          "pitfall": "Avoid overflow in index products and shifts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "2 by 2",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nint m=2;for(int r=0;r<m;r++)for(int c=r+1;c<m;c++){int x=a[r*m+c];a[r*m+c]=a[c*m+r];a[c*m+r]=x;}for(int r=0;r<m;r++)for(int c=0;c<m/2;c++){int x=a[r*m+c];a[r*m+c]=a[r*m+m-1-c];a[r*m+m-1-c]=x;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 1 4 2\n",
+              "reasoning": "Transpose then reverse each row."
+            },
+            {
+              "label": "3 by 3",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4,5,6,7,8,9};int n=(int)a.size();\nint m=3;for(int r=0;r<m;r++)for(int c=r+1;c<m;c++){int x=a[r*m+c];a[r*m+c]=a[c*m+r];a[c*m+r]=x;}for(int r=0;r<m;r++)for(int c=0;c<m/2;c++){int x=a[r*m+c];a[r*m+c]=a[r*m+m-1-c];a[r*m+m-1-c]=x;}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "7 4 1 8 5 2 9 6 3\n",
+              "reasoning": "Original left column becomes top row in reverse order."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "library": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "complexity": "O(N²) time and O(1) extra scalar state.",
+          "pitfall": "Negative integers have unbounded sign extension in bitwise operations; define a fixed-width contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "2 by 2",
+              "code": "a=[1,2,3,4]\nn=len(a)\nm=2\nfor r in range(m):\n    for c in range(r+1,m):a[r*m+c],a[c*m+r]=a[c*m+r],a[r*m+c]\nfor r in range(m):\n    for c in range(m//2):a[r*m+c],a[r*m+m-1-c]=a[r*m+m-1-c],a[r*m+c]\nprint(*a)\n",
+              "illustrative_output": "3 1 4 2\n",
+              "reasoning": "Transpose then reverse each row."
+            },
+            {
+              "label": "3 by 3",
+              "code": "a=[1,2,3,4,5,6,7,8,9]\nn=len(a)\nm=3\nfor r in range(m):\n    for c in range(r+1,m):a[r*m+c],a[c*m+r]=a[c*m+r],a[r*m+c]\nfor r in range(m):\n    for c in range(m//2):a[r*m+c],a[r*m+m-1-c]=a[r*m+m-1-c],a[r*m+c]\nprint(*a)\n",
+              "illustrative_output": "7 4 1 8 5 2 9 6 3\n",
+              "reasoning": "Original left column becomes top row in reverse order."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "library": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "complexity": "O(N²) time and O(1) extra scalar state.",
+          "pitfall": "Java shift distance is masked; validate requested position before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "2 by 2",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nint m=2;for(int r=0;r<m;r++)for(int c=r+1;c<m;c++){int x=a[r*m+c];a[r*m+c]=a[c*m+r];a[c*m+r]=x;}for(int r=0;r<m;r++)for(int c=0;c<m/2;c++){int x=a[r*m+c];a[r*m+c]=a[r*m+m-1-c];a[r*m+m-1-c]=x;}for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(\" \");System.out.print(a[outputIndex]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 1 4 2\n",
+              "reasoning": "Transpose then reverse each row."
+            },
+            {
+              "label": "3 by 3",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4,5,6,7,8,9};int n=a.length;\nint m=3;for(int r=0;r<m;r++)for(int c=r+1;c<m;c++){int x=a[r*m+c];a[r*m+c]=a[c*m+r];a[c*m+r]=x;}for(int r=0;r<m;r++)for(int c=0;c<m/2;c++){int x=a[r*m+c];a[r*m+c]=a[r*m+m-1-c];a[r*m+m-1-c]=x;}for(int outputIndex=0;outputIndex<n;outputIndex++){if(outputIndex>0)System.out.print(\" \");System.out.print(a[outputIndex]);}System.out.println();\n}}\n",
+              "illustrative_output": "7 4 1 8 5 2 9 6 3\n",
+              "reasoning": "Original left column becomes top row in reverse order."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.14.v3.practice",
+        "question": "Predict the exact output of \"3 by 3\".",
+        "options": [
+          "3 1 4 2",
+          "No output",
+          "7 4 1 8 5 2 9 6 3",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Track a corner through both operations.",
+          "Swap each off-diagonal pair once."
+        ],
+        "explanation": "Original left column becomes top row in reverse order."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.14.v3.check",
+        "question": "Which operations rotate a square matrix clockwise?",
+        "options": [
+          "Reverse row order only",
+          "Transpose only",
+          "Reverse each row then transpose",
+          "Transpose then reverse each row"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Track a corner through both operations.",
+          "Swap each off-diagonal pair once."
+        ],
+        "explanation": "Clockwise rotation of a square matrix maps (r,c) to (c,N-1-r). In-place rotation can transpose across the main diagonal then reverse each row. This two-stage invariant avoids a second matrix."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Rotate four times and verify original input; discuss rectangular output."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.15.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.15.v3",
+    "planning_id": "expand.pattern.scan.15",
+    "title": "XOR cancellation of paired values",
+    "version": "1.0.0",
+    "skill_id": "dsa.bit_manipulation",
+    "srs_concept_tag": "dsa.bit_manipulation",
+    "domain": "dsa",
+    "language": "python",
+    "description": "XOR has identity zero and self-cancellation x XOR x=0. If exactly one nonnegative integer appears once and every other integer appears twice, XOR reduction returns the singleton. The guarantee is essential.",
+    "concept_explanation": {
+      "title": "XOR cancellation of paired values",
+      "text": "XOR has identity zero and self-cancellation x XOR x=0. If exactly one nonnegative integer appears once and every other integer appears twice, XOR reduction returns the singleton. The guarantee is essential."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "XOR cancellation of paired values",
+      "Construct a case with two singletons and show why this contract no longer holds."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,7,4,9,7]\nn=len(a)\nx=0\nfor v in a:x^=v\nprint(x)\n",
+      "expected_stdout": "9\n",
+      "explanation": "XOR has identity zero and self-cancellation x XOR x=0. If exactly one nonnegative integer appears once and every other integer appears twice, XOR reduction returns the singleton. The guarantee is essential.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Pair cancellation",
+          "code": "a=[4,7,4,9,7]\nn=len(a)\nx=0\nfor v in a:x^=v\nprint(x)\n",
+          "illustrative_output": "9\n",
+          "reasoning": "Pairs cancel leaving 9."
+        },
+        {
+          "label": "Singleton zero",
+          "code": "a=[0,2,2]\nn=len(a)\nx=0\nfor v in a:x^=v\nprint(x)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Zero is a legitimate singleton."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "library": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "complexity": "O(n) time, O(1) fixed-width state.",
+          "pitfall": "Check dimensions, capacity, and shift width; use unsigned when interpreting raw bits.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Pair cancellation",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={4,7,4,9,7};int n=5;\nint x=0;for(int i=0;i<n;i++)x^=a[i];printf(\"%lld\\n\",(long long)(x));\nreturn 0;}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Pairs cancel leaving 9."
+            },
+            {
+              "label": "Singleton zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={0,2,2};int n=3;\nint x=0;for(int i=0;i<n;i++)x^=a[i];printf(\"%lld\\n\",(long long)(x));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Zero is a legitimate singleton."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "library": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "complexity": "O(n) time, O(1) fixed-width state.",
+          "pitfall": "Avoid overflow in index products and shifts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Pair cancellation",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,7,4,9,7};int n=(int)a.size();\nint x=0;for(int i=0;i<n;i++)x^=a[i];std::cout<<(x)<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Pairs cancel leaving 9."
+            },
+            {
+              "label": "Singleton zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,2,2};int n=(int)a.size();\nint x=0;for(int i=0;i<n;i++)x^=a[i];std::cout<<(x)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Zero is a legitimate singleton."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "library": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "complexity": "O(n) time, O(1) fixed-width state.",
+          "pitfall": "Negative integers have unbounded sign extension in bitwise operations; define a fixed-width contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Pair cancellation",
+              "code": "a=[4,7,4,9,7]\nn=len(a)\nx=0\nfor v in a:x^=v\nprint(x)\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Pairs cancel leaving 9."
+            },
+            {
+              "label": "Singleton zero",
+              "code": "a=[0,2,2]\nn=len(a)\nx=0\nfor v in a:x^=v\nprint(x)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Zero is a legitimate singleton."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "library": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "complexity": "O(n) time, O(1) fixed-width state.",
+          "pitfall": "Java shift distance is masked; validate requested position before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Pair cancellation",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,7,4,9,7};int n=a.length;\nint x=0;for(int i=0;i<n;i++)x^=a[i];System.out.println(x);\n}}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Pairs cancel leaving 9."
+            },
+            {
+              "label": "Singleton zero",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,2,2};int n=a.length;\nint x=0;for(int i=0;i<n;i++)x^=a[i];System.out.println(x);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Zero is a legitimate singleton."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.15.v3.practice",
+        "question": "Predict the exact output of \"Singleton zero\".",
+        "options": [
+          "9",
+          "No output",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Order does not matter for associative XOR.",
+          "Every pair contributes zero."
+        ],
+        "explanation": "Zero is a legitimate singleton."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.15.v3.check",
+        "question": "Which property cancels the paired values?",
+        "options": [
+          "x XOR x equals zero",
+          "x XOR x equals x",
+          "XOR sorts values",
+          "XOR counts occurrences"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Order does not matter for associative XOR.",
+          "Every pair contributes zero."
+        ],
+        "explanation": "XOR has identity zero and self-cancellation x XOR x=0. If exactly one nonnegative integer appears once and every other integer appears twice, XOR reduction returns the singleton. The guarantee is essential."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct a case with two singletons and show why this contract no longer holds."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.16.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.16.v3",
+    "planning_id": "expand.pattern.scan.16",
+    "title": "Population count by clearing low bit",
+    "version": "1.0.0",
+    "skill_id": "dsa.bit_manipulation",
+    "srs_concept_tag": "dsa.bit_manipulation",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For a nonnegative bit mask, x&(x-1) clears its lowest set bit. Repeating until zero counts the number of set bits without scanning every bit position. Fixtures use nonnegative integers representable in all four languages.",
+    "concept_explanation": {
+      "title": "Population count by clearing low bit",
+      "text": "For a nonnegative bit mask, x&(x-1) clears its lowest set bit. Repeating until zero counts the number of set bits without scanning every bit position. Fixtures use nonnegative integers representable in all four languages."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Population count by clearing low bit",
+      "Compare with built-in popcount and a width-limited scan for every value 0..255."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[22]\nn=len(a)\nx=a[0];c=0\nwhile x:x&=x-1;c+=1\nprint(c)\n",
+      "expected_stdout": "3\n",
+      "explanation": "For a nonnegative bit mask, x&(x-1) clears its lowest set bit. Repeating until zero counts the number of set bits without scanning every bit position. Fixtures use nonnegative integers representable in all four languages.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Binary 10110",
+          "code": "a=[22]\nn=len(a)\nx=a[0];c=0\nwhile x:x&=x-1;c+=1\nprint(c)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "22 has three one bits."
+        },
+        {
+          "label": "Zero",
+          "code": "a=[0]\nn=len(a)\nx=a[0];c=0\nwhile x:x&=x-1;c+=1\nprint(c)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "No iteration occurs."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "library": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "complexity": "O(number of set bits) iterations, O(1) fixed-width state.",
+          "pitfall": "Check dimensions, capacity, and shift width; use unsigned when interpreting raw bits.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Binary 10110",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={22};int n=1;\nint x=a[0],c=0;while(x!=0){x&=x-1;c++;}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "22 has three one bits."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={0};int n=1;\nint x=a[0],c=0;while(x!=0){x&=x-1;c++;}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No iteration occurs."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "library": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "complexity": "O(number of set bits) iterations, O(1) fixed-width state.",
+          "pitfall": "Avoid overflow in index products and shifts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Binary 10110",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={22};int n=(int)a.size();\nint x=a[0],c=0;while(x!=0){x&=x-1;c++;}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "22 has three one bits."
+            },
+            {
+              "label": "Zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0};int n=(int)a.size();\nint x=a[0],c=0;while(x!=0){x&=x-1;c++;}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No iteration occurs."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "library": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "complexity": "O(number of set bits) iterations, O(1) fixed-width state.",
+          "pitfall": "Negative integers have unbounded sign extension in bitwise operations; define a fixed-width contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Binary 10110",
+              "code": "a=[22]\nn=len(a)\nx=a[0];c=0\nwhile x:x&=x-1;c+=1\nprint(c)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "22 has three one bits."
+            },
+            {
+              "label": "Zero",
+              "code": "a=[0]\nn=len(a)\nx=a[0];c=0\nwhile x:x&=x-1;c+=1\nprint(c)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No iteration occurs."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "library": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "complexity": "O(number of set bits) iterations, O(1) fixed-width state.",
+          "pitfall": "Java shift distance is masked; validate requested position before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Binary 10110",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={22};int n=a.length;\nint x=a[0],c=0;while(x!=0){x&=x-1;c++;}System.out.println(c);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "22 has three one bits."
+            },
+            {
+              "label": "Zero",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0};int n=a.length;\nint x=a[0],c=0;while(x!=0){x&=x-1;c++;}System.out.println(c);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "No iteration occurs."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.16.v3.practice",
+        "question": "Predict the exact output of \"Zero\".",
+        "options": [
+          "0",
+          "3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Subtract one flips trailing zero bits and the first one.",
+          "AND preserves all higher unchanged bits."
+        ],
+        "explanation": "No iteration occurs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.16.v3.check",
+        "question": "What does x&(x-1) remove for x>0?",
+        "options": [
+          "The highest set bit",
+          "The lowest set bit",
+          "Every zero bit",
+          "Every set bit"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Subtract one flips trailing zero bits and the first one.",
+          "AND preserves all higher unchanged bits."
+        ],
+        "explanation": "For a nonnegative bit mask, x&(x-1) clears its lowest set bit. Repeating until zero counts the number of set bits without scanning every bit position. Fixtures use nonnegative integers representable in all four languages."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare with built-in popcount and a width-limited scan for every value 0..255."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.17.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.17.v3",
+    "planning_id": "expand.pattern.scan.17",
+    "title": "Set clear and toggle bit masks",
+    "version": "1.0.0",
+    "skill_id": "dsa.bit_manipulation",
+    "srs_concept_tag": "dsa.bit_manipulation",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For a valid bit position p, mask=1<<p. Set with OR, clear with AND against the inverted mask, and toggle with XOR. These operations affect only the chosen bit. The fixtures use p between 0 and 29.",
+    "concept_explanation": {
+      "title": "Set clear and toggle bit masks",
+      "text": "For a valid bit position p, mask=1<<p. Set with OR, clear with AND against the inverted mask, and toggle with XOR. These operations affect only the chosen bit. The fixtures use p between 0 and 29."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Set clear and toggle bit masks",
+      "Test each bit position of a small unsigned value and verify unaffected bits."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[10]\nn=len(a)\nx=a[0];m=1<<0\nprint(x|m,x&~m,x^m)\n",
+      "expected_stdout": "11 10 11\n",
+      "explanation": "For a valid bit position p, mask=1<<p. Set with OR, clear with AND against the inverted mask, and toggle with XOR. These operations affect only the chosen bit. The fixtures use p between 0 and 29.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Bit initially clear",
+          "code": "a=[10]\nn=len(a)\nx=a[0];m=1<<0\nprint(x|m,x&~m,x^m)\n",
+          "illustrative_output": "11 10 11\n",
+          "reasoning": "Setting and toggling bit 0 produce 11."
+        },
+        {
+          "label": "Bit initially set",
+          "code": "a=[10]\nn=len(a)\nx=a[0];m=1<<1\nprint(x|m,x&~m,x^m)\n",
+          "illustrative_output": "10 8 8\n",
+          "reasoning": "Clearing or toggling bit 1 produces 8."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "library": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "complexity": "O(1) fixed-width operations.",
+          "pitfall": "Check dimensions, capacity, and shift width; use unsigned when interpreting raw bits.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Bit initially clear",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={10};int n=1;\nint x=a[0],m=1<<0;int out[3]={0};out[0]=x|m;out[1]=x&~m;out[2]=x^m;for(int z=0;z<3;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "11 10 11\n",
+              "reasoning": "Setting and toggling bit 0 produce 11."
+            },
+            {
+              "label": "Bit initially set",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={10};int n=1;\nint x=a[0],m=1<<1;int out[3]={0};out[0]=x|m;out[1]=x&~m;out[2]=x^m;for(int z=0;z<3;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "10 8 8\n",
+              "reasoning": "Clearing or toggling bit 1 produces 8."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "library": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "complexity": "O(1) fixed-width operations.",
+          "pitfall": "Avoid overflow in index products and shifts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Bit initially clear",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={10};int n=(int)a.size();\nint x=a[0],m=1<<0;int out[3]={0};out[0]=x|m;out[1]=x&~m;out[2]=x^m;for(int z=0;z<3;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "11 10 11\n",
+              "reasoning": "Setting and toggling bit 0 produce 11."
+            },
+            {
+              "label": "Bit initially set",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={10};int n=(int)a.size();\nint x=a[0],m=1<<1;int out[3]={0};out[0]=x|m;out[1]=x&~m;out[2]=x^m;for(int z=0;z<3;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "10 8 8\n",
+              "reasoning": "Clearing or toggling bit 1 produces 8."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "library": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "complexity": "O(1) fixed-width operations.",
+          "pitfall": "Negative integers have unbounded sign extension in bitwise operations; define a fixed-width contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Bit initially clear",
+              "code": "a=[10]\nn=len(a)\nx=a[0];m=1<<0\nprint(x|m,x&~m,x^m)\n",
+              "illustrative_output": "11 10 11\n",
+              "reasoning": "Setting and toggling bit 0 produce 11."
+            },
+            {
+              "label": "Bit initially set",
+              "code": "a=[10]\nn=len(a)\nx=a[0];m=1<<1\nprint(x|m,x&~m,x^m)\n",
+              "illustrative_output": "10 8 8\n",
+              "reasoning": "Clearing or toggling bit 1 produces 8."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "library": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "complexity": "O(1) fixed-width operations.",
+          "pitfall": "Java shift distance is masked; validate requested position before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Bit initially clear",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={10};int n=a.length;\nint x=a[0],m=1<<0;int[] out=new int[3];out[0]=x|m;out[1]=x&~m;out[2]=x^m;for(int z=0;z<3;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "11 10 11\n",
+              "reasoning": "Setting and toggling bit 0 produce 11."
+            },
+            {
+              "label": "Bit initially set",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={10};int n=a.length;\nint x=a[0],m=1<<1;int[] out=new int[3];out[0]=x|m;out[1]=x&~m;out[2]=x^m;for(int z=0;z<3;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "10 8 8\n",
+              "reasoning": "Clearing or toggling bit 1 produces 8."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.17.v3.practice",
+        "question": "Predict the exact output of \"Bit initially set\".",
+        "options": [
+          "11 10 11",
+          "10 8 8",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Invert the single-bit mask.",
+          "AND keeps the other positions unchanged."
+        ],
+        "explanation": "Clearing or toggling bit 1 produces 8."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.17.v3.check",
+        "question": "Which operation clears a chosen bit?",
+        "options": [
+          "x | mask",
+          "x ^ mask",
+          "x & ~mask",
+          "x & mask"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Invert the single-bit mask.",
+          "AND keeps the other positions unchanged."
+        ],
+        "explanation": "For a valid bit position p, mask=1<<p. Set with OR, clear with AND against the inverted mask, and toggle with XOR. These operations affect only the chosen bit. The fixtures use p between 0 and 29."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test each bit position of a small unsigned value and verify unaffected bits."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.scan.18.v3",
+    "lesson_id": "kinetic.dsa.pattern.scan.18.v3",
+    "planning_id": "expand.pattern.scan.18",
+    "title": "Enumerate nonzero submasks",
+    "version": "1.0.0",
+    "skill_id": "dsa.bit_manipulation",
+    "srs_concept_tag": "dsa.bit_manipulation",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Submask enumeration visits every nonzero subset of the set bits of a mask using s=(s-1)&mask. Starting at mask and stopping at zero gives descending numeric submasks without visiting invalid masks.",
+    "concept_explanation": {
+      "title": "Enumerate nonzero submasks",
+      "text": "Submask enumeration visits every nonzero subset of the set bits of a mask using s=(s-1)&mask. Starting at mask and stopping at zero gives descending numeric submasks without visiting invalid masks."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Enumerate nonzero submasks",
+      "Include the empty submask exactly once and compare with exhaustive masks for small widths."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5]\nn=len(a)\nm=a[0];s=m;out=[]\nwhile s:out.append(s);s=(s-1)&m\nprint(*out)\n",
+      "expected_stdout": "5 4 1\n",
+      "explanation": "Submask enumeration visits every nonzero subset of the set bits of a mask using s=(s-1)&mask. Starting at mask and stopping at zero gives descending numeric submasks without visiting invalid masks.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mask 5",
+          "code": "a=[5]\nn=len(a)\nm=a[0];s=m;out=[]\nwhile s:out.append(s);s=(s-1)&m\nprint(*out)\n",
+          "illustrative_output": "5 4 1\n",
+          "reasoning": "The nonzero submasks of binary 101 are 101,100,001."
+        },
+        {
+          "label": "Mask 3",
+          "code": "a=[3]\nn=len(a)\nm=a[0];s=m;out=[]\nwhile s:out.append(s);s=(s-1)&m\nprint(*out)\n",
+          "illustrative_output": "3 2 1\n",
+          "reasoning": "Both bits yield three nonempty subsets."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "library": "C17: flat arrays, explicit row/column indices or unsigned bit masks; fixed fixture buffers are bounded.",
+          "complexity": "O(2^popcount(mask)) output-sensitive time; bounded output fixture.",
+          "pitfall": "Check dimensions, capacity, and shift width; use unsigned when interpreting raw bits.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mask 5",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={5};int n=1;\nint out[32]={0};int k=0,m=a[0];for(int s=m;s>0;s=(s-1)&m)out[k++]=s;for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "The nonzero submasks of binary 101 are 101,100,001."
+            },
+            {
+              "label": "Mask 3",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={3};int n=1;\nint out[32]={0};int k=0,m=a[0];for(int s=m;s>0;s=(s-1)&m)out[k++]=s;for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "Both bits yield three nonempty subsets."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "library": "C++17: vector, explicit index arithmetic, unsigned integers for bit patterns; std::bitset for fixed bit sets.",
+          "complexity": "O(2^popcount(mask)) output-sensitive time; bounded output fixture.",
+          "pitfall": "Avoid overflow in index products and shifts.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mask 5",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5};int n=(int)a.size();\nint out[32]={0};int k=0,m=a[0];for(int s=m;s>0;s=(s-1)&m)out[k++]=s;for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "The nonzero submasks of binary 101 are 101,100,001."
+            },
+            {
+              "label": "Mask 3",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3};int n=(int)a.size();\nint out[32]={0};int k=0,m=a[0];for(int s=m;s>0;s=(s-1)&m)out[k++]=s;for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "Both bits yield three nonempty subsets."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "library": "Python: lists, nested lists and integer bitwise operators; int.bit_count counts magnitude bits.",
+          "complexity": "O(2^popcount(mask)) output-sensitive time; bounded output fixture.",
+          "pitfall": "Negative integers have unbounded sign extension in bitwise operations; define a fixed-width contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mask 5",
+              "code": "a=[5]\nn=len(a)\nm=a[0];s=m;out=[]\nwhile s:out.append(s);s=(s-1)&m\nprint(*out)\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "The nonzero submasks of binary 101 are 101,100,001."
+            },
+            {
+              "label": "Mask 3",
+              "code": "a=[3]\nn=len(a)\nm=a[0];s=m;out=[]\nwhile s:out.append(s);s=(s-1)&m\nprint(*out)\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "Both bits yield three nonempty subsets."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "library": "Java17: int[]/int[][] and bitwise operators; Integer.bitCount for 32-bit patterns.",
+          "complexity": "O(2^popcount(mask)) output-sensitive time; bounded output fixture.",
+          "pitfall": "Java shift distance is masked; validate requested position before shifting.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mask 5",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5};int n=a.length;\nint[] out=new int[32];int k=0,m=a[0];for(int s=m;s>0;s=(s-1)&m)out[k++]=s;for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "The nonzero submasks of binary 101 are 101,100,001."
+            },
+            {
+              "label": "Mask 3",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3};int n=a.length;\nint[] out=new int[32];int k=0,m=a[0];for(int s=m;s>0;s=(s-1)&m)out[k++]=s;for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 2 1\n",
+              "reasoning": "Both bits yield three nonempty subsets."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.scan.18.v3.practice",
+        "question": "Predict the exact output of \"Mask 3\".",
+        "options": [
+          "5 4 1",
+          "No output",
+          "3 2 1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Subtract one from zero gives all low bits set in fixed-width arithmetic.",
+          "AND with mask would recover mask."
+        ],
+        "explanation": "Both bits yield three nonempty subsets."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.scan.18.v3.check",
+        "question": "Why stop before applying the transition at s=0?",
+        "options": [
+          "Zero is always invalid input",
+          "The mask loses its bit width",
+          "Every submask becomes negative",
+          "It would wrap back to the original mask under the bitwise rule"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Subtract one from zero gives all low bits set in fixed-width arithmetic.",
+          "AND with mask would recover mask."
+        ],
+        "explanation": "Submask enumeration visits every nonzero subset of the set bits of a mask using s=(s-1)&mask. Starting at mask and stopping at zero gives descending numeric submasks without visiting invalid masks."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Include the empty submask exactly once and compare with exhaustive masks for small widths."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
