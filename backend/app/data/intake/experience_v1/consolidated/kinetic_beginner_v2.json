@@ -6898,5 +6898,1580 @@
       "source": "original authored beginner curriculum"
     },
     "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.02.v1",
+    "slug": "kinetic.beginner.collections.02.v1",
+    "planning_id": "expand.foundation.collections.02",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Length and bounds",
+    "domain": "shared_programming",
+    "description": "Length counts elements, not the largest index.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Length and bounds",
+      "Test an index guard against −1,0,n−1,n."
+    ],
+    "concept_explanation": {
+      "title": "Length and bounds",
+      "text": "Length counts elements, not the largest index. In a zero-based sequence of length n, valid nonnegative indices are 0 through n−1. An empty sequence has no valid index. Out-of-bounds behavior differs by language; never rely on it."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[4,7,2]. Length 3, valid indices 0,1,2.",
+      "explanation": "Index 3 is outside the sequence."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.02.v1.practice",
+        "question": "Which index is invalid?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 3,
+        "explanation": "The excluded upper bound is three.",
+        "hints": [
+          "Compare with length.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.02.v1.check",
+        "question": "How many valid nonnegative indices exist in an empty array?",
+        "options": [
+          "1",
+          "2",
+          "Depends on values",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "There are no elements.",
+        "hints": [
+          "Length is zero.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Test an index guard against −1,0,n−1,n."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.03.v1",
+    "slug": "kinetic.beginner.collections.03.v1",
+    "planning_id": "expand.foundation.collections.03",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Zero-based indexing",
+    "domain": "shared_programming",
+    "description": "Zero-based indexing measures an element's offset from the start.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Zero-based indexing",
+      "Translate one-based query positions into zero-based array indices."
+    ],
+    "concept_explanation": {
+      "title": "Zero-based indexing",
+      "text": "Zero-based indexing measures an element's offset from the start. The first element has offset zero. Human ordinal positions usually begin at one, so translate the requested position carefully."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[10,20,30,40]; the third element is a[2].",
+      "explanation": "Ordinal three corresponds to offset two."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.03.v1.practice",
+        "question": "What is a[2]?",
+        "options": [
+          "20",
+          "30",
+          "40",
+          "10"
+        ],
+        "correct_index": 1,
+        "explanation": "Index two holds thirty.",
+        "hints": [
+          "Count offsets from zero.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.03.v1.check",
+        "question": "Which index denotes the fourth element?",
+        "options": [
+          "4",
+          "5",
+          "2",
+          "3"
+        ],
+        "correct_index": 3,
+        "explanation": "Four minus one equals three.",
+        "hints": [
+          "Subtract one from the ordinal.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Translate one-based query positions into zero-based array indices."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.04.v1",
+    "slug": "kinetic.beginner.collections.04.v1",
+    "planning_id": "expand.foundation.collections.04",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Read and write elements",
+    "domain": "shared_programming",
+    "description": "Reading an element obtains its current value; writing replaces the value at an index in a mutable collection.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Read and write elements",
+      "Trace two writes and a subsequent read using a state table."
+    ],
+    "concept_explanation": {
+      "title": "Read and write elements",
+      "text": "Reading an element obtains its current value; writing replaces the value at an index in a mutable collection. A write does not necessarily resize the collection. Check bounds before indexing."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[5,8,2]; x=a[1]; a[1]=4.",
+      "explanation": "x is 8 and the array becomes [5,4,2]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.04.v1.practice",
+        "question": "What is x?",
+        "options": [
+          "2",
+          "1",
+          "4",
+          "8"
+        ],
+        "correct_index": 3,
+        "explanation": "The original element at index one is eight.",
+        "hints": [
+          "The read occurs before the write.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.04.v1.check",
+        "question": "What is the array length after the write?",
+        "options": [
+          "5",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "The three positions remain.",
+        "hints": [
+          "Replacement does not insert a slot.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Trace two writes and a subsequent read using a state table."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.05.v1",
+    "slug": "kinetic.beginner.collections.05.v1",
+    "planning_id": "expand.foundation.collections.05",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Traversal",
+    "domain": "shared_programming",
+    "description": "Traversal visits each intended element in a specified order.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Traversal",
+      "Traverse values and count how many exceed a threshold."
+    ],
+    "concept_explanation": {
+      "title": "Traversal",
+      "text": "Traversal visits each intended element in a specified order. Maintain a loop invariant about the processed prefix. Use indices when position matters and direct iteration when only values matter, where supported."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[2,9,4]; visit indices 0,1,2 in order.",
+      "explanation": "The visited values are 2,9,4."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.05.v1.practice",
+        "question": "Which value is visited second?",
+        "options": [
+          "1",
+          "2",
+          "9",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "Index one contains nine.",
+        "hints": [
+          "Look up the second visited position.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.05.v1.check",
+        "question": "How many body executions for n elements traversed once?",
+        "options": [
+          "n−1",
+          "n",
+          "n²",
+          "2n+1"
+        ],
+        "correct_index": 1,
+        "explanation": "The count is n, including zero when empty.",
+        "hints": [
+          "One visit per element.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Traverse values and count how many exceed a threshold."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.06.v1",
+    "slug": "kinetic.beginner.collections.06.v1",
+    "planning_id": "expand.foundation.collections.06",
+    "version": "1.0.0",
+    "skill_id": "coding.memory_model",
+    "srs_concept_tag": "coding.memory_model",
+    "title": "Copy versus alias",
+    "domain": "shared_programming",
+    "description": "Copying a collection and aliasing one are different operations.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Copy versus alias",
+      "Predict mutation behavior for a shallow copy of a nested list."
+    ],
+    "concept_explanation": {
+      "title": "Copy versus alias",
+      "text": "Copying a collection and aliasing one are different operations. An alias provides another way to access the same object; a shallow copy creates a distinct outer collection but may share nested objects. C arrays, C++ containers, Java arrays and Python lists have different assignment rules."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Python: a=[1,2]; b=a; b[0]=9.",
+      "explanation": "a and b refer to the same list, so a becomes [9,2]."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.06.v1.practice",
+        "question": "What is a[0] after the assignment?",
+        "options": [
+          "1",
+          "2",
+          "9",
+          "0"
+        ],
+        "correct_index": 2,
+        "explanation": "Mutation is visible through either name.",
+        "hints": [
+          "Both names refer to the same object.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.06.v1.check",
+        "question": "Which Python expression creates a shallow list copy?",
+        "options": [
+          "b=a[:]",
+          "b is a",
+          "b=a[0]",
+          "b=a"
+        ],
+        "correct_index": 0,
+        "explanation": "A full slice copies the outer list.",
+        "hints": [
+          "Slicing creates a new outer list.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Predict mutation behavior for a shallow copy of a nested list."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.07.v1",
+    "slug": "kinetic.beginner.collections.07.v1",
+    "planning_id": "expand.foundation.collections.07",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Insert and delete conceptually",
+    "domain": "shared_programming",
+    "description": "Insertion into the middle of a contiguous sequence requires making room; deletion closes the gap.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Insert and delete conceptually",
+      "Compare inserting at the beginning and appending with spare capacity."
+    ],
+    "concept_explanation": {
+      "title": "Insert and delete conceptually",
+      "text": "Insertion into the middle of a contiguous sequence requires making room; deletion closes the gap. Elements after the position may shift. Fixed-size arrays cannot resize in place as a language operation; a dynamic array manages logical size and capacity."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Insert 9 at index 1 of [3,5,7], producing [3,9,5,7]. Delete index 2, producing [3,9,7].",
+      "explanation": "Insertion shifts a suffix right; deletion shifts a suffix left."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.07.v1.practice",
+        "question": "After insertion, which index holds 5?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "Five moves from one to two.",
+        "hints": [
+          "The old suffix moves one position right.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.07.v1.check",
+        "question": "Worst-case shift count for inserting at the front of n elements?",
+        "options": [
+          "n",
+          "n²",
+          "0",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "There are n elements to shift.",
+        "hints": [
+          "Every existing element moves.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare inserting at the beginning and appending with spare capacity."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.08.v1",
+    "slug": "kinetic.beginner.collections.08.v1",
+    "planning_id": "expand.foundation.collections.08",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "title": "Linear search",
+    "domain": "shared_programming",
+    "description": "Linear search checks elements one by one until a required match is found or the sequence is exhausted.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Linear search",
+      "Implement and test search for absent and final-position targets."
+    ],
+    "concept_explanation": {
+      "title": "Linear search",
+      "text": "Linear search checks elements one by one until a required match is found or the sequence is exhausted. It does not require sorted input. Define the return contract before writing the loop."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[8,3,6]; target=3. Return first matching index or −1.",
+      "explanation": "Index zero fails, index one matches, so return 1."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.08.v1.practice",
+        "question": "What is returned?",
+        "options": [
+          "0",
+          "-1",
+          "3",
+          "1"
+        ],
+        "correct_index": 3,
+        "explanation": "The match is at index one.",
+        "hints": [
+          "Return position, not value.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.08.v1.check",
+        "question": "Worst-case number of comparisons for n elements?",
+        "options": [
+          "n²",
+          "1",
+          "log₂ n",
+          "n"
+        ],
+        "correct_index": 3,
+        "explanation": "An absent target requires scanning every element.",
+        "hints": [
+          "The target may be absent.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Implement and test search for absent and final-position targets."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.09.v1",
+    "slug": "kinetic.beginner.collections.09.v1",
+    "planning_id": "expand.foundation.collections.09",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "title": "First occurrence",
+    "domain": "shared_programming",
+    "description": "First occurrence means the smallest index satisfying the match condition.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "First occurrence",
+      "Explain the invariant for first-occurrence search."
+    ],
+    "concept_explanation": {
+      "title": "First occurrence",
+      "text": "First occurrence means the smallest index satisfying the match condition. A left-to-right scan can return immediately at the first match because all earlier positions have been rejected."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[4,8,4,4]; target=4.",
+      "explanation": "Return zero without examining later matches."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.09.v1.practice",
+        "question": "First occurrence index?",
+        "options": [
+          "3",
+          "0",
+          "1",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "Index zero already matches.",
+        "hints": [
+          "Begin with the earliest index.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.09.v1.check",
+        "question": "What should happen if there is no match under the −1 contract?",
+        "options": [
+          "Return zero",
+          "Return −1",
+          "Return last index",
+          "Return target"
+        ],
+        "correct_index": 1,
+        "explanation": "After exhaustion return −1.",
+        "hints": [
+          "Use the specified absence marker.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain the invariant for first-occurrence search."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.10.v1",
+    "slug": "kinetic.beginner.collections.10.v1",
+    "planning_id": "expand.foundation.collections.10",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "title": "Last occurrence",
+    "domain": "shared_programming",
+    "description": "Last occurrence means the greatest matching index.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Last occurrence",
+      "Implement both approaches and compare early termination."
+    ],
+    "concept_explanation": {
+      "title": "Last occurrence",
+      "text": "Last occurrence means the greatest matching index. Either scan from right to left and return the first match in that direction or scan left to right while remembering the latest match. Do not return early from a forward scan."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[2,7,2,5]; target=2.",
+      "explanation": "Reverse scan sees index 3 fail, index 2 match; return 2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.10.v1.practice",
+        "question": "Last occurrence index?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "Index two is the greatest match.",
+        "hints": [
+          "Find the rightmost two.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.10.v1.check",
+        "question": "Which forward-scan strategy works?",
+        "options": [
+          "Overwrite saved index on each match",
+          "Stop after first mismatch",
+          "Always return length",
+          "Return first match"
+        ],
+        "correct_index": 0,
+        "explanation": "Overwrite until the scan ends.",
+        "hints": [
+          "Keep the latest matching position.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Implement both approaches and compare early termination."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.11.v1",
+    "slug": "kinetic.beginner.collections.11.v1",
+    "planning_id": "expand.foundation.collections.11",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Count occurrences",
+    "domain": "shared_programming",
+    "description": "Counting occurrences needs the entire sequence unless an additional valid shortcut exists.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Count occurrences",
+      "Compare first index, last index and count for the same duplicate-containing input."
+    ],
+    "concept_explanation": {
+      "title": "Count occurrences",
+      "text": "Counting occurrences needs the entire sequence unless an additional valid shortcut exists. Increment a counter for each match; do not confuse the count with a matching position."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[5,2,5,5]; target=5.",
+      "explanation": "Counter changes 0→1→1→2→3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.11.v1.practice",
+        "question": "How many matches?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        "correct_index": 1,
+        "explanation": "Three positions match.",
+        "hints": [
+          "Count all fives.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.11.v1.check",
+        "question": "What is the count for an absent target?",
+        "options": [
+          "1",
+          "n",
+          "-1",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "No matching increment occurs.",
+        "hints": [
+          "The count begins at zero.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare first index, last index and count for the same duplicate-containing input."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.12.v1",
+    "slug": "kinetic.beginner.collections.12.v1",
+    "planning_id": "expand.foundation.collections.12",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Min max and sum",
+    "domain": "shared_programming",
+    "description": "A single traversal can maintain several summaries: sum, minimum and maximum.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Min max and sum",
+      "Return all three summaries from one traversal and test all-negative input."
+    ],
+    "concept_explanation": {
+      "title": "Min max and sum",
+      "text": "A single traversal can maintain several summaries: sum, minimum and maximum. Initialize sum to zero; initialize extrema from an actual element of a nonempty sequence. Specify empty behavior."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[-3,4,1]. Sum=2, min=-3, max=4.",
+      "explanation": "Each summary has its own state and update condition."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.12.v1.practice",
+        "question": "What is sum?",
+        "options": [
+          "2",
+          "8",
+          "-3",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "−3+4+1=2.",
+        "hints": [
+          "Add signed values.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.12.v1.check",
+        "question": "What is a safe initial minimum for nonempty arbitrary integers?",
+        "options": [
+          "Array length",
+          "Always zero",
+          "The first element",
+          "Always −1"
+        ],
+        "correct_index": 2,
+        "explanation": "The first element belongs to the input.",
+        "hints": [
+          "Start with a real candidate.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Return all three summaries from one traversal and test all-negative input."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.13.v1",
+    "slug": "kinetic.beginner.collections.13.v1",
+    "planning_id": "expand.foundation.collections.13",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Reverse traversal",
+    "domain": "shared_programming",
+    "description": "Reverse traversal visits elements from the last valid index toward zero.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reverse traversal",
+      "Compare reverse output with in-place reversal using swaps."
+    ],
+    "concept_explanation": {
+      "title": "Reverse traversal",
+      "text": "Reverse traversal visits elements from the last valid index toward zero. It does not itself reverse or mutate the collection. For an empty collection, avoid accessing a negative starting index."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[1,4,9]; print values at indices 2,1,0.",
+      "explanation": "Output order is 9,4,1 while a stays unchanged."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.13.v1.practice",
+        "question": "Which value prints first?",
+        "options": [
+          "0",
+          "1",
+          "4",
+          "9"
+        ],
+        "correct_index": 3,
+        "explanation": "Index two contains nine.",
+        "hints": [
+          "Begin at length minus one.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.13.v1.check",
+        "question": "Does visiting values in reverse necessarily modify the array?",
+        "options": [
+          "Yes",
+          "No",
+          "Only if sorted",
+          "Only for even length"
+        ],
+        "correct_index": 1,
+        "explanation": "Traversal order alone does not mutate state.",
+        "hints": [
+          "Reading differs from writing.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare reverse output with in-place reversal using swaps."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.14.v1",
+    "slug": "kinetic.beginner.collections.14.v1",
+    "planning_id": "expand.foundation.collections.14",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Two-dimensional indexing",
+    "domain": "shared_programming",
+    "description": "A two-dimensional rectangular array has row and column coordinates.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Two-dimensional indexing",
+      "Identify valid coordinates in a ragged list of rows."
+    ],
+    "concept_explanation": {
+      "title": "Two-dimensional indexing",
+      "text": "A two-dimensional rectangular array has row and column coordinates. In a zero-based r×c grid, valid rows are 0..r−1 and columns 0..c−1. Some languages permit ragged rows, so verify each row length when applicable."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "grid=[[1,2,3],[4,5,6]]; grid[1][2]=6.",
+      "explanation": "There are two rows and three columns."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.14.v1.practice",
+        "question": "What is grid[0][2]?",
+        "options": [
+          "2",
+          "3",
+          "5",
+          "6"
+        ],
+        "correct_index": 1,
+        "explanation": "The first row's third value is three.",
+        "hints": [
+          "Choose row zero then column two.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.14.v1.check",
+        "question": "How many cells in a rectangular 2×3 grid?",
+        "options": [
+          "6",
+          "8",
+          "9",
+          "5"
+        ],
+        "correct_index": 0,
+        "explanation": "Two times three is six.",
+        "hints": [
+          "Multiply rows and columns.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Identify valid coordinates in a ragged list of rows."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.15.v1",
+    "slug": "kinetic.beginner.collections.15.v1",
+    "planning_id": "expand.foundation.collections.15",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Row and column traversal",
+    "domain": "shared_programming",
+    "description": "Row-major traversal visits each row and then its columns.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Row and column traversal",
+      "Write both traversal orders and compare their output for a nonsquare grid."
+    ],
+    "concept_explanation": {
+      "title": "Row and column traversal",
+      "text": "Row-major traversal visits each row and then its columns. Column-major traversal changes the nesting order for a rectangular matrix. Both visit the same coordinates exactly once, but output order differs. Memory layout is language- and representation-dependent."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "grid=[[1,2],[3,4]]. Row order: 1,2,3,4. Column order: 1,3,2,4.",
+      "explanation": "The outer loop selects the major dimension."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.15.v1.practice",
+        "question": "Second value in column-major traversal?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        "correct_index": 1,
+        "explanation": "grid[1][0] is three.",
+        "hints": [
+          "Stay in column zero and advance row.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.15.v1.check",
+        "question": "How many visits for 3 rows and 2 columns?",
+        "options": [
+          "8",
+          "9",
+          "5",
+          "6"
+        ],
+        "correct_index": 3,
+        "explanation": "3×2=6.",
+        "hints": [
+          "Each coordinate is visited once.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write both traversal orders and compare their output for a nonsquare grid."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.16.v1",
+    "slug": "kinetic.beginner.collections.16.v1",
+    "planning_id": "expand.foundation.collections.16",
+    "version": "1.0.0",
+    "skill_id": "dsa.strings",
+    "srs_concept_tag": "dsa.strings",
+    "title": "String length",
+    "domain": "shared_programming",
+    "description": "String length is defined by the language's representation.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "String length",
+      "Compare Python len and Java length on a supplementary Unicode code point."
+    ],
+    "concept_explanation": {
+      "title": "String length",
+      "text": "String length is defined by the language's representation. For ASCII examples, the count of text elements is straightforward. Unicode code points, UTF-16 code units, bytes and user-perceived characters can differ; do not generalize ASCII counting to arbitrary text."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "ASCII string \"code\" contains four letters.",
+      "explanation": "The quotation marks delimiting a literal are not part of its content."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.16.v1.practice",
+        "question": "Length of ASCII \"cat\"?",
+        "options": [
+          "4",
+          "5",
+          "2",
+          "3"
+        ],
+        "correct_index": 3,
+        "explanation": "There are three letters.",
+        "hints": [
+          "Count only the content.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.16.v1.check",
+        "question": "Length of the empty string?",
+        "options": [
+          "Undefined",
+          "0",
+          "1",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "Empty means length zero.",
+        "hints": [
+          "No content elements exist.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare Python len and Java length on a supplementary Unicode code point."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.17.v1",
+    "slug": "kinetic.beginner.collections.17.v1",
+    "planning_id": "expand.foundation.collections.17",
+    "version": "1.0.0",
+    "skill_id": "dsa.strings",
+    "srs_concept_tag": "dsa.strings",
+    "title": "Character traversal",
+    "domain": "shared_programming",
+    "description": "Character traversal inspects text elements in sequence.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Character traversal",
+      "Count vowels in a lowercase ASCII string and test empty input."
+    ],
+    "concept_explanation": {
+      "title": "Character traversal",
+      "text": "Character traversal inspects text elements in sequence. Choose an iteration method that matches the representation and task. For lowercase ASCII examples, a loop can test each letter and update a count."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "s=\"banana\"; count letters equal to 'a'.",
+      "explanation": "The six positions contain three a characters."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.17.v1.practice",
+        "question": "Number of a characters?",
+        "options": [
+          "6",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "a occurs three times.",
+        "hints": [
+          "Inspect each letter.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.17.v1.check",
+        "question": "Which condition counts only lowercase ASCII a?",
+        "options": [
+          "c != 'a'",
+          "c == 'a'",
+          "c == 'b'",
+          "c > 'a'"
+        ],
+        "correct_index": 1,
+        "explanation": "Equality selects matching letters.",
+        "hints": [
+          "Test equality with the requested character.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Count vowels in a lowercase ASCII string and test empty input."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.18.v1",
+    "slug": "kinetic.beginner.collections.18.v1",
+    "planning_id": "expand.foundation.collections.18",
+    "version": "1.0.0",
+    "skill_id": "dsa.strings",
+    "srs_concept_tag": "dsa.strings",
+    "title": "Substring versus subsequence",
+    "domain": "shared_programming",
+    "description": "A substring occupies consecutive positions.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Substring versus subsequence",
+      "Classify candidate substrings and subsequences before selecting an algorithm."
+    ],
+    "concept_explanation": {
+      "title": "Substring versus subsequence",
+      "text": "A substring occupies consecutive positions. A subsequence preserves order but may skip positions. Every substring is a subsequence; the converse is not true. A subarray follows the contiguous convention for arrays."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "s=\"abcd\". \"bc\" is contiguous; \"ac\" preserves order but skips b.",
+      "explanation": "Both are subsequences; only bc is a substring."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.18.v1.practice",
+        "question": "Which is a subsequence but not a substring?",
+        "options": [
+          "ab",
+          "bc",
+          "ad",
+          "cd"
+        ],
+        "correct_index": 2,
+        "explanation": "a and d are separated.",
+        "hints": [
+          "Look for preserved order with a gap.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.18.v1.check",
+        "question": "Is \"dc\" a subsequence of \"abcd\"?",
+        "options": [
+          "No",
+          "Only if contiguous",
+          "Only if sorted",
+          "Yes"
+        ],
+        "correct_index": 0,
+        "explanation": "d occurs after c, not before it.",
+        "hints": [
+          "Original order matters.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Classify candidate substrings and subsequences before selecting an algorithm."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.19.v1",
+    "slug": "kinetic.beginner.collections.19.v1",
+    "planning_id": "expand.foundation.collections.19",
+    "version": "1.0.0",
+    "skill_id": "dsa.strings",
+    "srs_concept_tag": "dsa.strings",
+    "title": "String comparison",
+    "domain": "shared_programming",
+    "description": "String equality compares content under the language's rules, not necessarily object identity.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "String comparison",
+      "Explain why a hash collision does not establish string equality."
+    ],
+    "concept_explanation": {
+      "title": "String comparison",
+      "text": "String equality compares content under the language's rules, not necessarily object identity. Lexicographic order compares the first differing element, with a shorter prefix preceding its extension in ordinary lexicographic ordering. Case, encoding and collation may affect results."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Compare lowercase ASCII \"cat\" and \"car\" lexicographically.",
+      "explanation": "The first difference is t versus r; car comes before cat."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.19.v1.practice",
+        "question": "Which comes first under ASCII lexicographic order?",
+        "options": [
+          "car",
+          "Both equal",
+          "Neither",
+          "cat"
+        ],
+        "correct_index": 0,
+        "explanation": "r precedes t.",
+        "hints": [
+          "Compare the third letters.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.19.v1.check",
+        "question": "Which Java method compares String content for equality?",
+        "options": [
+          "length",
+          "hashCode alone",
+          "== always",
+          "equals"
+        ],
+        "correct_index": 3,
+        "explanation": "String.equals checks content.",
+        "hints": [
+          "Reference identity differs from content.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain why a hash collision does not establish string equality."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.20.v1",
+    "slug": "kinetic.beginner.collections.20.v1",
+    "planning_id": "expand.foundation.collections.20",
+    "version": "1.0.0",
+    "skill_id": "dsa.hashing",
+    "srs_concept_tag": "dsa.hashing",
+    "title": "Frequency counting",
+    "domain": "shared_programming",
+    "description": "A frequency table maps each distinct key to its occurrence count.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Frequency counting",
+      "Use character frequencies to test an ASCII anagram candidate."
+    ],
+    "concept_explanation": {
+      "title": "Frequency counting",
+      "text": "A frequency table maps each distinct key to its occurrence count. Update one counter per item. For a small bounded integer range, direct addressing is simple; arbitrary keys generally need an appropriate mapping structure."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "a=[2,1,2,3,1]; counts={1:2,2:2,3:1}.",
+      "explanation": "The counts sum to five, the number of processed elements."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.20.v1.practice",
+        "question": "Frequency of 2?",
+        "options": [
+          "2",
+          "3",
+          "0",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "Two positions contain two.",
+        "hints": [
+          "Count all twos.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.20.v1.check",
+        "question": "What is frequency of an absent key under a default-zero contract?",
+        "options": [
+          "Undefined always",
+          "-1",
+          "0",
+          "1"
+        ],
+        "correct_index": 2,
+        "explanation": "The default count is zero.",
+        "hints": [
+          "No occurrence contributes.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Use character frequencies to test an ASCII anagram candidate."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.21.v1",
+    "slug": "kinetic.beginner.collections.21.v1",
+    "planning_id": "expand.foundation.collections.21",
+    "version": "1.0.0",
+    "skill_id": "coding.sets",
+    "srs_concept_tag": "coding.sets",
+    "title": "Set membership",
+    "domain": "shared_programming",
+    "description": "A set represents distinct elements and supports membership questions.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Set membership",
+      "Use a set to detect the first repeated value while scanning."
+    ],
+    "concept_explanation": {
+      "title": "Set membership",
+      "text": "A set represents distinct elements and supports membership questions. Repeated insertion of the same key does not create another distinct element under its equality semantics. A set does not preserve occurrence counts by itself."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Insert 4,2,4,7 into a set.",
+      "explanation": "Distinct keys are 2,4,7; cardinality three."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.21.v1.practice",
+        "question": "How many distinct elements?",
+        "options": [
+          "7",
+          "2",
+          "3",
+          "4"
+        ],
+        "correct_index": 2,
+        "explanation": "Four occurs twice but is one key.",
+        "hints": [
+          "Ignore duplicate insertions.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.21.v1.check",
+        "question": "Which structure naturally answers whether a key exists without storing its frequency?",
+        "options": [
+          "Set",
+          "Single counter",
+          "Stack only",
+          "Scalar sum"
+        ],
+        "correct_index": 0,
+        "explanation": "A set represents distinct keys.",
+        "hints": [
+          "Choose membership rather than counting.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Use a set to detect the first repeated value while scanning."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.22.v1",
+    "slug": "kinetic.beginner.collections.22.v1",
+    "planning_id": "expand.foundation.collections.22",
+    "version": "1.0.0",
+    "skill_id": "coding.dictionaries",
+    "srs_concept_tag": "coding.dictionaries",
+    "title": "Key-value lookup",
+    "domain": "shared_programming",
+    "description": "A map associates keys with values.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Key-value lookup",
+      "Implement an item-price lookup with an explicit missing-key policy."
+    ],
+    "concept_explanation": {
+      "title": "Key-value lookup",
+      "text": "A map associates keys with values. Looking up a key retrieves its associated value according to key equality rules. Updating an existing key replaces or changes its value depending on the operation. Missing-key behavior depends on the API."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Map {\"A\":3,\"B\":5}; set key A to 8.",
+      "explanation": "A now maps to eight; B remains five; there are two keys."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.22.v1.practice",
+        "question": "What does lookup B return?",
+        "options": [
+          "3",
+          "5",
+          "8",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "B still maps to five.",
+        "hints": [
+          "Only key A is updated.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.22.v1.check",
+        "question": "How many keys after replacing A's value?",
+        "options": [
+          "2",
+          "3",
+          "8",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "Two keys remain.",
+        "hints": [
+          "Replacing does not add a distinct key.",
+          "Trace the relevant positions, values and updates using the stated collection contract."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Implement an item-price lookup with an explicit missing-key policy."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
   }
 ]
