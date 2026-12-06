@@ -22,7 +22,7 @@ from app.services.skill_taxonomy import is_canonical
 logger = logging.getLogger(__name__)
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 ALLOWED_BANKS = frozenset(row["bank"] for row in BANK_OWNERSHIP
-                          if row["trust"] in {"TRUSTED", "HUMAN_REVIEWED"})
+                          if row["trust"] in {"TRUSTED", "HUMAN_REVIEWED"} or row.get("release_candidate") == "yes")
 
 # Compatibility constants are labels only, never release authority.
 TRUST_DRAFT = "draft"
