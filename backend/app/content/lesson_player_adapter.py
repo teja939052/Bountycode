@@ -49,6 +49,26 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
                           "step_type": "explain", "title": example.get("title") or "Worked example",
                           "content": body, "code": example.get("code"),
                           "example": example.get("problem")})
+    # Teaching cases are public, authored examples, not graded answers.
+    # Do not copy arbitrary nested authoring metadata or assessment keys.
+    if isinstance(example, dict) and "teaching_cases" in example:
+        cases = example["teaching_cases"]
+        if not isinstance(cases, list) or not 2 <= len(cases) <= 4:
+            raise ValueError("Teaching cases require two to four variants")
+        public_cases = []
+        for case in cases:
+            keys = ("label", "code", "illustrative_output", "reasoning")
+            if not isinstance(case, dict) or any(
+                not isinstance(case.get(key), str) or not case[key].strip()
+                for key in keys
+            ):
+                raise ValueError("Invalid authored teaching case")
+            public_cases.append({key: case[key] for key in keys})
+        if len({case["label"] for case in public_cases}) != len(public_cases):
+            raise ValueError("Duplicate teaching case labels")
+        if len(steps) < 2 or steps[-1]["step_id"] != lesson_id + ":example":
+            raise ValueError("Teaching cases require a worked example")
+        steps[-1]["teaching_cases"] = public_cases
     for item in raw.get("interactive_practice", []):
         steps.append(_choice(item, len(steps)+1, "practice"))
     if raw.get("planning_id") and raw.get("trust_status") == "UNVERIFIED":
