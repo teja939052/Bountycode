@@ -9,7 +9,10 @@ from app.services.skill_taxonomy import all_canonical_ids
 
 BLUEPRINTS = company_blueprints["company_blueprints"]
 ALIASES = {"tcs":"tcs_nqt","tcs_nqt":"tcs_nqt","tata_consultancy_services":"tcs_nqt",
-           "wipro":"wipro_nlth","wipro_nlth":"wipro_nlth"}
+           "wipro":"wipro_nlth","wipro_nlth":"wipro_nlth",
+           "cognizant_genc":"cognizant","cognizant_gen_c":"cognizant","hcl_tech":"hcltech",
+           "hcl_technologies":"hcltech","lti_mindtree":"ltimindtree","nttdata":"ntt_data",
+           "dxc_technology":"dxc","persistent_systems":"persistent","techmahindra":"tech_mahindra"}
 GROUPS = {
     "quantitative_aptitude":{"aptitude"}, "numerical_ability":{"aptitude"},
     "logical_reasoning":{"reasoning","pseudocode"}, "reasoning_ability":{"reasoning","pseudocode"},
