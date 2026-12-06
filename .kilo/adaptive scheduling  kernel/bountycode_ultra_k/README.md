@@ -1,0 +1,8 @@
+# Ultra K — adaptive coaching candidate
+Adds advisory coaching over H discovery sessions and I transfer families. J host may render CoachingPanel with authenticated server advice. No new canonical scheduler, mastery, reward, or SRS writer. No LLM provider is called. No production data is modified.
+
+Integration: in an authenticated server handler, use the existing H connection and authorization boundary; load_history(conn,catalog,authenticated_owner,now) then guidance(summary,authorized_mission_id). Do not accept owner from browser. Pass only guidance to CoachingPanel; optional practice callback must enforce existing authorized practice issuance. For tutoring, use tutor_context with authorized current session view, apply provider input/output safety and budget separately. Never put answer keys in client assets.
+
+History uses session creation timestamps (not individual attempt times), latest 500 nonrevoked sessions within 30 days; this is an advisory approximation, not a calibrated student model. Two recent clean stage observations suppress a repair suggestion; repeated same-choice observations within a single session cannot trigger repeated-candidate classification. Draft and preview sessions are excluded. No actual PostgreSQL test, API route registration, React build, live AI/voice, canonical planner or assessment integration has been done. Existing copied dependencies must be compared before merging, not overwritten blindly. All content remains draft. Test fixture temporarily changes a catalog in memory only.
+
+Run: PYTHONPATH=backend python -m unittest discover -s backend/tests -v

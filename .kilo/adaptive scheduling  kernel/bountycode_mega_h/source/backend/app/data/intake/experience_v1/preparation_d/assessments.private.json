@@ -1,0 +1,794 @@
+[
+  {
+    "id": "prep.d.ct-foundation.recognition",
+    "lens_id": "ct-foundation",
+    "reference_answer": "-8",
+    "progressive_hints": [
+      "Use an actual element",
+      "Avoid initializing to zero"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.ct-foundation.transfer",
+    "lens_id": "ct-foundation",
+    "reference_answer": "The stored maximum equals the maximum of the first k elements.",
+    "progressive_hints": [
+      "Describe the processed prefix",
+      "State what the variable represents"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.array.recognition",
+    "lens_id": "array",
+    "reference_answer": "1,2",
+    "progressive_hints": [
+      "Store earlier values",
+      "At 6 search for 1"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.array.transfer",
+    "lens_id": "array",
+    "reference_answer": "3",
+    "progressive_hints": [
+      "Count equality",
+      "Include the first element"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.prefix.recognition",
+    "lens_id": "prefix",
+    "reference_answer": "12",
+    "progressive_hints": [
+      "Build prefix sums",
+      "Subtract prefix before index 1"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.prefix.transfer",
+    "lens_id": "prefix",
+    "reference_answer": "0,3,3,0",
+    "progressive_hints": [
+      "Mark start and one past end",
+      "Accumulate the differences"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.windows.recognition",
+    "lens_id": "windows",
+    "reference_answer": "12",
+    "progressive_hints": [
+      "Compute the first sum",
+      "Remove outgoing and add incoming"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.windows.transfer",
+    "lens_id": "windows",
+    "reference_answer": "3,8",
+    "progressive_hints": [
+      "Begin at both ends",
+      "Move the smaller end when sum is too small"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.search.recognition",
+    "lens_id": "search",
+    "reference_answer": "2",
+    "progressive_hints": [
+      "Keep an inclusive candidate boundary",
+      "Move left after finding a qualifying value"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.search.transfer",
+    "lens_id": "search",
+    "reference_answer": "6",
+    "progressive_hints": [
+      "Check monotonicity",
+      "Round 17/3 upward"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.sort.recognition",
+    "lens_id": "sort",
+    "reference_answer": "Y,W,X,Z",
+    "progressive_hints": [
+      "Sort keys first",
+      "Keep equal-key input order"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.sort.transfer",
+    "lens_id": "sort",
+    "reference_answer": "2",
+    "progressive_hints": [
+      "Compare earlier and later positions",
+      "Count pairs where earlier is larger"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.linked.recognition",
+    "lens_id": "linked",
+    "reference_answer": "9,4,1",
+    "progressive_hints": [
+      "Save next before overwriting",
+      "Advance previous and current"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.linked.transfer",
+    "lens_id": "linked",
+    "reference_answer": "A cycle exists.",
+    "progressive_hints": [
+      "Compare node identity",
+      "Acyclic fast pointer eventually reaches null"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.stack.recognition",
+    "lens_id": "stack",
+    "reference_answer": "No",
+    "progressive_hints": [
+      "Track the latest opening symbol",
+      "The first closing parenthesis mismatches the top"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.stack.transfer",
+    "lens_id": "stack",
+    "reference_answer": "3,3,null",
+    "progressive_hints": [
+      "Scan to the right",
+      "Equal values do not count"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.interval.recognition",
+    "lens_id": "interval",
+    "reference_answer": "[1,5],[7,8]",
+    "progressive_hints": [
+      "Sort starts",
+      "Extend current end for overlap"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.interval.transfer",
+    "lens_id": "interval",
+    "reference_answer": "2",
+    "progressive_hints": [
+      "Process ending events before starts at equal time",
+      "Check the overlap at time 2 and 3"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.backtracking.recognition",
+    "lens_id": "backtracking",
+    "reference_answer": "8",
+    "progressive_hints": [
+      "Each element has two choices",
+      "Multiply independent choices"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.backtracking.transfer",
+    "lens_id": "backtracking",
+    "reference_answer": "3",
+    "progressive_hints": [
+      "Start from 3 factorial",
+      "Divide by duplicate A factorial"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.trees.recognition",
+    "lens_id": "trees",
+    "reference_answer": "A,B,D,C",
+    "progressive_hints": [
+      "Visit root first",
+      "Complete left subtree before right"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.trees.transfer",
+    "lens_id": "trees",
+    "reference_answer": "3",
+    "progressive_hints": [
+      "Find the longest path between any nodes",
+      "D to C passes through B and A"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.graph.recognition",
+    "lens_id": "graph",
+    "reference_answer": "2",
+    "progressive_hints": [
+      "Use levels from A",
+      "A reaches C directly"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.graph.transfer",
+    "lens_id": "graph",
+    "reference_answer": "No",
+    "progressive_hints": [
+      "Every edge imposes an order",
+      "A cycle contradicts that order"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.paths.recognition",
+    "lens_id": "paths",
+    "reference_answer": "5",
+    "progressive_hints": [
+      "Compare direct and indirect routes",
+      "Add path edge weights"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.paths.transfer",
+    "lens_id": "paths",
+    "reference_answer": "5",
+    "progressive_hints": [
+      "Choose smallest edges without a cycle",
+      "Two edges connect three vertices"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.dp.recognition",
+    "lens_id": "dp",
+    "reference_answer": "2",
+    "progressive_hints": [
+      "Consider last coin",
+      "5+3 is feasible"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.dp.transfer",
+    "lens_id": "dp",
+    "reference_answer": "5",
+    "progressive_hints": [
+      "Set ways(0)=1",
+      "Sum ways(n-1) and ways(n-2)"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.math.recognition",
+    "lens_id": "math",
+    "reference_answer": "6",
+    "progressive_hints": [
+      "Replace larger pair by divisor and remainder",
+      "Repeat until remainder zero"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.math.transfer",
+    "lens_id": "math",
+    "reference_answer": "8",
+    "progressive_hints": [
+      "Write 1101 and 1010",
+      "Keep bits that are one in both"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.strings.recognition",
+    "lens_id": "strings",
+    "reference_answer": "0,1,2",
+    "progressive_hints": [
+      "Allow overlapping matches",
+      "Check every viable start"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.strings.transfer",
+    "lens_id": "strings",
+    "reference_answer": "AB",
+    "progressive_hints": [
+      "Exclude the full string",
+      "Compare prefix and suffix lengths"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.analysis.recognition",
+    "lens_id": "analysis",
+    "reference_answer": "5",
+    "progressive_hints": [
+      "List powers of two",
+      "16 is still below 17"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.analysis.transfer",
+    "lens_id": "analysis",
+    "reference_answer": "O(n)",
+    "progressive_hints": [
+      "Count movements across the entire run",
+      "Add the two bounds"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.sql-query.recognition",
+    "lens_id": "sql-query",
+    "reference_answer": "HAVING",
+    "progressive_hints": [
+      "Identify whether the condition uses an aggregate",
+      "It acts after grouping"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.sql-query.transfer",
+    "lens_id": "sql-query",
+    "reference_answer": "Yes",
+    "progressive_hints": [
+      "Preserve all rows from left relation",
+      "Right columns become NULL"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.database.recognition",
+    "lens_id": "database",
+    "reference_answer": "Yes",
+    "progressive_hints": [
+      "Compute closure of A",
+      "Check if it contains every attribute"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.database.transfer",
+    "lens_id": "database",
+    "reference_answer": "Dirty read",
+    "progressive_hints": [
+      "Focus on commit status",
+      "Distinguish from rereading committed changes"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.systems.recognition",
+    "lens_id": "systems",
+    "reference_answer": "8/3",
+    "progressive_hints": [
+      "Wait equals earlier burst total",
+      "Average 0,2,6"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.systems.transfer",
+    "lens_id": "systems",
+    "reference_answer": "2",
+    "progressive_hints": [
+      "Divide by page size",
+      "Use remainder"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.network.recognition",
+    "lens_id": "network",
+    "reference_answer": "TCP",
+    "progressive_hints": [
+      "Consider retransmission and ordering",
+      "UDP datagrams do not guarantee delivery"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.network.transfer",
+    "lens_id": "network",
+    "reference_answer": "16",
+    "progressive_hints": [
+      "IPv4 has 32 bits",
+      "Compute 2^(32-28)"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.ratio.recognition",
+    "lens_id": "ratio",
+    "reference_answer": "495",
+    "progressive_hints": [
+      "Use 1.1 then 0.9",
+      "Apply to 500"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.ratio.transfer",
+    "lens_id": "ratio",
+    "reference_answer": "2",
+    "progressive_hints": [
+      "Add hourly rates",
+      "Invert total rate"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.algebra.recognition",
+    "lens_id": "algebra",
+    "reference_answer": "7",
+    "progressive_hints": [
+      "Subtract 5",
+      "Divide by 3"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.algebra.transfer",
+    "lens_id": "algebra",
+    "reference_answer": "23",
+    "progressive_hints": [
+      "Use a+(n-1)d",
+      "There are seven increments"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.counting.recognition",
+    "lens_id": "counting",
+    "reference_answer": "10",
+    "progressive_hints": [
+      "Count ordered pairs first",
+      "Divide by 2"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.counting.transfer",
+    "lens_id": "counting",
+    "reference_answer": "1/3",
+    "progressive_hints": [
+      "Restrict sample space to 2,4,6",
+      "Only one favorable result"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.data.recognition",
+    "lens_id": "data",
+    "reference_answer": "25%",
+    "progressive_hints": [
+      "Find difference 20",
+      "Divide by original 80"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.data.transfer",
+    "lens_id": "data",
+    "reference_answer": "22",
+    "progressive_hints": [
+      "Add length and width",
+      "Double the sum"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.logic.recognition",
+    "lens_id": "logic",
+    "reference_answer": "No",
+    "progressive_hints": [
+      "Check implication direction",
+      "Find a counterexample"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.logic.transfer",
+    "lens_id": "logic",
+    "reference_answer": "East",
+    "progressive_hints": [
+      "Track each turn",
+      "Update direction rather than position"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.communication.recognition",
+    "lens_id": "communication",
+    "reference_answer": "is",
+    "progressive_hints": [
+      "Find the head noun",
+      "Box is singular"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.communication.transfer",
+    "lens_id": "communication",
+    "reference_answer": "She enjoys reading, writing and swimming.",
+    "progressive_hints": [
+      "Keep the first two gerunds",
+      "Match the third form"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.engineering.recognition",
+    "lens_id": "engineering",
+    "reference_answer": "git revert",
+    "progressive_hints": [
+      "Avoid rewriting shared history",
+      "Create a new commit"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.engineering.transfer",
+    "lens_id": "engineering",
+    "reference_answer": "Integration test",
+    "progressive_hints": [
+      "Multiple components collaborate",
+      "Not an isolated unit"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.technical-interview.recognition",
+    "lens_id": "technical-interview",
+    "reference_answer": "O(n)",
+    "progressive_hints": [
+      "Count visits",
+      "Each element is visited once"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.technical-interview.transfer",
+    "lens_id": "technical-interview",
+    "reference_answer": "Empty array",
+    "progressive_hints": [
+      "Challenge the nonempty assumption",
+      "No maximum exists without a policy"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.language-c.recognition",
+    "lens_id": "language-c",
+    "reference_answer": "No",
+    "progressive_hints": [
+      "Indices begin at zero",
+      "3 is one past the last element"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.language-c.transfer",
+    "lens_id": "language-c",
+    "reference_answer": "free",
+    "progressive_hints": [
+      "Match allocation and deallocation",
+      "Use the C library function"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.language-cpp.recognition",
+    "lens_id": "language-cpp",
+    "reference_answer": "No",
+    "progressive_hints": [
+      "Unique ownership forbids copying",
+      "Moving transfers ownership"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.language-cpp.transfer",
+    "lens_id": "language-cpp",
+    "reference_answer": "std::vector",
+    "progressive_hints": [
+      "Think dynamic array",
+      "Unlike list, supports indexing"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.language-python.recognition",
+    "lens_id": "language-python",
+    "reference_answer": "2",
+    "progressive_hints": [
+      "Both names reference the same list",
+      "Append mutates the object"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.language-python.transfer",
+    "lens_id": "language-python",
+    "reference_answer": "A shallow copy.",
+    "progressive_hints": [
+      "New outer list",
+      "Nested objects may remain shared"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.language-java.recognition",
+    "lens_id": "language-java",
+    "reference_answer": "No",
+    "progressive_hints": [
+      "Parameter holds a copy",
+      "Reassignment affects only local variable"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prep.d.language-java.transfer",
+    "lens_id": "language-java",
+    "reference_answer": "hashCode",
+    "progressive_hints": [
+      "Recall equals contract",
+      "Equal objects require equal hash codes"
+    ],
+    "grading_status": "REVIEW_REQUIRED",
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  }
+]

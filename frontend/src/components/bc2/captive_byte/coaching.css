@@ -1,0 +1,304 @@
+/* Captain Byte - Adaptive Coaching Component Styles */
+.captain-byte {
+  position: relative;
+  display: inline-block;
+  z-index: 1000;
+}
+
+.captain-byte-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #176B50;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.captain-byte-btn:hover {
+  background: #145A44;
+  transform: translateY(-2px);
+}
+
+.captain-byte-btn:focus {
+  outline: 2px solid #C9F36B;
+  outline-offset: 2px;
+}
+
+.captain-byte-btn--disabled {
+  background: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.captain-byte-icon {
+  font-size: 18px;
+}
+
+.captain-byte-label {
+  font-weight: 600;
+}
+
+.captain-byte-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #C9F36B;
+  color: #182820;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+}
+
+.captain-byte-panel {
+  position: absolute;
+  bottom: 60px;
+  right: 0;
+  width: 380px;
+  max-height: 500px;
+  background: #FFFFFF;
+  border: 1px solid #E3EDE6;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1001;
+}
+
+.captain-byte-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: #F7F9F8;
+  border-bottom: 1px solid #E3EDE6;
+}
+
+.captain-byte-header-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #182820;
+}
+
+.captain-byte-header-subtitle {
+  font-size: 12px;
+  color: #4A5A54;
+  margin-top: 2px;
+}
+
+.captain-byte-close {
+  background: none;
+  border: none;
+  color: #4A5A54;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  line-height: 1;
+}
+
+.captain-byte-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.captain-byte-message {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.captain-byte-message--user {
+  align-self: flex-end;
+  background: #E3EDE6;
+  color: #182820;
+  border-bottom-right-radius: 4px;
+}
+
+.captain-byte-message--captain {
+  align-self: flex-start;
+  background: #FFFFFF;
+  border: 1px solid #E3EDE6;
+  color: #182820;
+  border-top-left-radius: 4px;
+}
+
+.captain-byte-message--typing {
+  align-self: flex-start;
+  background: #FFFFFF;
+  color: #4A5A54;
+  font-style: italic;
+}
+
+.captain-byte-message--error {
+  align-self: flex-start;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+}
+
+.captain-byte-message-typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background: #4A5A54;
+  border-radius: 50%;
+  animation: typing 1.4s infinite both;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 80%, 100% { transform: scale(0.5); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.captain-byte-input-form {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  background: #FFFFFF;
+  border-top: 1px solid #E3EDE6;
+}
+
+.captain-byte-input-form input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #E3EDE6;
+  border-radius: 24px;
+  font-size: 14px;
+  color: #182820;
+  outline: none;
+}
+
+.captain-byte-input-form input:focus {
+  border-color: #176B50;
+}
+
+.captain-byte-input-form input:disabled {
+  background: #F3F4F6;
+  cursor: not-allowed;
+}
+
+.captain-byte-send-btn {
+  padding: 10px 20px;
+  background: #176B50;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.captain-byte-send-btn:hover:not(:disabled) {
+  background: #145A44;
+}
+
+.captain-byte-send-btn:disabled {
+  background: #E5E7EB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+.captain-byte-footer {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #F7F9F8;
+  border-top: 1px solid #E3EDE6;
+}
+
+.captain-byte-btn {
+  flex: 1;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border: 1px solid #E3EDE6;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #182820;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.captain-byte-btn:hover {
+  background: #E3EDE6;
+  border-color: #176B50;
+}
+
+.captain-byte-btn:focus {
+  outline: 2px solid #C9F36B;
+  outline-offset: 2px;
+}
+
+.captain-byte-btn--hint {
+  background: #E3EDE6;
+  color: #176B50;
+  border-color: #C9F36B;
+}
+
+.captain-byte-btn--hint:hover {
+  background: #C9F36B;
+}
+
+.captain-byte-btn--explain {
+  background: #E3EDE6;
+  color: #176B50;
+  border-color: #176B50;
+}
+
+.captain-byte-btn--explain:hover {
+  background: #176B50;
+  color: #FFFFFF;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .captain-byte-panel {
+    width: calc(100vw - 32px);
+    right: 16px;
+    bottom: 16px;
+    max-height: 60vh;
+  }
+  
+  .captain-byte-toggle {
+    bottom: 20px;
+    right: 20px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .captain-byte-btn,
+  .captain-byte-toggle,
+  .captain-byte-message--typing {
+    transition: none;
+    animation: none;
+  }
+  
+  .typing-dot {
+    animation: none;
+    opacity: 0.5;
+  }
+}

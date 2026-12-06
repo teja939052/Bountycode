@@ -1,0 +1,1081 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.001",
+    "topic": "Number series",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Number series: Translate the clues into a model and derive a supported answer.",
+    "concept": "Inspect differences, ratios or alternating patterns; infer the intended rule, recognizing finite sequences are not uniquely determined.",
+    "trace": [
+      "3,7,11,15",
+      "constant +4",
+      "next19"
+    ],
+    "captain_byte": {
+      "concept_narration": "Inspect differences, ratios or alternating patterns; infer the intended rule, recognizing finite sequences are not uniquely determined.",
+      "trace_narration": [
+        "3,7,11,15",
+        "constant +4",
+        "next19"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.001",
+      "prompt": "Next in 2,6,18,54 assuming geometric rule?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.002",
+    "topic": "Letter series",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Letter series: Translate the clues into a model and derive a supported answer.",
+    "concept": "Map letters to alphabet positions and examine shifts; specify wrapping if needed.",
+    "trace": [
+      "B,D,F,H",
+      "positions2,4,6,8",
+      "next J"
+    ],
+    "captain_byte": {
+      "concept_narration": "Map letters to alphabet positions and examine shifts; specify wrapping if needed.",
+      "trace_narration": [
+        "B,D,F,H",
+        "positions2,4,6,8",
+        "next J"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.002",
+      "prompt": "Next in C,F,I,L with constant shift?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.003",
+    "topic": "Analogies",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Analogies: Translate the clues into a model and derive a supported answer.",
+    "concept": "Identify relation between first pair and apply same relation to second, not superficial word similarity.",
+    "trace": [
+      "bird:nest :: bee:hive",
+      "dwelling relation"
+    ],
+    "captain_byte": {
+      "concept_narration": "Identify relation between first pair and apply same relation to second, not superficial word similarity.",
+      "trace_narration": [
+        "bird:nest :: bee:hive",
+        "dwelling relation"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.003",
+      "prompt": "Book:read :: song: ?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.004",
+    "topic": "Classification",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Classification: Translate the clues into a model and derive a supported answer.",
+    "concept": "Find an item differing on the stated common property; avoid relying on arbitrary categories.",
+    "trace": [
+      "2,3,5,9",
+      "first three prime,9 composite"
+    ],
+    "captain_byte": {
+      "concept_narration": "Find an item differing on the stated common property; avoid relying on arbitrary categories.",
+      "trace_narration": [
+        "2,3,5,9",
+        "first three prime,9 composite"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.004",
+      "prompt": "Odd one out among 4,9,16,20 by perfect-square property?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.005",
+    "topic": "Coding decoding",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Coding decoding: Translate the clues into a model and derive a supported answer.",
+    "concept": "Infer transformation rule from examples then apply consistently to each symbol.",
+    "trace": [
+      "CAT→DBU using +1 alphabet shift",
+      "C→D,A→B,T→U"
+    ],
+    "captain_byte": {
+      "concept_narration": "Infer transformation rule from examples then apply consistently to each symbol.",
+      "trace_narration": [
+        "CAT→DBU using +1 alphabet shift",
+        "C→D,A→B,T→U"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.005",
+      "prompt": "Encode DOG using same rule.",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.006",
+    "topic": "Directions",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Directions: Translate the clues into a model and derive a supported answer.",
+    "concept": "Track movement on coordinate plane with north +y,east +x; turn relative to current heading.",
+    "trace": [
+      "start(0,0)",
+      "north3 (0,3)",
+      "east4 (4,3)",
+      "distance5"
+    ],
+    "captain_byte": {
+      "concept_narration": "Track movement on coordinate plane with north +y,east +x; turn relative to current heading.",
+      "trace_narration": [
+        "start(0,0)",
+        "north3 (0,3)",
+        "east4 (4,3)",
+        "distance5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.006",
+      "prompt": "From origin go south2 then west2; which direction from start?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "directions",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.007",
+    "topic": "Blood relations",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Blood relations: Translate the clues into a model and derive a supported answer.",
+    "concept": "Translate stated relationships into a family graph; avoid guessing unstated genders or relationships.",
+    "trace": [
+      "A is B's mother; B is C's father",
+      "A is C's grandmother"
+    ],
+    "captain_byte": {
+      "concept_narration": "Translate stated relationships into a family graph; avoid guessing unstated genders or relationships.",
+      "trace_narration": [
+        "A is B's mother; B is C's father",
+        "A is C's grandmother"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.007",
+      "prompt": "If X is Y's sister and Y is Z's mother, how is X related to Z?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.008",
+    "topic": "Ranking",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Ranking: Translate the clues into a model and derive a supported answer.",
+    "concept": "In a line of n people, rank from bottom=n−rank from top+1; adjust for ties only if specified.",
+    "trace": [
+      "20 people, rank6 from top",
+      "bottom rank15"
+    ],
+    "captain_byte": {
+      "concept_narration": "In a line of n people, rank from bottom=n−rank from top+1; adjust for ties only if specified.",
+      "trace_narration": [
+        "20 people, rank6 from top",
+        "bottom rank15"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.008",
+      "prompt": "Rank from bottom for 8th from top out of30?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.009",
+    "topic": "Linear seating",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Linear seating: Translate the clues into a model and derive a supported answer.",
+    "concept": "Represent positions as ordered slots and translate adjacency/direction constraints; explicitly define facing direction.",
+    "trace": [
+      "A left of B, B immediately left of C",
+      "A,B,C in three slots"
+    ],
+    "captain_byte": {
+      "concept_narration": "Represent positions as ordered slots and translate adjacency/direction constraints; explicitly define facing direction.",
+      "trace_narration": [
+        "A left of B, B immediately left of C",
+        "A,B,C in three slots"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.009",
+      "prompt": "Who is between A and C?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.010",
+    "topic": "Circular seating",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Circular seating: Translate the clues into a model and derive a supported answer.",
+    "concept": "Fix one reference position to remove rotational symmetry; relative clockwise order matters, facing affects left/right language.",
+    "trace": [
+      "clockwise A,B,C,D",
+      "B next clockwise from A",
+      "C opposite A"
+    ],
+    "captain_byte": {
+      "concept_narration": "Fix one reference position to remove rotational symmetry; relative clockwise order matters, facing affects left/right language.",
+      "trace_narration": [
+        "clockwise A,B,C,D",
+        "B next clockwise from A",
+        "C opposite A"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.010",
+      "prompt": "Who is opposite B in four-seat arrangement?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.011",
+    "topic": "Floor puzzles",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Floor puzzles: Translate the clues into a model and derive a supported answer.",
+    "concept": "Assign entities to numbered floors with constraints and eliminate impossible placements.",
+    "trace": [
+      "floors1..3, A above B, C below B",
+      "top A,middle B,bottom C"
+    ],
+    "captain_byte": {
+      "concept_narration": "Assign entities to numbered floors with constraints and eliminate impossible placements.",
+      "trace_narration": [
+        "floors1..3, A above B, C below B",
+        "top A,middle B,bottom C"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.011",
+      "prompt": "Who lives on floor2?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.012",
+    "topic": "Scheduling",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Scheduling: Translate the clues into a model and derive a supported answer.",
+    "concept": "Map events to times and apply precedence and resource constraints; detect inconsistencies.",
+    "trace": [
+      "A before B, C after B",
+      "sequence A,B,C"
+    ],
+    "captain_byte": {
+      "concept_narration": "Map events to times and apply precedence and resource constraints; detect inconsistencies.",
+      "trace_narration": [
+        "A before B, C after B",
+        "sequence A,B,C"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.012",
+      "prompt": "Which event must be last among three?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.013",
+    "topic": "Syllogisms",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Syllogisms: Translate the clues into a model and derive a supported answer.",
+    "concept": "Use set inclusion and existence carefully; universal statements alone do not imply nonempty classes in modern logic.",
+    "trace": [
+      "All A are B; all B are C",
+      "all A are C"
+    ],
+    "captain_byte": {
+      "concept_narration": "Use set inclusion and existence carefully; universal statements alone do not imply nonempty classes in modern logic.",
+      "trace_narration": [
+        "All A are B; all B are C",
+        "all A are C"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.013",
+      "prompt": "Does some A exists follow from these premises alone?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.014",
+    "topic": "Venn diagrams",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Venn diagrams: Translate the clues into a model and derive a supported answer.",
+    "concept": "Visualize sets and intersections; use disjoint regions to prevent double counting.",
+    "trace": [
+      "A count8,B count6,both2",
+      "A only6,B only4,both2",
+      "union12"
+    ],
+    "captain_byte": {
+      "concept_narration": "Visualize sets and intersections; use disjoint regions to prevent double counting.",
+      "trace_narration": [
+        "A count8,B count6,both2",
+        "A only6,B only4,both2",
+        "union12"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.014",
+      "prompt": "How many belong only to B?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.015",
+    "topic": "Statement assumptions",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Statement assumptions: Translate the clues into a model and derive a supported answer.",
+    "concept": "An assumption is unstated premise required for reasoning; distinguish necessary from merely plausible.",
+    "trace": [
+      "Advice: Take an umbrella because rain is expected.",
+      "Identify the implicit link: an umbrella can protect someone from rain."
+    ],
+    "captain_byte": {
+      "concept_narration": "An assumption is unstated premise required for reasoning; distinguish necessary from merely plausible.",
+      "trace_narration": [
+        "Advice: Take an umbrella because rain is expected.",
+        "Identify the implicit link: an umbrella can protect someone from rain."
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.015",
+      "prompt": "Must it assume rain is absolutely certain?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.016",
+    "topic": "Statement conclusions",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Statement conclusions: Translate the clues into a model and derive a supported answer.",
+    "concept": "A conclusion must follow logically from premises, not merely sound likely.",
+    "trace": [
+      "All registered candidates have ID; Maya registered",
+      "Maya has ID"
+    ],
+    "captain_byte": {
+      "concept_narration": "A conclusion must follow logically from premises, not merely sound likely.",
+      "trace_narration": [
+        "All registered candidates have ID; Maya registered",
+        "Maya has ID"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.016",
+      "prompt": "If Maya has ID, must she be registered based solely on rule?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.017",
+    "topic": "Cause effect",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Cause effect: Translate the clues into a model and derive a supported answer.",
+    "concept": "Correlation and sequence alone do not establish causation; consider confounders, reverse direction and mechanisms.",
+    "trace": [
+      "ice cream sales and swimming both rise in summer",
+      "heat can explain both"
+    ],
+    "captain_byte": {
+      "concept_narration": "Correlation and sequence alone do not establish causation; consider confounders, reverse direction and mechanisms.",
+      "trace_narration": [
+        "ice cream sales and swimming both rise in summer",
+        "heat can explain both"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.017",
+      "prompt": "Does correlation alone prove ice cream causes swimming?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.018",
+    "topic": "Data sufficiency",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Data sufficiency: Translate the clues into a model and derive a supported answer.",
+    "concept": "Ask whether information uniquely determines answer, not whether it seems useful; evaluate statements separately and jointly.",
+    "trace": [
+      "Find x; I x+y=10, II y=4",
+      "neither alone fixes x",
+      "together x=6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Ask whether information uniquely determines answer, not whether it seems useful; evaluate statements separately and jointly.",
+      "trace_narration": [
+        "Find x; I x+y=10, II y=4",
+        "neither alone fixes x",
+        "together x=6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.018",
+      "prompt": "Are I and II together sufficient?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.019",
+    "topic": "Input output",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Input output: Translate the clues into a model and derive a supported answer.",
+    "concept": "Identify machine transformation rule across steps, then apply it without changing assumptions.",
+    "trace": [
+      "input [5,2,4]",
+      "step1 smallest to front [2,5,4]",
+      "step2 next smallest [2,4,5]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Identify machine transformation rule across steps, then apply it without changing assumptions.",
+      "trace_narration": [
+        "input [5,2,4]",
+        "step1 smallest to front [2,5,4]",
+        "step2 next smallest [2,4,5]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.019",
+      "prompt": "After step1 on [7,3,6], what sequence?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.020",
+    "topic": "Clocks",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Clocks: Translate the clues into a model and derive a supported answer.",
+    "concept": "Hour hand moves 0.5°/min, minute hand 6°/min; angle is smaller difference modulo 360.",
+    "trace": [
+      "3:00",
+      "hour90°,minute0°",
+      "angle90°"
+    ],
+    "captain_byte": {
+      "concept_narration": "Hour hand moves 0.5°/min, minute hand 6°/min; angle is smaller difference modulo 360.",
+      "trace_narration": [
+        "3:00",
+        "hour90°,minute0°",
+        "angle90°"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.020",
+      "prompt": "Smaller angle at 6:00?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.021",
+    "topic": "Calendars",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Calendars: Translate the clues into a model and derive a supported answer.",
+    "concept": "Weekday shifts by elapsed days modulo7; leap year Gregorian rule uses divisible by4 except centuries unless divisible by400.",
+    "trace": [
+      "Monday +10 days",
+      "+3 mod7",
+      "Thursday"
+    ],
+    "captain_byte": {
+      "concept_narration": "Weekday shifts by elapsed days modulo7; leap year Gregorian rule uses divisible by4 except centuries unless divisible by400.",
+      "trace_narration": [
+        "Monday +10 days",
+        "+3 mod7",
+        "Thursday"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.021",
+      "prompt": "What weekday is 15 days after Tuesday?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.022",
+    "topic": "Cubes",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Cubes: Translate the clues into a model and derive a supported answer.",
+    "concept": "Painted-cube cutting counts corner, edge, face-interior and internal small cubes based on subdivisions.",
+    "trace": [
+      "3×3×3 cube all outer faces painted",
+      "8 corners with3 faces",
+      "center unpainted"
+    ],
+    "captain_byte": {
+      "concept_narration": "Painted-cube cutting counts corner, edge, face-interior and internal small cubes based on subdivisions.",
+      "trace_narration": [
+        "3×3×3 cube all outer faces painted",
+        "8 corners with3 faces",
+        "center unpainted"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.022",
+      "prompt": "How many small cubes have exactly 3 painted faces?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.023",
+    "topic": "Dice",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Dice: Translate the clues into a model and derive a supported answer.",
+    "concept": "Opposite faces depend on stated die convention; ordinary standard die opposite faces sum7.",
+    "trace": [
+      "standard die top2",
+      "opposite5",
+      "adjacent other faces"
+    ],
+    "captain_byte": {
+      "concept_narration": "Opposite faces depend on stated die convention; ordinary standard die opposite faces sum7.",
+      "trace_narration": [
+        "standard die top2",
+        "opposite5",
+        "adjacent other faces"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.023",
+      "prompt": "What is opposite face of 6 on standard die?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.024",
+    "topic": "Pattern completion",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pattern completion: Translate the clues into a model and derive a supported answer.",
+    "concept": "Find transformation across positions or figures, separating changes in rotation, count and shape.",
+    "trace": [
+      "triangle rotations 0°,90°,180°",
+      "next270° assuming +90°"
+    ],
+    "captain_byte": {
+      "concept_narration": "Find transformation across positions or figures, separating changes in rotation, count and shape.",
+      "trace_narration": [
+        "triangle rotations 0°,90°,180°",
+        "next270° assuming +90°"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.024",
+      "prompt": "Next orientation after 270° under same cycle?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.reasoning.025",
+    "topic": "Critical reasoning",
+    "domain": "reasoning",
+    "domain_label": "Logical reasoning",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Critical reasoning: Translate the clues into a model and derive a supported answer.",
+    "concept": "Evaluate premise-conclusion links, alternative explanations and counterexamples; separate validity from factual truth.",
+    "trace": [
+      "\"All successful tests imply software safe\" counterexample untested defect",
+      "claim too broad"
+    ],
+    "captain_byte": {
+      "concept_narration": "Evaluate premise-conclusion links, alternative explanations and counterexamples; separate validity from factual truth.",
+      "trace_narration": [
+        "\"All successful tests imply software safe\" counterexample untested defect",
+        "claim too broad"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.reasoning.025",
+      "prompt": "What weakens claim that one positive survey proves all customers satisfied?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.reasoning.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

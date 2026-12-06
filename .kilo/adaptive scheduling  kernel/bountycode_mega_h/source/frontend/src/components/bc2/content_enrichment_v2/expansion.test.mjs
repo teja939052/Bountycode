@@ -1,0 +1,16 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {runLab} from './engines.mjs';
+test("meanLab",()=>{const r=runLab("meanLab",{"values": "2,4,9"});assert.deepEqual(r.result,5);assert.ok(r.frames.length);});
+test("profitLab",()=>{const r=runLab("profitLab",{"cost": "80", "sale": "100"});assert.deepEqual(r.result,25);assert.ok(r.frames.length);});
+test("speedLab",()=>{const r=runLab("speedLab",{"distance": "120", "hours": "3"});assert.deepEqual(r.result,40);assert.ok(r.frames.length);});
+test("trainLab",()=>{const r=runLab("trainLab",{"train": "100", "platform": "200", "speed": "15"});assert.deepEqual(r.result,20);assert.ok(r.frames.length);});
+test("boatLab",()=>{const r=runLab("boatLab",{"boat": "12", "stream": "3"});assert.deepEqual(r.result,[9, 15]);assert.ok(r.frames.length);});
+test("chooseLab",()=>{const r=runLab("chooseLab",{"n": "5", "r": "2"});assert.deepEqual(r.result,10);assert.ok(r.frames.length);});
+test("permLab",()=>{const r=runLab("permLab",{"n": "5", "r": "2"});assert.deepEqual(r.result,20);assert.ok(r.frames.length);});
+test("probLab",()=>{const r=runLab("probLab",{"favourable": "3", "total": "8"});assert.deepEqual(r.result,0.375);assert.ok(r.frames.length);});
+test("conditionalLab",()=>{const r=runLab("conditionalLab",{"both": "2", "condition": "5"});assert.deepEqual(r.result,0.4);assert.ok(r.frames.length);});
+test("runningLab",()=>{const r=runLab("runningLab",{"values": "3,7,-2"});assert.deepEqual(r.result,[3, 10, 8]);assert.ok(r.frames.length);});
+test("distinctLab",()=>{const r=runLab("distinctLab",{"values": "3,3,1,3,2"});assert.deepEqual(r.result,[3, 1, 2]);assert.ok(r.frames.length);});
+test("setLab",()=>{const r=runLab("setLab",{"left": "1,2,2,3", "right": "2,4", "mode": "intersection"});assert.deepEqual(r.result,[2]);assert.ok(r.frames.length);});
+test("loopLab",()=>{const r=runLab("loopLab",{"rows": "3", "cols": "2"});assert.deepEqual(r.result,6);assert.ok(r.frames.length);});
+test("raceLab",()=>{const r=runLab("raceLab",{"initial": "10", "a": "2", "b": "3", "mode": "interleaved"});assert.deepEqual(r.result,13);assert.ok(r.frames.length);});
+test("queueLab",()=>{const r=runLab("queueLab",{"operations": "push:2,push:5,pop,push:7"});assert.deepEqual(r.result,[5, 7]);assert.ok(r.frames.length);});

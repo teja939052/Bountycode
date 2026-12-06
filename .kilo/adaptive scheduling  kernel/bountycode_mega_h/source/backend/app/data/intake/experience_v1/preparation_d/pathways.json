@@ -1,0 +1,1509 @@
+[
+  {
+    "id": "ct-foundation",
+    "title": "Problem-solving foundations",
+    "description": "Define inputs, constraints, state, tests and correctness before coding.",
+    "planning_ids": [
+      "plan.ct.001",
+      "plan.ct.002",
+      "plan.ct.003",
+      "plan.ct.004",
+      "plan.ct.005",
+      "plan.ct.006",
+      "plan.ct.007",
+      "plan.ct.008",
+      "plan.ct.009",
+      "plan.ct.010",
+      "plan.ct.011",
+      "plan.ct.012",
+      "plan.ct.013",
+      "plan.ct.014",
+      "plan.ct.015",
+      "plan.ct.016",
+      "plan.ct.017",
+      "plan.ct.018",
+      "plan.ct.019",
+      "plan.ct.020",
+      "plan.ct.021",
+      "plan.ct.022",
+      "plan.ct.023",
+      "plan.ct.024",
+      "plan.ct.025",
+      "plan.ct.026",
+      "plan.ct.027",
+      "plan.ct.028",
+      "plan.ct.029",
+      "plan.ct.030",
+      "plan.ct.031",
+      "plan.ct.032",
+      "plan.ct.033",
+      "plan.ct.034",
+      "plan.pseudocode.001",
+      "plan.pseudocode.002",
+      "plan.pseudocode.003",
+      "plan.pseudocode.004",
+      "plan.pseudocode.005",
+      "plan.pseudocode.006",
+      "plan.pseudocode.007",
+      "plan.pseudocode.008",
+      "plan.pseudocode.009",
+      "plan.pseudocode.010",
+      "plan.pseudocode.011",
+      "plan.pseudocode.012",
+      "plan.pseudocode.013",
+      "plan.pseudocode.014",
+      "plan.pseudocode.015",
+      "plan.pseudocode.016",
+      "plan.pseudocode.017",
+      "plan.pseudocode.018",
+      "plan.pseudocode.019",
+      "plan.pseudocode.020",
+      "plan.pseudocode.021",
+      "plan.pseudocode.022"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Identify inputs, output and invariant before choosing code.",
+    "contrast": "Do not infer constraints from a single example.",
+    "worked_example": "For maximum of [4,1,7], keep the maximum of the processed prefix: 4,4,7.",
+    "checks": [
+      {
+        "id": "prep.d.ct-foundation.recognition",
+        "prompt": "For [-8,-3,-5], what initial value from the input avoids a false maximum?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.ct-foundation.transfer",
+        "prompt": "What is the invariant after processing k elements?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "array",
+    "title": "Arrays, strings and hashing",
+    "description": "Start with indexed scans, frequency counting and reusable lookup patterns.",
+    "planning_ids": [
+      "plan.dsa.001",
+      "plan.dsa.002",
+      "plan.dsa.003",
+      "plan.dsa.004",
+      "plan.dsa.005"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Repeated membership or frequency lookup suggests a map.",
+    "contrast": "A sorted array may allow two pointers with less extra space.",
+    "worked_example": "For [2,7,11], target 9, store 2 then find complement 2 when reading 7.",
+    "checks": [
+      {
+        "id": "prep.d.array.recognition",
+        "prompt": "Find the pair of zero-based indices in [4,1,6,3] summing to 7, returning the first pair encountered by a left-to-right complement scan.",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.array.transfer",
+        "prompt": "How many occurrences of 4 are in [4,2,4,4,1]?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "prefix",
+    "title": "Range aggregation",
+    "description": "Precompute prefix information and batch range additions.",
+    "planning_ids": [
+      "plan.dsa.006",
+      "plan.dsa.007",
+      "plan.dsa.068",
+      "plan.dsa.069",
+      "plan.dsa.070"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Many static range sums suggest prefix accumulation.",
+    "contrast": "Frequent updates may require a Fenwick or segment tree.",
+    "worked_example": "For [3,1,5], prefix [0,3,4,9]; sum indices 1..2 is 9-3=6.",
+    "checks": [
+      {
+        "id": "prep.d.prefix.recognition",
+        "prompt": "Find inclusive sum indices 1..3 of [2,4,1,7].",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.prefix.transfer",
+        "prompt": "For [0,0,0,0], apply +3 to inclusive indices 1..2. What is the final array?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "windows",
+    "title": "Pointers and windows",
+    "description": "Maintain a moving interval with a useful invariant.",
+    "planning_ids": [
+      "plan.dsa.008",
+      "plan.dsa.009",
+      "plan.dsa.010",
+      "plan.dsa.011",
+      "plan.dsa.026"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Contiguous subarrays with a moving boundary suggest a sliding window.",
+    "contrast": "A sum threshold with negative values may not permit monotone shrinking.",
+    "worked_example": "For [2,1,5,3], length 2 sums are 3,6,8.",
+    "checks": [
+      {
+        "id": "prep.d.windows.recognition",
+        "prompt": "Largest length-3 sum of [2,4,1,7,0]?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.windows.transfer",
+        "prompt": "For sorted [1,3,4,8], target 11, which values form the pair?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "search",
+    "title": "Ordered search and bounds",
+    "description": "Use monotone decisions to eliminate impossible candidates.",
+    "planning_ids": [
+      "plan.dsa.012",
+      "plan.dsa.013",
+      "plan.cpp.050",
+      "plan.cpp.051",
+      "plan.python.046"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Sorted data or a monotone feasibility predicate supports binary search.",
+    "contrast": "Unsorted arbitrary membership is not a binary search predicate.",
+    "worked_example": "In [1,4,4,8], first index >=4 is 1.",
+    "checks": [
+      {
+        "id": "prep.d.search.recognition",
+        "prompt": "First index >=6 in [1,3,6,6,9]?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.search.transfer",
+        "prompt": "What is the minimum integer x in [0,20] satisfying 3x>=17?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "sort",
+    "title": "Sorting and ordering",
+    "description": "Compare divide-and-conquer, heap and counting methods; reason about stability.",
+    "planning_ids": [
+      "plan.dsa.014",
+      "plan.dsa.015",
+      "plan.dsa.016",
+      "plan.dsa.017",
+      "plan.dsa.018"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Ordering can enable scans, grouping and interval algorithms.",
+    "contrast": "Sorting may destroy original position unless indices are retained.",
+    "worked_example": "Stable ordering of (2,A),(1,B),(2,C) gives B,A,C.",
+    "checks": [
+      {
+        "id": "prep.d.sort.recognition",
+        "prompt": "Stable ascending order of (3,X),(1,Y),(3,Z),(1,W), give labels.",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.sort.transfer",
+        "prompt": "How many inversions are in [3,1,2]?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "linked",
+    "title": "Linked structures",
+    "description": "Follow references and update links without losing data.",
+    "planning_ids": [
+      "plan.dsa.019",
+      "plan.dsa.020",
+      "plan.dsa.021",
+      "plan.dsa.022"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Pointer rewiring enables local list edits.",
+    "contrast": "Random indexed access requires traversal in a singly linked list.",
+    "worked_example": "Reverse A→B→C by storing next before redirecting current.",
+    "checks": [
+      {
+        "id": "prep.d.linked.recognition",
+        "prompt": "Reverse 1→4→9; list resulting values.",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.linked.transfer",
+        "prompt": "For a cycle, what does Floyd's algorithm detect when slow and fast references become equal after moving?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "stack",
+    "title": "Stacks, queues and heaps",
+    "description": "Use data structure ordering to maintain candidates efficiently.",
+    "planning_ids": [
+      "plan.dsa.023",
+      "plan.dsa.024",
+      "plan.dsa.025",
+      "plan.dsa.026",
+      "plan.dsa.027",
+      "plan.dsa.028"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Last-in-first-out dependencies suggest a stack; smallest/largest repeated extraction suggests a heap.",
+    "contrast": "A FIFO queue is appropriate for arrival order, not nested closures.",
+    "worked_example": "Scan ([]) by pushing opening symbols and matching the top at each closing symbol.",
+    "checks": [
+      {
+        "id": "prep.d.stack.recognition",
+        "prompt": "Is ([)] balanced?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.stack.transfer",
+        "prompt": "Next strictly greater values for [2,1,3], use null when absent.",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "interval",
+    "title": "Interval and event reasoning",
+    "description": "Sort endpoints and maintain overlap or compatibility.",
+    "planning_ids": [
+      "plan.dsa.029",
+      "plan.dsa.030",
+      "plan.dsa.055",
+      "plan.dsa.056"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Sort endpoints when overlap or event order matters.",
+    "contrast": "Closed and half-open intervals differ at touching endpoints.",
+    "worked_example": "Closed intervals [1,3] and [3,5] merge to [1,5].",
+    "checks": [
+      {
+        "id": "prep.d.interval.recognition",
+        "prompt": "Merge closed [1,4],[2,5],[7,8].",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.interval.transfer",
+        "prompt": "For half-open meetings [1,3),[3,5),[2,4), peak simultaneous count?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "backtracking",
+    "title": "Recursive search",
+    "description": "Explore choices, undo state and recognize repeated subproblems.",
+    "planning_ids": [
+      "plan.dsa.031",
+      "plan.dsa.032",
+      "plan.dsa.033",
+      "plan.dsa.034",
+      "plan.dsa.035",
+      "plan.dsa.058"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Enumerate choices with reversible state and pruning.",
+    "contrast": "A greedy single choice is insufficient when alternatives must be explored.",
+    "worked_example": "Subsets of [a,b] branch include/exclude to produce four subsets.",
+    "checks": [
+      {
+        "id": "prep.d.backtracking.recognition",
+        "prompt": "How many subsets of three distinct elements?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.backtracking.transfer",
+        "prompt": "How many distinct permutations of AAB?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "trees",
+    "title": "Trees and tries",
+    "description": "Use recursive structure, traversal and ordered queries.",
+    "planning_ids": [
+      "plan.dsa.036",
+      "plan.dsa.037",
+      "plan.dsa.038",
+      "plan.dsa.039",
+      "plan.dsa.040",
+      "plan.dsa.041",
+      "plan.dsa.066"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Hierarchical relationships suggest recursive subtree state.",
+    "contrast": "A binary tree is not necessarily a binary search tree.",
+    "worked_example": "For root 2 with left 1 and right 3, inorder is 1,2,3.",
+    "checks": [
+      {
+        "id": "prep.d.trees.recognition",
+        "prompt": "Preorder of root A, left B with left D, right C?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.trees.transfer",
+        "prompt": "For that tree, what is diameter in edges?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "graph",
+    "title": "Graph traversal and constraints",
+    "description": "Model connectivity, cycles, dependencies and coloring.",
+    "planning_ids": [
+      "plan.dsa.042",
+      "plan.dsa.043",
+      "plan.dsa.044",
+      "plan.dsa.045",
+      "plan.dsa.046",
+      "plan.dsa.047",
+      "plan.dsa.051",
+      "plan.dsa.054"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Connectivity and unweighted distances suggest BFS or DFS.",
+    "contrast": "Weighted shortest paths require a suitable weighted algorithm.",
+    "worked_example": "Edges A-B,B-C,A-D: BFS from A visits B,D before C when neighbors alphabetical.",
+    "checks": [
+      {
+        "id": "prep.d.graph.recognition",
+        "prompt": "Distance in edges from A to D in A-B,B-C,C-D,A-C?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.graph.transfer",
+        "prompt": "Can directed edges A→B,B→C,C→A have a topological ordering?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "paths",
+    "title": "Shortest paths and spanning trees",
+    "description": "Choose graph algorithms based on weights, goals and constraints.",
+    "planning_ids": [
+      "plan.dsa.048",
+      "plan.dsa.049",
+      "plan.dsa.050",
+      "plan.dsa.052",
+      "plan.dsa.053"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Nonnegative edge weights permit Dijkstra; spanning trees optimize total connection cost.",
+    "contrast": "Negative edges invalidate general Dijkstra guarantees.",
+    "worked_example": "A-B=2,B-C=3,A-C=9: shortest A-C cost is 5.",
+    "checks": [
+      {
+        "id": "prep.d.paths.recognition",
+        "prompt": "Shortest A-C with A-B=4,B-C=1,A-C=8?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.paths.transfer",
+        "prompt": "For undirected triangle weights 1,4,7, MST cost?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "dp",
+    "title": "Dynamic programming",
+    "description": "Build state, recurrence, base cases and evaluation order.",
+    "planning_ids": [
+      "plan.dsa.057",
+      "plan.dsa.058",
+      "plan.dsa.059",
+      "plan.dsa.060",
+      "plan.dsa.061",
+      "plan.dsa.062",
+      "plan.dsa.063",
+      "plan.dsa.064",
+      "plan.dsa.065",
+      "plan.dsa.066",
+      "plan.dsa.067"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Overlapping subproblems and reusable optimal substructure suggest DP.",
+    "contrast": "A local greedy choice may fail for arbitrary coin systems.",
+    "worked_example": "Coins 1,3,4 and target 6: 3+3 beats 4+1+1.",
+    "checks": [
+      {
+        "id": "prep.d.dp.recognition",
+        "prompt": "Minimum coins for amount 8 using 1,3,5 with unlimited reuse?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.dp.transfer",
+        "prompt": "Number of ways to climb 4 stairs using steps 1 or 2?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "math",
+    "title": "Number and bit techniques",
+    "description": "Use arithmetic invariants and representation to simplify work.",
+    "planning_ids": [
+      "plan.dsa.071",
+      "plan.dsa.072",
+      "plan.dsa.073",
+      "plan.dsa.074",
+      "plan.quant.001",
+      "plan.quant.002",
+      "plan.quant.003",
+      "plan.quant.004",
+      "plan.quant.005"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Divisibility, modular cycles and binary representation reduce arithmetic work.",
+    "contrast": "Avoid overflow when multiplying fixed-width integers before modulo.",
+    "worked_example": "Euclid: gcd(48,18)=gcd(18,12)=gcd(12,6)=6.",
+    "checks": [
+      {
+        "id": "prep.d.math.recognition",
+        "prompt": "gcd(84,30)?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.math.transfer",
+        "prompt": "What is 13 AND 10 in decimal?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "strings",
+    "title": "String matching",
+    "description": "Compare hashing and linear prefix-based matching.",
+    "planning_ids": [
+      "plan.dsa.075",
+      "plan.dsa.076",
+      "plan.dsa.077"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Repeated prefix matching can avoid restarting comparison from scratch.",
+    "contrast": "Hash equality alone may collide; verify when exactness matters.",
+    "worked_example": "Pattern ABA in ABABA starts at positions 0 and 2.",
+    "checks": [
+      {
+        "id": "prep.d.strings.recognition",
+        "prompt": "All zero-based starts of AA in AAAA?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.strings.transfer",
+        "prompt": "Longest proper prefix of ABAB that is also a suffix?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "analysis",
+    "title": "Complexity and proofs",
+    "description": "Distinguish worst-case, amortized and asymptotic guarantees.",
+    "planning_ids": [
+      "plan.dsa.078",
+      "plan.dsa.079",
+      "plan.ct.029",
+      "plan.ct.030",
+      "plan.ct.031",
+      "plan.ct.032",
+      "plan.ct.033",
+      "plan.ct.034"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Count operations by bounds and identify a maintained invariant.",
+    "contrast": "A nested loop is not automatically quadratic when total inner work is bounded.",
+    "worked_example": "Doubling i from 1 until i>=n takes ceil(log2 n) updates for n>=1.",
+    "checks": [
+      {
+        "id": "prep.d.analysis.recognition",
+        "prompt": "How many doublings from 1 to reach at least 17?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.analysis.transfer",
+        "prompt": "If two pointers each advance at most n times, total advancement complexity?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "sql-query",
+    "title": "SQL query reasoning",
+    "description": "Work from rows to filters, joins, groups, windows and data changes.",
+    "planning_ids": [
+      "plan.sql.001",
+      "plan.sql.002",
+      "plan.sql.003",
+      "plan.sql.004",
+      "plan.sql.005",
+      "plan.sql.006",
+      "plan.sql.007",
+      "plan.sql.008",
+      "plan.sql.009",
+      "plan.sql.010",
+      "plan.sql.011",
+      "plan.sql.012",
+      "plan.sql.013",
+      "plan.sql.014",
+      "plan.sql.015",
+      "plan.sql.016",
+      "plan.sql.017",
+      "plan.sql.018",
+      "plan.sql.019",
+      "plan.sql.020",
+      "plan.sql.021",
+      "plan.sql.022",
+      "plan.sql.023",
+      "plan.sql.024",
+      "plan.sql.025",
+      "plan.sql.026",
+      "plan.sql.027",
+      "plan.sql.028",
+      "plan.sql.029",
+      "plan.sql.030",
+      "plan.sql.031",
+      "plan.sql.032",
+      "plan.sql.033",
+      "plan.sql.034",
+      "plan.sql.035",
+      "plan.sql.036",
+      "plan.sql.037"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Determine required rows, groups, then output columns.",
+    "contrast": "WHERE filters rows before grouping; HAVING filters groups.",
+    "worked_example": "Sales A:2, A:3, B:1; GROUP BY name gives A:5 and B:1.",
+    "checks": [
+      {
+        "id": "prep.d.sql-query.recognition",
+        "prompt": "Which clause filters groups with SUM(amount)>4?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.sql-query.transfer",
+        "prompt": "LEFT JOIN customers to orders: if a customer has no order, does that customer remain before later filtering?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "database",
+    "title": "Database correctness",
+    "description": "Reason about integrity, normalization, transactions and recovery.",
+    "planning_ids": [
+      "plan.dbms.001",
+      "plan.dbms.002",
+      "plan.dbms.003",
+      "plan.dbms.004",
+      "plan.dbms.005",
+      "plan.dbms.006",
+      "plan.dbms.007",
+      "plan.dbms.008",
+      "plan.dbms.009",
+      "plan.dbms.010",
+      "plan.dbms.011",
+      "plan.dbms.012",
+      "plan.dbms.013",
+      "plan.dbms.014",
+      "plan.dbms.015",
+      "plan.dbms.016",
+      "plan.dbms.017",
+      "plan.dbms.018",
+      "plan.dbms.019",
+      "plan.dbms.020",
+      "plan.dbms.021",
+      "plan.dbms.022",
+      "plan.dbms.023",
+      "plan.dbms.024",
+      "plan.dbms.025",
+      "plan.dbms.026",
+      "plan.dbms.027",
+      "plan.dbms.028"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Identify keys, dependencies and transaction visibility.",
+    "contrast": "A candidate key is minimal; a superkey need not be.",
+    "worked_example": "If student_id determines name, duplicate names do not imply duplicate student IDs.",
+    "checks": [
+      {
+        "id": "prep.d.database.recognition",
+        "prompt": "For relation R(A,B,C) with A→B and A→C, is A a superkey?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.database.transfer",
+        "prompt": "Reading another transaction's uncommitted change is called what?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "systems",
+    "title": "Operating systems",
+    "description": "Understand execution, scheduling, memory and concurrent resource access.",
+    "planning_ids": [
+      "plan.os.001",
+      "plan.os.002",
+      "plan.os.003",
+      "plan.os.004",
+      "plan.os.005",
+      "plan.os.006",
+      "plan.os.007",
+      "plan.os.008",
+      "plan.os.009",
+      "plan.os.010",
+      "plan.os.011",
+      "plan.os.012",
+      "plan.os.013",
+      "plan.os.014",
+      "plan.os.015",
+      "plan.os.016",
+      "plan.os.017",
+      "plan.os.018",
+      "plan.os.019",
+      "plan.os.020",
+      "plan.os.021",
+      "plan.os.022",
+      "plan.os.023",
+      "plan.os.024",
+      "plan.os.025",
+      "plan.os.026",
+      "plan.os.027",
+      "plan.os.028"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Model process state, scheduling and memory access explicitly.",
+    "contrast": "Concurrency is not necessarily simultaneous execution.",
+    "worked_example": "FCFS bursts 3,2,4 arriving at time zero have waits 0,3,5.",
+    "checks": [
+      {
+        "id": "prep.d.systems.recognition",
+        "prompt": "Mean waiting time for FCFS bursts 2,4,3, all at time zero in order?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.systems.transfer",
+        "prompt": "With page size 1024 bytes, what is offset of address 2050?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "network",
+    "title": "Network request flow",
+    "description": "Follow local delivery, routing, transport and application protocols.",
+    "planning_ids": [
+      "plan.cn.001",
+      "plan.cn.002",
+      "plan.cn.003",
+      "plan.cn.004",
+      "plan.cn.005",
+      "plan.cn.006",
+      "plan.cn.007",
+      "plan.cn.008",
+      "plan.cn.009",
+      "plan.cn.010",
+      "plan.cn.011",
+      "plan.cn.012",
+      "plan.cn.013",
+      "plan.cn.014",
+      "plan.cn.015",
+      "plan.cn.016",
+      "plan.cn.017",
+      "plan.cn.018",
+      "plan.cn.019",
+      "plan.cn.020",
+      "plan.cn.021",
+      "plan.cn.022",
+      "plan.cn.023",
+      "plan.cn.024",
+      "plan.cn.025",
+      "plan.cn.026",
+      "plan.cn.027",
+      "plan.cn.028"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Trace application request through addressing, routing and transport.",
+    "contrast": "Bandwidth and latency describe different properties.",
+    "worked_example": "DNS resolves a name; TCP provides ordered byte-stream delivery.",
+    "checks": [
+      {
+        "id": "prep.d.network.recognition",
+        "prompt": "Which transport offers ordered reliable byte-stream semantics: TCP or UDP?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.network.transfer",
+        "prompt": "How many total IPv4 addresses are in a /28 block?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "ratio",
+    "title": "Rates, ratios and finance arithmetic",
+    "description": "Choose correct bases, proportions, work rates and distances.",
+    "planning_ids": [
+      "plan.quant.006",
+      "plan.quant.007",
+      "plan.quant.008",
+      "plan.quant.009",
+      "plan.quant.010",
+      "plan.quant.011",
+      "plan.quant.012",
+      "plan.quant.013",
+      "plan.quant.014",
+      "plan.quant.015",
+      "plan.quant.016",
+      "plan.quant.017",
+      "plan.quant.018",
+      "plan.quant.019",
+      "plan.quant.020",
+      "plan.quant.021",
+      "plan.quant.022",
+      "plan.quant.023",
+      "plan.quant.024"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Normalize units and compare rates or proportional quantities.",
+    "contrast": "Successive percentage changes multiply factors, not percentages.",
+    "worked_example": "A 20% rise then 20% fall gives 1.2×0.8=0.96 of original.",
+    "checks": [
+      {
+        "id": "prep.d.ratio.recognition",
+        "prompt": "Price 500 rises 10% then falls 10%; final price?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.ratio.transfer",
+        "prompt": "A and B complete work in 6 and 3 hours respectively. Together how many hours?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "algebra",
+    "title": "Algebra and sequence patterns",
+    "description": "Translate unknowns to equations and identify stated sequence rules.",
+    "planning_ids": [
+      "plan.quant.025",
+      "plan.quant.026",
+      "plan.quant.027",
+      "plan.quant.028",
+      "plan.quant.029",
+      "plan.quant.030"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Translate relationships into equations and check candidate solutions.",
+    "contrast": "A sequence pattern may not be uniquely determined without a stated rule.",
+    "worked_example": "AP 3,7,11 has common difference 4.",
+    "checks": [
+      {
+        "id": "prep.d.algebra.recognition",
+        "prompt": "For 3x+5=26, find x.",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.algebra.transfer",
+        "prompt": "For AP first term 2 and difference 3, find term 8.",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "counting",
+    "title": "Counting and probability",
+    "description": "Distinguish ordered/unordered choices and conditional sample spaces.",
+    "planning_ids": [
+      "plan.quant.031",
+      "plan.quant.032",
+      "plan.quant.033",
+      "plan.quant.034",
+      "plan.quant.035"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Identify whether order matters and whether outcomes are equally likely.",
+    "contrast": "Do not use combinations when positions are distinct.",
+    "worked_example": "Choosing two from four gives 4×3/2=6 unordered pairs.",
+    "checks": [
+      {
+        "id": "prep.d.counting.recognition",
+        "prompt": "How many unordered pairs from 5 distinct people?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.counting.transfer",
+        "prompt": "Fair die conditioned on even result: probability of rolling 6?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "data",
+    "title": "Geometry and data interpretation",
+    "description": "Use units, diagrams, tables and estimated magnitudes.",
+    "planning_ids": [
+      "plan.quant.036",
+      "plan.quant.037",
+      "plan.quant.038",
+      "plan.quant.039",
+      "plan.quant.040",
+      "plan.quant.041",
+      "plan.quant.042"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Read units, labels and denominators before calculating.",
+    "contrast": "A larger percentage can refer to a smaller base.",
+    "worked_example": "Sales 20 then 30: absolute rise 10 and relative rise 50%.",
+    "checks": [
+      {
+        "id": "prep.d.data.recognition",
+        "prompt": "Sales grow from 80 to 100; percentage increase?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.data.transfer",
+        "prompt": "Rectangle length 8 and width 3: perimeter?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "logic",
+    "title": "Logical arrangement and deduction",
+    "description": "Model sequences, ordering, relationships and valid implications.",
+    "planning_ids": [
+      "plan.reasoning.001",
+      "plan.reasoning.002",
+      "plan.reasoning.003",
+      "plan.reasoning.004",
+      "plan.reasoning.005",
+      "plan.reasoning.006",
+      "plan.reasoning.007",
+      "plan.reasoning.008",
+      "plan.reasoning.009",
+      "plan.reasoning.010",
+      "plan.reasoning.011",
+      "plan.reasoning.012",
+      "plan.reasoning.013",
+      "plan.reasoning.014",
+      "plan.reasoning.015",
+      "plan.reasoning.016",
+      "plan.reasoning.017",
+      "plan.reasoning.018",
+      "plan.reasoning.019",
+      "plan.reasoning.020",
+      "plan.reasoning.021",
+      "plan.reasoning.022",
+      "plan.reasoning.023",
+      "plan.reasoning.024",
+      "plan.reasoning.025"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Translate clues to constraints and eliminate impossible arrangements.",
+    "contrast": "Do not infer the converse of an implication.",
+    "worked_example": "All A are B and no B is C implies no A is C.",
+    "checks": [
+      {
+        "id": "prep.d.logic.recognition",
+        "prompt": "All cats are mammals. Does all mammals are cats follow?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.logic.transfer",
+        "prompt": "Facing north, turn right then right then left. Final direction?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "communication",
+    "title": "Verbal and workplace communication",
+    "description": "Use grammar, evidence, clear statements and audience-appropriate language.",
+    "planning_ids": [
+      "plan.verbal.001",
+      "plan.verbal.002",
+      "plan.verbal.003",
+      "plan.verbal.004",
+      "plan.verbal.005",
+      "plan.verbal.006",
+      "plan.verbal.007",
+      "plan.verbal.008",
+      "plan.verbal.009",
+      "plan.verbal.010",
+      "plan.verbal.011",
+      "plan.verbal.012",
+      "plan.verbal.013",
+      "plan.verbal.014",
+      "plan.verbal.015",
+      "plan.verbal.016",
+      "plan.verbal.017",
+      "plan.verbal.018",
+      "plan.verbal.019",
+      "plan.verbal.020",
+      "plan.interview.001",
+      "plan.interview.002",
+      "plan.interview.003",
+      "plan.interview.004",
+      "plan.interview.005",
+      "plan.interview.006",
+      "plan.interview.007",
+      "plan.interview.008",
+      "plan.interview.016",
+      "plan.interview.017",
+      "plan.interview.018",
+      "plan.interview.019",
+      "plan.interview.020"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Identify sentence meaning, grammar and evidence before choosing wording.",
+    "contrast": "A plausible inference is not necessarily supported by text.",
+    "worked_example": "The list of items is long: subject is list, not items.",
+    "checks": [
+      {
+        "id": "prep.d.communication.recognition",
+        "prompt": "Choose is/are: The box of pencils ___ heavy.",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.communication.transfer",
+        "prompt": "Rewrite using parallel forms: She enjoys reading, writing and to swim.",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "engineering",
+    "title": "Engineering delivery",
+    "description": "Work with version control, tests, reviews, observability and contracts.",
+    "planning_ids": [
+      "plan.git_se.001",
+      "plan.git_se.002",
+      "plan.git_se.003",
+      "plan.git_se.004",
+      "plan.git_se.005",
+      "plan.git_se.006",
+      "plan.git_se.007",
+      "plan.git_se.008",
+      "plan.git_se.009",
+      "plan.git_se.010",
+      "plan.git_se.011",
+      "plan.git_se.012",
+      "plan.git_se.013",
+      "plan.git_se.014",
+      "plan.git_se.015",
+      "plan.git_se.016",
+      "plan.git_se.017",
+      "plan.git_se.018",
+      "plan.git_se.019",
+      "plan.git_se.020",
+      "plan.git_se.021",
+      "plan.git_se.022",
+      "plan.git_se.023",
+      "plan.git_se.024",
+      "plan.git_se.025",
+      "plan.git_se.026",
+      "plan.git_se.027"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Choose tools based on change isolation, testing and rollback needs.",
+    "contrast": "A passing unit test does not prove all integrations work.",
+    "worked_example": "Git revert records a new commit reversing a previous commit.",
+    "checks": [
+      {
+        "id": "prep.d.engineering.recognition",
+        "prompt": "Which Git operation safely records an inverse change on a shared branch?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.engineering.transfer",
+        "prompt": "What test type checks that an API and database work together?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "technical-interview",
+    "title": "Technical interview reasoning",
+    "description": "Explain tradeoffs, test cases and foundational concepts with evidence.",
+    "planning_ids": [
+      "plan.interview.009",
+      "plan.interview.010",
+      "plan.interview.011",
+      "plan.interview.012",
+      "plan.interview.013",
+      "plan.interview.014",
+      "plan.interview.015"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Clarify assumptions, explain approach, test and discuss complexity.",
+    "contrast": "Do not claim performance or correctness without evidence.",
+    "worked_example": "Explain linear scan: inspect each element once, O(n) time, O(1) auxiliary space.",
+    "checks": [
+      {
+        "id": "prep.d.technical-interview.recognition",
+        "prompt": "What time complexity does a single full scan of n elements have?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.technical-interview.transfer",
+        "prompt": "Name an edge case for a maximum-of-array function that assumes at least one element.",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "language-c",
+    "title": "C language track",
+    "description": "Learn and practise C language-specific behavior before transferring DSA patterns.",
+    "planning_ids": [
+      "plan.c.001",
+      "plan.c.002",
+      "plan.c.003",
+      "plan.c.004",
+      "plan.c.005",
+      "plan.c.006",
+      "plan.c.007",
+      "plan.c.008",
+      "plan.c.009",
+      "plan.c.010",
+      "plan.c.011",
+      "plan.c.012",
+      "plan.c.013",
+      "plan.c.014",
+      "plan.c.015",
+      "plan.c.016",
+      "plan.c.017",
+      "plan.c.018",
+      "plan.c.019",
+      "plan.c.020",
+      "plan.c.021",
+      "plan.c.022",
+      "plan.c.023",
+      "plan.c.024",
+      "plan.c.025",
+      "plan.c.026",
+      "plan.c.027",
+      "plan.c.028",
+      "plan.c.029",
+      "plan.c.030",
+      "plan.c.031",
+      "plan.c.032",
+      "plan.c.033",
+      "plan.c.034",
+      "plan.c.035",
+      "plan.c.036",
+      "plan.c.037",
+      "plan.c.038",
+      "plan.c.039",
+      "plan.c.040",
+      "plan.c.041",
+      "plan.c.042",
+      "plan.c.043",
+      "plan.c.044",
+      "plan.c.045",
+      "plan.c.046",
+      "plan.c.047",
+      "plan.c.048",
+      "plan.c.049",
+      "plan.c.050",
+      "plan.c.051",
+      "plan.c.052",
+      "plan.c.053",
+      "plan.c.054",
+      "plan.c.055",
+      "plan.c.056"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Track types, object lifetimes and bounds explicitly.",
+    "contrast": "Undefined behavior is not a predictable numeric output.",
+    "worked_example": "An int array of length 3 permits indices 0,1,2.",
+    "checks": [
+      {
+        "id": "prep.d.language-c.recognition",
+        "prompt": "Is reading a[3] valid for int a[3]?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.language-c.transfer",
+        "prompt": "What standard library function releases a malloc allocation?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "language-cpp",
+    "title": "C++ language track",
+    "description": "Learn and practise C++ language-specific behavior before transferring DSA patterns.",
+    "planning_ids": [
+      "plan.cpp.001",
+      "plan.cpp.002",
+      "plan.cpp.003",
+      "plan.cpp.004",
+      "plan.cpp.005",
+      "plan.cpp.006",
+      "plan.cpp.007",
+      "plan.cpp.008",
+      "plan.cpp.009",
+      "plan.cpp.010",
+      "plan.cpp.011",
+      "plan.cpp.012",
+      "plan.cpp.013",
+      "plan.cpp.014",
+      "plan.cpp.015",
+      "plan.cpp.016",
+      "plan.cpp.017",
+      "plan.cpp.018",
+      "plan.cpp.019",
+      "plan.cpp.020",
+      "plan.cpp.021",
+      "plan.cpp.022",
+      "plan.cpp.023",
+      "plan.cpp.024",
+      "plan.cpp.025",
+      "plan.cpp.026",
+      "plan.cpp.027",
+      "plan.cpp.028",
+      "plan.cpp.029",
+      "plan.cpp.030",
+      "plan.cpp.031",
+      "plan.cpp.032",
+      "plan.cpp.033",
+      "plan.cpp.034",
+      "plan.cpp.035",
+      "plan.cpp.036",
+      "plan.cpp.037",
+      "plan.cpp.038",
+      "plan.cpp.039",
+      "plan.cpp.040",
+      "plan.cpp.041",
+      "plan.cpp.042",
+      "plan.cpp.043",
+      "plan.cpp.044",
+      "plan.cpp.045",
+      "plan.cpp.046",
+      "plan.cpp.047",
+      "plan.cpp.048",
+      "plan.cpp.049",
+      "plan.cpp.050",
+      "plan.cpp.051",
+      "plan.cpp.052",
+      "plan.cpp.053",
+      "plan.cpp.054",
+      "plan.cpp.055",
+      "plan.cpp.056",
+      "plan.cpp.057",
+      "plan.cpp.058",
+      "plan.cpp.059"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Use RAII and ownership to reason about resource lifetime.",
+    "contrast": "References and iterators can become invalid after container changes.",
+    "worked_example": "A unique_ptr owns one resource and releases it at destruction.",
+    "checks": [
+      {
+        "id": "prep.d.language-cpp.recognition",
+        "prompt": "Can a unique_ptr be copied to create two owners?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.language-cpp.transfer",
+        "prompt": "What standard container supports indexed access and dynamic contiguous storage for ordinary element types?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "language-python",
+    "title": "Python language track",
+    "description": "Learn and practise Python language-specific behavior before transferring DSA patterns.",
+    "planning_ids": [
+      "plan.python.001",
+      "plan.python.002",
+      "plan.python.003",
+      "plan.python.004",
+      "plan.python.005",
+      "plan.python.006",
+      "plan.python.007",
+      "plan.python.008",
+      "plan.python.009",
+      "plan.python.010",
+      "plan.python.011",
+      "plan.python.012",
+      "plan.python.013",
+      "plan.python.014",
+      "plan.python.015",
+      "plan.python.016",
+      "plan.python.017",
+      "plan.python.018",
+      "plan.python.019",
+      "plan.python.020",
+      "plan.python.021",
+      "plan.python.022",
+      "plan.python.023",
+      "plan.python.024",
+      "plan.python.025",
+      "plan.python.026",
+      "plan.python.027",
+      "plan.python.028",
+      "plan.python.029",
+      "plan.python.030",
+      "plan.python.031",
+      "plan.python.032",
+      "plan.python.033",
+      "plan.python.034",
+      "plan.python.035",
+      "plan.python.036",
+      "plan.python.037",
+      "plan.python.038",
+      "plan.python.039",
+      "plan.python.040",
+      "plan.python.041",
+      "plan.python.042",
+      "plan.python.043",
+      "plan.python.044",
+      "plan.python.045",
+      "plan.python.046",
+      "plan.python.047",
+      "plan.python.048",
+      "plan.python.049",
+      "plan.python.050"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Distinguish object identity, mutation and rebinding.",
+    "contrast": "Assignment does not automatically copy mutable objects.",
+    "worked_example": "a=[1]; b=a; b.append(2) means a is [1,2].",
+    "checks": [
+      {
+        "id": "prep.d.language-python.recognition",
+        "prompt": "a=[3]; b=a; b.append(4); what is len(a)?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.language-python.transfer",
+        "prompt": "What does list(a) create for a list a?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  },
+  {
+    "id": "language-java",
+    "title": "Java language track",
+    "description": "Learn and practise Java language-specific behavior before transferring DSA patterns.",
+    "planning_ids": [
+      "plan.java.001",
+      "plan.java.002",
+      "plan.java.003",
+      "plan.java.004",
+      "plan.java.005",
+      "plan.java.006",
+      "plan.java.007",
+      "plan.java.008",
+      "plan.java.009",
+      "plan.java.010",
+      "plan.java.011",
+      "plan.java.012",
+      "plan.java.013",
+      "plan.java.014",
+      "plan.java.015",
+      "plan.java.016",
+      "plan.java.017",
+      "plan.java.018",
+      "plan.java.019",
+      "plan.java.020",
+      "plan.java.021",
+      "plan.java.022",
+      "plan.java.023",
+      "plan.java.024",
+      "plan.java.025",
+      "plan.java.026",
+      "plan.java.027",
+      "plan.java.028",
+      "plan.java.029",
+      "plan.java.030",
+      "plan.java.031",
+      "plan.java.032",
+      "plan.java.033",
+      "plan.java.034",
+      "plan.java.035",
+      "plan.java.036",
+      "plan.java.037",
+      "plan.java.038",
+      "plan.java.039",
+      "plan.java.040",
+      "plan.java.041",
+      "plan.java.042",
+      "plan.java.043",
+      "plan.java.044",
+      "plan.java.045",
+      "plan.java.046",
+      "plan.java.047",
+      "plan.java.048",
+      "plan.java.049"
+    ],
+    "status": "DRAFT_EDITORIAL_LENS",
+    "recognition_cue": "Reason about object references, value passing and dispatch.",
+    "contrast": "Java passes reference values by value, not variables by reference.",
+    "worked_example": "A method mutating an object through a copied reference can affect the caller's object.",
+    "checks": [
+      {
+        "id": "prep.d.language-java.recognition",
+        "prompt": "Can reassigning a method parameter change the caller's reference variable?",
+        "kind": "recognition",
+        "response_type": "free_response"
+      },
+      {
+        "id": "prep.d.language-java.transfer",
+        "prompt": "What method should equal objects agree on for hash-based collections?",
+        "kind": "transfer",
+        "response_type": "free_response"
+      }
+    ],
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED"
+  }
+]

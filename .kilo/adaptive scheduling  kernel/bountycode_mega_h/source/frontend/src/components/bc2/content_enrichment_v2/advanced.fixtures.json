@@ -1,0 +1,262 @@
+[
+  {
+    "name": "heapSort",
+    "inputs": {
+      "values": "5,1,4,2"
+    },
+    "expected": [
+      1,
+      2,
+      4,
+      5
+    ]
+  },
+  {
+    "name": "answerSearch",
+    "inputs": {
+      "values": "7,2,5,10,8",
+      "groups": "2"
+    },
+    "expected": 18
+  },
+  {
+    "name": "reverseList",
+    "inputs": {
+      "values": "1,2,3"
+    },
+    "expected": [
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "name": "cycle",
+    "inputs": {
+      "values": "1,2,3,4",
+      "entry": "1"
+    },
+    "expected": true
+  },
+  {
+    "name": "mergeLists",
+    "inputs": {
+      "left": "1,3",
+      "right": "2,4"
+    },
+    "expected": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "name": "components",
+    "inputs": {
+      "n": "5",
+      "edges": "0:1,2:3"
+    },
+    "expected": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4
+      ]
+    ]
+  },
+  {
+    "name": "bipartite",
+    "inputs": {
+      "n": "3",
+      "edges": "0:1,1:2,2:0"
+    },
+    "expected": false
+  },
+  {
+    "name": "bellman",
+    "inputs": {
+      "n": "3",
+      "edges": "0:1:4,1:2:-2",
+      "start": "0"
+    },
+    "expected": {
+      "negativeCycle": false,
+      "distances": [
+        0,
+        4,
+        2
+      ]
+    }
+  },
+  {
+    "name": "kruskal",
+    "inputs": {
+      "n": "3",
+      "edges": "0:1:1,1:2:2,0:2:5"
+    },
+    "expected": {
+      "cost": 3,
+      "edges": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "connected": true
+    }
+  },
+  {
+    "name": "fenwick",
+    "inputs": {
+      "values": "2,3,4,5",
+      "index": "2"
+    },
+    "expected": 9
+  },
+  {
+    "name": "segment",
+    "inputs": {
+      "values": "2,3,4,5",
+      "left": "1",
+      "right": "2"
+    },
+    "expected": 7
+  },
+  {
+    "name": "zArray",
+    "inputs": {
+      "text": "aaaa"
+    },
+    "expected": [
+      0,
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "name": "permutations",
+    "inputs": {
+      "values": "1,1,2"
+    },
+    "expected": [
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ]
+  },
+  {
+    "name": "ratio",
+    "inputs": {
+      "total": "60",
+      "a": "2",
+      "b": "3"
+    },
+    "expected": [
+      24,
+      36
+    ]
+  },
+  {
+    "name": "interest",
+    "inputs": {
+      "principal": "1000",
+      "rate": "10",
+      "years": "2",
+      "mode": "compound"
+    },
+    "expected": 1210
+  },
+  {
+    "name": "linear",
+    "inputs": {
+      "a": "2",
+      "b": "3",
+      "c": "11"
+    },
+    "expected": 4
+  },
+  {
+    "name": "progression",
+    "inputs": {
+      "first": "2",
+      "step": "3",
+      "n": "4",
+      "mode": "geometric"
+    },
+    "expected": [
+      2,
+      6,
+      18,
+      54
+    ]
+  },
+  {
+    "name": "rankRows",
+    "inputs": {
+      "values": "10,20,20"
+    },
+    "expected": [
+      [
+        20,
+        1,
+        1
+      ],
+      [
+        20,
+        2,
+        1
+      ],
+      [
+        10,
+        3,
+        3
+      ]
+    ]
+  },
+  {
+    "name": "nullLogic",
+    "inputs": {
+      "a": "UNKNOWN",
+      "b": "FALSE",
+      "op": "AND"
+    },
+    "expected": "FALSE"
+  },
+  {
+    "name": "pageAddress",
+    "inputs": {
+      "address": "1234",
+      "size": "256"
+    },
+    "expected": {
+      "page": 4,
+      "offset": 210
+    }
+  }
+]

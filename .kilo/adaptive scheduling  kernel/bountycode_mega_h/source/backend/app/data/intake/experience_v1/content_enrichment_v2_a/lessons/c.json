@@ -1,0 +1,2500 @@
+[
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.001",
+    "topic": "Translation units",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Translation units: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A translation unit is one preprocessed source file; declarations establish interfaces and definitions provide storage or implementation.",
+    "trace": [
+      "main.c includes math.h",
+      "preprocessing expands declarations",
+      "each unit compiles independently"
+    ],
+    "captain_byte": {
+      "concept_narration": "A translation unit is one preprocessed source file; declarations establish interfaces and definitions provide storage or implementation.",
+      "trace_narration": [
+        "main.c includes math.h",
+        "preprocessing expands declarations",
+        "each unit compiles independently"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.001",
+      "prompt": "Two .c files each define the same external function f. What happens at link time?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.001",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.002",
+    "topic": "Compilation and linking",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Compilation and linking: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Compilation turns source into object code; linking resolves references among object files and libraries.",
+    "trace": [
+      "main.c calls f",
+      "main.o has unresolved f",
+      "f.o provides f",
+      "executable"
+    ],
+    "captain_byte": {
+      "concept_narration": "Compilation turns source into object code; linking resolves references among object files and libraries.",
+      "trace_narration": [
+        "main.c calls f",
+        "main.o has unresolved f",
+        "f.o provides f",
+        "executable"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.002",
+      "prompt": "main.o calls f but no linked object defines it. Which stage fails?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.002",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.003",
+    "topic": "main",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "main: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "In hosted C, int main(void) or int main(int argc, char **argv) is the program entry point; return status is sent to the environment.",
+    "trace": [
+      "main starts",
+      "return 0",
+      "successful termination"
+    ],
+    "captain_byte": {
+      "concept_narration": "In hosted C, int main(void) or int main(int argc, char **argv) is the program entry point; return status is sent to the environment.",
+      "trace_narration": [
+        "main starts",
+        "return 0",
+        "successful termination"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.003",
+      "prompt": "What does returning 0 from main conventionally indicate?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.003",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.004",
+    "topic": "Types and ranges",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Types and ranges: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Integer ranges depend on type width and signedness; consult limits.h instead of assuming int is 32 bits.",
+    "trace": [
+      "8-bit unsigned example",
+      "0 through 255",
+      "adding one to 255 after conversion yields 0"
+    ],
+    "captain_byte": {
+      "concept_narration": "Integer ranges depend on type width and signedness; consult limits.h instead of assuming int is 32 bits.",
+      "trace_narration": [
+        "8-bit unsigned example",
+        "0 through 255",
+        "adding one to 255 after conversion yields 0"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.004",
+      "prompt": "What is the maximum of an unsigned 8-bit integer?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.004",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.005",
+    "topic": "Integer promotions",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Integer promotions: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Integer types narrower than int promote to int if it can represent all values, otherwise unsigned int.",
+    "trace": [
+      "unsigned char 250 + 10 on a typical 32-bit int system",
+      "operands promote",
+      "result int 260"
+    ],
+    "captain_byte": {
+      "concept_narration": "Integer types narrower than int promote to int if it can represent all values, otherwise unsigned int.",
+      "trace_narration": [
+        "unsigned char 250 + 10 on a typical 32-bit int system",
+        "operands promote",
+        "result int 260"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.005",
+      "prompt": "On that system, what is the value of unsigned char x=250; x+10?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.005",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.006",
+    "topic": "Conversions",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Conversions: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Implicit conversion changes representation to the destination type; converting finite floating values to integer truncates toward zero when representable.",
+    "trace": [
+      "double 3.9",
+      "cast to int",
+      "3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Implicit conversion changes representation to the destination type; converting finite floating values to integer truncates toward zero when representable.",
+      "trace_narration": [
+        "double 3.9",
+        "cast to int",
+        "3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.006",
+      "prompt": "What is (int)-3.9?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.006",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.007",
+    "topic": "Operators",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Operators: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Arithmetic, comparison and logical operators have different result semantics; integer division discards the fractional part toward zero.",
+    "trace": [
+      "7 / 3",
+      "2; 7 % 3",
+      "1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Arithmetic, comparison and logical operators have different result semantics; integer division discards the fractional part toward zero.",
+      "trace_narration": [
+        "7 / 3",
+        "2; 7 % 3",
+        "1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.007",
+      "prompt": "What is 11 % 4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.007",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.008",
+    "topic": "Precedence",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Precedence: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Precedence determines grouping, not general evaluation order; parentheses clarify intended grouping.",
+    "trace": [
+      "2 + 3 * 4",
+      "2 + 12",
+      "14"
+    ],
+    "captain_byte": {
+      "concept_narration": "Precedence determines grouping, not general evaluation order; parentheses clarify intended grouping.",
+      "trace_narration": [
+        "2 + 3 * 4",
+        "2 + 12",
+        "14"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.008",
+      "prompt": "What is (2+3)*4?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.008",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.009",
+    "topic": "Formatted input",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Formatted input: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "scanf uses conversion specifiers and addresses of compatible objects; always check its return count.",
+    "trace": [
+      "int n; scanf(\"%d\", &n)",
+      "input 42",
+      "return 1"
+    ],
+    "captain_byte": {
+      "concept_narration": "scanf uses conversion specifiers and addresses of compatible objects; always check its return count.",
+      "trace_narration": [
+        "int n; scanf(\"%d\", &n)",
+        "input 42",
+        "return 1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.009",
+      "prompt": "What does scanf(\"%d\", &n) return for input abc when no assignment occurs?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.009",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.010",
+    "topic": "Formatted output",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Formatted output: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "printf formats values using matching conversion specifiers; mismatches can cause undefined behavior.",
+    "trace": [
+      "printf(\"%d\", 7)",
+      "output 7"
+    ],
+    "captain_byte": {
+      "concept_narration": "printf formats values using matching conversion specifiers; mismatches can cause undefined behavior.",
+      "trace_narration": [
+        "printf(\"%d\", 7)",
+        "output 7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.010",
+      "prompt": "Which printf specifier prints an int in decimal?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.010",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.011",
+    "topic": "Conditionals",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Conditionals: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "An if condition treats zero as false and nonzero as true; else handles the alternative.",
+    "trace": [
+      "x=−2",
+      "if(x) is true",
+      "execute then branch"
+    ],
+    "captain_byte": {
+      "concept_narration": "An if condition treats zero as false and nonzero as true; else handles the alternative.",
+      "trace_narration": [
+        "x=−2",
+        "if(x) is true",
+        "execute then branch"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.011",
+      "prompt": "Does if(0) execute its then branch?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.011",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.012",
+    "topic": "Switch",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Switch: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "switch selects a matching integral case; absent break, execution can fall through.",
+    "trace": [
+      "x=1",
+      "case 1 prints A",
+      "no break",
+      "case 2 prints B"
+    ],
+    "captain_byte": {
+      "concept_narration": "switch selects a matching integral case; absent break, execution can fall through.",
+      "trace_narration": [
+        "x=1",
+        "case 1 prints A",
+        "no break",
+        "case 2 prints B"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.012",
+      "prompt": "What is printed if x=1 and case 1 prints A then breaks?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.012",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.013",
+    "topic": "For loops",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "For loops: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A for loop runs initialization once, tests before each iteration and updates after the body.",
+    "trace": [
+      "i=0",
+      "i=1",
+      "i=2",
+      "stop at i=3 for i<3"
+    ],
+    "captain_byte": {
+      "concept_narration": "A for loop runs initialization once, tests before each iteration and updates after the body.",
+      "trace_narration": [
+        "i=0",
+        "i=1",
+        "i=2",
+        "stop at i=3 for i<3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.013",
+      "prompt": "How many iterations does for(i=2;i<6;i++) execute?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.013",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "loop",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.014",
+    "topic": "While loops",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "While loops: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "while tests its condition before each iteration and can run zero times.",
+    "trace": [
+      "x=3",
+      "print 3, decrement",
+      "print 2",
+      "print 1",
+      "stop at 0"
+    ],
+    "captain_byte": {
+      "concept_narration": "while tests its condition before each iteration and can run zero times.",
+      "trace_narration": [
+        "x=3",
+        "print 3, decrement",
+        "print 2",
+        "print 1",
+        "stop at 0"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.014",
+      "prompt": "How many times does while(x>0) execute for x=0?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.014",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.015",
+    "topic": "Do while",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Do while: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "do while executes its body before testing the condition.",
+    "trace": [
+      "x=0",
+      "print once",
+      "test x>0 false",
+      "exit"
+    ],
+    "captain_byte": {
+      "concept_narration": "do while executes its body before testing the condition.",
+      "trace_narration": [
+        "x=0",
+        "print once",
+        "test x>0 false",
+        "exit"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.015",
+      "prompt": "How many times does do { puts(\"x\"); } while(0); execute?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.015",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.016",
+    "topic": "Break and continue",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Break and continue: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "break exits the nearest loop or switch; continue skips to the loop's next iteration step.",
+    "trace": [
+      "i=1 prints 1",
+      "i=2 continue",
+      "i=3 prints 3"
+    ],
+    "captain_byte": {
+      "concept_narration": "break exits the nearest loop or switch; continue skips to the loop's next iteration step.",
+      "trace_narration": [
+        "i=1 prints 1",
+        "i=2 continue",
+        "i=3 prints 3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.016",
+      "prompt": "For i=1..4, break when i==3 before printing. What prints?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.016",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.017",
+    "topic": "Functions",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Functions: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Functions accept arguments by value and return results; pointers can communicate changes to caller objects.",
+    "trace": [
+      "square(4)",
+      "parameter x=4",
+      "return x*x=16"
+    ],
+    "captain_byte": {
+      "concept_narration": "Functions accept arguments by value and return results; pointers can communicate changes to caller objects.",
+      "trace_narration": [
+        "square(4)",
+        "parameter x=4",
+        "return x*x=16"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.017",
+      "prompt": "What does int add(int a,int b){return a+b;} return for add(2,5)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.017",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.018",
+    "topic": "Prototypes",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Prototypes: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A function prototype specifies return and parameter types so calls can be checked before the definition.",
+    "trace": [
+      "int f(int);",
+      "call f(3)",
+      "compiler checks argument type"
+    ],
+    "captain_byte": {
+      "concept_narration": "A function prototype specifies return and parameter types so calls can be checked before the definition.",
+      "trace_narration": [
+        "int f(int);",
+        "call f(3)",
+        "compiler checks argument type"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.018",
+      "prompt": "What does int f(void); declare about parameters?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.018",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.019",
+    "topic": "Recursion",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Recursion: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Recursion solves smaller instances with a base case and a progressing recursive step.",
+    "trace": [
+      "f(3)=3*f(2)",
+      "3*2*f(1)",
+      "6 if f(1)=1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Recursion solves smaller instances with a base case and a progressing recursive step.",
+      "trace_narration": [
+        "f(3)=3*f(2)",
+        "3*2*f(1)",
+        "6 if f(1)=1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.019",
+      "prompt": "What is f(4) for f(n)=n*f(n−1), f(1)=1?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.019",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.020",
+    "topic": "Scope",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Scope: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Scope determines where an identifier is visible; a nested declaration may shadow an outer name.",
+    "trace": [
+      "outer x=1",
+      "inner int x=2",
+      "print inner 2",
+      "outside print 1"
+    ],
+    "captain_byte": {
+      "concept_narration": "Scope determines where an identifier is visible; a nested declaration may shadow an outer name.",
+      "trace_narration": [
+        "outer x=1",
+        "inner int x=2",
+        "print inner 2",
+        "outside print 1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.020",
+      "prompt": "What is outer x after the inner block ends if it was never assigned?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.020",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.021",
+    "topic": "Storage duration",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Storage duration: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Automatic objects typically live during block execution; static-duration objects live for the entire program.",
+    "trace": [
+      "static int n=0 in f",
+      "first call ++n=1",
+      "second call ++n=2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Automatic objects typically live during block execution; static-duration objects live for the entire program.",
+      "trace_narration": [
+        "static int n=0 in f",
+        "first call ++n=1",
+        "second call ++n=2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.021",
+      "prompt": "What does the third call return?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.021",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.022",
+    "topic": "Arrays",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Arrays: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "An array stores contiguous elements of one type and valid indexes are 0 through n−1.",
+    "trace": [
+      "int a[3]={4,8,9}",
+      "a[0]=4",
+      "a[2]=9"
+    ],
+    "captain_byte": {
+      "concept_narration": "An array stores contiguous elements of one type and valid indexes are 0 through n−1.",
+      "trace_narration": [
+        "int a[3]={4,8,9}",
+        "a[0]=4",
+        "a[2]=9"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.022",
+      "prompt": "What is the final valid index of int a[5]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.022",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.023",
+    "topic": "Multidimensional arrays",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Multidimensional arrays: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "C arrays of arrays use row-major layout; the last index varies fastest.",
+    "trace": [
+      "int a[2][3]",
+      "row 0 positions 0,1,2",
+      "row 1 positions 3,4,5"
+    ],
+    "captain_byte": {
+      "concept_narration": "C arrays of arrays use row-major layout; the last index varies fastest.",
+      "trace_narration": [
+        "int a[2][3]",
+        "row 0 positions 0,1,2",
+        "row 1 positions 3,4,5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.023",
+      "prompt": "What linear element offset corresponds to a[1][2] in a[2][3]?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.023",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.024",
+    "topic": "Strings",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Strings: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A C string is a sequence of characters terminated by a zero byte.",
+    "trace": [
+      "\"cat\"",
+      "c,a,t,\\0",
+      "strlen=3"
+    ],
+    "captain_byte": {
+      "concept_narration": "A C string is a sequence of characters terminated by a zero byte.",
+      "trace_narration": [
+        "\"cat\"",
+        "c,a,t,\\0",
+        "strlen=3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.024",
+      "prompt": "How many bytes are needed to store \"hello\" including the terminator?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.024",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.025",
+    "topic": "Null terminators",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Null terminators: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "String operations stop at the first zero byte, not necessarily at the end of the array.",
+    "trace": [
+      "{'a','\\0','b','\\0'}",
+      "strlen sees a",
+      "stops at index 1"
+    ],
+    "captain_byte": {
+      "concept_narration": "String operations stop at the first zero byte, not necessarily at the end of the array.",
+      "trace_narration": [
+        "{'a','\\0','b','\\0'}",
+        "strlen sees a",
+        "stops at index 1"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.025",
+      "prompt": "What does strlen return for that array?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.025",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.026",
+    "topic": "Pointer types",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pointer types: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A pointer type describes the pointed-to object type and determines dereference and arithmetic semantics.",
+    "trace": [
+      "int x=9",
+      "int *p=&x",
+      "*p reads 9"
+    ],
+    "captain_byte": {
+      "concept_narration": "A pointer type describes the pointed-to object type and determines dereference and arithmetic semantics.",
+      "trace_narration": [
+        "int x=9",
+        "int *p=&x",
+        "*p reads 9"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.026",
+      "prompt": "What type is &x if x is declared double?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.026",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.027",
+    "topic": "Address and dereference",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Address and dereference: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "& obtains an object's address and * accesses the object through a valid pointer.",
+    "trace": [
+      "x=4",
+      "p=&x",
+      "*p=7",
+      "x becomes 7"
+    ],
+    "captain_byte": {
+      "concept_narration": "& obtains an object's address and * accesses the object through a valid pointer.",
+      "trace_narration": [
+        "x=4",
+        "p=&x",
+        "*p=7",
+        "x becomes 7"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.027",
+      "prompt": "What is x after *p=12 when p=&x?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.027",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.028",
+    "topic": "Pointer arithmetic",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pointer arithmetic: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Adding k to a pointer advances k elements within an array, not k bytes.",
+    "trace": [
+      "p=&a[0]",
+      "p+2 points to a[2]",
+      "* reads third value"
+    ],
+    "captain_byte": {
+      "concept_narration": "Adding k to a pointer advances k elements within an array, not k bytes.",
+      "trace_narration": [
+        "p=&a[0]",
+        "p+2 points to a[2]",
+        "* reads third value"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.028",
+      "prompt": "If a={5,6,7}, what is *(a+1)?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.028",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.029",
+    "topic": "Array decay",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Array decay: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Most array expressions convert to pointers to their first elements; sizeof and unary & are important exceptions.",
+    "trace": [
+      "int a[4]; sizeof a gives whole array size",
+      "function parameter int a[] is adjusted to int*"
+    ],
+    "captain_byte": {
+      "concept_narration": "Most array expressions convert to pointers to their first elements; sizeof and unary & are important exceptions.",
+      "trace_narration": [
+        "int a[4]; sizeof a gives whole array size",
+        "function parameter int a[] is adjusted to int*"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.029",
+      "prompt": "In a function parameter declared int a[], is sizeof a the full caller array size?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.029",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.030",
+    "topic": "Pointer parameters",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Pointer parameters: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Pass a pointer when a function must modify a caller's object; pointer itself is passed by value.",
+    "trace": [
+      "inc(&x)",
+      "*p += 1",
+      "caller x changes from 5 to 6"
+    ],
+    "captain_byte": {
+      "concept_narration": "Pass a pointer when a function must modify a caller's object; pointer itself is passed by value.",
+      "trace_narration": [
+        "inc(&x)",
+        "*p += 1",
+        "caller x changes from 5 to 6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.030",
+      "prompt": "What is x after inc(&x) twice starting at 5?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.030",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.031",
+    "topic": "Double pointers",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Double pointers: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A pointer-to-pointer lets a function access and modify a caller's pointer variable.",
+    "trace": [
+      "p points to a",
+      "set(&p,&b) assigns *pp=&b",
+      "p now points to b"
+    ],
+    "captain_byte": {
+      "concept_narration": "A pointer-to-pointer lets a function access and modify a caller's pointer variable.",
+      "trace_narration": [
+        "p points to a",
+        "set(&p,&b) assigns *pp=&b",
+        "p now points to b"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.031",
+      "prompt": "If b=9, what is *p after the assignment?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.031",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.032",
+    "topic": "Const pointers",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Const pointers: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "const int *p prohibits modifying the target through p; int *const p prohibits reassigning p.",
+    "trace": [
+      "const int *p=&a",
+      "p=&b permitted",
+      "*p=3 not permitted"
+    ],
+    "captain_byte": {
+      "concept_narration": "const int *p prohibits modifying the target through p; int *const p prohibits reassigning p.",
+      "trace_narration": [
+        "const int *p=&a",
+        "p=&b permitted",
+        "*p=3 not permitted"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.032",
+      "prompt": "Can int *const p=&a be reassigned to &b?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.032",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.033",
+    "topic": "Function pointers",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Function pointers: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A function pointer stores a function address and can invoke compatible functions indirectly.",
+    "trace": [
+      "int (*op)(int,int)=add",
+      "op(2,3) calls add",
+      "5"
+    ],
+    "captain_byte": {
+      "concept_narration": "A function pointer stores a function address and can invoke compatible functions indirectly.",
+      "trace_narration": [
+        "int (*op)(int,int)=add",
+        "op(2,3) calls add",
+        "5"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.033",
+      "prompt": "What does op(4,2) return if op points to subtract?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.033",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.034",
+    "topic": "Structs",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Structs: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A struct groups named members that coexist in one object.",
+    "trace": [
+      "struct Point {int x,y;}",
+      "p={2,4}",
+      "p.x+p.y=6"
+    ],
+    "captain_byte": {
+      "concept_narration": "A struct groups named members that coexist in one object.",
+      "trace_narration": [
+        "struct Point {int x,y;}",
+        "p={2,4}",
+        "p.x+p.y=6"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.034",
+      "prompt": "What is p.y after p.y=7?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.034",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.035",
+    "topic": "Unions",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Unions: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Union members share storage; writing one member changes the stored representation; reading another is representation-dependent.",
+    "trace": [
+      "union {int i; float f;}",
+      "write i",
+      "write f overwrites shared storage"
+    ],
+    "captain_byte": {
+      "concept_narration": "Union members share storage; writing one member changes the stored representation; reading another is representation-dependent.",
+      "trace_narration": [
+        "union {int i; float f;}",
+        "write i",
+        "write f overwrites shared storage"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.035",
+      "prompt": "Do union members occupy separate independent storage?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.035",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.036",
+    "topic": "Enums",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Enums: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "An enum defines named integral constants; values increment by one unless explicitly assigned.",
+    "trace": [
+      "enum {A=2,B,C=7,D}",
+      "B=3",
+      "D=8"
+    ],
+    "captain_byte": {
+      "concept_narration": "An enum defines named integral constants; values increment by one unless explicitly assigned.",
+      "trace_narration": [
+        "enum {A=2,B,C=7,D}",
+        "B=3",
+        "D=8"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.036",
+      "prompt": "What is C in enum {A=4,B,C}?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.036",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.037",
+    "topic": "Typedef",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Typedef: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "typedef introduces an alias for an existing type, not a new distinct type.",
+    "trace": [
+      "typedef unsigned long U;",
+      "U n=5",
+      "n is unsigned long"
+    ],
+    "captain_byte": {
+      "concept_narration": "typedef introduces an alias for an existing type, not a new distinct type.",
+      "trace_narration": [
+        "typedef unsigned long U;",
+        "U n=5",
+        "n is unsigned long"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.037",
+      "prompt": "What type does typedef int Count; Count n; use?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.037",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.038",
+    "topic": "Padding",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Padding: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Compilers may insert padding between or after struct members to satisfy alignment requirements.",
+    "trace": [
+      "char followed by int",
+      "possible padding",
+      "sizeof struct may exceed sum of member sizes"
+    ],
+    "captain_byte": {
+      "concept_narration": "Compilers may insert padding between or after struct members to satisfy alignment requirements.",
+      "trace_narration": [
+        "char followed by int",
+        "possible padding",
+        "sizeof struct may exceed sum of member sizes"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.038",
+      "prompt": "Is sizeof(struct) always exactly the sum of member sizes?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.038",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.039",
+    "topic": "Malloc",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Malloc: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "malloc allocates uninitialized storage and returns NULL on failure; use sizeof and validate size calculations.",
+    "trace": [
+      "malloc(3*sizeof *p)",
+      "check p",
+      "initialize p[0..2]",
+      "free(p)"
+    ],
+    "captain_byte": {
+      "concept_narration": "malloc allocates uninitialized storage and returns NULL on failure; use sizeof and validate size calculations.",
+      "trace_narration": [
+        "malloc(3*sizeof *p)",
+        "check p",
+        "initialize p[0..2]",
+        "free(p)"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.039",
+      "prompt": "Are malloc's allocated bytes guaranteed initialized to zero?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.039",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.040",
+    "topic": "Calloc",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Calloc: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "calloc allocates space for a count of elements and initializes all bits to zero; check failure.",
+    "trace": [
+      "calloc(4,sizeof(int))",
+      "four int elements initially zero",
+      "free"
+    ],
+    "captain_byte": {
+      "concept_narration": "calloc allocates space for a count of elements and initializes all bits to zero; check failure.",
+      "trace_narration": [
+        "calloc(4,sizeof(int))",
+        "four int elements initially zero",
+        "free"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.040",
+      "prompt": "What is a successfully allocated calloc int element initially?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.040",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.041",
+    "topic": "Realloc",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Realloc: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "realloc may move a block; on failure for nonzero requested size the old block remains valid. Use a temporary pointer.",
+    "trace": [
+      "tmp=realloc(p,newsize)",
+      "if tmp nonnull set p=tmp",
+      "otherwise retain p"
+    ],
+    "captain_byte": {
+      "concept_narration": "realloc may move a block; on failure for nonzero requested size the old block remains valid. Use a temporary pointer.",
+      "trace_narration": [
+        "tmp=realloc(p,newsize)",
+        "if tmp nonnull set p=tmp",
+        "otherwise retain p"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.041",
+      "prompt": "Why should p=realloc(p,n) be avoided without a temporary for nonzero n?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.041",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.042",
+    "topic": "Free",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Free: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "free releases a dynamically allocated block exactly once; accessing it afterward is invalid.",
+    "trace": [
+      "p=malloc(...)",
+      "use p",
+      "free(p)",
+      "set p=NULL"
+    ],
+    "captain_byte": {
+      "concept_narration": "free releases a dynamically allocated block exactly once; accessing it afterward is invalid.",
+      "trace_narration": [
+        "p=malloc(...)",
+        "use p",
+        "free(p)",
+        "set p=NULL"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.042",
+      "prompt": "Is free(NULL) permitted?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.042",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.043",
+    "topic": "Lifetime",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Lifetime: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Object lifetime determines when storage can legally be accessed; returning the address of an automatic local is unsafe.",
+    "trace": [
+      "f local x=3",
+      "return &x",
+      "f exits",
+      "x lifetime ends"
+    ],
+    "captain_byte": {
+      "concept_narration": "Object lifetime determines when storage can legally be accessed; returning the address of an automatic local is unsafe.",
+      "trace_narration": [
+        "f local x=3",
+        "return &x",
+        "f exits",
+        "x lifetime ends"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.043",
+      "prompt": "Can the caller safely dereference that returned pointer?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.043",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.044",
+    "topic": "Undefined behavior",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Undefined behavior: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Undefined behavior has no required result, such as out-of-bounds access or signed overflow.",
+    "trace": [
+      "int a[2]",
+      "valid 0,1",
+      "a[2] write outside bounds"
+    ],
+    "captain_byte": {
+      "concept_narration": "Undefined behavior has no required result, such as out-of-bounds access or signed overflow.",
+      "trace_narration": [
+        "int a[2]",
+        "valid 0,1",
+        "a[2] write outside bounds"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.044",
+      "prompt": "Is a crash guaranteed for an out-of-bounds write?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.044",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.045",
+    "topic": "Buffer bounds",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Buffer bounds: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Bound every write and account for string terminators; capacity differs from current length.",
+    "trace": [
+      "char b[5]",
+      "max four ordinary string characters",
+      "terminator occupies fifth byte"
+    ],
+    "captain_byte": {
+      "concept_narration": "Bound every write and account for string terminators; capacity differs from current length.",
+      "trace_narration": [
+        "char b[5]",
+        "max four ordinary string characters",
+        "terminator occupies fifth byte"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.045",
+      "prompt": "Can b[5] hold a five-character C string plus terminator?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.045",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.046",
+    "topic": "Preprocessor",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Preprocessor: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Preprocessing handles directives, includes and macro expansion before compilation.",
+    "trace": [
+      "#define N 4",
+      "int a[N]",
+      "int a[4]"
+    ],
+    "captain_byte": {
+      "concept_narration": "Preprocessing handles directives, includes and macro expansion before compilation.",
+      "trace_narration": [
+        "#define N 4",
+        "int a[N]",
+        "int a[4]"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.046",
+      "prompt": "Does macro expansion happen at runtime?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.046",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.047",
+    "topic": "Macros",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Macros: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Function-like macros substitute tokens, so parenthesize arguments and avoid side-effectful repeated arguments.",
+    "trace": [
+      "#define SQ(x) ((x)*(x))",
+      "SQ(2+3)",
+      "((2+3)*(2+3))=25"
+    ],
+    "captain_byte": {
+      "concept_narration": "Function-like macros substitute tokens, so parenthesize arguments and avoid side-effectful repeated arguments.",
+      "trace_narration": [
+        "#define SQ(x) ((x)*(x))",
+        "SQ(2+3)",
+        "((2+3)*(2+3))=25"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.047",
+      "prompt": "Why is SQ(i++) unsafe?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.047",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.048",
+    "topic": "Header guards",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Header guards: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Header guards prevent repeated processing of the same guarded header in one translation unit.",
+    "trace": [
+      "first include defines H",
+      "contents included",
+      "second include skips guarded body"
+    ],
+    "captain_byte": {
+      "concept_narration": "Header guards prevent repeated processing of the same guarded header in one translation unit.",
+      "trace_narration": [
+        "first include defines H",
+        "contents included",
+        "second include skips guarded body"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.048",
+      "prompt": "Do header guards alone prevent multiple external definitions across different .c files?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.048",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.049",
+    "topic": "File IO",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "File IO: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Check fopen, read/write return values and fclose; EOF and errors must be distinguished.",
+    "trace": [
+      "fopen(\"a.txt\",\"r\")",
+      "NULL if unavailable",
+      "otherwise fgets",
+      "fclose"
+    ],
+    "captain_byte": {
+      "concept_narration": "Check fopen, read/write return values and fclose; EOF and errors must be distinguished.",
+      "trace_narration": [
+        "fopen(\"a.txt\",\"r\")",
+        "NULL if unavailable",
+        "otherwise fgets",
+        "fclose"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.049",
+      "prompt": "What must be checked before using the FILE* returned by fopen?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.049",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.050",
+    "topic": "Error handling",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Error handling: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Functions report failures through documented return values, sometimes errno; handle errors before using outputs.",
+    "trace": [
+      "malloc returns NULL",
+      "caller reports error",
+      "no dereference"
+    ],
+    "captain_byte": {
+      "concept_narration": "Functions report failures through documented return values, sometimes errno; handle errors before using outputs.",
+      "trace_narration": [
+        "malloc returns NULL",
+        "caller reports error",
+        "no dereference"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.050",
+      "prompt": "Does a nonzero errno alone prove the last successful call failed?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.050",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.051",
+    "topic": "Bit operations",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Bit operations: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Bitwise operators act on integer bit patterns; use unsigned values for portable shifts.",
+    "trace": [
+      "6=110, 3=011",
+      "AND=010=2"
+    ],
+    "captain_byte": {
+      "concept_narration": "Bitwise operators act on integer bit patterns; use unsigned values for portable shifts.",
+      "trace_narration": [
+        "6=110, 3=011",
+        "AND=010=2"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "editable_lab_and_guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.051",
+      "prompt": "What is the bitwise OR of 6 and 3?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.051",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    },
+    "lab": {
+      "engine": "bits",
+      "scope": "teaching_only",
+      "defaults": {}
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.052",
+    "topic": "Linked lists",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Linked lists: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Nodes contain data and links; insertion requires updating links without losing the remaining chain.",
+    "trace": [
+      "A→C",
+      "new B.next=C",
+      "A.next=B",
+      "A→B→C"
+    ],
+    "captain_byte": {
+      "concept_narration": "Nodes contain data and links; insertion requires updating links without losing the remaining chain.",
+      "trace_narration": [
+        "A→C",
+        "new B.next=C",
+        "A.next=B",
+        "A→B→C"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.052",
+      "prompt": "Which link must be preserved before overwriting A.next?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.052",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.053",
+    "topic": "Stacks",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Stacks: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A stack follows last-in first-out; push and pop must check capacity and emptiness.",
+    "trace": [
+      "push 4",
+      "push 9",
+      "pop returns 9",
+      "top 4"
+    ],
+    "captain_byte": {
+      "concept_narration": "A stack follows last-in first-out; push and pop must check capacity and emptiness.",
+      "trace_narration": [
+        "push 4",
+        "push 9",
+        "pop returns 9",
+        "top 4"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.053",
+      "prompt": "What is the next pop result?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.053",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.054",
+    "topic": "Queues",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Queues: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "A queue follows first-in first-out; ring buffers can avoid shifting all elements.",
+    "trace": [
+      "enqueue 4",
+      "enqueue 9",
+      "dequeue returns 4",
+      "front 9"
+    ],
+    "captain_byte": {
+      "concept_narration": "A queue follows first-in first-out; ring buffers can avoid shifting all elements.",
+      "trace_narration": [
+        "enqueue 4",
+        "enqueue 9",
+        "dequeue returns 4",
+        "front 9"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.054",
+      "prompt": "What is the next dequeue result?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.054",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.055",
+    "topic": "Debugging",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Debugging: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Reproduce a bug, isolate the failing state, inspect values and verify the correction with tests.",
+    "trace": [
+      "expected 6 but got 3",
+      "inspect loop bound",
+      "missing final element",
+      "fix and retest"
+    ],
+    "captain_byte": {
+      "concept_narration": "Reproduce a bug, isolate the failing state, inspect values and verify the correction with tests.",
+      "trace_narration": [
+        "expected 6 but got 3",
+        "inspect loop bound",
+        "missing final element",
+        "fix and retest"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.055",
+      "prompt": "Which test best targets a loop that skips the last element?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.055",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  },
+  {
+    "schema_version": "bountycode.content_enrichment.v2",
+    "planning_id": "plan.c.056",
+    "topic": "Unit testing",
+    "domain": "c",
+    "domain_label": "C",
+    "canonical_skill_id": null,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "purpose": "Unit testing: Reason about C program behavior and avoid common implementation errors.",
+    "concept": "Unit tests check small behavior contracts with explicit inputs and expected outputs, including edges.",
+    "trace": [
+      "abs-like function tested on −3,0,3",
+      "expected 3,0,3"
+    ],
+    "captain_byte": {
+      "concept_narration": "Unit tests check small behavior contracts with explicit inputs and expected outputs, including edges.",
+      "trace_narration": [
+        "abs-like function tested on −3,0,3",
+        "expected 3,0,3"
+      ],
+      "boundary": "Explain the current lesson; do not grade, award rewards or choose the next activity."
+    },
+    "interaction": {
+      "mode": "guided_trace",
+      "guided_reconstruction": true,
+      "prediction": "Predict the answer to the independent check before submitting.",
+      "scored_client_interactions": false
+    },
+    "check": {
+      "id": "check.v2.c.056",
+      "prompt": "Which boundary should a function dividing by n explicitly handle?",
+      "response_type": "free_response"
+    },
+    "assessment_id": "check.v2.c.056",
+    "review_required": true,
+    "provenance": {
+      "kind": "original_authored_draft",
+      "baseline_commit": "1720ae33",
+      "company_attribution": null
+    }
+  }
+]

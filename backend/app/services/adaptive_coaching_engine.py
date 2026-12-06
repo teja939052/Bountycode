@@ -81,7 +81,7 @@ PROVIDER_TOKEN_LIMITS = {
 
 # Supported task types
 VALID_TASK_TYPES = {
-    "explanation", "review", "repair", "learning", "interview",
+    "lesson", "practice", "assessment", "interview", "review",
 }
 
 # Supported language codes
@@ -137,14 +137,13 @@ class CoachContext:
 class CoachResponse:
     """Authoritative coach response — never exposes provider internals."""
     message: str
-    speech_text: str
-    expression: str  # neutral, friendly, curious, thinking, encouraging, explaining, celebrating
-    gesture: str  # none, wave, point, nod, think, celebrate
-    follow_up_question: Optional[str] = None
-    highlight_refs: List[str] = field(default_factory=list)
-    grounding_refs: List[str] = field(default_factory=list)
-    requires_review: bool = False
-    model: str = "none"  # which provider/model was used, or "none" for fallback
+    mood: str = "encouraging"  # neutral, friendly, curious, thinking, encouraging, explaining, celebrating
+    hint_level: Optional[int] = None  # 0-4 index into HINT_LEVELS
+    hints_remaining: Optional[int] = None
+    assistance_restricted: bool = False
+    diagnosis_codes: List[str] = field(default_factory=list)
+    suggested_next_step: Optional[str] = None
+    context_refs: List[str] = field(default_factory=list)
     parameter_version: str = "captain-byte-v1"
     cached: bool = False
 
@@ -180,7 +179,7 @@ class AdaptiveCoachingEngine:
     
     Does NOT:
     - Award mastery or XP
-    - Grade answers
+    * Grade answers
     * Select next activity
     * Modify SRS schedules
     * Access question banks directly
@@ -194,7 +193,6 @@ class AdaptiveCoachingEngine:
         self._request_lock = asyncio.Lock() if hasattr(__import__('asyncio'), 'Lock') else None
 
     # ── Public API ────────────────────────────────────────────────────────
-
     async def coach(
         self,
         user_id: str,
@@ -351,7 +349,7 @@ class AdaptiveCoachingEngine:
         ai_context: Dict[str, Any],
         metrics: CoachMetrics,
     ) -> CoachResponse:
-        """Get coaching response — try AI first, fall back to deterministic."""
+        """Get coaching response — try AI provider, fall back to deterministic."""
         # Try AI provider
         ai_response = await self._call_ai_provider(context, ai_context, metrics)
         if ai_response:
@@ -499,7 +497,7 @@ class AdaptiveCoachingEngine:
 
     def _build_deterministic_response(self, context: CoachContext) -> CoachResponse:
         """Build deterministic response when AI is unavailable."""
-        if context.activity_type in {"assessment", "interview", "mock_oa"}:
+        if context.activity_type in {"assessment", "interview", "repair"}:
             return self._build_response(
                 message="Captain Byte: This is an independent assessment. I can't give hints — work through it yourself.",
                 mood="encouraging",
@@ -575,5 +573,5 @@ async def coach(
     user_id: str,
     context: CoachContext,
 ) -> CoachResponse:
-    """Convenience wrapper for Captain Byte coaching."""
+    """Convenience wrapper for route handlers."""
     return await captain_byte.coach(user_id, context)

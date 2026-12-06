@@ -1,20 +1,25 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useCaptainByte } from '../captain_byte/CaptainByteContext';
 import './coaching.css';
 
-/**
- * Captain Byte — Contextual Teaching Companion
- * 
- * A context-aware AI teaching assistant that provides:
- * - Context-aware guidance based on current learning activity
- * - Progressive hints (never answers during assessments)
- * - Misconception detection and repair guidance
- * - Company preparation guidance
- * - Progress explanations
- * 
- * All AI interactions go through the server — Captain Byte never makes
- * direct AI calls from the frontend.
- */
+export interface CaptainBytePanelProps {
+  lessonId?: string;
+  skillId: string;
+  activityType?: 'learn' | 'practice' | 'assessment' | 'interview' | 'review';
+  currentStep?: number;
+  code?: string;
+  answer?: string;
+  language?: string;
+  onHint?: (hint: string) => void;
+  onExplanation?: (explanation: string) => void;
+  onError?: (error: string) => void;
+}
+
+interface ChatMessage {
+  role: 'user' | 'captain';
+  text: string;
+  timestamp: number;
+}
+
 export function CaptainBytePanel({
   lessonId,
   skillId,
@@ -26,23 +31,11 @@ export function CaptainBytePanel({
   onHint,
   onExplanation,
   onError,
-}: {
-  lessonId?: string;
-  skillId: string;
-  activityType?: 'learn' | 'practice' | 'assessment' | 'interview' | 'review';
-  currentStep?: number;
-  code?: string;
-  answer?: string;
-  language?: string;
-  onHint?: (hint: string) => void;
-  onExplanation?: (explanation: string) => void;
-  onError?: (error: string) => void;
-}) {
-  const { captainByte, isAvailable } = useCaptainByte();
+}: CaptainBytePanelProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isTyping, setIsTyping] = useState(false);
   const [userMessage, setUserMessage] = useState('');
-  const [messages, setMessages] = useState<Array<{ role: 'user' | 'captain'; text: string; timestamp: number }>>([]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [error, setError] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -50,7 +43,7 @@ export function CaptainBytePanel({
   // Initialize with welcome message
   useEffect(() => {
     if (isOpen && messages.length === 0) {
-      const welcomeMsg = `Captain Byte: Hello! I'm your learning companion. I can help explain concepts, give hints, and guide your practice. What would you like to explore?`;
+      const welcomeMsg = "Captain Byte: Hello! I'm your learning companion. I can help explain concepts, give hints, and guide your practice. What would you like to explore?";
       setMessages([{ role: 'captain', text: welcomeMsg, timestamp: Date.now() }]);
     }
   }, [isOpen, isAvailable]);
@@ -80,33 +73,44 @@ export function CaptainBytePanel({
     setUserMessage('');
 
     try {
-      const response = await captainByte.chat({
-        userId: 'current-user', // In production, this comes from auth context
-        skillId,
-        activityType,
-        currentStep,
-        code,
-        answer,
-        language,
-        studentMessage: userMsg,
+      const response = await fetch('/api/v1/captain-byte/respond', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          activity_type: activityType,
+          skill_id: skillId,
+          language,
+          code,
+          output: answer,
+          student_message: userMsg,
+          hints_used: messages.filter(m => m.role === 'user' && m.text.includes('hint')).length,
+          attempt_number: 1,
+          lesson_id: lessonId,
+        }),
       });
 
-      if (response.error) {
-        setError(response.error);
-        addMessage('captain', "Captain Byte: I'm having trouble connecting right now. Please try again later.");
+      if (response.ok) {
+        const data = await response.json();
+        if (data.error) {
+          setError(data.error);
+          addMessage('captain', "Captain Byte: I'm having trouble connecting right now. Please try again later.");
+        } else {
+          addMessage('captain', data.message || response.message);
+          if (response.suggested_next_step) {
+            setTimeout(() => {
+              addMessage('captain', `💡 Next step: ${response.suggested_next_step}`);
+            }, 1000);
+          }
+          if (onHint && response.hint_level > 0) {
+            onHint(response.message);
+          }
+          if (onExplanation && response.explanation) {
+            onExplanation(response.explanation);
+          }
+        }
       } else {
-        addMessage('captain', response.message);
-        if (response.suggestedNextStep) {
-          setTimeout(() => {
-            addMessage('captain', `💡 Next step: ${response.suggestedNextStep}`);
-          }, 1000);
-        }
-        if (onHint && response.hintLevel > 0) {
-          onHint(response.message);
-        }
-        if (onExplanation && response.explanation) {
-          onExplanation(response.explanation);
-        }
+        setError(`Captain Byte error: ${response.status}`);
+        addMessage('captain', "Captain Byte: I'm temporarily unavailable. Please try again later.");
       }
     } catch (err) {
       setError('Captain Byte is temporarily unavailable.');
@@ -223,56 +227,68 @@ export function CaptainBytePanel({
                 if (onHint) {
                   addMessage('user', 'Can you give me a hint?');
                   setIsTyping(true);
-                  captainByte.getHint({
-                    userId: 'current-user',
-                    skillId,
-                    activityType,
-                    currentStep,
-                    hintsUsed: messages.filter(m => m.role === 'user' && m.text.includes('hint')).length,
-                  }).then(response => {
-                    if (response.hint) {
-                      addMessage('captain', response.hint);
-                      onHint(response.hint);
+                  fetch('/api/v1/captain-byte/hint', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      skill_id: skillId,
+                      activity_type: activityType,
+                      current_step: currentStep,
+                      hints_used: messages.filter(m => m.role === 'user' && m.text.includes('hint')).length,
+                    }),
+                  })
+                    .then(r => r.json())
+                    .then(data => {
+                      if (data.hint) {
+                        addMessage('captain', data.hint);
+                        onHint(data.hint);
+                      }
+                      setIsTyping(false);
+                    }).catch(() => setIsTyping(false));
+                  }
+                }}
+                disabled={isTyping}
+                title="Get a hint"
+              >
+                💡 Hint
+              </button>
+              <button
+                className="captain-byte-btn captain-byte-btn--explain"
+                onClick={() => {
+                  if (onExplanation) {
+                    addMessage('user', 'Can you explain this concept?');
+                    setIsTyping(true);
+                    fetch('/api/v1/captain-byte/explain', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({
+                        skill_id: skillId,
+                        lesson_id: lessonId,
+                        question_id: skillId,
+                        student_message: 'Can you explain this concept?',
+                      }),
+                    })
+                      .then(r => r.json())
+                      .then(data => {
+                        if (data.explanation) {
+                          addMessage('captain', data.explanation);
+                          onExplanation(data.explanation);
+                        }
+                        setIsTyping(false);
+                      }).catch(() => setIsTyping(false));
                     }
-                    setIsTyping(false);
-                  }).catch(() => setIsTyping(false));
-                }
-              }
-              disabled={isTyping}
-              title="Get a hint"
-            >
-              💡 Hint
-            </button>
-            <button
-              className="captain-byte-btn captain-byte-btn--explain"
-              onClick={() => {
-                if (onExplanation) {
-                  addMessage('user', 'Can you explain this concept?');
-                  setIsTyping(true);
-                  captainByte.explainConcept({
-                    userId: 'current-user',
-                    skillId,
-                    topic: skillId,
-                    language,
-                  }).then(response => {
-                    if (response.explanation) {
-                      addMessage('captain', response.explanation);
-                      onExplanation(response.explanation);
-                    }
-                    setIsTyping(false);
-                  }).catch(() => setIsTyping(false));
-                }
-              }
-              disabled={isTyping}
-              title="Explain concept"
-            >
-              📖 Explain
-            </button>
-          </div>
+                  }}
+                  disabled={isTyping}
+                  title="Explain concept"
+                >
+                  📖 Explain
+                </button>
+              </div>
+          </form>
         </div>
       )}
     </div>
   );
 }
 
-export default CaptainByte;
+export default CaptainBytePanel;
