@@ -66,7 +66,7 @@ export const experienceApi: ExperiencePort = {
           return { id: t.company_id + ":" + t.role_id, company: company?.name ?? t.company_id,
             role: role?.name ?? t.role_id, deadline: t.deadline,
             readiness: { status: "blueprint_unverified", score: null },
-            activities: await releasedActivities(t.company_id), blueprint_note: "Released company-tagged content (up to 100 items). Role blueprint and sessions still require verification." };
+            activities: [], blueprint_note: "Company lens loads canonical released activities directly." };
         })) };
       }
       case "practice": return { kind: "practice", activities: await releasedActivities() };
