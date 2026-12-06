@@ -57,7 +57,7 @@ def scan_bank(bank, payload):
 
 def build_report():
     banks = []
-    owners = [r for r in BANK_OWNERSHIP if r["trust"] in {"TRUSTED", "HUMAN_REVIEWED"}]
+    owners = [r for r in BANK_OWNERSHIP if r["trust"] in {"TRUSTED", "HUMAN_REVIEWED"} or r.get("release_candidate") == "yes"]
     for owner in owners:
         name = owner["bank"]
         try:
