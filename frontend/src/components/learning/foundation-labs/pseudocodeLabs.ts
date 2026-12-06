@@ -33,4 +33,44 @@ export const outputOrder:Demo={
  shortcut:"Final x = start + n × step. For the prediction, enter printed values separated by commas, or empty for zero iterations.",
  trap:"Do not report final x as the complete printed output."
 };
-export const pseudocodeLabs=[assignmentOrder,outputOrder];
+export const bitMask:Demo={
+ id:"pseudo-bit-mask",title:"Inspect the four-bit mask",
+ purpose:"Compare AND, OR and XOR one position at a time. The output is an unsigned four-bit integer.",
+ controls:[{key:"a",label:"Operand A",min:0,max:15,initial:6},{key:"b",label:"Operand B",min:0,max:15,initial:5},{key:"op",label:"Operation (0=AND,1=OR,2=XOR)",min:0,max:2,initial:0}],
+ trace:({a,b,op})=>{
+  const name=["AND","OR","XOR"][op],bits=(x:number)=>x.toString(2).padStart(4,"0");
+  const f=[frame("Align bit positions",name+" combines corresponding bits only.",[cell("A",bits(a)),cell("B",bits(b))])];
+  let result=0;const out=["?","?","?","?"];
+  for(let k=3;k>=0;k--){
+   const x=(a>>k)&1,y=(b>>k)&1,z=op===0?x&y:op===1?x|y:x^y;
+   result+=z*2**k;out[3-k]=String(z);
+   f.push(frame("Bit "+k,x+" "+name+" "+y+" gives "+z+".",[cell("A",bits(a)),cell("B",bits(b)),cell("Result",out.join(""),true)]));
+  }
+  return [...f,frame("Convert to decimal","Add the weights of all set result bits.",[cell("Result bits",bits(result)),cell("Decimal",result,true)],String(result))];
+ },
+ shortcut:"AND keeps both-set positions, OR keeps either-set positions, XOR keeps different positions.",
+ trap:"XOR does not mean OR; if both bits are set, XOR produces zero."
+};
+export const recursiveOutput:Demo={
+ id:"pseudo-recursive-output",title:"Follow the call stack into and out of recursion",
+ purpose:"Move PRINT before or after a recursive call. Track each active invocation and the resulting output sequence.",
+ controls:[{key:"n",label:"Initial n",min:0,max:6,initial:3},{key:"after",label:"Print after recursion (0=no,1=yes)",min:0,max:1,initial:1}],
+ trace:({n,after})=>{
+  const stack:number[]=[],out:number[]=[],f:Frame[]=[];
+  const snapshot=()=>[...stack.map((v,i)=>cell("Frame "+i,"n="+v,i===stack.length-1)),cell("Output",out.join(",")||"empty")];
+  function run(v:number){
+   stack.push(v);f.push(frame("Enter f("+v+")","This invocation has its own local n.",snapshot()));
+   if(v===0){stack.pop();f.push(frame("Base case","Return without printing or making another call.",snapshot()));return;}
+   if(!after){out.push(v);f.push(frame("Print "+v,"Print during descent before the next call.",snapshot()));}
+   run(v-1);
+   if(after){out.push(v);f.push(frame("Print "+v,"Print after the deeper call returns.",snapshot()));}
+   stack.pop();f.push(frame("Return from f("+v+")","The caller resumes with its saved local state.",snapshot()));
+  }
+  run(n);
+  return [...f,frame("Complete","The call stack is empty.",[cell("Output",out.join(",")||"empty",true)],out.join(",")||"empty")];
+ },
+ shortcut:"Print before the call for descending output; print after it for ascending output. Use empty when n is zero.",
+ trap:"The base case returns without printing. Each nonbase call prints exactly once."
+};
+export const pseudocodeLabs=[assignmentOrder,outputOrder,bitMask,recursiveOutput];
+
