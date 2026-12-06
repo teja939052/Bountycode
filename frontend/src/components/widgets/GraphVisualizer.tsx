@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { Share2, Code2, Play } from "lucide-react";
 import { Card } from "@/components/design-system/Card";
 
 interface GraphVisualizerProps {
@@ -9,79 +7,47 @@ interface GraphVisualizerProps {
   traversal: string[];
 }
 
-export default function GraphVisualizer({
-  skillId = "dsa.graph_viz",
-  nodes = [],
-  edges = [],
-  traversal = [],
-}: GraphVisualizerProps) {
+export default function GraphVisualizer({ nodes = [], edges = [], traversal = [] }: GraphVisualizerProps) {
+  const visited = new Set(traversal);
+  const radius = Math.max(68, nodes.length * 13);
+  const center = radius + 40;
+  const extent = center * 2;
+  const points = new Map(nodes.map((node, index) => {
+    const angle = index / nodes.length * Math.PI * 2 - Math.PI / 2;
+    return [node.id, { x: center + Math.cos(angle) * radius, y: center + Math.sin(angle) * radius }] as const;
+  }));
   return (
     <Card tone="dsa" interactive={false} className="max-w-2xl mx-auto">
-      <div className="px-6 py-4 border-b border-border bg-surface-elevated">
-        <h3 className="font-bold text-text-primary text-sm">Graph Visualizer</h3>
+      <div className="border-b border-border bg-surface-elevated px-6 py-4">
+        <h3 className="text-sm font-bold text-text-primary">Graph Visualizer</h3>
       </div>
-
-      <div className="p-6">
-        {/* Graph canvas */}
-        <div className="h-64 flex items-center justify-center border border-border rounded-lg bg-black/10 relative mb-6">
-          {/* Nodes */}
-          {nodes.map((node) => {
-            const angle = (nodes.indexOf(node) / nodes.length) * 2 * Math.PI;
-            const radius = 80;
-            const x = 150 + Math.cos(angle) * radius;
-            const y = 100 + Math.sin(angle) * radius;
-            const isVisited = traversal.includes(node.id);
-            return (
-              <div
-                key={node.id}
-                className={`absolute w-12 h-12 rounded-full flex items-center justify-center text-[10px] font-bold border transform translate-x-[${x}px] translate-y-[${y}px] ${
-                  isVisited
-                    ? "bg-emerald-500/20 border-emerald-500 text-emerald-600"
-                    : "bg-white/5 border-border/30 text-text-secondary"
-                }`}
-              >
-                {node.label}
-              </div>
-            );
-          })}
-          {/* Edges */}
-          {edges.map((edge, idx) => {
-            const fromNode = nodes.find((n) => n.id === edge.from);
-            const toNode = nodes.find((n) => n.id === edge.to);
-            if (!fromNode || !toNode) return null;
-            const fromIdx = nodes.indexOf(fromNode);
-            const toIdx = nodes.indexOf(toNode);
-            const fromAngle = (fromIdx / nodes.length) * 2 * Math.PI;
-            const toAngle = (toIdx / nodes.length) * 2 * Math.PI;
-            const radius = 80;
-            const x1 = 150 + Math.cos(fromAngle) * radius;
-            const y1 = 100 + Math.sin(fromAngle) * radius;
-            const x2 = 150 + Math.cos(toAngle) * radius;
-            const y2 = 100 + Math.sin(toAngle) * radius;
-            return (
-              <line
-                key={idx}
-                x1={x1 + 6}
-                y1={y1 + 6}
-                x2={x2 - 6}
-                y2={y2 - 6}
-                stroke={traversal.includes(edge.from) && traversal.includes(edge.to) ? "emerald-500" : "border"}
-                strokeWidth={2}
-              />
-            );
-          })}
+      <div className="p-4 sm:p-6">
+        <div className="mb-5 overflow-hidden rounded-lg border border-border bg-white">
+          {nodes.length === 0 ? <p className="p-6 text-sm text-text-muted">No nodes to display.</p> :
+            <svg viewBox={`0 0 ${extent} ${extent}`} role="img" aria-label={`Graph with ${nodes.length} nodes; ${nodes.filter(n => visited.has(n.id)).length} visited`} className="mx-auto block w-full max-w-lg">
+              {edges.map((edge, index) => {
+                const from = points.get(edge.from), to = points.get(edge.to);
+                if (!from || !to) return null;
+                const active = visited.has(edge.from) && visited.has(edge.to);
+                return <g key={index}>
+                  {edge.from === edge.to ? <circle cx={from.x + 17} cy={from.y - 17} r="14" fill="none" stroke={active ? "#166534" : "#64748b"} strokeWidth="2" /> :
+                    <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke={active ? "#166534" : "#64748b"} strokeWidth="2" />}
+                  {edge.weight != null && <text x={(from.x + to.x) / 2} y={(from.y + to.y) / 2 - 7} fontSize="11" fill="#334155" textAnchor="middle" paintOrder="stroke" stroke="#ffffff" strokeWidth="3">{edge.weight}</text>}
+                </g>;
+              })}
+              {nodes.map(node => {
+                const p = points.get(node.id)!;
+                const active = visited.has(node.id);
+                return <g key={node.id}><title>{node.label}{active ? " (visited)" : " (unvisited)"}</title>
+                  <circle cx={p.x} cy={p.y} r="19" fill={active ? "#dcfce7" : "#f8fafc"} stroke={active ? "#166534" : "#64748b"} strokeWidth="2" />
+                  <text x={p.x} y={p.y} dy=".35em" fontSize="11" fontWeight="600" textAnchor="middle" fill={active ? "#14532d" : "#334155"}>{node.label.length > 6 ? node.label.slice(0, 5) + "…" : node.label}</text>
+                </g>;
+              })}
+            </svg>}
         </div>
-
-        {/* Legend */}
-        <div className="flex items-center gap-4 text-[10px] text-text-muted">
-          <span className="flex items-center gap-1">
-            <div className="w-3 h-3 rounded-full bg-emerald-500/20 border border-emerald-500" />
-            Visited
-          </span>
-          <span className="flex items-center gap-1">
-            <div className="w-3 h-3 rounded-full bg-white/5 border border-border/30" />
-            Unvisited
-          </span>
+        <div className="flex flex-wrap gap-4 text-xs text-text-muted">
+          <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border border-green-800 bg-green-100" />Visited</span>
+          <span className="flex items-center gap-2"><span className="h-3 w-3 rounded-full border border-slate-500 bg-slate-50" />Unvisited</span>
         </div>
       </div>
     </Card>

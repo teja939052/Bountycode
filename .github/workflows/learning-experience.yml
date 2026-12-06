@@ -98,9 +98,9 @@ jobs:
           node-version: "22"
           cache: "npm"
           cache-dependency-path: frontend/package-lock.json
-      - name: Reconcile frontend lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Install frontend dependencies
+      - name: Install exact committed frontend dependencies
         run: npm ci
+      - name: Verify installation did not change lockfile
+        run: git diff --exit-code -- package.json package-lock.json
       - name: Build frontend
         run: npm run build
