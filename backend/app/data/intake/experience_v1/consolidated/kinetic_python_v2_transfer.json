@@ -1,0 +1,1676 @@
+[
+  {
+    "slug": "kinetic.python.transfer.01.v2",
+    "lesson_id": "kinetic.python.transfer.01.v2",
+    "planning_id": "expand.python.transfer.01",
+    "title": "Stable multi-key sorting",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "python",
+    "language": "python",
+    "description": "Stable sorts preserve input order among equal keys.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stable multi-key sorting",
+      "Sort orders by date descending and ID ascending."
+    ],
+    "concept_explanation": {
+      "title": "Stable multi-key sorting",
+      "text": "Stable sorts preserve input order among equal keys. Sort the secondary key first, then the primary key; or use a tuple key for ascending fields."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "r=[('B',2),('A',2),('C',1)]\nprint([n for n,s in sorted(r,key=lambda x:x[1])])\n",
+      "expected_stdout": "['C', 'B', 'A']\n",
+      "explanation": "Ties keep B before A.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "r=[('B',2),('A',2),('C',1)]\nprint([n for n,s in sorted(r,key=lambda x:x[1])])\n",
+          "illustrative_output": "['C', 'B', 'A']\n",
+          "reasoning": "Ties keep B before A."
+        },
+        {
+          "label": "Case B",
+          "code": "r=[('B',2),('A',2),('C',1)]\nprint([n for n,s in sorted(r,key=lambda x:(x[1],x[0]))])\n",
+          "illustrative_output": "['C', 'A', 'B']\n",
+          "reasoning": "A secondary name key resolves the score tie."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.01.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "['C', 'A', 'B']",
+          "['C', 'B', 'A']",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Negate only the numeric key.",
+          "The tuple compares its first component before its second."
+        ],
+        "explanation": "A secondary name key resolves the score tie."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.01.v2.check",
+        "question": "How should you order students by descending score then ascending name?",
+        "options": [
+          "key=lambda x: (x[1], x[0])",
+          "key=lambda x: (-x[1], x[0])",
+          "reverse=True on both fields",
+          "sort by name only"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Negate only the numeric key.",
+          "The tuple compares its first component before its second."
+        ],
+        "explanation": "Stable sorts preserve input order among equal keys. Sort the secondary key first, then the primary key; or use a tuple key for ascending fields."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sort orders by date descending and ID ascending."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.02.v2",
+    "lesson_id": "kinetic.python.transfer.02.v2",
+    "planning_id": "expand.python.transfer.02",
+    "title": "Key functions versus comparators",
+    "version": "1.0.0",
+    "skill_id": "dsa.sorting",
+    "srs_concept_tag": "dsa.sorting",
+    "domain": "python",
+    "language": "python",
+    "description": "A key function transforms one item into its sort key.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Key functions versus comparators",
+      "Sort words by length descending and alphabet ascending using a key."
+    ],
+    "concept_explanation": {
+      "title": "Key functions versus comparators",
+      "text": "A key function transforms one item into its sort key. A comparator receives two items and returns a negative, zero or positive result; cmp_to_key adapts it."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "print(sorted(['bbb','a','cc'],key=len))\n",
+      "expected_stdout": "['a', 'cc', 'bbb']\n",
+      "explanation": "Length is the ordering key.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "print(sorted(['bbb','a','cc'],key=len))\n",
+          "illustrative_output": "['a', 'cc', 'bbb']\n",
+          "reasoning": "Length is the ordering key."
+        },
+        {
+          "label": "Case B",
+          "code": "from functools import cmp_to_key\nprint(sorted([2,5,1],key=cmp_to_key(lambda a,b:b-a)))\n",
+          "illustrative_output": "[5, 2, 1]\n",
+          "reasoning": "The comparator places larger numbers first."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.02.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "['a', 'cc', 'bbb']",
+          "[5, 2, 1]",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare the sign, not the magnitude.",
+          "Think of a-b for ascending numeric order."
+        ],
+        "explanation": "The comparator places larger numbers first."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.02.v2.check",
+        "question": "Which return value signals a precedes b?",
+        "options": [
+          "Positive",
+          "True only",
+          "Negative",
+          "None"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare the sign, not the magnitude.",
+          "Think of a-b for ascending numeric order."
+        ],
+        "explanation": "A key function transforms one item into its sort key. A comparator receives two items and returns a negative, zero or positive result; cmp_to_key adapts it."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sort words by length descending and alphabet ascending using a key."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.03.v2",
+    "lesson_id": "kinetic.python.transfer.03.v2",
+    "planning_id": "expand.python.transfer.03",
+    "title": "Heap pushpop versus heapreplace",
+    "version": "1.0.0",
+    "skill_id": "coding.data_structures",
+    "srs_concept_tag": "coding.data_structures",
+    "domain": "python",
+    "language": "python",
+    "description": "heappushpop returns the smaller of the incoming value and heap minimum, while heapreplace always removes the existing minimum before inserting the new value..",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Heap pushpop versus heapreplace",
+      "Compare both operations on heap [4,6,9] with input 2."
+    ],
+    "concept_explanation": {
+      "title": "Heap pushpop versus heapreplace",
+      "text": "heappushpop returns the smaller of the incoming value and heap minimum, while heapreplace always removes the existing minimum before inserting the new value."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "import heapq\nh=[3,5,8]\nprint(heapq.heappushpop(h,1),h[0])\n",
+      "expected_stdout": "1 3\n",
+      "explanation": "The small new value immediately leaves.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import heapq\nh=[3,5,8]\nprint(heapq.heappushpop(h,1),h[0])\n",
+          "illustrative_output": "1 3\n",
+          "reasoning": "The small new value immediately leaves."
+        },
+        {
+          "label": "Case B",
+          "code": "import heapq\nh=[3,5,8]\nprint(heapq.heapreplace(h,1),h[0])\n",
+          "illustrative_output": "3 1\n",
+          "reasoning": "The old root leaves even when the incoming value is smaller."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.03.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "1 3",
+          "None",
+          "3 1",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Think about the order of insertion and removal.",
+          "An incoming smaller item cannot be the returned item in one operation."
+        ],
+        "explanation": "The old root leaves even when the incoming value is smaller."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.03.v2.check",
+        "question": "Which operation always removes an existing root from a nonempty heap?",
+        "options": [
+          "heappushpop",
+          "heappush",
+          "heapify",
+          "heapreplace"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Think about the order of insertion and removal.",
+          "An incoming smaller item cannot be the returned item in one operation."
+        ],
+        "explanation": "heappushpop returns the smaller of the incoming value and heap minimum, while heapreplace always removes the existing minimum before inserting the new value."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare both operations on heap [4,6,9] with input 2."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.04.v2",
+    "lesson_id": "kinetic.python.transfer.04.v2",
+    "planning_id": "expand.python.transfer.04",
+    "title": "Bounded top-K with heapq",
+    "version": "1.0.0",
+    "skill_id": "coding.data_structures",
+    "srs_concept_tag": "coding.data_structures",
+    "domain": "python",
+    "language": "python",
+    "description": "For k largest values, retain a min-heap of at most k entries.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bounded top-K with heapq",
+      "Return the three largest stream values, including duplicates; handle k=0."
+    ],
+    "concept_explanation": {
+      "title": "Bounded top-K with heapq",
+      "text": "For k largest values, retain a min-heap of at most k entries. Once full, replace its minimum only for a larger incoming value. Time O(n log k) for k >= 2."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "import heapq\nh=[]\nfor x in [4,1,8,6]:\n    if len(h)<2: heapq.heappush(h,x)\n    elif x>h[0]: heapq.heapreplace(h,x)\nprint(sorted(h))\n",
+      "expected_stdout": "[6, 8]\n",
+      "explanation": "Only the largest two survive.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import heapq\nh=[]\nfor x in [4,1,8,6]:\n    if len(h)<2: heapq.heappush(h,x)\n    elif x>h[0]: heapq.heapreplace(h,x)\nprint(sorted(h))\n",
+          "illustrative_output": "[6, 8]\n",
+          "reasoning": "Only the largest two survive."
+        },
+        {
+          "label": "Case B",
+          "code": "import heapq\nh=[]\nfor x in [4,1,8,6]:\n    if len(h)<3: heapq.heappush(h,x)\n    elif x>h[0]: heapq.heapreplace(h,x)\nprint(sorted(h))\n",
+          "illustrative_output": "[4, 6, 8]\n",
+          "reasoning": "Increasing capacity preserves one more value."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.04.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "[6, 8]",
+          "None",
+          "An exception is raised",
+          "[4, 6, 8]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A Python heap is a min-heap.",
+          "The root is the eviction threshold."
+        ],
+        "explanation": "Increasing capacity preserves one more value."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.04.v2.check",
+        "question": "What does the heap root represent when the heap is full?",
+        "options": [
+          "Smallest retained value",
+          "Largest retained value",
+          "Last input value",
+          "First input value"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A Python heap is a min-heap.",
+          "The root is the eviction threshold."
+        ],
+        "explanation": "For k largest values, retain a min-heap of at most k entries. Once full, replace its minimum only for a larger incoming value. Time O(n log k) for k >= 2."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return the three largest stream values, including duplicates; handle k=0."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.05.v2",
+    "lesson_id": "kinetic.python.transfer.05.v2",
+    "planning_id": "expand.python.transfer.05",
+    "title": "Bisect insertion and shifting",
+    "version": "1.0.0",
+    "skill_id": "coding.lists",
+    "srs_concept_tag": "coding.lists",
+    "domain": "python",
+    "language": "python",
+    "description": "bisect_left finds the insertion position before equal values in a sorted list in O(log n).",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bisect insertion and shifting",
+      "Insert 5 into [1,2,5,5,9] before and after existing copies."
+    ],
+    "concept_explanation": {
+      "title": "Bisect insertion and shifting",
+      "text": "bisect_left finds the insertion position before equal values in a sorted list in O(log n). Inserting into a Python list can shift O(n) elements."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "from bisect import bisect_left,insort_left\nv=[1,3,3,8]\nprint(bisect_left(v,3))\ninsort_left(v,3)\nprint(v)\n",
+      "expected_stdout": "1\n[1, 3, 3, 3, 8]\n",
+      "explanation": "Left returns the first equal position.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from bisect import bisect_left,insort_left\nv=[1,3,3,8]\nprint(bisect_left(v,3))\ninsort_left(v,3)\nprint(v)\n",
+          "illustrative_output": "1\n[1, 3, 3, 3, 8]\n",
+          "reasoning": "Left returns the first equal position."
+        },
+        {
+          "label": "Case B",
+          "code": "from bisect import bisect_right\nv=[1,3,3,8]\nprint(bisect_right(v,3))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Right returns the position after both equal entries."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.05.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "3",
+          "1\n[1, 3, 3, 3, 8]",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Separate locating from inserting.",
+          "Contiguous list storage moves a suffix."
+        ],
+        "explanation": "Right returns the position after both equal entries."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.05.v2.check",
+        "question": "Why is insort into a list not guaranteed logarithmic?",
+        "options": [
+          "It searches every value",
+          "Elements may shift",
+          "It sorts from scratch",
+          "It uses recursion"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Separate locating from inserting.",
+          "Contiguous list storage moves a suffix."
+        ],
+        "explanation": "bisect_left finds the insertion position before equal values in a sorted list in O(log n). Inserting into a Python list can shift O(n) elements."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Insert 5 into [1,2,5,5,9] before and after existing copies."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.06.v2",
+    "lesson_id": "kinetic.python.transfer.06.v2",
+    "planning_id": "expand.python.transfer.06",
+    "title": "Prefix sums with itertools.accumulate",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "domain": "python",
+    "language": "python",
+    "description": "accumulate yields successive running totals by default.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prefix sums with itertools.accumulate",
+      "Compute [2,5) of a five-element list with negative entries."
+    ],
+    "concept_explanation": {
+      "title": "Prefix sums with itertools.accumulate",
+      "text": "accumulate yields successive running totals by default. For interval sums use a prefix zero and subtract the earlier prefix; negative numbers still work."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "from itertools import accumulate\nprint(list(accumulate([3,-1,4])))\n",
+      "expected_stdout": "[3, 2, 6]\n",
+      "explanation": "Each new value adds to the previous total.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from itertools import accumulate\nprint(list(accumulate([3,-1,4])))\n",
+          "illustrative_output": "[3, 2, 6]\n",
+          "reasoning": "Each new value adds to the previous total."
+        },
+        {
+          "label": "Case B",
+          "code": "from itertools import accumulate\np=list(accumulate([3,-1,4],initial=0))\nprint(p,p[3]-p[1])\n",
+          "illustrative_output": "[0, 3, 2, 6] 3\n",
+          "reasoning": "The half-open range [1,3) is -1+4."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.06.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "[3, 2, 6]",
+          "[0, 3, 2, 6] 3",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "p[i] includes items before index i.",
+          "Cancel the common prefix."
+        ],
+        "explanation": "The half-open range [1,3) is -1+4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.06.v2.check",
+        "question": "For p with an initial zero, what is sum of a[l:r]?",
+        "options": [
+          "p[r]+p[l]",
+          "p[r-1]-p[l]",
+          "p[r]-p[l]",
+          "p[l]-p[r]"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "p[i] includes items before index i.",
+          "Cancel the common prefix."
+        ],
+        "explanation": "accumulate yields successive running totals by default. For interval sums use a prefix zero and subtract the earlier prefix; negative numbers still work."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compute [2,5) of a five-element list with negative entries."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.07.v2",
+    "lesson_id": "kinetic.python.transfer.07.v2",
+    "planning_id": "expand.python.transfer.07",
+    "title": "Group consecutive values with itertools.groupby",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "domain": "python",
+    "language": "python",
+    "description": "groupby starts a new group when the key changes; it does not merge nonadjacent equal keys.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Group consecutive values with itertools.groupby",
+      "Run-length encode 'aaabbcca' without sorting."
+    ],
+    "concept_explanation": {
+      "title": "Group consecutive values with itertools.groupby",
+      "text": "groupby starts a new group when the key changes; it does not merge nonadjacent equal keys. Consume each group before advancing the shared source iterator."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "from itertools import groupby\nprint([(k,len(list(g))) for k,g in groupby('aaba')])\n",
+      "expected_stdout": "[('a', 2), ('b', 1), ('a', 1)]\n",
+      "explanation": "The final a starts a new run.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from itertools import groupby\nprint([(k,len(list(g))) for k,g in groupby('aaba')])\n",
+          "illustrative_output": "[('a', 2), ('b', 1), ('a', 1)]\n",
+          "reasoning": "The final a starts a new run."
+        },
+        {
+          "label": "Case B",
+          "code": "from itertools import groupby\nprint([(k,len(list(g))) for k,g in groupby(sorted('aaba'))])\n",
+          "illustrative_output": "[('a', 3), ('b', 1)]\n",
+          "reasoning": "Sorting makes equal keys contiguous."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.07.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "[('a', 2), ('b', 1), ('a', 1)]",
+          "None",
+          "[('a', 3), ('b', 1)]",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Global counts need not preserve runs.",
+          "Think of a dictionary of counts."
+        ],
+        "explanation": "Sorting makes equal keys contiguous."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.07.v2.check",
+        "question": "Which tool directly counts global frequencies without sorting?",
+        "options": [
+          "itertools.groupby",
+          "zip",
+          "enumerate",
+          "collections.Counter"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Global counts need not preserve runs.",
+          "Think of a dictionary of counts."
+        ],
+        "explanation": "groupby starts a new group when the key changes; it does not merge nonadjacent equal keys. Consume each group before advancing the shared source iterator."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Run-length encode 'aaabbcca' without sorting."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.08.v2",
+    "lesson_id": "kinetic.python.transfer.08.v2",
+    "planning_id": "expand.python.transfer.08",
+    "title": "Lazy chained iterables",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "domain": "python",
+    "language": "python",
+    "description": "itertools.chain yields items from each iterable in order without materializing the combined collection.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Lazy chained iterables",
+      "Process two log streams without building a concatenated list."
+    ],
+    "concept_explanation": {
+      "title": "Lazy chained iterables",
+      "text": "itertools.chain yields items from each iterable in order without materializing the combined collection. The chain iterator is consumed as it advances."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "from itertools import chain\nc=chain([1,2],[3])\nprint(next(c),list(c))\n",
+      "expected_stdout": "1 [2, 3]\n",
+      "explanation": "next consumes the first item.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from itertools import chain\nc=chain([1,2],[3])\nprint(next(c),list(c))\n",
+          "illustrative_output": "1 [2, 3]\n",
+          "reasoning": "next consumes the first item."
+        },
+        {
+          "label": "Case B",
+          "code": "from itertools import chain\nc=chain([],range(2),[9])\nprint(list(c),list(c))\n",
+          "illustrative_output": "[0, 1, 9] []\n",
+          "reasoning": "The chain is exhausted after the first list conversion."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.08.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "1 [2, 3]",
+          "None",
+          "An exception is raised",
+          "[0, 1, 9] []"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "chain visits sources sequentially.",
+          "It must exhaust one before moving to the next."
+        ],
+        "explanation": "The chain is exhausted after the first list conversion."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.08.v2.check",
+        "question": "What happens if a source iterator is infinite and placed first?",
+        "options": [
+          "Later sources are never reached",
+          "All sources alternate",
+          "The chain immediately raises",
+          "It automatically truncates"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "chain visits sources sequentially.",
+          "It must exhaust one before moving to the next."
+        ],
+        "explanation": "itertools.chain yields items from each iterable in order without materializing the combined collection. The chain iterator is consumed as it advances."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Process two log streams without building a concatenated list."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.09.v2",
+    "lesson_id": "kinetic.python.transfer.09.v2",
+    "planning_id": "expand.python.transfer.09",
+    "title": "Custom iterator protocol",
+    "version": "1.0.0",
+    "skill_id": "coding.collections",
+    "srs_concept_tag": "coding.collections",
+    "domain": "python",
+    "language": "python",
+    "description": "An iterator implements __iter__ returning itself and __next__ returning the next value or raising StopIteration.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Custom iterator protocol",
+      "Implement an iterator that yields positive even numbers up to n."
+    ],
+    "concept_explanation": {
+      "title": "Custom iterator protocol",
+      "text": "An iterator implements __iter__ returning itself and __next__ returning the next value or raising StopIteration. An iterable can create a fresh iterator for each pass."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "class Count:\n    def __init__(self,n): self.n=n\n    def __iter__(self): return self\n    def __next__(self):\n        if self.n==0: raise StopIteration\n        self.n-=1\n        return self.n\nprint(list(Count(3)))\n",
+      "expected_stdout": "[2, 1, 0]\n",
+      "explanation": "State decreases on each next.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "class Count:\n    def __init__(self,n): self.n=n\n    def __iter__(self): return self\n    def __next__(self):\n        if self.n==0: raise StopIteration\n        self.n-=1\n        return self.n\nprint(list(Count(3)))\n",
+          "illustrative_output": "[2, 1, 0]\n",
+          "reasoning": "State decreases on each next."
+        },
+        {
+          "label": "Case B",
+          "code": "class Count:\n    def __init__(self,n): self.n=n\n    def __iter__(self): return self\n    def __next__(self):\n        if self.n==0: raise StopIteration\n        self.n-=1\n        return self.n\nc=Count(2)\nprint(next(c),list(c),list(c))\n",
+          "illustrative_output": "1 [0] []\n",
+          "reasoning": "The same iterator cannot restart itself."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.09.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "1 [0] []",
+          "[2, 1, 0]",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "for catches the protocol termination signal.",
+          "It is the exception raised by __next__."
+        ],
+        "explanation": "The same iterator cannot restart itself."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.09.v2.check",
+        "question": "Which exception signals normal iterator exhaustion?",
+        "options": [
+          "IndexError",
+          "StopIteration",
+          "ValueError",
+          "EOFError"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "for catches the protocol termination signal.",
+          "It is the exception raised by __next__."
+        ],
+        "explanation": "An iterator implements __iter__ returning itself and __next__ returning the next value or raising StopIteration. An iterable can create a fresh iterator for each pass."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement an iterator that yields positive even numbers up to n."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.10.v2",
+    "lesson_id": "kinetic.python.transfer.10.v2",
+    "planning_id": "expand.python.transfer.10",
+    "title": "Generator send and close contract",
+    "version": "1.0.0",
+    "skill_id": "python.generators",
+    "srs_concept_tag": "python.generators",
+    "domain": "python",
+    "language": "python",
+    "description": "Prime a generator with next (or send(None)) before sending a non-None value.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Generator send and close contract",
+      "Build a generator that receives a value and yields its square."
+    ],
+    "concept_explanation": {
+      "title": "Generator send and close contract",
+      "text": "Prime a generator with next (or send(None)) before sending a non-None value. send resumes the suspended yield expression; close injects GeneratorExit and allows finally cleanup."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "def g():\n    x=yield 'ready'\n    yield x*2\nit=g()\nprint(next(it),it.send(4))\nit.close()\n",
+      "expected_stdout": "ready 8\n",
+      "explanation": "The yield expression receives 4.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "def g():\n    x=yield 'ready'\n    yield x*2\nit=g()\nprint(next(it),it.send(4))\nit.close()\n",
+          "illustrative_output": "ready 8\n",
+          "reasoning": "The yield expression receives 4."
+        },
+        {
+          "label": "Case B",
+          "code": "def g():\n    try:\n        yield 'open'\n    finally:\n        print('cleanup')\nit=g()\nprint(next(it))\nit.close()\n",
+          "illustrative_output": "open\ncleanup\n",
+          "reasoning": "Closing a suspended generator executes its finally block."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.10.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "ready 8",
+          "open\ncleanup",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A new generator has not reached a yield expression.",
+          "Send a non-None value only when suspended at yield."
+        ],
+        "explanation": "Closing a suspended generator executes its finally block."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.10.v2.check",
+        "question": "Can a just-created generator accept send(3)?",
+        "options": [
+          "Yes, always",
+          "Only with a for loop",
+          "No, prime it first",
+          "Only after close"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A new generator has not reached a yield expression.",
+          "Send a non-None value only when suspended at yield."
+        ],
+        "explanation": "Prime a generator with next (or send(None)) before sending a non-None value. send resumes the suspended yield expression; close injects GeneratorExit and allows finally cleanup."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Build a generator that receives a value and yields its square."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.11.v2",
+    "lesson_id": "kinetic.python.transfer.11.v2",
+    "planning_id": "expand.python.transfer.11",
+    "title": "Dataclass default factory",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "domain": "python",
+    "language": "python",
+    "description": "A mutable per-instance field should use field(default_factory=list), so every instance receives its own new list.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dataclass default factory",
+      "Create a dataclass with an independent dictionary for every object."
+    ],
+    "concept_explanation": {
+      "title": "Dataclass default factory",
+      "text": "A mutable per-instance field should use field(default_factory=list), so every instance receives its own new list. A single shared list would couple instances."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "from dataclasses import dataclass,field\n@dataclass\nclass Bag:\n    items:list=field(default_factory=list)\na,b=Bag(),Bag()\na.items.append(7)\nprint(a.items,b.items)\n",
+      "expected_stdout": "[7] []\n",
+      "explanation": "The factory runs per construction.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from dataclasses import dataclass,field\n@dataclass\nclass Bag:\n    items:list=field(default_factory=list)\na,b=Bag(),Bag()\na.items.append(7)\nprint(a.items,b.items)\n",
+          "illustrative_output": "[7] []\n",
+          "reasoning": "The factory runs per construction."
+        },
+        {
+          "label": "Case B",
+          "code": "from dataclasses import dataclass,field\n@dataclass\nclass Bag:\n    items:list=field(default_factory=lambda:[0])\na,b=Bag(),Bag()\na.items.append(7)\nprint(a.items,b.items)\n",
+          "illustrative_output": "[0, 7] [0]\n",
+          "reasoning": "Both start with zero but own separate lists."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.11.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "[7] []",
+          "None",
+          "[0, 7] [0]",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The factory is invoked at construction.",
+          "Pass list, not list()."
+        ],
+        "explanation": "Both start with zero but own separate lists."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.11.v2.check",
+        "question": "What should default_factory receive?",
+        "options": [
+          "An already created list",
+          "A field name string",
+          "An instance of Bag",
+          "A zero-argument callable"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The factory is invoked at construction.",
+          "Pass list, not list()."
+        ],
+        "explanation": "A mutable per-instance field should use field(default_factory=list), so every instance receives its own new list. A single shared list would couple instances."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create a dataclass with an independent dictionary for every object."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.12.v2",
+    "lesson_id": "kinetic.python.transfer.12.v2",
+    "planning_id": "expand.python.transfer.12",
+    "title": "Custom equality and hash consistency",
+    "version": "1.0.0",
+    "skill_id": "python.dunder_methods",
+    "srs_concept_tag": "python.dunder_methods",
+    "domain": "python",
+    "language": "python",
+    "description": "Equal hashable objects must have equal hashes.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Custom equality and hash consistency",
+      "Design an immutable key for a row and column pair."
+    ],
+    "concept_explanation": {
+      "title": "Custom equality and hash consistency",
+      "text": "Equal hashable objects must have equal hashes. A hash must stay stable while an object is used as a dictionary key or set member; mutable equality fields are unsuitable for a stable hash."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "from dataclasses import dataclass\n@dataclass(frozen=True)\nclass Key:\n    n:int\nprint(Key(2)==Key(2),hash(Key(2))==hash(Key(2)))\n",
+      "expected_stdout": "True True\n",
+      "explanation": "Equal frozen values share a hash.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from dataclasses import dataclass\n@dataclass(frozen=True)\nclass Key:\n    n:int\nprint(Key(2)==Key(2),hash(Key(2))==hash(Key(2)))\n",
+          "illustrative_output": "True True\n",
+          "reasoning": "Equal frozen values share a hash."
+        },
+        {
+          "label": "Case B",
+          "code": "from dataclasses import dataclass\n@dataclass(frozen=True)\nclass Key:\n    n:int\nprint(len({Key(2),Key(2),Key(3)}))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Equality removes the duplicate key."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.12.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "True True",
+          "None",
+          "An exception is raised",
+          "2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A hash has a limited output range.",
+          "Equality is still checked after hashing."
+        ],
+        "explanation": "Equality removes the duplicate key."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.12.v2.check",
+        "question": "Do equal hashes guarantee equal objects?",
+        "options": [
+          "No, collisions are possible",
+          "Yes, always",
+          "Only for sets",
+          "Only for integers"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A hash has a limited output range.",
+          "Equality is still checked after hashing."
+        ],
+        "explanation": "Equal hashable objects must have equal hashes. A hash must stay stable while an object is used as a dictionary key or set member; mutable equality fields are unsuitable for a stable hash."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design an immutable key for a row and column pair."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.13.v2",
+    "lesson_id": "kinetic.python.transfer.13.v2",
+    "planning_id": "expand.python.transfer.13",
+    "title": "Cooperative super in a diamond hierarchy",
+    "version": "1.0.0",
+    "skill_id": "python.multiple_inheritance",
+    "srs_concept_tag": "python.multiple_inheritance",
+    "domain": "python",
+    "language": "python",
+    "description": "super follows the instance class's method resolution order, not simply a named parent.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cooperative super in a diamond hierarchy",
+      "Add a cooperative mixin and predict the method sequence."
+    ],
+    "concept_explanation": {
+      "title": "Cooperative super in a diamond hierarchy",
+      "text": "super follows the instance class's method resolution order, not simply a named parent. Cooperative methods call super with compatible signatures so the diamond base can execute once."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "class A:\n    def f(self): return 'A'\nclass B(A):\n    def f(self): return 'B'+super().f()\nclass C(A):\n    def f(self): return 'C'+super().f()\nclass D(B,C): pass\nprint(D().f())\n",
+      "expected_stdout": "BCA\n",
+      "explanation": "D resolves B, C then A.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "class A:\n    def f(self): return 'A'\nclass B(A):\n    def f(self): return 'B'+super().f()\nclass C(A):\n    def f(self): return 'C'+super().f()\nclass D(B,C): pass\nprint(D().f())\n",
+          "illustrative_output": "BCA\n",
+          "reasoning": "D resolves B, C then A."
+        },
+        {
+          "label": "Case B",
+          "code": "class A:\n    def f(self): return 'A'\nclass B(A):\n    def f(self): return 'B'+super().f()\nclass C(A):\n    def f(self): return 'C'+super().f()\nclass D(C,B): pass\nprint(D().f())\n",
+          "illustrative_output": "CBA\n",
+          "reasoning": "Swapping bases changes the MRO."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.13.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "CBA",
+          "BCA",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Inspect the class, not its instance fields.",
+          "The abbreviation is method resolution order."
+        ],
+        "explanation": "Swapping bases changes the MRO."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.13.v2.check",
+        "question": "Which attribute exposes class method resolution order?",
+        "options": [
+          "__dict__",
+          "__mro__",
+          "__name__",
+          "__slots__"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect the class, not its instance fields.",
+          "The abbreviation is method resolution order."
+        ],
+        "explanation": "super follows the instance class's method resolution order, not simply a named parent. Cooperative methods call super with compatible signatures so the diamond base can execute once."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add a cooperative mixin and predict the method sequence."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.14.v2",
+    "lesson_id": "kinetic.python.transfer.14.v2",
+    "planning_id": "expand.python.transfer.14",
+    "title": "Safe text file append and read",
+    "version": "1.0.0",
+    "skill_id": "coding.files",
+    "srs_concept_tag": "coding.files",
+    "domain": "python",
+    "language": "python",
+    "description": "Opening a file with mode 'a' appends writes; mode 'w' truncates first.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Safe text file append and read",
+      "Append two newline-delimited entries and read them back."
+    ],
+    "concept_explanation": {
+      "title": "Safe text file append and read",
+      "text": "Opening a file with mode 'a' appends writes; mode 'w' truncates first. with closes the file on exit. Specify an encoding and use an isolated temporary path for practice."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n    p=Path(d)/'log.txt'\n    p.write_text('A',encoding='utf-8')\n    with p.open('a',encoding='utf-8') as f: f.write('B')\n    print(p.read_text(encoding='utf-8'))\n",
+      "expected_stdout": "AB\n",
+      "explanation": "Append retains earlier content.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n    p=Path(d)/'log.txt'\n    p.write_text('A',encoding='utf-8')\n    with p.open('a',encoding='utf-8') as f: f.write('B')\n    print(p.read_text(encoding='utf-8'))\n",
+          "illustrative_output": "AB\n",
+          "reasoning": "Append retains earlier content."
+        },
+        {
+          "label": "Case B",
+          "code": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n    p=Path(d)/'log.txt'\n    p.write_text('A',encoding='utf-8')\n    with p.open('w',encoding='utf-8') as f: f.write('B')\n    print(p.read_text(encoding='utf-8'))\n",
+          "illustrative_output": "B\n",
+          "reasoning": "Write mode truncates earlier content."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.14.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "AB",
+          "B",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Existing contents should remain.",
+          "Choose the append mode."
+        ],
+        "explanation": "Write mode truncates earlier content."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.14.v2.check",
+        "question": "Which mode preserves earlier text when adding a new record?",
+        "options": [
+          "w",
+          "r",
+          "a",
+          "x"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Existing contents should remain.",
+          "Choose the append mode."
+        ],
+        "explanation": "Opening a file with mode 'a' appends writes; mode 'w' truncates first. with closes the file on exit. Specify an encoding and use an isolated temporary path for practice."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Append two newline-delimited entries and read them back."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.15.v2",
+    "lesson_id": "kinetic.python.transfer.15.v2",
+    "planning_id": "expand.python.transfer.15",
+    "title": "Local package and relative imports",
+    "version": "1.0.0",
+    "skill_id": "coding.modules",
+    "srs_concept_tag": "coding.modules",
+    "domain": "python",
+    "language": "python",
+    "description": "An explicit relative import uses a package context: from .util import f resolves util within the current package.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Local package and relative imports",
+      "Build a package containing a helper and a main module using a sibling import."
+    ],
+    "concept_explanation": {
+      "title": "Local package and relative imports",
+      "text": "An explicit relative import uses a package context: from .util import f resolves util within the current package. Running a package module using -m supplies that context, unlike directly running a file in many cases."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "import sys,importlib\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n    p=Path(d)/'demo_pkg'; p.mkdir()\n    (p/'__init__.py').write_text('')\n    (p/'util.py').write_text('value=7')\n    (p/'main.py').write_text('from .util import value')\n    sys.path.insert(0,d)\n    print(importlib.import_module('demo_pkg.main').value)\n",
+      "expected_stdout": "7\n",
+      "explanation": "The dot names a sibling module.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import sys,importlib\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n    p=Path(d)/'demo_pkg'; p.mkdir()\n    (p/'__init__.py').write_text('')\n    (p/'util.py').write_text('value=7')\n    (p/'main.py').write_text('from .util import value')\n    sys.path.insert(0,d)\n    print(importlib.import_module('demo_pkg.main').value)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "The dot names a sibling module."
+        },
+        {
+          "label": "Case B",
+          "code": "import sys,importlib\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\nwith TemporaryDirectory() as d:\n    p=Path(d)/'demo_pkg'; p.mkdir()\n    (p/'__init__.py').write_text('')\n    (p/'util.py').write_text('value=9')\n    (p/'main.py').write_text('from demo_pkg.util import value')\n    sys.path.insert(0,d)\n    print(importlib.import_module('demo_pkg.main').value)\n",
+          "illustrative_output": "9\n",
+          "reasoning": "An absolute import names the full package path."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.15.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "7",
+          "None",
+          "9",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The module name uses dots, not slashes.",
+          "Use the module execution option."
+        ],
+        "explanation": "An absolute import names the full package path."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.15.v2.check",
+        "question": "From a package's parent directory, which command runs demo_pkg.main with package context?",
+        "options": [
+          "python demo_pkg/main.py",
+          "python -m main.py",
+          "python import demo_pkg",
+          "python -m demo_pkg.main"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The module name uses dots, not slashes.",
+          "Use the module execution option."
+        ],
+        "explanation": "An explicit relative import uses a package context: from .util import f resolves util within the current package. Running a package module using -m supplies that context, unlike directly running a file in many cases."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Build a package containing a helper and a main module using a sibling import."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.16.v2",
+    "lesson_id": "kinetic.python.transfer.16.v2",
+    "planning_id": "expand.python.transfer.16",
+    "title": "Unit tests with unittest",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "domain": "python",
+    "language": "python",
+    "description": "unittest.TestCase methods named test_* check behavior using assertions.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Unit tests with unittest",
+      "Test a division function for ordinary values and a zero divisor."
+    ],
+    "concept_explanation": {
+      "title": "Unit tests with unittest",
+      "text": "unittest.TestCase methods named test_* check behavior using assertions. A TestResult captures failures separately from unexpected errors. A useful test states one expected behavior."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "import unittest\nclass Tests(unittest.TestCase):\n    def test_sum(self): self.assertEqual(sum([2,3]),5)\nr=unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(Tests).run(r)\nprint(r.testsRun,r.wasSuccessful())\n",
+      "expected_stdout": "1 True\n",
+      "explanation": "The assertion matches the computed sum.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import unittest\nclass Tests(unittest.TestCase):\n    def test_sum(self): self.assertEqual(sum([2,3]),5)\nr=unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(Tests).run(r)\nprint(r.testsRun,r.wasSuccessful())\n",
+          "illustrative_output": "1 True\n",
+          "reasoning": "The assertion matches the computed sum."
+        },
+        {
+          "label": "Case B",
+          "code": "import unittest\nclass Tests(unittest.TestCase):\n    def test_sum(self): self.assertEqual(sum([2,3]),6)\nr=unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(Tests).run(r)\nprint(len(r.failures),len(r.errors))\n",
+          "illustrative_output": "1 0\n",
+          "reasoning": "A false assertion is a failure rather than an unexpected error."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.16.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "1 True",
+          "None",
+          "An exception is raised",
+          "1 0"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check exception type explicitly.",
+          "Use an assertion context around the call."
+        ],
+        "explanation": "A false assertion is a failure rather than an unexpected error."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.16.v2.check",
+        "question": "Which assertion checks that an invalid argument raises ValueError?",
+        "options": [
+          "assertRaises(ValueError)",
+          "assertTrue(ValueError)",
+          "assertEqual(ValueError,None)",
+          "assertIsNone(ValueError)"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check exception type explicitly.",
+          "Use an assertion context around the call."
+        ],
+        "explanation": "unittest.TestCase methods named test_* check behavior using assertions. A TestResult captures failures separately from unexpected errors. A useful test states one expected behavior."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test a division function for ordinary values and a zero divisor."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.17.v2",
+    "lesson_id": "kinetic.python.transfer.17.v2",
+    "planning_id": "expand.python.transfer.17",
+    "title": "Async gather result ordering",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.concurrency",
+    "srs_concept_tag": "cs_fundamentals.concurrency",
+    "domain": "python",
+    "language": "python",
+    "description": "asyncio.gather schedules awaitables concurrently and returns results in argument order, not completion order.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Async gather result ordering",
+      "Collect independent task results and map them to their request IDs."
+    ],
+    "concept_explanation": {
+      "title": "Async gather result ordering",
+      "text": "asyncio.gather schedules awaitables concurrently and returns results in argument order, not completion order. Explicit synchronization can demonstrate completion without relying on sleep timing."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "import asyncio\nasync def main():\n    ready=asyncio.Event()\n    async def first():\n        await ready.wait(); return 'A'\n    async def second():\n        ready.set(); return 'B'\n    print(await asyncio.gather(first(),second()))\nasyncio.run(main())\n",
+      "expected_stdout": "['A', 'B']\n",
+      "explanation": "A waits for B, but occupies result slot one.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import asyncio\nasync def main():\n    ready=asyncio.Event()\n    async def first():\n        await ready.wait(); return 'A'\n    async def second():\n        ready.set(); return 'B'\n    print(await asyncio.gather(first(),second()))\nasyncio.run(main())\n",
+          "illustrative_output": "['A', 'B']\n",
+          "reasoning": "A waits for B, but occupies result slot one."
+        },
+        {
+          "label": "Case B",
+          "code": "import asyncio\nasync def main():\n    ready=asyncio.Event()\n    async def first():\n        await ready.wait(); return 'A'\n    async def second():\n        ready.set(); return 'B'\n    print(await asyncio.gather(second(),first()))\nasyncio.run(main())\n",
+          "illustrative_output": "['B', 'A']\n",
+          "reasoning": "Swapping arguments swaps output positions."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.17.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "['B', 'A']",
+          "['A', 'B']",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Completion order is the required behavior.",
+          "Look for the iterator of completed awaitables."
+        ],
+        "explanation": "Swapping arguments swaps output positions."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.17.v2.check",
+        "question": "Which API yields awaitables as they finish rather than gather's argument ordering?",
+        "options": [
+          "asyncio.run",
+          "asyncio.as_completed",
+          "asyncio.sleep",
+          "asyncio.Event"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Completion order is the required behavior.",
+          "Look for the iterator of completed awaitables."
+        ],
+        "explanation": "asyncio.gather schedules awaitables concurrently and returns results in argument order, not completion order. Explicit synchronization can demonstrate completion without relying on sleep timing."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Collect independent task results and map them to their request IDs."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.python.transfer.18.v2",
+    "lesson_id": "kinetic.python.transfer.18.v2",
+    "planning_id": "expand.python.transfer.18",
+    "title": "Cancellation and resource cleanup",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.concurrency",
+    "srs_concept_tag": "cs_fundamentals.concurrency",
+    "domain": "python",
+    "language": "python",
+    "description": "Task.cancel requests cancellation, delivered as CancelledError at a suspension point.",
+    "difficulty": "intermediate",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Cancellation and resource cleanup",
+      "Cancel a task waiting for an event and verify cleanup happens exactly once."
+    ],
+    "concept_explanation": {
+      "title": "Cancellation and resource cleanup",
+      "text": "Task.cancel requests cancellation, delivered as CancelledError at a suspension point. Use finally for cleanup and usually allow cancellation to propagate after cleanup."
+    },
+    "worked_example": {
+      "title": "Predict and compare",
+      "problem": "Change the case, inspect the code and predict before revealing.",
+      "code": "import asyncio\nasync def main():\n    started=asyncio.Event()\n    async def worker():\n        try:\n            started.set(); await asyncio.Event().wait()\n        finally: print('cleanup')\n    t=asyncio.create_task(worker())\n    await started.wait(); t.cancel()\n    try: await t\n    except asyncio.CancelledError: print('cancelled')\nasyncio.run(main())\n",
+      "expected_stdout": "cleanup\ncancelled\n",
+      "explanation": "The event guarantees entry into try before cancellation.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "import asyncio\nasync def main():\n    started=asyncio.Event()\n    async def worker():\n        try:\n            started.set(); await asyncio.Event().wait()\n        finally: print('cleanup')\n    t=asyncio.create_task(worker())\n    await started.wait(); t.cancel()\n    try: await t\n    except asyncio.CancelledError: print('cancelled')\nasyncio.run(main())\n",
+          "illustrative_output": "cleanup\ncancelled\n",
+          "reasoning": "The event guarantees entry into try before cancellation."
+        },
+        {
+          "label": "Case B",
+          "code": "import asyncio\nasync def main():\n    async def worker():\n        try: return 7\n        finally: print('cleanup')\n    print(await worker())\nasyncio.run(main())\n",
+          "illustrative_output": "cleanup\n7\n",
+          "reasoning": "finally also runs on normal return."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.python.transfer.18.v2.practice",
+        "question": "Predict the exact output of Case B.",
+        "options": [
+          "cleanup\ncancelled",
+          "cleanup\n7",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Cleanup must cover success and failure.",
+          "Use the clause that executes on both paths."
+        ],
+        "explanation": "finally also runs on normal return."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.python.transfer.18.v2.check",
+        "question": "What construct guarantees cleanup when leaving a try block normally or by cancellation?",
+        "options": [
+          "else only",
+          "pass",
+          "finally",
+          "continue"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Cleanup must cover success and failure.",
+          "Use the clause that executes on both paths."
+        ],
+        "explanation": "Task.cancel requests cancellation, delivered as CancelledError at a suspension point. Use finally for cleanup and usually allow cancellation to propagate after cleanup."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Cancel a task waiting for an event and verify cleanup happens exactly once."
+    },
+    "source_provenance": {
+      "source": "Original placement-oriented Python teaching; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
