@@ -138,3 +138,35 @@ async def start_company_assessment(company:str,ai_mode:str=Query("prohibited"),u
     if not get_company_blueprint(company):
         raise HTTPException(404,"Company blueprint not found")
     raise HTTPException(503,"Full timed company mock integration is not verified; use independent concept checks")
+
+
+@router.get("/revision/catalog")
+async def revision_catalog(company:str=Query("unified"),domain:str=Query(""),topic:str=Query(""),
+                           difficulty:str=Query(""),language:str=Query(""),search:str=Query("",max_length=200),
+                           page:int=Query(1,ge=1),limit:int=Query(24,ge=1,le=100),
+                           tagged_only:bool=Query(False),user=Depends(get_current_user)):
+    from app.services.curated_revision import browse
+    key=company_id(company)
+    if key!="unified" and key not in BLUEPRINTS and key not in PLANNED:
+        raise HTTPException(404,"Unknown company")
+    return browse(key,domain,topic,difficulty,language,search,page,limit,tagged_only)
+
+@router.get("/revision/hybrid")
+async def revision_hybrid(user=Depends(get_current_user)):
+    from app.services.curated_revision import hybrid
+    return hybrid()
+
+@router.get("/revision/item/{item_id}")
+async def revision_item(item_id:str,user=Depends(get_current_user)):
+    from app.services.curated_revision import question
+    item=question(item_id)
+    if item is None:raise HTTPException(404,"Revision item unavailable")
+    return item
+
+@router.get("/revision/item/{item_id}/answer")
+async def revision_answer(item_id:str,language:str=Query(""),user=Depends(get_current_user)):
+    from app.services.curated_revision import answer, LANGS
+    if language and language not in LANGS:raise HTTPException(422,"Unsupported language")
+    result=answer(item_id,language)
+    if result is None:raise HTTPException(404,"Revision item unavailable")
+    return result
