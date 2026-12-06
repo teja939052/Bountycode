@@ -1,0 +1,3071 @@
+[
+  {
+    "slug": "kinetic.dsa.prereq.34.v2",
+    "lesson_id": "kinetic.dsa.prereq.34.v2",
+    "planning_id": "expand.dsa.prereq.34",
+    "title": "General tree versus binary tree",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A rooted tree has one parent per nonroot node and no cycles.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "General tree versus binary tree",
+      "Draw a nonbinary rooted tree with five vertices."
+    ],
+    "concept_explanation": {
+      "title": "General tree versus binary tree",
+      "text": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "g={0:[1,2,3],1:[],2:[],3:[]}\nprint(len(g[0]))\n",
+      "expected_stdout": "3\n",
+      "explanation": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "g={0:[1,2,3],1:[],2:[],3:[]}\nprint(len(g[0]))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case A yields \"3\"."
+        },
+        {
+          "label": "Case B",
+          "code": "g={0:[1,2],1:[],2:[]}\nprint(sum(map(len,g.values())))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two. Case B yields \"2\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.34.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "2",
+          "3",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Count one incoming edge per nonroot vertex.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.34.v2.check",
+        "question": "How many edges does a tree of n vertices have?",
+        "options": [
+          "n",
+          "n-1",
+          "n*n",
+          "2*n"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count one incoming edge per nonroot vertex.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A rooted tree has one parent per nonroot node and no cycles. A general tree may have more than two children; a binary tree has at most two."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw a nonbinary rooted tree with five vertices."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.35.v2",
+    "lesson_id": "kinetic.dsa.prereq.35.v2",
+    "planning_id": "expand.dsa.prereq.35",
+    "title": "Distinguish depth from subtree size",
+    "version": "1.0.0",
+    "skill_id": "dsa.trees",
+    "srs_concept_tag": "dsa.trees",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Depth counts edges from the root.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish depth from subtree size",
+      "Label depths and subtree sizes on a five-node tree."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish depth from subtree size",
+      "text": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "p={1:0,2:1,3:0}\nv=2;d=0\nwhile v in p:v=p[v];d+=1\nprint(d)\n",
+      "expected_stdout": "2\n",
+      "explanation": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "p={1:0,2:1,3:0}\nv=2;d=0\nwhile v in p:v=p[v];d+=1\nprint(d)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case A yields \"2\"."
+        },
+        {
+          "label": "Case B",
+          "code": "p={1:0,2:1,3:0}\nv=0;d=0\nwhile v in p:v=p[v];d+=1\nprint(d)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one. Case B yields \"0\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.35.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "2",
+          "0",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Include the leaf itself.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.35.v2.check",
+        "question": "What is the subtree size of a leaf?",
+        "options": [
+          "0",
+          "Its depth",
+          "1",
+          "Number of siblings"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Include the leaf itself.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Depth counts edges from the root. Subtree size includes the node and its descendants; a deep leaf still has subtree size one."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Label depths and subtree sizes on a five-node tree."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.36.v2",
+    "lesson_id": "kinetic.dsa.prereq.36.v2",
+    "planning_id": "expand.dsa.prereq.36",
+    "title": "Estimate graph storage from edge density",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A dense adjacency matrix reserves V squared cells.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Estimate graph storage from edge density",
+      "Estimate storage for 1000 vertices and 1500 edges."
+    ],
+    "concept_explanation": {
+      "title": "Estimate graph storage from edge density",
+      "text": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "v,e=5,2\nprint(v*v,2*e)\n",
+      "expected_stdout": "25 4\n",
+      "explanation": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "v,e=5,2\nprint(v*v,2*e)\n",
+          "illustrative_output": "25 4\n",
+          "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case A yields \"25 4\"."
+        },
+        {
+          "label": "Case B",
+          "code": "v,e=100,150\nprint(v*v,2*e)\n",
+          "illustrative_output": "10000 300\n",
+          "reasoning": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs. Case B yields \"10000 300\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.36.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "25 4",
+          "None",
+          "10000 300",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare E with V squared.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.36.v2.check",
+        "question": "Which representation usually saves space for a sparse graph?",
+        "options": [
+          "Dense adjacency matrix",
+          "All possible pairs",
+          "A matrix per vertex",
+          "Adjacency lists"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare E with V squared.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A dense adjacency matrix reserves V squared cells. Undirected adjacency lists contain V lists and two entries per edge, making them useful for sparse graphs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Estimate storage for 1000 vertices and 1500 edges."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.37.v2",
+    "lesson_id": "kinetic.dsa.prereq.37.v2",
+    "planning_id": "expand.dsa.prereq.37",
+    "title": "Represent weighted edges without confusing vertex labels",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Represent weighted edges without confusing vertex labels",
+      "Represent three directed weighted edges."
+    ],
+    "concept_explanation": {
+      "title": "Represent weighted edges without confusing vertex labels",
+      "text": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "g={0:[(1,7),(2,3)]}\nprint([v for v,w in g[0]])\n",
+      "expected_stdout": "[1, 2]\n",
+      "explanation": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "g={0:[(1,7),(2,3)]}\nprint([v for v,w in g[0]])\n",
+          "illustrative_output": "[1, 2]\n",
+          "reasoning": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs. Case A yields \"[1, 2]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "g={0:[(1,7),(2,3)]}\nprint(sum(w for v,w in g[0]))\n",
+          "illustrative_output": "10\n",
+          "reasoning": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs. Case B yields \"10\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.37.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[1, 2]",
+          "None",
+          "An exception is raised",
+          "10"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Read the second tuple component.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.37.v2.check",
+        "question": "What is the weight of (7,2) under this convention?",
+        "options": [
+          "2",
+          "7",
+          "9",
+          "0"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Read the second tuple component.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "An adjacency record (neighbor,weight) stores a destination separately from its edge cost. Vertex identifiers do not imply costs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Represent three directed weighted edges."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.38.v2",
+    "lesson_id": "kinetic.dsa.prereq.38.v2",
+    "planning_id": "expand.dsa.prereq.38",
+    "title": "Distinguish a walk from a simple path",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A walk may revisit vertices.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish a walk from a simple path",
+      "Draw a triangle and give a simple path and a walk with a repeated vertex."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish a walk from a simple path",
+      "text": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[0,1,2]\nprint(len(a)==len(set(a)))\n",
+      "expected_stdout": "True\n",
+      "explanation": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[0,1,2]\nprint(len(a)==len(set(a)))\n",
+          "illustrative_output": "True\n",
+          "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case A yields \"True\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[0,1,0,2]\nprint(len(a)==len(set(a)))\n",
+          "illustrative_output": "False\n",
+          "reasoning": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks. Case B yields \"False\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.38.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "False",
+          "True",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Identify a repeated vertex.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.38.v2.check",
+        "question": "Which sequence cannot be a simple path?",
+        "options": [
+          "[0]",
+          "[0,1,0]",
+          "[0,1]",
+          "[2,1,0]"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Identify a repeated vertex.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A walk may revisit vertices. A simple path does not repeat vertices. A cyclic graph may admit arbitrarily long walks."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw a triangle and give a simple path and a walk with a repeated vertex."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.39.v2",
+    "lesson_id": "kinetic.dsa.prereq.39.v2",
+    "planning_id": "expand.dsa.prereq.39",
+    "title": "Preserve isolated vertices in graph construction",
+    "version": "1.0.0",
+    "skill_id": "dsa.graph",
+    "srs_concept_tag": "dsa.graph",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A declared vertex with no incident edges must still be represented.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Preserve isolated vertices in graph construction",
+      "Represent two connected pairs and one isolated vertex."
+    ],
+    "concept_explanation": {
+      "title": "Preserve isolated vertices in graph construction",
+      "text": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "g=[[] for _ in range(3)]\ng[0].append(1);g[1].append(0)\nprint(g)\n",
+      "expected_stdout": "[[1], [0], []]\n",
+      "explanation": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "g=[[] for _ in range(3)]\ng[0].append(1);g[1].append(0)\nprint(g)\n",
+          "illustrative_output": "[[1], [0], []]\n",
+          "reasoning": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it. Case A yields \"[[1], [0], []]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "g=[[] for _ in range(2)]\nprint(g)\n",
+          "illustrative_output": "[[], []]\n",
+          "reasoning": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it. Case B yields \"[[], []]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.39.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[[1], [0], []]",
+          "[[], []]",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each isolated vertex is a separate component.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.39.v2.check",
+        "question": "How many components does an edgeless graph of four vertices have?",
+        "options": [
+          "0",
+          "1",
+          "4",
+          "8"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Each isolated vertex is a separate component.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A declared vertex with no incident edges must still be represented. In an undirected graph it is its own connected component. Building only from edges can lose it."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Represent two connected pairs and one isolated vertex."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.40.v2",
+    "lesson_id": "kinetic.dsa.prereq.40.v2",
+    "planning_id": "expand.dsa.prereq.40",
+    "title": "Understand hash collisions without equating keys",
+    "version": "1.0.0",
+    "skill_id": "dsa.hashing",
+    "srs_concept_tag": "dsa.hashing",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Two unequal keys can share a hash.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Understand hash collisions without equating keys",
+      "Explain why key equality is checked even when hashes match."
+    ],
+    "concept_explanation": {
+      "title": "Understand hash collisions without equating keys",
+      "text": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "class K:\n    def __init__(self,x):self.x=x\n    def __hash__(self):return 1\n    def __eq__(self,o):return isinstance(o,K) and self.x==o.x\nprint(hash(K(2))==hash(K(3)),K(2)==K(3))\n",
+      "expected_stdout": "True False\n",
+      "explanation": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "class K:\n    def __init__(self,x):self.x=x\n    def __hash__(self):return 1\n    def __eq__(self,o):return isinstance(o,K) and self.x==o.x\nprint(hash(K(2))==hash(K(3)),K(2)==K(3))\n",
+          "illustrative_output": "True False\n",
+          "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case A yields \"True False\"."
+        },
+        {
+          "label": "Case B",
+          "code": "class K:\n    def __init__(self,x):self.x=x\n    def __hash__(self):return 1\n    def __eq__(self,o):return isinstance(o,K) and self.x==o.x\nd={K(2):'a',K(3):'b'}\nprint(len(d),d[K(3)])\n",
+          "illustrative_output": "2 b\n",
+          "reasoning": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys. Case B yields \"2 b\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.40.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "True False",
+          "None",
+          "2 b",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Hash output is not an injective identity.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.40.v2.check",
+        "question": "Do equal hashes imply equal keys?",
+        "options": [
+          "Yes",
+          "Only for sets",
+          "Only for numeric keys",
+          "No"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Hash output is not an injective identity.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Two unequal keys can share a hash. A correct hash table also checks equality, so collisions must not silently merge distinct keys."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Explain why key equality is checked even when hashes match."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.41.v2",
+    "lesson_id": "kinetic.dsa.prereq.41.v2",
+    "planning_id": "expand.dsa.prereq.41",
+    "title": "Choose exact lookup or ordered range lookup",
+    "version": "1.0.0",
+    "skill_id": "dsa.hashing",
+    "srs_concept_tag": "dsa.hashing",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Hash maps are useful for exact-key lookup but do not maintain sorted key order.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose exact lookup or ordered range lookup",
+      "Choose structures for exact IDs versus date range queries."
+    ],
+    "concept_explanation": {
+      "title": "Choose exact lookup or ordered range lookup",
+      "text": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "d={2:'a',5:'b',9:'c'}\nprint(d.get(5))\n",
+      "expected_stdout": "b\n",
+      "explanation": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "d={2:'a',5:'b',9:'c'}\nprint(d.get(5))\n",
+          "illustrative_output": "b\n",
+          "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case A yields \"b\"."
+        },
+        {
+          "label": "Case B",
+          "code": "from bisect import bisect_right\na=[2,5,9]\nprint(a[bisect_right(a,7)-1])\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search. Case B yields \"5\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.41.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "b",
+          "None",
+          "An exception is raised",
+          "5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A predecessor can be different from x.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.41.v2.check",
+        "question": "Which query requires ordering rather than exact membership?",
+        "options": [
+          "Largest key no greater than x",
+          "Check if x exists",
+          "Get value of x",
+          "Delete a known key"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A predecessor can be different from x.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Hash maps are useful for exact-key lookup but do not maintain sorted key order. Predecessor and range queries require ordering; sorted arrays can answer them by binary search."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Choose structures for exact IDs versus date range queries."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.42.v2",
+    "lesson_id": "kinetic.dsa.prereq.42.v2",
+    "planning_id": "expand.dsa.prereq.42",
+    "title": "Separate interface semantics from implementation cost",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An abstract data type defines operations and behavior; implementations determine storage and operation costs.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate interface semantics from implementation cost",
+      "Specify a queue interface and compare list and deque implementations."
+    ],
+    "concept_explanation": {
+      "title": "Separate interface semantics from implementation cost",
+      "text": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[1,2];a.append(3)\nprint(a.pop(0))\n",
+      "expected_stdout": "1\n",
+      "explanation": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[1,2];a.append(3)\nprint(a.pop(0))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case A yields \"1\"."
+        },
+        {
+          "label": "Case B",
+          "code": "from collections import deque\na=deque([1,2]);a.append(3)\nprint(a.popleft())\n",
+          "illustrative_output": "1\n",
+          "reasoning": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs. Case B yields \"1\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.42.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "1",
+          "None",
+          "An exception is raised",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Correct behavior does not imply equal efficiency.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.42.v2.check",
+        "question": "Why can two FIFO implementations perform differently?",
+        "options": [
+          "FIFO has two meanings",
+          "Their operation costs differ",
+          "They must return different values",
+          "Their interfaces cannot match"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Correct behavior does not imply equal efficiency.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "An abstract data type defines operations and behavior; implementations determine storage and operation costs. A list and deque can both implement FIFO but have different front-removal costs."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Specify a queue interface and compare list and deque implementations."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.43.v2",
+    "lesson_id": "kinetic.dsa.prereq.43.v2",
+    "planning_id": "expand.dsa.prereq.43",
+    "title": "Specify the required result before choosing an algorithm",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Returning a boolean, an index, a value or a count are distinct contracts.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Specify the required result before choosing an algorithm",
+      "Write separate contracts for contains, first index and count."
+    ],
+    "concept_explanation": {
+      "title": "Specify the required result before choosing an algorithm",
+      "text": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[4,7,9]\nprint(7 in a)\n",
+      "expected_stdout": "True\n",
+      "explanation": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[4,7,9]\nprint(7 in a)\n",
+          "illustrative_output": "True\n",
+          "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case A yields \"True\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[4,7,9]\nprint(a.index(7))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value. Case B yields \"1\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.43.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "True",
+          "1",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The result must satisfy the output type and meaning.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.43.v2.check",
+        "question": "Is a matching value sufficient when the requested result is its index?",
+        "options": [
+          "Yes always",
+          "Only if sorted",
+          "No",
+          "Only if positive"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The result must satisfy the output type and meaning.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Returning a boolean, an index, a value or a count are distinct contracts. Correctness depends on the requested result rather than merely finding a matching value."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write separate contracts for contains, first index and count."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.44.v2",
+    "lesson_id": "kinetic.dsa.prereq.44.v2",
+    "planning_id": "expand.dsa.prereq.44",
+    "title": "Distinguish subarray subsequence and subset",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A subarray is contiguous.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish subarray subsequence and subset",
+      "List all length-two subarrays and subsequences of [1,2,3]."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish subarray subsequence and subset",
+      "text": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[1,2,3,4]\nprint(a[1:3])\n",
+      "expected_stdout": "[2, 3]\n",
+      "explanation": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[1,2,3,4]\nprint(a[1:3])\n",
+          "illustrative_output": "[2, 3]\n",
+          "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case A yields \"[2, 3]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[1,2,3,4]\nprint([a[i] for i in [0,2]])\n",
+          "illustrative_output": "[1, 3]\n",
+          "reasoning": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity. Case B yields \"[1, 3]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.44.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[2, 3]",
+          "None",
+          "[1, 3]",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check whether skipped positions are allowed.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.44.v2.check",
+        "question": "Which selection permits gaps while preserving order?",
+        "options": [
+          "Contiguous subarray",
+          "Permutation",
+          "Unordered set only",
+          "Subsequence"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check whether skipped positions are allowed.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A subarray is contiguous. A subsequence preserves order while allowing gaps. A subset does not require sequence order; duplicate occurrences may need positional identity."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "List all length-two subarrays and subsequences of [1,2,3]."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.45.v2",
+    "lesson_id": "kinetic.dsa.prereq.45.v2",
+    "planning_id": "expand.dsa.prereq.45",
+    "title": "Convert inclusive and half-open ranges",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An inclusive interval [l,r] contains r-l+1 positions.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Convert inclusive and half-open ranges",
+      "Translate inclusive indices 2 through 5 into a Python slice."
+    ],
+    "concept_explanation": {
+      "title": "Convert inclusive and half-open ranges",
+      "text": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=list(range(5))\nprint(a[1:4])\n",
+      "expected_stdout": "[1, 2, 3]\n",
+      "explanation": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=list(range(5))\nprint(a[1:4])\n",
+          "illustrative_output": "[1, 2, 3]\n",
+          "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case A yields \"[1, 2, 3]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=list(range(5))\nprint(a[2:2])\n",
+          "illustrative_output": "[]\n",
+          "reasoning": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match. Case B yields \"[]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.45.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[1, 2, 3]",
+          "None",
+          "An exception is raised",
+          "[]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Exclude the right endpoint.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.45.v2.check",
+        "question": "How many positions are in [3,7)?",
+        "options": [
+          "4",
+          "5",
+          "3",
+          "7"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Exclude the right endpoint.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "An inclusive interval [l,r] contains r-l+1 positions. A half-open interval [l,r) contains r-l positions and permits an empty interval when both endpoints match."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Translate inclusive indices 2 through 5 into a Python slice."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.46.v2",
+    "lesson_id": "kinetic.dsa.prereq.46.v2",
+    "planning_id": "expand.dsa.prereq.46",
+    "title": "Define empty-input behavior by contract",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An empty input can be valid.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Define empty-input behavior by contract",
+      "Define empty behavior for sum, maximum and average."
+    ],
+    "concept_explanation": {
+      "title": "Define empty-input behavior by contract",
+      "text": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "print(sum([]))\n",
+      "expected_stdout": "0\n",
+      "explanation": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "print(sum([]))\n",
+          "illustrative_output": "0\n",
+          "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case A yields \"0\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[]\nprint(max(a) if a else None)\n",
+          "illustrative_output": "None\n",
+          "reasoning": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum. Case B yields \"None\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.46.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "None",
+          "0",
+          "An exception is raised",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "An empty collection has no member.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.46.v2.check",
+        "question": "What determines the result of a maximum query on an empty input?",
+        "options": [
+          "Always zero",
+          "The specified absence or error contract",
+          "Always -1",
+          "A random value"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "An empty collection has no member.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "An empty input can be valid. A sum has identity zero, while an empty collection has no ordinary maximum. Use a documented absence result or error rather than inventing a maximum."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Define empty behavior for sum, maximum and average."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.47.v2",
+    "lesson_id": "kinetic.dsa.prereq.47.v2",
+    "planning_id": "expand.dsa.prereq.47",
+    "title": "Apply explicit tie-breaking rules",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Apply explicit tie-breaking rules",
+      "Return the earliest index among equal minimum values."
+    ],
+    "concept_explanation": {
+      "title": "Apply explicit tie-breaking rules",
+      "text": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[(2,'b'),(2,'a'),(1,'z')]\nprint(max(a,key=lambda p:p[0]))\n",
+      "expected_stdout": "(2, 'b')\n",
+      "explanation": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[(2,'b'),(2,'a'),(1,'z')]\nprint(max(a,key=lambda p:p[0]))\n",
+          "illustrative_output": "(2, 'b')\n",
+          "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case A yields \"(2, 'b')\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[(2,'b'),(2,'a'),(1,'z')]\nprint(min(a,key=lambda p:(-p[0],p[1])))\n",
+          "illustrative_output": "(2, 'a')\n",
+          "reasoning": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule. Case B yields \"(2, 'a')\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.47.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "(2, 'b')",
+          "(2, 'a')",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "A tie is not a strict improvement.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.47.v2.check",
+        "question": "Which policy preserves the earliest best candidate?",
+        "options": [
+          "Always replace on equality",
+          "Pick randomly",
+          "Do not replace on equality",
+          "Sort by unrelated ID"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A tie is not a strict improvement.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "When multiple candidates share an objective value, a contract may require earliest position or lexicographic order. The comparison must encode the tie rule."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return the earliest index among equal minimum values."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.48.v2",
+    "lesson_id": "kinetic.dsa.prereq.48.v2",
+    "planning_id": "expand.dsa.prereq.48",
+    "title": "Preserve input when mutation is forbidden",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Some problem contracts permit in-place edits; others require the input to remain unchanged.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Preserve input when mutation is forbidden",
+      "Sort values while preserving the original input."
+    ],
+    "concept_explanation": {
+      "title": "Preserve input when mutation is forbidden",
+      "text": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[3,1,2];b=sorted(a)\nprint(a,b)\n",
+      "expected_stdout": "[3, 1, 2] [1, 2, 3]\n",
+      "explanation": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[3,1,2];b=sorted(a)\nprint(a,b)\n",
+          "illustrative_output": "[3, 1, 2] [1, 2, 3]\n",
+          "reasoning": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container. Case A yields \"[3, 1, 2] [1, 2, 3]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[3,1,2];a.sort()\nprint(a)\n",
+          "illustrative_output": "[1, 2, 3]\n",
+          "reasoning": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container. Case B yields \"[1, 2, 3]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.48.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[3, 1, 2] [1, 2, 3]",
+          "None",
+          "[1, 2, 3]",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Distinguish a returned copy from an in-place operation.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.48.v2.check",
+        "question": "Which operation returns a sorted list without rearranging a?",
+        "options": [
+          "a.sort()",
+          "a.reverse()",
+          "a.clear()",
+          "sorted(a)"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Distinguish a returned copy from an in-place operation.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Some problem contracts permit in-place edits; others require the input to remain unchanged. Creating a result copy differs from mutating the original container."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Sort values while preserving the original input."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.49.v2",
+    "lesson_id": "kinetic.dsa.prereq.49.v2",
+    "planning_id": "expand.dsa.prereq.49",
+    "title": "Identify ordering preconditions before searching",
+    "version": "1.0.0",
+    "skill_id": "dsa.searching",
+    "srs_concept_tag": "dsa.searching",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An elimination algorithm may rely on sortedness.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Identify ordering preconditions before searching",
+      "Construct a three-element input violating sortedness."
+    ],
+    "concept_explanation": {
+      "title": "Identify ordering preconditions before searching",
+      "text": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[1,2,2,4]\nprint(all(a[i-1]<=a[i] for i in range(1,len(a))))\n",
+      "expected_stdout": "True\n",
+      "explanation": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[1,2,2,4]\nprint(all(a[i-1]<=a[i] for i in range(1,len(a))))\n",
+          "illustrative_output": "True\n",
+          "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case A yields \"True\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[1,4,2]\nprint(all(a[i-1]<=a[i] for i in range(1,len(a))))\n",
+          "illustrative_output": "False\n",
+          "reasoning": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case. Case B yields \"False\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.49.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "True",
+          "None",
+          "An exception is raised",
+          "False"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Eliminating half relies on ordering.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.49.v2.check",
+        "question": "Which property must an ascending binary search assume?",
+        "options": [
+          "Nondecreasing input order",
+          "Unique values",
+          "Positive values",
+          "Even length"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Eliminating half relies on ordering.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "An elimination algorithm may rely on sortedness. Document or validate that precondition according to the input contract. Checking sortedness itself is linear in the worst case."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Construct a three-element input violating sortedness."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.50.v2",
+    "lesson_id": "kinetic.dsa.prereq.50.v2",
+    "planning_id": "expand.dsa.prereq.50",
+    "title": "Normalize one-based external positions once",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Convert one-based external positions to zero-based indices at the input boundary.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Normalize one-based external positions once",
+      "Convert a one-based inclusive query into a half-open range."
+    ],
+    "concept_explanation": {
+      "title": "Normalize one-based external positions once",
+      "text": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[8,9,10];p=1\nprint(a[p-1] if 1<=p<=len(a) else None)\n",
+      "expected_stdout": "8\n",
+      "explanation": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[8,9,10];p=1\nprint(a[p-1] if 1<=p<=len(a) else None)\n",
+          "illustrative_output": "8\n",
+          "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case A yields \"8\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[8,9,10];p=0\nprint(a[p-1] if 1<=p<=len(a) else None)\n",
+          "illustrative_output": "None\n",
+          "reasoning": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap. Case B yields \"None\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.50.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "None",
+          "8",
+          "An exception is raised",
+          "No output"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "External position 1 maps to index 0.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.50.v2.check",
+        "question": "What is the internal index for external one-based p?",
+        "options": [
+          "p+1",
+          "p-1",
+          "p",
+          "len(a)-p"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "External position 1 maps to index 0.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Convert one-based external positions to zero-based indices at the input boundary. Check bounds before subtracting or indexing, especially in Python where negative indices wrap."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Convert a one-based inclusive query into a half-open range."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.51.v2",
+    "lesson_id": "kinetic.dsa.prereq.51.v2",
+    "planning_id": "expand.dsa.prereq.51",
+    "title": "Distinguish feasibility from optimality",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A feasible candidate obeys all constraints.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish feasibility from optimality",
+      "Choose the highest value under a given price limit."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish feasibility from optimality",
+      "text": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "print(4<=10)\n",
+      "expected_stdout": "True\n",
+      "explanation": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "print(4<=10)\n",
+          "illustrative_output": "True\n",
+          "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case A yields \"True\"."
+        },
+        {
+          "label": "Case B",
+          "code": "print(max(x for x in [4,9,12] if x<=10))\n",
+          "illustrative_output": "9\n",
+          "reasoning": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality. Case B yields \"9\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.51.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "True",
+          "9",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Discard candidates violating the contract.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.51.v2.check",
+        "question": "What must an optimal candidate satisfy first?",
+        "options": [
+          "It must be first",
+          "It must maximize raw score even if invalid",
+          "All feasibility constraints",
+          "It must use no memory"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Discard candidates violating the contract.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A feasible candidate obeys all constraints. An optimal candidate is feasible and achieves the best objective. Finding any feasible candidate does not prove optimality."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Choose the highest value under a given price limit."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.52.v2",
+    "lesson_id": "kinetic.dsa.prereq.52.v2",
+    "planning_id": "expand.dsa.prereq.52",
+    "title": "Handle absence and multiple solutions",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A contract may ask for any solution, all solutions or a specific solution.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Handle absence and multiple solutions",
+      "Test a function for zero, one and multiple matches."
+    ],
+    "concept_explanation": {
+      "title": "Handle absence and multiple solutions",
+      "text": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[2,1,2]\nprint([i for i,x in enumerate(a) if x==2])\n",
+      "expected_stdout": "[0, 2]\n",
+      "explanation": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[2,1,2]\nprint([i for i,x in enumerate(a) if x==2])\n",
+          "illustrative_output": "[0, 2]\n",
+          "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case A yields \"[0, 2]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[2,1,2]\nprint([i for i,x in enumerate(a) if x==7])\n",
+          "illustrative_output": "[]\n",
+          "reasoning": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness. Case B yields \"[]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.52.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[0, 2]",
+          "None",
+          "[]",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The result cardinality is part of the contract.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.52.v2.check",
+        "question": "If every valid index is required, what does finding the first match prove?",
+        "options": [
+          "All matches found",
+          "No matches remain",
+          "Input is sorted",
+          "At least one exists, not completeness"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The result cardinality is part of the contract.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A contract may ask for any solution, all solutions or a specific solution. A reference algorithm must not assume existence or uniqueness."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test a function for zero, one and multiple matches."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.53.v2",
+    "lesson_id": "kinetic.dsa.prereq.53.v2",
+    "planning_id": "expand.dsa.prereq.53",
+    "title": "Express a loop invariant about processed data",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An invariant holds at each loop boundary.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Express a loop invariant about processed data",
+      "State an invariant for a running sum of squares."
+    ],
+    "concept_explanation": {
+      "title": "Express a loop invariant about processed data",
+      "text": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "p=1;r=[p]\nfor x in [2,3,4]:p*=x;r.append(p)\nprint(r)\n",
+      "expected_stdout": "[1, 2, 6, 24]\n",
+      "explanation": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "p=1;r=[p]\nfor x in [2,3,4]:p*=x;r.append(p)\nprint(r)\n",
+          "illustrative_output": "[1, 2, 6, 24]\n",
+          "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case A yields \"[1, 2, 6, 24]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "p=1;r=[p]\nfor x in []:p*=x;r.append(p)\nprint(r)\n",
+          "illustrative_output": "[1]\n",
+          "reasoning": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one. Case B yields \"[1]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.53.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[1, 2, 6, 24]",
+          "None",
+          "An exception is raised",
+          "[1]"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Specify the exact range represented by the state.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.53.v2.check",
+        "question": "What does p represent before index i is processed?",
+        "options": [
+          "Product of a[:i]",
+          "Product of unprocessed data",
+          "Current index",
+          "Only a[i]"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Specify the exact range represented by the state.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "An invariant holds at each loop boundary. For a running product, the accumulator is the product of precisely the processed prefix; the empty product is one."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "State an invariant for a running sum of squares."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.54.v2",
+    "lesson_id": "kinetic.dsa.prereq.54.v2",
+    "planning_id": "expand.dsa.prereq.54",
+    "title": "Prove termination using a decreasing measure",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Prove termination using a decreasing measure",
+      "Prove termination for repeated halving of positive integers."
+    ],
+    "concept_explanation": {
+      "title": "Prove termination using a decreasing measure",
+      "text": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "n=5;a=[]\nwhile n>0:a.append(n);n=max(0,n-2)\nprint(a)\n",
+      "expected_stdout": "[5, 3, 1]\n",
+      "explanation": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "n=5;a=[]\nwhile n>0:a.append(n);n=max(0,n-2)\nprint(a)\n",
+          "illustrative_output": "[5, 3, 1]\n",
+          "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case A yields \"[5, 3, 1]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "n=0;a=[]\nwhile n>0:a.append(n);n=max(0,n-2)\nprint(a)\n",
+          "illustrative_output": "[]\n",
+          "reasoning": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever. Case B yields \"[]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.54.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[]",
+          "[5, 3, 1]",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Track movement toward zero.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.54.v2.check",
+        "question": "What measure decreases here?",
+        "options": [
+          "Initial n unchanged",
+          "Remaining positive n",
+          "Length of output increasing",
+          "First output value"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Track movement toward zero.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "To prove termination, find a nonnegative integer measure that strictly decreases while the loop continues. It cannot decrease forever."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Prove termination for repeated halving of positive integers."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.55.v2",
+    "lesson_id": "kinetic.dsa.prereq.55.v2",
+    "planning_id": "expand.dsa.prereq.55",
+    "title": "Justify a recurrence with induction",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Induction establishes a base and proves the next case from a correct smaller case.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Justify a recurrence with induction",
+      "Prove that the sum of the first n odd integers equals n squared."
+    ],
+    "concept_explanation": {
+      "title": "Justify a recurrence with induction",
+      "text": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "def f(n):return 0 if n==0 else f(n-1)+2*n-1\nprint(f(3))\n",
+      "expected_stdout": "9\n",
+      "explanation": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "def f(n):return 0 if n==0 else f(n-1)+2*n-1\nprint(f(3))\n",
+          "illustrative_output": "9\n",
+          "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case A yields \"9\"."
+        },
+        {
+          "label": "Case B",
+          "code": "def f(n):return 0 if n==0 else f(n-1)+2*n-1\nprint(f(4))\n",
+          "illustrative_output": "16\n",
+          "reasoning": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base. Case B yields \"16\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.55.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "9",
+          "16",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Expand the square.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.55.v2.check",
+        "question": "Which identity justifies the recurrence?",
+        "options": [
+          "(n-1)^2+n=n^2",
+          "2*n=n^2 always",
+          "(n-1)^2+2*n-1=n^2",
+          "n^2=(n-1)^2"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Expand the square.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Induction establishes a base and proves the next case from a correct smaller case. Recursion additionally needs progress toward the base."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Prove that the sum of the first n odd integers equals n squared."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.56.v2",
+    "lesson_id": "kinetic.dsa.prereq.56.v2",
+    "planning_id": "expand.dsa.prereq.56",
+    "title": "Distinguish soundness from completeness",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Soundness means all returned results are valid.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Distinguish soundness from completeness",
+      "Give a sound but incomplete method for listing multiples of three."
+    ],
+    "concept_explanation": {
+      "title": "Distinguish soundness from completeness",
+      "text": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[2,4,1,6]\nprint([x for x in a[:2] if x%2==0])\n",
+      "expected_stdout": "[2, 4]\n",
+      "explanation": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[2,4,1,6]\nprint([x for x in a[:2] if x%2==0])\n",
+          "illustrative_output": "[2, 4]\n",
+          "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case A yields \"[2, 4]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[2,4,1,6]\nprint([x for x in a if x%2==0])\n",
+          "illustrative_output": "[2, 4, 6]\n",
+          "reasoning": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete. Case B yields \"[2, 4, 6]\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.56.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[2, 4]",
+          "None",
+          "[2, 4, 6]",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A valid subset can still omit answers.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.56.v2.check",
+        "question": "Which property fails when a required valid result is missed?",
+        "options": [
+          "Soundness necessarily",
+          "Input validity",
+          "Termination necessarily",
+          "Completeness"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A valid subset can still omit answers.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Soundness means all returned results are valid. Completeness means all required valid results are returned. A restricted scan can be sound but incomplete."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Give a sound but incomplete method for listing multiples of three."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.57.v2",
+    "lesson_id": "kinetic.dsa.prereq.57.v2",
+    "planning_id": "expand.dsa.prereq.57",
+    "title": "Construct a counterexample to an invalid shortcut",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "domain": "dsa",
+    "language": "python",
+    "description": "One valid counterexample disproves a universal optimization claim.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Construct a counterexample to an invalid shortcut",
+      "Disprove the claim that the first positive number is always the smallest positive."
+    ],
+    "concept_explanation": {
+      "title": "Construct a counterexample to an invalid shortcut",
+      "text": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[5,2,3]\nprint(max(a[0],a[-1]),max(a))\n",
+      "expected_stdout": "5 5\n",
+      "explanation": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[5,2,3]\nprint(max(a[0],a[-1]),max(a))\n",
+          "illustrative_output": "5 5\n",
+          "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case A yields \"5 5\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[1,9,2]\nprint(max(a[0],a[-1]),max(a))\n",
+          "illustrative_output": "2 9\n",
+          "reasoning": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence. Case B yields \"2 9\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.57.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "5 5",
+          "None",
+          "An exception is raised",
+          "2 9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Put the largest value at an uninspected position.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.57.v2.check",
+        "question": "Which input disproves endpoint-only maximum?",
+        "options": [
+          "[1,9,2]",
+          "[9,2,1]",
+          "[1,2,9]",
+          "[4]"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Put the largest value at an uninspected position.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "One valid counterexample disproves a universal optimization claim. Checking only endpoints cannot find the maximum of an arbitrary sequence."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Disprove the claim that the first positive number is always the smallest positive."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.58.v2",
+    "lesson_id": "kinetic.dsa.prereq.58.v2",
+    "planning_id": "expand.dsa.prereq.58",
+    "title": "Compare optimized results against a brute-force oracle",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A small exhaustive reference can detect discrepancies in optimized code.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compare optimized results against a brute-force oracle",
+      "Compare two equal-pair counting implementations over short lists."
+    ],
+    "concept_explanation": {
+      "title": "Compare optimized results against a brute-force oracle",
+      "text": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "from collections import Counter\na=[2,2,3,2]\nprint(sum(a[i]==a[j] for i in range(len(a)) for j in range(i+1,len(a))),sum(n*(n-1)//2 for n in Counter(a).values()))\n",
+      "expected_stdout": "3 3\n",
+      "explanation": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from collections import Counter\na=[2,2,3,2]\nprint(sum(a[i]==a[j] for i in range(len(a)) for j in range(i+1,len(a))),sum(n*(n-1)//2 for n in Counter(a).values()))\n",
+          "illustrative_output": "3 3\n",
+          "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case A yields \"3 3\"."
+        },
+        {
+          "label": "Case B",
+          "code": "from collections import Counter\na=[]\nprint(sum(a[i]==a[j] for i in range(len(a)) for j in range(i+1,len(a))),sum(n*(n-1)//2 for n in Counter(a).values()))\n",
+          "illustrative_output": "0 0\n",
+          "reasoning": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof. Case B yields \"0 0\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.58.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "0 0",
+          "3 3",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The reference uses a different mechanism.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.58.v2.check",
+        "question": "Why compare with an independently written exhaustive oracle?",
+        "options": [
+          "To prove correctness on all inputs",
+          "To detect disagreements on small inputs",
+          "To avoid specifying the contract",
+          "To replace complexity analysis"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The reference uses a different mechanism.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A small exhaustive reference can detect discrepancies in optimized code. Agreement on sampled inputs is evidence, not a general proof."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare two equal-pair counting implementations over short lists."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.59.v2",
+    "lesson_id": "kinetic.dsa.prereq.59.v2",
+    "planning_id": "expand.dsa.prereq.59",
+    "title": "Generate exhaustive small-domain test inputs",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Generate exhaustive small-domain test inputs",
+      "Generate all lists of length at most three over {-1,0,1}."
+    ],
+    "concept_explanation": {
+      "title": "Generate exhaustive small-domain test inputs",
+      "text": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "from itertools import product\nprint(list(product([0,1],repeat=2)))\n",
+      "expected_stdout": "[(0, 0), (0, 1), (1, 0), (1, 1)]\n",
+      "explanation": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "from itertools import product\nprint(list(product([0,1],repeat=2)))\n",
+          "illustrative_output": "[(0, 0), (0, 1), (1, 0), (1, 1)]\n",
+          "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case A yields \"[(0, 0), (0, 1), (1, 0), (1, 1)]\"."
+        },
+        {
+          "label": "Case B",
+          "code": "print(sum(2**n for n in range(4)))\n",
+          "illustrative_output": "15\n",
+          "reasoning": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes. Case B yields \"15\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.59.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "[(0, 0), (0, 1), (1, 0), (1, 1)]",
+          "15",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each position has two independent choices.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.59.v2.check",
+        "question": "How many length-three sequences exist over two symbols?",
+        "options": [
+          "6",
+          "3",
+          "8",
+          "4"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Each position has two independent choices.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Cartesian products enumerate all sequences of a fixed length over a finite alphabet, including duplicates. Testing lengths zero through a bound covers small cases but not all input sizes."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generate all lists of length at most three over {-1,0,1}."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.60.v2",
+    "lesson_id": "kinetic.dsa.prereq.60.v2",
+    "planning_id": "expand.dsa.prereq.60",
+    "title": "Reduce a failing input without losing failure",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reduce a failing input without losing failure",
+      "Reduce a failure caused by assuming input has more than one element."
+    ],
+    "concept_explanation": {
+      "title": "Reduce a failing input without losing failure",
+      "text": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[2,0]\nprint((sum(a)>0 and len(a)>1)!=(sum(a)>0))\n",
+      "expected_stdout": "False\n",
+      "explanation": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[2,0]\nprint((sum(a)>0 and len(a)>1)!=(sum(a)>0))\n",
+          "illustrative_output": "False\n",
+          "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case A yields \"False\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[2]\nprint((sum(a)>0 and len(a)>1)!=(sum(a)>0))\n",
+          "illustrative_output": "True\n",
+          "reasoning": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest. Case B yields \"True\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.60.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "False",
+          "None",
+          "True",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Retest after each removal.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.60.v2.check",
+        "question": "What must a reduced failure preserve?",
+        "options": [
+          "Original length",
+          "Every original value",
+          "Only one output value",
+          "The discrepancy under the valid-input contract"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Retest after each removal.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A reduced counterexample is useful only if it remains valid and still reproduces the discrepancy. A locally minimal failure is not necessarily globally smallest."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Reduce a failure caused by assuming input has more than one element."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.61.v2",
+    "lesson_id": "kinetic.dsa.prereq.61.v2",
+    "planning_id": "expand.dsa.prereq.61",
+    "title": "Test order-independent properties with permutations",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A metamorphic test relates outputs under an input transformation.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test order-independent properties with permutations",
+      "Design a permutation test for maximum and explain why it cannot test first index."
+    ],
+    "concept_explanation": {
+      "title": "Test order-independent properties with permutations",
+      "text": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[3,1,2]\nprint(sum(a)==sum(a[::-1]))\n",
+      "expected_stdout": "True\n",
+      "explanation": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[3,1,2]\nprint(sum(a)==sum(a[::-1]))\n",
+          "illustrative_output": "True\n",
+          "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case A yields \"True\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[3,1,2]\nprint(a[0]==a[::-1][0])\n",
+          "illustrative_output": "False\n",
+          "reasoning": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results. Case B yields \"False\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.61.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "True",
+          "None",
+          "An exception is raised",
+          "False"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The output must depend only on the multiset.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.61.v2.check",
+        "question": "Which result should remain unchanged after permutation?",
+        "options": [
+          "Sum",
+          "First element",
+          "First occurrence index",
+          "Lexicographic sequence"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The output must depend only on the multiset.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A metamorphic test relates outputs under an input transformation. Permutation should preserve order-independent outputs such as sum, but not first-element or original-index results."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design a permutation test for maximum and explain why it cannot test first index."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.62.v2",
+    "lesson_id": "kinetic.dsa.prereq.62.v2",
+    "planning_id": "expand.dsa.prereq.62",
+    "title": "Check arithmetic at representable boundaries",
+    "version": "1.0.0",
+    "skill_id": "dsa.bit_manipulation",
+    "srs_concept_tag": "dsa.bit_manipulation",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Fixed-width arithmetic may overflow even if each input fits.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Check arithmetic at representable boundaries",
+      "Test signed 32-bit addition near both extremes."
+    ],
+    "concept_explanation": {
+      "title": "Check arithmetic at representable boundaries",
+      "text": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "print(((127+1+128)%256)-128)\n",
+      "expected_stdout": "-128\n",
+      "explanation": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "print(((127+1+128)%256)-128)\n",
+          "illustrative_output": "-128\n",
+          "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case A yields \"-128\"."
+        },
+        {
+          "label": "Case B",
+          "code": "print(127+1)\n",
+          "illustrative_output": "128\n",
+          "reasoning": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy. Case B yields \"128\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.62.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "128",
+          "-128",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The maximum is 127.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.62.v2.check",
+        "question": "Which mathematical sum exceeds signed eight-bit range?",
+        "options": [
+          "127",
+          "128",
+          "-128",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The maximum is 127.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Fixed-width arithmetic may overflow even if each input fits. Python integers provide an unbounded reference; masks or modular arithmetic can simulate a defined wrapping policy."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test signed 32-bit addition near both extremes."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.63.v2",
+    "lesson_id": "kinetic.dsa.prereq.63.v2",
+    "planning_id": "expand.dsa.prereq.63",
+    "title": "Stress duplicate-heavy input assumptions",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Repeated values can invalidate assumptions of strict ordering or uniqueness.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stress duplicate-heavy input assumptions",
+      "Test distinct count on all-equal and mixed inputs."
+    ],
+    "concept_explanation": {
+      "title": "Stress duplicate-heavy input assumptions",
+      "text": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "print(len(set([4,4,4])))\n",
+      "expected_stdout": "1\n",
+      "explanation": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "print(len(set([4,4,4])))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case A yields \"1\"."
+        },
+        {
+          "label": "Case B",
+          "code": "print(len(set([4,5,6])))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately. Case B yields \"3\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.63.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "1",
+          "3",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Repeat the same value at different positions.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.63.v2.check",
+        "question": "Which directly challenges an assumption of pairwise distinct values?",
+        "options": [
+          "[1,2,3]",
+          "[7]",
+          "[7,7,7]",
+          "[] only"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Repeat the same value at different positions.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Repeated values can invalidate assumptions of strict ordering or uniqueness. Test all-equal, all-distinct and mixed inputs separately."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test distinct count on all-equal and mixed inputs."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.64.v2",
+    "lesson_id": "kinetic.dsa.prereq.64.v2",
+    "planning_id": "expand.dsa.prereq.64",
+    "title": "Verify output structure not just a summary value",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An index permutation must contain each required index exactly once.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Verify output structure not just a summary value",
+      "Validate a reported permutation of four task IDs."
+    ],
+    "concept_explanation": {
+      "title": "Verify output structure not just a summary value",
+      "text": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "print(sorted([2,0,1])==list(range(3)))\n",
+      "expected_stdout": "True\n",
+      "explanation": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "print(sorted([2,0,1])==list(range(3)))\n",
+          "illustrative_output": "True\n",
+          "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case A yields \"True\"."
+        },
+        {
+          "label": "Case B",
+          "code": "print(sorted([0,0,3])==list(range(3)))\n",
+          "illustrative_output": "False\n",
+          "reasoning": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity. Case B yields \"False\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.64.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "True",
+          "None",
+          "False",
+          "An exception is raised"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Check the full set and multiplicity.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.64.v2.check",
+        "question": "Why is matching sum insufficient to validate an index permutation?",
+        "options": [
+          "Every sum is unique",
+          "Sorting changes validity",
+          "Length proves uniqueness",
+          "Invalid sequences can share the sum"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check the full set and multiplicity.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "An index permutation must contain each required index exactly once. Checking its length or total alone cannot establish structural validity."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Validate a reported permutation of four task IDs."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.65.v2",
+    "lesson_id": "kinetic.dsa.prereq.65.v2",
+    "planning_id": "expand.dsa.prereq.65",
+    "title": "Validate an algorithm's returned witness",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Validate an algorithm's returned witness",
+      "Write a validator for a three-index sum witness."
+    ],
+    "concept_explanation": {
+      "title": "Validate an algorithm's returned witness",
+      "text": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "a=[2,5,2];i,j=0,2\nprint(0<=i<len(a) and 0<=j<len(a) and i!=j and a[i]+a[j]==4)\n",
+      "expected_stdout": "True\n",
+      "explanation": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "a=[2,5,2];i,j=0,2\nprint(0<=i<len(a) and 0<=j<len(a) and i!=j and a[i]+a[j]==4)\n",
+          "illustrative_output": "True\n",
+          "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case A yields \"True\"."
+        },
+        {
+          "label": "Case B",
+          "code": "a=[2,5,2];i,j=0,0\nprint(0<=i<len(a) and 0<=j<len(a) and i!=j and a[i]+a[j]==4)\n",
+          "illustrative_output": "False\n",
+          "reasoning": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one. Case B yields \"False\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.65.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "True",
+          "None",
+          "An exception is raised",
+          "False"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Check lower and upper bounds.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.65.v2.check",
+        "question": "Which check prevents Python negative indices from accepting invalid positions?",
+        "options": [
+          "0 <= i < len(a)",
+          "i < len(a) only",
+          "a[i] >= 0",
+          "i != j only"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Check lower and upper bounds.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "A witness such as a pair of indices must satisfy bounds, distinctness and the target condition. Validating a proposed witness can be easier than finding one."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write a validator for a three-index sum witness."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.prereq.66.v2",
+    "lesson_id": "kinetic.dsa.prereq.66.v2",
+    "planning_id": "expand.dsa.prereq.66",
+    "title": "Account for preprocessing and query costs together",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.complexity",
+    "srs_concept_tag": "cs_fundamentals.complexity",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Whole-pipeline complexity includes preprocessing, every query and output.",
+    "difficulty": "beginner",
+    "est_minutes": 11,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Account for preprocessing and query costs together",
+      "Compare q linear scans with one sort and q binary searches."
+    ],
+    "concept_explanation": {
+      "title": "Account for preprocessing and query costs together",
+      "text": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task."
+    },
+    "worked_example": {
+      "title": "Explore the mechanism",
+      "problem": "Compare the two cases and predict before revealing.",
+      "code": "n,q,k=8,4,3\nprint(n*k,q*k)\n",
+      "expected_stdout": "24 12\n",
+      "explanation": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Case A",
+          "code": "n,q,k=8,4,3\nprint(n*k,q*k)\n",
+          "illustrative_output": "24 12\n",
+          "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case A yields \"24 12\"."
+        },
+        {
+          "label": "Case B",
+          "code": "n,q,k=16,1,4\nprint(n*k,q*k)\n",
+          "illustrative_output": "64 4\n",
+          "reasoning": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task. Case B yields \"64 4\"."
+        }
+      ]
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.prereq.66.v2.practice",
+        "question": "Predict Case B's exact output.",
+        "options": [
+          "64 4",
+          "24 12",
+          "None",
+          "An exception is raised"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Include every required stage.",
+          "Track the changed input and quantity being printed."
+        ],
+        "explanation": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.prereq.66.v2.check",
+        "question": "Which costs should be included if a query structure must first be built?",
+        "options": [
+          "Only the fastest query",
+          "Build cost plus all query costs",
+          "Only output length",
+          "Ignore preprocessing"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Include every required stage.",
+          "Apply the definition to this situation."
+        ],
+        "explanation": "Whole-pipeline complexity includes preprocessing, every query and output. Sorting once and answering q binary-search queries costs O(n log n+q log n) for n>=2, rather than O(log n) for the whole task."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare q linear scans with one sort and q binary searches."
+    },
+    "source_provenance": {
+      "source": "Original DSA prerequisite instruction using Python reference examples; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
