@@ -3577,5 +3577,517 @@
     "assessment": "Existing /api/v1/questions/assessment/* with PostgreSQL releases and canonical evidence",
     "repair": "Owned PostgreSQL obligations; POST /api/v1/repair/missions/{id}/follow-up binds an independent unused released check to an open owned mission. Canonical assessment evidence only; misconception-specific verified retest and automatic repair closure remain blocked.",
     "database": "Isolated PostgreSQL test schema only; live Supabase deployment and migration validation are separate release gates."
+  },
+  "pseudocode": {
+    "target_units": 90,
+    "status": "PLANNED",
+    "scope": "Placement-style execution prediction and reasoning exercises beyond shared syntax lessons; original authored practice, not claimed employer questions.",
+    "conventions": "Every trace declares indexing, bounds, integer arithmetic, evaluation order, parameter semantics and width when material. Default mathematical integers; DIV/MOD on nonnegative operands only unless explicitly specified; FOR endpoints inclusive unless otherwise stated; no unstated side effects.",
+    "groups": [
+      {
+        "id": "expressions",
+        "title": "Arithmetic and state tracing",
+        "units": [
+          {
+            "planning_id": "plan.pseudocode.001",
+            "title": "Assignment",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.002",
+            "title": "Arithmetic precedence",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.003",
+            "title": "Integer division",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.004",
+            "title": "Modulo",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.005",
+            "title": "Boolean expressions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.expressions.06",
+            "title": "Sequential assignment versus simultaneous update",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.expressions.07",
+            "title": "Negative DIV and MOD conventions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.expressions.08",
+            "title": "Compound Boolean grouping",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.expressions.09",
+            "title": "Short-circuit and guarded expressions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.expressions.10",
+            "title": "Bitwise versus logical operations",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "decisions",
+        "title": "Conditional output prediction",
+        "units": [
+          {
+            "planning_id": "plan.pseudocode.006",
+            "title": "Conditionals",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.007",
+            "title": "Nested conditions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.decisions.03",
+            "title": "Independent conditions versus exclusive branches",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.decisions.04",
+            "title": "Overlapping threshold priority",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.decisions.05",
+            "title": "Boundary equality cases",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.decisions.06",
+            "title": "Missing else and unchanged state",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.decisions.07",
+            "title": "Conditionally assigned variables",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.decisions.08",
+            "title": "Boolean flags across decisions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.decisions.09",
+            "title": "Switch-style fallthrough conventions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.decisions.10",
+            "title": "Trace a three-condition decision table",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "iteration",
+        "title": "Loops and termination",
+        "units": [
+          {
+            "planning_id": "plan.pseudocode.008",
+            "title": "For loops",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.009",
+            "title": "While loops",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.010",
+            "title": "Loop bounds",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.011",
+            "title": "Nested loops",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.012",
+            "title": "Counters",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.013",
+            "title": "Accumulators",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.iteration.07",
+            "title": "Break versus continue trace",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.iteration.08",
+            "title": "Update before versus after output",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.iteration.09",
+            "title": "Dependent triangular loop bounds",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.iteration.10",
+            "title": "Nonterminating loop diagnosis",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "collections",
+        "title": "Arrays and string traces",
+        "units": [
+          {
+            "planning_id": "plan.pseudocode.014",
+            "title": "Arrays",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.015",
+            "title": "Strings",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.collections.03",
+            "title": "Read after overwrite",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.collections.04",
+            "title": "Shift a suffix without losing values",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.collections.05",
+            "title": "Reverse by swapping endpoints",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.collections.06",
+            "title": "First versus last matching index",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.collections.07",
+            "title": "Count matching values with duplicates",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.collections.08",
+            "title": "Row-column matrix trace",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.collections.09",
+            "title": "Substring endpoint conventions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.collections.10",
+            "title": "Frequency table trace",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "calls",
+        "title": "Functions, scope and recursion",
+        "units": [
+          {
+            "planning_id": "plan.pseudocode.016",
+            "title": "Functions",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.017",
+            "title": "Recursion",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.calls.03",
+            "title": "Parameter binding by position",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.calls.04",
+            "title": "Value parameter versus reference parameter",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.calls.05",
+            "title": "Local shadowing",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.calls.06",
+            "title": "Return versus printed output",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.calls.07",
+            "title": "Early return in nested control flow",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.calls.08",
+            "title": "Recursive base-case trace",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.calls.09",
+            "title": "Recursive return unwinding",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.calls.10",
+            "title": "Two recursive branches",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "bits",
+        "title": "Integer and bit reasoning",
+        "units": [
+          {
+            "planning_id": "plan.pseudocode.018",
+            "title": "Bitwise operations",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.02",
+            "title": "Convert binary to decimal",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.03",
+            "title": "Bit masks and AND",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.04",
+            "title": "Set a bit with OR",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.05",
+            "title": "Toggle a bit with XOR",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.06",
+            "title": "Test a bit with shift and mask",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.07",
+            "title": "Left shift under stated width",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.08",
+            "title": "Unsigned right shift",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.09",
+            "title": "Fixed-width complement",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.bits.10",
+            "title": "Overflow and wrap conventions",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "analysis",
+        "title": "Trace tables and correctness",
+        "units": [
+          {
+            "planning_id": "plan.pseudocode.019",
+            "title": "Trace tables",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.020",
+            "title": "Output prediction",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.021",
+            "title": "Complexity",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "plan.pseudocode.022",
+            "title": "Debugging",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.analysis.05",
+            "title": "Identify the first divergent row",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.analysis.06",
+            "title": "Infer loop invariants from states",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.analysis.07",
+            "title": "Count comparisons versus body visits",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.analysis.08",
+            "title": "Count dependent iterations",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.analysis.09",
+            "title": "Trace repeated halving",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.analysis.10",
+            "title": "Repair an off-by-one condition",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "mixed",
+        "title": "Mixed placement-style scenarios",
+        "units": [
+          {
+            "planning_id": "expand.pseudo.mixed.01",
+            "title": "Arithmetic with branch updates",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.02",
+            "title": "Nested loops with conditionally incremented counter",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.03",
+            "title": "Array scan with early return",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.04",
+            "title": "Matrix diagonal sum",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.05",
+            "title": "Digit extraction and reversal",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.06",
+            "title": "Loop with changing step size",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.07",
+            "title": "Function calls inside loops",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.08",
+            "title": "Recursive sum with local state",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.09",
+            "title": "Bitwise flags inside a conditional",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.mixed.10",
+            "title": "Trace a two-stage transformation",
+            "status": "PLANNED"
+          }
+        ]
+      },
+      {
+        "id": "independent",
+        "title": "Unlabeled transfer and analysis",
+        "units": [
+          {
+            "planning_id": "expand.pseudo.independent.01",
+            "title": "Predict output before reading options",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.02",
+            "title": "Select a minimal counterexample",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.03",
+            "title": "Choose a correction preserving behavior",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.04",
+            "title": "Compare two equivalent traces",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.05",
+            "title": "Find a hidden input assumption",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.06",
+            "title": "Distinguish error from unspecified behavior",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.07",
+            "title": "Explain why output order changes",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.08",
+            "title": "Infer the final state from an invariant",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.09",
+            "title": "Solve a changed arithmetic convention",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.pseudo.independent.10",
+            "title": "Explain a complete mixed trace independently",
+            "status": "PLANNED"
+          }
+        ]
+      }
+    ]
   }
 }
