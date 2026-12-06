@@ -25,29 +25,110 @@
       "text": "Sorted order tells us which endpoint can be discarded: if the sum is too small, increasing the left endpoint is the only promising move; if too large, decrease the right endpoint."
     },
     "worked_example": {
-      "title": "Too-small sum",
-      "problem": "[1,3,5,8], target 10, endpoints 1 and 8: which marker moves?",
-      "explanation": "Increasing the left value can raise the sum; decreasing the right value cannot.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+      "explanation": "Return 1 when two distinct positions in a sorted array sum to target, else 0. Do not reuse a position; use wider sums for large integers.",
+      "code": "a=[1,3,5,8]\ntarget=10\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+      "expected_stdout": "0\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Sorted array [1,3,5,8], target 10",
+          "code": "a=[1,3,5,8]\ntarget=10\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Sorted array [1,3,5,8], target 10. The result is 0."
+        },
+        {
+          "label": "Sorted array [1,2,4,9], target 6",
+          "code": "a=[1,2,4,9]\ntarget=6\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Trace the stated algorithm on Sorted array [1,2,4,9], target 6. The result is 1."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "int array and two signed indices",
-          "library": "int array and two signed indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "C17 indexed array",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [1,3,5,8], target 10",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,3,5,8};\nint l=0,r=3,target=10,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [1,3,5,8], target 10. The result is 0."
+            },
+            {
+              "label": "Sorted array [1,2,4,9], target 6",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,4,9};\nint l=0,r=3,target=6,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [1,2,4,9], target 6. The result is 1."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::vector<int>; two indices",
-          "library": "std::vector<int>; two indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "C++17 vector or indexed array",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [1,3,5,8], target 10",
+              "code": "#include <iostream>\nint main(){\nint a[]={1,3,5,8};\nint l=0,r=3,target=10,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [1,3,5,8], target 10. The result is 0."
+            },
+            {
+              "label": "Sorted array [1,2,4,9], target 6",
+              "code": "#include <iostream>\nint main(){\nint a[]={1,2,4,9};\nint l=0,r=3,target=6,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [1,2,4,9], target 6. The result is 1."
+            }
+          ]
         },
         "python": {
-          "overview": "list with left/right indices",
-          "library": "list with left/right indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "Python list and two indices",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [1,3,5,8], target 10",
+              "code": "a=[1,3,5,8]\ntarget=10\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [1,3,5,8], target 10. The result is 0."
+            },
+            {
+              "label": "Sorted array [1,2,4,9], target 6",
+              "code": "a=[1,2,4,9]\ntarget=6\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [1,2,4,9], target 6. The result is 1."
+            }
+          ]
         },
         "java": {
-          "overview": "int[] with two indices",
-          "library": "int[] with two indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "Java17 int[] and two indices",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [1,3,5,8], target 10",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={1,3,5,8};\nint l=0,r=3,target=10,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [1,3,5,8], target 10. The result is 0."
+            },
+            {
+              "label": "Sorted array [1,2,4,9], target 6",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={1,2,4,9};\nint l=0,r=3,target=6,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [1,2,4,9], target 6. The result is 1."
+            }
+          ]
         }
       }
     },
@@ -124,29 +205,110 @@
       "text": "Sorted order tells us which endpoint can be discarded: if the sum is too small, increasing the left endpoint is the only promising move; if too large, decrease the right endpoint."
     },
     "worked_example": {
-      "title": "Too-large sum",
-      "problem": "[2,4,7,9], target 8, endpoints 2 and 9: which marker moves?",
-      "explanation": "Reducing the right value can lower the sum.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+      "explanation": "Return 1 when two distinct positions in a sorted array sum to target, else 0. Do not reuse a position; use wider sums for large integers.",
+      "code": "a=[2,4,7,9]\ntarget=8\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+      "expected_stdout": "0\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Sorted array [2,4,7,9], target 8",
+          "code": "a=[2,4,7,9]\ntarget=8\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 8. The result is 0."
+        },
+        {
+          "label": "Sorted array [2,4,7,9], target 11",
+          "code": "a=[2,4,7,9]\ntarget=11\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 11. The result is 1."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "int array and two signed indices",
-          "library": "int array and two signed indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "C17 indexed array",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [2,4,7,9], target 8",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,4,7,9};\nint l=0,r=3,target=8,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 8. The result is 0."
+            },
+            {
+              "label": "Sorted array [2,4,7,9], target 11",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,4,7,9};\nint l=0,r=3,target=11,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 11. The result is 1."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::vector<int>; two indices",
-          "library": "std::vector<int>; two indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "C++17 vector or indexed array",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [2,4,7,9], target 8",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,4,7,9};\nint l=0,r=3,target=8,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 8. The result is 0."
+            },
+            {
+              "label": "Sorted array [2,4,7,9], target 11",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,4,7,9};\nint l=0,r=3,target=11,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 11. The result is 1."
+            }
+          ]
         },
         "python": {
-          "overview": "list with left/right indices",
-          "library": "list with left/right indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "Python list and two indices",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [2,4,7,9], target 8",
+              "code": "a=[2,4,7,9]\ntarget=8\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 8. The result is 0."
+            },
+            {
+              "label": "Sorted array [2,4,7,9], target 11",
+              "code": "a=[2,4,7,9]\ntarget=11\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 11. The result is 1."
+            }
+          ]
         },
         "java": {
-          "overview": "int[] with two indices",
-          "library": "int[] with two indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "Java17 int[] and two indices",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [2,4,7,9], target 8",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,4,7,9};\nint l=0,r=3,target=8,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 8. The result is 0."
+            },
+            {
+              "label": "Sorted array [2,4,7,9], target 11",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,4,7,9};\nint l=0,r=3,target=11,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,4,7,9], target 11. The result is 1."
+            }
+          ]
         }
       }
     },
@@ -223,29 +385,110 @@
       "text": "Sorted order tells us which endpoint can be discarded: if the sum is too small, increasing the left endpoint is the only promising move; if too large, decrease the right endpoint."
     },
     "worked_example": {
-      "title": "Duplicate pair",
-      "problem": "[2,2,5], target 4: can distinct positions form the pair?",
-      "explanation": "Two occurrences of 2 form 4 without reusing a position.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+      "explanation": "Return 1 when two distinct positions in a sorted array sum to target, else 0. Do not reuse a position; use wider sums for large integers.",
+      "code": "a=[2,2,5]\ntarget=4\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+      "expected_stdout": "1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Sorted array [2,2,5], target 4",
+          "code": "a=[2,2,5]\ntarget=4\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Trace the stated algorithm on Sorted array [2,2,5], target 4. The result is 1."
+        },
+        {
+          "label": "Sorted array [2,5,8], target 4",
+          "code": "a=[2,5,8]\ntarget=4\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Sorted array [2,5,8], target 4. The result is 0."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "int array and two signed indices",
-          "library": "int array and two signed indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "C17 indexed array",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [2,2,5], target 4",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,2,5};\nint l=0,r=2,target=4,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,2,5], target 4. The result is 1."
+            },
+            {
+              "label": "Sorted array [2,5,8], target 4",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,5,8};\nint l=0,r=2,target=4,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,5,8], target 4. The result is 0."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::vector<int>; two indices",
-          "library": "std::vector<int>; two indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "C++17 vector or indexed array",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [2,2,5], target 4",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,2,5};\nint l=0,r=2,target=4,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,2,5], target 4. The result is 1."
+            },
+            {
+              "label": "Sorted array [2,5,8], target 4",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,5,8};\nint l=0,r=2,target=4,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,5,8], target 4. The result is 0."
+            }
+          ]
         },
         "python": {
-          "overview": "list with left/right indices",
-          "library": "list with left/right indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "Python list and two indices",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [2,2,5], target 4",
+              "code": "a=[2,2,5]\ntarget=4\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,2,5], target 4. The result is 1."
+            },
+            {
+              "label": "Sorted array [2,5,8], target 4",
+              "code": "a=[2,5,8]\ntarget=4\nl,r=0,len(a)-1\nres=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==target:\n        res=1\n        break\n    if s<target: l+=1\n    else: r-=1\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,5,8], target 4. The result is 0."
+            }
+          ]
         },
         "java": {
-          "overview": "int[] with two indices",
-          "library": "int[] with two indices",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return 1 when two distinct positions in a sorted array sum to target, else 0.",
+          "library": "Java17 int[] and two indices",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Do not reuse a position; use wider sums for large integers.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Sorted array [2,2,5], target 4",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,2,5};\nint l=0,r=2,target=4,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,2,5], target 4. The result is 1."
+            },
+            {
+              "label": "Sorted array [2,5,8], target 4",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,5,8};\nint l=0,r=2,target=4,res=0;\nwhile(l<r){int s=a[l]+a[r];if(s==target){res=1;break;}if(s<target)l++;else r--;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Sorted array [2,5,8], target 4. The result is 0."
+            }
+          ]
         }
       }
     },
@@ -322,29 +565,110 @@
       "text": "For a fixed-width contiguous window, update its sum by adding the entering value and subtracting the leaving value instead of recalculating."
     },
     "worked_example": {
-      "title": "First shift",
-      "problem": "[4,1,6,2], width 2, current sum 5: next sum?",
-      "explanation": "5-4+6=7.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return the maximum sum among contiguous windows of positive width k.",
+      "explanation": "Return the maximum sum among contiguous windows of positive width k. Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+      "code": "a=[4,1,6,2]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+      "expected_stdout": "8\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [4,1,6,2], width 2",
+          "code": "a=[4,1,6,2]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+          "illustrative_output": "8\n",
+          "reasoning": "Trace the stated algorithm on Array [4,1,6,2], width 2. The result is 8."
+        },
+        {
+          "label": "Array [3,1,5], width 2",
+          "code": "a=[3,1,5]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Trace the stated algorithm on Array [3,1,5], width 2. The result is 6."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array; long long sum",
-          "library": "array; long long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "C17 array and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,1,6,2], width 2",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,1,6,2};\nint n=4,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Trace the stated algorithm on Array [4,1,6,2], width 2. The result is 8."
+            },
+            {
+              "label": "Array [3,1,5], width 2",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={3,1,5};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Trace the stated algorithm on Array [3,1,5], width 2. The result is 6."
+            }
+          ]
         },
         "cpp": {
-          "overview": "vector; long long sum",
-          "library": "vector; long long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "C++17 vector and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,1,6,2], width 2",
+              "code": "#include <iostream>\nint main(){\nint a[]={4,1,6,2};\nint n=4,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Trace the stated algorithm on Array [4,1,6,2], width 2. The result is 8."
+            },
+            {
+              "label": "Array [3,1,5], width 2",
+              "code": "#include <iostream>\nint main(){\nint a[]={3,1,5};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Trace the stated algorithm on Array [3,1,5], width 2. The result is 6."
+            }
+          ]
         },
         "python": {
-          "overview": "list; integer sum",
-          "library": "list; integer sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "Python list and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [4,1,6,2], width 2",
+              "code": "a=[4,1,6,2]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Trace the stated algorithm on Array [4,1,6,2], width 2. The result is 8."
+            },
+            {
+              "label": "Array [3,1,5], width 2",
+              "code": "a=[3,1,5]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Trace the stated algorithm on Array [3,1,5], width 2. The result is 6."
+            }
+          ]
         },
         "java": {
-          "overview": "int[]; long sum",
-          "library": "int[]; long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "Java17 int[] and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,1,6,2], width 2",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={4,1,6,2};\nint n=4,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Trace the stated algorithm on Array [4,1,6,2], width 2. The result is 8."
+            },
+            {
+              "label": "Array [3,1,5], width 2",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={3,1,5};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Trace the stated algorithm on Array [3,1,5], width 2. The result is 6."
+            }
+          ]
         }
       }
     },
@@ -421,29 +745,110 @@
       "text": "For a fixed-width contiguous window, update its sum by adding the entering value and subtracting the leaving value instead of recalculating."
     },
     "worked_example": {
-      "title": "Negative entry",
-      "problem": "[5,-3,2], width 2: next sum after 2?",
-      "explanation": "2-5+2=-1.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return the maximum sum among contiguous windows of positive width k.",
+      "explanation": "Return the maximum sum among contiguous windows of positive width k. Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+      "code": "a=[5,-3,2]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+      "expected_stdout": "2\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [5,-3,2], width 2",
+          "code": "a=[5,-3,2]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Trace the stated algorithm on Array [5,-3,2], width 2. The result is 2."
+        },
+        {
+          "label": "Array [-4,-2,-5], width 2",
+          "code": "a=[-4,-2,-5]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+          "illustrative_output": "-6\n",
+          "reasoning": "Trace the stated algorithm on Array [-4,-2,-5], width 2. The result is -6."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array; long long sum",
-          "library": "array; long long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "C17 array and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [5,-3,2], width 2",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={5,-3,2};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Trace the stated algorithm on Array [5,-3,2], width 2. The result is 2."
+            },
+            {
+              "label": "Array [-4,-2,-5], width 2",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={-4,-2,-5};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "-6\n",
+              "reasoning": "Trace the stated algorithm on Array [-4,-2,-5], width 2. The result is -6."
+            }
+          ]
         },
         "cpp": {
-          "overview": "vector; long long sum",
-          "library": "vector; long long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "C++17 vector and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [5,-3,2], width 2",
+              "code": "#include <iostream>\nint main(){\nint a[]={5,-3,2};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Trace the stated algorithm on Array [5,-3,2], width 2. The result is 2."
+            },
+            {
+              "label": "Array [-4,-2,-5], width 2",
+              "code": "#include <iostream>\nint main(){\nint a[]={-4,-2,-5};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "-6\n",
+              "reasoning": "Trace the stated algorithm on Array [-4,-2,-5], width 2. The result is -6."
+            }
+          ]
         },
         "python": {
-          "overview": "list; integer sum",
-          "library": "list; integer sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "Python list and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [5,-3,2], width 2",
+              "code": "a=[5,-3,2]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Trace the stated algorithm on Array [5,-3,2], width 2. The result is 2."
+            },
+            {
+              "label": "Array [-4,-2,-5], width 2",
+              "code": "a=[-4,-2,-5]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+              "illustrative_output": "-6\n",
+              "reasoning": "Trace the stated algorithm on Array [-4,-2,-5], width 2. The result is -6."
+            }
+          ]
         },
         "java": {
-          "overview": "int[]; long sum",
-          "library": "int[]; long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "Java17 int[] and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [5,-3,2], width 2",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={5,-3,2};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Trace the stated algorithm on Array [5,-3,2], width 2. The result is 2."
+            },
+            {
+              "label": "Array [-4,-2,-5], width 2",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={-4,-2,-5};\nint n=3,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "-6\n",
+              "reasoning": "Trace the stated algorithm on Array [-4,-2,-5], width 2. The result is -6."
+            }
+          ]
         }
       }
     },
@@ -520,29 +925,110 @@
       "text": "For a fixed-width contiguous window, update its sum by adding the entering value and subtracting the leaving value instead of recalculating."
     },
     "worked_example": {
-      "title": "Best window",
-      "problem": "[2,9,1,7], width 2: maximum sum?",
-      "explanation": "The sums are 11,10,8.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return the maximum sum among contiguous windows of positive width k.",
+      "explanation": "Return the maximum sum among contiguous windows of positive width k. Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+      "code": "a=[2,9,1,7]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+      "expected_stdout": "11\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [2,9,1,7], width 2",
+          "code": "a=[2,9,1,7]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+          "illustrative_output": "11\n",
+          "reasoning": "Trace the stated algorithm on Array [2,9,1,7], width 2. The result is 11."
+        },
+        {
+          "label": "Array [1,8,4,2], width 3",
+          "code": "a=[1,8,4,2]\nk=3\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+          "illustrative_output": "14\n",
+          "reasoning": "Trace the stated algorithm on Array [1,8,4,2], width 3. The result is 14."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array; long long sum",
-          "library": "array; long long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "C17 array and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [2,9,1,7], width 2",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,9,1,7};\nint n=4,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "Trace the stated algorithm on Array [2,9,1,7], width 2. The result is 11."
+            },
+            {
+              "label": "Array [1,8,4,2], width 3",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,8,4,2};\nint n=4,k=3,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "14\n",
+              "reasoning": "Trace the stated algorithm on Array [1,8,4,2], width 3. The result is 14."
+            }
+          ]
         },
         "cpp": {
-          "overview": "vector; long long sum",
-          "library": "vector; long long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "C++17 vector and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [2,9,1,7], width 2",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,9,1,7};\nint n=4,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "Trace the stated algorithm on Array [2,9,1,7], width 2. The result is 11."
+            },
+            {
+              "label": "Array [1,8,4,2], width 3",
+              "code": "#include <iostream>\nint main(){\nint a[]={1,8,4,2};\nint n=4,k=3,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "14\n",
+              "reasoning": "Trace the stated algorithm on Array [1,8,4,2], width 3. The result is 14."
+            }
+          ]
         },
         "python": {
-          "overview": "list; integer sum",
-          "library": "list; integer sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "Python list and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [2,9,1,7], width 2",
+              "code": "a=[2,9,1,7]\nk=2\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+              "illustrative_output": "11\n",
+              "reasoning": "Trace the stated algorithm on Array [2,9,1,7], width 2. The result is 11."
+            },
+            {
+              "label": "Array [1,8,4,2], width 3",
+              "code": "a=[1,8,4,2]\nk=3\ns=sum(a[:k])\nres=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    res=max(res,s)\nprint(res)\n",
+              "illustrative_output": "14\n",
+              "reasoning": "Trace the stated algorithm on Array [1,8,4,2], width 3. The result is 14."
+            }
+          ]
         },
         "java": {
-          "overview": "int[]; long sum",
-          "library": "int[]; long sum",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the maximum sum among contiguous windows of positive width k.",
+          "library": "Java17 int[] and running sum",
+          "complexity": "O(n) time, O(1) auxiliary space.",
+          "pitfall": "Initialize the maximum to the first complete window, not zero; use wider sums for large inputs.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [2,9,1,7], width 2",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,9,1,7};\nint n=4,k=2,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "11\n",
+              "reasoning": "Trace the stated algorithm on Array [2,9,1,7], width 2. The result is 11."
+            },
+            {
+              "label": "Array [1,8,4,2], width 3",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={1,8,4,2};\nint n=4,k=3,s=0;\nfor(int i=0;i<k;i++)s+=a[i];\nint res=s;\nfor(int i=k;i<n;i++){s+=a[i]-a[i-k];if(s>res)res=s;}\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "14\n",
+              "reasoning": "Trace the stated algorithm on Array [1,8,4,2], width 3. The result is 14."
+            }
+          ]
         }
       }
     },
@@ -619,29 +1105,110 @@
       "text": "Define P[0]=0 and P[i+1]=P[i]+a[i]. For the half-open interval [l,r), subtract P[l] from P[r]."
     },
     "worked_example": {
-      "title": "Interior range",
-      "problem": "a=[3,1,4,2], sum [1,3)?",
-      "explanation": "1+4=5.",
+      "title": "Trace the implementation in your language",
+      "problem": "Build prefix sums and return the half-open range sum [l,r).",
+      "explanation": "Build prefix sums and return the half-open range sum [l,r). Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+      "code": "a=[3,1,4,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[1]\nprint(res)\n",
+      "expected_stdout": "5\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [3,1,4,2], range [1,3)",
+          "code": "a=[3,1,4,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[1]\nprint(res)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Trace the stated algorithm on Array [3,1,4,2], range [1,3). The result is 5."
+        },
+        {
+          "label": "Array [8,2,6,1], range [1,4)",
+          "code": "a=[8,2,6,1]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[4]-p[1]\nprint(res)\n",
+          "illustrative_output": "9\n",
+          "reasoning": "Trace the stated algorithm on Array [8,2,6,1], range [1,4). The result is 9."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "long long prefix[n+1] or allocated buffer",
-          "library": "long long prefix[n+1] or allocated buffer",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "C17 prefix array",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [3,1,4,2], range [1,3)",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={3,1,4,2};\nint p[]={0,0,0,0,0};\nfor(int i=0;i<4;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[1];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Trace the stated algorithm on Array [3,1,4,2], range [1,3). The result is 5."
+            },
+            {
+              "label": "Array [8,2,6,1], range [1,4)",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={8,2,6,1};\nint p[]={0,0,0,0,0};\nfor(int i=0;i<4;i++)p[i+1]=p[i]+a[i];\nint res=p[4]-p[1];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Trace the stated algorithm on Array [8,2,6,1], range [1,4). The result is 9."
+            }
+          ]
         },
         "cpp": {
-          "overview": "vector<long long>",
-          "library": "vector<long long>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "C++17 vector of prefix sums",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [3,1,4,2], range [1,3)",
+              "code": "#include <iostream>\nint main(){\nint a[]={3,1,4,2};\nint p[]={0,0,0,0,0};\nfor(int i=0;i<4;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[1];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Trace the stated algorithm on Array [3,1,4,2], range [1,3). The result is 5."
+            },
+            {
+              "label": "Array [8,2,6,1], range [1,4)",
+              "code": "#include <iostream>\nint main(){\nint a[]={8,2,6,1};\nint p[]={0,0,0,0,0};\nfor(int i=0;i<4;i++)p[i+1]=p[i]+a[i];\nint res=p[4]-p[1];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Trace the stated algorithm on Array [8,2,6,1], range [1,4). The result is 9."
+            }
+          ]
         },
         "python": {
-          "overview": "list of cumulative integers",
-          "library": "list of cumulative integers",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "Python list or itertools.accumulate",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [3,1,4,2], range [1,3)",
+              "code": "a=[3,1,4,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[1]\nprint(res)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Trace the stated algorithm on Array [3,1,4,2], range [1,3). The result is 5."
+            },
+            {
+              "label": "Array [8,2,6,1], range [1,4)",
+              "code": "a=[8,2,6,1]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[4]-p[1]\nprint(res)\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Trace the stated algorithm on Array [8,2,6,1], range [1,4). The result is 9."
+            }
+          ]
         },
         "java": {
-          "overview": "long[] prefix",
-          "library": "long[] prefix",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "Java17 int[] prefix array",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [3,1,4,2], range [1,3)",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={3,1,4,2};\nint p[]={0,0,0,0,0};\nfor(int i=0;i<4;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[1];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Trace the stated algorithm on Array [3,1,4,2], range [1,3). The result is 5."
+            },
+            {
+              "label": "Array [8,2,6,1], range [1,4)",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={8,2,6,1};\nint p[]={0,0,0,0,0};\nfor(int i=0;i<4;i++)p[i+1]=p[i]+a[i];\nint res=p[4]-p[1];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Trace the stated algorithm on Array [8,2,6,1], range [1,4). The result is 9."
+            }
+          ]
         }
       }
     },
@@ -718,29 +1285,110 @@
       "text": "Define P[0]=0 and P[i+1]=P[i]+a[i]. For the half-open interval [l,r), subtract P[l] from P[r]."
     },
     "worked_example": {
-      "title": "Empty range",
-      "problem": "a=[6,8], sum [1,1)?",
-      "explanation": "P[1]-P[1]=0.",
+      "title": "Trace the implementation in your language",
+      "problem": "Build prefix sums and return the half-open range sum [l,r).",
+      "explanation": "Build prefix sums and return the half-open range sum [l,r). Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+      "code": "a=[6,8]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[1]-p[1]\nprint(res)\n",
+      "expected_stdout": "0\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [6,8], range [1,1)",
+          "code": "a=[6,8]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[1]-p[1]\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Array [6,8], range [1,1). The result is 0."
+        },
+        {
+          "label": "Array [5,9,2], range [3,3)",
+          "code": "a=[5,9,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[3]\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Array [5,9,2], range [3,3). The result is 0."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "long long prefix[n+1] or allocated buffer",
-          "library": "long long prefix[n+1] or allocated buffer",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "C17 prefix array",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [6,8], range [1,1)",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={6,8};\nint p[]={0,0,0};\nfor(int i=0;i<2;i++)p[i+1]=p[i]+a[i];\nint res=p[1]-p[1];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Array [6,8], range [1,1). The result is 0."
+            },
+            {
+              "label": "Array [5,9,2], range [3,3)",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={5,9,2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[3];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Array [5,9,2], range [3,3). The result is 0."
+            }
+          ]
         },
         "cpp": {
-          "overview": "vector<long long>",
-          "library": "vector<long long>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "C++17 vector of prefix sums",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [6,8], range [1,1)",
+              "code": "#include <iostream>\nint main(){\nint a[]={6,8};\nint p[]={0,0,0};\nfor(int i=0;i<2;i++)p[i+1]=p[i]+a[i];\nint res=p[1]-p[1];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Array [6,8], range [1,1). The result is 0."
+            },
+            {
+              "label": "Array [5,9,2], range [3,3)",
+              "code": "#include <iostream>\nint main(){\nint a[]={5,9,2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[3];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Array [5,9,2], range [3,3). The result is 0."
+            }
+          ]
         },
         "python": {
-          "overview": "list of cumulative integers",
-          "library": "list of cumulative integers",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "Python list or itertools.accumulate",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [6,8], range [1,1)",
+              "code": "a=[6,8]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[1]-p[1]\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Array [6,8], range [1,1). The result is 0."
+            },
+            {
+              "label": "Array [5,9,2], range [3,3)",
+              "code": "a=[5,9,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[3]\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Array [5,9,2], range [3,3). The result is 0."
+            }
+          ]
         },
         "java": {
-          "overview": "long[] prefix",
-          "library": "long[] prefix",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "Java17 int[] prefix array",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [6,8], range [1,1)",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={6,8};\nint p[]={0,0,0};\nfor(int i=0;i<2;i++)p[i+1]=p[i]+a[i];\nint res=p[1]-p[1];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Array [6,8], range [1,1). The result is 0."
+            },
+            {
+              "label": "Array [5,9,2], range [3,3)",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={5,9,2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[3];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Array [5,9,2], range [3,3). The result is 0."
+            }
+          ]
         }
       }
     },
@@ -817,29 +1465,110 @@
       "text": "Define P[0]=0 and P[i+1]=P[i]+a[i]. For the half-open interval [l,r), subtract P[l] from P[r]."
     },
     "worked_example": {
-      "title": "Negative sum",
-      "problem": "a=[4,-7,2], sum [0,3)?",
-      "explanation": "4-7+2=-1.",
+      "title": "Trace the implementation in your language",
+      "problem": "Build prefix sums and return the half-open range sum [l,r).",
+      "explanation": "Build prefix sums and return the half-open range sum [l,r). Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+      "code": "a=[4,-7,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[0]\nprint(res)\n",
+      "expected_stdout": "-1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [4,-7,2], range [0,3)",
+          "code": "a=[4,-7,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[0]\nprint(res)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Trace the stated algorithm on Array [4,-7,2], range [0,3). The result is -1."
+        },
+        {
+          "label": "Array [-5,1,-2], range [0,2)",
+          "code": "a=[-5,1,-2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[2]-p[0]\nprint(res)\n",
+          "illustrative_output": "-4\n",
+          "reasoning": "Trace the stated algorithm on Array [-5,1,-2], range [0,2). The result is -4."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "long long prefix[n+1] or allocated buffer",
-          "library": "long long prefix[n+1] or allocated buffer",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "C17 prefix array",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,-7,2], range [0,3)",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,-7,2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[0];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [4,-7,2], range [0,3). The result is -1."
+            },
+            {
+              "label": "Array [-5,1,-2], range [0,2)",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={-5,1,-2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[2]-p[0];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "Trace the stated algorithm on Array [-5,1,-2], range [0,2). The result is -4."
+            }
+          ]
         },
         "cpp": {
-          "overview": "vector<long long>",
-          "library": "vector<long long>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "C++17 vector of prefix sums",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,-7,2], range [0,3)",
+              "code": "#include <iostream>\nint main(){\nint a[]={4,-7,2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[0];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [4,-7,2], range [0,3). The result is -1."
+            },
+            {
+              "label": "Array [-5,1,-2], range [0,2)",
+              "code": "#include <iostream>\nint main(){\nint a[]={-5,1,-2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[2]-p[0];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "Trace the stated algorithm on Array [-5,1,-2], range [0,2). The result is -4."
+            }
+          ]
         },
         "python": {
-          "overview": "list of cumulative integers",
-          "library": "list of cumulative integers",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "Python list or itertools.accumulate",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [4,-7,2], range [0,3)",
+              "code": "a=[4,-7,2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[3]-p[0]\nprint(res)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [4,-7,2], range [0,3). The result is -1."
+            },
+            {
+              "label": "Array [-5,1,-2], range [0,2)",
+              "code": "a=[-5,1,-2]\np=[0]\nfor x in a: p.append(p[-1]+x)\nres=p[2]-p[0]\nprint(res)\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "Trace the stated algorithm on Array [-5,1,-2], range [0,2). The result is -4."
+            }
+          ]
         },
         "java": {
-          "overview": "long[] prefix",
-          "library": "long[] prefix",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Build prefix sums and return the half-open range sum [l,r).",
+          "library": "Java17 int[] prefix array",
+          "complexity": "O(n) preprocessing and O(1) per query; O(n) auxiliary space.",
+          "pitfall": "Include P[0]=0; an empty range returns zero. Use wider sums for large inputs.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,-7,2], range [0,3)",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={4,-7,2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[3]-p[0];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [4,-7,2], range [0,3). The result is -1."
+            },
+            {
+              "label": "Array [-5,1,-2], range [0,2)",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={-5,1,-2};\nint p[]={0,0,0,0};\nfor(int i=0;i<3;i++)p[i+1]=p[i]+a[i];\nint res=p[2]-p[0];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "-4\n",
+              "reasoning": "Trace the stated algorithm on Array [-5,1,-2], range [0,2). The result is -4."
+            }
+          ]
         }
       }
     },
@@ -916,29 +1645,110 @@
       "text": "Store occurrence counts keyed by value. Updating the count once per element supports frequency, duplicate and complement queries."
     },
     "worked_example": {
-      "title": "Repeated key",
-      "problem": "Stream 4,1,4,4: count of 4?",
-      "explanation": "4 appears three times.",
+      "title": "Trace the implementation in your language",
+      "problem": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+      "explanation": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table. Direct addressing requires a bounded nonnegative key domain.",
+      "code": "a=[4,1,4,4]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[4]\nif 0==1: res=int(res>0)\nprint(res)\n",
+      "expected_stdout": "3\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Keys [4,1,4,4], frequency of 4",
+          "code": "a=[4,1,4,4]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[4]\nif 0==1: res=int(res>0)\nprint(res)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Trace the stated algorithm on Keys [4,1,4,4], frequency of 4. The result is 3."
+        },
+        {
+          "label": "Keys [2,2,1,2,3], frequency of 2",
+          "code": "a=[2,2,1,2,3]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[2]\nif 0==1: res=int(res>0)\nprint(res)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Trace the stated algorithm on Keys [2,2,1,2,3], frequency of 2. The result is 3."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "bounded direct-address counts or explicit hash table",
-          "library": "bounded direct-address counts or explicit hash table",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "C17 direct-address table; use a hash table for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Keys [4,1,4,4], frequency of 4",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,1,4,4};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<4;i++)counts[a[i]]++;\nint res=counts[4];\nif(0==1)res=(res>0)?1:0;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Keys [4,1,4,4], frequency of 4. The result is 3."
+            },
+            {
+              "label": "Keys [2,2,1,2,3], frequency of 2",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,2,1,2,3};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<5;i++)counts[a[i]]++;\nint res=counts[2];\nif(0==1)res=(res>0)?1:0;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,2,1,2,3], frequency of 2. The result is 3."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::unordered_map",
-          "library": "std::unordered_map",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "C++17 std::unordered_map for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Keys [4,1,4,4], frequency of 4",
+              "code": "#include <iostream>\nint main(){\nint a[]={4,1,4,4};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<4;i++)counts[a[i]]++;\nint res=counts[4];\nif(0==1)res=(res>0)?1:0;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Keys [4,1,4,4], frequency of 4. The result is 3."
+            },
+            {
+              "label": "Keys [2,2,1,2,3], frequency of 2",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,2,1,2,3};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<5;i++)counts[a[i]]++;\nint res=counts[2];\nif(0==1)res=(res>0)?1:0;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,2,1,2,3], frequency of 2. The result is 3."
+            }
+          ]
         },
         "python": {
-          "overview": "dict.get or collections.Counter",
-          "library": "dict.get or collections.Counter",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "Python collections.Counter",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Keys [4,1,4,4], frequency of 4",
+              "code": "a=[4,1,4,4]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[4]\nif 0==1: res=int(res>0)\nprint(res)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Keys [4,1,4,4], frequency of 4. The result is 3."
+            },
+            {
+              "label": "Keys [2,2,1,2,3], frequency of 2",
+              "code": "a=[2,2,1,2,3]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[2]\nif 0==1: res=int(res>0)\nprint(res)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,2,1,2,3], frequency of 2. The result is 3."
+            }
+          ]
         },
         "java": {
-          "overview": "HashMap.getOrDefault",
-          "library": "HashMap.getOrDefault",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "Java17 HashMap for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Keys [4,1,4,4], frequency of 4",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={4,1,4,4};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<4;i++)counts[a[i]]++;\nint res=counts[4];\nif(0==1)res=(res>0)?1:0;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Keys [4,1,4,4], frequency of 4. The result is 3."
+            },
+            {
+              "label": "Keys [2,2,1,2,3], frequency of 2",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,2,1,2,3};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<5;i++)counts[a[i]]++;\nint res=counts[2];\nif(0==1)res=(res>0)?1:0;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,2,1,2,3], frequency of 2. The result is 3."
+            }
+          ]
         }
       }
     },
@@ -1015,29 +1825,110 @@
       "text": "Store occurrence counts keyed by value. Updating the count once per element supports frequency, duplicate and complement queries."
     },
     "worked_example": {
-      "title": "Complement lookup",
-      "problem": "Seen values {2,8}; target 11 and current 3: complement present?",
-      "explanation": "11-3=8 is already present.",
+      "title": "Trace the implementation in your language",
+      "problem": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+      "explanation": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table. Direct addressing requires a bounded nonnegative key domain.",
+      "code": "a=[2,8]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[8]\nif 1==1: res=int(res>0)\nprint(res)\n",
+      "expected_stdout": "1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Keys [2,8], presence (1 or 0) of 8",
+          "code": "a=[2,8]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[8]\nif 1==1: res=int(res>0)\nprint(res)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 8. The result is 1."
+        },
+        {
+          "label": "Keys [2,8], presence (1 or 0) of 7",
+          "code": "a=[2,8]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[7]\nif 1==1: res=int(res>0)\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 7. The result is 0."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "bounded direct-address counts or explicit hash table",
-          "library": "bounded direct-address counts or explicit hash table",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "C17 direct-address table; use a hash table for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Keys [2,8], presence (1 or 0) of 8",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,8};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[8];\nif(1==1)res=(res>0)?1:0;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 8. The result is 1."
+            },
+            {
+              "label": "Keys [2,8], presence (1 or 0) of 7",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,8};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[7];\nif(1==1)res=(res>0)?1:0;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 7. The result is 0."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::unordered_map",
-          "library": "std::unordered_map",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "C++17 std::unordered_map for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Keys [2,8], presence (1 or 0) of 8",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,8};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[8];\nif(1==1)res=(res>0)?1:0;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 8. The result is 1."
+            },
+            {
+              "label": "Keys [2,8], presence (1 or 0) of 7",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,8};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[7];\nif(1==1)res=(res>0)?1:0;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 7. The result is 0."
+            }
+          ]
         },
         "python": {
-          "overview": "dict.get or collections.Counter",
-          "library": "dict.get or collections.Counter",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "Python collections.Counter",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Keys [2,8], presence (1 or 0) of 8",
+              "code": "a=[2,8]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[8]\nif 1==1: res=int(res>0)\nprint(res)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 8. The result is 1."
+            },
+            {
+              "label": "Keys [2,8], presence (1 or 0) of 7",
+              "code": "a=[2,8]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[7]\nif 1==1: res=int(res>0)\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 7. The result is 0."
+            }
+          ]
         },
         "java": {
-          "overview": "HashMap.getOrDefault",
-          "library": "HashMap.getOrDefault",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "Java17 HashMap for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Keys [2,8], presence (1 or 0) of 8",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,8};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[8];\nif(1==1)res=(res>0)?1:0;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 8. The result is 1."
+            },
+            {
+              "label": "Keys [2,8], presence (1 or 0) of 7",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,8};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[7];\nif(1==1)res=(res>0)?1:0;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [2,8], presence (1 or 0) of 7. The result is 0."
+            }
+          ]
         }
       }
     },
@@ -1114,29 +2005,110 @@
       "text": "Store occurrence counts keyed by value. Updating the count once per element supports frequency, duplicate and complement queries."
     },
     "worked_example": {
-      "title": "Absent key",
-      "problem": "Counts {a:2,b:1}; count of c under default-zero lookup?",
-      "explanation": "No c has been observed.",
+      "title": "Trace the implementation in your language",
+      "problem": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+      "explanation": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table. Direct addressing requires a bounded nonnegative key domain.",
+      "code": "a=[1,2,2]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[3]\nif 0==1: res=int(res>0)\nprint(res)\n",
+      "expected_stdout": "0\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Keys [1,2,2], frequency of 3",
+          "code": "a=[1,2,2]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[3]\nif 0==1: res=int(res>0)\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Keys [1,2,2], frequency of 3. The result is 0."
+        },
+        {
+          "label": "Keys [0,9], frequency of 5",
+          "code": "a=[0,9]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[5]\nif 0==1: res=int(res>0)\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Keys [0,9], frequency of 5. The result is 0."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "bounded direct-address counts or explicit hash table",
-          "library": "bounded direct-address counts or explicit hash table",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "C17 direct-address table; use a hash table for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Keys [1,2,2], frequency of 3",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,2,2};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<3;i++)counts[a[i]]++;\nint res=counts[3];\nif(0==1)res=(res>0)?1:0;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [1,2,2], frequency of 3. The result is 0."
+            },
+            {
+              "label": "Keys [0,9], frequency of 5",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,9};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[5];\nif(0==1)res=(res>0)?1:0;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [0,9], frequency of 5. The result is 0."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::unordered_map",
-          "library": "std::unordered_map",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "C++17 std::unordered_map for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Keys [1,2,2], frequency of 3",
+              "code": "#include <iostream>\nint main(){\nint a[]={1,2,2};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<3;i++)counts[a[i]]++;\nint res=counts[3];\nif(0==1)res=(res>0)?1:0;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [1,2,2], frequency of 3. The result is 0."
+            },
+            {
+              "label": "Keys [0,9], frequency of 5",
+              "code": "#include <iostream>\nint main(){\nint a[]={0,9};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[5];\nif(0==1)res=(res>0)?1:0;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [0,9], frequency of 5. The result is 0."
+            }
+          ]
         },
         "python": {
-          "overview": "dict.get or collections.Counter",
-          "library": "dict.get or collections.Counter",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "Python collections.Counter",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Keys [1,2,2], frequency of 3",
+              "code": "a=[1,2,2]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[3]\nif 0==1: res=int(res>0)\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [1,2,2], frequency of 3. The result is 0."
+            },
+            {
+              "label": "Keys [0,9], frequency of 5",
+              "code": "a=[0,9]\nfrom collections import Counter\ncounts=Counter(a)\nres=counts[5]\nif 0==1: res=int(res>0)\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [0,9], frequency of 5. The result is 0."
+            }
+          ]
         },
         "java": {
-          "overview": "HashMap.getOrDefault",
-          "library": "HashMap.getOrDefault",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Count occurrences of bounded integer keys 0–9, or test whether a requested key is present. The array implementation uses direct addressing rather than a general hash table.",
+          "library": "Java17 HashMap for arbitrary keys",
+          "complexity": "O(n+U) time, O(U) space for direct addressing (U=10); expected O(n) time and O(d) space for a hash map with d distinct keys.",
+          "pitfall": "Direct addressing requires a bounded nonnegative key domain.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Keys [1,2,2], frequency of 3",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={1,2,2};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<3;i++)counts[a[i]]++;\nint res=counts[3];\nif(0==1)res=(res>0)?1:0;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [1,2,2], frequency of 3. The result is 0."
+            },
+            {
+              "label": "Keys [0,9], frequency of 5",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={0,9};\nint counts[]={0,0,0,0,0,0,0,0,0,0};\nfor(int i=0;i<2;i++)counts[a[i]]++;\nint res=counts[5];\nif(0==1)res=(res>0)?1:0;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Keys [0,9], frequency of 5. The result is 0."
+            }
+          ]
         }
       }
     },
@@ -1213,29 +2185,110 @@
       "text": "Binary search requires a sorted sequence or monotone predicate. Keep a precisely defined search interval and exclude only candidates that cannot satisfy the target."
     },
     "worked_example": {
-      "title": "First true",
-      "problem": "Predicate [F,F,T,T], first true index?",
-      "explanation": "Zero-based index 2 is the first true.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+      "explanation": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists. Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+      "code": "a=[0,0,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+      "expected_stdout": "2\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Monotone predicate [0,0,1,1]",
+          "code": "a=[0,0,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,1,1]. The result is 2."
+        },
+        {
+          "label": "Monotone predicate [0,1,1]",
+          "code": "a=[0,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Trace the stated algorithm on Monotone predicate [0,1,1]. The result is 1."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array and safe midpoint",
-          "library": "array and safe midpoint",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "C17 half-open binary search",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,1,1]",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,0,1,1};\nint lo=0,hi=4;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,1,1]. The result is 2."
+            },
+            {
+              "label": "Monotone predicate [0,1,1]",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,1,1};\nint lo=0,hi=3;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,1,1]. The result is 1."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::lower_bound for sorted values",
-          "library": "std::lower_bound for sorted values",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "C++17 std::lower_bound is an alternative",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,1,1]",
+              "code": "#include <iostream>\nint main(){\nint a[]={0,0,1,1};\nint lo=0,hi=4;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,1,1]. The result is 2."
+            },
+            {
+              "label": "Monotone predicate [0,1,1]",
+              "code": "#include <iostream>\nint main(){\nint a[]={0,1,1};\nint lo=0,hi=3;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,1,1]. The result is 1."
+            }
+          ]
         },
         "python": {
-          "overview": "bisect_left for sorted values",
-          "library": "bisect_left for sorted values",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "Python bisect_left is an alternative",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,1,1]",
+              "code": "a=[0,0,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,1,1]. The result is 2."
+            },
+            {
+              "label": "Monotone predicate [0,1,1]",
+              "code": "a=[0,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,1,1]. The result is 1."
+            }
+          ]
         },
         "java": {
-          "overview": "Arrays.binarySearch for exact lookup; manual lower bound",
-          "library": "Arrays.binarySearch for exact lookup; manual lower bound",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "Java17 manual lower bound; Arrays.binarySearch does not promise the first duplicate",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,1,1]",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={0,0,1,1};\nint lo=0,hi=4;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,1,1]. The result is 2."
+            },
+            {
+              "label": "Monotone predicate [0,1,1]",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={0,1,1};\nint lo=0,hi=3;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,1,1]. The result is 1."
+            }
+          ]
         }
       }
     },
@@ -1312,29 +2365,110 @@
       "text": "Binary search requires a sorted sequence or monotone predicate. Keep a precisely defined search interval and exclude only candidates that cannot satisfy the target."
     },
     "worked_example": {
-      "title": "All false",
-      "problem": "Predicate [F,F,F], first true with sentinel n?",
-      "explanation": "Return n=3 under this contract.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+      "explanation": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists. Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+      "code": "a=[0,0,0]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+      "expected_stdout": "3\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Monotone predicate [0,0,0]",
+          "code": "a=[0,0,0]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0]. The result is 3."
+        },
+        {
+          "label": "Monotone predicate [0]",
+          "code": "a=[0]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Trace the stated algorithm on Monotone predicate [0]. The result is 1."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array and safe midpoint",
-          "library": "array and safe midpoint",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "C17 half-open binary search",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,0]",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,0,0};\nint lo=0,hi=3;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0]. The result is 3."
+            },
+            {
+              "label": "Monotone predicate [0]",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0};\nint lo=0,hi=1;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0]. The result is 1."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::lower_bound for sorted values",
-          "library": "std::lower_bound for sorted values",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "C++17 std::lower_bound is an alternative",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,0]",
+              "code": "#include <iostream>\nint main(){\nint a[]={0,0,0};\nint lo=0,hi=3;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0]. The result is 3."
+            },
+            {
+              "label": "Monotone predicate [0]",
+              "code": "#include <iostream>\nint main(){\nint a[]={0};\nint lo=0,hi=1;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0]. The result is 1."
+            }
+          ]
         },
         "python": {
-          "overview": "bisect_left for sorted values",
-          "library": "bisect_left for sorted values",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "Python bisect_left is an alternative",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,0]",
+              "code": "a=[0,0,0]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0]. The result is 3."
+            },
+            {
+              "label": "Monotone predicate [0]",
+              "code": "a=[0]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0]. The result is 1."
+            }
+          ]
         },
         "java": {
-          "overview": "Arrays.binarySearch for exact lookup; manual lower bound",
-          "library": "Arrays.binarySearch for exact lookup; manual lower bound",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "Java17 manual lower bound; Arrays.binarySearch does not promise the first duplicate",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,0]",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={0,0,0};\nint lo=0,hi=3;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0]. The result is 3."
+            },
+            {
+              "label": "Monotone predicate [0]",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={0};\nint lo=0,hi=1;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0]. The result is 1."
+            }
+          ]
         }
       }
     },
@@ -1411,29 +2545,110 @@
       "text": "Binary search requires a sorted sequence or monotone predicate. Keep a precisely defined search interval and exclude only candidates that cannot satisfy the target."
     },
     "worked_example": {
-      "title": "Midpoint",
-      "problem": "lo=4, hi=10, floor midpoint?",
-      "explanation": "4+3=7.",
+      "title": "Trace the implementation in your language",
+      "problem": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+      "explanation": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists. Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+      "code": "a=[0,0,0,1,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+      "expected_stdout": "3\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Monotone predicate [0,0,0,1,1,1]",
+          "code": "a=[0,0,0,1,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0,1,1,1]. The result is 3."
+        },
+        {
+          "label": "Monotone predicate [1,1,1,1]",
+          "code": "a=[1,1,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Trace the stated algorithm on Monotone predicate [1,1,1,1]. The result is 0."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array and safe midpoint",
-          "library": "array and safe midpoint",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "C17 half-open binary search",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,0,1,1,1]",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={0,0,0,1,1,1};\nint lo=0,hi=6;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0,1,1,1]. The result is 3."
+            },
+            {
+              "label": "Monotone predicate [1,1,1,1]",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={1,1,1,1};\nint lo=0,hi=4;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [1,1,1,1]. The result is 0."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::lower_bound for sorted values",
-          "library": "std::lower_bound for sorted values",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "C++17 std::lower_bound is an alternative",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,0,1,1,1]",
+              "code": "#include <iostream>\nint main(){\nint a[]={0,0,0,1,1,1};\nint lo=0,hi=6;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0,1,1,1]. The result is 3."
+            },
+            {
+              "label": "Monotone predicate [1,1,1,1]",
+              "code": "#include <iostream>\nint main(){\nint a[]={1,1,1,1};\nint lo=0,hi=4;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [1,1,1,1]. The result is 0."
+            }
+          ]
         },
         "python": {
-          "overview": "bisect_left for sorted values",
-          "library": "bisect_left for sorted values",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "Python bisect_left is an alternative",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,0,1,1,1]",
+              "code": "a=[0,0,0,1,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0,1,1,1]. The result is 3."
+            },
+            {
+              "label": "Monotone predicate [1,1,1,1]",
+              "code": "a=[1,1,1,1]\nlo,hi=0,len(a)\nwhile lo<hi:\n    mid=lo+(hi-lo)//2\n    if a[mid]: hi=mid\n    else: lo=mid+1\nres=lo\nprint(res)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [1,1,1,1]. The result is 0."
+            }
+          ]
         },
         "java": {
-          "overview": "Arrays.binarySearch for exact lookup; manual lower bound",
-          "library": "Arrays.binarySearch for exact lookup; manual lower bound",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Return the first true index in a monotone 0/1 sequence, or n if no true value exists.",
+          "library": "Java17 manual lower bound; Arrays.binarySearch does not promise the first duplicate",
+          "complexity": "O(log n) time, O(1) auxiliary space.",
+          "pitfall": "Maintain [lo,hi); use a safe midpoint and preserve the sentinel n.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Monotone predicate [0,0,0,1,1,1]",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={0,0,0,1,1,1};\nint lo=0,hi=6;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [0,0,0,1,1,1]. The result is 3."
+            },
+            {
+              "label": "Monotone predicate [1,1,1,1]",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={1,1,1,1};\nint lo=0,hi=4;\nwhile(lo<hi){int mid=lo+(hi-lo)/2;if(a[mid]!=0)hi=mid;else lo=mid+1;}\nint res=lo;\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Trace the stated algorithm on Monotone predicate [1,1,1,1]. The result is 0."
+            }
+          ]
         }
       }
     },
@@ -1510,29 +2725,110 @@
       "text": "For next strictly greater element, keep unresolved indices on a stack; when a larger value arrives, resolve smaller top values. Equal values do not resolve one another."
     },
     "worked_example": {
-      "title": "Strict comparison",
-      "problem": "Stack values [7,3], next value 5: which resolves?",
-      "explanation": "5>3 but 5<7.",
+      "title": "Trace the implementation in your language",
+      "problem": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+      "explanation": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values. Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+      "code": "a=[7,3,5]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+      "expected_stdout": "5\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [7,3,5], query index 1",
+          "code": "a=[7,3,5]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "Trace the stated algorithm on Array [7,3,5], query index 1. The result is 5."
+        },
+        {
+          "label": "Array [9,2,4,7], query index 1",
+          "code": "a=[9,2,4,7]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Trace the stated algorithm on Array [9,2,4,7], query index 1. The result is 4."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array stack of indices and top counter",
-          "library": "array stack of indices and top counter",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "C17 bounded array stack of indices",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [7,3,5], query index 1",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={7,3,5};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Trace the stated algorithm on Array [7,3,5], query index 1. The result is 5."
+            },
+            {
+              "label": "Array [9,2,4,7], query index 1",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={9,2,4,7};\nint st[]={0,0,0,0};\nint ng[]={-1,-1,-1,-1};\nint top=0;\nfor(int i=0;i<4;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Trace the stated algorithm on Array [9,2,4,7], query index 1. The result is 4."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::vector<int> or std::stack<int>",
-          "library": "std::vector<int> or std::stack<int>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "C++17 std::vector or std::stack",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [7,3,5], query index 1",
+              "code": "#include <iostream>\nint main(){\nint a[]={7,3,5};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Trace the stated algorithm on Array [7,3,5], query index 1. The result is 5."
+            },
+            {
+              "label": "Array [9,2,4,7], query index 1",
+              "code": "#include <iostream>\nint main(){\nint a[]={9,2,4,7};\nint st[]={0,0,0,0};\nint ng[]={-1,-1,-1,-1};\nint top=0;\nfor(int i=0;i<4;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Trace the stated algorithm on Array [9,2,4,7], query index 1. The result is 4."
+            }
+          ]
         },
         "python": {
-          "overview": "list append/pop",
-          "library": "list append/pop",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "Python list append/pop",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [7,3,5], query index 1",
+              "code": "a=[7,3,5]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Trace the stated algorithm on Array [7,3,5], query index 1. The result is 5."
+            },
+            {
+              "label": "Array [9,2,4,7], query index 1",
+              "code": "a=[9,2,4,7]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Trace the stated algorithm on Array [9,2,4,7], query index 1. The result is 4."
+            }
+          ]
         },
         "java": {
-          "overview": "ArrayDeque<Integer>",
-          "library": "ArrayDeque<Integer>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "Java17 ArrayDeque<Integer> or an array stack",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [7,3,5], query index 1",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={7,3,5};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "Trace the stated algorithm on Array [7,3,5], query index 1. The result is 5."
+            },
+            {
+              "label": "Array [9,2,4,7], query index 1",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={9,2,4,7};\nint st[]={0,0,0,0};\nint ng[]={-1,-1,-1,-1};\nint top=0;\nfor(int i=0;i<4;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Trace the stated algorithm on Array [9,2,4,7], query index 1. The result is 4."
+            }
+          ]
         }
       }
     },
@@ -1609,29 +2905,110 @@
       "text": "For next strictly greater element, keep unresolved indices on a stack; when a larger value arrives, resolve smaller top values. Equal values do not resolve one another."
     },
     "worked_example": {
-      "title": "Equal values",
-      "problem": "Stack top 4, arriving 4: pop for strict next greater?",
-      "explanation": "An equal value does not satisfy >.",
+      "title": "Trace the implementation in your language",
+      "problem": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+      "explanation": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values. Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+      "code": "a=[4,4,7]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[0]\nprint(res)\n",
+      "expected_stdout": "7\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [4,4,7], query index 0",
+          "code": "a=[4,4,7]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[0]\nprint(res)\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Trace the stated algorithm on Array [4,4,7], query index 0. The result is 7."
+        },
+        {
+          "label": "Array [4,4], query index 0",
+          "code": "a=[4,4]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[0]\nprint(res)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Trace the stated algorithm on Array [4,4], query index 0. The result is -1."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array stack of indices and top counter",
-          "library": "array stack of indices and top counter",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "C17 bounded array stack of indices",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,4,7], query index 0",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,4,7};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[0];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Trace the stated algorithm on Array [4,4,7], query index 0. The result is 7."
+            },
+            {
+              "label": "Array [4,4], query index 0",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={4,4};\nint st[]={0,0};\nint ng[]={-1,-1};\nint top=0;\nfor(int i=0;i<2;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[0];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [4,4], query index 0. The result is -1."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::vector<int> or std::stack<int>",
-          "library": "std::vector<int> or std::stack<int>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "C++17 std::vector or std::stack",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,4,7], query index 0",
+              "code": "#include <iostream>\nint main(){\nint a[]={4,4,7};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[0];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Trace the stated algorithm on Array [4,4,7], query index 0. The result is 7."
+            },
+            {
+              "label": "Array [4,4], query index 0",
+              "code": "#include <iostream>\nint main(){\nint a[]={4,4};\nint st[]={0,0};\nint ng[]={-1,-1};\nint top=0;\nfor(int i=0;i<2;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[0];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [4,4], query index 0. The result is -1."
+            }
+          ]
         },
         "python": {
-          "overview": "list append/pop",
-          "library": "list append/pop",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "Python list append/pop",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [4,4,7], query index 0",
+              "code": "a=[4,4,7]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[0]\nprint(res)\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Trace the stated algorithm on Array [4,4,7], query index 0. The result is 7."
+            },
+            {
+              "label": "Array [4,4], query index 0",
+              "code": "a=[4,4]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[0]\nprint(res)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [4,4], query index 0. The result is -1."
+            }
+          ]
         },
         "java": {
-          "overview": "ArrayDeque<Integer>",
-          "library": "ArrayDeque<Integer>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "Java17 ArrayDeque<Integer> or an array stack",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [4,4,7], query index 0",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={4,4,7};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[0];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Trace the stated algorithm on Array [4,4,7], query index 0. The result is 7."
+            },
+            {
+              "label": "Array [4,4], query index 0",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={4,4};\nint st[]={0,0};\nint ng[]={-1,-1};\nint top=0;\nfor(int i=0;i<2;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[0];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [4,4], query index 0. The result is -1."
+            }
+          ]
         }
       }
     },
@@ -1708,29 +3085,110 @@
       "text": "For next strictly greater element, keep unresolved indices on a stack; when a larger value arrives, resolve smaller top values. Equal values do not resolve one another."
     },
     "worked_example": {
-      "title": "Unresolved suffix",
-      "problem": "[9,6,2]: next greater to the right for 6?",
-      "explanation": "2 is smaller; 9 is on the left.",
+      "title": "Trace the implementation in your language",
+      "problem": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+      "explanation": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values. Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+      "code": "a=[9,6,2]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+      "expected_stdout": "-1\n",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Array [9,6,2], query index 1",
+          "code": "a=[9,6,2]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Trace the stated algorithm on Array [9,6,2], query index 1. The result is -1."
+        },
+        {
+          "label": "Array [2,8,4], query index 1",
+          "code": "a=[2,8,4]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+          "illustrative_output": "-1\n",
+          "reasoning": "Trace the stated algorithm on Array [2,8,4], query index 1. The result is -1."
+        }
+      ],
       "language_lenses": {
         "c": {
-          "overview": "array stack of indices and top counter",
-          "library": "array stack of indices and top counter",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "C17 bounded array stack of indices",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Array [9,6,2], query index 1",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={9,6,2};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [9,6,2], query index 1. The result is -1."
+            },
+            {
+              "label": "Array [2,8,4], query index 1",
+              "code": "#include <stdio.h>\nint main(void){\nint a[]={2,8,4};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nprintf(\"%d\\n\",res);return 0;\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [2,8,4], query index 1. The result is -1."
+            }
+          ]
         },
         "cpp": {
-          "overview": "std::vector<int> or std::stack<int>",
-          "library": "std::vector<int> or std::stack<int>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "C++17 std::vector or std::stack",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Array [9,6,2], query index 1",
+              "code": "#include <iostream>\nint main(){\nint a[]={9,6,2};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [9,6,2], query index 1. The result is -1."
+            },
+            {
+              "label": "Array [2,8,4], query index 1",
+              "code": "#include <iostream>\nint main(){\nint a[]={2,8,4};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nstd::cout<<res<<\"\\n\";\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [2,8,4], query index 1. The result is -1."
+            }
+          ]
         },
         "python": {
-          "overview": "list append/pop",
-          "library": "list append/pop",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "Python list append/pop",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Array [9,6,2], query index 1",
+              "code": "a=[9,6,2]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [9,6,2], query index 1. The result is -1."
+            },
+            {
+              "label": "Array [2,8,4], query index 1",
+              "code": "a=[2,8,4]\nst=[]\nng=[-1]*len(a)\nfor i,x in enumerate(a):\n    while st and x>a[st[-1]]: ng[st.pop()]=x\n    st.append(i)\nres=ng[1]\nprint(res)\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [2,8,4], query index 1. The result is -1."
+            }
+          ]
         },
         "java": {
-          "overview": "ArrayDeque<Integer>",
-          "library": "ArrayDeque<Integer>",
-          "implementation_status": "NOT_IMPLEMENTED"
+          "overview": "Compute the next strictly greater value to the right for a selected index; return −1 if absent. These examples contain only nonnegative values.",
+          "library": "Java17 ArrayDeque<Integer> or an array stack",
+          "complexity": "O(n) time, O(n) auxiliary space.",
+          "pitfall": "Use strict greater-than, not greater-than-or-equal. Preserve duplicate positions.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Array [9,6,2], query index 1",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={9,6,2};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [9,6,2], query index 1. The result is -1."
+            },
+            {
+              "label": "Array [2,8,4], query index 1",
+              "code": "public class Main {\npublic static void main(String[] args){\nint a[]={2,8,4};\nint st[]={0,0,0};\nint ng[]={-1,-1,-1};\nint top=0;\nfor(int i=0;i<3;i++){while(top>0&&a[i]>a[st[top-1]])ng[st[--top]]=a[i];st[top++]=i;}\nint res=ng[1];\nSystem.out.println(res);\n}\n}\n",
+              "illustrative_output": "-1\n",
+              "reasoning": "Trace the stated algorithm on Array [2,8,4], query index 1. The result is -1."
+            }
+          ]
         }
       }
     },
