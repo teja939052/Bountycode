@@ -2693,7 +2693,7 @@
     "teaching": "Captain Byte connects purpose, prior knowledge and intuition before instruction. Pre-authored explanations and deterministic interactions, with learner control, then application and independent assessment. Interaction is optional when it adds no learning value.",
     "performance": "No external LLM required for core teaching. Lightweight SVG and lazy-loaded interactive modules; measure real low-bandwidth Android performance before claiming acceptance.",
     "integration": "Every curriculum batch must be registered in the shared lesson service, exercise authenticated lesson and grading APIs in isolated PostgreSQL CI, verify preview-only content cannot produce evidence or XP, reconcile canonical skill mappings and verify laboratory bindings. Released independent assessments use the existing hash-bound question release resolver and canonical evidence writer. Report actual database/API coverage, unresolved connections and test results; do not promote drafts or write production data merely to meet a target.",
-    "batch_production": "Standard target: 100 distinct newly authored learning units per batch, starting with the next content-production batch. Count new identities only, not reused material, revisions, simulations, questions, translations or commits. Respect the locked subject allocations; continue into the next prerequisite-appropriate track when fewer than 100 units remain in a track. The final curriculum batch may be smaller. If execution or verification is blocked, report the actual count and keep the batch incomplete rather than padding, duplicating or calling drafts released.",
+    "batch_production": "Standard target: 150 distinct newly authored learning units per batch, starting with the next content-production batch. Count new identities only, not reused material, revisions, simulations, questions, translations or commits. Respect the locked subject allocations; continue into the next prerequisite-appropriate track when fewer than 150 units remain in a track. The final curriculum batch may be smaller. If execution or verification is blocked, report the actual count and keep the batch incomplete rather than padding, duplicating or calling drafts released. Historical batches retain their original 100-unit targets. Multilingual implementations count once per shared learning unit.",
     "student_experience_acceptance": "Each unit must teach a measurable outcome with prerequisite connections, purpose and intuition, an accurate explanation, a concrete worked example, meaningful learner application, progressive question-specific hints and specific feedback, and a distinct transfer or independent assessment plan. Use concise explanations, traces, code, diagrams, or deterministic simulations according to the concept; no forced gamification, animation, tutor calls or navigation clicks. For coding units include correct runnable examples in the relevant track language and verify them before release; use other languages only when pedagogically relevant. Accessibility, low-bandwidth mobile performance, independent evidence integrity, diagnosis, repair, unseen retest and release controls are not waived to reach the batch target.",
     "multilingual_dsa": "Teach one shared algorithmic objective, pseudocode and intuition, with explicitly authored implementations and library contracts for all four supported languages. Language lenses do not count as new lessons. Maintain canonical skill and formative question identity. Compiler parity and language-specific boundary tests required; production independent assessments remain separately released."
   },
@@ -2705,14 +2705,14 @@
     "change_control": "Target and subject allocations require explicit founder approval to change. Split, combine or sequence units within each allocation according to measurable learning outcomes; do not pad counts or duplicate lessons.",
     "counting": "Count each distinct authored learning unit once. Reused lessons, language lenses, company lenses, assessment items, repair variants and repeated attempts do not create additional units. Reconcile original 604 planning IDs and expanded units before counting against targets.",
     "completion": "Meaningful learning objective, appropriate authored teaching, application and evidence plan, accessible delivery, content review and released integration. Track authored, verified and released separately.",
-    "batch_target_new_units": 100
+    "batch_target_new_units": 150
   },
   "progress": {
     "as_of": "2026-12-06",
     "expanded_foundation_units_planned": 127,
     "expanded_foundation_drafts": 127,
     "legacy_cross_subject_drafts": 46,
-    "combined_intake_drafts": 849,
+    "combined_intake_drafts": 873,
     "pattern_subskills_planned": 260,
     "note": "Draft intake counts are not a verified or deduplicated global curriculum completion percentage. Existing lessons and legacy versus expanded planning overlap still require reconciliation.",
     "ct_units_planned": 90,
@@ -2733,8 +2733,8 @@
     "java_units_authored": 120,
     "java_v2_units_authored": 116,
     "dsa_prerequisite_units_planned": 90,
-    "dsa_prerequisite_units_authored": 66,
-    "dsa_prerequisite_four_language_lessons": 10
+    "dsa_prerequisite_units_authored": 90,
+    "dsa_prerequisite_four_language_lessons": 34
   },
   "computational_thinking": {
     "status": "DRAFT_AUTHORED",
@@ -6563,6 +6563,49 @@
       "compiler_examples": 200,
       "teaching_cases": 200,
       "verification": "Static identities and canonical mappings checked; exact execution, authenticated API and isolated PostgreSQL smoke verification pending; semantic deduplication and human review pending."
+    },
+    {
+      "batch_id": "language-batch-06",
+      "target_new_units": 150,
+      "baseline_intake": 849,
+      "new_units": 24,
+      "by_domain": {
+        "dsa": 24
+      },
+      "files": [
+        "kinetic_dsa_v3_numeric_prerequisites.json",
+        "kinetic_dsa_v3_reasoning_prerequisites.json"
+      ],
+      "lesson_ids": [
+        "kinetic.dsa.prereq.67.v2",
+        "kinetic.dsa.prereq.68.v2",
+        "kinetic.dsa.prereq.69.v2",
+        "kinetic.dsa.prereq.70.v2",
+        "kinetic.dsa.prereq.71.v2",
+        "kinetic.dsa.prereq.72.v2",
+        "kinetic.dsa.prereq.73.v2",
+        "kinetic.dsa.prereq.74.v2",
+        "kinetic.dsa.prereq.75.v2",
+        "kinetic.dsa.prereq.76.v2",
+        "kinetic.dsa.prereq.77.v2",
+        "kinetic.dsa.prereq.78.v2",
+        "kinetic.dsa.prereq.79.v2",
+        "kinetic.dsa.prereq.80.v2",
+        "kinetic.dsa.prereq.81.v2",
+        "kinetic.dsa.prereq.82.v2",
+        "kinetic.dsa.prereq.83.v2",
+        "kinetic.dsa.prereq.84.v2",
+        "kinetic.dsa.prereq.85.v2",
+        "kinetic.dsa.prereq.86.v2",
+        "kinetic.dsa.prereq.87.v2",
+        "kinetic.dsa.prereq.88.v2",
+        "kinetic.dsa.prereq.89.v2",
+        "kinetic.dsa.prereq.90.v2"
+      ],
+      "status": "PARTIAL_DRAFT_AUTHORED_PENDING_CI_AND_REVIEW",
+      "compiler_examples": 192,
+      "teaching_cases": 192,
+      "verification": "24 of 150 new units; 126 pattern units remain. Four-language structural and output-contract checks passed; execution and API CI pending."
     }
   ],
   "python_language": {
@@ -8260,9 +8303,9 @@
     ]
   },
   "dsa_prerequisites": {
-    "status": "PARTIAL_DRAFT_AUTHORED",
+    "status": "DRAFT_AUTHORED",
     "target_units": 90,
-    "scope": "Prerequisite skills in representation, operation costs, data structure contracts and correctness. Python reference examples; algorithm-pattern implementations and four-language coding banks are separate. Some objectives intentionally deepen shared foundations; semantic overlap with existing material requires editorial reconciliation before global completion claims.",
+    "scope": "90 authored DSA prerequisite outcomes; 34 contain all four language lenses, 56 remain Python-reference drafts and require enrichment before release.",
     "groups": [
       {
         "id": "operation_cost",
@@ -8757,122 +8800,170 @@
           {
             "planning_id": "expand.dsa.prereq.67",
             "title": "Derive a safe integer width for accumulated values",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.67.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.68",
             "title": "Distinguish exact integers from floating-point approximations",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.68.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.69",
             "title": "Use quotient and remainder to decompose indices",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.69.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.70",
             "title": "Derive divisibility conditions without enumeration",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.70.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.71",
             "title": "Reason about gcd and common divisors",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.71.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.72",
             "title": "Normalize negative modular residues across languages",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.72.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.73",
             "title": "Recognize when arithmetic multiplication can overflow before modulo",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.73.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.74",
             "title": "Calculate a finite search-space bound from independent choices",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.74.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.75",
             "title": "Distinguish combinations from ordered selections",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.75.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.76",
             "title": "Use logarithms to estimate binary search decision depth",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.76.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.77",
             "title": "Estimate recursion stack memory from call depth",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.77.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.78",
             "title": "Count output-sensitive work when many results are required",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.78.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.79",
             "title": "Compare streaming input and materialized input",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.79.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.80",
             "title": "Choose coordinate compression for sparse numeric labels",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.80.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.81",
             "title": "Map nonconsecutive vertex labels to compact IDs",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.81.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.82",
             "title": "Represent directed edge multiplicity and self-loops",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.82.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.83",
             "title": "Distinguish structural equality from serialization equality",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.83.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.84",
             "title": "Recognize shared substructures versus cycles in reference graphs",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.84.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.85",
             "title": "Choose deterministic traversal order for reproducible results",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.85.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.86",
             "title": "Test a disconnected component or unreachable destination",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.86.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.87",
             "title": "Create stress tests for worst-case input shapes",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.87.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.88",
             "title": "Measure actual operation counts rather than inferring complexity from one timing",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.88.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.89",
             "title": "Construct a small exhaustive solver from a problem statement",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.89.v2",
+            "teaching_mode": "worked_example"
           },
           {
             "planning_id": "expand.dsa.prereq.90",
             "title": "Explain a complete solution through contract invariant termination and cost",
-            "status": "PLANNED"
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.dsa.prereq.90.v2",
+            "teaching_mode": "worked_example"
           }
         ]
       }
@@ -8882,8 +8973,8 @@
     "file": "kinetic_dsa_50_family_coverage.json",
     "families": 50,
     "status": "PENDING_EDITORIAL_RECONCILIATION",
-    "four_language_enriched_dsa_lessons": 10,
-    "language_cases": 80,
+    "four_language_enriched_dsa_lessons": 34,
+    "language_cases": 272,
     "not_new_units": true
   }
 }
