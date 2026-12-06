@@ -1,0 +1,2130 @@
+[
+  {
+    "lesson_id": "kinetic.pseudo.expressions.01.v2",
+    "slug": "kinetic.pseudo.expressions.01.v2",
+    "planning_id": "plan.pseudocode.001",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Assignment",
+    "domain": "pseudocode",
+    "description": "An assignment evaluates the right side using the current state before updating the left side.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Assignment",
+      "Trace three assignments that reuse both old and updated state."
+    ],
+    "concept_explanation": {
+      "title": "Assignment",
+      "text": "An assignment evaluates the right side using the current state before updating the left side. A later statement reads the updated value. Trace values in order, not as simultaneous equations."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "a ← 4\nb ← a + 3\na ← b − 2\nPRINT a, b",
+      "explanation": "b becomes 7; a then becomes 5. Output is 5, 7."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.01.v2.practice",
+        "question": "x←2; y←x+4; x←y+1. PRINT x,y.",
+        "options": [
+          "2,6",
+          "7,6",
+          "6,7",
+          "7,2"
+        ],
+        "correct_index": 1,
+        "explanation": "y=6; then x=7.",
+        "hints": [
+          "Compute y before changing x.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.01.v2.check",
+        "question": "a←8; b←a; a←1. PRINT b.",
+        "options": [
+          "7",
+          "8",
+          "9",
+          "1"
+        ],
+        "correct_index": 1,
+        "explanation": "b receives 8 and is not updated later.",
+        "hints": [
+          "b stores a copied integer value.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace three assignments that reuse both old and updated state."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.expressions.02.v2",
+    "slug": "kinetic.pseudo.expressions.02.v2",
+    "planning_id": "plan.pseudocode.002",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.operator_precedence",
+    "srs_concept_tag": "pseudocode.operator_precedence",
+    "title": "Arithmetic precedence",
+    "domain": "pseudocode",
+    "description": "Grouping determines which operation is evaluated first.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Arithmetic precedence",
+      "Add parentheses to encode the average of four integer values before applying DIV."
+    ],
+    "concept_explanation": {
+      "title": "Arithmetic precedence",
+      "text": "Grouping determines which operation is evaluated first. In this dialect multiplication and DIV bind before addition and subtraction; parentheses override precedence. For equally ranked arithmetic operators use left association."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "PRINT 12 − 2 * 3 + 1",
+      "explanation": "Multiplication gives 6, then 12−6+1=7."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.02.v2.practice",
+        "question": "PRINT 5 + 4 * 2",
+        "options": [
+          "13",
+          "9",
+          "22",
+          "18"
+        ],
+        "correct_index": 0,
+        "explanation": "4×2=8; 5+8=13.",
+        "hints": [
+          "Evaluate multiplication first.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.02.v2.check",
+        "question": "PRINT (5+4)*2−3",
+        "options": [
+          "21",
+          "13",
+          "15",
+          "10"
+        ],
+        "correct_index": 2,
+        "explanation": "9×2−3=15.",
+        "hints": [
+          "Calculate the parenthesized sum first.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Add parentheses to encode the average of four integer values before applying DIV."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.expressions.03.v2",
+    "slug": "kinetic.pseudo.expressions.03.v2",
+    "planning_id": "plan.pseudocode.003",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.operator_precedence",
+    "srs_concept_tag": "pseudocode.operator_precedence",
+    "title": "Integer division",
+    "domain": "pseudocode",
+    "description": "For nonnegative integers a and positive b, DIV gives the integer quotient, discarding the remainder.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Integer division",
+      "Compare (a DIV b)*b with a for positive a and b."
+    ],
+    "concept_explanation": {
+      "title": "Integer division",
+      "text": "For nonnegative integers a and positive b, DIV gives the integer quotient, discarding the remainder. DIV does not produce a fraction. In this dialect * and DIV have equal precedence and associate left to right."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "PRINT 17 DIV 5\nPRINT (17 DIV 5)*5",
+      "explanation": "Quotient is 3; multiplying back gives 15, not 17."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.03.v2.practice",
+        "question": "PRINT 19 DIV 4",
+        "options": [
+          "4.75",
+          "3",
+          "4",
+          "5"
+        ],
+        "correct_index": 2,
+        "explanation": "Four complete groups fit in nineteen.",
+        "hints": [
+          "Count complete groups of four.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.03.v2.check",
+        "question": "PRINT 7 DIV 2 * 2",
+        "options": [
+          "1",
+          "7",
+          "6",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "7 DIV 2=3, then multiply by 2.",
+        "hints": [
+          "Evaluate equal precedence left to right.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare (a DIV b)*b with a for positive a and b."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.expressions.05.v2",
+    "slug": "kinetic.pseudo.expressions.05.v2",
+    "planning_id": "plan.pseudocode.005",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Boolean expressions",
+    "domain": "pseudocode",
+    "description": "Boolean expressions combine truth values.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boolean expressions",
+      "Construct a truth table for an eligibility predicate with one exception."
+    ],
+    "concept_explanation": {
+      "title": "Boolean expressions",
+      "text": "Boolean expressions combine truth values. Parentheses identify the intended grouping; AND requires both operands, OR requires at least one and NOT reverses truth. Do not substitute bitwise operators for logical ones."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "a←TRUE; b←FALSE\nPRINT (a AND b) OR (NOT b)",
+      "explanation": "The first group is false and NOT b is true, so output is true."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.05.v2.practice",
+        "question": "PRINT NOT (TRUE OR FALSE)",
+        "options": [
+          "Undefined",
+          "TRUE",
+          "FALSE",
+          "0 or 1"
+        ],
+        "correct_index": 2,
+        "explanation": "TRUE OR FALSE is true; negation is false.",
+        "hints": [
+          "Evaluate the expression inside parentheses.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.05.v2.check",
+        "question": "PRINT (FALSE OR TRUE) AND FALSE",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "Undefined",
+          "Both"
+        ],
+        "correct_index": 1,
+        "explanation": "True AND false is false.",
+        "hints": [
+          "Evaluate the OR group first.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Construct a truth table for an eligibility predicate with one exception."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.expressions.06.v2",
+    "slug": "kinetic.pseudo.expressions.06.v2",
+    "planning_id": "expand.pseudo.expressions.06",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Sequential assignment versus simultaneous update",
+    "domain": "pseudocode",
+    "description": "Sequential assignments immediately update the named state.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sequential assignment versus simultaneous update",
+      "Write a swap using a temporary variable and prove it preserves both original values."
+    ],
+    "concept_explanation": {
+      "title": "Sequential assignment versus simultaneous update",
+      "text": "Sequential assignments immediately update the named state. Simultaneous assignment, when explicitly supported, evaluates all right sides before writing any target. The same-looking swap can produce different states."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "a←2; b←9\nSequential: a←b; b←a\nSimultaneous alternative: (a,b)←(b,a)",
+      "explanation": "Sequential gives (9,9); simultaneous gives (9,2) starting from the original state."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.06.v2.practice",
+        "question": "Sequential a←3; b←7; a←b; b←a. Final pair?",
+        "options": [
+          "3,7",
+          "7,3",
+          "7,7",
+          "3,3"
+        ],
+        "correct_index": 2,
+        "explanation": "Both names now contain seven.",
+        "hints": [
+          "The second assignment sees the new a.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.06.v2.check",
+        "question": "Simultaneous (a,b)←(b,a) from (3,7). Final pair?",
+        "options": [
+          "7,3",
+          "3,7",
+          "3,3",
+          "7,7"
+        ],
+        "correct_index": 0,
+        "explanation": "The old values exchange positions.",
+        "hints": [
+          "Read both old values before writing.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Write a swap using a temporary variable and prove it preserves both original values."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.expressions.07.v2",
+    "slug": "kinetic.pseudo.expressions.07.v2",
+    "planning_id": "expand.pseudo.expressions.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Negative DIV and MOD conventions",
+    "domain": "pseudocode",
+    "description": "Signed integer division is not universal across languages or pseudocode dialects.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Negative DIV and MOD conventions",
+      "Compare both conventions for −9 divided by 4; state which convention the question uses."
+    ],
+    "concept_explanation": {
+      "title": "Negative DIV and MOD conventions",
+      "text": "Signed integer division is not universal across languages or pseudocode dialects. Truncation toward zero and floor division differ for negative nonintegral quotients. In this exercise define remainder as a−b*q, where q is the specified quotient."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "For a=−7,b=3: truncating DIV gives −2, floor DIV gives −3.",
+      "explanation": "The associated remainders are −1 and 2 respectively. Both satisfy a=b*q+r."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.07.v2.practice",
+        "question": "With truncation toward zero, −11 DIV 4 equals?",
+        "options": [
+          "-2",
+          "2",
+          "3",
+          "-3"
+        ],
+        "correct_index": 0,
+        "explanation": "−2.75 truncates to −2.",
+        "hints": [
+          "Discard the fractional part toward zero.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.07.v2.check",
+        "question": "With floor quotient, remainder for −11 divided by 4?",
+        "options": [
+          "1",
+          "3",
+          "-3",
+          "-1"
+        ],
+        "correct_index": 0,
+        "explanation": "−11−(−12)=1.",
+        "hints": [
+          "First floor −2.75 to −3, then subtract 4*q.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare both conventions for −9 divided by 4; state which convention the question uses."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.expressions.08.v2",
+    "slug": "kinetic.pseudo.expressions.08.v2",
+    "planning_id": "expand.pseudo.expressions.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.operator_precedence",
+    "srs_concept_tag": "pseudocode.operator_precedence",
+    "title": "Compound Boolean grouping",
+    "domain": "pseudocode",
+    "description": "Explicit parentheses remove uncertainty about mixed Boolean expressions.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compound Boolean grouping",
+      "Show a test input distinguishing two different groupings of an eligibility rule."
+    ],
+    "concept_explanation": {
+      "title": "Compound Boolean grouping",
+      "text": "Explicit parentheses remove uncertainty about mixed Boolean expressions. This dialect uses NOT before AND before OR. To trace reliably, evaluate the innermost groups and compare the resulting truth values."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "a=TRUE,b=FALSE,c=FALSE\nCompare a OR b AND c with (a OR b) AND c.",
+      "explanation": "Without grouping, AND is evaluated first, yielding true; with grouping, true AND false yields false."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.08.v2.practice",
+        "question": "TRUE OR FALSE AND FALSE evaluates to?",
+        "options": [
+          "Undefined",
+          "Both",
+          "FALSE",
+          "TRUE"
+        ],
+        "correct_index": 3,
+        "explanation": "FALSE AND FALSE is false; TRUE OR false is true.",
+        "hints": [
+          "AND binds before OR.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.08.v2.check",
+        "question": "(TRUE OR FALSE) AND FALSE evaluates to?",
+        "options": [
+          "Both",
+          "TRUE",
+          "FALSE",
+          "Undefined"
+        ],
+        "correct_index": 2,
+        "explanation": "True AND false is false.",
+        "hints": [
+          "Parentheses override precedence.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Show a test input distinguishing two different groupings of an eligibility rule."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.expressions.09.v2",
+    "slug": "kinetic.pseudo.expressions.09.v2",
+    "planning_id": "expand.pseudo.expressions.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Short-circuit and guarded expressions",
+    "domain": "pseudocode",
+    "description": "With left-to-right short-circuit AND, a false first operand prevents evaluation of the second.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Short-circuit and guarded expressions",
+      "Trace a guarded array read under short-circuit evaluation."
+    ],
+    "concept_explanation": {
+      "title": "Short-circuit and guarded expressions",
+      "text": "With left-to-right short-circuit AND, a false first operand prevents evaluation of the second. With OR, a true first operand skips the second. Guard operations with preconditions before evaluating them."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←0\nIF x≠0 AND 12 DIV x > 2 THEN PRINT 1 ELSE PRINT 0",
+      "explanation": "The first comparison is false, so division is not evaluated and output is 0."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.09.v2.practice",
+        "question": "With short-circuit OR, TRUE OR (1 DIV 0=1) gives?",
+        "options": [
+          "Undefined by the stated convention",
+          "TRUE",
+          "FALSE",
+          "Division failure"
+        ],
+        "correct_index": 1,
+        "explanation": "The division is skipped.",
+        "hints": [
+          "The left operand already determines OR.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.09.v2.check",
+        "question": "Which guard is safe with x=0 under left-to-right short-circuit AND?",
+        "options": [
+          "12 DIV x > 2 AND x≠0",
+          "x≠0 AND 12 DIV x > 2",
+          "x=0 AND 12 DIV x > 2",
+          "12 DIV x=0"
+        ],
+        "correct_index": 1,
+        "explanation": "The false guard skips division.",
+        "hints": [
+          "Test the nonzero precondition first.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a guarded array read under short-circuit evaluation."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.expressions.10.v2",
+    "slug": "kinetic.pseudo.expressions.10.v2",
+    "planning_id": "expand.pseudo.expressions.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Bitwise versus logical operations",
+    "domain": "pseudocode",
+    "description": "Logical operators work on Boolean values; bitwise operators combine corresponding bits of fixed-width integer representations.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Bitwise versus logical operations",
+      "Find a pair of nonzero operands whose bitwise AND is zero."
+    ],
+    "concept_explanation": {
+      "title": "Bitwise versus logical operations",
+      "text": "Logical operators work on Boolean values; bitwise operators combine corresponding bits of fixed-width integer representations. State the width and conversion rules rather than assuming a bitwise result equals a Boolean result."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Four-bit unsigned operands 6=0110 and 3=0011. Bitwise AND gives 0010.",
+      "explanation": "The numeric result is 2. Under a separate nonzero-to-true rule, logical AND of both operands is TRUE."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.expressions.10.v2.practice",
+        "question": "Four-bit bitwise OR of 4 and 1?",
+        "options": [
+          "0",
+          "1",
+          "4",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "0101 equals five.",
+        "hints": [
+          "Combine 0100 and 0001 bit by bit.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.expressions.10.v2.check",
+        "question": "Four-bit bitwise AND of 6 and 3?",
+        "options": [
+          "1",
+          "2",
+          "7",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "0110 AND 0011 = 0010.",
+        "hints": [
+          "Only positions with both bits one survive.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Find a pair of nonzero operands whose bitwise AND is zero."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.01.v2",
+    "slug": "kinetic.pseudo.decisions.01.v2",
+    "planning_id": "plan.pseudocode.006",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Conditionals",
+    "domain": "pseudocode",
+    "description": "A conditional executes the selected branch based on its current test.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Conditionals",
+      "Trace both outcomes of a conditional followed by a common update."
+    ],
+    "concept_explanation": {
+      "title": "Conditionals",
+      "text": "A conditional executes the selected branch based on its current test. Trace the chosen branch only, then resume the common statements after ENDIF. Do not add effects from a branch that was skipped."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←7\nIF x>5 THEN x←x−2 ELSE x←x+2\nPRINT x",
+      "explanation": "The true branch subtracts two, producing 5."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.01.v2.practice",
+        "question": "x←4; IF x>4 THEN x←9 ELSE x←1. PRINT x.",
+        "options": [
+          "9",
+          "1",
+          "5",
+          "4"
+        ],
+        "correct_index": 1,
+        "explanation": "The else branch writes one.",
+        "hints": [
+          "Strict greater excludes equality.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.01.v2.check",
+        "question": "x←8; IF x<3 THEN x←0. PRINT x.",
+        "options": [
+          "8",
+          "Undefined",
+          "0",
+          "3"
+        ],
+        "correct_index": 0,
+        "explanation": "The condition fails; x remains eight.",
+        "hints": [
+          "The omitted else leaves state alone.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace both outcomes of a conditional followed by a common update."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.02.v2",
+    "slug": "kinetic.pseudo.decisions.02.v2",
+    "planning_id": "plan.pseudocode.007",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Nested conditions",
+    "domain": "pseudocode",
+    "description": "A nested conditional evaluates its inner test only if the enclosing branch is selected.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Nested conditions",
+      "Construct a nested condition with a different error message for each failed prerequisite."
+    ],
+    "concept_explanation": {
+      "title": "Nested conditions",
+      "text": "A nested conditional evaluates its inner test only if the enclosing branch is selected. Indentation and explicit ENDIF delimiters determine which else belongs to which if."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←4; y←9\nIF x>5 THEN\n  IF y>5 THEN PRINT 1 ELSE PRINT 2 ENDIF\nELSE PRINT 3 ENDIF",
+      "explanation": "The outer test fails; y is not used in an inner decision and output is 3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.02.v2.practice",
+        "question": "Using the same code with x=6,y=2, output?",
+        "options": [
+          "3",
+          "Nothing",
+          "1",
+          "2"
+        ],
+        "correct_index": 3,
+        "explanation": "The inner test fails, giving two.",
+        "hints": [
+          "Enter the outer true branch, then test y.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.02.v2.check",
+        "question": "Same code with x=6,y=9, output?",
+        "options": [
+          "1,3",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "Only the inner true branch prints.",
+        "hints": [
+          "Both tests are true.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Construct a nested condition with a different error message for each failed prerequisite."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.03.v2",
+    "slug": "kinetic.pseudo.decisions.03.v2",
+    "planning_id": "expand.pseudo.decisions.03",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Independent conditions versus exclusive branches",
+    "domain": "pseudocode",
+    "description": "Independent IF statements each test the state that exists when reached.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Independent conditions versus exclusive branches",
+      "Compare traces where an independent condition reads a value changed by the first branch."
+    ],
+    "concept_explanation": {
+      "title": "Independent conditions versus exclusive branches",
+      "text": "Independent IF statements each test the state that exists when reached. An IF/ELSE IF chain selects at most one branch. A write by an earlier independent branch can change a later condition."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←4\nIF x>2 THEN x←x+3 ENDIF\nIF x>5 THEN x←x*2 ENDIF\nPRINT x",
+      "explanation": "First x becomes seven; the second test now succeeds, giving fourteen."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.03.v2.practice",
+        "question": "Same code with x=1, output?",
+        "options": [
+          "2",
+          "1",
+          "4",
+          "8"
+        ],
+        "correct_index": 1,
+        "explanation": "Both tests fail.",
+        "hints": [
+          "Trace both tests with current x.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.03.v2.check",
+        "question": "If the second IF were ELSE IF in the original x=4 case, output?",
+        "options": [
+          "4",
+          "7",
+          "14",
+          "8"
+        ],
+        "correct_index": 1,
+        "explanation": "Only the first addition occurs.",
+        "hints": [
+          "A selected first branch prevents the alternative branch.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare traces where an independent condition reads a value changed by the first branch."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.04.v2",
+    "slug": "kinetic.pseudo.decisions.04.v2",
+    "planning_id": "expand.pseudo.decisions.04",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Overlapping threshold priority",
+    "domain": "pseudocode",
+    "description": "In an ordered exclusive chain, the first true condition wins.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Overlapping threshold priority",
+      "Repair a three-tier discount chain with overlapping thresholds."
+    ],
+    "concept_explanation": {
+      "title": "Overlapping threshold priority",
+      "text": "In an ordered exclusive chain, the first true condition wins. Overlapping thresholds need correct priority. A broad condition placed first can hide a narrower condition entirely."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "IF score≥60 PRINT C ELSE IF score≥80 PRINT B ELSE PRINT D. score=90.",
+      "explanation": "The first condition wins and prints C, despite score also satisfying the B threshold."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.04.v2.practice",
+        "question": "What prints for score=75?",
+        "options": [
+          "B",
+          "C",
+          "D",
+          "C,B"
+        ],
+        "correct_index": 1,
+        "explanation": "75 meets the broad condition.",
+        "hints": [
+          "Evaluate the first threshold first.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.04.v2.check",
+        "question": "How should this chain be ordered if scores ≥80 should receive B?",
+        "options": [
+          "Test ≥80 first, then ≥60",
+          "Test <60 first and print B",
+          "Remove all conditions",
+          "Test ≥60 first"
+        ],
+        "correct_index": 0,
+        "explanation": "The narrower B category must precede C.",
+        "hints": [
+          "Put the more restrictive overlapping case first.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Repair a three-tier discount chain with overlapping thresholds."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.05.v2",
+    "slug": "kinetic.pseudo.decisions.05.v2",
+    "planning_id": "expand.pseudo.decisions.05",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.off_by_one_detection",
+    "srs_concept_tag": "pseudocode.off_by_one_detection",
+    "title": "Boundary equality cases",
+    "domain": "pseudocode",
+    "description": "At a threshold, strict and inclusive comparisons differ exactly when equality holds.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boundary equality cases",
+      "Trace inclusive lower and exclusive upper bounds at both endpoints."
+    ],
+    "concept_explanation": {
+      "title": "Boundary equality cases",
+      "text": "At a threshold, strict and inclusive comparisons differ exactly when equality holds. A placement trace may hinge on that one input. Check the exact operator rather than interpreting it loosely."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←10\nIF x>10 THEN PRINT A ELSE PRINT B",
+      "explanation": "The strict condition is false at ten, so B prints."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.05.v2.practice",
+        "question": "Replace > with ≥, same input. Output?",
+        "options": [
+          "B",
+          "A,B",
+          "Nothing",
+          "A"
+        ],
+        "correct_index": 3,
+        "explanation": "The true branch prints A.",
+        "hints": [
+          "Equality now satisfies the guard.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.05.v2.check",
+        "question": "Which value distinguishes x<5 from x≤5?",
+        "options": [
+          "6",
+          "0",
+          "4",
+          "5"
+        ],
+        "correct_index": 3,
+        "explanation": "Only x=5 differs.",
+        "hints": [
+          "Check equality to the boundary.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace inclusive lower and exclusive upper bounds at both endpoints."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.06.v2",
+    "slug": "kinetic.pseudo.decisions.06.v2",
+    "planning_id": "expand.pseudo.decisions.06",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Missing else and unchanged state",
+    "domain": "pseudocode",
+    "description": "An IF without ELSE does not automatically clear or reset variables.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Missing else and unchanged state",
+      "Compare an optional reset with an unconditional reset in a running-total trace."
+    ],
+    "concept_explanation": {
+      "title": "Missing else and unchanged state",
+      "text": "An IF without ELSE does not automatically clear or reset variables. On a false condition, the state is unchanged unless other instructions update it. Trace the value carried from earlier statements."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "count←3\nIF 2>4 THEN count←0 ENDIF\nPRINT count",
+      "explanation": "The test fails and count remains 3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.06.v2.practice",
+        "question": "x←5; IF x<0 THEN x←2 ENDIF. PRINT x.",
+        "options": [
+          "5",
+          "Undefined",
+          "0",
+          "2"
+        ],
+        "correct_index": 0,
+        "explanation": "The previous x remains five.",
+        "hints": [
+          "No assignment executes.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.06.v2.check",
+        "question": "x←5; IF x>0 THEN x←2 ENDIF; PRINT x.",
+        "options": [
+          "7",
+          "5",
+          "2",
+          "0"
+        ],
+        "correct_index": 2,
+        "explanation": "The assigned value is two.",
+        "hints": [
+          "The true branch overwrites x.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare an optional reset with an unconditional reset in a running-total trace."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.07.v2",
+    "slug": "kinetic.pseudo.decisions.07.v2",
+    "planning_id": "expand.pseudo.decisions.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Conditionally assigned variables",
+    "domain": "pseudocode",
+    "description": "A variable assigned only inside a conditional might remain unassigned when the condition is false.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Conditionally assigned variables",
+      "Design a conditional assignment with a documented fallback for nonqualifying inputs."
+    ],
+    "concept_explanation": {
+      "title": "Conditionally assigned variables",
+      "text": "A variable assigned only inside a conditional might remain unassigned when the condition is false. This dialect treats reading an unassigned name as an execution error. Do not invent zero initialization."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←2\nIF x>5 THEN y←9 ENDIF\nPRINT y",
+      "explanation": "The branch is skipped. y was never assigned, so reading it is an error."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.07.v2.practice",
+        "question": "What happens if x=8 instead?",
+        "options": [
+          "Error",
+          "Print 8",
+          "Print 9",
+          "Print 0"
+        ],
+        "correct_index": 2,
+        "explanation": "y is assigned nine.",
+        "hints": [
+          "The guard now succeeds.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.07.v2.check",
+        "question": "Which change guarantees y is assigned for every x?",
+        "options": [
+          "Remove PRINT",
+          "Initialize y before the IF to a defined fallback",
+          "Change variable name",
+          "Use a larger x in one example"
+        ],
+        "correct_index": 1,
+        "explanation": "A defined fallback establishes initial state.",
+        "hints": [
+          "Cover the skipped-branch case.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Design a conditional assignment with a documented fallback for nonqualifying inputs."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.08.v2",
+    "slug": "kinetic.pseudo.decisions.08.v2",
+    "planning_id": "expand.pseudo.decisions.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Boolean flags across decisions",
+    "domain": "pseudocode",
+    "description": "A Boolean flag carries the result of an earlier decision into later control flow.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boolean flags across decisions",
+      "Trace a flag indicating whether all marks meet a threshold."
+    ],
+    "concept_explanation": {
+      "title": "Boolean flags across decisions",
+      "text": "A Boolean flag carries the result of an earlier decision into later control flow. Track whether subsequent assignments overwrite it. A flag indicating whether any match was seen must not be reset by an unrelated later mismatch."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "found←FALSE\nFOR each x in [4,2,5]: IF x=4 THEN found←TRUE ENDIF\nPRINT found",
+      "explanation": "The first item sets the flag; later mismatches leave it true."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.08.v2.practice",
+        "question": "What prints for [2,5,6]?",
+        "options": [
+          "TRUE",
+          "FALSE",
+          "2",
+          "Undefined"
+        ],
+        "correct_index": 1,
+        "explanation": "The initial false state survives.",
+        "hints": [
+          "No item equals four.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.08.v2.check",
+        "question": "If ELSE found←FALSE is added inside the loop, original input prints?",
+        "options": [
+          "FALSE",
+          "4",
+          "Undefined",
+          "TRUE"
+        ],
+        "correct_index": 0,
+        "explanation": "A reset erases the earlier match.",
+        "hints": [
+          "The last item is not four.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a flag indicating whether all marks meet a threshold."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.09.v2",
+    "slug": "kinetic.pseudo.decisions.09.v2",
+    "planning_id": "expand.pseudo.decisions.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Switch-style fallthrough conventions",
+    "domain": "pseudocode",
+    "description": "Multiway selection semantics must be declared.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Switch-style fallthrough conventions",
+      "Compare the output of this switch under automatic single-case selection."
+    ],
+    "concept_explanation": {
+      "title": "Switch-style fallthrough conventions",
+      "text": "Multiway selection semantics must be declared. Here SWITCH enters the matching case and continues into subsequent case bodies unless BREAK exits. Other dialects automatically stop after one case; never assume fallthrough without a rule."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "SWITCH 2: CASE 1 PRINT A; BREAK; CASE 2 PRINT B; CASE 3 PRINT C; BREAK; END",
+      "explanation": "Case 2 prints B, falls through and prints C, then exits."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.09.v2.practice",
+        "question": "With SWITCH 1, output?",
+        "options": [
+          "A,B,C",
+          "B",
+          "C",
+          "A"
+        ],
+        "correct_index": 3,
+        "explanation": "Execution exits immediately after A.",
+        "hints": [
+          "The first case has BREAK.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.09.v2.check",
+        "question": "With SWITCH 2 and BREAK immediately after PRINT B, output?",
+        "options": [
+          "B",
+          "Nothing",
+          "B,C",
+          "C"
+        ],
+        "correct_index": 0,
+        "explanation": "Only B prints.",
+        "hints": [
+          "The inserted break prevents fallthrough.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare the output of this switch under automatic single-case selection."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.decisions.10.v2",
+    "slug": "kinetic.pseudo.decisions.10.v2",
+    "planning_id": "expand.pseudo.decisions.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.conditional_execution",
+    "srs_concept_tag": "pseudocode.conditional_execution",
+    "title": "Trace a three-condition decision table",
+    "domain": "pseudocode",
+    "description": "A decision table explicitly enumerates relevant input combinations.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Trace a three-condition decision table",
+      "Construct all eight input rows and compare with (A AND B) OR C."
+    ],
+    "concept_explanation": {
+      "title": "Trace a three-condition decision table",
+      "text": "A decision table explicitly enumerates relevant input combinations. Evaluate each compound condition for the given row. Keep condition values separate from the final action."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "Approve if A AND (B OR C). A=true, B=false, C=true.",
+      "explanation": "B OR C is true, so approval is true."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.decisions.10.v2.practice",
+        "question": "A=false,B=true,C=true: approve?",
+        "options": [
+          "Undefined",
+          "Either",
+          "TRUE",
+          "FALSE"
+        ],
+        "correct_index": 3,
+        "explanation": "False AND true is false.",
+        "hints": [
+          "A is required.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.decisions.10.v2.check",
+        "question": "A=true,B=false,C=false: approve?",
+        "options": [
+          "Either",
+          "TRUE",
+          "FALSE",
+          "Undefined"
+        ],
+        "correct_index": 2,
+        "explanation": "True AND false is false.",
+        "hints": [
+          "Neither alternative succeeds.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Construct all eight input rows and compare with (A AND B) OR C."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.01.v2",
+    "slug": "kinetic.pseudo.iteration.01.v2",
+    "planning_id": "plan.pseudocode.008",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "For loops",
+    "domain": "pseudocode",
+    "description": "A FOR loop in this exercise includes both integer endpoints and increments by one.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "For loops",
+      "Convert an inclusive loop into an equivalent half-open interval."
+    ],
+    "concept_explanation": {
+      "title": "For loops",
+      "text": "A FOR loop in this exercise includes both integer endpoints and increments by one. If the starting value exceeds the end, it executes zero times. Record each body visit before calculating output."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FOR i←2 TO 5: PRINT i",
+      "explanation": "Output is 2,3,4,5."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.01.v2.practice",
+        "question": "FOR i←0 TO 3: PRINT i",
+        "options": [
+          "0,1,2,3,4",
+          "0,1,2",
+          "1,2,3",
+          "0,1,2,3"
+        ],
+        "correct_index": 3,
+        "explanation": "Zero through three are all visited.",
+        "hints": [
+          "The end is inclusive.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.01.v2.check",
+        "question": "FOR i←4 TO 2, step +1: number of visits?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 0,
+        "explanation": "No body executes.",
+        "hints": [
+          "The initial bound fails.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Convert an inclusive loop into an equivalent half-open interval."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.02.v2",
+    "slug": "kinetic.pseudo.iteration.02.v2",
+    "planning_id": "plan.pseudocode.009",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.boundary_termination",
+    "srs_concept_tag": "pseudocode.boundary_termination",
+    "title": "While loops",
+    "domain": "pseudocode",
+    "description": "A WHILE loop tests the condition before each body.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "While loops",
+      "Trace a loop repeatedly reducing a positive number by three."
+    ],
+    "concept_explanation": {
+      "title": "While loops",
+      "text": "A WHILE loop tests the condition before each body. The updated state determines the next condition. Do not calculate all iterations using the original value."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←19\nWHILE x>4: x←x DIV 2; PRINT x ENDWHILE",
+      "explanation": "Print 9,4. After x becomes 4, the condition fails."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.02.v2.practice",
+        "question": "Same loop, initial x=9. Output?",
+        "options": [
+          "9,4",
+          "4",
+          "4,2",
+          "Nothing"
+        ],
+        "correct_index": 1,
+        "explanation": "One update reaches four.",
+        "hints": [
+          "Divide before printing.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.02.v2.check",
+        "question": "Initial x=4. Visits?",
+        "options": [
+          "1",
+          "2",
+          "Infinite",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "Four is not greater than four.",
+        "hints": [
+          "Check the initial condition first.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a loop repeatedly reducing a positive number by three."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.04.v2",
+    "slug": "kinetic.pseudo.iteration.04.v2",
+    "planning_id": "plan.pseudocode.011",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.nested_iteration",
+    "srs_concept_tag": "pseudocode.nested_iteration",
+    "title": "Nested loops",
+    "domain": "pseudocode",
+    "description": "Nested loops restart the inner iteration for each outer visit.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Nested loops",
+      "Trace a 2×3 loop after exchanging the outer and inner dimensions."
+    ],
+    "concept_explanation": {
+      "title": "Nested loops",
+      "text": "Nested loops restart the inner iteration for each outer visit. For independent inclusive bounds, multiply the number of outer and inner values. Output order follows the nesting."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FOR i←1 TO 2\n  FOR j←1 TO 3: PRINT i,j",
+      "explanation": "Six pairs print in row-first order, ending with (2,3)."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.04.v2.practice",
+        "question": "Fourth printed pair?",
+        "options": [
+          "2,1",
+          "2,2",
+          "3,1",
+          "1,4"
+        ],
+        "correct_index": 0,
+        "explanation": "The fourth pair begins row two.",
+        "hints": [
+          "After three inner visits, advance i and restart j.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.04.v2.check",
+        "question": "FOR i←1 TO 3 and j←2 TO 5: visits?",
+        "options": [
+          "15",
+          "9",
+          "7",
+          "12"
+        ],
+        "correct_index": 3,
+        "explanation": "3×4=12.",
+        "hints": [
+          "There are three outer and four inner values.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a 2×3 loop after exchanging the outer and inner dimensions."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.05.v2",
+    "slug": "kinetic.pseudo.iteration.05.v2",
+    "planning_id": "plan.pseudocode.012",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.counter_patterns",
+    "srs_concept_tag": "pseudocode.counter_patterns",
+    "title": "Counters",
+    "domain": "pseudocode",
+    "description": "A counter records occurrences of an event.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Counters",
+      "Trace separate counters for even and odd nonnegative integers."
+    ],
+    "concept_explanation": {
+      "title": "Counters",
+      "text": "A counter records occurrences of an event. Initialize once and increment only when the stated predicate succeeds. Counter values differ from the sum of matching elements."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "c←0\nFOR each x in [3,6,8,9]: IF x MOD 2=0 THEN c←c+1 ENDIF\nPRINT c",
+      "explanation": "6 and 8 match, so c=2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.05.v2.practice",
+        "question": "For [2,2,3,4], final c?",
+        "options": [
+          "4",
+          "8",
+          "2",
+          "3"
+        ],
+        "correct_index": 3,
+        "explanation": "There are three even items.",
+        "hints": [
+          "Count both repeated twos and four.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.05.v2.check",
+        "question": "If update becomes c←c+x, original data prints?",
+        "options": [
+          "26",
+          "2",
+          "6",
+          "14"
+        ],
+        "correct_index": 3,
+        "explanation": "6+8=14.",
+        "hints": [
+          "Now sum the even values.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace separate counters for even and odd nonnegative integers."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.06.v2",
+    "slug": "kinetic.pseudo.iteration.06.v2",
+    "planning_id": "plan.pseudocode.013",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.accumulator_patterns",
+    "srs_concept_tag": "pseudocode.accumulator_patterns",
+    "title": "Accumulators",
+    "domain": "pseudocode",
+    "description": "An accumulator preserves a summary of processed values.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Accumulators",
+      "Trace a product accumulator over empty input and explain its identity."
+    ],
+    "concept_explanation": {
+      "title": "Accumulators",
+      "text": "An accumulator preserves a summary of processed values. Initialize with the correct identity once, then apply each update. A sum uses zero; a product uses one. The output depends on operation and initial state."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "s←1\nFOR each x in [2,3,4]: s←s*x\nPRINT s",
+      "explanation": "Successive products are 2,6,24."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.06.v2.practice",
+        "question": "If s starts at zero, output?",
+        "options": [
+          "1",
+          "24",
+          "9",
+          "0"
+        ],
+        "correct_index": 3,
+        "explanation": "The wrong identity makes the product zero.",
+        "hints": [
+          "Zero times every later value stays zero.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.06.v2.check",
+        "question": "If s starts at zero and update is addition, output?",
+        "options": [
+          "9",
+          "24",
+          "0",
+          "6"
+        ],
+        "correct_index": 0,
+        "explanation": "2+3+4=9.",
+        "hints": [
+          "Add all three values.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a product accumulator over empty input and explain its identity."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.07.v2",
+    "slug": "kinetic.pseudo.iteration.07.v2",
+    "planning_id": "expand.pseudo.iteration.07",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.tracing",
+    "srs_concept_tag": "pseudocode.tracing",
+    "title": "Break versus continue trace",
+    "domain": "pseudocode",
+    "description": "BREAK exits the nearest enclosing loop.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Break versus continue trace",
+      "Trace a nested loop where an inner break does not exit the outer loop."
+    ],
+    "concept_explanation": {
+      "title": "Break versus continue trace",
+      "text": "BREAK exits the nearest enclosing loop. CONTINUE skips the remaining body and advances to the next FOR iteration. They are not interchangeable. Track where the print occurs relative to the control instruction."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "FOR i←1 TO 5\n IF i=2 THEN CONTINUE ENDIF\n IF i=4 THEN BREAK ENDIF\n PRINT i\nENDFOR",
+      "explanation": "Print 1,3. Two is skipped, four exits before print, and five is never visited."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.07.v2.practice",
+        "question": "Replace BREAK with CONTINUE, output?",
+        "options": [
+          "1,3",
+          "1,3,5",
+          "1,2,3,5",
+          "1,2,3,4,5"
+        ],
+        "correct_index": 1,
+        "explanation": "Five is still reached.",
+        "hints": [
+          "Skip both two and four but keep looping.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.07.v2.check",
+        "question": "Replace first CONTINUE with BREAK, original second BREAK. Output?",
+        "options": [
+          "1,3",
+          "2",
+          "Nothing",
+          "1"
+        ],
+        "correct_index": 3,
+        "explanation": "Only one prints before exit.",
+        "hints": [
+          "Exit at i=2.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Trace a nested loop where an inner break does not exit the outer loop."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.08.v2",
+    "slug": "kinetic.pseudo.iteration.08.v2",
+    "planning_id": "expand.pseudo.iteration.08",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.state_tracing",
+    "srs_concept_tag": "pseudocode.state_tracing",
+    "title": "Update before versus after output",
+    "domain": "pseudocode",
+    "description": "The order of update and output changes what is observed, even when the final stored value is identical.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Update before versus after output",
+      "Construct two loop variants with identical final state but different output order."
+    ],
+    "concept_explanation": {
+      "title": "Update before versus after output",
+      "text": "The order of update and output changes what is observed, even when the final stored value is identical. Record the state at the moment each print executes."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←0\nREPEAT 3 TIMES: PRINT x; x←x+2",
+      "explanation": "Output 0,2,4; final x=6."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.08.v2.practice",
+        "question": "If update precedes PRINT, output?",
+        "options": [
+          "2,4,6",
+          "0,2,6",
+          "6,6,6",
+          "0,2,4"
+        ],
+        "correct_index": 0,
+        "explanation": "The first update produces two.",
+        "hints": [
+          "Print the new value each visit.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.08.v2.check",
+        "question": "Final x after either ordering?",
+        "options": [
+          "8",
+          "0",
+          "4",
+          "6"
+        ],
+        "correct_index": 3,
+        "explanation": "Final state is six in both.",
+        "hints": [
+          "Three additions of two occur.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Construct two loop variants with identical final state but different output order."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.09.v2",
+    "slug": "kinetic.pseudo.iteration.09.v2",
+    "planning_id": "expand.pseudo.iteration.09",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.nested_iteration",
+    "srs_concept_tag": "pseudocode.nested_iteration",
+    "title": "Dependent triangular loop bounds",
+    "domain": "pseudocode",
+    "description": "Dependent inner bounds require adding their actual counts.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Dependent triangular loop bounds",
+      "Compare triangular loop counts for strict and inclusive dependent bounds."
+    ],
+    "concept_explanation": {
+      "title": "Dependent triangular loop bounds",
+      "text": "Dependent inner bounds require adding their actual counts. For i from 1 through n and j from 1 through i, the count is 1+2+...+n. Do not assume every inner loop has n visits."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "n←4; c←0\nFOR i←1 TO n: FOR j←1 TO i: c←c+1\nPRINT c",
+      "explanation": "The inner counts are 1,2,3,4, totaling ten."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.09.v2.practice",
+        "question": "For n=5, output?",
+        "options": [
+          "20",
+          "25",
+          "10",
+          "15"
+        ],
+        "correct_index": 3,
+        "explanation": "1+2+3+4+5=15.",
+        "hints": [
+          "Sum the inner counts from one to five.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.09.v2.check",
+        "question": "If j runs from i+1 to n inclusive, n=4, visits?",
+        "options": [
+          "16",
+          "4",
+          "6",
+          "10"
+        ],
+        "correct_index": 2,
+        "explanation": "Their sum is six.",
+        "hints": [
+          "The counts become 3,2,1,0.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Compare triangular loop counts for strict and inclusive dependent bounds."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.pseudo.iteration.10.v2",
+    "slug": "kinetic.pseudo.iteration.10.v2",
+    "planning_id": "expand.pseudo.iteration.10",
+    "version": "1.0.0",
+    "skill_id": "pseudocode.boundary_termination",
+    "srs_concept_tag": "pseudocode.boundary_termination",
+    "title": "Nonterminating loop diagnosis",
+    "domain": "pseudocode",
+    "description": "A loop can fail to terminate when its condition stays true and its update never reaches an exit.",
+    "difficulty": "beginner",
+    "est_minutes": 8,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Nonterminating loop diagnosis",
+      "Explain how a CONTINUE before the only update could create nontermination."
+    ],
+    "concept_explanation": {
+      "title": "Nonterminating loop diagnosis",
+      "text": "A loop can fail to terminate when its condition stays true and its update never reaches an exit. Under mathematical integer arithmetic, changing a positive state upward will not satisfy a stop requiring it to become nonpositive."
+    },
+    "worked_example": {
+      "title": "Dry-run the pseudocode",
+      "problem": "x←3\nWHILE x>0: x←x+1 ENDWHILE",
+      "explanation": "x grows forever; the loop never reaches x≤0."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.pseudo.iteration.10.v2.practice",
+        "question": "Which update guarantees exit from positive integer x?",
+        "options": [
+          "x←2*x",
+          "x←x+1",
+          "x←x",
+          "x←x−1"
+        ],
+        "correct_index": 3,
+        "explanation": "Subtracting one reaches zero.",
+        "hints": [
+          "Choose a decreasing nonnegative measure.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.pseudo.iteration.10.v2.check",
+        "question": "x←1; WHILE x<5: x←x*2. Final x?",
+        "options": [
+          "4",
+          "5",
+          "8",
+          "16"
+        ],
+        "correct_index": 2,
+        "explanation": "Eight is the first value not below five.",
+        "hints": [
+          "Trace 1→2→4→8.",
+          "Write the relevant state or expression after each executed operation; check the stated conventions before choosing."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Predict a changed execution",
+      "problem": "Explain how a CONTINUE before the only update could create nontermination."
+    },
+    "source_provenance": {
+      "source": "original authored placement-aligned pseudocode practice",
+      "note": "No claim of actual employer exam provenance."
+    },
+    "review_state": "unverified"
+  }
+]
