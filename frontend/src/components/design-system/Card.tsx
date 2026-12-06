@@ -31,7 +31,7 @@ const variantStyles: Record<string, string> = {
   outlined:
     "bg-surface border-2 border-primary/40 hover:border-primary transition-colors duration-200",
   glass: "bg-white/70 border border-white/40 backdrop-blur-md shadow-card",
-  dark: "bg-[#0d1117] border border-white/10 text-text-primary shadow-card",
+  dark: "bg-[#0d1117] border border-white/10 text-slate-100 shadow-card",
 };
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
