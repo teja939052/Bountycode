@@ -116,9 +116,12 @@ def test_multilingual_dsa_coverage_and_parity():
     from app.content.lesson_player_adapter import adapt_for_lesson_player
     from app.content.lesson_public import public_lesson_content
     from app.content.lesson_access import lesson_available
-    assert len(coverage["first_enriched_lesson_ids"]) == 10
-    assert len(LENS_EXAMPLES) >= 80
-    for slug in coverage["first_enriched_lesson_ids"]:
+    assert len(coverage["language_contract"]["first_enriched_lesson_ids"]) == 10
+    assert len(LENS_EXAMPLES) >= 272
+    all_lens_ids = {slug for slug, row in LESSONS.items() if row.get("worked_example", {}).get("language_lenses")}
+    assert set(coverage["language_contract"]["first_enriched_lesson_ids"]) <= all_lens_ids
+    assert len(all_lens_ids) >= PLAN["progress"]["dsa_prerequisite_four_language_lessons"]
+    for slug in sorted(all_lens_ids):
         row = LESSONS[slug]
         lenses = row["worked_example"]["language_lenses"]
         assert set(lenses) == {"c", "cpp", "python", "java"}
