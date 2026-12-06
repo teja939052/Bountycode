@@ -49,6 +49,7 @@ from app.content.curriculum.sorting_basics import SORTING_BASICS_LESSON
 from app.content.curriculum.linked_list import LINKED_LIST_LESSON
 from app.content.curriculum.computational_thinking import CT_LESSONS, get_lesson as get_ct_lesson
 from app.data.worlds_data import WORLD_REGISTRY
+from app.content.curriculum.kinetic_intake import load_kinetic_intake
 
 LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
     "variables_state": VERTICAL_SLICE,
@@ -130,6 +131,13 @@ LESSON_REGISTRY: Dict[str, Dict[str, Any]] = {
 # Register Computational Thinking lessons (50 lessons, Session 1 + Session 2 integrated)
 for _ct_lid, _ct_lesson in CT_LESSONS.items():
     LESSON_REGISTRY[_ct_lesson["slug"]] = _ct_lesson
+
+
+# Keep the draft intake separate from published content; lesson_access enforces release.
+for _draft_slug, _draft in load_kinetic_intake().items():
+    if _draft_slug in LESSON_REGISTRY:
+        raise ValueError(f"Duplicate draft lesson identity: {_draft_slug}")
+    LESSON_REGISTRY[_draft_slug] = _draft
 
 
 def _world1_for_slug(slug: str) -> Optional[Dict[str, Any]]:
