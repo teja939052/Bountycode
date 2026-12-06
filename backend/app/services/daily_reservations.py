@@ -18,8 +18,11 @@ PREFIX = "daily-reservation:"
 def today():
     return datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
-def key_for(day, action_id):
-    return PREFIX + day.isoformat() + ":" + sha256(action_id.encode()).hexdigest()
+def key_for(day, action_id, version):
+    # Distinct immutable reservation identities prevent stale-device writes after release changes.
+    import json
+    identity = json.dumps([action_id,version],separators=(",",":"))
+    return PREFIX + day.isoformat() + ":" + sha256(identity.encode()).hexdigest()
 
 def project_reservations(rows, records, history, day):
     """Only current-day, current-version, eligible reservations consume a budget.
@@ -90,17 +93,27 @@ async def start(session,uid,action_id,version,budget):
         steps(row)
         return view(row)
     if item["status"]!="planned": raise HTTPException(409,"Mission is not available")
-    key=key_for(day,action_id)
+    key=key_for(day,action_id,version)
     row=(await session.execute(select(LearningSession).where(LearningSession.user_id==uid,LearningSession.lesson_id==key).with_for_update())).scalar_one_or_none()
     if row and row.state!=STATE: raise HTTPException(409,"Conflicting mission identity")
-    if row and row.content_version==version: raise HTTPException(409,"Mission already closed")
+    if row: raise HTTPException(409,"Mission already closed")
     meta={"date":day.isoformat(),"action_id":action_id,"content_id":item["content_id"],"status":"in_progress","revision":0,"phase":"learn"}
-    if row is None:
-        row=LearningSession(user_id=uid,lesson_id=key,state=STATE,content_version=version,current_step_index=0,simulation_states=meta,step_results={},submissions=[],hints_used={},completed=False)
-        session.add(row)
-    else:
-        row.content_version=version;row.current_step_index=0;row.simulation_states=meta;row.completed=False;row.completed_at=None
-    steps(row)
+    # A prior-day navigation bookmark may be resumed only if this lesson is the current canonical recommendation.
+    prior=(await session.execute(select(LearningSession).where(
+        LearningSession.user_id==uid, LearningSession.state==STATE,
+        LearningSession.content_version==version, LearningSession.completed.is_(False),
+        LearningSession.simulation_states["action_id"].astext==action_id,
+        LearningSession.simulation_states["content_id"].astext==item["content_id"],
+        LearningSession.simulation_states["status"].astext=="in_progress",
+        LearningSession.simulation_states["date"].astext<day.isoformat()
+    ).order_by(LearningSession.created_at.desc(),LearningSession.id.desc()).limit(1))).scalar_one_or_none()
+    row=LearningSession(user_id=uid,lesson_id=key,state=STATE,content_version=version,current_step_index=0,simulation_states=meta,step_results={},submissions=[],hints_used={},completed=False)
+    count=len(steps(row))
+    if prior and 0<=prior.current_step_index<count:
+        row.current_step_index=prior.current_step_index
+        phase=(prior.simulation_states or {}).get("phase")
+        row.simulation_states={**meta,"phase":"assessment" if phase=="assessment" and row.current_step_index==count-1 else "learn"}
+    session.add(row)
     await session.flush()
     return view(row)
 
@@ -133,7 +146,7 @@ async def cancel(session,uid,mission_id):
 
 async def finish_matching(session,uid,slug,version):
     # Caller holds the user lock and has saved a server-graded formative pass.
-    rows=(await session.execute(select(LearningSession).where(LearningSession.user_id==uid,LearningSession.state==STATE,LearningSession.content_version==version,LearningSession.completed.is_(False)).with_for_update())).scalars().all()
+    rows=(await session.execute(select(LearningSession).where(LearningSession.user_id==uid,LearningSession.state==STATE,LearningSession.content_version==version,LearningSession.completed.is_(False),LearningSession.simulation_states["content_id"].astext==slug,LearningSession.simulation_states["status"].astext=="in_progress").with_for_update())).scalars().all()
     for row in rows:
         m=row.simulation_states or {}
         if m.get("content_id")==slug and m.get("status")=="in_progress":

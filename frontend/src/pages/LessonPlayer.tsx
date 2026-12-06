@@ -149,6 +149,7 @@ export default function LessonPlayer() {
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [lesson, setLesson] = useState<LessonContent | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError,setLoadError]=useState("");
   const [currentStep, setCurrentStep] = useState(0);
   const [phase, setPhase] = useState<"learn" | "assessment">("learn");
   const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
@@ -200,6 +201,7 @@ export default function LessonPlayer() {
     reservationRef.current=null;
     reservationEpoch.current++;
     setLoading(true);
+    setLoadError("");
     setLesson(null);
     lessonStartedAt.current = Date.now();
     setCurrentStep(0);
@@ -240,8 +242,8 @@ export default function LessonPlayer() {
         setResumedFromStep(restoredStep>0);
         progressLoaded.current = true;
       })
-      .catch(() => {
-        if (!cancelled) setLesson(null);
+      .catch((e) => {
+        if (!cancelled){setLesson(null);setLoadError(e instanceof Error?e.message:"Unable to load lesson");}
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -525,10 +527,10 @@ export default function LessonPlayer() {
       <div className="max-w-2xl mx-auto px-4 py-10 text-center">
         <h1 className="text-2xl font-bold mb-2">Lesson not found</h1>
         <p className="text-text-secondary mb-4">
-          The lesson "{lessonSlug}" could not be loaded.
+          {loadError||`The lesson "${lessonSlug}" could not be loaded.`}
         </p>
-        <Link to="/academy" className="text-brand-sky hover:underline">
-          Back to Learn
+        <Link to={missionId?"/prepare?area=today":"/academy"} className="text-brand-sky hover:underline">
+          {missionId?"Return to today’s plan":"Back to Learn"}
         </Link>
       </div>
     );
@@ -619,7 +621,7 @@ export default function LessonPlayer() {
         </div>
 
         {assessmentError && (
-          <div role="alert" className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
+          <div role="alert" className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900">
             {assessmentError}
           </div>
         )}
@@ -638,9 +640,9 @@ export default function LessonPlayer() {
                     const isChosen = chosen === optionIndex;
                     const style = result
                       ? isCorrect
-                        ? "border-green-500/50 bg-green-500/10 text-green-200"
+                        ? "border-green-500/50 bg-green-500/10 text-green-800"
                         : isChosen
-                          ? "border-red-500/50 bg-red-500/10 text-red-200"
+                          ? "border-red-500/50 bg-red-500/10 text-red-800"
                           : "border-slate-200 bg-slate-100 text-text-secondary"
                       : isChosen
                         ? "border-brand-sky/50 bg-brand-sky/10 text-brand-sky"
@@ -679,14 +681,14 @@ export default function LessonPlayer() {
                 setAssessmentResult(null);
                 setAssessmentError("");
               }}
-              className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-200"
+              className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-900"
             >
               Practise these questions again
             </button>
             <button
               type="button"
-              onClick={() => {setPhase("learn"); setCurrentStep(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
-              className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20"
+              onClick={async() => {if(!await savePosition(0,"learn"))return;setPhase("learn"); setCurrentStep(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
+              className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-500/20"
             >
               <Rocket size={14} className="mr-2" />
               Review this skill
@@ -695,9 +697,9 @@ export default function LessonPlayer() {
         )}
 
         <div className="mt-6 flex items-center justify-between gap-3">
-          <button type="button" onClick={goBack} className="rounded-xl border border-slate-200 px-4 py-3 text-sm hover:bg-slate-100">
+          {missionId&&assessmentResult?.formative_progress_saved?<Link to="/prepare?area=today" className="rounded-xl border border-slate-200 px-4 py-3 text-sm">Return to today’s plan</Link>:<button type="button" onClick={goBack} className="rounded-xl border border-slate-200 px-4 py-3 text-sm hover:bg-slate-100">
             <ArrowLeft size={14} className="mr-1 inline" /> Back to lesson
-          </button>
+          </button>}
           <button
             type="button"
             onClick={handleComplete}
@@ -850,7 +852,7 @@ export default function LessonPlayer() {
             ) : null}
             {lesson.common_misconceptions?.length ? (
               <div><h3 className="text-xs font-bold uppercase tracking-wider text-brand-sky">Common mistakes to avoid</h3><div className="mt-2 space-y-2">{lesson.common_misconceptions.map((item, index) => (
-                <div key={index} className="rounded-xl bg-amber-500/5 p-3"><p className="text-xs font-semibold text-amber-200">Misconception: {item.misconception}</p><p className="mt-1 text-xs leading-5 text-text-secondary">Correct idea: {item.correction}</p></div>
+                <div key={index} className="rounded-xl bg-amber-500/5 p-3"><p className="text-xs font-semibold text-amber-900">Misconception: {item.misconception}</p><p className="mt-1 text-xs leading-5 text-text-secondary">Correct idea: {item.correction}</p></div>
               ))}</div></div>
             ) : null}
             {lesson.company_applications?.length ? (
@@ -911,7 +913,7 @@ export default function LessonPlayer() {
 
           {step.log_output && (
             <div className="mb-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
-              <p className="mb-2 text-[10px] font-mono uppercase tracking-wider text-amber-200">Observed log</p>
+              <p className="mb-2 text-[10px] font-mono uppercase tracking-wider text-amber-900">Observed log</p>
               <pre className="overflow-x-auto whitespace-pre-wrap text-xs leading-5 text-amber-100">{step.log_output}</pre>
             </div>
           )}
@@ -952,7 +954,7 @@ export default function LessonPlayer() {
             </div>
           )}
           {stepError && (
-            <p role="alert" className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
+            <p role="alert" className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-800">
               {stepError}
             </p>
           )}

@@ -22,3 +22,10 @@ def test_stale_cancelled_and_previous_day_reservations():
     stale=row();stale.content_version="old"
     existing,active,cancelled=project_reservations([stale,row(date="2026-12-05"),row(status="cancelled")],[record],history(),DAY)
     assert not existing and not active and cancelled=={"lesson_a"}
+
+
+def test_reservation_identity_is_release_bound():
+    from app.services.daily_reservations import key_for
+    assert key_for(DAY,"lesson_a","v1") == key_for(DAY,"lesson_a","v1")
+    assert key_for(DAY,"lesson_a","v1") != key_for(DAY,"lesson_a","v2")
+    assert key_for(DAY,"lesson_a","v1") != key_for(date(2026,12,7),"lesson_a","v1")
