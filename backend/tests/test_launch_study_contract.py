@@ -76,7 +76,7 @@ async def test_evidence_uses_owned_canonical_records(monkeypatch):
     monkeypatch.setattr(evidence_aggregate, "independent_rows", independent)
     monkeypatch.setattr(ReviewCardRepository, "count_due", due)
     session = AsyncMock()
-    session.execute.return_value = SimpleNamespace(all=lambda: [(repair, "python.loops")])
+    session.execute.side_effect = [SimpleNamespace(scalar_one=lambda: 4), SimpleNamespace(all=lambda: [(repair, "python.loops")])]
     context = AsyncMock()
     context.__aenter__.return_value = session
     monkeypatch.setattr(study, "get_session_factory", lambda: lambda: context)
@@ -84,7 +84,7 @@ async def test_evidence_uses_owned_canonical_records(monkeypatch):
     assert result["skills"] == [{"id":"database-id","skill_id":"python.loops","name":"python.loops","domain":"python"}]
     assert result["independent_attempts"] == 2
     assert result["reviews_due"] == 3
-    assert result["completed_missions"] is None
+    assert result["completed_missions"] == 4
     assert result["repairs"][0]["mission_id"] == str(repair.id)
     independent.assert_awaited_once_with(session, uid)
     due.assert_awaited_once_with(uid)
