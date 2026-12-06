@@ -1,0 +1,41 @@
+"""Exact founder-approved source catalog and public/private projections."""
+from app.services.curated_revision import inventory,browse,question,answer,hybrid,blob_sha
+
+def test_exact_approved_banks_are_all_loaded():
+    rows,status=inventory()
+    assert status["approved_source_records"]==7210
+    assert status["loaded_banks"]==26,status
+    assert status["loaded_records"]==7210,status
+    assert len(rows)==7210
+    assert not status["blocked_banks"]
+
+def test_company_filters_and_hybrid_use_same_identities():
+    all_rows=browse(limit=1)
+    assert all_rows["total"]==7210
+    tcs=browse("tcs_nqt",tagged_only=True,limit=100)
+    assert tcs["total"]>0
+    assert all("tcs_nqt" in q["companies"] for q in tcs["items"])
+    dsa=browse(domain="dsa",language="java",limit=100)
+    assert dsa["total"]==500
+    assert all("java" in q["languages"] for q in dsa["items"])
+    assert hybrid()["patterns"]
+
+def test_all_items_have_public_prompt_and_no_private_fields():
+    rows,_=inventory()
+    for item_id in rows:
+        q=question(item_id)
+        assert q["question"] and q["graded"] is False
+        assert not {"correct_answer","correct_index","answer","reference_code","reference_implementations","hidden_tests","evaluation"} & q.keys()
+        a=answer(item_id)
+        assert a["graded"] is False
+        assert a["answer"] or a["explanation"] or a["reference_implementations"] or a["reference_code"] or a["answer_key"],item_id
+
+def test_real_dsa_four_language_references():
+    q=question("curated-06:DSA-001")
+    assert set(q["languages"])=={"c","cpp","python","java"}
+    a=answer(q["id"],"java")
+    assert set(a["reference_implementations"])=={"java"}
+    assert "maximum" in a["reference_implementations"]["java"]
+
+def test_known_git_blob_sha():
+    assert blob_sha(b"hello\n")=="ce013625030ba8dba906f756967f9e9ca394464a"
