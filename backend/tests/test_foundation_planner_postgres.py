@@ -38,7 +38,7 @@ async def test_real_source_planner_learning_loop(monkeypatch):
     schema = "foundation_" + uuid4().hex
     try:
         async with engine.connect() as conn:
-            async with conn.begin():
+            async with conn.begin() as outer:
                 await conn.execute(text("CREATE SCHEMA " + schema))
                 await conn.execute(text("SET LOCAL search_path TO " + schema + ",public"))
                 await conn.run_sync(Base.metadata.create_all)
@@ -53,6 +53,7 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                     packet=build_packet()
                     # Empty inventory first, using the real planner's DB query.
                     monkeypatch.setattr(lesson_release,"load_approvals",lambda:{})
+                    monkeypatch.setattr(daily_planner,"LESSON_SLUGS",SLUGS)
                     monkeypatch.setattr(lesson_service,"preview_enabled",lambda:False)
                     @asynccontextmanager
                     async def scope():
@@ -141,5 +142,6 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                         assert len(days)==7
                         planned=[m["id"] for day in days for m in day["missions"] if m["status"]=="planned"]
                         assert len(planned)==len(set(planned))
+                await outer.rollback()
     finally:
         await engine.dispose()
