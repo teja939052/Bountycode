@@ -1,8 +1,9 @@
-"""Compile and execute the authored C/C++ examples, never student-supplied code."""
+"""Execute the authored C/C++/Python examples, never student-supplied code."""
 import json
 import os
 import shutil
 import subprocess
+import sys
 
 import pytest
 
@@ -25,6 +26,16 @@ EXAMPLES = [
 def test_language_worked_example(slug, index, code, expected, tmp_path):
     row = LESSONS[slug]
     example = row["worked_example"]
+    if row["language"] == "python":
+        source = tmp_path / "lesson.py"
+        source.write_text(code, encoding="utf-8")
+        result = subprocess.run([sys.executable, "-I", str(source)], capture_output=True,
+                                text=True, timeout=5, cwd=tmp_path,
+                                env={**os.environ, "LC_ALL": "C"})
+        assert result.returncode == 0, result.stderr
+        assert result.stdout == expected
+        assert not result.stderr
+        return
     is_cpp = row["language"] == "cpp"
     compiler = shutil.which("g++" if is_cpp else "gcc")
     assert compiler, "The mandatory compiler verification requires GCC and G++"
