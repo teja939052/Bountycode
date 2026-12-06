@@ -745,15 +745,15 @@
       "title": "Trace and implement the algorithm",
       "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
       "code": "a=[1,-1,2,1]\nn=len(a)\nfrom collections import Counter\nf=Counter({0:1});s=ans=0\nfor x in a:s+=x;ans+=f[s-2];f[s]+=1\nprint(ans)\n",
-      "expected_stdout": "2\n",
+      "expected_stdout": "3\n",
       "explanation": "For target-sum subarrays, P[j]-P[i]=target iff P[i]=P[j]-target. Maintain frequencies of earlier prefixes, seed zero, query before incrementing. This handles signed values where a monotone window fails.",
       "compile_standard": "python3",
       "teaching_cases": [
         {
           "label": "Signed input",
           "code": "a=[1,-1,2,1]\nn=len(a)\nfrom collections import Counter\nf=Counter({0:1});s=ans=0\nfor x in a:s+=x;ans+=f[s-2];f[s]+=1\nprint(ans)\n",
-          "illustrative_output": "2\n",
-          "reasoning": "[2] and [1,-1,2] sum to 2."
+          "illustrative_output": "3\n",
+          "reasoning": "Three ranges sum to 2: indices [0,2], [1,3], and [2,2]. The negative value is handled by prefix-frequency lookup."
         },
         {
           "label": "Repeated zeros",
@@ -773,8 +773,8 @@
             {
               "label": "Signed input",
               "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,-1,2,1};int n=4;\nint f[33]={0};f[16]=1;int s=0;long long ans=0;for(int i=0;i<n;i++){s+=a[i];int k=s-2;if(k>=-16&&k<=16)ans+=f[k+16];f[s+16]++;}printf(\"%lld\\n\",(long long)(ans));\nreturn 0;}\n",
-              "illustrative_output": "2\n",
-              "reasoning": "[2] and [1,-1,2] sum to 2."
+              "illustrative_output": "3\n",
+              "reasoning": "Three ranges sum to 2: indices [0,2], [1,3], and [2,2]. The negative value is handled by prefix-frequency lookup."
             },
             {
               "label": "Repeated zeros",
@@ -794,8 +794,8 @@
             {
               "label": "Signed input",
               "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,-1,2,1};int n=(int)a.size();\nstd::unordered_map<long long,long long> f;f[0]=1;long long s=0,ans=0;for(int x:a){s+=x;ans+=f[s-2];++f[s];}std::cout<<(ans)<<\"\\n\";\n}\n",
-              "illustrative_output": "2\n",
-              "reasoning": "[2] and [1,-1,2] sum to 2."
+              "illustrative_output": "3\n",
+              "reasoning": "Three ranges sum to 2: indices [0,2], [1,3], and [2,2]. The negative value is handled by prefix-frequency lookup."
             },
             {
               "label": "Repeated zeros",
@@ -815,8 +815,8 @@
             {
               "label": "Signed input",
               "code": "a=[1,-1,2,1]\nn=len(a)\nfrom collections import Counter\nf=Counter({0:1});s=ans=0\nfor x in a:s+=x;ans+=f[s-2];f[s]+=1\nprint(ans)\n",
-              "illustrative_output": "2\n",
-              "reasoning": "[2] and [1,-1,2] sum to 2."
+              "illustrative_output": "3\n",
+              "reasoning": "Three ranges sum to 2: indices [0,2], [1,3], and [2,2]. The negative value is handled by prefix-frequency lookup."
             },
             {
               "label": "Repeated zeros",
@@ -836,8 +836,8 @@
             {
               "label": "Signed input",
               "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,-1,2,1};int n=a.length;\nMap<Long,Long> f=new HashMap<>();f.put(0L,1L);long s=0,ans=0;for(int x:a){s+=x;ans+=f.getOrDefault(s-2,0L);f.merge(s,1L,Long::sum);}System.out.println(ans);\n}}\n",
-              "illustrative_output": "2\n",
-              "reasoning": "[2] and [1,-1,2] sum to 2."
+              "illustrative_output": "3\n",
+              "reasoning": "Three ranges sum to 2: indices [0,2], [1,3], and [2,2]. The negative value is handled by prefix-frequency lookup."
             },
             {
               "label": "Repeated zeros",
@@ -854,7 +854,7 @@
         "id": "kinetic.dsa.pattern.prefix.05.v3.practice",
         "question": "Predict the exact output of \"Repeated zeros\".",
         "options": [
-          "2",
+          "3",
           "6",
           "No output",
           "An error occurs"
