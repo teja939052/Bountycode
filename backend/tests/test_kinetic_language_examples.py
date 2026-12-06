@@ -34,7 +34,7 @@ def run_language_example(language, standard, code, expected, tmp_path, stdin="")
     if language == "python":
         source = tmp_path / "lesson.py"
         source.write_text(code, encoding="utf-8")
-        result = subprocess.run([sys.executable, "-I", str(source)], capture_output=True,
+        result = subprocess.run([sys.executable, "-I", str(source)], input=stdin, capture_output=True,
                                 text=True, timeout=5, cwd=tmp_path,
                                 env={**os.environ, "LC_ALL": "C"})
         assert result.returncode == 0, result.stderr
@@ -50,7 +50,7 @@ def run_language_example(language, standard, code, expected, tmp_path, stdin="")
         built = subprocess.run([javac, "--release", "17", "-encoding", "UTF-8", "-d", str(tmp_path), str(source)],
                                capture_output=True, text=True, timeout=20, cwd=tmp_path)
         assert built.returncode == 0, built.stderr
-        result = subprocess.run([java, "-ea", "-cp", str(tmp_path), "Main"], capture_output=True,
+        result = subprocess.run([java, "-ea", "-cp", str(tmp_path), "Main"], input=stdin, capture_output=True,
                                 text=True, timeout=5, cwd=tmp_path,
                                 env={**os.environ, "LC_ALL": "C.UTF-8"})
         assert result.returncode == 0, result.stderr
@@ -284,3 +284,13 @@ public class Main{public static void main(String[] args){
     }
     code = programs[language].replace("CVALUES", c_values).replace("PYVALUES", py_values).replace("VALUES", values)
     run_language_example(language, standard, code, expected, tmp_path)
+
+
+@pytest.mark.parametrize("language,standard,code", [
+    ("python", "python3", "print(int(input()) + 1)\n"),
+    ("java", "java17", "import java.util.Scanner; public class Main { public static void main(String[] a) { System.out.println(new Scanner(System.in).nextInt()+1); } }"),
+    ("c", "c17", '#include <stdio.h>\nint main(void){int n;if(scanf("%d",&n)!=1)return 1;printf("%d\\n",n+1);return 0;}'),
+    ("cpp", "c++17", '#include <iostream>\nint main(){int n;if(!(std::cin>>n))return 1;std::cout<<n+1<<"\\n";}'),
+])
+def test_authored_runner_delivers_stdin_in_every_language(language, standard, code, tmp_path):
+    run_language_example(language, standard, code, "42\n", tmp_path, "41\n")

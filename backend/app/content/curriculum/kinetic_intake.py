@@ -75,8 +75,8 @@ DRAFT_FILES = (
 def load_kinetic_intake():
     rows = []
     for draft_file in DRAFT_FILES:
-        if not draft_file.exists():
-            continue
+        if not draft_file.is_file():
+            raise FileNotFoundError(f"Registered Kinetic intake is missing: {draft_file.name}")
         batch = json.loads(draft_file.read_text(encoding="utf-8"))
         if not isinstance(batch, list):
             raise ValueError(f"Kinetic intake must be a list: {draft_file.name}")
