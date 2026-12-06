@@ -24,7 +24,7 @@ from app.repositories.identity import UserProfileRepository
 from app.data.company_blueprints import company_blueprints
 
 from app.middleware.auth import get_current_user
-from app.services.daily_planner import get_daily_plan
+from app.services.daily_planner import get_daily_plan, get_weekly_plan
 
 router = APIRouter(prefix="/api/v1/study", tags=["study"])
 
@@ -214,10 +214,7 @@ async def get_study_week(user=Depends(get_current_user)):
     """Seven independent daily forecasts, not reserved or completed missions."""
     uid = str(user["id"])
     today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
-    days = []
-    for offset in range(7):
-        plan = await get_daily_plan(uid, target_date=today + timedelta(days=offset))
-        days.append(plan)
+    days = await get_weekly_plan(uid, today)
     return {"days": days, "status": "forecast", "timezone": "Asia/Kolkata"}
 
 
