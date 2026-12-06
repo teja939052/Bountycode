@@ -39,7 +39,8 @@ from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.services.skill_taxonomy import is_canonical, all_canonical_ids, graph_skill_id
 from app.services.question_store import find as released_questions
 from app.services.released_assessment import catalog as assessment_catalog
-from app.models.learning import Skill
+from app.models.learning import Skill, LearningSession
+from app.services.formative_progress import project_history, STATE as FORMATIVE_LESSON_STATE
 from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
 
@@ -125,6 +126,7 @@ class DailyTask:
     content_id: str = ""
     content_version: str = ""
     domain: str = ""
+    status: str = "planned"
 
 
 @dataclass
@@ -202,9 +204,8 @@ class DailyPlanner:
             if skill_weights and any(skill_weights.values()):
                 targets.append(Target(company, role, deadline, skill_weights))
 
-        # Skill mastery is not evidence that a particular mission was started or completed.
-        # Until the durable daily mission store is connected, do not invent mission history.
-        existing: List[ExistingMission] = []
+        history = project_history(snapshot.get("history", ()), snapshot["records"], day=target_date)
+        existing = history["existing"]
 
         # ── Budget ─────────────────────────────────────────────────────
         weekly = preferences.get("weekday_minutes")
@@ -221,7 +222,8 @@ class DailyPlanner:
             language = "python"
 
         # ── Catalog records: real versioned content ────────────────────
-        records = snapshot["records"]
+        forecast_excluded = snapshot.get("forecast_excluded", frozenset())
+        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded]
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -237,10 +239,20 @@ class DailyPlanner:
             records=records,
             mastery_levels=mastery_levels,
             score_action=score_action,
+            taught_skills=history["taught_skills"],
+            practiced_skills=history["practiced_skills"],
+            completed_content=history["completed_content"],
         )
 
         # ── Convert Schedule → DailyPlan (backward-compatible format) ──
-        tasks: List[DailyTask] = []
+        by_id = {r.action_id: r for r in snapshot["records"]}
+        tasks: List[DailyTask] = [DailyTask(
+            id=m.action_id, type=m.kind, title=((get_lesson_dict(m.content_id) or {}).get("title", m.content_id)
+                if m.kind == "lesson" else snapshot["question_titles"].get(m.content_id, "Guided practice")),
+            description=m.content_id, reason="Completed formative activity; estimated minutes only",
+            estimated_minutes=m.accounted_minutes, skill_id=m.skill_id, domain=m.domain,
+            content_id=m.content_id, content_version=by_id[m.action_id].version, status="completed")
+            for m in existing]
         for mission in schedule.missions:
             tasks.append(DailyTask(
                 id=mission.action_id,
@@ -277,7 +289,7 @@ class DailyPlanner:
             accounted_minutes=schedule.accounted_minutes,
             targets=display_targets,
             excluded=dict(schedule.excluded),
-            eligible_catalog_count=len(records),
+            eligible_catalog_count=len(snapshot["records"]),
         )
 
     async def load_snapshot(self, user_id: str) -> dict:
@@ -314,10 +326,15 @@ class DailyPlanner:
         # One release snapshot per request, not per forecast day. Only installed skills can collect evidence.
         async with get_session_factory()() as session:
             installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
+            records = [r for r in records if r.skill_id in installed]
+            history_rows = (await session.execute(select(LearningSession).where(
+                LearningSession.user_id == UUID(user_id), LearningSession.completed.is_(True),
+                LearningSession.state.in_([FORMATIVE_LESSON_STATE, "formative_practice"])
+            ))).scalars().all()
             questions = await released_questions(session=session)
             checks = await assessment_catalog(session, UUID(user_id))
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
-        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}}
+        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "history": history_rows}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
@@ -542,6 +559,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
         "accounted_minutes": plan.accounted_minutes,
+        "accounting_mode": "completed_formative_estimates",
         "scheduled_minutes": plan.total_estimated_minutes,
         "unallocated_minutes": max(0, plan.study_budget_minutes - plan.accounted_minutes - plan.total_estimated_minutes),
         "over_budget_minutes": max(0, plan.accounted_minutes - plan.study_budget_minutes),
@@ -557,7 +575,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
                 "skill_id": t.skill_id,
                 "to": t.to,
                 "estimated_minutes": t.estimated_minutes,
-                "status": "planned",
+                "status": t.status,
                 "reason": t.reason.split("; ") if t.reason else [],
             }
             for t in plan.tasks
@@ -571,6 +589,14 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
 
 async def get_weekly_plan(user_id: str, start: date) -> list[dict]:
     snapshot = await daily_planner.load_snapshot(user_id)
-    return [serialize_daily_plan(await daily_planner.generate_daily_plan(
-        user_id, target_date=start + timedelta(days=offset), snapshot=snapshot))
-        for offset in range(7)]
+    days = []
+    forecast_excluded = set()
+    for offset in range(7):
+        plan = await daily_planner.generate_daily_plan(user_id, target_date=start + timedelta(days=offset),
+            snapshot={**snapshot, "forecast_excluded": frozenset(forecast_excluded)})
+        view = serialize_daily_plan(plan)
+        view["forecast_only"] = offset > 0
+        days.append(view)
+        # Forecast reservations are NOT completions and cannot unlock prerequisites.
+        forecast_excluded.update(t.id for t in plan.tasks if t.status == "planned")
+    return days
