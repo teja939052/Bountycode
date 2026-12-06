@@ -1,0 +1,1434 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.01.v3",
+    "planning_id": "expand.pattern.two-pointers.01",
+    "title": "Opposite ends",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain.",
+    "concept_explanation": {
+      "title": "Opposite ends",
+      "text": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Opposite ends",
+      "Reverse an empty array, a singleton and [4,1,4,9]; trace the two boundaries after every swap."
+    ],
+    "worked_example": {
+      "title": "Reason about the pointer invariant",
+      "problem": "Trace the changed input before revealing the output.",
+      "code": "a=[1,2,3,4]\nl,r=0,len(a)-1\nwhile l<r:\n    a[l],a[r]=a[r],a[l];l+=1;r-=1\nprint(*a)\n",
+      "expected_stdout": "4 3 2 1\n",
+      "explanation": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Even length",
+          "code": "a=[1,2,3,4]\nl,r=0,len(a)-1\nwhile l<r:\n    a[l],a[r]=a[r],a[l];l+=1;r-=1\nprint(*a)\n",
+          "illustrative_output": "4 3 2 1\n",
+          "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 4 3 2 1."
+        },
+        {
+          "label": "Odd length",
+          "code": "a=[2,5,8]\nl,r=0,len(a)-1\nwhile l<r:\n    a[l],a[r]=a[r],a[l];l+=1;r-=1\nprint(*a)\n",
+          "illustrative_output": "8 5 2\n",
+          "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 8 5 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "int[] and explicit temporary swap",
+          "library": "int[] and explicit temporary swap",
+          "complexity": "Theta(n) visits, O(1) auxiliary storage.",
+          "pitfall": "Use signed indices or handle empty before n-1.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Even length",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,3,4},n=4;int l=0,r=n-1;while(l<r){int t=a[l];a[l]=a[r];a[r]=t;l++;r--;}for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%d\",a[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "4 3 2 1\n",
+              "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 4 3 2 1."
+            },
+            {
+              "label": "Odd length",
+              "code": "#include <stdio.h>\nint main(void){int a[]={2,5,8},n=3;int l=0,r=n-1;while(l<r){int t=a[l];a[l]=a[r];a[r]=t;l++;r--;}for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%d\",a[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "8 5 2\n",
+              "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 8 5 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "std::vector<int>, std::swap; std::reverse for production reversal",
+          "library": "std::vector<int>, std::swap; std::reverse for production reversal",
+          "complexity": "Theta(n) visits, O(1) auxiliary storage.",
+          "pitfall": "std::reverse mutates its range.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Even length",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,2,3,4};int n=static_cast<int>(a.size());int l=0,r=n-1;while(l<r){std::swap(a[l],a[r]);++l;--r;}for(int i=0;i<n;++i){if(i)std::cout<<' ';std::cout<<a[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "4 3 2 1\n",
+              "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 4 3 2 1."
+            },
+            {
+              "label": "Odd length",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={2,5,8};int n=static_cast<int>(a.size());int l=0,r=n-1;while(l<r){std::swap(a[l],a[r]);++l;--r;}for(int i=0;i<n;++i){if(i)std::cout<<' ';std::cout<<a[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "8 5 2\n",
+              "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 8 5 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list, tuple assignment; list.reverse for ordinary reversal",
+          "library": "list, tuple assignment; list.reverse for ordinary reversal",
+          "complexity": "Theta(n) visits, O(1) auxiliary storage.",
+          "pitfall": "a[::-1] creates a new list.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Even length",
+              "code": "a=[1,2,3,4]\nl,r=0,len(a)-1\nwhile l<r:\n    a[l],a[r]=a[r],a[l];l+=1;r-=1\nprint(*a)\n",
+              "illustrative_output": "4 3 2 1\n",
+              "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 4 3 2 1."
+            },
+            {
+              "label": "Odd length",
+              "code": "a=[2,5,8]\nl,r=0,len(a)-1\nwhile l<r:\n    a[l],a[r]=a[r],a[l];l+=1;r-=1\nprint(*a)\n",
+              "illustrative_output": "8 5 2\n",
+              "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 8 5 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], temporary swap; Collections.reverse only for a mutable List",
+          "library": "int[], temporary swap; Collections.reverse only for a mutable List",
+          "complexity": "Theta(n) visits, O(1) auxiliary storage.",
+          "pitfall": "Arrays.asList(int[]) is a one-element List<int[]>, not a List<Integer>.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Even length",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,2,3,4};int n=a.length;int l=0,r=n-1;while(l<r){int t=a[l];a[l]=a[r];a[r]=t;l++;r--;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();}}\n",
+              "illustrative_output": "4 3 2 1\n",
+              "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 4 3 2 1."
+            },
+            {
+              "label": "Odd length",
+              "code": "public class Main{public static void main(String[] args){int[] a={2,5,8};int n=a.length;int l=0,r=n-1;while(l<r){int t=a[l];a[l]=a[r];a[r]=t;l++;r--;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();}}\n",
+              "illustrative_output": "8 5 2\n",
+              "reasoning": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 8 5 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.01.v3.practice",
+        "question": "Predict the exact output of \"Odd length\".",
+        "options": [
+          "4 3 2 1",
+          "8 5 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "After swapping, both endpoint positions are final.",
+          "A single central value needs no swap."
+        ],
+        "explanation": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain. The resulting output is 8 5 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.01.v3.check",
+        "question": "Why stop when left >= right?",
+        "options": [
+          "The original array must be sorted",
+          "Every value has become equal",
+          "No unresolved pair of distinct endpoints remains",
+          "The pointers have left the array"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "After swapping, both endpoint positions are final.",
+          "A single central value needs no swap."
+        ],
+        "explanation": "Opposite-end pointers maintain a remaining interval. To reverse an array in place, swap its endpoints, then move both inward. Everything outside [left,right] is already in its final position. The loop stops when fewer than two positions remain."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Reverse an empty array, a singleton and [4,1,4,9]; trace the two boundaries after every swap."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.02.v3",
+    "planning_id": "expand.pattern.two-pointers.02",
+    "title": "Sorted pair sum",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid.",
+    "concept_explanation": {
+      "title": "Sorted pair sum",
+      "text": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Sorted pair sum",
+      "Return the original sorted-array indices rather than a boolean; handle duplicates and arrays shorter than two."
+    ],
+    "worked_example": {
+      "title": "Reason about the pointer invariant",
+      "problem": "Trace the changed input before revealing the output.",
+      "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:found=1;break\n    if s<9:l+=1\n    else:r-=1\nprint(found)\n",
+      "expected_stdout": "1\n",
+      "explanation": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Pair exists",
+          "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:found=1;break\n    if s<9:l+=1\n    else:r-=1\nprint(found)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 1."
+        },
+        {
+          "label": "No pair",
+          "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==6:found=1;break\n    if s<6:l+=1\n    else:r-=1\nprint(found)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array; long long sum",
+          "library": "Raw array; long long sum",
+          "complexity": "O(n) time after sorting is established; O(1) auxiliary scalar state.",
+          "pitfall": "Widen before adding.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Pair exists",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,4,7},n=4;int l=0,r=n-1,found=0;while(l<r){long long s=(long long)a[l]+a[r];if(s==9){found=1;break;}if(s<9)l++;else r--;}printf(\"%lld\\n\",(long long)(found));return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 1."
+            },
+            {
+              "label": "No pair",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,4,7},n=4;int l=0,r=n-1,found=0;while(l<r){long long s=(long long)a[l]+a[r];if(s==6){found=1;break;}if(s<6)l++;else r--;}printf(\"%lld\\n\",(long long)(found));return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector and long long; std::sort if input may be reordered",
+          "library": "vector and long long; std::sort if input may be reordered",
+          "complexity": "O(n) time after sorting is established; O(1) auxiliary scalar state.",
+          "pitfall": "Sorting adds cost and can lose original indices.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Pair exists",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,2,4,7};int n=static_cast<int>(a.size());int l=0,r=n-1,found=0;while(l<r){long long s=static_cast<long long>(a[l])+a[r];if(s==9){found=1;break;}if(s<9)++l;else --r;}std::cout<<(found)<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 1."
+            },
+            {
+              "label": "No pair",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,2,4,7};int n=static_cast<int>(a.size());int l=0,r=n-1,found=0;while(l<r){long long s=static_cast<long long>(a[l])+a[r];if(s==6){found=1;break;}if(s<6)++l;else --r;}std::cout<<(found)<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list; sorted returns a copy",
+          "library": "list; sorted returns a copy",
+          "complexity": "O(n) time after sorting is established; O(1) auxiliary scalar state.",
+          "pitfall": "The algorithm assumes ascending order.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Pair exists",
+              "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==9:found=1;break\n    if s<9:l+=1\n    else:r-=1\nprint(found)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 1."
+            },
+            {
+              "label": "No pair",
+              "code": "a=[1,2,4,7]\nl,r=0,len(a)-1\nfound=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s==6:found=1;break\n    if s<6:l+=1\n    else:r-=1\nprint(found)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[]; Arrays.sort mutates input",
+          "library": "int[]; Arrays.sort mutates input",
+          "complexity": "O(n) time after sorting is established; O(1) auxiliary scalar state.",
+          "pitfall": "Cast one operand to long before addition.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Pair exists",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,2,4,7};int n=a.length;int l=0,r=n-1,found=0;while(l<r){long s=(long)a[l]+a[r];if(s==9){found=1;break;}if(s<9)l++;else r--;}System.out.println(found);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 1."
+            },
+            {
+              "label": "No pair",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,2,4,7};int n=a.length;int l=0,r=n-1,found=0;while(l<r){long s=(long)a[l]+a[r];if(s==6){found=1;break;}if(s<6)l++;else r--;}System.out.println(found);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.02.v3.practice",
+        "question": "Predict the exact output of \"No pair\".",
+        "options": [
+          "1",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The right endpoint is the largest remaining value.",
+          "A smaller partner cannot improve an already too-small sum."
+        ],
+        "explanation": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid. The resulting output is 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.02.v3.check",
+        "question": "When a[left]+a[right] is less than target, what can be discarded?",
+        "options": [
+          "The current right endpoint",
+          "Every larger value",
+          "Both endpoints regardless of sum",
+          "The current left endpoint"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The right endpoint is the largest remaining value.",
+          "A smaller partner cannot improve an already too-small sum."
+        ],
+        "explanation": "For sorted ascending values, inspect a[left]+a[right]. If it is too small, even pairing a[left] with the largest remaining value fails, so discard left. If too large, discard right. Equality finds a distinct-index pair. Without sortedness the elimination is invalid."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return the original sorted-array indices rather than a boolean; handle duplicates and arrays shorter than two."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.03.v3",
+    "planning_id": "expand.pattern.two-pointers.03",
+    "title": "Elimination proof",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum.",
+    "concept_explanation": {
+      "title": "Elimination proof",
+      "text": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Elimination proof",
+      "Explain why a[left]+a[right]>target justifies decrementing right, including duplicate and negative values."
+    ],
+    "worked_example": {
+      "title": "Reason about the pointer invariant",
+      "problem": "Trace the changed input before revealing the output.",
+      "code": "a=[2,3,5,8]\nl,r=0,len(a)-1\ns=a[l]+a[r]\nif s<12:l+=1;print(a[l])\nelif s>12:r-=1;print(a[r])\nelse:print(s)\n",
+      "expected_stdout": "3\n",
+      "explanation": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Too small",
+          "code": "a=[2,3,5,8]\nl,r=0,len(a)-1\ns=a[l]+a[r]\nif s<12:l+=1;print(a[l])\nelif s>12:r-=1;print(a[r])\nelse:print(s)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 3."
+        },
+        {
+          "label": "Too large",
+          "code": "a=[2,3,5,8]\nl,r=0,len(a)-1\ns=a[l]+a[r]\nif s<7:l+=1;print(a[l])\nelif s>7:r-=1;print(a[r])\nelse:print(s)\n",
+          "illustrative_output": "5\n",
+          "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Array index bounds and widened addition",
+          "library": "Array index bounds and widened addition",
+          "complexity": "O(1) per elimination; O(n) eliminations at most.",
+          "pitfall": "Do not discard left when input is unsorted.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Too small",
+              "code": "#include <stdio.h>\nint main(void){int a[]={2,3,5,8},n=4;int l=0,r=n-1;long long s=(long long)a[l]+a[r];if(s<12){l++;printf(\"%lld\\n\",(long long)(a[l]));}else if(s>12){r--;printf(\"%lld\\n\",(long long)(a[r]));}else{printf(\"%lld\\n\",(long long)(s));}return 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 3."
+            },
+            {
+              "label": "Too large",
+              "code": "#include <stdio.h>\nint main(void){int a[]={2,3,5,8},n=4;int l=0,r=n-1;long long s=(long long)a[l]+a[r];if(s<7){l++;printf(\"%lld\\n\",(long long)(a[l]));}else if(s>7){r--;printf(\"%lld\\n\",(long long)(a[r]));}else{printf(\"%lld\\n\",(long long)(s));}return 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector indices and long long",
+          "library": "vector indices and long long",
+          "complexity": "O(1) per elimination; O(n) eliminations at most.",
+          "pitfall": "Do not confuse current endpoint with all equal values.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Too small",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={2,3,5,8};int n=static_cast<int>(a.size());int l=0,r=n-1;long long s=static_cast<long long>(a[l])+a[r];if(s<12){++l;std::cout<<(a[l])<<\"\\n\";}else if(s>12){--r;std::cout<<(a[r])<<\"\\n\";}else{std::cout<<(s)<<\"\\n\";}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 3."
+            },
+            {
+              "label": "Too large",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={2,3,5,8};int n=static_cast<int>(a.size());int l=0,r=n-1;long long s=static_cast<long long>(a[l])+a[r];if(s<7){++l;std::cout<<(a[l])<<\"\\n\";}else if(s>7){--r;std::cout<<(a[r])<<\"\\n\";}else{std::cout<<(s)<<\"\\n\";}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list indexing and arbitrary-precision int",
+          "library": "list indexing and arbitrary-precision int",
+          "complexity": "O(1) per elimination; O(n) eliminations at most.",
+          "pitfall": "Proof depends on order, not merely on two indices.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Too small",
+              "code": "a=[2,3,5,8]\nl,r=0,len(a)-1\ns=a[l]+a[r]\nif s<12:l+=1;print(a[l])\nelif s>12:r-=1;print(a[r])\nelse:print(s)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 3."
+            },
+            {
+              "label": "Too large",
+              "code": "a=[2,3,5,8]\nl,r=0,len(a)-1\ns=a[l]+a[r]\nif s<7:l+=1;print(a[l])\nelif s>7:r-=1;print(a[r])\nelse:print(s)\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] indices and long",
+          "library": "int[] indices and long",
+          "complexity": "O(1) per elimination; O(n) eliminations at most.",
+          "pitfall": "Preserve sortedness before applying the invariant.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Too small",
+              "code": "public class Main{public static void main(String[] args){int[] a={2,3,5,8};int n=a.length;int l=0,r=n-1;long s=(long)a[l]+a[r];if(s<12){l++;System.out.println(a[l]);}else if(s>12){r--;System.out.println(a[r]);}else{System.out.println(s);}}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 3."
+            },
+            {
+              "label": "Too large",
+              "code": "public class Main{public static void main(String[] args){int[] a={2,3,5,8};int n=a.length;int l=0,r=n-1;long s=(long)a[l]+a[r];if(s<7){l++;System.out.println(a[l]);}else if(s>7){r--;System.out.println(a[r]);}else{System.out.println(s);}}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.03.v3.practice",
+        "question": "Predict the exact output of \"Too large\".",
+        "options": [
+          "3",
+          "No output",
+          "An error occurs",
+          "5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Consider all possible partners of the discarded endpoint.",
+          "Use monotonicity of addition with sorted values."
+        ],
+        "explanation": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum. The resulting output is 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.03.v3.check",
+        "question": "What property proves that discarding a too-small left endpoint is safe?",
+        "options": [
+          "Every remaining partner is no larger than the right endpoint",
+          "There are exactly two pointers",
+          "The target is positive",
+          "All elements are distinct"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Consider all possible partners of the discarded endpoint.",
+          "Use monotonicity of addition with sorted values."
+        ],
+        "explanation": "The elimination proof is stronger than observing that pointer movement worked on one example. For ascending input and a too-small endpoint sum, every pair involving the left endpoint and any remaining partner is too small. The mirror argument applies to a too-large sum."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Explain why a[left]+a[right]>target justifies decrementing right, including duplicate and negative values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.04.v3",
+    "planning_id": "expand.pattern.two-pointers.04",
+    "title": "Duplicates",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2.",
+    "concept_explanation": {
+      "title": "Duplicates",
+      "text": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Duplicates",
+      "Count pairs for [1,1,2,2,3,3] and target 4; compare with an exhaustive oracle."
+    ],
+    "worked_example": {
+      "title": "Reason about the pointer invariant",
+      "problem": "Trace the changed input before revealing the output.",
+      "code": "a=[1,1,2,3,3]\nl,r=0,len(a)-1\ncount=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s<4:l+=1;continue\n    if s>4:r-=1;continue\n    if a[l]==a[r]:\n        m=r-l+1;count+=m*(m-1)//2;break\n    x,y=a[l],a[r];p=q=0\n    while l<=r and a[l]==x:p+=1;l+=1\n    while l<=r and a[r]==y:q+=1;r-=1\n    count+=p*q\nprint(count)\n",
+      "expected_stdout": "4\n",
+      "explanation": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Different endpoint runs",
+          "code": "a=[1,1,2,3,3]\nl,r=0,len(a)-1\ncount=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s<4:l+=1;continue\n    if s>4:r-=1;continue\n    if a[l]==a[r]:\n        m=r-l+1;count+=m*(m-1)//2;break\n    x,y=a[l],a[r];p=q=0\n    while l<=r and a[l]==x:p+=1;l+=1\n    while l<=r and a[r]==y:q+=1;r-=1\n    count+=p*q\nprint(count)\n",
+          "illustrative_output": "4\n",
+          "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 4."
+        },
+        {
+          "label": "All values equal",
+          "code": "a=[2,2,2,2]\nl,r=0,len(a)-1\ncount=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s<4:l+=1;continue\n    if s>4:r-=1;continue\n    if a[l]==a[r]:\n        m=r-l+1;count+=m*(m-1)//2;break\n    x,y=a[l],a[r];p=q=0\n    while l<=r and a[l]==x:p+=1;l+=1\n    while l<=r and a[r]==y:q+=1;r-=1\n    count+=p*q\nprint(count)\n",
+          "illustrative_output": "6\n",
+          "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 6."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array, long long pair count",
+          "library": "Raw array, long long pair count",
+          "complexity": "O(n) scans on sorted input; O(1) auxiliary scalar state.",
+          "pitfall": "Check bounds before reading either endpoint.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Different endpoint runs",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,1,2,3,3},n=5;int l=0,r=n-1;long long count=0;while(l<r){long long s=(long long)a[l]+a[r];if(s<4){l++;continue;}if(s>4){r--;continue;}if(a[l]==a[r]){long long m=r-l+1;count+=m*(m-1)/2;break;}int x=a[l],y=a[r],p=0,q=0;while(l<=r&&a[l]==x){p++;l++;}while(l<=r&&a[r]==y){q++;r--;}count+=(long long)p*q;}printf(\"%lld\\n\",(long long)(count));return 0;}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 4."
+            },
+            {
+              "label": "All values equal",
+              "code": "#include <stdio.h>\nint main(void){int a[]={2,2,2,2},n=4;int l=0,r=n-1;long long count=0;while(l<r){long long s=(long long)a[l]+a[r];if(s<4){l++;continue;}if(s>4){r--;continue;}if(a[l]==a[r]){long long m=r-l+1;count+=m*(m-1)/2;break;}int x=a[l],y=a[r],p=0,q=0;while(l<=r&&a[l]==x){p++;l++;}while(l<=r&&a[r]==y){q++;r--;}count+=(long long)p*q;}printf(\"%lld\\n\",(long long)(count));return 0;}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 6."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector, long long pair count",
+          "library": "vector, long long pair count",
+          "complexity": "O(n) scans on sorted input; O(1) auxiliary scalar state.",
+          "pitfall": "Do not count value pairs when index pairs are required.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Different endpoint runs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,1,2,3,3};int n=static_cast<int>(a.size());int l=0,r=n-1;long long count=0;while(l<r){long long s=(long long)a[l]+a[r];if(s<4){l++;continue;}if(s>4){r--;continue;}if(a[l]==a[r]){long long m=r-l+1;count+=m*(m-1)/2;break;}int x=a[l],y=a[r],p=0,q=0;while(l<=r&&a[l]==x){p++;l++;}while(l<=r&&a[r]==y){q++;r--;}count+=(long long)p*q;}std::cout<<(count)<<\"\\n\";}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 4."
+            },
+            {
+              "label": "All values equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={2,2,2,2};int n=static_cast<int>(a.size());int l=0,r=n-1;long long count=0;while(l<r){long long s=(long long)a[l]+a[r];if(s<4){l++;continue;}if(s>4){r--;continue;}if(a[l]==a[r]){long long m=r-l+1;count+=m*(m-1)/2;break;}int x=a[l],y=a[r],p=0,q=0;while(l<=r&&a[l]==x){p++;l++;}while(l<=r&&a[r]==y){q++;r--;}count+=(long long)p*q;}std::cout<<(count)<<\"\\n\";}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 6."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and integer counters",
+          "library": "list and integer counters",
+          "complexity": "O(n) scans on sorted input; O(1) auxiliary scalar state.",
+          "pitfall": "Use // for exact combinations.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Different endpoint runs",
+              "code": "a=[1,1,2,3,3]\nl,r=0,len(a)-1\ncount=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s<4:l+=1;continue\n    if s>4:r-=1;continue\n    if a[l]==a[r]:\n        m=r-l+1;count+=m*(m-1)//2;break\n    x,y=a[l],a[r];p=q=0\n    while l<=r and a[l]==x:p+=1;l+=1\n    while l<=r and a[r]==y:q+=1;r-=1\n    count+=p*q\nprint(count)\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 4."
+            },
+            {
+              "label": "All values equal",
+              "code": "a=[2,2,2,2]\nl,r=0,len(a)-1\ncount=0\nwhile l<r:\n    s=a[l]+a[r]\n    if s<4:l+=1;continue\n    if s>4:r-=1;continue\n    if a[l]==a[r]:\n        m=r-l+1;count+=m*(m-1)//2;break\n    x,y=a[l],a[r];p=q=0\n    while l<=r and a[l]==x:p+=1;l+=1\n    while l<=r and a[r]==y:q+=1;r-=1\n    count+=p*q\nprint(count)\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 6."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[], long pair count",
+          "library": "int[], long pair count",
+          "complexity": "O(n) scans on sorted input; O(1) auxiliary scalar state.",
+          "pitfall": "Pair count can exceed int even for modest input lengths.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Different endpoint runs",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,1,2,3,3};int n=a.length;int l=0,r=n-1;long count=0;while(l<r){long s=(long)a[l]+a[r];if(s<4){l++;continue;}if(s>4){r--;continue;}if(a[l]==a[r]){long m=r-l+1;count+=m*(m-1)/2;break;}int x=a[l],y=a[r],p=0,q=0;while(l<=r&&a[l]==x){p++;l++;}while(l<=r&&a[r]==y){q++;r--;}count+=(long)p*q;}System.out.println(count);}}\n",
+              "illustrative_output": "4\n",
+              "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 4."
+            },
+            {
+              "label": "All values equal",
+              "code": "public class Main{public static void main(String[] args){int[] a={2,2,2,2};int n=a.length;int l=0,r=n-1;long count=0;while(l<r){long s=(long)a[l]+a[r];if(s<4){l++;continue;}if(s>4){r--;continue;}if(a[l]==a[r]){long m=r-l+1;count+=m*(m-1)/2;break;}int x=a[l],y=a[r],p=0,q=0;while(l<=r&&a[l]==x){p++;l++;}while(l<=r&&a[r]==y){q++;r--;}count+=(long)p*q;}System.out.println(count);}}\n",
+              "illustrative_output": "6\n",
+              "reasoning": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 6."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.04.v3.practice",
+        "question": "Predict the exact output of \"All values equal\".",
+        "options": [
+          "6",
+          "4",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Each left occurrence can pair with each right occurrence.",
+          "When the endpoint values coincide, use combinations instead."
+        ],
+        "explanation": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2. The resulting output is 6."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.04.v3.check",
+        "question": "If matching endpoint runs contain three left values and two right values, how many distinct-index pairs do they contribute?",
+        "options": [
+          "5",
+          "6",
+          "3",
+          "2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each left occurrence can pair with each right occurrence.",
+          "When the endpoint values coincide, use combinations instead."
+        ],
+        "explanation": "Counting all sorted-array index pairs with a target sum differs from finding one pair. At unequal matching endpoint values, count the full run of equal left values and equal right values; multiply run lengths. If the endpoints have the same value, every pair in the remaining range matches, so add m(m-1)/2."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Count pairs for [1,1,2,2,3,3] and target 4; compare with an exhaustive oracle."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.05.v3",
+    "planning_id": "expand.pattern.two-pointers.05",
+    "title": "Same-direction read/write",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved.",
+    "concept_explanation": {
+      "title": "Same-direction read/write",
+      "text": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Same-direction read/write",
+      "Remove negative values in place while preserving order. Return the logical length and test all-rejected input."
+    ],
+    "worked_example": {
+      "title": "Reason about the pointer invariant",
+      "problem": "Trace the changed input before revealing the output.",
+      "code": "a=[0,4,0,2,7]\nw=0\nfor r in range(len(a)):\n    if a[r]!=0:a[w]=a[r];w+=1\nprint(*a[:w])\n",
+      "expected_stdout": "4 2 7\n",
+      "explanation": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed values",
+          "code": "a=[0,4,0,2,7]\nw=0\nfor r in range(len(a)):\n    if a[r]!=0:a[w]=a[r];w+=1\nprint(*a[:w])\n",
+          "illustrative_output": "4 2 7\n",
+          "reasoning": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved. The resulting output is 4 2 7."
+        },
+        {
+          "label": "All zero",
+          "code": "a=[0,0]\nw=0\nfor r in range(len(a)):\n    if a[r]!=0:a[w]=a[r];w+=1\nprint(*a[:w]) if w else print(\"empty\")\n",
+          "illustrative_output": "empty\n",
+          "reasoning": "All values are zero, so the retained logical prefix is empty."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Array and logical length",
+          "library": "Array and logical length",
+          "complexity": "Theta(n) visits and O(1) auxiliary compaction state; the Python demonstration slice allocates O(k) for display.",
+          "pitfall": "Do not read the stale suffix as retained values.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed values",
+              "code": "#include <stdio.h>\nint main(void){int a[]={0,4,0,2,7},n=5;int w=0;for(int r=0;r<n;r++)if(a[r]!=0)a[w++]=a[r];n=w;for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%d\",a[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "4 2 7\n",
+              "reasoning": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved. The resulting output is 4 2 7."
+            },
+            {
+              "label": "All zero",
+              "code": "#include <stdio.h>\nint main(void){int a[]={0,0},n=2;int w=0;for(int r=0;r<n;r++)if(a[r]!=0)a[w++]=a[r];n=w;if(n==0){puts(\"empty\");return 0;}for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%d\",a[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "empty\n",
+              "reasoning": "All values are zero, so the retained logical prefix is empty."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector; remove/erase idiom for ordinary container deletion",
+          "library": "vector; remove/erase idiom for ordinary container deletion",
+          "complexity": "Theta(n) visits and O(1) auxiliary compaction state; the Python demonstration slice allocates O(k) for display.",
+          "pitfall": "std::remove alone does not shrink vector size.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed values",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={0,4,0,2,7};int n=static_cast<int>(a.size());int w=0;for(int r=0;r<n;++r)if(a[r]!=0)a[w++]=a[r];n=w;for(int i=0;i<n;++i){if(i)std::cout<<' ';std::cout<<a[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "4 2 7\n",
+              "reasoning": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved. The resulting output is 4 2 7."
+            },
+            {
+              "label": "All zero",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={0,0};int n=static_cast<int>(a.size());int w=0;for(int r=0;r<n;++r)if(a[r]!=0)a[w++]=a[r];n=w;if(n==0){std::cout<<\"empty\\n\";return 0;}for(int i=0;i<n;++i){if(i)std::cout<<' ';std::cout<<a[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "empty\n",
+              "reasoning": "All values are zero, so the retained logical prefix is empty."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list indexing; slice here is display only",
+          "library": "list indexing; slice here is display only",
+          "complexity": "Theta(n) visits and O(1) auxiliary compaction state; the Python demonstration slice allocates O(k) for display.",
+          "pitfall": "Do not delete from the list while scanning its indices.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed values",
+              "code": "a=[0,4,0,2,7]\nw=0\nfor r in range(len(a)):\n    if a[r]!=0:a[w]=a[r];w+=1\nprint(*a[:w])\n",
+              "illustrative_output": "4 2 7\n",
+              "reasoning": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved. The resulting output is 4 2 7."
+            },
+            {
+              "label": "All zero",
+              "code": "a=[0,0]\nw=0\nfor r in range(len(a)):\n    if a[r]!=0:a[w]=a[r];w+=1\nprint(*a[:w]) if w else print(\"empty\")\n",
+              "illustrative_output": "empty\n",
+              "reasoning": "All values are zero, so the retained logical prefix is empty."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] with logical length; array length cannot shrink",
+          "library": "int[] with logical length; array length cannot shrink",
+          "complexity": "Theta(n) visits and O(1) auxiliary compaction state; the Python demonstration slice allocates O(k) for display.",
+          "pitfall": "Return the logical prefix length separately.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed values",
+              "code": "public class Main{public static void main(String[] args){int[] a={0,4,0,2,7};int n=a.length;int w=0;for(int r=0;r<n;r++)if(a[r]!=0)a[w++]=a[r];n=w;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();}}\n",
+              "illustrative_output": "4 2 7\n",
+              "reasoning": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved. The resulting output is 4 2 7."
+            },
+            {
+              "label": "All zero",
+              "code": "public class Main{public static void main(String[] args){int[] a={0,0};int n=a.length;int w=0;for(int r=0;r<n;r++)if(a[r]!=0)a[w++]=a[r];n=w;if(n==0){System.out.println(\"empty\");return;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();}}\n",
+              "illustrative_output": "empty\n",
+              "reasoning": "All values are zero, so the retained logical prefix is empty."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.05.v3.practice",
+        "question": "Predict the exact output of \"All zero\".",
+        "options": [
+          "4 2 7",
+          "empty",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "All slots before write contain retained values.",
+          "Only increment write when retaining an item."
+        ],
+        "explanation": "All values are zero, so the retained logical prefix is empty."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.05.v3.check",
+        "question": "What does write represent during stable compaction?",
+        "options": [
+          "The next unread input position",
+          "The number of removed values only",
+          "The length of the retained processed prefix",
+          "The original array capacity"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "All slots before write contain retained values.",
+          "Only increment write when retaining an item."
+        ],
+        "explanation": "Same-direction read/write pointers compact a sequence. Read examines each value once; write marks the first unused output slot. For stable removal of zeros, copy each nonzero value to write, then increment write. Since write never exceeds read, unread data is preserved."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Remove negative values in place while preserving order. Return the logical length and test all-rejected input."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.06.v3",
+    "planning_id": "expand.pattern.two-pointers.06",
+    "title": "Remove duplicates",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value.",
+    "concept_explanation": {
+      "title": "Remove duplicates",
+      "text": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Remove duplicates",
+      "Retain at most two copies of each sorted value using the output prefix as a comparison source."
+    ],
+    "worked_example": {
+      "title": "Reason about the pointer invariant",
+      "problem": "Trace the changed input before revealing the output.",
+      "code": "a=[1,1,2,2,4]\nw=0\nfor r in range(len(a)):\n    if w==0 or a[r]!=a[w-1]:a[w]=a[r];w+=1\nprint(*a[:w])\n",
+      "expected_stdout": "1 2 4\n",
+      "explanation": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Repeated runs",
+          "code": "a=[1,1,2,2,4]\nw=0\nfor r in range(len(a)):\n    if w==0 or a[r]!=a[w-1]:a[w]=a[r];w+=1\nprint(*a[:w])\n",
+          "illustrative_output": "1 2 4\n",
+          "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 1 2 4."
+        },
+        {
+          "label": "All equal",
+          "code": "a=[5,5,5]\nw=0\nfor r in range(len(a)):\n    if w==0 or a[r]!=a[w-1]:a[w]=a[r];w+=1\nprint(*a[:w])\n",
+          "illustrative_output": "5\n",
+          "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Array and explicit output size",
+          "library": "Array and explicit output size",
+          "complexity": "Theta(n) time and O(1) auxiliary compaction state on sorted input.",
+          "pitfall": "Short-circuit before a[w-1] when w=0.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Repeated runs",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,1,2,2,4},n=5;int w=0;for(int r=0;r<n;r++)if(w==0||a[r]!=a[w-1])a[w++]=a[r];n=w;for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%d\",a[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "1 2 4\n",
+              "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 1 2 4."
+            },
+            {
+              "label": "All equal",
+              "code": "#include <stdio.h>\nint main(void){int a[]={5,5,5},n=3;int w=0;for(int r=0;r<n;r++)if(w==0||a[r]!=a[w-1])a[w++]=a[r];n=w;for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%d\",a[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector; std::unique for consecutive duplicates",
+          "library": "vector; std::unique for consecutive duplicates",
+          "complexity": "Theta(n) time and O(1) auxiliary compaction state on sorted input.",
+          "pitfall": "std::unique removes consecutive duplicates only.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Repeated runs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,1,2,2,4};int n=static_cast<int>(a.size());int w=0;for(int r=0;r<n;++r)if(w==0||a[r]!=a[w-1])a[w++]=a[r];n=w;for(int i=0;i<n;++i){if(i)std::cout<<' ';std::cout<<a[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "1 2 4\n",
+              "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 1 2 4."
+            },
+            {
+              "label": "All equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={5,5,5};int n=static_cast<int>(a.size());int w=0;for(int r=0;r<n;++r)if(w==0||a[r]!=a[w-1])a[w++]=a[r];n=w;for(int i=0;i<n;++i){if(i)std::cout<<' ';std::cout<<a[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list; itertools.groupby for runs",
+          "library": "list; itertools.groupby for runs",
+          "complexity": "Theta(n) time and O(1) auxiliary compaction state on sorted input.",
+          "pitfall": "set(a) does not preserve the in-place sorted-prefix contract.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Repeated runs",
+              "code": "a=[1,1,2,2,4]\nw=0\nfor r in range(len(a)):\n    if w==0 or a[r]!=a[w-1]:a[w]=a[r];w+=1\nprint(*a[:w])\n",
+              "illustrative_output": "1 2 4\n",
+              "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 1 2 4."
+            },
+            {
+              "label": "All equal",
+              "code": "a=[5,5,5]\nw=0\nfor r in range(len(a)):\n    if w==0 or a[r]!=a[w-1]:a[w]=a[r];w+=1\nprint(*a[:w])\n",
+              "illustrative_output": "5\n",
+              "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] with logical length",
+          "library": "int[] with logical length",
+          "complexity": "Theta(n) time and O(1) auxiliary compaction state on sorted input.",
+          "pitfall": "Do not access index -1.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Repeated runs",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,1,2,2,4};int n=a.length;int w=0;for(int r=0;r<n;r++)if(w==0||a[r]!=a[w-1])a[w++]=a[r];n=w;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();}}\n",
+              "illustrative_output": "1 2 4\n",
+              "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 1 2 4."
+            },
+            {
+              "label": "All equal",
+              "code": "public class Main{public static void main(String[] args){int[] a={5,5,5};int n=a.length;int w=0;for(int r=0;r<n;r++)if(w==0||a[r]!=a[w-1])a[w++]=a[r];n=w;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();}}\n",
+              "illustrative_output": "5\n",
+              "reasoning": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.06.v3.practice",
+        "question": "Predict the exact output of \"All equal\".",
+        "options": [
+          "1 2 4",
+          "No output",
+          "5",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "An earlier equal value may be separated by a different value in unsorted data.",
+          "Compare against the last retained value."
+        ],
+        "explanation": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value. The resulting output is 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.06.v3.check",
+        "question": "Why can adjacent-run deduplication remove every duplicate only under a sorting/grouping precondition?",
+        "options": [
+          "The array must contain only positive values",
+          "The output needs no logical length",
+          "Every input must have an even length",
+          "All equal values must occur in one contiguous run"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "An earlier equal value may be separated by a different value in unsorted data.",
+          "Compare against the last retained value."
+        ],
+        "explanation": "For a sorted array, equal values form contiguous runs. Retain the first value of each run using a write pointer; compare each next value with the last retained value. The resulting prefix contains exactly one copy of each distinct value."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Retain at most two copies of each sorted value using the output prefix as a comparison source."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.07.v3",
+    "planning_id": "expand.pattern.two-pointers.07",
+    "title": "Partitioning",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values.",
+    "concept_explanation": {
+      "title": "Partitioning",
+      "text": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Partitioning",
+      "Partition even and odd values; separately design a stable partition and explain its storage trade-off."
+    ],
+    "worked_example": {
+      "title": "Reason about the pointer invariant",
+      "problem": "Trace the changed input before revealing the output.",
+      "code": "a=[3,-1,2,-4]\nw=0\nfor r in range(len(a)):\n    if a[r]<0:a[w],a[r]=a[r],a[w];w+=1\nprint(*a)\n",
+      "expected_stdout": "-1 -4 2 3\n",
+      "explanation": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Mixed signs",
+          "code": "a=[3,-1,2,-4]\nw=0\nfor r in range(len(a)):\n    if a[r]<0:a[w],a[r]=a[r],a[w];w+=1\nprint(*a)\n",
+          "illustrative_output": "-1 -4 2 3\n",
+          "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is -1 -4 2 3."
+        },
+        {
+          "label": "No negatives",
+          "code": "a=[0,2,5]\nw=0\nfor r in range(len(a)):\n    if a[r]<0:a[w],a[r]=a[r],a[w];w+=1\nprint(*a)\n",
+          "illustrative_output": "0 2 5\n",
+          "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is 0 2 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Raw array and explicit swap",
+          "library": "Raw array and explicit swap",
+          "complexity": "Theta(n) time, O(1) auxiliary storage; unstable in general.",
+          "pitfall": "Zero belongs to the nonnegative group.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Mixed signs",
+              "code": "#include <stdio.h>\nint main(void){int a[]={3,-1,2,-4},n=4;int w=0;for(int r=0;r<n;r++)if(a[r]<0){int t=a[w];a[w]=a[r];a[r]=t;w++;}for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%d\",a[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "-1 -4 2 3\n",
+              "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is -1 -4 2 3."
+            },
+            {
+              "label": "No negatives",
+              "code": "#include <stdio.h>\nint main(void){int a[]={0,2,5},n=3;int w=0;for(int r=0;r<n;r++)if(a[r]<0){int t=a[w];a[w]=a[r];a[r]=t;w++;}for(int i=0;i<n;i++){if(i)putchar(' ');printf(\"%d\",a[i]);}putchar('\\n');return 0;}\n",
+              "illustrative_output": "0 2 5\n",
+              "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is 0 2 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector, std::swap; std::partition for general predicate",
+          "library": "vector, std::swap; std::partition for general predicate",
+          "complexity": "Theta(n) time, O(1) auxiliary storage; unstable in general.",
+          "pitfall": "std::partition does not promise the same exact order as this trace.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Mixed signs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={3,-1,2,-4};int n=static_cast<int>(a.size());int w=0;for(int r=0;r<n;++r)if(a[r]<0){std::swap(a[w],a[r]);++w;}for(int i=0;i<n;++i){if(i)std::cout<<' ';std::cout<<a[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "-1 -4 2 3\n",
+              "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is -1 -4 2 3."
+            },
+            {
+              "label": "No negatives",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={0,2,5};int n=static_cast<int>(a.size());int w=0;for(int r=0;r<n;++r)if(a[r]<0){std::swap(a[w],a[r]);++w;}for(int i=0;i<n;++i){if(i)std::cout<<' ';std::cout<<a[i];}std::cout<<\"\\n\";}\n",
+              "illustrative_output": "0 2 5\n",
+              "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is 0 2 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list and tuple swap",
+          "library": "list and tuple swap",
+          "complexity": "Theta(n) time, O(1) auxiliary storage; unstable in general.",
+          "pitfall": "Do not replace with sorted if the intended algorithm is partition.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Mixed signs",
+              "code": "a=[3,-1,2,-4]\nw=0\nfor r in range(len(a)):\n    if a[r]<0:a[w],a[r]=a[r],a[w];w+=1\nprint(*a)\n",
+              "illustrative_output": "-1 -4 2 3\n",
+              "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is -1 -4 2 3."
+            },
+            {
+              "label": "No negatives",
+              "code": "a=[0,2,5]\nw=0\nfor r in range(len(a)):\n    if a[r]<0:a[w],a[r]=a[r],a[w];w+=1\nprint(*a)\n",
+              "illustrative_output": "0 2 5\n",
+              "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is 0 2 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[] and explicit swap",
+          "library": "int[] and explicit swap",
+          "complexity": "Theta(n) time, O(1) auxiliary storage; unstable in general.",
+          "pitfall": "Do not promise stability for this swap-based procedure.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Mixed signs",
+              "code": "public class Main{public static void main(String[] args){int[] a={3,-1,2,-4};int n=a.length;int w=0;for(int r=0;r<n;r++)if(a[r]<0){int t=a[w];a[w]=a[r];a[r]=t;w++;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();}}\n",
+              "illustrative_output": "-1 -4 2 3\n",
+              "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is -1 -4 2 3."
+            },
+            {
+              "label": "No negatives",
+              "code": "public class Main{public static void main(String[] args){int[] a={0,2,5};int n=a.length;int w=0;for(int r=0;r<n;r++)if(a[r]<0){int t=a[w];a[w]=a[r];a[r]=t;w++;}for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();}}\n",
+              "illustrative_output": "0 2 5\n",
+              "reasoning": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is 0 2 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.07.v3.practice",
+        "question": "Predict the exact output of \"No negatives\".",
+        "options": [
+          "-1 -4 2 3",
+          "No output",
+          "An error occurs",
+          "0 2 5"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The prefix is defined by a predicate, not by numeric ordering.",
+          "Swapping can move nonnegative values out of their original order."
+        ],
+        "explanation": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values. The resulting output is 0 2 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.07.v3.check",
+        "question": "Which property is guaranteed after this partition?",
+        "options": [
+          "Every negative precedes every nonnegative",
+          "Every value is in ascending order",
+          "All original relative orders are preserved",
+          "The array has no duplicate values"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The prefix is defined by a predicate, not by numeric ordering.",
+          "Swapping can move nonnegative values out of their original order."
+        ],
+        "explanation": "Partitioning separates values by a predicate without necessarily sorting them. Maintain a prefix of negative values and a scan index. When a negative appears, swap it with the first unfilled prefix slot. This guarantees negatives before nonnegatives but does not guarantee stable order of all values."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Partition even and odd values; separately design a stable partition and explain its storage trade-off."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.two-pointers.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.two-pointers.08.v3",
+    "planning_id": "expand.pattern.two-pointers.08",
+    "title": "Palindrome test",
+    "version": "1.0.0",
+    "skill_id": "dsa.two_pointers",
+    "srs_concept_tag": "dsa.two_pointers",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy.",
+    "concept_explanation": {
+      "title": "Palindrome test",
+      "text": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Palindrome test",
+      "Implement an ASCII case-insensitive palindrome test that ignores spaces, and state its normalization contract."
+    ],
+    "worked_example": {
+      "title": "Reason about the pointer invariant",
+      "problem": "Trace the changed input before revealing the output.",
+      "code": "a=[1,2,3,2,1]\nl,r=0,len(a)-1\nok=1\nwhile l<r:\n    if a[l]!=a[r]:ok=0;break\n    l+=1;r-=1\nprint(ok)\n",
+      "expected_stdout": "1\n",
+      "explanation": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Palindrome",
+          "code": "a=[1,2,3,2,1]\nl,r=0,len(a)-1\nok=1\nwhile l<r:\n    if a[l]!=a[r]:ok=0;break\n    l+=1;r-=1\nprint(ok)\n",
+          "illustrative_output": "1\n",
+          "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 1."
+        },
+        {
+          "label": "Mismatch",
+          "code": "a=[1,2,3,4]\nl,r=0,len(a)-1\nok=1\nwhile l<r:\n    if a[l]!=a[r]:ok=0;break\n    l+=1;r-=1\nprint(ok)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 0."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "Array; byte strings require explicit length/encoding handling",
+          "library": "Array; byte strings require explicit length/encoding handling",
+          "complexity": "O(n) worst-case comparisons and O(1) auxiliary state.",
+          "pitfall": "C byte comparisons do not implement arbitrary Unicode normalization.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Palindrome",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,3,2,1},n=5;int l=0,r=n-1,ok=1;while(l<r){if(a[l]!=a[r]){ok=0;break;}l++;r--;}printf(\"%lld\\n\",(long long)(ok));return 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 1."
+            },
+            {
+              "label": "Mismatch",
+              "code": "#include <stdio.h>\nint main(void){int a[]={1,2,3,4},n=4;int l=0,r=n-1,ok=1;while(l<r){if(a[l]!=a[r]){ok=0;break;}l++;r--;}printf(\"%lld\\n\",(long long)(ok));return 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 0."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "vector; std::string stores char units",
+          "library": "vector; std::string stores char units",
+          "complexity": "O(n) worst-case comparisons and O(1) auxiliary state.",
+          "pitfall": "char bytes may be signed; don't assume Unicode code points.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Palindrome",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,2,3,2,1};int n=static_cast<int>(a.size());int l=0,r=n-1,ok=1;while(l<r){if(a[l]!=a[r]){ok=0;break;}++l;--r;}std::cout<<(ok)<<\"\\n\";}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 1."
+            },
+            {
+              "label": "Mismatch",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){std::vector<int> a={1,2,3,4};int n=static_cast<int>(a.size());int l=0,r=n-1,ok=1;while(l<r){if(a[l]!=a[r]){ok=0;break;}++l;--r;}std::cout<<(ok)<<\"\\n\";}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 0."
+            }
+          ]
+        },
+        "python": {
+          "overview": "list; str indexes Unicode code points",
+          "library": "list; str indexes Unicode code points",
+          "complexity": "O(n) worst-case comparisons and O(1) auxiliary state.",
+          "pitfall": "Casefolding can change length.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Palindrome",
+              "code": "a=[1,2,3,2,1]\nl,r=0,len(a)-1\nok=1\nwhile l<r:\n    if a[l]!=a[r]:ok=0;break\n    l+=1;r-=1\nprint(ok)\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 1."
+            },
+            {
+              "label": "Mismatch",
+              "code": "a=[1,2,3,4]\nl,r=0,len(a)-1\nok=1\nwhile l<r:\n    if a[l]!=a[r]:ok=0;break\n    l+=1;r-=1\nprint(ok)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 0."
+            }
+          ]
+        },
+        "java": {
+          "overview": "int[]; String indexes UTF-16 code units",
+          "library": "int[]; String indexes UTF-16 code units",
+          "complexity": "O(n) worst-case comparisons and O(1) auxiliary state.",
+          "pitfall": "charAt may split supplementary code points.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Palindrome",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,2,3,2,1};int n=a.length;int l=0,r=n-1,ok=1;while(l<r){if(a[l]!=a[r]){ok=0;break;}l++;r--;}System.out.println(ok);}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 1."
+            },
+            {
+              "label": "Mismatch",
+              "code": "public class Main{public static void main(String[] args){int[] a={1,2,3,4};int n=a.length;int l=0,r=n-1,ok=1;while(l<r){if(a[l]!=a[r]){ok=0;break;}l++;r--;}System.out.println(ok);}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 0."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.08.v3.practice",
+        "question": "Predict the exact output of \"Mismatch\".",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "All mirrored positions must agree.",
+          "A single counterexample is sufficient."
+        ],
+        "explanation": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy. The resulting output is 0."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.two-pointers.08.v3.check",
+        "question": "When may the algorithm return false immediately?",
+        "options": [
+          "When the middle position is reached",
+          "When one mirrored pair differs",
+          "Whenever the sequence has odd length",
+          "When the endpoints are equal"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "All mirrored positions must agree.",
+          "A single counterexample is sufficient."
+        ],
+        "explanation": "A sequence is a palindrome if corresponding elements from opposite ends match until the pointers meet. One mismatch disproves the property, allowing early termination. This fixture uses integer symbols to keep the sequence contract identical across languages; text needs an explicit Unicode normalization policy."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement an ASCII case-insensitive palindrome test that ignores spaces, and state its normalization contract."
+    },
+    "source_provenance": {
+      "source": "Original multilingual two-pointer instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
