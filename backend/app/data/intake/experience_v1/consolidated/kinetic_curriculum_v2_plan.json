@@ -2711,7 +2711,7 @@
     "expanded_foundation_units_planned": 127,
     "expanded_foundation_drafts": 127,
     "legacy_cross_subject_drafts": 46,
-    "combined_intake_drafts": 449,
+    "combined_intake_drafts": 549,
     "pattern_subskills_planned": 260,
     "note": "Draft intake counts are not a verified or deduplicated global curriculum completion percentage. Existing lessons and legacy versus expanded planning overlap still require reconciliation.",
     "ct_units_planned": 90,
@@ -2722,8 +2722,8 @@
     "pseudocode_v2_intake_drafts": 88,
     "c_units_planned": 100,
     "c_units_authored": 100,
-    "cpp_units_authored": 8,
-    "cpp_v2_units_authored": 4,
+    "cpp_units_authored": 108,
+    "cpp_v2_units_authored": 104,
     "c_v2_intake_drafts": 96
   },
   "computational_thinking": {
@@ -5070,11 +5070,18 @@
   "cpp_language": {
     "status": "DRAFT_IN_PROGRESS",
     "target_units": 120,
-    "scope": "C++17/20 language-specific outcomes; first batch starts four legacy planning units, remaining scope not yet detailed.",
+    "scope": "C++17 plus explicit C++20 concepts; 108 authored identities and 12 planned application outcomes.",
     "groups": [
       {
         "id": "foundations",
         "units": [
+          {
+            "planning_id": "plan.cpp.001",
+            "title": "References",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.001.v1",
+            "teaching_mode": "worked_example"
+          },
           {
             "planning_id": "plan.cpp.002",
             "title": "Const correctness",
@@ -5102,6 +5109,817 @@
             "status": "DRAFT_AUTHORED",
             "draft_lesson_id": "kinetic.cpp.005.v2",
             "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.006",
+            "title": "Classes",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.006.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.007",
+            "title": "Access control",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.007.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.008",
+            "title": "Constructors",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.008.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.009",
+            "title": "Destructors",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.009.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.010",
+            "title": "Initialization order",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.010.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.reference-mutation",
+            "title": "Mutate through an lvalue reference",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.reference-mutation.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.const-reference",
+            "title": "Read a container without copying",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.const-reference.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.auto-deduction",
+            "title": "Distinguish auto copies from auto references",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.auto-deduction.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.range-for",
+            "title": "Modify stored elements through range-for references",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.range-for.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.brace-init",
+            "title": "Reject narrowing through list initialization",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.brace-init.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.explicit-conversion",
+            "title": "Control converting constructors with explicit",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.explicit-conversion.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.delegating-constructor",
+            "title": "Share initialization using delegating constructors",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.delegating-constructor.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.static-member",
+            "title": "Distinguish shared class state and per-object state",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.static-member.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.const-member-overload",
+            "title": "Select const and mutable member overloads",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.const-member-overload.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.operator-plus",
+            "title": "Implement a value-preserving addition operator",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.operator-plus.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.equality-contract",
+            "title": "Define equality for value-like keys",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.equality-contract.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "ownership",
+        "units": [
+          {
+            "planning_id": "plan.cpp.011",
+            "title": "Copy constructor",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.011.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.012",
+            "title": "Copy assignment",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.012.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.013",
+            "title": "Move constructor",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.013.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.014",
+            "title": "Move assignment",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.014.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.015",
+            "title": "Rule of zero",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.015.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.016",
+            "title": "Rule of five",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.016.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.017",
+            "title": "RAII",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.017.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.018",
+            "title": "Unique ownership",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.018.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.019",
+            "title": "Shared ownership",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.019.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.020",
+            "title": "Weak pointers",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.020.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.056",
+            "title": "Move semantics",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.056.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.057",
+            "title": "Value categories",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.057.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.deleted-copy",
+            "title": "Prevent accidental copying of exclusive resources",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.deleted-copy.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.self-assignment",
+            "title": "Preserve state during self-copy assignment",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.self-assignment.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.move-valid-state",
+            "title": "Respect moved-from object guarantees",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.move-valid-state.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.unique-reset",
+            "title": "Release exclusive ownership with reset",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.unique-reset.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.unique-borrow",
+            "title": "Borrow without transferring ownership",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.unique-borrow.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.weak-observation",
+            "title": "Observe expiration without retaining a strong owner",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.weak-observation.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "polymorphism",
+        "units": [
+          {
+            "planning_id": "plan.cpp.021",
+            "title": "Inheritance",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.021.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.022",
+            "title": "Virtual functions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.022.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.023",
+            "title": "Virtual destructors",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.023.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.024",
+            "title": "Object slicing",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.024.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.025",
+            "title": "Abstract classes",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.025.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.026",
+            "title": "Multiple inheritance",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.026.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.base-construction",
+            "title": "Trace base and member construction order",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.base-construction.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.override-signature",
+            "title": "Detect incorrect virtual overrides",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.override-signature.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.nonvirtual-dispatch",
+            "title": "Contrast static and virtual dispatch",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.nonvirtual-dispatch.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.composition",
+            "title": "Model has-a relationships through composition",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.composition.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "generic",
+        "units": [
+          {
+            "planning_id": "plan.cpp.027",
+            "title": "Templates",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.027.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.028",
+            "title": "Template deduction",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.028.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.029",
+            "title": "Concepts",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.029.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.030",
+            "title": "Exceptions",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.030.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.031",
+            "title": "Exception safety",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.031.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.032",
+            "title": "Lambdas",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.032.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.033",
+            "title": "Captures",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.033.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.template-class",
+            "title": "Construct a type-parameterized value holder",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.template-class.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.non-type-template",
+            "title": "Deduce compile-time array extents",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.non-type-template.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.template-specialization",
+            "title": "Select an explicit class template specialization",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.template-specialization.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.constexpr",
+            "title": "Use functions in constant evaluation contexts",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.constexpr.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.structured-bindings",
+            "title": "Decompose pair values and references",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.structured-bindings.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.pair-lexicographic",
+            "title": "Use lexicographic pair ordering",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.pair-lexicographic.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.lambda-mutable",
+            "title": "Trace mutable value-capture state",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.lambda-mutable.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.lambda-predicate",
+            "title": "Filter with a captured predicate",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.lambda-predicate.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.exception-type",
+            "title": "Order compatible exception handlers",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.exception-type.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.noexcept-contract",
+            "title": "Read a noexcept specification",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.noexcept-contract.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "containers",
+        "units": [
+          {
+            "planning_id": "plan.cpp.034",
+            "title": "Vector",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.034.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.035",
+            "title": "Deque",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.035.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.036",
+            "title": "List",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.036.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.037",
+            "title": "Array",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.037.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.038",
+            "title": "String",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.038.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.039",
+            "title": "Map",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.039.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.040",
+            "title": "Unordered map",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.040.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.041",
+            "title": "Set",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.041.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.042",
+            "title": "Unordered set",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.042.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.043",
+            "title": "Stack",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.043.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.044",
+            "title": "Queue",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.044.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.045",
+            "title": "Priority queue",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.045.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.046",
+            "title": "Iterators",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.046.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.047",
+            "title": "Iterator invalidation",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.047.v1",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.vector-reserve",
+            "title": "Separate reserved capacity from vector size",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.vector-reserve.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.vector-resize",
+            "title": "Change constructed element count with resize",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.vector-resize.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.vector-checked-access",
+            "title": "Handle checked vector access",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.vector-checked-access.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.vector-insert",
+            "title": "Trace vector insertion and shifting",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.vector-insert.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.vector-erase",
+            "title": "Continue safely after vector erasure",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.vector-erase.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.deque-window",
+            "title": "Maintain a fixed-length FIFO window",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.deque-window.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.list-splice",
+            "title": "Transfer linked nodes without element copies",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.list-splice.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.string-substr",
+            "title": "Distinguish substring count from endpoint",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.string-substr.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.string-find",
+            "title": "Handle failed substring search using npos",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.string-find.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.map-find",
+            "title": "Read a map without inserting a key",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.map-find.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.map-insert-status",
+            "title": "Observe unique-key insertion success",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.map-insert-status.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.multiset-count",
+            "title": "Retain duplicate values in sorted order",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.multiset-count.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.min-heap",
+            "title": "Configure a min-priority queue",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.min-heap.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.heap-pop-order",
+            "title": "Extract priority values in order",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.heap-pop-order.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "algorithms",
+        "units": [
+          {
+            "planning_id": "plan.cpp.048",
+            "title": "Algorithms",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.048.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.049",
+            "title": "Sort comparator",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.049.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.050",
+            "title": "Lower bound",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.050.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.051",
+            "title": "Upper bound",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.051.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.052",
+            "title": "Erase remove",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.052.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.053",
+            "title": "Optional",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.053.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.054",
+            "title": "Variant",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.054.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.055",
+            "title": "Streams",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.055.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.058",
+            "title": "Complexity",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.058.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "plan.cpp.059",
+            "title": "Testing",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.059.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.algorithm-find",
+            "title": "Handle algorithm search sentinels",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.algorithm-find.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.stable-sort",
+            "title": "Preserve relative order of equivalent records",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.stable-sort.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.accumulate-type",
+            "title": "Choose an accumulator type before summing",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.accumulate-type.v2",
+            "teaching_mode": "worked_example"
+          },
+          {
+            "planning_id": "expand.cpp.equal-range",
+            "title": "Locate an entire equal-key range",
+            "status": "DRAFT_AUTHORED",
+            "draft_lesson_id": "kinetic.cpp.equal-range.v2",
+            "teaching_mode": "worked_example"
+          }
+        ]
+      },
+      {
+        "id": "placement_transfer",
+        "units": [
+          {
+            "planning_id": "expand.cpp.transfer.01",
+            "title": "Container selection under constraints",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.02",
+            "title": "Iterator categories and algorithm requirements",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.03",
+            "title": "Custom hash and equality consistency",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.04",
+            "title": "Erase loops with map iterators",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.05",
+            "title": "Avoid dangling string_view",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.06",
+            "title": "Safe non-owning spans in C++20",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.07",
+            "title": "Forwarding reference deduction",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.08",
+            "title": "Perfect forwarding in wrappers",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.09",
+            "title": "Exception-safe commit by swap",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.10",
+            "title": "Rule-of-zero resource composition review",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.11",
+            "title": "Implement a bounded top-K solution",
+            "status": "PLANNED"
+          },
+          {
+            "planning_id": "expand.cpp.transfer.12",
+            "title": "Compile and test a multi-file placement exercise",
+            "status": "PLANNED"
           }
         ]
       }
@@ -5229,6 +6047,125 @@
       "status": "DRAFT_AUTHORED_PENDING_CI_AND_REVIEW",
       "compiler_examples": 100,
       "verification": "Structural counts and canonical IDs checked; CI results and human review required separately. No global deduplication or release claimed."
+    },
+    {
+      "batch_id": "language-batch-02",
+      "target_new_units": 100,
+      "baseline_intake": 449,
+      "new_units": 100,
+      "by_domain": {
+        "cpp": 100
+      },
+      "files": [
+        "kinetic_cpp_v2_batch02_core.json",
+        "kinetic_cpp_v2_batch02_expansion.json"
+      ],
+      "lesson_ids": [
+        "kinetic.cpp.006.v2",
+        "kinetic.cpp.007.v2",
+        "kinetic.cpp.008.v2",
+        "kinetic.cpp.009.v2",
+        "kinetic.cpp.010.v2",
+        "kinetic.cpp.011.v2",
+        "kinetic.cpp.012.v2",
+        "kinetic.cpp.013.v2",
+        "kinetic.cpp.014.v2",
+        "kinetic.cpp.016.v2",
+        "kinetic.cpp.018.v2",
+        "kinetic.cpp.019.v2",
+        "kinetic.cpp.020.v2",
+        "kinetic.cpp.021.v2",
+        "kinetic.cpp.022.v2",
+        "kinetic.cpp.023.v2",
+        "kinetic.cpp.024.v2",
+        "kinetic.cpp.025.v2",
+        "kinetic.cpp.026.v2",
+        "kinetic.cpp.027.v2",
+        "kinetic.cpp.028.v2",
+        "kinetic.cpp.029.v2",
+        "kinetic.cpp.030.v2",
+        "kinetic.cpp.031.v2",
+        "kinetic.cpp.032.v2",
+        "kinetic.cpp.033.v2",
+        "kinetic.cpp.034.v2",
+        "kinetic.cpp.035.v2",
+        "kinetic.cpp.036.v2",
+        "kinetic.cpp.037.v2",
+        "kinetic.cpp.038.v2",
+        "kinetic.cpp.039.v2",
+        "kinetic.cpp.040.v2",
+        "kinetic.cpp.041.v2",
+        "kinetic.cpp.042.v2",
+        "kinetic.cpp.043.v2",
+        "kinetic.cpp.044.v2",
+        "kinetic.cpp.045.v2",
+        "kinetic.cpp.046.v2",
+        "kinetic.cpp.048.v2",
+        "kinetic.cpp.049.v2",
+        "kinetic.cpp.050.v2",
+        "kinetic.cpp.051.v2",
+        "kinetic.cpp.052.v2",
+        "kinetic.cpp.053.v2",
+        "kinetic.cpp.054.v2",
+        "kinetic.cpp.055.v2",
+        "kinetic.cpp.056.v2",
+        "kinetic.cpp.057.v2",
+        "kinetic.cpp.058.v2",
+        "kinetic.cpp.059.v2",
+        "kinetic.cpp.reference-mutation.v2",
+        "kinetic.cpp.const-reference.v2",
+        "kinetic.cpp.auto-deduction.v2",
+        "kinetic.cpp.range-for.v2",
+        "kinetic.cpp.brace-init.v2",
+        "kinetic.cpp.explicit-conversion.v2",
+        "kinetic.cpp.delegating-constructor.v2",
+        "kinetic.cpp.static-member.v2",
+        "kinetic.cpp.const-member-overload.v2",
+        "kinetic.cpp.operator-plus.v2",
+        "kinetic.cpp.equality-contract.v2",
+        "kinetic.cpp.deleted-copy.v2",
+        "kinetic.cpp.self-assignment.v2",
+        "kinetic.cpp.move-valid-state.v2",
+        "kinetic.cpp.unique-reset.v2",
+        "kinetic.cpp.unique-borrow.v2",
+        "kinetic.cpp.weak-observation.v2",
+        "kinetic.cpp.base-construction.v2",
+        "kinetic.cpp.override-signature.v2",
+        "kinetic.cpp.nonvirtual-dispatch.v2",
+        "kinetic.cpp.composition.v2",
+        "kinetic.cpp.template-class.v2",
+        "kinetic.cpp.non-type-template.v2",
+        "kinetic.cpp.template-specialization.v2",
+        "kinetic.cpp.constexpr.v2",
+        "kinetic.cpp.structured-bindings.v2",
+        "kinetic.cpp.pair-lexicographic.v2",
+        "kinetic.cpp.lambda-mutable.v2",
+        "kinetic.cpp.lambda-predicate.v2",
+        "kinetic.cpp.exception-type.v2",
+        "kinetic.cpp.noexcept-contract.v2",
+        "kinetic.cpp.vector-reserve.v2",
+        "kinetic.cpp.vector-resize.v2",
+        "kinetic.cpp.vector-checked-access.v2",
+        "kinetic.cpp.vector-insert.v2",
+        "kinetic.cpp.vector-erase.v2",
+        "kinetic.cpp.deque-window.v2",
+        "kinetic.cpp.list-splice.v2",
+        "kinetic.cpp.string-substr.v2",
+        "kinetic.cpp.string-find.v2",
+        "kinetic.cpp.map-find.v2",
+        "kinetic.cpp.map-insert-status.v2",
+        "kinetic.cpp.multiset-count.v2",
+        "kinetic.cpp.min-heap.v2",
+        "kinetic.cpp.heap-pop-order.v2",
+        "kinetic.cpp.algorithm-find.v2",
+        "kinetic.cpp.stable-sort.v2",
+        "kinetic.cpp.accumulate-type.v2",
+        "kinetic.cpp.equal-range.v2"
+      ],
+      "status": "DRAFT_AUTHORED_PENDING_CI_AND_REVIEW",
+      "compiler_examples": 200,
+      "teaching_cases": 200,
+      "verification": "100 identities and canonical skill mappings reconciled; both variants must compile and execute before release."
     }
   ]
 }
