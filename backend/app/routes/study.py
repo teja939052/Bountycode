@@ -202,10 +202,32 @@ async def get_study_evidence(user=Depends(get_current_user)):
     """Return recorded learner evidence without substituting readiness estimates."""
     from datetime import datetime, timezone
     from app.services.skill_assessment import get_user_skills
-    uid = str(user["id"])
-    skills = await get_user_skills(uid)
-    return {"skills": skills, "reviews_due": None,
-            "completed_missions": None, "independent_attempts": None,
+    from app.services.skill_taxonomy import is_canonical
+    from app.services.evidence_aggregate import independent_rows
+    from app.repositories.learning import ReviewCardRepository
+    from app.models.learning import RepairMission, Skill, DailyLearningMission
+    from sqlalchemy import func
+    uid = UUID(str(user["id"]))
+    skills = await get_user_skills(str(uid))
+    # The workspace uses canonical skill identity; retain the database UUID in id.
+    skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".", 1)[0]}
+              for s in skills if is_canonical(s.get("name", ""))]
+    async with get_session_factory()() as session:
+        independent_attempts = len(await independent_rows(session, uid))
+        reviews_due = await ReviewCardRepository(session).count_due(uid)
+        completed_missions = (await session.execute(select(func.count(DailyLearningMission.id)).where(
+            DailyLearningMission.user_id == uid, DailyLearningMission.status == "completed"
+        ))).scalar_one()
+        repair_rows = (await session.execute(
+            select(RepairMission, Skill.name).join(Skill, Skill.id == RepairMission.skill_id)
+            .where(RepairMission.user_id == uid, RepairMission.status.in_(["open", "in_progress"]))
+            .order_by(RepairMission.created_at, RepairMission.id)
+        )).all()
+        repairs = [{"mission_id": str(m.id), "skill_id": name, "title": m.title,
+                    "status": m.status, "estimated_minutes": m.estimated_minutes}
+                   for m, name in repair_rows if is_canonical(name)]
+    return {"skills": skills, "reviews_due": reviews_due, "repairs": repairs,
+            "completed_missions": completed_missions, "independent_attempts": independent_attempts,
             "as_of": datetime.now(timezone.utc).isoformat()}
 
 
@@ -243,3 +265,92 @@ async def get_activity_summary(user=Depends(get_current_user)):
             "calendar": [{"date": (today-timedelta(days=i)).isoformat(),
                           "attempts": counts.get(today-timedelta(days=i), 0)} for i in range(83,-1,-1)],
             "milestones": [label for threshold,label in [(1,"First active day"),(7,"Seven active days"),(30,"Thirty active days")] if len(counts)>=threshold]}
+
+
+# Daily missions are owned reservations, not a second learning or scoring engine.
+class MissionStart(BaseModel):
+    action_id: str = Field(min_length=1, max_length=300)
+    version: str = Field(min_length=1, max_length=100)
+    budget_minutes: StrictInt = Field(ge=0, le=720)
+
+
+class MissionBookmark(BaseModel):
+    revision: StrictInt = Field(ge=0)
+    step_index: StrictInt = Field(ge=0)
+    phase: str = Field(pattern=r"^(learn|assessment)$")
+
+
+@router.post("/missions/start")
+async def start_mission(req: MissionStart, user=Depends(get_current_user)):
+    from app.services import daily_missions
+    async with get_session_factory()() as session:
+        result = await daily_missions.start(session, UUID(str(user["id"])), req.action_id,
+                                            req.version, req.budget_minutes)
+        await session.commit()
+        return result
+
+
+@router.get("/missions/{mission_id}")
+async def get_mission(mission_id: UUID, user=Depends(get_current_user)):
+    from app.services import daily_missions
+    async with get_session_factory()() as session:
+        row = await daily_missions.owned(session, UUID(str(user["id"])), mission_id)
+        daily_missions.released_steps(row)
+        return daily_missions.view(row)
+
+
+@router.put("/missions/{mission_id}/bookmark")
+async def save_mission_bookmark(mission_id: UUID, req: MissionBookmark, user=Depends(get_current_user)):
+    from app.services import daily_missions
+    async with get_session_factory()() as session:
+        result = await daily_missions.bookmark(session, UUID(str(user["id"])), mission_id,
+                                               req.revision, req.step_index, req.phase)
+        await session.commit()
+        return result
+
+
+@router.post("/missions/{mission_id}/cancel")
+async def cancel_mission(mission_id: UUID, user=Depends(get_current_user)):
+    from app.services import daily_missions
+    async with get_session_factory()() as session:
+        result = await daily_missions.cancel(session, UUID(str(user["id"])), mission_id)
+        await session.commit()
+        return result
+
+
+@router.get("/reviews")
+async def list_due_reviews(user=Depends(get_current_user)):
+    """Due canonical skill cards with actual released independent check availability."""
+    from sqlalchemy import cast, String
+    from datetime import timezone
+    from app.models.learning import ReviewCard, Skill
+    from app.services.released_assessment import catalog
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        rows = (await session.execute(select(ReviewCard, Skill.name).join(
+            Skill, ReviewCard.problem_id == cast(Skill.id, String)
+        ).where(ReviewCard.user_id == uid, ReviewCard.next_review <= datetime.now(timezone.utc),
+                Skill.is_active.is_(True)).order_by(ReviewCard.next_review, ReviewCard.id).limit(50))).all()
+        available = {r["skill_id"]: r["available"] for r in await catalog(session, uid)}
+        return {"reviews": [{"card_id": str(card.id), "skill_id": name,
+                            "due_at": card.next_review.isoformat(), "available": available.get(name, 0)}
+                            for card, name in rows]}
+
+
+@router.post("/reviews/{card_id}/start")
+async def start_due_review(card_id: UUID, user=Depends(get_current_user)):
+    """Open the existing assessment runtime; never advance the SRS from a click."""
+    from sqlalchemy import cast, String
+    from app.models.learning import ReviewCard, Skill
+    from app.services.released_assessment import start
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        name = (await session.execute(select(Skill.name).join(
+            ReviewCard, ReviewCard.problem_id == cast(Skill.id, String)
+        ).where(ReviewCard.id == card_id, ReviewCard.user_id == uid,
+                Skill.is_active.is_(True)))).scalar_one_or_none()
+        if name is None:
+            raise HTTPException(404, "Review card not found")
+        result = await start(session, uid, name, review_card_id=card_id)
+        await session.commit()
+        return result

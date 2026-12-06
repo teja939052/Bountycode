@@ -103,6 +103,8 @@ async def get_lesson_route(lesson_id: str, user=Depends(get_current_user)):
 class FormativeCheck(BaseModel):
     lesson_id: str = Field(min_length=1, max_length=255)
     answers: Dict[str, StrictInt]
+    mission_id: Optional[UUID] = None
+    mission_version: Optional[str] = Field(default=None, max_length=100)
 
 
 @router.post("/formative-check")
@@ -136,9 +138,20 @@ async def formative_check(req: FormativeCheck, user=Depends(get_current_user)):
     if type(threshold) not in (int, float) or not 0 < threshold <= 100:
         raise HTTPException(422, "Invalid assessment threshold")
     threshold = threshold * 100 if threshold <= 1 else threshold
-    return {"score": round(score, 2), "passed": score >= threshold,
-            "mastery_threshold": threshold, "results": results,
-            "verified_completion": False, "mode": "formative"}
+    response = {"score": round(score, 2), "passed": score >= threshold,
+                "mastery_threshold": threshold, "results": results,
+                "verified_completion": False, "mode": "formative"}
+    if req.mission_id is not None:
+        from app.database import get_session_factory
+        from app.services.daily_missions import record_formative_check
+        if not req.mission_version:
+            raise HTTPException(422, "Mission version is required")
+        async with get_session_factory()() as session:
+            response["mission"] = await record_formative_check(
+                session, UUID(str(user["id"])), req.mission_id, req.lesson_id,
+                req.mission_version, passed=response["passed"])
+            await session.commit()
+    return response
 
 
 @router.post("/step")

@@ -30,6 +30,8 @@ from app.services.candidate_catalog import (
 )
 from app.services.preparation_schedule import Target, ExistingMission
 from app.services.adaptive_action_planner import score_action
+from app.services.learning_preference_fit import preference_fit
+from app.services.daily_missions import rows_for_day
 from app.data.company_blueprints import get_blueprint
 from app.content.curriculum.registry import LESSON_REGISTRY
 from app.content.curriculum_quarantine import is_servable
@@ -120,6 +122,8 @@ class DailyTask:
     content_id: str = ""
     content_version: str = ""
     domain: str = ""
+    status: str = "planned"
+    mission_id: Optional[str] = None
 
 
 @dataclass
@@ -177,6 +181,7 @@ class DailyPlanner:
                 raise ValueError(f"user_not_found: {user_id}")
             profile = await profile_repo.get_by_user_id(user.id)
             preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
+            mission_rows = await rows_for_day(session, user.id, target_date)
 
         # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
         skills = await get_user_skills(user_id)
@@ -215,9 +220,11 @@ class DailyPlanner:
             if skill_weights and any(skill_weights.values()):
                 targets.append(Target(company, role, deadline, skill_weights))
 
-        # Skill mastery is not evidence that a particular mission was started or completed.
-        # Until the durable daily mission store is connected, do not invent mission history.
-        existing: List[ExistingMission] = []
+        # Account reserved estimated minutes, not measured active time.
+        existing = [ExistingMission(m.action_id, "lesson", m.content_id, m.domain,
+                    m.skill_id, m.status, m.estimated_minutes)
+                    for m in mission_rows if m.status in {"in_progress", "completed"}]
+        cancelled_ids = {m.action_id for m in mission_rows if m.status == "cancelled"}
 
         # ── Budget ─────────────────────────────────────────────────────
         weekly = preferences.get("weekday_minutes")
@@ -232,7 +239,8 @@ class DailyPlanner:
         language = preferences.get("language")
 
         # ── Catalog records: real versioned content ────────────────────
-        records = self._build_catalog_records(skills, due_reviews, open_repairs)
+        records = [r for r in self._build_catalog_records(skills, due_reviews, open_repairs, preferences=preferences)
+                   if r.action_id not in cancelled_ids]
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -251,7 +259,13 @@ class DailyPlanner:
         )
 
         # ── Convert Schedule → DailyPlan (backward-compatible format) ──
-        tasks: List[DailyTask] = []
+        tasks: List[DailyTask] = [
+            DailyTask(id=m.action_id, type="lesson", title=m.title, description=m.content_id,
+                      reason="Reserved study time; formative check passed" if m.status == "completed" else "Resume your saved study reservation",
+                      estimated_minutes=m.estimated_minutes, skill_id=m.skill_id, content_id=m.content_id,
+                      content_version=m.content_version, domain=m.domain, status=m.status, mission_id=str(m.id))
+            for m in mission_rows if m.status in {"in_progress", "completed"}
+        ]
         for mission in schedule.missions:
             tasks.append(DailyTask(
                 id=mission.action_id,
@@ -334,6 +348,7 @@ class DailyPlanner:
         skills: List[dict],
         due_reviews: List[dict] = None,
         open_repairs: List[dict] = None,
+        *, preferences: Optional[dict] = None,
     ) -> List[CatalogRecord]:
         """Build CatalogRecord objects from real versioned content.
 
@@ -386,7 +401,7 @@ class DailyPlanner:
                 action_id=f"lesson_{lesson_id}", content_id=slug, version=str(version),
                 skill_id=skill_id, domain=skill_id.split(".", 1)[0], kind="lesson",
                 minutes=minutes, trust=trust, publication=publication, available=True,
-                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner")),
+                quality=0.9, difficulty_fit=preference_fit(lesson.get("difficulty", "beginner"), skill_id.split(".", 1)[0], preferences),
                 prerequisites=tuple(sorted(prereqs)), language=language,
             ))
         return records
@@ -436,6 +451,7 @@ async def get_daily_plan(
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
         "accounted_minutes": plan.accounted_minutes,
+        "accounting_mode": "reserved_estimate",
         "scheduled_minutes": plan.total_estimated_minutes,
         "unallocated_minutes": max(0, plan.study_budget_minutes - plan.accounted_minutes - plan.total_estimated_minutes),
         "over_budget_minutes": max(0, plan.accounted_minutes - plan.study_budget_minutes),
@@ -449,7 +465,8 @@ async def get_daily_plan(
                 "content_id": t.content_id,
                 "version": t.content_version,
                 "estimated_minutes": t.estimated_minutes,
-                "status": "planned",
+                "status": t.status,
+                "mission_id": t.mission_id,
                 "reason": t.reason.split("; ") if t.reason else [],
             }
             for t in plan.tasks

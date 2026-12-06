@@ -1,6 +1,7 @@
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
+import {dailyMissions,type DailyMissionView} from "../services/api/dailyMissions";
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useParams, Link, useSearchParams } from "react-router-dom";
@@ -131,6 +132,7 @@ export default function LessonPlayer() {
   });
   const [searchParams] = useSearchParams();
   const lessonSlug = slug || routeLessonId || "";
+  const missionId = searchParams.get("mission");
   const trackId = searchParams.get("track_id") || undefined;
   const moduleId = searchParams.get("module_id") || undefined;
   const topicId = searchParams.get("topic_id") || undefined;
@@ -172,6 +174,11 @@ export default function LessonPlayer() {
   const { execute: runBrowserCode } = useBrowserRuntime();
   const lessonStartedAt = useRef<number>(Date.now());
   const progressLoaded = useRef(false);
+  const missionRef = useRef<DailyMissionView|null>(null);
+  const missionEpoch = useRef(0);
+  const navigationLock = useRef(false);
+  const [missionError,setMissionError] = useState("");
+  const [missionRetry,setMissionRetry] = useState(0);
   const [resumedFromStep, setResumedFromStep] = useState(false);
   const [traceResult, setTraceResult] = useState<any>(null);
   const [isGeneratingTrace, setIsGeneratingTrace] = useState(false);
@@ -192,6 +199,11 @@ export default function LessonPlayer() {
   useEffect(() => {
     let cancelled = false;
     progressLoaded.current = false;
+    missionEpoch.current++;
+    missionRef.current = null;
+    navigationLock.current = false;
+    setMissionError("");
+    setSaving(false);
     setLoading(true);
     setLesson(null);
     lessonStartedAt.current = Date.now();
@@ -214,24 +226,26 @@ export default function LessonPlayer() {
     setCodeLabResult(null);
     setHintsRevealed(0);
 
-    api.lessons.get(lessonSlug)
-      .then((lessonResponse: any) => {
+    Promise.all([api.lessons.get(lessonSlug), missionId ? dailyMissions.get(missionId) : Promise.resolve(null)])
+      .then(([lessonResponse, mission]) => {
         if (cancelled) return;
         const payload = lessonResponse?.data ?? lessonResponse;
         if (!payload || !Array.isArray(payload.steps) || payload.steps.length === 0) throw new Error("Invalid lesson response");
         const steps = payload.steps;
-        // Overall progress uses module UUIDs, not lesson slugs. Do not restore an unrelated lesson.
-        const savedStep = 0;
+        if (mission && (mission.content_id !== lessonSlug || mission.status === "cancelled")) throw new Error("Mission no longer matches this lesson.");
+        missionRef.current = mission;
+        const savedStep = mission?.step_index ?? 0;
         const restoredStep = Number.isInteger(savedStep)
           ? Math.max(0, Math.min(savedStep, Math.max(steps.length - 1, 0)))
           : 0;
         setLesson(payload);
         setCurrentStep(restoredStep);
-        setResumedFromStep(false);
+        setPhase(mission?.phase ?? "learn");
+        setResumedFromStep(restoredStep > 0 || mission?.phase === "assessment");
         progressLoaded.current = true;
       })
-      .catch(() => {
-        if (!cancelled) setLesson(null);
+      .catch((error:unknown) => {
+        if (!cancelled) {setLesson(null);setMissionError(error instanceof Error?error.message:"Unable to load lesson");}
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -239,9 +253,10 @@ export default function LessonPlayer() {
 
     return () => {
       cancelled = true;
+      missionEpoch.current++;
       progressLoaded.current = false;
     };
-  }, [lessonSlug, trackId, moduleId, topicId]);
+  }, [lessonSlug, trackId, moduleId, topicId, missionId, missionRetry]);
 
   // Reading a step must not submit an empty graded answer.
   useEffect(() => {
@@ -411,7 +426,32 @@ export default function LessonPlayer() {
     }
   }, [lesson, currentStep]);
 
-  const goNext = useCallback(() => {
+  // A bookmark is only a navigation position, not a graded completion.
+  const moveTo = useCallback(async (index:number, nextPhase:"learn"|"assessment") => {
+    if (navigationLock.current || saving) return false;
+    const epoch = missionEpoch.current;
+    const mission = missionRef.current;
+    navigationLock.current = true;
+    setMissionError("");
+    try {
+      if (mission?.status === "in_progress") {
+        setSaving(true);
+        const saved = await dailyMissions.bookmark(mission,index,nextPhase);
+        if (epoch !== missionEpoch.current) return false;
+        missionRef.current = saved;
+      }
+      setCurrentStep(index);
+      setPhase(nextPhase);
+      return true;
+    } catch (error) {
+      if(epoch===missionEpoch.current)setMissionError(error instanceof Error?error.message:"Unable to save position");
+      return false;
+    } finally {
+      if(epoch===missionEpoch.current){navigationLock.current=false;setSaving(false);}
+    }
+  }, [saving]);
+
+  const goNext = useCallback(async () => {
     if (!lesson) return;
     const step = lesson.steps[currentStep];
     const mustAttempt = ["interactive", "practice", "predict_output", "fill_blank", "order_steps", "code_lab", "sql_lab", "debug_choice", "api_scenario"].includes(step.step_type);
@@ -431,49 +471,55 @@ export default function LessonPlayer() {
       return;
     }
     if (currentStep < lesson.steps.length - 1) {
-      setCurrentStep((s) => s + 1);
+      if(!await moveTo(currentStep + 1,"learn"))return;
       setSelectedAnswer(null);
       setAnswerResult(null);
       setShowExplanation(false);
     } else {
-      setPhase("assessment");
+      if(!await moveTo(currentStep,"assessment"))return;
       setAssessmentError("");
     }
-  }, [lesson, currentStep, answerResult, codeLabResult]);
+  }, [lesson, currentStep, answerResult, codeLabResult, moveTo]);
 
-  const goBack = useCallback(() => {
+  const goBack = useCallback(async () => {
     if (phase === "assessment") {
-      setPhase("learn");
+      if(!await moveTo(currentStep,"learn"))return;
       setAssessmentAnswers({});
       setAssessmentResult(null);
       setAssessmentError("");
       return;
     }
     if (currentStep > 0) {
-      setCurrentStep((s) => s - 1);
+      if(!await moveTo(currentStep - 1,"learn"))return;
       setSelectedAnswer(null);
       setAnswerResult(null);
       setShowExplanation(false);
     }
-  }, [currentStep, phase]);
+  }, [currentStep, phase, moveTo]);
 
   const handleComplete = useCallback(async () => {
-    if (!lesson || saving) return;
+    if (!lesson || saving || navigationLock.current) return;
+    const epoch=missionEpoch.current;
+    const mission=missionRef.current;
+    navigationLock.current=true;
     setSaving(true);
     setAssessmentError("");
     try {
       const result = await api.lessons.formativeCheck({
         lesson_id: lessonSlug,
         answers: assessmentAnswers,
+        ...(mission ? {mission_id:mission.mission_id,mission_version:mission.version}:{}),
       });
+      if(epoch!==missionEpoch.current)return;
+      if(result.mission)missionRef.current=result.mission;
       setAssessmentResult(result);
       setAssessmentError(result.passed
-        ? "Knowledge check passed. Verified completion and mastery are not recorded by this check."
+        ? result.mission?.status==="completed" ? "Knowledge check passed. Your daily study reservation is complete; independent mastery is measured separately." : "Knowledge check passed. Verified completion and mastery are not recorded by this check."
         : "Review the explanations and retry the knowledge check.");
     } catch (error: any) {
-      setAssessmentError(error?.message || "Unable to check answers.");
+      if(epoch===missionEpoch.current)setAssessmentError(error?.message || "Unable to check answers.");
     } finally {
-      setSaving(false);
+      if(epoch===missionEpoch.current){navigationLock.current=false;setSaving(false);}
     }
   }, [lesson, lessonSlug, assessmentAnswers, saving]);
 
@@ -499,6 +545,7 @@ export default function LessonPlayer() {
         <p className="text-text-secondary mb-4">
           The lesson "{lessonSlug}" could not be loaded.
         </p>
+        {missionError && <div role="alert" className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm"><p>{missionError}</p><button type="button" className="mt-2 underline" onClick={()=>setMissionRetry(n=>n+1)}>Reload saved position</button></div>}
         <Link to="/academy" className="text-brand-sky hover:underline">
           Back to Learn
         </Link>
@@ -590,6 +637,7 @@ export default function LessonPlayer() {
           </p>
         </div>
 
+        {missionError && <div role="alert" className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm"><p>{missionError}</p><button type="button" className="mt-2 underline" onClick={()=>setMissionRetry(n=>n+1)}>Reload saved position</button></div>}
         {assessmentError && (
           <div role="alert" className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
             {assessmentError}
@@ -657,7 +705,7 @@ export default function LessonPlayer() {
             </button>
             <button
               type="button"
-              onClick={() => {setPhase("learn"); setCurrentStep(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
+              onClick={async () => {if(await moveTo(0,"learn")){setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}}
               className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20"
             >
               <Rocket size={14} className="mr-2" />
@@ -710,6 +758,7 @@ export default function LessonPlayer() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <div className="mb-6">
+        {missionError && <div role="alert" className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm"><p>{missionError}</p><button type="button" className="mt-2 underline" onClick={()=>setMissionRetry(n=>n+1)}>Reload saved position</button></div>}
         {resumedFromStep && (
           <p className="mb-3 rounded-lg border border-brand-sky/20 bg-brand-sky/5 px-3 py-2 text-xs text-brand-sky">
             Welcome back — your last position has been restored.
@@ -1350,7 +1399,7 @@ export default function LessonPlayer() {
             <div className="flex items-center justify-between mt-4">
               <button
                 onClick={goBack}
-                disabled={currentStep === 0}
+                disabled={currentStep === 0 || saving}
                 className="rounded-xl border border-white/10 px-4 py-2 text-sm disabled:opacity-30 hover:bg-white/5"
               >
                 <ArrowLeft size={14} className="inline mr-1" />
