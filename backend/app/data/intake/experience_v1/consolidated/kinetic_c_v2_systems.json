@@ -1133,7 +1133,7 @@
     },
     "worked_example": {
       "title": "Run and trace a complete C17 program",
-      "code": "#include <stdio.h>\nint main(void) {\n    char b[4]; int n=snprintf(b,sizeof b,\"%s\",\"abcde\"); printf(\"%s %d\\n\",b,n);\n    return 0;\n}\n",
+      "code": "#include <stdio.h>\nstatic void bounded_format(const char *text) {\n    char b[4];\n    int n=snprintf(b,sizeof b,\"%s\",text);\n    if(n>=0) printf(\"%s %d\\n\",b,n);\n}\nint main(void) {\n    bounded_format(\"abcde\");\n    return 0;\n}\n",
       "problem": "Read the program, predict its output, then compile and compare.",
       "explanation": "Trace the state and the final output statement. Expected stdout: abc 5.",
       "expected_stdout": "abc 5\n",
