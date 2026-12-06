@@ -1,0 +1,1792 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.queue.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.01.v3",
+    "planning_id": "expand.pattern.queue.01",
+    "title": "FIFO",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A FIFO queue serves the earliest enqueued surviving item. Enqueue at the back and dequeue at the front; unlike a stack, removal preserves arrival order.",
+    "concept_explanation": {
+      "title": "FIFO",
+      "text": "A FIFO queue serves the earliest enqueued surviving item. Enqueue at the back and dequeue at the front; unlike a stack, removal preserves arrival order."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "FIFO",
+      "Trace an interleaved sequence of enqueue, peek and dequeue, including empty state."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3]\nn=len(a)\nfrom collections import deque\nq=deque(a);out=[]\nwhile q:out.append(q.popleft())\nprint(*out)\n",
+      "expected_stdout": "1 2 3\n",
+      "explanation": "A FIFO queue serves the earliest enqueued surviving item. Enqueue at the back and dequeue at the front; unlike a stack, removal preserves arrival order.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three arrivals",
+          "code": "a=[1,2,3]\nn=len(a)\nfrom collections import deque\nq=deque(a);out=[]\nwhile q:out.append(q.popleft())\nprint(*out)\n",
+          "illustrative_output": "1 2 3\n",
+          "reasoning": "Arrival and removal order agree."
+        },
+        {
+          "label": "Repeated arrivals",
+          "code": "a=[7,7,2]\nn=len(a)\nfrom collections import deque\nq=deque(a);out=[]\nwhile q:out.append(q.popleft())\nprint(*out)\n",
+          "illustrative_output": "7 7 2\n",
+          "reasoning": "Both 7s leave before 2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(n) total end operations and O(n) queue storage.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three arrivals",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,2,3};int n=3;\nint q[32]={0};int h=0,t=0;for(int i=0;i<n;i++)q[t++]=a[i];int k=0;while(h<t)a[k++]=q[h++];for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Arrival and removal order agree."
+            },
+            {
+              "label": "Repeated arrivals",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={7,7,2};int n=3;\nint q[32]={0};int h=0,t=0;for(int i=0;i<n;i++)q[t++]=a[i];int k=0;while(h<t)a[k++]=q[h++];for(int i=0;i<n;i++){if(i)putchar(32);printf(\"%d\",a[i]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "7 7 2\n",
+              "reasoning": "Both 7s leave before 2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(n) total end operations and O(n) queue storage.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three arrivals",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3};int n=(int)a.size();\nstd::queue<int> q;for(int x:a)q.push(x);int k=0;while(!q.empty()){a[k++]=q.front();q.pop();}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Arrival and removal order agree."
+            },
+            {
+              "label": "Repeated arrivals",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={7,7,2};int n=(int)a.size();\nstd::queue<int> q;for(int x:a)q.push(x);int k=0;while(!q.empty()){a[k++]=q.front();q.pop();}for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "7 7 2\n",
+              "reasoning": "Both 7s leave before 2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(n) total end operations and O(n) queue storage.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three arrivals",
+              "code": "a=[1,2,3]\nn=len(a)\nfrom collections import deque\nq=deque(a);out=[]\nwhile q:out.append(q.popleft())\nprint(*out)\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Arrival and removal order agree."
+            },
+            {
+              "label": "Repeated arrivals",
+              "code": "a=[7,7,2]\nn=len(a)\nfrom collections import deque\nq=deque(a);out=[]\nwhile q:out.append(q.popleft())\nprint(*out)\n",
+              "illustrative_output": "7 7 2\n",
+              "reasoning": "Both 7s leave before 2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(n) total end operations and O(n) queue storage.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three arrivals",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3};int n=a.length;\nQueue<Integer> q=new ArrayDeque<>();for(int x:a)q.add(x);int k=0;while(!q.isEmpty())a[k++]=q.remove();for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "Arrival and removal order agree."
+            },
+            {
+              "label": "Repeated arrivals",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={7,7,2};int n=a.length;\nQueue<Integer> q=new ArrayDeque<>();for(int x:a)q.add(x);int k=0;while(!q.isEmpty())a[k++]=q.remove();for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "7 7 2\n",
+              "reasoning": "Both 7s leave before 2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.01.v3.practice",
+        "question": "Predict the exact output of \"Repeated arrivals\".",
+        "options": [
+          "1 2 3",
+          "7 7 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "FIFO is first in, first out.",
+          "Arrival order is independent of value."
+        ],
+        "explanation": "Both 7s leave before 2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.01.v3.check",
+        "question": "Which item does dequeue remove?",
+        "options": [
+          "The most recent item",
+          "The largest item",
+          "The earliest item still waiting",
+          "A random item"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "FIFO is first in, first out.",
+          "Arrival order is independent of value."
+        ],
+        "explanation": "A FIFO queue serves the earliest enqueued surviving item. Enqueue at the back and dequeue at the front; unlike a stack, removal preserves arrival order."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace an interleaved sequence of enqueue, peek and dequeue, including empty state."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.02.v3",
+    "planning_id": "expand.pattern.queue.02",
+    "title": "Circular buffer",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A circular buffer reuses vacated physical slots. For capacity 4, enqueue at (head+size)%4; dequeue by advancing head modulo 4 and decrementing size. Full and empty are distinguished by size. Tokens >=0 enqueue, -1 dequeues; an invalid operation is ignored.",
+    "concept_explanation": {
+      "title": "Circular buffer",
+      "text": "A circular buffer reuses vacated physical slots. For capacity 4, enqueue at (head+size)%4; dequeue by advancing head modulo 4 and decrementing size. Full and empty are distinguished by size. Tokens >=0 enqueue, -1 dequeues; an invalid operation is ignored."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Circular buffer",
+      "Instrument all four slots during wraparound and report full/empty errors rather than ignoring them."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,-1,-1,4,5,6]\nn=len(a)\nq=[0]*4;h=size=0\nfor x in a:\n    if x>=0:\n        if size<4:q[(h+size)%4]=x;size+=1\n    elif size:h=(h+1)%4;size-=1\nprint(*(q[(h+i)%4] for i in range(size)))\n",
+      "expected_stdout": "3 4 5 6\n",
+      "explanation": "A circular buffer reuses vacated physical slots. For capacity 4, enqueue at (head+size)%4; dequeue by advancing head modulo 4 and decrementing size. Full and empty are distinguished by size. Tokens >=0 enqueue, -1 dequeues; an invalid operation is ignored.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Wraparound",
+          "code": "a=[1,2,3,-1,-1,4,5,6]\nn=len(a)\nq=[0]*4;h=size=0\nfor x in a:\n    if x>=0:\n        if size<4:q[(h+size)%4]=x;size+=1\n    elif size:h=(h+1)%4;size-=1\nprint(*(q[(h+i)%4] for i in range(size)))\n",
+          "illustrative_output": "3 4 5 6\n",
+          "reasoning": "The queue reuses slots 0 and 1."
+        },
+        {
+          "label": "Full then empty",
+          "code": "a=[1,2,3,4,5,-1,-1,-1,-1,-1,7]\nn=len(a)\nq=[0]*4;h=size=0\nfor x in a:\n    if x>=0:\n        if size<4:q[(h+size)%4]=x;size+=1\n    elif size:h=(h+1)%4;size-=1\nprint(*(q[(h+i)%4] for i in range(size)))\n",
+          "illustrative_output": "7\n",
+          "reasoning": "Overflow and empty dequeue are ignored."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(1) per bounded ring operation; O(capacity) storage.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Wraparound",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[8]={1,2,3,-1,-1,4,5,6};int n=8;\nint q[4]={0};int h=0,size=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0){if(size<4){q[(h+size)%4]=x;size++;}}else if(size>0){h=(h+1)%4;size--;}}int out[4]={0};for(int i=0;i<size;i++)out[i]=q[(h+i)%4];for(int z=0;z<size;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 4 5 6\n",
+              "reasoning": "The queue reuses slots 0 and 1."
+            },
+            {
+              "label": "Full then empty",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[11]={1,2,3,4,5,-1,-1,-1,-1,-1,7};int n=11;\nint q[4]={0};int h=0,size=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0){if(size<4){q[(h+size)%4]=x;size++;}}else if(size>0){h=(h+1)%4;size--;}}int out[4]={0};for(int i=0;i<size;i++)out[i]=q[(h+i)%4];for(int z=0;z<size;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Overflow and empty dequeue are ignored."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(1) per bounded ring operation; O(capacity) storage.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Wraparound",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,-1,-1,4,5,6};int n=(int)a.size();\nint q[4]={0};int h=0,size=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0){if(size<4){q[(h+size)%4]=x;size++;}}else if(size>0){h=(h+1)%4;size--;}}int out[4]={0};for(int i=0;i<size;i++)out[i]=q[(h+i)%4];for(int z=0;z<size;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 4 5 6\n",
+              "reasoning": "The queue reuses slots 0 and 1."
+            },
+            {
+              "label": "Full then empty",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4,5,-1,-1,-1,-1,-1,7};int n=(int)a.size();\nint q[4]={0};int h=0,size=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0){if(size<4){q[(h+size)%4]=x;size++;}}else if(size>0){h=(h+1)%4;size--;}}int out[4]={0};for(int i=0;i<size;i++)out[i]=q[(h+i)%4];for(int z=0;z<size;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Overflow and empty dequeue are ignored."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(1) per bounded ring operation; O(capacity) storage.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Wraparound",
+              "code": "a=[1,2,3,-1,-1,4,5,6]\nn=len(a)\nq=[0]*4;h=size=0\nfor x in a:\n    if x>=0:\n        if size<4:q[(h+size)%4]=x;size+=1\n    elif size:h=(h+1)%4;size-=1\nprint(*(q[(h+i)%4] for i in range(size)))\n",
+              "illustrative_output": "3 4 5 6\n",
+              "reasoning": "The queue reuses slots 0 and 1."
+            },
+            {
+              "label": "Full then empty",
+              "code": "a=[1,2,3,4,5,-1,-1,-1,-1,-1,7]\nn=len(a)\nq=[0]*4;h=size=0\nfor x in a:\n    if x>=0:\n        if size<4:q[(h+size)%4]=x;size+=1\n    elif size:h=(h+1)%4;size-=1\nprint(*(q[(h+i)%4] for i in range(size)))\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Overflow and empty dequeue are ignored."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(1) per bounded ring operation; O(capacity) storage.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Wraparound",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,-1,-1,4,5,6};int n=a.length;\nint[] q=new int[4];int h=0,size=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0){if(size<4){q[(h+size)%4]=x;size++;}}else if(size>0){h=(h+1)%4;size--;}}int[] out=new int[4];for(int i=0;i<size;i++)out[i]=q[(h+i)%4];for(int z=0;z<size;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 4 5 6\n",
+              "reasoning": "The queue reuses slots 0 and 1."
+            },
+            {
+              "label": "Full then empty",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4,5,-1,-1,-1,-1,-1,7};int n=a.length;\nint[] q=new int[4];int h=0,size=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0){if(size<4){q[(h+size)%4]=x;size++;}}else if(size>0){h=(h+1)%4;size--;}}int[] out=new int[4];for(int i=0;i<size;i++)out[i]=q[(h+i)%4];for(int z=0;z<size;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "7\n",
+              "reasoning": "Overflow and empty dequeue are ignored."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.02.v3.practice",
+        "question": "Predict the exact output of \"Full then empty\".",
+        "options": [
+          "3 4 5 6",
+          "No output",
+          "7",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Logical position wraps through physical storage.",
+          "Capacity must be positive."
+        ],
+        "explanation": "Overflow and empty dequeue are ignored."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.02.v3.check",
+        "question": "What is the next insertion slot in a nonfull ring?",
+        "options": [
+          "head - size",
+          "size alone always",
+          "head alone",
+          "(head + size) % capacity"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Logical position wraps through physical storage.",
+          "Capacity must be positive."
+        ],
+        "explanation": "A circular buffer reuses vacated physical slots. For capacity 4, enqueue at (head+size)%4; dequeue by advancing head modulo 4 and decrementing size. Full and empty are distinguished by size. Tokens >=0 enqueue, -1 dequeues; an invalid operation is ignored."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Instrument all four slots during wraparound and report full/empty errors rather than ignoring them."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.03.v3",
+    "planning_id": "expand.pattern.queue.03",
+    "title": "Deque endpoints",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A deque supports insertion and removal at both ends. In this fixture, nonnegative tokens append at the back, -1 removes front, and -2 removes back. Empty removals are ignored; the explicit buffer reserves room for the entire small trace.",
+    "concept_explanation": {
+      "title": "Deque endpoints",
+      "text": "A deque supports insertion and removal at both ends. In this fixture, nonnegative tokens append at the back, -1 removes front, and -2 removes back. Empty removals are ignored; the explicit buffer reserves room for the entire small trace."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Deque endpoints",
+      "Add push-front and test all four endpoint operations in a ring implementation."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,-1,4,-2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor x in a:\n    if x>=0:q.append(x)\n    elif q:\n        if x==-1:q.popleft()\n        else:q.pop()\nprint(*q)\n",
+      "expected_stdout": "2 3\n",
+      "explanation": "A deque supports insertion and removal at both ends. In this fixture, nonnegative tokens append at the back, -1 removes front, and -2 removes back. Empty removals are ignored; the explicit buffer reserves room for the entire small trace.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Both ends",
+          "code": "a=[1,2,3,-1,4,-2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor x in a:\n    if x>=0:q.append(x)\n    elif q:\n        if x==-1:q.popleft()\n        else:q.pop()\nprint(*q)\n",
+          "illustrative_output": "2 3\n",
+          "reasoning": "Remove 1 from front and 4 from back."
+        },
+        {
+          "label": "Mixed arrivals",
+          "code": "a=[6,7,-2,8,9,-1]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor x in a:\n    if x>=0:q.append(x)\n    elif q:\n        if x==-1:q.popleft()\n        else:q.pop()\nprint(*q)\n",
+          "illustrative_output": "8 9\n",
+          "reasoning": "Remove 7 at back, then 6 at front."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(1) per endpoint operation using a deque or appropriately managed ring; this bounded linear-buffer trace does not reuse all front slots.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Both ends",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,2,3,-1,4,-2};int n=6;\nint q[32]={0};int h=0,t=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)q[t++]=x;else if(h<t){if(x==-1)h++;else t--;}}int out[32]={0};int k=0;for(int i=h;i<t;i++)out[k++]=q[i];for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 3\n",
+              "reasoning": "Remove 1 from front and 4 from back."
+            },
+            {
+              "label": "Mixed arrivals",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={6,7,-2,8,9,-1};int n=6;\nint q[32]={0};int h=0,t=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)q[t++]=x;else if(h<t){if(x==-1)h++;else t--;}}int out[32]={0};int k=0;for(int i=h;i<t;i++)out[k++]=q[i];for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "8 9\n",
+              "reasoning": "Remove 7 at back, then 6 at front."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(1) per endpoint operation using a deque or appropriately managed ring; this bounded linear-buffer trace does not reuse all front slots.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Both ends",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,-1,4,-2};int n=(int)a.size();\nstd::deque<int> q;for(int x:a){if(x>=0)q.push_back(x);else if(!q.empty()){if(x==-1)q.pop_front();else q.pop_back();}}int k=0;for(int x:q)a[k++]=x;n=k;for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 3\n",
+              "reasoning": "Remove 1 from front and 4 from back."
+            },
+            {
+              "label": "Mixed arrivals",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={6,7,-2,8,9,-1};int n=(int)a.size();\nstd::deque<int> q;for(int x:a){if(x>=0)q.push_back(x);else if(!q.empty()){if(x==-1)q.pop_front();else q.pop_back();}}int k=0;for(int x:q)a[k++]=x;n=k;for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "8 9\n",
+              "reasoning": "Remove 7 at back, then 6 at front."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(1) per endpoint operation using a deque or appropriately managed ring; this bounded linear-buffer trace does not reuse all front slots.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Both ends",
+              "code": "a=[1,2,3,-1,4,-2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor x in a:\n    if x>=0:q.append(x)\n    elif q:\n        if x==-1:q.popleft()\n        else:q.pop()\nprint(*q)\n",
+              "illustrative_output": "2 3\n",
+              "reasoning": "Remove 1 from front and 4 from back."
+            },
+            {
+              "label": "Mixed arrivals",
+              "code": "a=[6,7,-2,8,9,-1]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor x in a:\n    if x>=0:q.append(x)\n    elif q:\n        if x==-1:q.popleft()\n        else:q.pop()\nprint(*q)\n",
+              "illustrative_output": "8 9\n",
+              "reasoning": "Remove 7 at back, then 6 at front."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(1) per endpoint operation using a deque or appropriately managed ring; this bounded linear-buffer trace does not reuse all front slots.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Both ends",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,-1,4,-2};int n=a.length;\nDeque<Integer> q=new ArrayDeque<>();for(int x:a){if(x>=0)q.addLast(x);else if(!q.isEmpty()){if(x==-1)q.removeFirst();else q.removeLast();}}int k=0;for(int x:q)a[k++]=x;n=k;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 3\n",
+              "reasoning": "Remove 1 from front and 4 from back."
+            },
+            {
+              "label": "Mixed arrivals",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={6,7,-2,8,9,-1};int n=a.length;\nDeque<Integer> q=new ArrayDeque<>();for(int x:a){if(x>=0)q.addLast(x);else if(!q.isEmpty()){if(x==-1)q.removeFirst();else q.removeLast();}}int k=0;for(int x:q)a[k++]=x;n=k;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "8 9\n",
+              "reasoning": "Remove 7 at back, then 6 at front."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.03.v3.practice",
+        "question": "Predict the exact output of \"Mixed arrivals\".",
+        "options": [
+          "2 3",
+          "No output",
+          "An error occurs",
+          "8 9"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Front and rear are both accessible.",
+          "The endpoint contract determines the removal order."
+        ],
+        "explanation": "Remove 7 at back, then 6 at front."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.03.v3.check",
+        "question": "What extra capability distinguishes a deque from a FIFO queue?",
+        "options": [
+          "Operations at both ends",
+          "Automatic numeric sorting",
+          "Constant-time arbitrary middle insertion",
+          "Only removing from the rear"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Front and rear are both accessible.",
+          "The endpoint contract determines the removal order."
+        ],
+        "explanation": "A deque supports insertion and removal at both ends. In this fixture, nonnegative tokens append at the back, -1 removes front, and -2 removes back. Empty removals are ignored; the explicit buffer reserves room for the entire small trace."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Add push-front and test all four endpoint operations in a ring implementation."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.04.v3",
+    "planning_id": "expand.pattern.queue.04",
+    "title": "Queue using stacks",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Two stacks can implement FIFO: push into an input stack; when the output stack is empty, move all input items to output. That reversal exposes the oldest item at the output top. Do not transfer on every dequeue.",
+    "concept_explanation": {
+      "title": "Queue using stacks",
+      "text": "Two stacks can implement FIFO: push into an input stack; when the output stack is empty, move all input items to output. That reversal exposes the oldest item at the output top. Do not transfer on every dequeue."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Queue using stacks",
+      "Prove amortized constant dequeue and test an empty queue."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,-1,3,-1,-1]\nn=len(a)\nins=[];outs=[];ans=[]\nfor x in a:\n    if x>=0:ins.append(x)\n    else:\n        if not outs:\n            while ins:outs.append(ins.pop())\n        if outs:ans.append(outs.pop())\nprint(*ans)\n",
+      "expected_stdout": "1 2 3\n",
+      "explanation": "Two stacks can implement FIFO: push into an input stack; when the output stack is empty, move all input items to output. That reversal exposes the oldest item at the output top. Do not transfer on every dequeue.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Interleaved",
+          "code": "a=[1,2,-1,3,-1,-1]\nn=len(a)\nins=[];outs=[];ans=[]\nfor x in a:\n    if x>=0:ins.append(x)\n    else:\n        if not outs:\n            while ins:outs.append(ins.pop())\n        if outs:ans.append(outs.pop())\nprint(*ans)\n",
+          "illustrative_output": "1 2 3\n",
+          "reasoning": "The second dequeue uses the still-populated output stack."
+        },
+        {
+          "label": "Two batches",
+          "code": "a=[5,-1,7,8,-1,-1]\nn=len(a)\nins=[];outs=[];ans=[]\nfor x in a:\n    if x>=0:ins.append(x)\n    else:\n        if not outs:\n            while ins:outs.append(ins.pop())\n        if outs:ans.append(outs.pop())\nprint(*ans)\n",
+          "illustrative_output": "5 7 8\n",
+          "reasoning": "Refill output only after it is empty."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(1) amortized per queue operation, O(n) worst-case one transfer, O(n) storage.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Interleaved",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,2,-1,3,-1,-1};int n=6;\nint in[32]={0};int out[32]={0};int ans[32]={0};int t=0,u=0,k=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)in[t++]=x;else{if(u==0)while(t>0)out[u++]=in[--t];if(u>0)ans[k++]=out[--u];}}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)ans[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "The second dequeue uses the still-populated output stack."
+            },
+            {
+              "label": "Two batches",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={5,-1,7,8,-1,-1};int n=6;\nint in[32]={0};int out[32]={0};int ans[32]={0};int t=0,u=0,k=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)in[t++]=x;else{if(u==0)while(t>0)out[u++]=in[--t];if(u>0)ans[k++]=out[--u];}}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)ans[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "5 7 8\n",
+              "reasoning": "Refill output only after it is empty."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(1) amortized per queue operation, O(n) worst-case one transfer, O(n) storage.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Interleaved",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,-1,3,-1,-1};int n=(int)a.size();\nint in[32]={0};int out[32]={0};int ans[32]={0};int t=0,u=0,k=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)in[t++]=x;else{if(u==0)while(t>0)out[u++]=in[--t];if(u>0)ans[k++]=out[--u];}}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<ans[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "The second dequeue uses the still-populated output stack."
+            },
+            {
+              "label": "Two batches",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,-1,7,8,-1,-1};int n=(int)a.size();\nint in[32]={0};int out[32]={0};int ans[32]={0};int t=0,u=0,k=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)in[t++]=x;else{if(u==0)while(t>0)out[u++]=in[--t];if(u>0)ans[k++]=out[--u];}}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<ans[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "5 7 8\n",
+              "reasoning": "Refill output only after it is empty."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(1) amortized per queue operation, O(n) worst-case one transfer, O(n) storage.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Interleaved",
+              "code": "a=[1,2,-1,3,-1,-1]\nn=len(a)\nins=[];outs=[];ans=[]\nfor x in a:\n    if x>=0:ins.append(x)\n    else:\n        if not outs:\n            while ins:outs.append(ins.pop())\n        if outs:ans.append(outs.pop())\nprint(*ans)\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "The second dequeue uses the still-populated output stack."
+            },
+            {
+              "label": "Two batches",
+              "code": "a=[5,-1,7,8,-1,-1]\nn=len(a)\nins=[];outs=[];ans=[]\nfor x in a:\n    if x>=0:ins.append(x)\n    else:\n        if not outs:\n            while ins:outs.append(ins.pop())\n        if outs:ans.append(outs.pop())\nprint(*ans)\n",
+              "illustrative_output": "5 7 8\n",
+              "reasoning": "Refill output only after it is empty."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(1) amortized per queue operation, O(n) worst-case one transfer, O(n) storage.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Interleaved",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,-1,3,-1,-1};int n=a.length;\nint[] in=new int[32];int[] out=new int[32];int[] ans=new int[32];int t=0,u=0,k=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)in[t++]=x;else{if(u==0)while(t>0)out[u++]=in[--t];if(u>0)ans[k++]=out[--u];}}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(ans[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "1 2 3\n",
+              "reasoning": "The second dequeue uses the still-populated output stack."
+            },
+            {
+              "label": "Two batches",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,-1,7,8,-1,-1};int n=a.length;\nint[] in=new int[32];int[] out=new int[32];int[] ans=new int[32];int t=0,u=0,k=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0)in[t++]=x;else{if(u==0)while(t>0)out[u++]=in[--t];if(u>0)ans[k++]=out[--u];}}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(ans[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "5 7 8\n",
+              "reasoning": "Refill output only after it is empty."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.04.v3.practice",
+        "question": "Predict the exact output of \"Two batches\".",
+        "options": [
+          "5 7 8",
+          "1 2 3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Old output entries must leave before new arrivals.",
+          "Each element is moved between stacks at most once."
+        ],
+        "explanation": "Refill output only after it is empty."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.04.v3.check",
+        "question": "When should input-stack items be moved to output?",
+        "options": [
+          "After every enqueue",
+          "Only when the output stack is empty and a dequeue needs an item",
+          "Before every operation regardless of state",
+          "Never"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Old output entries must leave before new arrivals.",
+          "Each element is moved between stacks at most once."
+        ],
+        "explanation": "Two stacks can implement FIFO: push into an input stack; when the output stack is empty, move all input items to output. That reversal exposes the oldest item at the output top. Do not transfer on every dequeue."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Prove amortized constant dequeue and test an empty queue."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.05.v3",
+    "planning_id": "expand.pattern.queue.05",
+    "title": "Stack using queues",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A stack can be simulated with one FIFO queue by rotating old elements behind each new push. The newest item becomes the front. Pop then removes the front in constant time, at the cost of linear push.",
+    "concept_explanation": {
+      "title": "Stack using queues",
+      "text": "A stack can be simulated with one FIFO queue by rotating old elements behind each new push. The newest item becomes the front. Pop then removes the front in constant time, at the cost of linear push."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Stack using queues",
+      "Compare with a two-queue stack and count operations on long push sequences."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,-1,3,-1,-1]\nn=len(a)\nfrom collections import deque\nq=deque();ans=[]\nfor x in a:\n    if x>=0:\n        q.append(x)\n        for _ in range(len(q)-1):q.append(q.popleft())\n    elif q:ans.append(q.popleft())\nprint(*ans)\n",
+      "expected_stdout": "2 3 1\n",
+      "explanation": "A stack can be simulated with one FIFO queue by rotating old elements behind each new push. The newest item becomes the front. Pop then removes the front in constant time, at the cost of linear push.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Push and pop",
+          "code": "a=[1,2,-1,3,-1,-1]\nn=len(a)\nfrom collections import deque\nq=deque();ans=[]\nfor x in a:\n    if x>=0:\n        q.append(x)\n        for _ in range(len(q)-1):q.append(q.popleft())\n    elif q:ans.append(q.popleft())\nprint(*ans)\n",
+          "illustrative_output": "2 3 1\n",
+          "reasoning": "The latest value leaves first."
+        },
+        {
+          "label": "All pushes first",
+          "code": "a=[4,5,6,-1,-1]\nn=len(a)\nfrom collections import deque\nq=deque();ans=[]\nfor x in a:\n    if x>=0:\n        q.append(x)\n        for _ in range(len(q)-1):q.append(q.popleft())\n    elif q:ans.append(q.popleft())\nprint(*ans)\n",
+          "illustrative_output": "6 5\n",
+          "reasoning": "The queue front acts as stack top."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(n) push, O(1) pop, O(n) storage; bounded C fixture capacity 64.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Push and pop",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={1,2,-1,3,-1,-1};int n=6;\nint q[64]={0};int ans[32]={0};int h=0,size=0,k=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0){q[(h+size)%64]=x;size++;for(int j=1;j<size;j++){int v=q[h];h=(h+1)%64;q[(h+size-1)%64]=v;}}else if(size>0){ans[k++]=q[h];h=(h+1)%64;size--;}}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)ans[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "2 3 1\n",
+              "reasoning": "The latest value leaves first."
+            },
+            {
+              "label": "All pushes first",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={4,5,6,-1,-1};int n=5;\nint q[64]={0};int ans[32]={0};int h=0,size=0,k=0;for(int i=0;i<n;i++){int x=a[i];if(x>=0){q[(h+size)%64]=x;size++;for(int j=1;j<size;j++){int v=q[h];h=(h+1)%64;q[(h+size-1)%64]=v;}}else if(size>0){ans[k++]=q[h];h=(h+1)%64;size--;}}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)ans[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "6 5\n",
+              "reasoning": "The queue front acts as stack top."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(n) push, O(1) pop, O(n) storage; bounded C fixture capacity 64.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Push and pop",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,-1,3,-1,-1};int n=(int)a.size();\nstd::queue<int> q;int k=0;for(int x:a){if(x>=0){q.push(x);for(size_t j=1;j<q.size();j++){int v=q.front();q.pop();q.push(v);}}else if(!q.empty()){a[k++]=q.front();q.pop();}}n=k;for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "2 3 1\n",
+              "reasoning": "The latest value leaves first."
+            },
+            {
+              "label": "All pushes first",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,5,6,-1,-1};int n=(int)a.size();\nstd::queue<int> q;int k=0;for(int x:a){if(x>=0){q.push(x);for(size_t j=1;j<q.size();j++){int v=q.front();q.pop();q.push(v);}}else if(!q.empty()){a[k++]=q.front();q.pop();}}n=k;for(int i=0;i<n;i++){if(i)std::cout<<\" \";std::cout<<a[i];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "6 5\n",
+              "reasoning": "The queue front acts as stack top."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(n) push, O(1) pop, O(n) storage; bounded C fixture capacity 64.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Push and pop",
+              "code": "a=[1,2,-1,3,-1,-1]\nn=len(a)\nfrom collections import deque\nq=deque();ans=[]\nfor x in a:\n    if x>=0:\n        q.append(x)\n        for _ in range(len(q)-1):q.append(q.popleft())\n    elif q:ans.append(q.popleft())\nprint(*ans)\n",
+              "illustrative_output": "2 3 1\n",
+              "reasoning": "The latest value leaves first."
+            },
+            {
+              "label": "All pushes first",
+              "code": "a=[4,5,6,-1,-1]\nn=len(a)\nfrom collections import deque\nq=deque();ans=[]\nfor x in a:\n    if x>=0:\n        q.append(x)\n        for _ in range(len(q)-1):q.append(q.popleft())\n    elif q:ans.append(q.popleft())\nprint(*ans)\n",
+              "illustrative_output": "6 5\n",
+              "reasoning": "The queue front acts as stack top."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(n) push, O(1) pop, O(n) storage; bounded C fixture capacity 64.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Push and pop",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,-1,3,-1,-1};int n=a.length;\nQueue<Integer> q=new ArrayDeque<>();int k=0;for(int x:a){if(x>=0){q.add(x);for(int j=1;j<q.size();j++)q.add(q.remove());}else if(!q.isEmpty())a[k++]=q.remove();}n=k;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "2 3 1\n",
+              "reasoning": "The latest value leaves first."
+            },
+            {
+              "label": "All pushes first",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,5,6,-1,-1};int n=a.length;\nQueue<Integer> q=new ArrayDeque<>();int k=0;for(int x:a){if(x>=0){q.add(x);for(int j=1;j<q.size();j++)q.add(q.remove());}else if(!q.isEmpty())a[k++]=q.remove();}n=k;for(int i=0;i<n;i++){if(i>0)System.out.print(\" \");System.out.print(a[i]);}System.out.println();\n}}\n",
+              "illustrative_output": "6 5\n",
+              "reasoning": "The queue front acts as stack top."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.05.v3.practice",
+        "question": "Predict the exact output of \"All pushes first\".",
+        "options": [
+          "2 3 1",
+          "6 5",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "After enqueue, the new item is at the back.",
+          "Rotate exactly the older elements behind it."
+        ],
+        "explanation": "The queue front acts as stack top."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.05.v3.check",
+        "question": "Which operation pays the rotation cost in this design?",
+        "options": [
+          "Pop only",
+          "Peek only",
+          "Push",
+          "No operation"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "After enqueue, the new item is at the back.",
+          "Rotate exactly the older elements behind it."
+        ],
+        "explanation": "A stack can be simulated with one FIFO queue by rotating old elements behind each new push. The newest item becomes the front. Pop then removes the front in constant time, at the cost of linear push."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare with a two-queue stack and count operations on long push sequences."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.06.v3",
+    "planning_id": "expand.pattern.queue.06",
+    "title": "Monotonic deque",
+    "version": "1.0.0",
+    "skill_id": "dsa.fixed_sliding_window",
+    "srs_concept_tag": "dsa.fixed_sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A monotonic deque keeps candidates in priority order while allowing old indices to expire from the front. After adding each value, remove smaller-or-equal tail candidates; the remaining indices are in increasing arrival order and decreasing value order.",
+    "concept_explanation": {
+      "title": "Monotonic deque",
+      "text": "A monotonic deque keeps candidates in priority order while allowing old indices to expire from the front. After adding each value, remove smaller-or-equal tail candidates; the remaining indices are in increasing arrival order and decreasing value order."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Monotonic deque",
+      "Draw the deque after each insertion for [4,1,3,2,5]."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,2,4,1]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(*(a[i] for i in q))\n",
+      "expected_stdout": "5 4 1\n",
+      "explanation": "A monotonic deque keeps candidates in priority order while allowing old indices to expire from the front. After adding each value, remove smaller-or-equal tail candidates; the remaining indices are in increasing arrival order and decreasing value order.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Dominated tail",
+          "code": "a=[5,2,4,1]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(*(a[i] for i in q))\n",
+          "illustrative_output": "5 4 1\n",
+          "reasoning": "4 removes the older 2."
+        },
+        {
+          "label": "Equal candidates",
+          "code": "a=[3,3,1]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(*(a[i] for i in q))\n",
+          "illustrative_output": "3 1\n",
+          "reasoning": "The newer 3 dominates the earlier 3."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(n) amortized insert work, O(n) candidates without expiration.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Dominated tail",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={5,2,4,1};int n=4;\nint q[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[q[t-1]]<=a[i])t--;q[t++]=i;}int out[32]={0};for(int i=0;i<t;i++)out[i]=a[q[i]];for(int z=0;z<t;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "4 removes the older 2."
+            },
+            {
+              "label": "Equal candidates",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={3,3,1};int n=3;\nint q[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[q[t-1]]<=a[i])t--;q[t++]=i;}int out[32]={0};for(int i=0;i<t;i++)out[i]=a[q[i]];for(int z=0;z<t;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "The newer 3 dominates the earlier 3."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(n) amortized insert work, O(n) candidates without expiration.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Dominated tail",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,2,4,1};int n=(int)a.size();\nint q[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[q[t-1]]<=a[i])t--;q[t++]=i;}int out[32]={0};for(int i=0;i<t;i++)out[i]=a[q[i]];for(int z=0;z<t;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "4 removes the older 2."
+            },
+            {
+              "label": "Equal candidates",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,3,1};int n=(int)a.size();\nint q[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&a[q[t-1]]<=a[i])t--;q[t++]=i;}int out[32]={0};for(int i=0;i<t;i++)out[i]=a[q[i]];for(int z=0;z<t;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "The newer 3 dominates the earlier 3."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(n) amortized insert work, O(n) candidates without expiration.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Dominated tail",
+              "code": "a=[5,2,4,1]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(*(a[i] for i in q))\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "4 removes the older 2."
+            },
+            {
+              "label": "Equal candidates",
+              "code": "a=[3,3,1]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(*(a[i] for i in q))\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "The newer 3 dominates the earlier 3."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(n) amortized insert work, O(n) candidates without expiration.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Dominated tail",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,2,4,1};int n=a.length;\nint[] q=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&a[q[t-1]]<=a[i])t--;q[t++]=i;}int[] out=new int[32];for(int i=0;i<t;i++)out[i]=a[q[i]];for(int z=0;z<t;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "5 4 1\n",
+              "reasoning": "4 removes the older 2."
+            },
+            {
+              "label": "Equal candidates",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,3,1};int n=a.length;\nint[] q=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&a[q[t-1]]<=a[i])t--;q[t++]=i;}int[] out=new int[32];for(int i=0;i<t;i++)out[i]=a[q[i]];for(int z=0;z<t;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 1\n",
+              "reasoning": "The newer 3 dominates the earlier 3."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.06.v3.practice",
+        "question": "Predict the exact output of \"Equal candidates\".",
+        "options": [
+          "5 4 1",
+          "No output",
+          "3 1",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "For maximum queries, larger is preferable.",
+          "Newer indices survive longer in future windows."
+        ],
+        "explanation": "The newer 3 dominates the earlier 3."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.06.v3.check",
+        "question": "Why can the newer greater value eliminate a smaller older tail candidate?",
+        "options": [
+          "It always has a smaller index",
+          "The deque sorts every input value",
+          "The older value was never inserted",
+          "It is at least as good and expires no earlier"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "For maximum queries, larger is preferable.",
+          "Newer indices survive longer in future windows."
+        ],
+        "explanation": "A monotonic deque keeps candidates in priority order while allowing old indices to expire from the front. After adding each value, remove smaller-or-equal tail candidates; the remaining indices are in increasing arrival order and decreasing value order."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw the deque after each insertion for [4,1,3,2,5]."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.07.v3",
+    "planning_id": "expand.pattern.queue.07",
+    "title": "Window maximum",
+    "version": "1.0.0",
+    "skill_id": "dsa.fixed_sliding_window",
+    "srs_concept_tag": "dsa.fixed_sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A maximum window deque combines value dominance and index expiration. For each right index, expire front indices <= right-k, remove dominated tail indices, then append right. The front identifies the current maximum once the window is complete.",
+    "concept_explanation": {
+      "title": "Window maximum",
+      "text": "A maximum window deque combines value dominance and index expiration. For each right index, expire front indices <= right-k, remove dominated tail indices, then append right. The front identifies the current maximum once the window is complete."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Window maximum",
+      "Compare against max of each explicit window for every k in a small array."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,2,5,4]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-3:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=3-1:out.append(a[q[0]])\nprint(*out)\n",
+      "expected_stdout": "3 5 5\n",
+      "explanation": "A maximum window deque combines value dominance and index expiration. For each right index, expire front indices <= right-k, remove dominated tail indices, then append right. The front identifies the current maximum once the window is complete.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Window of three",
+          "code": "a=[1,3,2,5,4]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-3:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=3-1:out.append(a[q[0]])\nprint(*out)\n",
+          "illustrative_output": "3 5 5\n",
+          "reasoning": "Each front is the largest valid active candidate."
+        },
+        {
+          "label": "Window of one",
+          "code": "a=[4,1,2]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-1:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=1-1:out.append(a[q[0]])\nprint(*out)\n",
+          "illustrative_output": "4 1 2\n",
+          "reasoning": "Each singleton maximum equals its only value."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(n) amortized time; O(k) active candidates, O(n-k+1) output.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Window of three",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[5]={1,3,2,5,4};int n=5;\nint q[32]={0};int out[32]={0};int h=0,t=0,k=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-3)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;if(i>=3-1)out[k++]=a[q[h]];}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "3 5 5\n",
+              "reasoning": "Each front is the largest valid active candidate."
+            },
+            {
+              "label": "Window of one",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={4,1,2};int n=3;\nint q[32]={0};int out[32]={0};int h=0,t=0,k=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-1)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;if(i>=1-1)out[k++]=a[q[h]];}for(int z=0;z<k;z++){if(z)putchar(32);printf(\"%lld\",(long long)out[z]);}putchar(10);\nreturn 0;}\n",
+              "illustrative_output": "4 1 2\n",
+              "reasoning": "Each singleton maximum equals its only value."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(n) amortized time; O(k) active candidates, O(n-k+1) output.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Window of three",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,2,5,4};int n=(int)a.size();\nint q[32]={0};int out[32]={0};int h=0,t=0,k=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-3)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;if(i>=3-1)out[k++]=a[q[h]];}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "3 5 5\n",
+              "reasoning": "Each front is the largest valid active candidate."
+            },
+            {
+              "label": "Window of one",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,1,2};int n=(int)a.size();\nint q[32]={0};int out[32]={0};int h=0,t=0,k=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-1)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;if(i>=1-1)out[k++]=a[q[h]];}for(int z=0;z<k;z++){if(z)std::cout<<\" \";std::cout<<out[z];}std::cout<<\"\\n\";\n}\n",
+              "illustrative_output": "4 1 2\n",
+              "reasoning": "Each singleton maximum equals its only value."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(n) amortized time; O(k) active candidates, O(n-k+1) output.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Window of three",
+              "code": "a=[1,3,2,5,4]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-3:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=3-1:out.append(a[q[0]])\nprint(*out)\n",
+              "illustrative_output": "3 5 5\n",
+              "reasoning": "Each front is the largest valid active candidate."
+            },
+            {
+              "label": "Window of one",
+              "code": "a=[4,1,2]\nn=len(a)\nfrom collections import deque\nq=deque();out=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-1:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\n    if i>=1-1:out.append(a[q[0]])\nprint(*out)\n",
+              "illustrative_output": "4 1 2\n",
+              "reasoning": "Each singleton maximum equals its only value."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(n) amortized time; O(k) active candidates, O(n-k+1) output.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Window of three",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,2,5,4};int n=a.length;\nint[] q=new int[32];int[] out=new int[32];int h=0,t=0,k=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-3)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;if(i>=3-1)out[k++]=a[q[h]];}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "3 5 5\n",
+              "reasoning": "Each front is the largest valid active candidate."
+            },
+            {
+              "label": "Window of one",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,1,2};int n=a.length;\nint[] q=new int[32];int[] out=new int[32];int h=0,t=0,k=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-1)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;if(i>=1-1)out[k++]=a[q[h]];}for(int z=0;z<k;z++){if(z>0)System.out.print(\" \");System.out.print(out[z]);}System.out.println();\n}}\n",
+              "illustrative_output": "4 1 2\n",
+              "reasoning": "Each singleton maximum equals its only value."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.07.v3.practice",
+        "question": "Predict the exact output of \"Window of one\".",
+        "options": [
+          "3 5 5",
+          "No output",
+          "An error occurs",
+          "4 1 2"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A deque may contain fewer than k candidates.",
+          "It must contain only live indices."
+        ],
+        "explanation": "Each singleton maximum equals its only value."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.07.v3.check",
+        "question": "When is the front value a complete window maximum?",
+        "options": [
+          "After i>=k-1 and expired indices have been removed",
+          "Before the first item arrives",
+          "Only when the deque has k entries",
+          "Only if the input is sorted"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "A deque may contain fewer than k candidates.",
+          "It must contain only live indices."
+        ],
+        "explanation": "A maximum window deque combines value dominance and index expiration. For each right index, expire front indices <= right-k, remove dominated tail indices, then append right. The front identifies the current maximum once the window is complete."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare against max of each explicit window for every k in a small array."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.08.v3",
+    "planning_id": "expand.pattern.queue.08",
+    "title": "Expired indices",
+    "version": "1.0.0",
+    "skill_id": "dsa.fixed_sliding_window",
+    "srs_concept_tag": "dsa.fixed_sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Expiration is an index condition, not a value condition. For current right index r and length k, valid indices are r-k+1..r. Remove any candidate at or before r-k, even if its value is still the greatest.",
+    "concept_explanation": {
+      "title": "Expired indices",
+      "text": "Expiration is an index condition, not a value condition. For current right index r and length k, valid indices are r-k+1..r. Remove any candidate at or before r-k, even if its value is still the greatest."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Expired indices",
+      "Trace duplicate maximum values where the older occurrence expires before the newer."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[9,1,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(a[q[0]])\n",
+      "expected_stdout": "2\n",
+      "explanation": "Expiration is an index condition, not a value condition. For current right index r and length k, valid indices are r-k+1..r. Remove any candidate at or before r-k, even if its value is still the greatest.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Old maximum expires",
+          "code": "a=[9,1,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(a[q[0]])\n",
+          "illustrative_output": "2\n",
+          "reasoning": "At r=2, index 0 is no longer in the window."
+        },
+        {
+          "label": "Maximum remains",
+          "code": "a=[1,9,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(a[q[0]])\n",
+          "illustrative_output": "9\n",
+          "reasoning": "Index 1 is still valid."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(n) total operations, O(k) active candidate space.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Old maximum expires",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={9,1,2};int n=3;\nint q[32]={0};int h=0,t=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;}printf(\"%lld\\n\",(long long)(a[q[h]]));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "At r=2, index 0 is no longer in the window."
+            },
+            {
+              "label": "Maximum remains",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={1,9,2};int n=3;\nint q[32]={0};int h=0,t=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;}printf(\"%lld\\n\",(long long)(a[q[h]]));\nreturn 0;}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Index 1 is still valid."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(n) total operations, O(k) active candidate space.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Old maximum expires",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={9,1,2};int n=(int)a.size();\nint q[32]={0};int h=0,t=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;}std::cout<<(a[q[h]])<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "At r=2, index 0 is no longer in the window."
+            },
+            {
+              "label": "Maximum remains",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,9,2};int n=(int)a.size();\nint q[32]={0};int h=0,t=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;}std::cout<<(a[q[h]])<<\"\\n\";\n}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Index 1 is still valid."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(n) total operations, O(k) active candidate space.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Old maximum expires",
+              "code": "a=[9,1,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(a[q[0]])\n",
+              "illustrative_output": "2\n",
+              "reasoning": "At r=2, index 0 is no longer in the window."
+            },
+            {
+              "label": "Maximum remains",
+              "code": "a=[1,9,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft()\n    while q and a[q[-1]]<=x:q.pop()\n    q.append(i)\nprint(a[q[0]])\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Index 1 is still valid."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(n) total operations, O(k) active candidate space.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Old maximum expires",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={9,1,2};int n=a.length;\nint[] q=new int[32];int h=0,t=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;}System.out.println(a[q[h]]);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "At r=2, index 0 is no longer in the window."
+            },
+            {
+              "label": "Maximum remains",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,9,2};int n=a.length;\nint[] q=new int[32];int h=0,t=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2)h++;while(h<t&&a[q[t-1]]<=a[i])t--;q[t++]=i;}System.out.println(a[q[h]]);\n}}\n",
+              "illustrative_output": "9\n",
+              "reasoning": "Index 1 is still valid."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.08.v3.practice",
+        "question": "Predict the exact output of \"Maximum remains\".",
+        "options": [
+          "9",
+          "2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The active window starts at 3.",
+          "Compare candidate index against r-k."
+        ],
+        "explanation": "Index 1 is still valid."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.08.v3.check",
+        "question": "At r=5,k=3, which indices must expire?",
+        "options": [
+          "All indices >=3",
+          "All indices <=2",
+          "Only values smaller than current",
+          "Exactly index 5"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The active window starts at 3.",
+          "Compare candidate index against r-k."
+        ],
+        "explanation": "Expiration is an index condition, not a value condition. For current right index r and length k, valid indices are r-k+1..r. Remove any candidate at or before r-k, even if its value is still the greatest."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace duplicate maximum values where the older occurrence expires before the newer."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.09.v3",
+    "planning_id": "expand.pattern.queue.09",
+    "title": "Tie policy",
+    "version": "1.0.0",
+    "skill_id": "dsa.fixed_sliding_window",
+    "srs_concept_tag": "dsa.fixed_sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "When equal maxima occur, a deque may retain the older candidate or replace it with the newer one. Both yield the same maximum value, but they can return different maximum indices. The contract determines the tie policy.",
+    "concept_explanation": {
+      "title": "Tie policy",
+      "text": "When equal maxima occur, a deque may retain the older candidate or replace it with the newer one. Both yield the same maximum value, but they can return different maximum indices. The contract determines the tie policy."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Tie policy",
+      "Return earliest maximum index per window and test repeated equal values."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[5,5,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and (a[q[-1]]<x or (0==1 and a[q[-1]]==x)):q.pop()\n    q.append(i)\nprint(q[0])\n",
+      "expected_stdout": "0\n",
+      "explanation": "When equal maxima occur, a deque may retain the older candidate or replace it with the newer one. Both yield the same maximum value, but they can return different maximum indices. The contract determines the tie policy.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Keep oldest equal",
+          "code": "a=[5,5,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and (a[q[-1]]<x or (0==1 and a[q[-1]]==x)):q.pop()\n    q.append(i)\nprint(q[0])\n",
+          "illustrative_output": "0\n",
+          "reasoning": "Strict tail removal preserves the first 5."
+        },
+        {
+          "label": "Keep newest equal",
+          "code": "a=[5,5,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and (a[q[-1]]<x or (1==1 and a[q[-1]]==x)):q.pop()\n    q.append(i)\nprint(q[0])\n",
+          "illustrative_output": "1\n",
+          "reasoning": "Non-strict tail removal keeps the second 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(n) amortized work, O(n) candidate storage for this unexpired trace.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Keep oldest equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={5,5,2};int n=3;\nint q[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&(a[q[t-1]]<a[i]||(0==1&&a[q[t-1]]==a[i])))t--;q[t++]=i;}printf(\"%lld\\n\",(long long)(q[0]));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Strict tail removal preserves the first 5."
+            },
+            {
+              "label": "Keep newest equal",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={5,5,2};int n=3;\nint q[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&(a[q[t-1]]<a[i]||(1==1&&a[q[t-1]]==a[i])))t--;q[t++]=i;}printf(\"%lld\\n\",(long long)(q[0]));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Non-strict tail removal keeps the second 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(n) amortized work, O(n) candidate storage for this unexpired trace.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Keep oldest equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,5,2};int n=(int)a.size();\nint q[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&(a[q[t-1]]<a[i]||(0==1&&a[q[t-1]]==a[i])))t--;q[t++]=i;}std::cout<<(q[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Strict tail removal preserves the first 5."
+            },
+            {
+              "label": "Keep newest equal",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,5,2};int n=(int)a.size();\nint q[32]={0};int t=0;for(int i=0;i<n;i++){while(t>0&&(a[q[t-1]]<a[i]||(1==1&&a[q[t-1]]==a[i])))t--;q[t++]=i;}std::cout<<(q[0])<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Non-strict tail removal keeps the second 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(n) amortized work, O(n) candidate storage for this unexpired trace.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Keep oldest equal",
+              "code": "a=[5,5,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and (a[q[-1]]<x or (0==1 and a[q[-1]]==x)):q.pop()\n    q.append(i)\nprint(q[0])\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Strict tail removal preserves the first 5."
+            },
+            {
+              "label": "Keep newest equal",
+              "code": "a=[5,5,2]\nn=len(a)\nfrom collections import deque\nq=deque()\nfor i,x in enumerate(a):\n    while q and (a[q[-1]]<x or (1==1 and a[q[-1]]==x)):q.pop()\n    q.append(i)\nprint(q[0])\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Non-strict tail removal keeps the second 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(n) amortized work, O(n) candidate storage for this unexpired trace.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Keep oldest equal",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,5,2};int n=a.length;\nint[] q=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&(a[q[t-1]]<a[i]||(0==1&&a[q[t-1]]==a[i])))t--;q[t++]=i;}System.out.println(q[0]);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "Strict tail removal preserves the first 5."
+            },
+            {
+              "label": "Keep newest equal",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,5,2};int n=a.length;\nint[] q=new int[32];int t=0;for(int i=0;i<n;i++){while(t>0&&(a[q[t-1]]<a[i]||(1==1&&a[q[t-1]]==a[i])))t--;q[t++]=i;}System.out.println(q[0]);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "Non-strict tail removal keeps the second 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.09.v3.practice",
+        "question": "Predict the exact output of \"Keep newest equal\".",
+        "options": [
+          "0",
+          "1",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "An equal candidate can be a valid earlier tie winner.",
+          "Preserve it if earliest index matters."
+        ],
+        "explanation": "Non-strict tail removal keeps the second 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.09.v3.check",
+        "question": "Which policy retains the earliest maximum index?",
+        "options": [
+          "Pop smaller or equal values",
+          "Always pop every value",
+          "Pop only strictly smaller tail values",
+          "Sort the original array"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "An equal candidate can be a valid earlier tie winner.",
+          "Preserve it if earliest index matters."
+        ],
+        "explanation": "When equal maxima occur, a deque may retain the older candidate or replace it with the newer one. Both yield the same maximum value, but they can return different maximum indices. The contract determines the tie policy."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Return earliest maximum index per window and test repeated equal values."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.queue.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.queue.10.v3",
+    "planning_id": "expand.pattern.queue.10",
+    "title": "Amortized operations",
+    "version": "1.0.0",
+    "skill_id": "dsa.fixed_sliding_window",
+    "srs_concept_tag": "dsa.fixed_sliding_window",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A monotonic deque's front and back removals share one aggregate bound. Each index enters once; it leaves at most once, whether expired or dominated. Count total modifications for a fixed-window scan.",
+    "concept_explanation": {
+      "title": "Amortized operations",
+      "text": "A monotonic deque's front and back removals share one aggregate bound. Each index enters once; it leaves at most once, whether expired or dominated. Count total modifications for a fixed-window scan."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Amortized operations",
+      "Instrument the total operations on constant, increasing, decreasing and random inputs."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,4]\nn=len(a)\nfrom collections import deque\nq=deque();push=pop=0\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft();pop+=1\n    while q and a[q[-1]]<=x:q.pop();pop+=1\n    q.append(i);push+=1\nprint(push,pop)\n",
+      "expected_stdout": "4 3\n",
+      "explanation": "A monotonic deque's front and back removals share one aggregate bound. Each index enters once; it leaves at most once, whether expired or dominated. Count total modifications for a fixed-window scan.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Increasing",
+          "code": "a=[1,2,3,4]\nn=len(a)\nfrom collections import deque\nq=deque();push=pop=0\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft();pop+=1\n    while q and a[q[-1]]<=x:q.pop();pop+=1\n    q.append(i);push+=1\nprint(push,pop)\n",
+          "illustrative_output": "4 3\n",
+          "reasoning": "Every new value removes the previous candidate."
+        },
+        {
+          "label": "Decreasing",
+          "code": "a=[4,3,2,1]\nn=len(a)\nfrom collections import deque\nq=deque();push=pop=0\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft();pop+=1\n    while q and a[q[-1]]<=x:q.pop();pop+=1\n    q.append(i);push+=1\nprint(push,pop)\n",
+          "illustrative_output": "4 2\n",
+          "reasoning": "Two old front indices expire."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "library": "C: explicit fixed buffer with head, tail and size; use modular indices for a ring. No standard generic deque.",
+          "complexity": "O(n) aggregate time, O(k) active candidates.",
+          "pitfall": "Check full and empty before indexing; fixture buffers are bounded.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Increasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,3,4};int n=4;\nint q[32]={0};int h=0,t=0,push=0,pop=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2){h++;pop++;}while(h<t&&a[q[t-1]]<=a[i]){t--;pop++;}q[t++]=i;push++;}printf(\"%lld %lld\\n\",(long long)(push),(long long)(pop));\nreturn 0;}\n",
+              "illustrative_output": "4 3\n",
+              "reasoning": "Every new value removes the previous candidate."
+            },
+            {
+              "label": "Decreasing",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={4,3,2,1};int n=4;\nint q[32]={0};int h=0,t=0,push=0,pop=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2){h++;pop++;}while(h<t&&a[q[t-1]]<=a[i]){t--;pop++;}q[t++]=i;push++;}printf(\"%lld %lld\\n\",(long long)(push),(long long)(pop));\nreturn 0;}\n",
+              "illustrative_output": "4 2\n",
+              "reasoning": "Two old front indices expire."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "library": "C++: queue, deque and stack container adaptors; front/back before pop, which returns void.",
+          "complexity": "O(n) aggregate time, O(k) active candidates.",
+          "pitfall": "Do not call front/back on empty containers.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Increasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nint q[32]={0};int h=0,t=0,push=0,pop=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2){h++;pop++;}while(h<t&&a[q[t-1]]<=a[i]){t--;pop++;}q[t++]=i;push++;}std::cout<<(push)<<\" \"<<(pop)<<\"\\n\";\n}\n",
+              "illustrative_output": "4 3\n",
+              "reasoning": "Every new value removes the previous candidate."
+            },
+            {
+              "label": "Decreasing",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,3,2,1};int n=(int)a.size();\nint q[32]={0};int h=0,t=0,push=0,pop=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2){h++;pop++;}while(h<t&&a[q[t-1]]<=a[i]){t--;pop++;}q[t++]=i;push++;}std::cout<<(push)<<\" \"<<(pop)<<\"\\n\";\n}\n",
+              "illustrative_output": "4 2\n",
+              "reasoning": "Two old front indices expire."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "library": "Python: collections.deque for O(1) end operations; list front removal shifts elements.",
+          "complexity": "O(n) aggregate time, O(k) active candidates.",
+          "pitfall": "Do not use repeated list.pop(0) for large queues.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Increasing",
+              "code": "a=[1,2,3,4]\nn=len(a)\nfrom collections import deque\nq=deque();push=pop=0\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft();pop+=1\n    while q and a[q[-1]]<=x:q.pop();pop+=1\n    q.append(i);push+=1\nprint(push,pop)\n",
+              "illustrative_output": "4 3\n",
+              "reasoning": "Every new value removes the previous candidate."
+            },
+            {
+              "label": "Decreasing",
+              "code": "a=[4,3,2,1]\nn=len(a)\nfrom collections import deque\nq=deque();push=pop=0\nfor i,x in enumerate(a):\n    while q and q[0]<=i-2:q.popleft();pop+=1\n    while q and a[q[-1]]<=x:q.pop();pop+=1\n    q.append(i);push+=1\nprint(push,pop)\n",
+              "illustrative_output": "4 2\n",
+              "reasoning": "Two old front indices expire."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "library": "Java: ArrayDeque implements Queue and Deque; poll returns null on empty, remove throws.",
+          "complexity": "O(n) aggregate time, O(k) active candidates.",
+          "pitfall": "Do not unbox null from peek/poll.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Increasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nint[] q=new int[32];int h=0,t=0,push=0,pop=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2){h++;pop++;}while(h<t&&a[q[t-1]]<=a[i]){t--;pop++;}q[t++]=i;push++;}System.out.println((push)+\" \"+(pop));\n}}\n",
+              "illustrative_output": "4 3\n",
+              "reasoning": "Every new value removes the previous candidate."
+            },
+            {
+              "label": "Decreasing",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,3,2,1};int n=a.length;\nint[] q=new int[32];int h=0,t=0,push=0,pop=0;for(int i=0;i<n;i++){while(h<t&&q[h]<=i-2){h++;pop++;}while(h<t&&a[q[t-1]]<=a[i]){t--;pop++;}q[t++]=i;push++;}System.out.println((push)+\" \"+(pop));\n}}\n",
+              "illustrative_output": "4 2\n",
+              "reasoning": "Two old front indices expire."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.queue.10.v3.practice",
+        "question": "Predict the exact output of \"Decreasing\".",
+        "options": [
+          "4 3",
+          "No output",
+          "4 2",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Charge removal to the index's insertion.",
+          "The same index cannot expire after being dominated and removed."
+        ],
+        "explanation": "Two old front indices expire."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.queue.10.v3.check",
+        "question": "Why is total removal count <=n even with two while loops?",
+        "options": [
+          "Each loop runs only once per entire input",
+          "The input is always sorted",
+          "Deque capacity is always one",
+          "Each index is removed permanently at most once"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Charge removal to the index's insertion.",
+          "The same index cannot expire after being dominated and removed."
+        ],
+        "explanation": "A monotonic deque's front and back removals share one aggregate bound. Each index enters once; it leaves at most once, whether expired or dominated. Count total modifications for a fixed-window scan."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Instrument the total operations on constant, increasing, decreasing and random inputs."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
