@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "kinetic.git_se.001.v2",
+    "lesson_id": "kinetic.git_se.001.v2",
+    "planning_id": "plan.git_se.001",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Git working tree",
+    "domain": "git_se",
+    "description": "The working tree contains editable files. The index records the next proposed commit snapshot, and HEAD identifies the currently checked-out commit. Changes in one location do not automatically update the others.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Git working tree and apply it to a new case.",
+      "Make an edit, inspect status, stage it and compare each state."
+    ],
+    "concept_explanation": {
+      "title": "Git working tree",
+      "text": "The working tree contains editable files. The index records the next proposed commit snapshot, and HEAD identifies the currently checked-out commit. Changes in one location do not automatically update the others."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "You edit a tracked file without staging it. Where is the change initially?",
+      "explanation": "The working tree differs from the index."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.001.v2.practice",
+        "question": "You edit a tracked file without staging it. Where is the change initially?",
+        "options": [
+          "Index only",
+          "Working tree",
+          "Remote repository",
+          "Previous commit"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "An edit changes the file on disk.",
+          "No staging action has occurred."
+        ],
+        "explanation": "The working tree differs from the index."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.001.v2.check",
+        "question": "Which command summarizes staged and unstaged changes?",
+        "options": [
+          "git push",
+          "git init",
+          "git status",
+          "git clone"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "You need a state report.",
+          "It compares working tree, index and HEAD."
+        ],
+        "explanation": "git status reports repository state."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Make an edit, inspect status, stage it and compare each state."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.003.v2",
+    "lesson_id": "kinetic.git_se.003.v2",
+    "planning_id": "plan.git_se.003",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Commits",
+    "domain": "git_se",
+    "description": "A commit records a repository snapshot and metadata, usually with one or more parents. Staging selects the snapshot contents; committing does not automatically publish it to a remote.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Commits and apply it to a new case.",
+      "Create two small commits with descriptive messages and inspect their parent relationship."
+    ],
+    "concept_explanation": {
+      "title": "Commits",
+      "text": "A commit records a repository snapshot and metadata, usually with one or more parents. Staging selects the snapshot contents; committing does not automatically publish it to a remote."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A staged edit is committed locally. Is it automatically pushed?",
+      "explanation": "The commit is local until shared."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.003.v2.practice",
+        "question": "A staged edit is committed locally. Is it automatically pushed?",
+        "options": [
+          "Yes, always",
+          "Only when a file is new",
+          "Only when HEAD is detached",
+          "No"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Commit and remote publication differ.",
+          "A push is a separate operation."
+        ],
+        "explanation": "The commit is local until shared."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.003.v2.check",
+        "question": "Which command ordinarily creates a commit from staged changes?",
+        "options": [
+          "git commit",
+          "git fetch",
+          "git status",
+          "git branch"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The index holds the proposed snapshot.",
+          "Record it in history."
+        ],
+        "explanation": "git commit records the staged snapshot."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create two small commits with descriptive messages and inspect their parent relationship."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.004.v2",
+    "lesson_id": "kinetic.git_se.004.v2",
+    "planning_id": "plan.git_se.004",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.branching_strategies",
+    "srs_concept_tag": "software_engineering.branching_strategies",
+    "title": "Branches",
+    "domain": "git_se",
+    "description": "A branch is a movable name referring to a commit. A new branch can share existing history, and new commits advance the checked-out branch without rewriting other branch names.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Branches and apply it to a new case.",
+      "Create two diverging branches and draw their commit graph."
+    ],
+    "concept_explanation": {
+      "title": "Branches",
+      "text": "A branch is a movable name referring to a commit. A new branch can share existing history, and new commits advance the checked-out branch without rewriting other branch names."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Create a branch at the current commit. Does Git copy every repository file into a new history?",
+      "explanation": "A branch initially references the existing commit."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.004.v2.practice",
+        "question": "Create a branch at the current commit. Does Git copy every repository file into a new history?",
+        "options": [
+          "No, it creates another reference",
+          "Yes, duplicates every commit",
+          "Yes, deletes the original branch",
+          "Only copies untracked files"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Branches are lightweight references.",
+          "Both can point to the same commit."
+        ],
+        "explanation": "A branch initially references the existing commit."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.004.v2.check",
+        "question": "After switching to branch feature and committing, which branch normally advances?",
+        "options": [
+          "Every branch",
+          "feature",
+          "Only main",
+          "Remote main automatically"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The checked-out branch is updated.",
+          "Other references remain unchanged."
+        ],
+        "explanation": "feature advances to the new commit."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create two diverging branches and draw their commit graph."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.005.v2",
+    "lesson_id": "kinetic.git_se.005.v2",
+    "planning_id": "plan.git_se.005",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.merge_rebase",
+    "srs_concept_tag": "software_engineering.merge_rebase",
+    "title": "Merge",
+    "domain": "git_se",
+    "description": "A merge integrates histories. If the target is a descendant of the current commit, a fast-forward may move the branch pointer without creating a merge commit. Diverged histories can require a merge commit with multiple parents.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Merge and apply it to a new case.",
+      "Draw fast-forward and divergent merge graphs."
+    ],
+    "concept_explanation": {
+      "title": "Merge",
+      "text": "A merge integrates histories. If the target is a descendant of the current commit, a fast-forward may move the branch pointer without creating a merge commit. Diverged histories can require a merge commit with multiple parents."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Main and feature have diverged. A normal successful non-fast-forward merge records what?",
+      "explanation": "The merge commit links both lines of history."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.005.v2.practice",
+        "question": "Main and feature have diverged. A normal successful non-fast-forward merge records what?",
+        "options": [
+          "Deletes all feature commits",
+          "A merge commit with both histories as parents",
+          "Always rewrites every main commit",
+          "Only changes a filename"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Two histories must be connected.",
+          "A merge commit can reference two parents."
+        ],
+        "explanation": "The merge commit links both lines of history."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.005.v2.check",
+        "question": "Main is an ancestor of feature and fast-forward is allowed. What can happen?",
+        "options": [
+          "Feature history must be deleted",
+          "Every commit is replaced",
+          "Main moves to feature's tip without a merge commit",
+          "All files become untracked"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "No divergence needs combining.",
+          "A pointer advance suffices."
+        ],
+        "explanation": "A fast-forward advances the reference."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Draw fast-forward and divergent merge graphs."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.006.v2",
+    "lesson_id": "kinetic.git_se.006.v2",
+    "planning_id": "plan.git_se.006",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.merge_rebase",
+    "srs_concept_tag": "software_engineering.merge_rebase",
+    "title": "Rebase",
+    "domain": "git_se",
+    "description": "Rebase reapplies commits onto a different base, creating replacement commit identities for the replayed commits. This can simplify local history but rewriting shared commits requires coordination.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Rebase and apply it to a new case.",
+      "Compare the graph after merge and rebase on a disposable branch."
+    ],
+    "concept_explanation": {
+      "title": "Rebase",
+      "text": "Rebase reapplies commits onto a different base, creating replacement commit identities for the replayed commits. This can simplify local history but rewriting shared commits requires coordination."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A local feature branch is rebased onto updated main. What usually changes?",
+      "explanation": "Rebase creates replacement commit objects."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.006.v2.practice",
+        "question": "A local feature branch is rebased onto updated main. What usually changes?",
+        "options": [
+          "Every remote branch automatically",
+          "Only file permissions",
+          "Identities of replayed commits",
+          "The repository name"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Commit parents contribute to identity.",
+          "Replayed commits have new parents."
+        ],
+        "explanation": "Rebase creates replacement commit objects."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.006.v2.check",
+        "question": "Why avoid casually rebasing a branch others already use?",
+        "options": [
+          "It cannot ever finish",
+          "It deletes Git itself",
+          "It disables tests",
+          "It rewrites shared history and can disrupt collaborators"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Others may reference old commits.",
+          "Coordinate history changes."
+        ],
+        "explanation": "Shared history rewriting requires coordination."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare the graph after merge and rebase on a disposable branch."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.007.v2",
+    "lesson_id": "kinetic.git_se.007.v2",
+    "planning_id": "plan.git_se.007",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.merge_rebase",
+    "srs_concept_tag": "software_engineering.merge_rebase",
+    "title": "Conflicts",
+    "domain": "git_se",
+    "description": "A conflict occurs when Git cannot automatically reconcile changes, often because overlapping edits disagree. Resolve intended behavior, stage resolved files and complete the merge or rebase.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Conflicts and apply it to a new case.",
+      "Create a conflict in a scratch repository and resolve it with a test."
+    ],
+    "concept_explanation": {
+      "title": "Conflicts",
+      "text": "A conflict occurs when Git cannot automatically reconcile changes, often because overlapping edits disagree. Resolve intended behavior, stage resolved files and complete the merge or rebase."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Two branches edit the same line differently. Git reports conflict. First useful action?",
+      "explanation": "A resolution should preserve intended behavior."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.007.v2.practice",
+        "question": "Two branches edit the same line differently. Git reports conflict. First useful action?",
+        "options": [
+          "Delete the repository",
+          "Push immediately",
+          "Keep random conflict markers",
+          "Inspect both changes and decide the intended combined behavior"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The conflict needs a semantic decision.",
+          "Inspect context before choosing."
+        ],
+        "explanation": "A resolution should preserve intended behavior."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.007.v2.check",
+        "question": "After removing conflict markers and testing a merge resolution, what records the resolved file in the index?",
+        "options": [
+          "git add",
+          "git fetch",
+          "git clone",
+          "git log"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The resolved file must be staged.",
+          "git add updates the index."
+        ],
+        "explanation": "Stage the resolution before completing the merge."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Create a conflict in a scratch repository and resolve it with a test."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.008.v2",
+    "lesson_id": "kinetic.git_se.008.v2",
+    "planning_id": "plan.git_se.008",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Remote tracking",
+    "domain": "git_se",
+    "description": "Remote-tracking references such as origin/main describe the last fetched state of a remote branch. Fetch updates remote information without automatically integrating it into the current branch.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Remote tracking and apply it to a new case.",
+      "Inspect ahead/behind counts and choose merge or rebase deliberately."
+    ],
+    "concept_explanation": {
+      "title": "Remote tracking",
+      "text": "Remote-tracking references such as origin/main describe the last fetched state of a remote branch. Fetch updates remote information without automatically integrating it into the current branch."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Which operation refreshes origin/main without merging into the current branch?",
+      "explanation": "Fetch updates remote-tracking references."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.008.v2.practice",
+        "question": "Which operation refreshes origin/main without merging into the current branch?",
+        "options": [
+          "git fetch origin",
+          "git commit",
+          "git add",
+          "git init"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Retrieve remote objects and references.",
+          "Do not integrate them yet."
+        ],
+        "explanation": "Fetch updates remote-tracking references."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.008.v2.check",
+        "question": "After fetching, local main differs from origin/main. Does that alone mean local files changed?",
+        "options": [
+          "Yes always",
+          "No",
+          "Only if files are staged",
+          "Only if origin uses HTTPS"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Fetch does not ordinarily modify the checked-out files.",
+          "Compare references separately."
+        ],
+        "explanation": "The working tree need not change."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Inspect ahead/behind counts and choose merge or rebase deliberately."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.009.v2",
+    "lesson_id": "kinetic.git_se.009.v2",
+    "planning_id": "plan.git_se.009",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.code_review",
+    "srs_concept_tag": "software_engineering.code_review",
+    "title": "Pull requests",
+    "domain": "git_se",
+    "description": "A pull request proposes integrating changes and provides a place for review, discussion and automated checks. It is not itself a Git commit or proof of correctness. Small coherent changes make review easier.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Pull requests and apply it to a new case.",
+      "Prepare a PR description with scope, tests, limitations and rollback notes."
+    ],
+    "concept_explanation": {
+      "title": "Pull requests",
+      "text": "A pull request proposes integrating changes and provides a place for review, discussion and automated checks. It is not itself a Git commit or proof of correctness. Small coherent changes make review easier."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A pull request has failing tests. What is an appropriate next step?",
+      "explanation": "Failing checks require investigation."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.009.v2.practice",
+        "question": "A pull request has failing tests. What is an appropriate next step?",
+        "options": [
+          "Merge blindly",
+          "Investigate failures and update the branch or document an authorized exception",
+          "Delete the failing test always",
+          "Assume the PR title guarantees quality"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "CI is evidence about the proposed changes.",
+          "Resolve or explicitly review failures."
+        ],
+        "explanation": "Failing checks require investigation."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.009.v2.check",
+        "question": "What makes a PR easier to review?",
+        "options": [
+          "Thousands of unrelated edits",
+          "No description",
+          "A focused change with tests and clear rationale",
+          "Only generated binary files"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Limit scope.",
+          "Explain expected behavior and verification."
+        ],
+        "explanation": "Focused evidence supports review."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Prepare a PR description with scope, tests, limitations and rollback notes."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.010.v2",
+    "lesson_id": "kinetic.git_se.010.v2",
+    "planning_id": "plan.git_se.010",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Revert",
+    "domain": "git_se",
+    "description": "git revert creates a new commit that applies the inverse of an earlier change, preserving published history. Conflicts can still occur if later work depends on the reverted change.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Revert and apply it to a new case.",
+      "Revert a test commit in a scratch repository and inspect history."
+    ],
+    "concept_explanation": {
+      "title": "Revert",
+      "text": "git revert creates a new commit that applies the inverse of an earlier change, preserving published history. Conflicts can still occur if later work depends on the reverted change."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Undo a faulty published commit without rewriting history. Which command is generally appropriate?",
+      "explanation": "Revert creates a new commit."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.010.v2.practice",
+        "question": "Undo a faulty published commit without rewriting history. Which command is generally appropriate?",
+        "options": [
+          "git reset --hard HEAD~1",
+          "git clean -fd",
+          "git revert",
+          "git init"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Preserve existing shared commits.",
+          "Record an inverse change."
+        ],
+        "explanation": "Revert creates a new commit."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.010.v2.check",
+        "question": "Does reverting an old commit guarantee no conflicts?",
+        "options": [
+          "Yes, always",
+          "Only if the repository is public",
+          "Only if the commit is large",
+          "No"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Later edits may overlap.",
+          "Inverse changes can conflict."
+        ],
+        "explanation": "Resolve conflicts and verify the resulting behavior."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Revert a test commit in a scratch repository and inspect history."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.git_se.011.v2",
+    "lesson_id": "kinetic.git_se.011.v2",
+    "planning_id": "plan.git_se.011",
+    "version": "1.0.0",
+    "skill_id": "software_engineering.git_version_control",
+    "srs_concept_tag": "software_engineering.git_version_control",
+    "title": "Reset",
+    "domain": "git_se",
+    "description": "git reset can move the current branch or HEAD and optionally change the index and working tree. Soft reset preserves index and files; mixed reset resets index; hard reset also overwrites tracked working-tree changes. Use destructive modes carefully.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Reset and apply it to a new case.",
+      "Experiment only in a disposable repository and compare soft, mixed and hard reset."
+    ],
+    "concept_explanation": {
+      "title": "Reset",
+      "text": "git reset can move the current branch or HEAD and optionally change the index and working tree. Soft reset preserves index and files; mixed reset resets index; hard reset also overwrites tracked working-tree changes. Use destructive modes carefully."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Which reset mode preserves both staged and working-tree contents while moving HEAD?",
+      "explanation": "Soft reset moves HEAD while preserving index and files."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.git_se.011.v2.practice",
+        "question": "Which reset mode preserves both staged and working-tree contents while moving HEAD?",
+        "options": [
+          "--hard",
+          "--mixed",
+          "--merge always",
+          "--soft"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Only the reference should move.",
+          "Index and files must stay intact."
+        ],
+        "explanation": "Soft reset moves HEAD while preserving index and files."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.git_se.011.v2.check",
+        "question": "Which common reset mode can discard uncommitted tracked edits?",
+        "options": [
+          "--hard",
+          "--soft",
+          "git status",
+          "git fetch"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "It resets the working tree too.",
+          "Uncommitted changes may be lost."
+        ],
+        "explanation": "Hard reset can overwrite tracked work."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Experiment only in a disposable repository and compare soft, mixed and hard reset."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  }
+]
