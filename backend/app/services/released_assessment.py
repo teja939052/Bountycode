@@ -38,15 +38,15 @@ async def _seen(session, uid):
 async def catalog(session, uid, skill_id=None):
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
-    active = {r.simulation_states.get("skill_id"): r.lesson_id.removeprefix(PREFIX)
-              for r in rows if not r.completed}
+    active = {r.simulation_states.get("skill_id"): (r.lesson_id.removeprefix(PREFIX),r.content_version)
+              for r in rows if not r.completed and not (r.simulation_states or {}).get("withdrawn")}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
     groups = {}
     for q in await reserved_assessment_items(session, skill_id):
         skill = q["skill_id"]
         if skill not in installed or not is_canonical(skill):
             continue
-        if q["id"] not in seen or active.get(skill) == q["id"]:
+        if q["id"] not in seen or active.get(skill) == (q["id"],q["version"]):
             entry = groups.setdefault(skill, {"skill_id":skill,"available":0})
             entry["available"] += 1
     return sorted(groups.values(), key=lambda x:x["skill_id"])
@@ -98,16 +98,17 @@ async def start(session, uid, skill, *, repair_mission_id=None, review_card_id=N
             raise HTTPException(409, "Review is not due yet")
     rows = await _sessions(session, uid)
     for row in rows:
-        if row.completed or row.simulation_states.get("skill_id") != skill:
+        if row.completed or row.simulation_states.get("skill_id") != skill or row.simulation_states.get("withdrawn"):
+            continue
+        q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True, allow_reserved=True)
+        if not _valid(q, skill):
+            row.simulation_states = {**row.simulation_states,"withdrawn":True}
             continue
         if repair_mission_id is not None and row.simulation_states.get("repair_mission_id") != str(repair_mission_id):
             raise HTTPException(409, "Finish the active independent check before starting a repair follow-up")
         if review_card_id is not None and row.simulation_states.get("review_card_id") != str(review_card_id):
             raise HTTPException(409, "Finish the active independent check before starting a due review")
-        q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True, allow_reserved=True)
-        if _valid(q, skill):
-            return _view(row,q)
-        raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
+        return _view(row,q)
     seen = await _seen(session,uid)
     reserved = await reserved_assessment_items(session, skill)
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
@@ -152,6 +153,8 @@ async def view(session, uid, session_id):
         raise HTTPException(404, "Assessment not found")
     if row.completed:
         return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"], **_repair_context(row)}
+    if (row.simulation_states or {}).get("withdrawn"):
+        raise HTTPException(409, "Assessment was withdrawn; start a new check")
     q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=row.content_version,allow_reserved=True)
     if not _valid(q,row.simulation_states["skill_id"]):
         raise HTTPException(409, "Assessment release no longer available")
@@ -164,6 +167,8 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     ).with_for_update())).scalar_one_or_none()
     if row is None:
         raise HTTPException(404,"Assessment not found")
+    if (row.simulation_states or {}).get("withdrawn"):
+        raise HTTPException(409,"Assessment was withdrawn; start a new check")
     if row.content_version != version:
         raise HTTPException(409,"Assessment version changed")
     prior = (row.step_results or {}).get("submission")
