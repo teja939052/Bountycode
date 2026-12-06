@@ -146,6 +146,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cloudflare Pages API proxy regressions
+        run: node --test scripts/pages-proxy.test.mjs
+
       - name: Released practice client contracts
         run: npx vitest run src/services/api/releasedPractice.test.ts
 
