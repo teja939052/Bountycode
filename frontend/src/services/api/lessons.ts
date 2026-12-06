@@ -48,7 +48,20 @@ export type LessonProgress = {
   xp_earned: number;
 };
 
+export type LessonLearningContext = {
+  skill_id: string | null;
+  status: "preview_only" | "unmapped" | "skill_not_installed" | "available" | "no_released_check";
+  assessment_available: number;
+  mastery: {level:string; recorded_attempts:number} | null;
+  open_repair_count: number;
+};
+
 export const lessonsApi = {
+  learningContext: (lessonId:string) =>
+    requestWithRetry<LessonLearningContext>(
+      `/api/v1/lessons/${encodeURIComponent(lessonId)}/learning-context`, {cache:"no-store"}
+    ),
+
   list: (track?: string) =>
     requestWithRetry(
       `/api/v1/lessons${track ? `?track=${encodeURIComponent(track)}` : ""}`
