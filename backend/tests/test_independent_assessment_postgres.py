@@ -122,6 +122,13 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                                 assert dynamic[0]["teaching_cases"] == cases
                                 assert all("teaching_cases" not in q for q in dto["assessment"]["questions"])
 
+                            lenses = raw.get("worked_example", {}).get("language_lenses")
+                            if lenses:
+                                multilingual = [step for step in dto["steps"] if "language_lenses" in step]
+                                assert len(multilingual) == 1, slug
+                                assert multilingual[0]["language_lenses"] == lenses
+                                assert set(lenses) == {"c", "cpp", "python", "java"}
+                                assert all("language_lenses" not in q for q in dto["assessment"]["questions"])
                             assert all("correct_index" not in step for step in dto["steps"])
                             assert all("correct_index" not in q and "hints" not in q
                                        for q in dto["assessment"]["questions"])
