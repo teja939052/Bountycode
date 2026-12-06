@@ -23,8 +23,27 @@ def test_draft_curriculum_identity_and_release_boundary():
         for unit in group["units"]:
             assert unit["planning_id"] not in expected
             expected[unit["planning_id"]] = {"topic": unit["title"], "domain": "shared_programming"}
+    ct = expansion["computational_thinking"]
+    assert ct["target_units"] == expansion["targets"]["computational_thinking"] == 90
+    ct_units = [u for group in ct["groups"] for u in group["units"]]
+    assert len(ct_units) == len({u["planning_id"] for u in ct_units}) == 90
+    for unit in ct_units:
+        pid = unit["planning_id"]
+        if pid in expected:
+            assert expected[pid]["topic"] == unit["title"]
+            assert expected[pid]["domain"] == "ct"
+        else:
+            expected[pid] = {"topic": unit["title"], "domain": "ct"}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 173
+    assert len(lessons) >= 212
+    ct_authored = [u for u in ct_units if u["status"] == "DRAFT_AUTHORED"]
+    assert len(ct_authored) == expansion["progress"]["ct_units_authored"]
+    for unit in ct_authored:
+        row = lessons[unit["draft_lesson_id"]]
+        assert row["planning_id"] == unit["planning_id"]
+        assert row["teaching_mode"] == unit["teaching_mode"]
+    assert not ({u["legacy_planning_id"] for u in ct["legacy_overlap"]} & {u["planning_id"] for u in ct_units})
+    assert all(u["related_foundation_id"] in lessons for u in ct["legacy_overlap"])
     authored = {r["planning_id"]: r["lesson_id"] for r in lessons.values()}
     for group in expansion["foundations"]:
         for unit in group["units"]:
