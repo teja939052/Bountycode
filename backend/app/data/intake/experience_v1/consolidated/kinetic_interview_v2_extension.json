@@ -1,0 +1,382 @@
+[
+  {
+    "slug": "kinetic.interview.012.v2",
+    "lesson_id": "kinetic.interview.012.v2",
+    "planning_id": "plan.interview.012",
+    "version": "1.0.0",
+    "skill_id": "interview.technical",
+    "srs_concept_tag": "interview.technical",
+    "title": "SQL interview",
+    "domain": "interview",
+    "description": "SQL interview answers should establish the result grain, filters, joins, grouping and treatment of NULLs or duplicates. Explain a tiny test table before optimizing.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain SQL interview and apply it to a new case.",
+      "Write a query counting orders per customer including zero, then verify on a tiny table."
+    ],
+    "concept_explanation": {
+      "title": "SQL interview",
+      "text": "SQL interview answers should establish the result grain, filters, joins, grouping and treatment of NULLs or duplicates. Explain a tiny test table before optimizing."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Asked for every customer including those with no orders. Which join fits?",
+      "explanation": "LEFT JOIN retains unmatched customers."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.interview.012.v2.practice",
+        "question": "Asked for every customer including those with no orders. Which join fits?",
+        "options": [
+          "Customers LEFT JOIN Orders",
+          "Customers INNER JOIN Orders",
+          "CROSS JOIN always",
+          "GROUP BY with no join"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Preserve all customer rows.",
+          "Missing order values must be NULL-extended."
+        ],
+        "explanation": "LEFT JOIN retains unmatched customers."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.interview.012.v2.check",
+        "question": "Asked why COUNT(order_id) differs from COUNT(*) after that join. Which explanation is correct?",
+        "options": [
+          "Both always identical",
+          "COUNT(order_id) skips NULL unmatched IDs; COUNT(*) counts output rows",
+          "COUNT(*) skips all NULL rows",
+          "Neither counts rows"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Inspect an unmatched customer row.",
+          "COUNT(expression) ignores NULL."
+        ],
+        "explanation": "The aggregates measure different quantities."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write a query counting orders per customer including zero, then verify on a tiny table."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.interview.013.v2",
+    "lesson_id": "kinetic.interview.013.v2",
+    "planning_id": "plan.interview.013",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.oops",
+    "srs_concept_tag": "cs_fundamentals.oops",
+    "title": "OOP interview",
+    "domain": "interview",
+    "description": "Explain OOP through actual behavior and trade-offs, not memorized definitions. Distinguish object state, contracts, dispatch and ownership; acknowledge that languages implement these differently.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain OOP interview and apply it to a new case.",
+      "Give language-specific examples of polymorphism in C, C++, Python and Java."
+    ],
+    "concept_explanation": {
+      "title": "OOP interview",
+      "text": "Explain OOP through actual behavior and trade-offs, not memorized definitions. Distinguish object state, contracts, dispatch and ownership; acknowledge that languages implement these differently."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Asked how encapsulation helps an account object. Strongest answer?",
+      "explanation": "A checked withdrawal is a concrete encapsulation example."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.interview.013.v2.practice",
+        "question": "Asked how encapsulation helps an account object. Strongest answer?",
+        "options": [
+          "Every field must be global",
+          "It restricts updates through operations that preserve balance invariants",
+          "It means every class inherits another",
+          "It guarantees no bugs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Name a specific invariant.",
+          "Explain how operations enforce it."
+        ],
+        "explanation": "A checked withdrawal is a concrete encapsulation example."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.interview.013.v2.check",
+        "question": "Asked to compare inheritance and composition. What is the best distinction?",
+        "options": [
+          "They are identical",
+          "Composition requires every method virtual",
+          "Inheritance models substitutable is-a behavior; composition combines collaborators",
+          "Inheritance always improves design"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Use relationship and contract.",
+          "Give a small example."
+        ],
+        "explanation": "The distinction concerns substitutability and delegation."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Give language-specific examples of polymorphism in C, C++, Python and Java."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.interview.014.v2",
+    "lesson_id": "kinetic.interview.014.v2",
+    "planning_id": "plan.interview.014",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.operating_systems",
+    "srs_concept_tag": "cs_fundamentals.operating_systems",
+    "title": "OS interview",
+    "domain": "interview",
+    "description": "An OS interview answer should explain mechanism, purpose and a concrete trade-off. Distinguish scheduling, synchronization and memory rather than collapsing them into performance terminology.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain OS interview and apply it to a new case.",
+      "Explain a race-condition example and how a synchronization primitive addresses it."
+    ],
+    "concept_explanation": {
+      "title": "OS interview",
+      "text": "An OS interview answer should explain mechanism, purpose and a concrete trade-off. Distinguish scheduling, synchronization and memory rather than collapsing them into performance terminology."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Why can two threads in one process need a mutex?",
+      "explanation": "A mutex coordinates access to shared state."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.interview.014.v2.practice",
+        "question": "Why can two threads in one process need a mutex?",
+        "options": [
+          "Threads never share memory",
+          "A mutex increases CPU clock speed",
+          "They may access shared writable state concurrently",
+          "Every thread is a separate computer"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Threads commonly share address space.",
+          "A critical section may require exclusive access."
+        ],
+        "explanation": "A mutex coordinates access to shared state."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.interview.014.v2.check",
+        "question": "What is the difference between turnaround and waiting time for a CPU-only job?",
+        "options": [
+          "They always equal",
+          "Waiting includes time before arrival",
+          "Turnaround excludes all waiting",
+          "Turnaround includes execution; waiting excludes CPU burst time"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Use completion−arrival.",
+          "Subtract burst for waiting."
+        ],
+        "explanation": "Turnaround is elapsed time; waiting is ready-queue time."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Explain a race-condition example and how a synchronization primitive addresses it."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.interview.015.v2",
+    "lesson_id": "kinetic.interview.015.v2",
+    "planning_id": "plan.interview.015",
+    "version": "1.0.0",
+    "skill_id": "cs_fundamentals.networking",
+    "srs_concept_tag": "cs_fundamentals.networking",
+    "title": "Networking interview",
+    "domain": "interview",
+    "description": "Explain a network request as a sequence of mechanisms, with protocols at appropriate layers. DNS resolution, transport establishment, TLS where applicable and application requests serve different purposes.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Networking interview and apply it to a new case.",
+      "Trace a request from browser to server, distinguishing DNS, IP, transport and TLS."
+    ],
+    "concept_explanation": {
+      "title": "Networking interview",
+      "text": "Explain a network request as a sequence of mechanisms, with protocols at appropriate layers. DNS resolution, transport establishment, TLS where applicable and application requests serve different purposes."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "What does DNS generally resolve in a web request?",
+      "explanation": "DNS helps locate the destination service."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.interview.015.v2.practice",
+        "question": "What does DNS generally resolve in a web request?",
+        "options": [
+          "An IP address to a CPU instruction",
+          "A webpage into SQL",
+          "A TCP port into a MAC address always",
+          "A domain name to associated records such as IP addresses"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A browser starts from a host name.",
+          "DNS provides name-resolution records."
+        ],
+        "explanation": "DNS helps locate the destination service."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.interview.015.v2.check",
+        "question": "Why does HTTPS use TLS?",
+        "options": [
+          "To protect data confidentiality and integrity and authenticate the server under the trust model",
+          "To replace all routing",
+          "To guarantee the server has no bugs",
+          "To make every response instant"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Encryption and authentication address communication risks.",
+          "TLS is not an application correctness proof."
+        ],
+        "explanation": "TLS protects the communication channel."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Trace a request from browser to server, distinguishing DNS, IP, transport and TLS."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.interview.017.v2",
+    "lesson_id": "kinetic.interview.017.v2",
+    "planning_id": "plan.interview.017",
+    "version": "1.0.0",
+    "skill_id": "interview.communication",
+    "srs_concept_tag": "interview.communication",
+    "title": "Mock interview",
+    "domain": "interview",
+    "description": "A mock interview is a structured rehearsal with independent prompts and specific feedback. Evaluate accuracy, clarity, evidence, boundary handling and time; a rehearsal score does not establish real employer readiness.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Mock interview and apply it to a new case.",
+      "Conduct a timed mock covering introduction, project, coding explanation and CS fundamentals; record feedback and retry new prompts."
+    ],
+    "concept_explanation": {
+      "title": "Mock interview",
+      "text": "A mock interview is a structured rehearsal with independent prompts and specific feedback. Evaluate accuracy, clarity, evidence, boundary handling and time; a rehearsal score does not establish real employer readiness."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Which mock-interview feedback is most actionable?",
+      "explanation": "The feedback identifies a concrete improvement."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.interview.017.v2.practice",
+        "question": "Which mock-interview feedback is most actionable?",
+        "options": [
+          "You are bad at everything",
+          "You omitted the empty-input contract; add it before discussing the algorithm",
+          "Perfect, no feedback needed",
+          "Just speak louder"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look for an observable missing behavior.",
+          "Specify a correction."
+        ],
+        "explanation": "The feedback identifies a concrete improvement."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.interview.017.v2.check",
+        "question": "After feedback on a weak answer, what is a useful retest?",
+        "options": [
+          "Repeat the same memorized answer only",
+          "Change the score manually",
+          "Answer a new related prompt without reading the previous script",
+          "Avoid the topic forever"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Test transfer rather than memorization.",
+          "Use a fresh prompt."
+        ],
+        "explanation": "An unseen related question tests whether the skill transfers."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Conduct a timed mock covering introduction, project, coding explanation and CS fundamentals; record feedback and retry new prompts."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  }
+]
