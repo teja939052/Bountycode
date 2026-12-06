@@ -17,7 +17,7 @@ CASES = [(r["lesson_id"], lang, lens["compile_standard"], i, c["code"], c["illus
 
 def test_batch09_drafts_remain_unpublished():
     assert len(ROWS) == 150 and len(DSA) == 54
-    assert len(READY) >= 18 and len(CASES) == len(READY) * 8
+    assert len(READY) == 54 and len(CASES) == 432
     assert len({r["lesson_id"] for r in ROWS}) == len(ROWS)
     assert all(not lesson_available(r, r["lesson_id"], preview=False) for r in ROWS)
     for r in READY:
