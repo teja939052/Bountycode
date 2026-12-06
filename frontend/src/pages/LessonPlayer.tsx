@@ -1,4 +1,5 @@
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
+import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -51,6 +52,7 @@ type Step = {
   tip?: string;
   code?: string;
   teaching_cases?: TeachingCase[];
+  language_lenses?: LanguageLenses;
   language?: string;
   answer_placeholder?: string;
   prompt?: string;
@@ -687,7 +689,8 @@ export default function LessonPlayer() {
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
   const progress = ((currentStep + 1) / (lesson.steps.length + 1)) * 100;
-  const preferredLanguage = String(lesson.language || learnerProfile?.preferred_language || "cpp").toLowerCase();
+  const hasLanguageLenses = lesson.steps.some(item => !!item.language_lenses);
+  const preferredLanguage = hasLanguageLenses ? resolveTeachingLanguage(learnerProfile.preferred_language) : String(lesson.language || learnerProfile?.preferred_language || "cpp").toLowerCase();
   const preferredLanguageLabel = ({
     c: "C",
     cpp: "C++",
@@ -700,7 +703,7 @@ export default function LessonPlayer() {
       .map((item) => String(item.language || "").trim())
       .filter(Boolean),
   ));
-  const languageGuidance = authoredLanguages.length
+  const languageGuidance = hasLanguageLenses ? "Examples follow your study language. Compare other implementations without changing your saved preference." : authoredLanguages.length
     ? `This lesson's runnable examples use ${authoredLanguages.join(", ")}. Use the compiler for independent practice in ${preferredLanguageLabel}.`
     : `Use the compiler for independent solutions in ${preferredLanguageLabel}.`;
 
@@ -885,9 +888,9 @@ export default function LessonPlayer() {
             </div>
           )}
 
-          {step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
+          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
 
-          {step.code && !step.teaching_cases?.length && (
+          {step.code && !step.language_lenses && !step.teaching_cases?.length && (
             <pre className="mb-4 overflow-x-auto rounded-xl border border-white/10 bg-[#101820] p-4 text-sm leading-6 text-slate-100">
               <code>{step.code}</code>
             </pre>
