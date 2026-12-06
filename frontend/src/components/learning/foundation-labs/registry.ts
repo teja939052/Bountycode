@@ -12,7 +12,8 @@ import {bubbleSort} from "./bubbleSort";
 import {stackQueue} from "./stackQueue";
 import {recursion} from "./recursion";
 import {hashing} from "./hashing";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing].map(d=>[d.id,d]));
+import {crossSubjectLabs} from "./crossSubject";
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
@@ -24,5 +25,9 @@ const bySlug:Readonly<Record<string,string>>={
  "searching_basics":"linear-search",
  "sorting_basics":"bubble-sort","arrays_basics":"arrays",
  "stacks_queues":"stack-queue","recursion_basics":"recursion","hashing_basics":"hashing",
+ "dsa_sorting_basics_01":"bubble-sort",
+ "kinetic.quant.016.v1":"weighted-mean","kinetic.os.005.v1":"fcfs","kinetic.os.022.v1":"fifo-pages",
+ "kinetic.cn.008.v1":"cidr-subnet","kinetic.sql.004.v1":"sql-null","kinetic.sql.008.v1":"sql-having",
+ "kinetic.git_se.002.v1":"git-staging","kinetic.verbal.001.v1":"subject-agreement","kinetic.dsa.007.v1":"difference-array",
 };
 export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
