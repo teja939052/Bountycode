@@ -129,7 +129,7 @@ def company_relation(item,company):
     if company in PLANNED:return "shared_pattern"
     return None
 
-def browse(company="unified",domain="",topic="",difficulty="",language="",search="",page=1,limit=24,tagged_only=False):
+def browse(company="unified",domain="",topic="",difficulty="",language="",search="",page=1,limit=24,tagged_only=False,pattern=""):
     rows,status=inventory()
     items=[]
     for item,_,_ in rows.values():
@@ -141,6 +141,7 @@ def browse(company="unified",domain="",topic="",difficulty="",language="",search
             "difficulties":dict(Counter(q["difficulty"] for q in items)),
             "languages":dict(Counter(lang for q in items for lang in q["languages"]))}
     filtered=[q for q in items if (not domain or q["domain"]==domain) and (not topic or q["topic"]==topic)
+        and (not pattern or q["pattern"]==pattern)
         and (not difficulty or q["difficulty"]==difficulty) and (not language or not q["languages"] or language in q["languages"])
         and (not search or search.casefold() in (q["title"]+" "+q["source_id"]+" "+q["topic"]+" "+q["pattern"]).casefold())]
     filtered.sort(key=lambda q:(q["relevance"]!="source_company_tag",q["domain"],q["topic"],q["source_id"],q["id"]))
@@ -153,13 +154,13 @@ def hybrid():
     groups=defaultdict(lambda:{"count":0,"companies":set(),"skills":set(),"example":None})
     for item,_,_ in rows.values():
         key=(item["domain"],item["pattern"])
-        group=groups[key];group["count"]+=1;group["companies"].update(item["companies"])
+        group=groups[key];group["count"]+=1;group["companies"].update(set(item["companies"]) & (set(BLUEPRINTS) | set(PLANNED)))
         if item["canonical_skill"]:group["skills"].add(item["canonical_skill"])
         if group["example"] is None or (item["difficulty"]=="easy" and group["example"]["difficulty"]!="easy"):
             group["example"]={"id":item["id"],"difficulty":item["difficulty"]}
     result=[{"domain":domain,"pattern":pattern,"questions":g["count"],"companies":sorted(g["companies"]),
              "skills":sorted(g["skills"]),"worked_example_id":g["example"]["id"]} for (domain,pattern),g in groups.items()]
-    return {"patterns":sorted(result,key=lambda g:(-len(g["companies"]),-g["questions"],g["domain"],g["pattern"]))[:40],
+    return {"patterns":sorted(result,key=lambda g:(-len(g["companies"]),-g["questions"],g["domain"],g["pattern"])),
             "inventory":status,"basis":"Distinct company source associations in the curated bank, not measured employer exam frequency."}
 
 def public_datasets(raw,doc):
