@@ -58,6 +58,14 @@ def test_draft_curriculum_identity_and_release_boundary():
                 assert expected[pid]["domain"] == domain
             else:
                 expected[pid] = {"topic": unit["title"], "domain": domain}
+    prereq = expansion["dsa_prerequisites"]
+    prereq_units = [u for group in prereq["groups"] for u in group["units"]]
+    assert prereq["target_units"] == expansion["targets"]["dsa_prerequisites"] == 90
+    assert len(prereq_units) == len({u["planning_id"] for u in prereq_units}) == 90
+    for unit in prereq_units:
+        pid = unit["planning_id"]
+        assert pid not in expected
+        expected[pid] = {"topic": unit["title"], "domain": "dsa"}
     lessons = load_kinetic_intake()
     assert len(lessons) >= 649
     assert len(language_units["c"]) == 100
@@ -66,7 +74,7 @@ def test_draft_curriculum_identity_and_release_boundary():
     assert len(language_units["python"]) == 110
     assert all(u["status"] == "DRAFT_AUTHORED" for u in language_units["python"])
     assert len(language_units["java"]) == 120
-    assert sum(u["status"] == "DRAFT_AUTHORED" for u in language_units["java"]) >= 86
+    assert all(u["status"] == "DRAFT_AUTHORED" for u in language_units["java"])
     for units in language_units.values():
         for unit in units:
             if unit["status"] == "DRAFT_AUTHORED":
@@ -130,6 +138,29 @@ def test_draft_curriculum_identity_and_release_boundary():
         cases = example["teaching_cases"]
         assert len(cases) == 2 and cases[0]["code"] != cases[1]["code"]
         assert example["compile_standard"] == ("java17" if row["language"] == "java" else "python3")
+        public = public_lesson_content(adapt_for_lesson_player(row, slug))
+        step = next(s for s in public["steps"] if "teaching_cases" in s)
+        assert step["step_type"] == "explain" and step["teaching_cases"] == cases
+        assert all("teaching_cases" not in q for q in public["assessment"]["questions"])
+    batch5 = expansion["production_batches"][4]
+    assert batch5["target_new_units"] == batch5["new_units"] == 100
+    assert len(set(batch5["lesson_ids"])) == len(batch5["lesson_ids"]) == 100
+    earlier_ids = {slug for prior in expansion["production_batches"][:4] for slug in prior["lesson_ids"]}
+    assert not (set(batch5["lesson_ids"]) & earlier_ids)
+    assert Counter(lessons[slug]["domain"] for slug in batch5["lesson_ids"]) == {"java": 34, "dsa": 66}
+    authored_prereq = [u for u in prereq_units if u["status"] == "DRAFT_AUTHORED"]
+    assert len(authored_prereq) == expansion["progress"]["dsa_prerequisite_units_authored"] == 66
+    for unit in authored_prereq:
+        row = lessons[unit["draft_lesson_id"]]
+        assert row["planning_id"] == unit["planning_id"]
+        assert row["teaching_mode"] == unit["teaching_mode"]
+    for slug in batch5["lesson_ids"]:
+        row = lessons[slug]
+        example = row["worked_example"]
+        cases = example["teaching_cases"]
+        assert len(cases) == 2 and cases[0]["code"] != cases[1]["code"]
+        assert example["compile_standard"] == ("java17" if row["domain"] == "java" else "python3")
+        assert row["language"] == ("java" if row["domain"] == "java" else "python")
         public = public_lesson_content(adapt_for_lesson_player(row, slug))
         step = next(s for s in public["steps"] if "teaching_cases" in s)
         assert step["step_type"] == "explain" and step["teaching_cases"] == cases
