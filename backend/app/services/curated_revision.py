@@ -150,13 +150,15 @@ def browse(company="unified",domain="",topic="",difficulty="",language="",search
 
 def hybrid():
     rows,status=inventory()
-    groups=defaultdict(lambda:{"count":0,"companies":set(),"skills":set()})
+    groups=defaultdict(lambda:{"count":0,"companies":set(),"skills":set(),"example":None})
     for item,_,_ in rows.values():
         key=(item["domain"],item["pattern"])
         group=groups[key];group["count"]+=1;group["companies"].update(item["companies"])
         if item["canonical_skill"]:group["skills"].add(item["canonical_skill"])
+        if group["example"] is None or (item["difficulty"]=="easy" and group["example"]["difficulty"]!="easy"):
+            group["example"]={"id":item["id"],"difficulty":item["difficulty"]}
     result=[{"domain":domain,"pattern":pattern,"questions":g["count"],"companies":sorted(g["companies"]),
-             "skills":sorted(g["skills"])} for (domain,pattern),g in groups.items()]
+             "skills":sorted(g["skills"]),"worked_example_id":g["example"]["id"]} for (domain,pattern),g in groups.items()]
     return {"patterns":sorted(result,key=lambda g:(-len(g["companies"]),-g["questions"],g["domain"],g["pattern"]))[:40],
             "inventory":status,"basis":"Distinct company source associations in the curated bank, not measured employer exam frequency."}
 
