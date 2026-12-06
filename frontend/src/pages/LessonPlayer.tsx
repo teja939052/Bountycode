@@ -545,6 +545,7 @@ export default function LessonPlayer() {
         <p className="text-text-secondary mb-4">
           The lesson "{lessonSlug}" could not be loaded.
         </p>
+        {missionError && <div role="alert" className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm"><p>{missionError}</p><button type="button" className="mt-2 underline" onClick={()=>setMissionRetry(n=>n+1)}>Reload saved position</button></div>}
         <Link to="/academy" className="text-brand-sky hover:underline">
           Back to Learn
         </Link>
@@ -636,6 +637,7 @@ export default function LessonPlayer() {
           </p>
         </div>
 
+        {missionError && <div role="alert" className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm"><p>{missionError}</p><button type="button" className="mt-2 underline" onClick={()=>setMissionRetry(n=>n+1)}>Reload saved position</button></div>}
         {assessmentError && (
           <div role="alert" className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
             {assessmentError}
@@ -756,6 +758,7 @@ export default function LessonPlayer() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8">
       <div className="mb-6">
+        {missionError && <div role="alert" className="mb-4 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm"><p>{missionError}</p><button type="button" className="mt-2 underline" onClick={()=>setMissionRetry(n=>n+1)}>Reload saved position</button></div>}
         {resumedFromStep && (
           <p className="mb-3 rounded-lg border border-brand-sky/20 bg-brand-sky/5 px-3 py-2 text-xs text-brand-sky">
             Welcome back — your last position has been restored.
