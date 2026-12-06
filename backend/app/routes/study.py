@@ -205,7 +205,8 @@ async def get_study_evidence(user=Depends(get_current_user)):
     from app.services.skill_taxonomy import is_canonical
     from app.services.evidence_aggregate import independent_rows
     from app.repositories.learning import ReviewCardRepository
-    from app.models.learning import RepairMission, Skill
+    from app.models.learning import RepairMission, Skill, DailyLearningMission
+    from sqlalchemy import func
     uid = UUID(str(user["id"]))
     skills = await get_user_skills(str(uid))
     # The workspace uses canonical skill identity; retain the database UUID in id.
@@ -214,6 +215,9 @@ async def get_study_evidence(user=Depends(get_current_user)):
     async with get_session_factory()() as session:
         independent_attempts = len(await independent_rows(session, uid))
         reviews_due = await ReviewCardRepository(session).count_due(uid)
+        completed_missions = (await session.execute(select(func.count(DailyLearningMission.id)).where(
+            DailyLearningMission.user_id == uid, DailyLearningMission.status == "completed"
+        ))).scalar_one()
         repair_rows = (await session.execute(
             select(RepairMission, Skill.name).join(Skill, Skill.id == RepairMission.skill_id)
             .where(RepairMission.user_id == uid, RepairMission.status.in_(["open", "in_progress"]))
@@ -223,7 +227,7 @@ async def get_study_evidence(user=Depends(get_current_user)):
                     "status": m.status, "estimated_minutes": m.estimated_minutes}
                    for m, name in repair_rows if is_canonical(name)]
     return {"skills": skills, "reviews_due": reviews_due, "repairs": repairs,
-            "completed_missions": None, "independent_attempts": independent_attempts,
+            "completed_missions": completed_missions, "independent_attempts": independent_attempts,
             "as_of": datetime.now(timezone.utc).isoformat()}
 
 
