@@ -47,7 +47,7 @@ def test_draft_curriculum_identity_and_release_boundary():
             expected[pid] = {"topic": unit["title"], "domain": "pseudocode"}
     assert expansion["lock"]["batch_target_new_units"] == 100
     language_units = {}
-    for key, domain in (("c_language", "c"), ("cpp_language", "cpp"), ("python_language", "python")):
+    for key, domain in (("c_language", "c"), ("cpp_language", "cpp"), ("python_language", "python"), ("java_language", "java")):
         language_units[domain] = [u for group in expansion[key]["groups"] for u in group["units"]]
         assert expansion[key]["target_units"] == expansion["targets"][domain]
         assert len(language_units[domain]) == len({u["planning_id"] for u in language_units[domain]})
@@ -64,7 +64,9 @@ def test_draft_curriculum_identity_and_release_boundary():
     assert len(language_units["cpp"]) == 120
     assert all(u["status"] == "DRAFT_AUTHORED" for u in language_units["cpp"])
     assert len(language_units["python"]) == 110
-    assert sum(u["status"] == "DRAFT_AUTHORED" for u in language_units["python"]) >= 92
+    assert all(u["status"] == "DRAFT_AUTHORED" for u in language_units["python"])
+    assert len(language_units["java"]) == 120
+    assert sum(u["status"] == "DRAFT_AUTHORED" for u in language_units["java"]) >= 86
     for units in language_units.values():
         for unit in units:
             if unit["status"] == "DRAFT_AUTHORED":
@@ -113,6 +115,21 @@ def test_draft_curriculum_identity_and_release_boundary():
         cases = example["teaching_cases"]
         assert len(cases) == 2 and cases[0]["code"] != cases[1]["code"]
         assert example["compile_standard"] in {"c++17", "c++20", "python3"}
+        public = public_lesson_content(adapt_for_lesson_player(row, slug))
+        step = next(s for s in public["steps"] if "teaching_cases" in s)
+        assert step["step_type"] == "explain" and step["teaching_cases"] == cases
+        assert all("teaching_cases" not in q for q in public["assessment"]["questions"])
+    batch4 = expansion["production_batches"][3]
+    assert batch4["target_new_units"] == batch4["new_units"] == 100
+    assert len(set(batch4["lesson_ids"])) == len(batch4["lesson_ids"]) == 100
+    assert not (set(batch4["lesson_ids"]) & set(batch["lesson_ids"] + batch2["lesson_ids"] + batch3["lesson_ids"]))
+    assert Counter(lessons[slug]["domain"] for slug in batch4["lesson_ids"]) == {"python": 18, "java": 82}
+    for slug in batch4["lesson_ids"]:
+        row = lessons[slug]
+        example = row["worked_example"]
+        cases = example["teaching_cases"]
+        assert len(cases) == 2 and cases[0]["code"] != cases[1]["code"]
+        assert example["compile_standard"] == ("java17" if row["language"] == "java" else "python3")
         public = public_lesson_content(adapt_for_lesson_player(row, slug))
         step = next(s for s in public["steps"] if "teaching_cases" in s)
         assert step["step_type"] == "explain" and step["teaching_cases"] == cases
