@@ -28,7 +28,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nclass Box { int v; public: explicit Box(int n):v(n){} int get() const{return v;} };\nint main() {\n    Box b(3); std::cout<<b.get();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "A class bundles state and operations. The constructor establishes state; a public member function exposes a controlled observation. Each Box instance has its own value.",
       "expected_stdout": "3\n",
       "compile_standard": "c++17",
@@ -36,14 +36,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\nclass Box { int v; public: explicit Box(int n):v(n){} int get() const{return v;} };\nint main() {\n    Box b(3); std::cout<<b.get();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3\n",
-          "reasoning": "A class bundles state and operations. The constructor establishes state; a public member function exposes a controlled observation. Each Box instance has its own value."
+          "reasoning": "In the first case, the predicted output is \"3\". A class bundles state and operations. The constructor establishes state; a public member function exposes a controlled observation. Each Box instance has its own value.",
+          "illustrative_output": "3\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\nclass Box { int v; public: explicit Box(int n):v(n){} int get() const{return v;} };\nint main() {\n    Box b(8); std::cout<<b.get();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "8\n",
-          "reasoning": "A class bundles state and operations. The constructor establishes state; a public member function exposes a controlled observation. Each Box instance has its own value."
+          "reasoning": "In the changed case, the predicted output is \"8\". A class bundles state and operations. The constructor establishes state; a public member function exposes a controlled observation. Each Box instance has its own value.",
+          "illustrative_output": "8\n"
         }
       ]
     },
@@ -121,7 +121,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nclass Counter { int n=0; public: void add(int x){if(x>0)n+=x;} int get() const{return n;} };\nint main() {\n    Counter c; c.add(4); std::cout<<c.get();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Private data prevents direct external modification. A public method can enforce a rule before changing state; the negative case here leaves the object unchanged.",
       "expected_stdout": "4\n",
       "compile_standard": "c++17",
@@ -129,14 +129,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\nclass Counter { int n=0; public: void add(int x){if(x>0)n+=x;} int get() const{return n;} };\nint main() {\n    Counter c; c.add(4); std::cout<<c.get();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4\n",
-          "reasoning": "Private data prevents direct external modification. A public method can enforce a rule before changing state; the negative case here leaves the object unchanged."
+          "reasoning": "In the first case, the predicted output is \"4\". Private data prevents direct external modification. A public method can enforce a rule before changing state; the negative case here leaves the object unchanged.",
+          "illustrative_output": "4\n"
         },
         {
           "label": "Case B: -2",
           "code": "#include <iostream>\nclass Counter { int n=0; public: void add(int x){if(x>0)n+=x;} int get() const{return n;} };\nint main() {\n    Counter c; c.add(-2); std::cout<<c.get();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "0\n",
-          "reasoning": "Private data prevents direct external modification. A public method can enforce a rule before changing state; the negative case here leaves the object unchanged."
+          "reasoning": "In the changed case, the predicted output is \"0\". Private data prevents direct external modification. A public method can enforce a rule before changing state; the negative case here leaves the object unchanged.",
+          "illustrative_output": "0\n"
         }
       ]
     },
@@ -214,7 +214,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nstruct Pair {int x,y; explicit Pair(int n):x(n),y(n+1){} };\nint main() {\n    Pair p(2); std::cout<<p.x<<','<<p.y;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "A constructor initializes an object's members before ordinary use. Member initializer lists express initial values directly. Constructors do not declare a return type.",
       "expected_stdout": "2,3\n",
       "compile_standard": "c++17",
@@ -222,14 +222,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\nstruct Pair {int x,y; explicit Pair(int n):x(n),y(n+1){} };\nint main() {\n    Pair p(2); std::cout<<p.x<<','<<p.y;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2,3\n",
-          "reasoning": "A constructor initializes an object's members before ordinary use. Member initializer lists express initial values directly. Constructors do not declare a return type."
+          "reasoning": "In the first case, the predicted output is \"2,3\". A constructor initializes an object's members before ordinary use. Member initializer lists express initial values directly. Constructors do not declare a return type.",
+          "illustrative_output": "2,3\n"
         },
         {
           "label": "Case B: 6",
           "code": "#include <iostream>\nstruct Pair {int x,y; explicit Pair(int n):x(n),y(n+1){} };\nint main() {\n    Pair p(6); std::cout<<p.x<<','<<p.y;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "6,7\n",
-          "reasoning": "A constructor initializes an object's members before ordinary use. Member initializer lists express initial values directly. Constructors do not declare a return type."
+          "reasoning": "In the changed case, the predicted output is \"6,7\". A constructor initializes an object's members before ordinary use. Member initializer lists express initial values directly. Constructors do not declare a return type.",
+          "illustrative_output": "6,7\n"
         }
       ]
     },
@@ -307,7 +307,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nstruct Guard {int id; explicit Guard(int n):id(n){std::cout<<'+'<<id<<' ';} ~Guard(){std::cout<<'-'<<id;} };\nint main() {\n    {Guard g(2);}\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "An automatic object is destroyed when its lifetime ends on block exit. Destructors can release owned resources. The matching construction and destruction messages make lifetime visible.",
       "expected_stdout": "+2 -2\n",
       "compile_standard": "c++17",
@@ -315,14 +315,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\nstruct Guard {int id; explicit Guard(int n):id(n){std::cout<<'+'<<id<<' ';} ~Guard(){std::cout<<'-'<<id;} };\nint main() {\n    {Guard g(2);}\n    std::cout << '\\n';\n}\n",
-          "observed_output": "+2 -2\n",
-          "reasoning": "An automatic object is destroyed when its lifetime ends on block exit. Destructors can release owned resources. The matching construction and destruction messages make lifetime visible."
+          "reasoning": "In the first case, the predicted output is \"+2 -2\". An automatic object is destroyed when its lifetime ends on block exit. Destructors can release owned resources. The matching construction and destruction messages make lifetime visible.",
+          "illustrative_output": "+2 -2\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\nstruct Guard {int id; explicit Guard(int n):id(n){std::cout<<'+'<<id<<' ';} ~Guard(){std::cout<<'-'<<id;} };\nint main() {\n    {Guard g(7);}\n    std::cout << '\\n';\n}\n",
-          "observed_output": "+7 -7\n",
-          "reasoning": "An automatic object is destroyed when its lifetime ends on block exit. Destructors can release owned resources. The matching construction and destruction messages make lifetime visible."
+          "reasoning": "In the changed case, the predicted output is \"+7 -7\". An automatic object is destroyed when its lifetime ends on block exit. Destructors can release owned resources. The matching construction and destruction messages make lifetime visible.",
+          "illustrative_output": "+7 -7\n"
         }
       ]
     },
@@ -400,7 +400,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nstruct Record {int a;int b; explicit Record(int n):a(n),b(a+1){} };\nint main() {\n    Record r(4); std::cout<<r.a<<','<<r.b;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Members initialize in declaration order, not in the textual order of the initializer list. Declare dependencies before the members that read them. Here a exists before b is initialized.",
       "expected_stdout": "4,5\n",
       "compile_standard": "c++17",
@@ -408,14 +408,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\nstruct Record {int a;int b; explicit Record(int n):a(n),b(a+1){} };\nint main() {\n    Record r(4); std::cout<<r.a<<','<<r.b;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4,5\n",
-          "reasoning": "Members initialize in declaration order, not in the textual order of the initializer list. Declare dependencies before the members that read them. Here a exists before b is initialized."
+          "reasoning": "In the first case, the predicted output is \"4,5\". Members initialize in declaration order, not in the textual order of the initializer list. Declare dependencies before the members that read them. Here a exists before b is initialized.",
+          "illustrative_output": "4,5\n"
         },
         {
           "label": "Case B: 9",
           "code": "#include <iostream>\nstruct Record {int a;int b; explicit Record(int n):a(n),b(a+1){} };\nint main() {\n    Record r(9); std::cout<<r.a<<','<<r.b;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "9,10\n",
-          "reasoning": "Members initialize in declaration order, not in the textual order of the initializer list. Declare dependencies before the members that read them. Here a exists before b is initialized."
+          "reasoning": "In the changed case, the predicted output is \"9,10\". Members initialize in declaration order, not in the textual order of the initializer list. Declare dependencies before the members that read them. Here a exists before b is initialized.",
+          "illustrative_output": "9,10\n"
         }
       ]
     },
@@ -493,7 +493,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <vector>\nstruct Bag {std::vector<int> data;};\nint main() {\n    Bag a{{2}}; Bag b=a; b.data[0]+=1; std::cout<<a.data[0]<<','<<b.data[0];\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Copy construction creates a new object from an existing object. A vector's copy owns its own element sequence, so modifying the copy does not modify the original.",
       "expected_stdout": "2,3\n",
       "compile_standard": "c++17",
@@ -501,14 +501,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <vector>\nstruct Bag {std::vector<int> data;};\nint main() {\n    Bag a{{2}}; Bag b=a; b.data[0]+=1; std::cout<<a.data[0]<<','<<b.data[0];\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2,3\n",
-          "reasoning": "Copy construction creates a new object from an existing object. A vector's copy owns its own element sequence, so modifying the copy does not modify the original."
+          "reasoning": "In the first case, the predicted output is \"2,3\". Copy construction creates a new object from an existing object. A vector's copy owns its own element sequence, so modifying the copy does not modify the original.",
+          "illustrative_output": "2,3\n"
         },
         {
           "label": "Case B: 6",
           "code": "#include <iostream>\n#include <vector>\nstruct Bag {std::vector<int> data;};\nint main() {\n    Bag a{{6}}; Bag b=a; b.data[0]+=1; std::cout<<a.data[0]<<','<<b.data[0];\n    std::cout << '\\n';\n}\n",
-          "observed_output": "6,7\n",
-          "reasoning": "Copy construction creates a new object from an existing object. A vector's copy owns its own element sequence, so modifying the copy does not modify the original."
+          "reasoning": "In the changed case, the predicted output is \"6,7\". Copy construction creates a new object from an existing object. A vector's copy owns its own element sequence, so modifying the copy does not modify the original.",
+          "illustrative_output": "6,7\n"
         }
       ]
     },
@@ -586,7 +586,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <vector>\nstruct Bag {std::vector<int> data;};\nint main() {\n    Bag a{{3}},b{{9,9}}; b=a; b.data.push_back(1); std::cout<<a.data.size()<<','<<b.data.size()<<','<<b.data[0];\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Copy assignment replaces the value of an existing object. Resource-managing members implement their own copy assignment. The destination's former vector contents are replaced, not appended to.",
       "expected_stdout": "1,2,3\n",
       "compile_standard": "c++17",
@@ -594,14 +594,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <vector>\nstruct Bag {std::vector<int> data;};\nint main() {\n    Bag a{{3}},b{{9,9}}; b=a; b.data.push_back(1); std::cout<<a.data.size()<<','<<b.data.size()<<','<<b.data[0];\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,2,3\n",
-          "reasoning": "Copy assignment replaces the value of an existing object. Resource-managing members implement their own copy assignment. The destination's former vector contents are replaced, not appended to."
+          "reasoning": "In the first case, the predicted output is \"1,2,3\". Copy assignment replaces the value of an existing object. Resource-managing members implement their own copy assignment. The destination's former vector contents are replaced, not appended to.",
+          "illustrative_output": "1,2,3\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <vector>\nstruct Bag {std::vector<int> data;};\nint main() {\n    Bag a{{8}},b{{9,9}}; b=a; b.data.push_back(1); std::cout<<a.data.size()<<','<<b.data.size()<<','<<b.data[0];\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,2,8\n",
-          "reasoning": "Copy assignment replaces the value of an existing object. Resource-managing members implement their own copy assignment. The destination's former vector contents are replaced, not appended to."
+          "reasoning": "In the changed case, the predicted output is \"1,2,8\". Copy assignment replaces the value of an existing object. Resource-managing members implement their own copy assignment. The destination's former vector contents are replaced, not appended to.",
+          "illustrative_output": "1,2,8\n"
         }
       ]
     },
@@ -679,7 +679,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} };\nint main() {\n    Owner a(4); Owner b(std::move(a)); std::cout<<bool(a.p)<<','<<*b.p;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Move construction initializes a new object using resources from an expiring source. The default move of unique_ptr transfers ownership and leaves its source empty. std::move permits move overload selection; the constructor performs the transfer.",
       "expected_stdout": "0,4\n",
       "compile_standard": "c++17",
@@ -687,14 +687,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} };\nint main() {\n    Owner a(4); Owner b(std::move(a)); std::cout<<bool(a.p)<<','<<*b.p;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "0,4\n",
-          "reasoning": "Move construction initializes a new object using resources from an expiring source. The default move of unique_ptr transfers ownership and leaves its source empty. std::move permits move overload selection; the constructor performs the transfer."
+          "reasoning": "In the first case, the predicted output is \"0,4\". Move construction initializes a new object using resources from an expiring source. The default move of unique_ptr transfers ownership and leaves its source empty. std::move permits move overload selection; the constructor performs the transfer.",
+          "illustrative_output": "0,4\n"
         },
         {
           "label": "Case B: 9",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} };\nint main() {\n    Owner a(9); Owner b(std::move(a)); std::cout<<bool(a.p)<<','<<*b.p;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "0,9\n",
-          "reasoning": "Move construction initializes a new object using resources from an expiring source. The default move of unique_ptr transfers ownership and leaves its source empty. std::move permits move overload selection; the constructor performs the transfer."
+          "reasoning": "In the changed case, the predicted output is \"0,9\". Move construction initializes a new object using resources from an expiring source. The default move of unique_ptr transfers ownership and leaves its source empty. std::move permits move overload selection; the constructor performs the transfer.",
+          "illustrative_output": "0,9\n"
         }
       ]
     },
@@ -772,7 +772,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} };\nint main() {\n    Owner a(5),b(100); b=std::move(a); std::cout<<bool(a.p)<<','<<*b.p;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Move assignment transfers resources into an already existing object. unique_ptr's move assignment releases the destination's previous resource, then takes ownership from the source.",
       "expected_stdout": "0,5\n",
       "compile_standard": "c++17",
@@ -780,14 +780,14 @@
         {
           "label": "Case A: 5",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} };\nint main() {\n    Owner a(5),b(100); b=std::move(a); std::cout<<bool(a.p)<<','<<*b.p;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "0,5\n",
-          "reasoning": "Move assignment transfers resources into an already existing object. unique_ptr's move assignment releases the destination's previous resource, then takes ownership from the source."
+          "reasoning": "In the first case, the predicted output is \"0,5\". Move assignment transfers resources into an already existing object. unique_ptr's move assignment releases the destination's previous resource, then takes ownership from the source.",
+          "illustrative_output": "0,5\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} };\nint main() {\n    Owner a(8),b(100); b=std::move(a); std::cout<<bool(a.p)<<','<<*b.p;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "0,8\n",
-          "reasoning": "Move assignment transfers resources into an already existing object. unique_ptr's move assignment releases the destination's previous resource, then takes ownership from the source."
+          "reasoning": "In the changed case, the predicted output is \"0,8\". Move assignment transfers resources into an already existing object. unique_ptr's move assignment releases the destination's previous resource, then takes ownership from the source.",
+          "illustrative_output": "0,8\n"
         }
       ]
     },
@@ -865,7 +865,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} Owner(const Owner&)=delete; Owner& operator=(const Owner&)=delete; Owner(Owner&&)=default; Owner& operator=(Owner&&)=default; ~Owner()=default;};\nint main() {\n    Owner a(2); Owner b(std::move(a)); std::cout<<*b.p;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "The rule of five asks resource-owning classes to consider destructor, copy construction, copy assignment, move construction and move assignment together. Explicitly deleting copying is a valid ownership policy. Prefer rule of zero when members already manage resources.",
       "expected_stdout": "2\n",
       "compile_standard": "c++17",
@@ -873,14 +873,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} Owner(const Owner&)=delete; Owner& operator=(const Owner&)=delete; Owner(Owner&&)=default; Owner& operator=(Owner&&)=default; ~Owner()=default;};\nint main() {\n    Owner a(2); Owner b(std::move(a)); std::cout<<*b.p;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2\n",
-          "reasoning": "The rule of five asks resource-owning classes to consider destructor, copy construction, copy assignment, move construction and move assignment together. Explicitly deleting copying is a valid ownership policy. Prefer rule of zero when members already manage resources."
+          "reasoning": "In the first case, the predicted output is \"2\". The rule of five asks resource-owning classes to consider destructor, copy construction, copy assignment, move construction and move assignment together. Explicitly deleting copying is a valid ownership policy. Prefer rule of zero when members already manage resources.",
+          "illustrative_output": "2\n"
         },
         {
           "label": "Case B: 9",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nstruct Owner {std::unique_ptr<int> p; explicit Owner(int n):p(std::make_unique<int>(n)){} Owner(const Owner&)=delete; Owner& operator=(const Owner&)=delete; Owner(Owner&&)=default; Owner& operator=(Owner&&)=default; ~Owner()=default;};\nint main() {\n    Owner a(9); Owner b(std::move(a)); std::cout<<*b.p;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "9\n",
-          "reasoning": "The rule of five asks resource-owning classes to consider destructor, copy construction, copy assignment, move construction and move assignment together. Explicitly deleting copying is a valid ownership policy. Prefer rule of zero when members already manage resources."
+          "reasoning": "In the changed case, the predicted output is \"9\". The rule of five asks resource-owning classes to consider destructor, copy construction, copy assignment, move construction and move assignment together. Explicitly deleting copying is a valid ownership policy. Prefer rule of zero when members already manage resources.",
+          "illustrative_output": "9\n"
         }
       ]
     },
@@ -958,7 +958,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <memory>\n#include <utility>\nint main() {\n    auto a=std::make_unique<int>(3); auto b=std::move(a); std::cout<<bool(a)<<','<<*b;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "unique_ptr expresses one owning handle. Moving transfers ownership; destruction releases the resource automatically. Borrowing a raw pointer does not transfer ownership.",
       "expected_stdout": "0,3\n",
       "compile_standard": "c++17",
@@ -966,14 +966,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nint main() {\n    auto a=std::make_unique<int>(3); auto b=std::move(a); std::cout<<bool(a)<<','<<*b;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "0,3\n",
-          "reasoning": "unique_ptr expresses one owning handle. Moving transfers ownership; destruction releases the resource automatically. Borrowing a raw pointer does not transfer ownership."
+          "reasoning": "In the first case, the predicted output is \"0,3\". unique_ptr expresses one owning handle. Moving transfers ownership; destruction releases the resource automatically. Borrowing a raw pointer does not transfer ownership.",
+          "illustrative_output": "0,3\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nint main() {\n    auto a=std::make_unique<int>(7); auto b=std::move(a); std::cout<<bool(a)<<','<<*b;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "0,7\n",
-          "reasoning": "unique_ptr expresses one owning handle. Moving transfers ownership; destruction releases the resource automatically. Borrowing a raw pointer does not transfer ownership."
+          "reasoning": "In the changed case, the predicted output is \"0,7\". unique_ptr expresses one owning handle. Moving transfers ownership; destruction releases the resource automatically. Borrowing a raw pointer does not transfer ownership.",
+          "illustrative_output": "0,7\n"
         }
       ]
     },
@@ -1051,7 +1051,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <memory>\nint main() {\n    auto a=std::make_shared<int>(4); auto b=a; *b+=1; std::cout<<a.use_count()<<','<<*a;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "shared_ptr copies share an ownership control block. The object persists while strong owners remain. Copying a shared_ptr does not copy the pointed-to integer.",
       "expected_stdout": "2,5\n",
       "compile_standard": "c++17",
@@ -1059,14 +1059,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\n#include <memory>\nint main() {\n    auto a=std::make_shared<int>(4); auto b=a; *b+=1; std::cout<<a.use_count()<<','<<*a;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2,5\n",
-          "reasoning": "shared_ptr copies share an ownership control block. The object persists while strong owners remain. Copying a shared_ptr does not copy the pointed-to integer."
+          "reasoning": "In the first case, the predicted output is \"2,5\". shared_ptr copies share an ownership control block. The object persists while strong owners remain. Copying a shared_ptr does not copy the pointed-to integer.",
+          "illustrative_output": "2,5\n"
         },
         {
           "label": "Case B: 9",
           "code": "#include <iostream>\n#include <memory>\nint main() {\n    auto a=std::make_shared<int>(9); auto b=a; *b+=1; std::cout<<a.use_count()<<','<<*a;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2,10\n",
-          "reasoning": "shared_ptr copies share an ownership control block. The object persists while strong owners remain. Copying a shared_ptr does not copy the pointed-to integer."
+          "reasoning": "In the changed case, the predicted output is \"2,10\". shared_ptr copies share an ownership control block. The object persists while strong owners remain. Copying a shared_ptr does not copy the pointed-to integer.",
+          "illustrative_output": "2,10\n"
         }
       ]
     },
@@ -1144,7 +1144,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <memory>\nint main() {\n    std::weak_ptr<int> w; {auto p=std::make_shared<int>(2); w=p; if(auto q=w.lock())std::cout<<*q<<',';} std::cout<<w.expired();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "weak_ptr observes a shared resource without extending its lifetime. lock() attempts to obtain a strong owner; it returns empty if the resource has expired. Check the returned shared_ptr before dereferencing.",
       "expected_stdout": "2,1\n",
       "compile_standard": "c++17",
@@ -1152,14 +1152,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <memory>\nint main() {\n    std::weak_ptr<int> w; {auto p=std::make_shared<int>(2); w=p; if(auto q=w.lock())std::cout<<*q<<',';} std::cout<<w.expired();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2,1\n",
-          "reasoning": "weak_ptr observes a shared resource without extending its lifetime. lock() attempts to obtain a strong owner; it returns empty if the resource has expired. Check the returned shared_ptr before dereferencing."
+          "reasoning": "In the first case, the predicted output is \"2,1\". weak_ptr observes a shared resource without extending its lifetime. lock() attempts to obtain a strong owner; it returns empty if the resource has expired. Check the returned shared_ptr before dereferencing.",
+          "illustrative_output": "2,1\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <memory>\nint main() {\n    std::weak_ptr<int> w; {auto p=std::make_shared<int>(8); w=p; if(auto q=w.lock())std::cout<<*q<<',';} std::cout<<w.expired();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "8,1\n",
-          "reasoning": "weak_ptr observes a shared resource without extending its lifetime. lock() attempts to obtain a strong owner; it returns empty if the resource has expired. Check the returned shared_ptr before dereferencing."
+          "reasoning": "In the changed case, the predicted output is \"8,1\". weak_ptr observes a shared resource without extending its lifetime. lock() attempts to obtain a strong owner; it returns empty if the resource has expired. Check the returned shared_ptr before dereferencing.",
+          "illustrative_output": "8,1\n"
         }
       ]
     },
@@ -1237,7 +1237,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nstruct Base {int x; explicit Base(int n):x(n){} }; struct Derived:Base {explicit Derived(int n):Base(n){} int twice()const{return x*2;} };\nint main() {\n    Derived d(3); std::cout<<d.twice();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Public inheritance can model an is-a relation when the derived object satisfies the base contract. The base subobject initializes before derived-specific state; the derived class can use accessible base members.",
       "expected_stdout": "6\n",
       "compile_standard": "c++17",
@@ -1245,14 +1245,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\nstruct Base {int x; explicit Base(int n):x(n){} }; struct Derived:Base {explicit Derived(int n):Base(n){} int twice()const{return x*2;} };\nint main() {\n    Derived d(3); std::cout<<d.twice();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "6\n",
-          "reasoning": "Public inheritance can model an is-a relation when the derived object satisfies the base contract. The base subobject initializes before derived-specific state; the derived class can use accessible base members."
+          "reasoning": "In the first case, the predicted output is \"6\". Public inheritance can model an is-a relation when the derived object satisfies the base contract. The base subobject initializes before derived-specific state; the derived class can use accessible base members.",
+          "illustrative_output": "6\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\nstruct Base {int x; explicit Base(int n):x(n){} }; struct Derived:Base {explicit Derived(int n):Base(n){} int twice()const{return x*2;} };\nint main() {\n    Derived d(8); std::cout<<d.twice();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "16\n",
-          "reasoning": "Public inheritance can model an is-a relation when the derived object satisfies the base contract. The base subobject initializes before derived-specific state; the derived class can use accessible base members."
+          "reasoning": "In the changed case, the predicted output is \"16\". Public inheritance can model an is-a relation when the derived object satisfies the base contract. The base subobject initializes before derived-specific state; the derived class can use accessible base members.",
+          "illustrative_output": "16\n"
         }
       ]
     },
@@ -1330,7 +1330,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nstruct Base {virtual int value()const{return 1;} virtual ~Base()=default;}; struct Derived:Base{int n; explicit Derived(int x):n(x){} int value()const override{return n;}};\nint main() {\n    Derived d(4); const Base& b=d; std::cout<<b.value();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Virtual dispatch selects the final overrider based on the dynamic object when called through a base reference or pointer. override asks the compiler to verify the intended virtual signature.",
       "expected_stdout": "4\n",
       "compile_standard": "c++17",
@@ -1338,14 +1338,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\nstruct Base {virtual int value()const{return 1;} virtual ~Base()=default;}; struct Derived:Base{int n; explicit Derived(int x):n(x){} int value()const override{return n;}};\nint main() {\n    Derived d(4); const Base& b=d; std::cout<<b.value();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4\n",
-          "reasoning": "Virtual dispatch selects the final overrider based on the dynamic object when called through a base reference or pointer. override asks the compiler to verify the intended virtual signature."
+          "reasoning": "In the first case, the predicted output is \"4\". Virtual dispatch selects the final overrider based on the dynamic object when called through a base reference or pointer. override asks the compiler to verify the intended virtual signature.",
+          "illustrative_output": "4\n"
         },
         {
           "label": "Case B: 9",
           "code": "#include <iostream>\nstruct Base {virtual int value()const{return 1;} virtual ~Base()=default;}; struct Derived:Base{int n; explicit Derived(int x):n(x){} int value()const override{return n;}};\nint main() {\n    Derived d(9); const Base& b=d; std::cout<<b.value();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "9\n",
-          "reasoning": "Virtual dispatch selects the final overrider based on the dynamic object when called through a base reference or pointer. override asks the compiler to verify the intended virtual signature."
+          "reasoning": "In the changed case, the predicted output is \"9\". Virtual dispatch selects the final overrider based on the dynamic object when called through a base reference or pointer. override asks the compiler to verify the intended virtual signature.",
+          "illustrative_output": "9\n"
         }
       ]
     },
@@ -1423,7 +1423,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <memory>\nstruct Base {virtual ~Base(){std::cout<<'B';}}; struct Derived:Base {int n; explicit Derived(int x):n(x){} ~Derived()override{std::cout<<n<<'D';}};\nint main() {\n    {std::unique_ptr<Base> p=std::make_unique<Derived>(2);}\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "When deleting a derived object through an ordinary base pointer, the base needs a virtual destructor for the usual polymorphic deletion contract. Derived destruction runs before base destruction.",
       "expected_stdout": "2DB\n",
       "compile_standard": "c++17",
@@ -1431,14 +1431,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <memory>\nstruct Base {virtual ~Base(){std::cout<<'B';}}; struct Derived:Base {int n; explicit Derived(int x):n(x){} ~Derived()override{std::cout<<n<<'D';}};\nint main() {\n    {std::unique_ptr<Base> p=std::make_unique<Derived>(2);}\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2DB\n",
-          "reasoning": "When deleting a derived object through an ordinary base pointer, the base needs a virtual destructor for the usual polymorphic deletion contract. Derived destruction runs before base destruction."
+          "reasoning": "In the first case, the predicted output is \"2DB\". When deleting a derived object through an ordinary base pointer, the base needs a virtual destructor for the usual polymorphic deletion contract. Derived destruction runs before base destruction.",
+          "illustrative_output": "2DB\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\n#include <memory>\nstruct Base {virtual ~Base(){std::cout<<'B';}}; struct Derived:Base {int n; explicit Derived(int x):n(x){} ~Derived()override{std::cout<<n<<'D';}};\nint main() {\n    {std::unique_ptr<Base> p=std::make_unique<Derived>(7);}\n    std::cout << '\\n';\n}\n",
-          "observed_output": "7DB\n",
-          "reasoning": "When deleting a derived object through an ordinary base pointer, the base needs a virtual destructor for the usual polymorphic deletion contract. Derived destruction runs before base destruction."
+          "reasoning": "In the changed case, the predicted output is \"7DB\". When deleting a derived object through an ordinary base pointer, the base needs a virtual destructor for the usual polymorphic deletion contract. Derived destruction runs before base destruction.",
+          "illustrative_output": "7DB\n"
         }
       ]
     },
@@ -1516,7 +1516,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nstruct Base{virtual int get()const{return 1;} virtual ~Base()=default;}; struct Derived:Base{int n; explicit Derived(int x):n(x){} int get()const override{return n;}};\nint main() {\n    Derived d(4); Base copy=d; Base& ref=d; std::cout<<copy.get()<<','<<ref.get();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Copying a derived object into a base object by value slices away its derived part. A base reference preserves access to the original dynamic object. These two calls therefore dispatch differently.",
       "expected_stdout": "1,4\n",
       "compile_standard": "c++17",
@@ -1524,14 +1524,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\nstruct Base{virtual int get()const{return 1;} virtual ~Base()=default;}; struct Derived:Base{int n; explicit Derived(int x):n(x){} int get()const override{return n;}};\nint main() {\n    Derived d(4); Base copy=d; Base& ref=d; std::cout<<copy.get()<<','<<ref.get();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,4\n",
-          "reasoning": "Copying a derived object into a base object by value slices away its derived part. A base reference preserves access to the original dynamic object. These two calls therefore dispatch differently."
+          "reasoning": "In the first case, the predicted output is \"1,4\". Copying a derived object into a base object by value slices away its derived part. A base reference preserves access to the original dynamic object. These two calls therefore dispatch differently.",
+          "illustrative_output": "1,4\n"
         },
         {
           "label": "Case B: 9",
           "code": "#include <iostream>\nstruct Base{virtual int get()const{return 1;} virtual ~Base()=default;}; struct Derived:Base{int n; explicit Derived(int x):n(x){} int get()const override{return n;}};\nint main() {\n    Derived d(9); Base copy=d; Base& ref=d; std::cout<<copy.get()<<','<<ref.get();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,9\n",
-          "reasoning": "Copying a derived object into a base object by value slices away its derived part. A base reference preserves access to the original dynamic object. These two calls therefore dispatch differently."
+          "reasoning": "In the changed case, the predicted output is \"1,9\". Copying a derived object into a base object by value slices away its derived part. A base reference preserves access to the original dynamic object. These two calls therefore dispatch differently.",
+          "illustrative_output": "1,9\n"
         }
       ]
     },
@@ -1609,7 +1609,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nstruct Shape{virtual int area()const=0;virtual ~Shape()=default;}; struct Square:Shape{int s;explicit Square(int x):s(x){}int area()const override{return s*s;}};\nint main() {\n    Square s(3); const Shape& shape=s; std::cout<<shape.area();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "A pure virtual function defines a required operation without supplying the ordinary implementation contract for a concrete class. An abstract class cannot be instantiated directly; a concrete derived class implements its pure virtual functions.",
       "expected_stdout": "9\n",
       "compile_standard": "c++17",
@@ -1617,14 +1617,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\nstruct Shape{virtual int area()const=0;virtual ~Shape()=default;}; struct Square:Shape{int s;explicit Square(int x):s(x){}int area()const override{return s*s;}};\nint main() {\n    Square s(3); const Shape& shape=s; std::cout<<shape.area();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "9\n",
-          "reasoning": "A pure virtual function defines a required operation without supplying the ordinary implementation contract for a concrete class. An abstract class cannot be instantiated directly; a concrete derived class implements its pure virtual functions."
+          "reasoning": "In the first case, the predicted output is \"9\". A pure virtual function defines a required operation without supplying the ordinary implementation contract for a concrete class. An abstract class cannot be instantiated directly; a concrete derived class implements its pure virtual functions.",
+          "illustrative_output": "9\n"
         },
         {
           "label": "Case B: 5",
           "code": "#include <iostream>\nstruct Shape{virtual int area()const=0;virtual ~Shape()=default;}; struct Square:Shape{int s;explicit Square(int x):s(x){}int area()const override{return s*s;}};\nint main() {\n    Square s(5); const Shape& shape=s; std::cout<<shape.area();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "25\n",
-          "reasoning": "A pure virtual function defines a required operation without supplying the ordinary implementation contract for a concrete class. An abstract class cannot be instantiated directly; a concrete derived class implements its pure virtual functions."
+          "reasoning": "In the changed case, the predicted output is \"25\". A pure virtual function defines a required operation without supplying the ordinary implementation contract for a concrete class. An abstract class cannot be instantiated directly; a concrete derived class implements its pure virtual functions.",
+          "illustrative_output": "25\n"
         }
       ]
     },
@@ -1702,7 +1702,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nstruct Left{int x=2;}; struct Right{int y=3;}; struct Both:Left,Right{int total(int n)const{return x+y+n;}};\nint main() {\n    Both b; std::cout<<b.total(1);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Multiple inheritance combines more than one base subobject. Name lookup may be ambiguous when bases expose the same name. Use qualified names or redesign the interface to remove ambiguity.",
       "expected_stdout": "6\n",
       "compile_standard": "c++17",
@@ -1710,14 +1710,14 @@
         {
           "label": "Case A: 1",
           "code": "#include <iostream>\nstruct Left{int x=2;}; struct Right{int y=3;}; struct Both:Left,Right{int total(int n)const{return x+y+n;}};\nint main() {\n    Both b; std::cout<<b.total(1);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "6\n",
-          "reasoning": "Multiple inheritance combines more than one base subobject. Name lookup may be ambiguous when bases expose the same name. Use qualified names or redesign the interface to remove ambiguity."
+          "reasoning": "In the first case, the predicted output is \"6\". Multiple inheritance combines more than one base subobject. Name lookup may be ambiguous when bases expose the same name. Use qualified names or redesign the interface to remove ambiguity.",
+          "illustrative_output": "6\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\nstruct Left{int x=2;}; struct Right{int y=3;}; struct Both:Left,Right{int total(int n)const{return x+y+n;}};\nint main() {\n    Both b; std::cout<<b.total(7);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "12\n",
-          "reasoning": "Multiple inheritance combines more than one base subobject. Name lookup may be ambiguous when bases expose the same name. Use qualified names or redesign the interface to remove ambiguity."
+          "reasoning": "In the changed case, the predicted output is \"12\". Multiple inheritance combines more than one base subobject. Name lookup may be ambiguous when bases expose the same name. Use qualified names or redesign the interface to remove ambiguity.",
+          "illustrative_output": "12\n"
         }
       ]
     },
@@ -1795,7 +1795,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\ntemplate<class T>T maximum(T a,T b){return a>b?a:b;}\nint main() {\n    std::cout<<maximum(2,4);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "A function template describes a family of functions parameterized by types. Instantiation requires the operations in its body to be valid for the chosen type. The same logic can work with different comparable types.",
       "expected_stdout": "4\n",
       "compile_standard": "c++17",
@@ -1803,14 +1803,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\ntemplate<class T>T maximum(T a,T b){return a>b?a:b;}\nint main() {\n    std::cout<<maximum(2,4);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4\n",
-          "reasoning": "A function template describes a family of functions parameterized by types. Instantiation requires the operations in its body to be valid for the chosen type. The same logic can work with different comparable types."
+          "reasoning": "In the first case, the predicted output is \"4\". A function template describes a family of functions parameterized by types. Instantiation requires the operations in its body to be valid for the chosen type. The same logic can work with different comparable types.",
+          "illustrative_output": "4\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\ntemplate<class T>T maximum(T a,T b){return a>b?a:b;}\nint main() {\n    std::cout<<maximum(7,4);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "7\n",
-          "reasoning": "A function template describes a family of functions parameterized by types. Instantiation requires the operations in its body to be valid for the chosen type. The same logic can work with different comparable types."
+          "reasoning": "In the changed case, the predicted output is \"7\". A function template describes a family of functions parameterized by types. Instantiation requires the operations in its body to be valid for the chosen type. The same logic can work with different comparable types.",
+          "illustrative_output": "7\n"
         }
       ]
     },
@@ -1888,7 +1888,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\ntemplate<class T>T identity(T x){return x;}\nint main() {\n    std::cout<<identity(4);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Template argument deduction infers template parameters from call arguments according to language rules. Conflicting deductions may fail; explicit template arguments can intentionally select a type and allow conversions.",
       "expected_stdout": "4\n",
       "compile_standard": "c++17",
@@ -1896,14 +1896,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\ntemplate<class T>T identity(T x){return x;}\nint main() {\n    std::cout<<identity(4);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4\n",
-          "reasoning": "Template argument deduction infers template parameters from call arguments according to language rules. Conflicting deductions may fail; explicit template arguments can intentionally select a type and allow conversions."
+          "reasoning": "In the first case, the predicted output is \"4\". Template argument deduction infers template parameters from call arguments according to language rules. Conflicting deductions may fail; explicit template arguments can intentionally select a type and allow conversions.",
+          "illustrative_output": "4\n"
         },
         {
           "label": "Case B: 2.5",
           "code": "#include <iostream>\ntemplate<class T>T identity(T x){return x;}\nint main() {\n    std::cout<<identity(2.5);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2.5\n",
-          "reasoning": "Template argument deduction infers template parameters from call arguments according to language rules. Conflicting deductions may fail; explicit template arguments can intentionally select a type and allow conversions."
+          "reasoning": "In the changed case, the predicted output is \"2.5\". Template argument deduction infers template parameters from call arguments according to language rules. Conflicting deductions may fail; explicit template arguments can intentionally select a type and allow conversions.",
+          "illustrative_output": "2.5\n"
         }
       ]
     },
@@ -1981,7 +1981,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <concepts>\ntemplate<std::integral T> T twice(T n){return n+n;}\nint main() {\n    std::cout<<twice(3);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "C++20 concepts constrain template parameters. std::integral expresses a type requirement and prevents this overload from being selected for a nonintegral argument. Constraints describe applicability, not runtime tests.",
       "expected_stdout": "6\n",
       "compile_standard": "c++20",
@@ -1989,14 +1989,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <concepts>\ntemplate<std::integral T> T twice(T n){return n+n;}\nint main() {\n    std::cout<<twice(3);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "6\n",
-          "reasoning": "C++20 concepts constrain template parameters. std::integral expresses a type requirement and prevents this overload from being selected for a nonintegral argument. Constraints describe applicability, not runtime tests."
+          "reasoning": "In the first case, the predicted output is \"6\". C++20 concepts constrain template parameters. std::integral expresses a type requirement and prevents this overload from being selected for a nonintegral argument. Constraints describe applicability, not runtime tests.",
+          "illustrative_output": "6\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <concepts>\ntemplate<std::integral T> T twice(T n){return n+n;}\nint main() {\n    std::cout<<twice(8);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "16\n",
-          "reasoning": "C++20 concepts constrain template parameters. std::integral expresses a type requirement and prevents this overload from being selected for a nonintegral argument. Constraints describe applicability, not runtime tests."
+          "reasoning": "In the changed case, the predicted output is \"16\". C++20 concepts constrain template parameters. std::integral expresses a type requirement and prevents this overload from being selected for a nonintegral argument. Constraints describe applicability, not runtime tests.",
+          "illustrative_output": "16\n"
         }
       ]
     },
@@ -2074,7 +2074,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <stdexcept>\nint check(int n){if(n<0)throw std::invalid_argument(\"negative\");return n*2;}\nint main() {\n    try{std::cout<<check(4);}catch(const std::invalid_argument&){std::cout<<\"invalid\";}\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Exceptions transfer control to a matching handler when thrown. Catch standard exceptions by const reference to avoid slicing. Normal and exceptional paths have different observable results.",
       "expected_stdout": "8\n",
       "compile_standard": "c++17",
@@ -2082,14 +2082,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\n#include <stdexcept>\nint check(int n){if(n<0)throw std::invalid_argument(\"negative\");return n*2;}\nint main() {\n    try{std::cout<<check(4);}catch(const std::invalid_argument&){std::cout<<\"invalid\";}\n    std::cout << '\\n';\n}\n",
-          "observed_output": "8\n",
-          "reasoning": "Exceptions transfer control to a matching handler when thrown. Catch standard exceptions by const reference to avoid slicing. Normal and exceptional paths have different observable results."
+          "reasoning": "In the first case, the predicted output is \"8\". Exceptions transfer control to a matching handler when thrown. Catch standard exceptions by const reference to avoid slicing. Normal and exceptional paths have different observable results.",
+          "illustrative_output": "8\n"
         },
         {
           "label": "Case B: -1",
           "code": "#include <iostream>\n#include <stdexcept>\nint check(int n){if(n<0)throw std::invalid_argument(\"negative\");return n*2;}\nint main() {\n    try{std::cout<<check(-1);}catch(const std::invalid_argument&){std::cout<<\"invalid\";}\n    std::cout << '\\n';\n}\n",
-          "observed_output": "invalid\n",
-          "reasoning": "Exceptions transfer control to a matching handler when thrown. Catch standard exceptions by const reference to avoid slicing. Normal and exceptional paths have different observable results."
+          "reasoning": "In the changed case, the predicted output is \"invalid\". Exceptions transfer control to a matching handler when thrown. Catch standard exceptions by const reference to avoid slicing. Normal and exceptional paths have different observable results.",
+          "illustrative_output": "invalid\n"
         }
       ]
     },
@@ -2167,7 +2167,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <stdexcept>\nstruct Guard{~Guard(){std::cout<<\"release \";}}; void f(int n){Guard g;if(n<0)throw std::runtime_error(\"bad\");std::cout<<\"ok \";}\nint main() {\n    try{f(1);}catch(const std::exception&){std::cout<<\"caught \";}std::cout<<\"end\";\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Stack unwinding destroys fully constructed automatic objects when an exception exits their scopes. RAII makes cleanup reliable. A strong exception guarantee additionally requires the operation to leave state unchanged on failure.",
       "expected_stdout": "ok release end\n",
       "compile_standard": "c++17",
@@ -2175,14 +2175,14 @@
         {
           "label": "Case A: 1",
           "code": "#include <iostream>\n#include <stdexcept>\nstruct Guard{~Guard(){std::cout<<\"release \";}}; void f(int n){Guard g;if(n<0)throw std::runtime_error(\"bad\");std::cout<<\"ok \";}\nint main() {\n    try{f(1);}catch(const std::exception&){std::cout<<\"caught \";}std::cout<<\"end\";\n    std::cout << '\\n';\n}\n",
-          "observed_output": "ok release end\n",
-          "reasoning": "Stack unwinding destroys fully constructed automatic objects when an exception exits their scopes. RAII makes cleanup reliable. A strong exception guarantee additionally requires the operation to leave state unchanged on failure."
+          "reasoning": "In the first case, the predicted output is \"ok release end\". Stack unwinding destroys fully constructed automatic objects when an exception exits their scopes. RAII makes cleanup reliable. A strong exception guarantee additionally requires the operation to leave state unchanged on failure.",
+          "illustrative_output": "ok release end\n"
         },
         {
           "label": "Case B: -1",
           "code": "#include <iostream>\n#include <stdexcept>\nstruct Guard{~Guard(){std::cout<<\"release \";}}; void f(int n){Guard g;if(n<0)throw std::runtime_error(\"bad\");std::cout<<\"ok \";}\nint main() {\n    try{f(-1);}catch(const std::exception&){std::cout<<\"caught \";}std::cout<<\"end\";\n    std::cout << '\\n';\n}\n",
-          "observed_output": "release caught end\n",
-          "reasoning": "Stack unwinding destroys fully constructed automatic objects when an exception exits their scopes. RAII makes cleanup reliable. A strong exception guarantee additionally requires the operation to leave state unchanged on failure."
+          "reasoning": "In the changed case, the predicted output is \"release caught end\". Stack unwinding destroys fully constructed automatic objects when an exception exits their scopes. RAII makes cleanup reliable. A strong exception guarantee additionally requires the operation to leave state unchanged on failure.",
+          "illustrative_output": "release caught end\n"
         }
       ]
     },
@@ -2260,7 +2260,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nint main() {\n    auto square=[](int x){return x*x;}; std::cout<<square(3);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "A lambda creates a callable closure object. Parameters and return behavior describe the calculation; captures control access to surrounding local variables. A captureless lambda works like a small stateless function object.",
       "expected_stdout": "9\n",
       "compile_standard": "c++17",
@@ -2268,14 +2268,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\nint main() {\n    auto square=[](int x){return x*x;}; std::cout<<square(3);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "9\n",
-          "reasoning": "A lambda creates a callable closure object. Parameters and return behavior describe the calculation; captures control access to surrounding local variables. A captureless lambda works like a small stateless function object."
+          "reasoning": "In the first case, the predicted output is \"9\". A lambda creates a callable closure object. Parameters and return behavior describe the calculation; captures control access to surrounding local variables. A captureless lambda works like a small stateless function object.",
+          "illustrative_output": "9\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\nint main() {\n    auto square=[](int x){return x*x;}; std::cout<<square(7);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "49\n",
-          "reasoning": "A lambda creates a callable closure object. Parameters and return behavior describe the calculation; captures control access to surrounding local variables. A captureless lambda works like a small stateless function object."
+          "reasoning": "In the changed case, the predicted output is \"49\". A lambda creates a callable closure object. Parameters and return behavior describe the calculation; captures control access to surrounding local variables. A captureless lambda works like a small stateless function object.",
+          "illustrative_output": "49\n"
         }
       ]
     },
@@ -2353,7 +2353,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nint main() {\n    int n=3; auto byValue=[n]{return n;}; auto byRef=[&n]{return n;}; n+=2; std::cout<<byValue()<<','<<byRef();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Value captures store a copy at lambda creation, while reference captures refer to the original local object. Reference captures must not outlive the referenced objects. Changing n after creation differentiates the two mechanisms.",
       "expected_stdout": "3,5\n",
       "compile_standard": "c++17",
@@ -2361,14 +2361,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\nint main() {\n    int n=3; auto byValue=[n]{return n;}; auto byRef=[&n]{return n;}; n+=2; std::cout<<byValue()<<','<<byRef();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3,5\n",
-          "reasoning": "Value captures store a copy at lambda creation, while reference captures refer to the original local object. Reference captures must not outlive the referenced objects. Changing n after creation differentiates the two mechanisms."
+          "reasoning": "In the first case, the predicted output is \"3,5\". Value captures store a copy at lambda creation, while reference captures refer to the original local object. Reference captures must not outlive the referenced objects. Changing n after creation differentiates the two mechanisms.",
+          "illustrative_output": "3,5\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\nint main() {\n    int n=8; auto byValue=[n]{return n;}; auto byRef=[&n]{return n;}; n+=2; std::cout<<byValue()<<','<<byRef();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "8,10\n",
-          "reasoning": "Value captures store a copy at lambda creation, while reference captures refer to the original local object. Reference captures must not outlive the referenced objects. Changing n after creation differentiates the two mechanisms."
+          "reasoning": "In the changed case, the predicted output is \"8,10\". Value captures store a copy at lambda creation, while reference captures refer to the original local object. Reference captures must not outlive the referenced objects. Changing n after creation differentiates the two mechanisms.",
+          "illustrative_output": "8,10\n"
         }
       ]
     },
@@ -2446,7 +2446,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v{1,2}; v.push_back(4); std::cout<<v.size()<<','<<v.back();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "vector owns a resizable contiguous sequence. push_back appends one element; size counts constructed elements and capacity counts reserved storage. Growth can invalidate addresses and iterators.",
       "expected_stdout": "3,4\n",
       "compile_standard": "c++17",
@@ -2454,14 +2454,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v{1,2}; v.push_back(4); std::cout<<v.size()<<','<<v.back();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3,4\n",
-          "reasoning": "vector owns a resizable contiguous sequence. push_back appends one element; size counts constructed elements and capacity counts reserved storage. Growth can invalidate addresses and iterators."
+          "reasoning": "In the first case, the predicted output is \"3,4\". vector owns a resizable contiguous sequence. push_back appends one element; size counts constructed elements and capacity counts reserved storage. Growth can invalidate addresses and iterators.",
+          "illustrative_output": "3,4\n"
         },
         {
           "label": "Case B: 9",
           "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v{1,2}; v.push_back(9); std::cout<<v.size()<<','<<v.back();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3,9\n",
-          "reasoning": "vector owns a resizable contiguous sequence. push_back appends one element; size counts constructed elements and capacity counts reserved storage. Growth can invalidate addresses and iterators."
+          "reasoning": "In the changed case, the predicted output is \"3,9\". vector owns a resizable contiguous sequence. push_back appends one element; size counts constructed elements and capacity counts reserved storage. Growth can invalidate addresses and iterators.",
+          "illustrative_output": "3,9\n"
         }
       ]
     },
@@ -2539,7 +2539,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <deque>\nint main() {\n    std::deque<int> d{5}; d.push_front(2); d.push_back(9); std::cout<<d.front()<<','<<d.back();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "deque supports efficient insertion and removal at both ends and random access. Unlike vector, its elements are not required to occupy one contiguous array. Iterator invalidation depends on the operation.",
       "expected_stdout": "2,9\n",
       "compile_standard": "c++17",
@@ -2547,14 +2547,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <deque>\nint main() {\n    std::deque<int> d{5}; d.push_front(2); d.push_back(9); std::cout<<d.front()<<','<<d.back();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2,9\n",
-          "reasoning": "deque supports efficient insertion and removal at both ends and random access. Unlike vector, its elements are not required to occupy one contiguous array. Iterator invalidation depends on the operation."
+          "reasoning": "In the first case, the predicted output is \"2,9\". deque supports efficient insertion and removal at both ends and random access. Unlike vector, its elements are not required to occupy one contiguous array. Iterator invalidation depends on the operation.",
+          "illustrative_output": "2,9\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\n#include <deque>\nint main() {\n    std::deque<int> d{5}; d.push_front(7); d.push_back(9); std::cout<<d.front()<<','<<d.back();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "7,9\n",
-          "reasoning": "deque supports efficient insertion and removal at both ends and random access. Unlike vector, its elements are not required to occupy one contiguous array. Iterator invalidation depends on the operation."
+          "reasoning": "In the changed case, the predicted output is \"7,9\". deque supports efficient insertion and removal at both ends and random access. Unlike vector, its elements are not required to occupy one contiguous array. Iterator invalidation depends on the operation.",
+          "illustrative_output": "7,9\n"
         }
       ]
     },
@@ -2632,7 +2632,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <list>\nint main() {\n    std::list<int> l{1,3}; auto i=l.begin(); ++i; l.insert(i,2); for(int x:l)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "list is a doubly linked sequence. Given a valid iterator, insertion before it is constant-time; finding a position may require linear traversal. Existing iterators normally remain valid across insertion.",
       "expected_stdout": "1 2 3 \n",
       "compile_standard": "c++17",
@@ -2640,14 +2640,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <list>\nint main() {\n    std::list<int> l{1,3}; auto i=l.begin(); ++i; l.insert(i,2); for(int x:l)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1 2 3 \n",
-          "reasoning": "list is a doubly linked sequence. Given a valid iterator, insertion before it is constant-time; finding a position may require linear traversal. Existing iterators normally remain valid across insertion."
+          "reasoning": "In the first case, the predicted output is \"1 2 3\". list is a doubly linked sequence. Given a valid iterator, insertion before it is constant-time; finding a position may require linear traversal. Existing iterators normally remain valid across insertion.",
+          "illustrative_output": "1 2 3 \n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <list>\nint main() {\n    std::list<int> l{1,3}; auto i=l.begin(); ++i; l.insert(i,8); for(int x:l)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1 8 3 \n",
-          "reasoning": "list is a doubly linked sequence. Given a valid iterator, insertion before it is constant-time; finding a position may require linear traversal. Existing iterators normally remain valid across insertion."
+          "reasoning": "In the changed case, the predicted output is \"1 8 3\". list is a doubly linked sequence. Given a valid iterator, insertion before it is constant-time; finding a position may require linear traversal. Existing iterators normally remain valid across insertion.",
+          "illustrative_output": "1 8 3 \n"
         }
       ]
     },
@@ -2725,7 +2725,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <array>\nint main() {\n    std::array<int,3> a{1,2,3}; std::cout<<a.size()<<','<<a[1];\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "std::array wraps a fixed-size contiguous array with value semantics and standard iterator support. Its extent is part of its type and does not change at runtime.",
       "expected_stdout": "3,2\n",
       "compile_standard": "c++17",
@@ -2733,14 +2733,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <array>\nint main() {\n    std::array<int,3> a{1,2,3}; std::cout<<a.size()<<','<<a[1];\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3,2\n",
-          "reasoning": "std::array wraps a fixed-size contiguous array with value semantics and standard iterator support. Its extent is part of its type and does not change at runtime."
+          "reasoning": "In the first case, the predicted output is \"3,2\". std::array wraps a fixed-size contiguous array with value semantics and standard iterator support. Its extent is part of its type and does not change at runtime.",
+          "illustrative_output": "3,2\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <array>\nint main() {\n    std::array<int,3> a{1,8,3}; std::cout<<a.size()<<','<<a[1];\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3,8\n",
-          "reasoning": "std::array wraps a fixed-size contiguous array with value semantics and standard iterator support. Its extent is part of its type and does not change at runtime."
+          "reasoning": "In the changed case, the predicted output is \"3,8\". std::array wraps a fixed-size contiguous array with value semantics and standard iterator support. Its extent is part of its type and does not change at runtime.",
+          "illustrative_output": "3,8\n"
         }
       ]
     },
@@ -2818,7 +2818,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <string>\nint main() {\n    std::string s=\"ab\"; s+=\"cd\"; std::cout<<s<<','<<s.size();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "std::string owns a resizable character sequence. Its size counts char elements, not necessarily Unicode characters. Concatenation modifies or constructs strings according to the chosen operator.",
       "expected_stdout": "abcd,4\n",
       "compile_standard": "c++17",
@@ -2826,14 +2826,14 @@
         {
           "label": "Case A: \"cd\"",
           "code": "#include <iostream>\n#include <string>\nint main() {\n    std::string s=\"ab\"; s+=\"cd\"; std::cout<<s<<','<<s.size();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "abcd,4\n",
-          "reasoning": "std::string owns a resizable character sequence. Its size counts char elements, not necessarily Unicode characters. Concatenation modifies or constructs strings according to the chosen operator."
+          "reasoning": "In the first case, the predicted output is \"abcd,4\". std::string owns a resizable character sequence. Its size counts char elements, not necessarily Unicode characters. Concatenation modifies or constructs strings according to the chosen operator.",
+          "illustrative_output": "abcd,4\n"
         },
         {
           "label": "Case B: \"xyz\"",
           "code": "#include <iostream>\n#include <string>\nint main() {\n    std::string s=\"ab\"; s+=\"xyz\"; std::cout<<s<<','<<s.size();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "abxyz,5\n",
-          "reasoning": "std::string owns a resizable character sequence. Its size counts char elements, not necessarily Unicode characters. Concatenation modifies or constructs strings according to the chosen operator."
+          "reasoning": "In the changed case, the predicted output is \"abxyz,5\". std::string owns a resizable character sequence. Its size counts char elements, not necessarily Unicode characters. Concatenation modifies or constructs strings according to the chosen operator.",
+          "illustrative_output": "abxyz,5\n"
         }
       ]
     },
@@ -2911,7 +2911,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string,int> m; m[\"id\"]+=3; m[\"id\"]+=2; std::cout<<m.at(\"id\");\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "map stores unique keys in comparator order. operator[] inserts a missing key with a value-initialized mapped value; for int this is zero. at accesses an existing key and throws if absent.",
       "expected_stdout": "5\n",
       "compile_standard": "c++17",
@@ -2919,14 +2919,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string,int> m; m[\"id\"]+=3; m[\"id\"]+=2; std::cout<<m.at(\"id\");\n    std::cout << '\\n';\n}\n",
-          "observed_output": "5\n",
-          "reasoning": "map stores unique keys in comparator order. operator[] inserts a missing key with a value-initialized mapped value; for int this is zero. at accesses an existing key and throws if absent."
+          "reasoning": "In the first case, the predicted output is \"5\". map stores unique keys in comparator order. operator[] inserts a missing key with a value-initialized mapped value; for int this is zero. at accesses an existing key and throws if absent.",
+          "illustrative_output": "5\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <map>\n#include <string>\nint main() {\n    std::map<std::string,int> m; m[\"id\"]+=8; m[\"id\"]+=2; std::cout<<m.at(\"id\");\n    std::cout << '\\n';\n}\n",
-          "observed_output": "10\n",
-          "reasoning": "map stores unique keys in comparator order. operator[] inserts a missing key with a value-initialized mapped value; for int this is zero. at accesses an existing key and throws if absent."
+          "reasoning": "In the changed case, the predicted output is \"10\". map stores unique keys in comparator order. operator[] inserts a missing key with a value-initialized mapped value; for int this is zero. at accesses an existing key and throws if absent.",
+          "illustrative_output": "10\n"
         }
       ]
     },
@@ -3004,7 +3004,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <unordered_map>\n#include <string>\nint main() {\n    std::unordered_map<std::string,int> f; f[\"a\"]++; f[\"a\"]+=2; f[\"b\"]++; std::cout<<f.at(\"a\")<<','<<f.size();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "unordered_map provides hash-based unique-key lookup with average constant-time operations under usual assumptions and potentially linear worst-case operations. Iteration order is not sorted or stable by contract.",
       "expected_stdout": "3,2\n",
       "compile_standard": "c++17",
@@ -3012,14 +3012,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <unordered_map>\n#include <string>\nint main() {\n    std::unordered_map<std::string,int> f; f[\"a\"]++; f[\"a\"]+=2; f[\"b\"]++; std::cout<<f.at(\"a\")<<','<<f.size();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3,2\n",
-          "reasoning": "unordered_map provides hash-based unique-key lookup with average constant-time operations under usual assumptions and potentially linear worst-case operations. Iteration order is not sorted or stable by contract."
+          "reasoning": "In the first case, the predicted output is \"3,2\". unordered_map provides hash-based unique-key lookup with average constant-time operations under usual assumptions and potentially linear worst-case operations. Iteration order is not sorted or stable by contract.",
+          "illustrative_output": "3,2\n"
         },
         {
           "label": "Case B: 5",
           "code": "#include <iostream>\n#include <unordered_map>\n#include <string>\nint main() {\n    std::unordered_map<std::string,int> f; f[\"a\"]++; f[\"a\"]+=5; f[\"b\"]++; std::cout<<f.at(\"a\")<<','<<f.size();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "6,2\n",
-          "reasoning": "unordered_map provides hash-based unique-key lookup with average constant-time operations under usual assumptions and potentially linear worst-case operations. Iteration order is not sorted or stable by contract."
+          "reasoning": "In the changed case, the predicted output is \"6,2\". unordered_map provides hash-based unique-key lookup with average constant-time operations under usual assumptions and potentially linear worst-case operations. Iteration order is not sorted or stable by contract.",
+          "illustrative_output": "6,2\n"
         }
       ]
     },
@@ -3097,7 +3097,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <set>\nint main() {\n    std::set<int> s{3,1}; s.insert(3); for(int x:s)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "set stores distinct keys in comparator order. Inserting an equivalent key does not create a second element. This behavior differs from a multiset.",
       "expected_stdout": "1 3 \n",
       "compile_standard": "c++17",
@@ -3105,14 +3105,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <set>\nint main() {\n    std::set<int> s{3,1}; s.insert(3); for(int x:s)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1 3 \n",
-          "reasoning": "set stores distinct keys in comparator order. Inserting an equivalent key does not create a second element. This behavior differs from a multiset."
+          "reasoning": "In the first case, the predicted output is \"1 3\". set stores distinct keys in comparator order. Inserting an equivalent key does not create a second element. This behavior differs from a multiset.",
+          "illustrative_output": "1 3 \n"
         },
         {
           "label": "Case B: 2",
           "code": "#include <iostream>\n#include <set>\nint main() {\n    std::set<int> s{3,1}; s.insert(2); for(int x:s)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1 2 3 \n",
-          "reasoning": "set stores distinct keys in comparator order. Inserting an equivalent key does not create a second element. This behavior differs from a multiset."
+          "reasoning": "In the changed case, the predicted output is \"1 2 3\". set stores distinct keys in comparator order. Inserting an equivalent key does not create a second element. This behavior differs from a multiset.",
+          "illustrative_output": "1 2 3 \n"
         }
       ]
     },
@@ -3190,7 +3190,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <unordered_set>\nint main() {\n    std::unordered_set<int> s{2,4}; std::cout<<s.count(2);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "unordered_set supports unique-key membership using hashing. count returns zero or one for this container. Lookup complexity is average constant under the usual hash assumptions, not guaranteed constant for every input.",
       "expected_stdout": "1\n",
       "compile_standard": "c++17",
@@ -3198,14 +3198,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <unordered_set>\nint main() {\n    std::unordered_set<int> s{2,4}; std::cout<<s.count(2);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1\n",
-          "reasoning": "unordered_set supports unique-key membership using hashing. count returns zero or one for this container. Lookup complexity is average constant under the usual hash assumptions, not guaranteed constant for every input."
+          "reasoning": "In the first case, the predicted output is \"1\". unordered_set supports unique-key membership using hashing. count returns zero or one for this container. Lookup complexity is average constant under the usual hash assumptions, not guaranteed constant for every input.",
+          "illustrative_output": "1\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\n#include <unordered_set>\nint main() {\n    std::unordered_set<int> s{2,4}; std::cout<<s.count(7);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "0\n",
-          "reasoning": "unordered_set supports unique-key membership using hashing. count returns zero or one for this container. Lookup complexity is average constant under the usual hash assumptions, not guaranteed constant for every input."
+          "reasoning": "In the changed case, the predicted output is \"0\". unordered_set supports unique-key membership using hashing. count returns zero or one for this container. Lookup complexity is average constant under the usual hash assumptions, not guaranteed constant for every input.",
+          "illustrative_output": "0\n"
         }
       ]
     },
@@ -3283,7 +3283,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <stack>\nint main() {\n    std::stack<int> s; s.push(1); s.push(4); std::cout<<s.top(); s.pop(); std::cout<<','<<s.top();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "stack is a container adaptor providing LIFO operations. top observes the newest remaining item; pop removes it without returning it. Check empty before top or pop.",
       "expected_stdout": "4,1\n",
       "compile_standard": "c++17",
@@ -3291,14 +3291,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\n#include <stack>\nint main() {\n    std::stack<int> s; s.push(1); s.push(4); std::cout<<s.top(); s.pop(); std::cout<<','<<s.top();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4,1\n",
-          "reasoning": "stack is a container adaptor providing LIFO operations. top observes the newest remaining item; pop removes it without returning it. Check empty before top or pop."
+          "reasoning": "In the first case, the predicted output is \"4,1\". stack is a container adaptor providing LIFO operations. top observes the newest remaining item; pop removes it without returning it. Check empty before top or pop.",
+          "illustrative_output": "4,1\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <stack>\nint main() {\n    std::stack<int> s; s.push(1); s.push(8); std::cout<<s.top(); s.pop(); std::cout<<','<<s.top();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "8,1\n",
-          "reasoning": "stack is a container adaptor providing LIFO operations. top observes the newest remaining item; pop removes it without returning it. Check empty before top or pop."
+          "reasoning": "In the changed case, the predicted output is \"8,1\". stack is a container adaptor providing LIFO operations. top observes the newest remaining item; pop removes it without returning it. Check empty before top or pop.",
+          "illustrative_output": "8,1\n"
         }
       ]
     },
@@ -3376,7 +3376,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <queue>\nint main() {\n    std::queue<int> q; q.push(1); q.push(4); std::cout<<q.front(); q.pop(); std::cout<<','<<q.front();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "queue is a FIFO container adaptor. push appends at the back, front observes the earliest remaining item and pop removes it. Use empty before inspecting or removing.",
       "expected_stdout": "1,4\n",
       "compile_standard": "c++17",
@@ -3384,14 +3384,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\n#include <queue>\nint main() {\n    std::queue<int> q; q.push(1); q.push(4); std::cout<<q.front(); q.pop(); std::cout<<','<<q.front();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,4\n",
-          "reasoning": "queue is a FIFO container adaptor. push appends at the back, front observes the earliest remaining item and pop removes it. Use empty before inspecting or removing."
+          "reasoning": "In the first case, the predicted output is \"1,4\". queue is a FIFO container adaptor. push appends at the back, front observes the earliest remaining item and pop removes it. Use empty before inspecting or removing.",
+          "illustrative_output": "1,4\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <queue>\nint main() {\n    std::queue<int> q; q.push(1); q.push(8); std::cout<<q.front(); q.pop(); std::cout<<','<<q.front();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,8\n",
-          "reasoning": "queue is a FIFO container adaptor. push appends at the back, front observes the earliest remaining item and pop removes it. Use empty before inspecting or removing."
+          "reasoning": "In the changed case, the predicted output is \"1,8\". queue is a FIFO container adaptor. push appends at the back, front observes the earliest remaining item and pop removes it. Use empty before inspecting or removing.",
+          "illustrative_output": "1,8\n"
         }
       ]
     },
@@ -3469,7 +3469,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <queue>\nint main() {\n    std::priority_queue<int> q; q.push(4);q.push(2);std::cout<<q.top();\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "priority_queue exposes the highest-priority element according to its comparator. The default uses std::less, so the top is a maximum. It does not expose the entire container in sorted order.",
       "expected_stdout": "4\n",
       "compile_standard": "c++17",
@@ -3477,14 +3477,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <queue>\nint main() {\n    std::priority_queue<int> q; q.push(4);q.push(2);std::cout<<q.top();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4\n",
-          "reasoning": "priority_queue exposes the highest-priority element according to its comparator. The default uses std::less, so the top is a maximum. It does not expose the entire container in sorted order."
+          "reasoning": "In the first case, the predicted output is \"4\". priority_queue exposes the highest-priority element according to its comparator. The default uses std::less, so the top is a maximum. It does not expose the entire container in sorted order.",
+          "illustrative_output": "4\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <queue>\nint main() {\n    std::priority_queue<int> q; q.push(4);q.push(8);std::cout<<q.top();\n    std::cout << '\\n';\n}\n",
-          "observed_output": "8\n",
-          "reasoning": "priority_queue exposes the highest-priority element according to its comparator. The default uses std::less, so the top is a maximum. It does not expose the entire container in sorted order."
+          "reasoning": "In the changed case, the predicted output is \"8\". priority_queue exposes the highest-priority element according to its comparator. The default uses std::less, so the top is a maximum. It does not expose the entire container in sorted order.",
+          "illustrative_output": "8\n"
         }
       ]
     },
@@ -3562,7 +3562,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v{1,4,3}; auto it=v.begin(); ++it; std::cout<<*it;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "An iterator represents a position in a range. begin points to the first element when nonempty, and end is a past-the-end sentinel. Dereferencing end is invalid. Supported operations depend on iterator category.",
       "expected_stdout": "4\n",
       "compile_standard": "c++17",
@@ -3570,14 +3570,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v{1,4,3}; auto it=v.begin(); ++it; std::cout<<*it;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4\n",
-          "reasoning": "An iterator represents a position in a range. begin points to the first element when nonempty, and end is a past-the-end sentinel. Dereferencing end is invalid. Supported operations depend on iterator category."
+          "reasoning": "In the first case, the predicted output is \"4\". An iterator represents a position in a range. begin points to the first element when nonempty, and end is a past-the-end sentinel. Dereferencing end is invalid. Supported operations depend on iterator category.",
+          "illustrative_output": "4\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v{1,8,3}; auto it=v.begin(); ++it; std::cout<<*it;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "8\n",
-          "reasoning": "An iterator represents a position in a range. begin points to the first element when nonempty, and end is a past-the-end sentinel. Dereferencing end is invalid. Supported operations depend on iterator category."
+          "reasoning": "In the changed case, the predicted output is \"8\". An iterator represents a position in a range. begin points to the first element when nonempty, and end is a past-the-end sentinel. Dereferencing end is invalid. Supported operations depend on iterator category.",
+          "illustrative_output": "8\n"
         }
       ]
     },
@@ -3655,7 +3655,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,2,3}; auto n=std::count(v.begin(),v.end(),3); std::cout<<n;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Standard algorithms operate on ranges described by iterators. count examines the half-open range and returns the number of matching elements, including repeated values. It does not mutate the range.",
       "expected_stdout": "1\n",
       "compile_standard": "c++17",
@@ -3663,14 +3663,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,2,3}; auto n=std::count(v.begin(),v.end(),3); std::cout<<n;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1\n",
-          "reasoning": "Standard algorithms operate on ranges described by iterators. count examines the half-open range and returns the number of matching elements, including repeated values. It does not mutate the range."
+          "reasoning": "In the first case, the predicted output is \"1\". Standard algorithms operate on ranges described by iterators. count examines the half-open range and returns the number of matching elements, including repeated values. It does not mutate the range.",
+          "illustrative_output": "1\n"
         },
         {
           "label": "Case B: 3",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,3,3}; auto n=std::count(v.begin(),v.end(),3); std::cout<<n;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2\n",
-          "reasoning": "Standard algorithms operate on ranges described by iterators. count examines the half-open range and returns the number of matching elements, including repeated values. It does not mutate the range."
+          "reasoning": "In the changed case, the predicted output is \"2\". Standard algorithms operate on ranges described by iterators. count examines the half-open range and returns the number of matching elements, including repeated values. It does not mutate the range.",
+          "illustrative_output": "2\n"
         }
       ]
     },
@@ -3748,7 +3748,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{2,3,1}; std::sort(v.begin(),v.end(),[](int a,int b){return a>b;});for(int x:v)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "A sort comparator must define a strict weak ordering. For descending int order a>b is strict. A comparator using >= is invalid because comp(x,x) must be false.",
       "expected_stdout": "3 2 1 \n",
       "compile_standard": "c++17",
@@ -3756,14 +3756,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{2,3,1}; std::sort(v.begin(),v.end(),[](int a,int b){return a>b;});for(int x:v)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3 2 1 \n",
-          "reasoning": "A sort comparator must define a strict weak ordering. For descending int order a>b is strict. A comparator using >= is invalid because comp(x,x) must be false."
+          "reasoning": "In the first case, the predicted output is \"3 2 1\". A sort comparator must define a strict weak ordering. For descending int order a>b is strict. A comparator using >= is invalid because comp(x,x) must be false.",
+          "illustrative_output": "3 2 1 \n"
         },
         {
           "label": "Case B: 0",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{2,0,1}; std::sort(v.begin(),v.end(),[](int a,int b){return a>b;});for(int x:v)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2 1 0 \n",
-          "reasoning": "A sort comparator must define a strict weak ordering. For descending int order a>b is strict. A comparator using >= is invalid because comp(x,x) must be false."
+          "reasoning": "In the changed case, the predicted output is \"2 1 0\". A sort comparator must define a strict weak ordering. For descending int order a>b is strict. A comparator using >= is invalid because comp(x,x) must be false.",
+          "illustrative_output": "2 1 0 \n"
         }
       ]
     },
@@ -3841,7 +3841,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,3,3,7};auto i=std::lower_bound(v.begin(),v.end(),3);std::cout<<(i-v.begin());\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "lower_bound finds the first element not less than the target in a suitably partitioned range. On sorted ascending data, this is the first value >= target, or end. Duplicates make the boundary distinct from an arbitrary matching index.",
       "expected_stdout": "1\n",
       "compile_standard": "c++17",
@@ -3849,14 +3849,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,3,3,7};auto i=std::lower_bound(v.begin(),v.end(),3);std::cout<<(i-v.begin());\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1\n",
-          "reasoning": "lower_bound finds the first element not less than the target in a suitably partitioned range. On sorted ascending data, this is the first value >= target, or end. Duplicates make the boundary distinct from an arbitrary matching index."
+          "reasoning": "In the first case, the predicted output is \"1\". lower_bound finds the first element not less than the target in a suitably partitioned range. On sorted ascending data, this is the first value >= target, or end. Duplicates make the boundary distinct from an arbitrary matching index.",
+          "illustrative_output": "1\n"
         },
         {
           "label": "Case B: 5",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,3,3,7};auto i=std::lower_bound(v.begin(),v.end(),5);std::cout<<(i-v.begin());\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3\n",
-          "reasoning": "lower_bound finds the first element not less than the target in a suitably partitioned range. On sorted ascending data, this is the first value >= target, or end. Duplicates make the boundary distinct from an arbitrary matching index."
+          "reasoning": "In the changed case, the predicted output is \"3\". lower_bound finds the first element not less than the target in a suitably partitioned range. On sorted ascending data, this is the first value >= target, or end. Duplicates make the boundary distinct from an arbitrary matching index.",
+          "illustrative_output": "3\n"
         }
       ]
     },
@@ -3934,7 +3934,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,3,3,7};auto i=std::upper_bound(v.begin(),v.end(),3);std::cout<<(i-v.begin());\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "upper_bound locates the first element greater than the target in a suitably partitioned range. On sorted ascending data, the range between lower_bound and upper_bound contains all equal elements.",
       "expected_stdout": "3\n",
       "compile_standard": "c++17",
@@ -3942,14 +3942,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,3,3,7};auto i=std::upper_bound(v.begin(),v.end(),3);std::cout<<(i-v.begin());\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3\n",
-          "reasoning": "upper_bound locates the first element greater than the target in a suitably partitioned range. On sorted ascending data, the range between lower_bound and upper_bound contains all equal elements."
+          "reasoning": "In the first case, the predicted output is \"3\". upper_bound locates the first element greater than the target in a suitably partitioned range. On sorted ascending data, the range between lower_bound and upper_bound contains all equal elements.",
+          "illustrative_output": "3\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,3,3,7};auto i=std::upper_bound(v.begin(),v.end(),7);std::cout<<(i-v.begin());\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4\n",
-          "reasoning": "upper_bound locates the first element greater than the target in a suitably partitioned range. On sorted ascending data, the range between lower_bound and upper_bound contains all equal elements."
+          "reasoning": "In the changed case, the predicted output is \"4\". upper_bound locates the first element greater than the target in a suitably partitioned range. On sorted ascending data, the range between lower_bound and upper_bound contains all equal elements.",
+          "illustrative_output": "4\n"
         }
       ]
     },
@@ -4027,7 +4027,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,2,1,3};v.erase(std::remove(v.begin(),v.end(),1),v.end());for(int x:v)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "std::remove moves retained elements into a prefix and returns its new logical end; it does not resize vector. erase removes the unwanted tail. Preserve the returned iterator before any invalidating operation.",
       "expected_stdout": "2 3 \n",
       "compile_standard": "c++17",
@@ -4035,14 +4035,14 @@
         {
           "label": "Case A: 1",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,2,1,3};v.erase(std::remove(v.begin(),v.end(),1),v.end());for(int x:v)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-          "observed_output": "2 3 \n",
-          "reasoning": "std::remove moves retained elements into a prefix and returns its new logical end; it does not resize vector. erase removes the unwanted tail. Preserve the returned iterator before any invalidating operation."
+          "reasoning": "In the first case, the predicted output is \"2 3\". std::remove moves retained elements into a prefix and returns its new logical end; it does not resize vector. erase removes the unwanted tail. Preserve the returned iterator before any invalidating operation.",
+          "illustrative_output": "2 3 \n"
         },
         {
           "label": "Case B: 3",
           "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nint main() {\n    std::vector<int> v{1,2,1,3};v.erase(std::remove(v.begin(),v.end(),3),v.end());for(int x:v)std::cout<<x<<' ';\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1 2 1 \n",
-          "reasoning": "std::remove moves retained elements into a prefix and returns its new logical end; it does not resize vector. erase removes the unwanted tail. Preserve the returned iterator before any invalidating operation."
+          "reasoning": "In the changed case, the predicted output is \"1 2 1\". std::remove moves retained elements into a prefix and returns its new logical end; it does not resize vector. erase removes the unwanted tail. Preserve the returned iterator before any invalidating operation.",
+          "illustrative_output": "1 2 1 \n"
         }
       ]
     },
@@ -4120,7 +4120,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <optional>\nstd::optional<int> positive(int n){if(n>0)return n;return std::nullopt;}\nint main() {\n    auto r=positive(4); std::cout<<r.value_or(-1);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "optional represents a value that may be absent without reserving a sentinel within the value type. has_value tests presence and value_or returns a fallback. Access only engaged values.",
       "expected_stdout": "4\n",
       "compile_standard": "c++17",
@@ -4128,14 +4128,14 @@
         {
           "label": "Case A: 4",
           "code": "#include <iostream>\n#include <optional>\nstd::optional<int> positive(int n){if(n>0)return n;return std::nullopt;}\nint main() {\n    auto r=positive(4); std::cout<<r.value_or(-1);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "4\n",
-          "reasoning": "optional represents a value that may be absent without reserving a sentinel within the value type. has_value tests presence and value_or returns a fallback. Access only engaged values."
+          "reasoning": "In the first case, the predicted output is \"4\". optional represents a value that may be absent without reserving a sentinel within the value type. has_value tests presence and value_or returns a fallback. Access only engaged values.",
+          "illustrative_output": "4\n"
         },
         {
           "label": "Case B: 0",
           "code": "#include <iostream>\n#include <optional>\nstd::optional<int> positive(int n){if(n>0)return n;return std::nullopt;}\nint main() {\n    auto r=positive(0); std::cout<<r.value_or(-1);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "-1\n",
-          "reasoning": "optional represents a value that may be absent without reserving a sentinel within the value type. has_value tests presence and value_or returns a fallback. Access only engaged values."
+          "reasoning": "In the changed case, the predicted output is \"-1\". optional represents a value that may be absent without reserving a sentinel within the value type. has_value tests presence and value_or returns a fallback. Access only engaged values.",
+          "illustrative_output": "-1\n"
         }
       ]
     },
@@ -4213,7 +4213,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <variant>\n#include <string>\nint main() {\n    std::variant<int,std::string> v=7;std::visit([](const auto& x){std::cout<<x;},v);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "variant represents exactly one of several alternative types in normal engaged operation. visit applies a callable to the active alternative. A wrong get<T> can throw; use holds_alternative or visit when appropriate.",
       "expected_stdout": "7\n",
       "compile_standard": "c++17",
@@ -4221,14 +4221,14 @@
         {
           "label": "Case A: 7",
           "code": "#include <iostream>\n#include <variant>\n#include <string>\nint main() {\n    std::variant<int,std::string> v=7;std::visit([](const auto& x){std::cout<<x;},v);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "7\n",
-          "reasoning": "variant represents exactly one of several alternative types in normal engaged operation. visit applies a callable to the active alternative. A wrong get<T> can throw; use holds_alternative or visit when appropriate."
+          "reasoning": "In the first case, the predicted output is \"7\". variant represents exactly one of several alternative types in normal engaged operation. visit applies a callable to the active alternative. A wrong get<T> can throw; use holds_alternative or visit when appropriate.",
+          "illustrative_output": "7\n"
         },
         {
           "label": "Case B: std::string(\"cat\")",
           "code": "#include <iostream>\n#include <variant>\n#include <string>\nint main() {\n    std::variant<int,std::string> v=std::string(\"cat\");std::visit([](const auto& x){std::cout<<x;},v);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "cat\n",
-          "reasoning": "variant represents exactly one of several alternative types in normal engaged operation. visit applies a callable to the active alternative. A wrong get<T> can throw; use holds_alternative or visit when appropriate."
+          "reasoning": "In the changed case, the predicted output is \"cat\". variant represents exactly one of several alternative types in normal engaged operation. visit applies a callable to the active alternative. A wrong get<T> can throw; use holds_alternative or visit when appropriate.",
+          "illustrative_output": "cat\n"
         }
       ]
     },
@@ -4306,7 +4306,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <sstream>\n#include <string>\nint main() {\n    std::istringstream in(\"3 4\");int a=0,b=0;if(in>>a>>b)std::cout<<a+b;else std::cout<<\"bad\";\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "C++ streams track state as formatted extraction succeeds or fails. Test the extraction expression before using its results. stringstream lets you test the same parsing mechanism with fixed text.",
       "expected_stdout": "7\n",
       "compile_standard": "c++17",
@@ -4314,14 +4314,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <sstream>\n#include <string>\nint main() {\n    std::istringstream in(\"3 4\");int a=0,b=0;if(in>>a>>b)std::cout<<a+b;else std::cout<<\"bad\";\n    std::cout << '\\n';\n}\n",
-          "observed_output": "7\n",
-          "reasoning": "C++ streams track state as formatted extraction succeeds or fails. Test the extraction expression before using its results. stringstream lets you test the same parsing mechanism with fixed text."
+          "reasoning": "In the first case, the predicted output is \"7\". C++ streams track state as formatted extraction succeeds or fails. Test the extraction expression before using its results. stringstream lets you test the same parsing mechanism with fixed text.",
+          "illustrative_output": "7\n"
         },
         {
           "label": "Case B: x",
           "code": "#include <iostream>\n#include <sstream>\n#include <string>\nint main() {\n    std::istringstream in(\"x 4\");int a=0,b=0;if(in>>a>>b)std::cout<<a+b;else std::cout<<\"bad\";\n    std::cout << '\\n';\n}\n",
-          "observed_output": "bad\n",
-          "reasoning": "C++ streams track state as formatted extraction succeeds or fails. Test the extraction expression before using its results. stringstream lets you test the same parsing mechanism with fixed text."
+          "reasoning": "In the changed case, the predicted output is \"bad\". C++ streams track state as formatted extraction succeeds or fails. Test the extraction expression before using its results. stringstream lets you test the same parsing mechanism with fixed text.",
+          "illustrative_output": "bad\n"
         }
       ]
     },
@@ -4399,7 +4399,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <memory>\n#include <utility>\nint main() {\n    auto p=std::make_unique<int>(3); auto&& r=std::move(p); std::cout<<bool(p)<<','<<*r;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "std::move is a cast to an rvalue category; it does not itself transfer any resource. Binding an rvalue reference here still refers to p. A later move construction or assignment can transfer ownership.",
       "expected_stdout": "1,3\n",
       "compile_standard": "c++17",
@@ -4407,14 +4407,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nint main() {\n    auto p=std::make_unique<int>(3); auto&& r=std::move(p); std::cout<<bool(p)<<','<<*r;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,3\n",
-          "reasoning": "std::move is a cast to an rvalue category; it does not itself transfer any resource. Binding an rvalue reference here still refers to p. A later move construction or assignment can transfer ownership."
+          "reasoning": "In the first case, the predicted output is \"1,3\". std::move is a cast to an rvalue category; it does not itself transfer any resource. Binding an rvalue reference here still refers to p. A later move construction or assignment can transfer ownership.",
+          "illustrative_output": "1,3\n"
         },
         {
           "label": "Case B: 8",
           "code": "#include <iostream>\n#include <memory>\n#include <utility>\nint main() {\n    auto p=std::make_unique<int>(8); auto&& r=std::move(p); std::cout<<bool(p)<<','<<*r;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,8\n",
-          "reasoning": "std::move is a cast to an rvalue category; it does not itself transfer any resource. Binding an rvalue reference here still refers to p. A later move construction or assignment can transfer ownership."
+          "reasoning": "In the changed case, the predicted output is \"1,8\". std::move is a cast to an rvalue category; it does not itself transfer any resource. Binding an rvalue reference here still refers to p. A later move construction or assignment can transfer ownership.",
+          "illustrative_output": "1,8\n"
         }
       ]
     },
@@ -4492,7 +4492,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\nint choose(int&){return 1;} int choose(int&&){return 2;}\nint main() {\n    int n=2;std::cout<<choose(n)<<','<<choose(n+1);\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Value categories affect reference binding and overload resolution. A named int variable expression is an lvalue; the integer addition expression here is a prvalue. The result does not depend on the integer value.",
       "expected_stdout": "1,2\n",
       "compile_standard": "c++17",
@@ -4500,14 +4500,14 @@
         {
           "label": "Case A: 2",
           "code": "#include <iostream>\nint choose(int&){return 1;} int choose(int&&){return 2;}\nint main() {\n    int n=2;std::cout<<choose(n)<<','<<choose(n+1);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,2\n",
-          "reasoning": "Value categories affect reference binding and overload resolution. A named int variable expression is an lvalue; the integer addition expression here is a prvalue. The result does not depend on the integer value."
+          "reasoning": "In the first case, the predicted output is \"1,2\". Value categories affect reference binding and overload resolution. A named int variable expression is an lvalue; the integer addition expression here is a prvalue. The result does not depend on the integer value.",
+          "illustrative_output": "1,2\n"
         },
         {
           "label": "Case B: 5",
           "code": "#include <iostream>\nint choose(int&){return 1;} int choose(int&&){return 2;}\nint main() {\n    int n=5;std::cout<<choose(n)<<','<<choose(n+1);\n    std::cout << '\\n';\n}\n",
-          "observed_output": "1,2\n",
-          "reasoning": "Value categories affect reference binding and overload resolution. A named int variable expression is an lvalue; the integer addition expression here is a prvalue. The result does not depend on the integer value."
+          "reasoning": "In the changed case, the predicted output is \"1,2\". Value categories affect reference binding and overload resolution. A named int variable expression is an lvalue; the integer addition expression here is a prvalue. The result does not depend on the integer value.",
+          "illustrative_output": "1,2\n"
         }
       ]
     },
@@ -4585,7 +4585,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v(3,1);int visits=0;for(int x:v)visits+=x;std::cout<<visits;\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Complexity counts growth with problem size. A traversal of n vector elements performs n visits. vector indexing is constant-time, while inserting near the front shifts elements and can take linear work.",
       "expected_stdout": "3\n",
       "compile_standard": "c++17",
@@ -4593,14 +4593,14 @@
         {
           "label": "Case A: 3",
           "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v(3,1);int visits=0;for(int x:v)visits+=x;std::cout<<visits;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "3\n",
-          "reasoning": "Complexity counts growth with problem size. A traversal of n vector elements performs n visits. vector indexing is constant-time, while inserting near the front shifts elements and can take linear work."
+          "reasoning": "In the first case, the predicted output is \"3\". Complexity counts growth with problem size. A traversal of n vector elements performs n visits. vector indexing is constant-time, while inserting near the front shifts elements and can take linear work.",
+          "illustrative_output": "3\n"
         },
         {
           "label": "Case B: 7",
           "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v(7,1);int visits=0;for(int x:v)visits+=x;std::cout<<visits;\n    std::cout << '\\n';\n}\n",
-          "observed_output": "7\n",
-          "reasoning": "Complexity counts growth with problem size. A traversal of n vector elements performs n visits. vector indexing is constant-time, while inserting near the front shifts elements and can take linear work."
+          "reasoning": "In the changed case, the predicted output is \"7\". Complexity counts growth with problem size. A traversal of n vector elements performs n visits. vector indexing is constant-time, while inserting near the front shifts elements and can take linear work.",
+          "illustrative_output": "7\n"
         }
       ]
     },
@@ -4678,7 +4678,7 @@
     "worked_example": {
       "title": "Change the example and predict",
       "code": "#include <iostream>\n#include <cassert>\nint max2(int a,int b){return a>b?a:b;}\nint main() {\n    int n=-4;assert(max2(n,n)==n);assert(max2(n,n+1)==n+1);std::cout<<\"passed\";\n    std::cout << '\\n';\n}\n",
-      "problem": "Compare two concrete cases; predict before revealing.",
+      "problem": "Choose a case, inspect the changed code, predict the output, then compare with the authored trace.",
       "explanation": "Regression tests derive expected results from the contract rather than copying the implementation. assert checks internal conditions when NDEBUG is not defined. Use explicit checks for required validation.",
       "expected_stdout": "passed\n",
       "compile_standard": "c++17",
@@ -4686,14 +4686,14 @@
         {
           "label": "Case A: -4",
           "code": "#include <iostream>\n#include <cassert>\nint max2(int a,int b){return a>b?a:b;}\nint main() {\n    int n=-4;assert(max2(n,n)==n);assert(max2(n,n+1)==n+1);std::cout<<\"passed\";\n    std::cout << '\\n';\n}\n",
-          "observed_output": "passed\n",
-          "reasoning": "Regression tests derive expected results from the contract rather than copying the implementation. assert checks internal conditions when NDEBUG is not defined. Use explicit checks for required validation."
+          "reasoning": "In the first case, the predicted output is \"passed\". Regression tests derive expected results from the contract rather than copying the implementation. assert checks internal conditions when NDEBUG is not defined. Use explicit checks for required validation.",
+          "illustrative_output": "passed\n"
         },
         {
           "label": "Case B: 5",
           "code": "#include <iostream>\n#include <cassert>\nint max2(int a,int b){return a>b?a:b;}\nint main() {\n    int n=5;assert(max2(n,n)==n);assert(max2(n,n+1)==n+1);std::cout<<\"passed\";\n    std::cout << '\\n';\n}\n",
-          "observed_output": "passed\n",
-          "reasoning": "Regression tests derive expected results from the contract rather than copying the implementation. assert checks internal conditions when NDEBUG is not defined. Use explicit checks for required validation."
+          "reasoning": "In the changed case, the predicted output is \"passed\". Regression tests derive expected results from the contract rather than copying the implementation. assert checks internal conditions when NDEBUG is not defined. Use explicit checks for required validation.",
+          "illustrative_output": "passed\n"
         }
       ]
     },
