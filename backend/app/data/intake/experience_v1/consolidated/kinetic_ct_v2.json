@@ -4348,5 +4348,755 @@
       "source": "original authored computational thinking curriculum"
     },
     "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.01.v2",
+    "slug": "kinetic.ct.test.01.v2",
+    "planning_id": "expand.ct.test.01",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Derive expected outputs independently",
+    "domain": "ct",
+    "description": "Expected output must come from the requirement, a mathematical calculation or another independently justified method.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Derive expected outputs independently",
+      "Derive expected results for five small first-occurrence search cases independently of code."
+    ],
+    "concept_explanation": {
+      "title": "Derive expected outputs independently",
+      "text": "Expected output must come from the requirement, a mathematical calculation or another independently justified method. If a test computes its expected result by repeating the same faulty algorithm, both sides may agree while remaining wrong."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A maximum implementation returns zero for [-3,-1]. Calculate the expected value directly from the contract: −1.",
+      "explanation": "The assertion must compare actual zero against −1, not against another call to the faulty implementation."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.01.v2.practice",
+        "question": "Which expected output is correct?",
+        "options": [
+          "0",
+          "-3",
+          "-1",
+          "1"
+        ],
+        "correct_index": 2,
+        "explanation": "−1 is greater than −3.",
+        "hints": [
+          "Select the greatest actual element.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.01.v2.check",
+        "question": "Which test expectation risks repeating the bug?",
+        "options": [
+          "A separate complete enumeration",
+          "The output of the same implementation",
+          "A trusted mathematical identity",
+          "A hand-derived answer"
+        ],
+        "correct_index": 1,
+        "explanation": "Comparing a function with itself cannot detect that error.",
+        "hints": [
+          "Independence matters.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Derive expected results for five small first-occurrence search cases independently of code."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.02.v2",
+    "slug": "kinetic.ct.test.02.v2",
+    "planning_id": "expand.ct.test.02",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Build a small exhaustive oracle",
+    "domain": "ct",
+    "description": "A small exhaustive oracle enumerates every permitted input within a deliberately bounded test domain.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Build a small exhaustive oracle",
+      "Enumerate arrays of length zero through three over {0,1}, then derive duplicate-existence answers."
+    ],
+    "concept_explanation": {
+      "title": "Build a small exhaustive oracle",
+      "text": "A small exhaustive oracle enumerates every permitted input within a deliberately bounded test domain. Compute expected answers with a simple independent approach. Exhaustiveness in that domain is strong regression evidence but does not prove correctness outside it."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Generate arrays of length two whose entries belong to {0,1,2}. There are nine ordered arrays. Compute each sum by direct addition.",
+      "explanation": "The bounded domain includes every ordered pair, including repetitions."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.02.v2.practice",
+        "question": "How many arrays are in the domain?",
+        "options": [
+          "6",
+          "9",
+          "12",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "3×3=9.",
+        "hints": [
+          "There are three choices at each position.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.02.v2.check",
+        "question": "Does passing these nine cases prove correctness for arrays of arbitrary length?",
+        "options": [
+          "Only for sorted arrays",
+          "Only for positive entries",
+          "Yes",
+          "No"
+        ],
+        "correct_index": 3,
+        "explanation": "Larger lengths are not covered.",
+        "hints": [
+          "The domain is intentionally limited.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Enumerate arrays of length zero through three over {0,1}, then derive duplicate-existence answers."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.03.v2",
+    "slug": "kinetic.ct.test.03.v2",
+    "planning_id": "expand.ct.test.03",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Compare optimized and baseline outputs",
+    "domain": "ct",
+    "description": "Differential testing compares an optimized solution with a simpler independently justified baseline on the same inputs.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compare optimized and baseline outputs",
+      "Compare a hash-based duplicate check with exhaustive pair enumeration on small arrays."
+    ],
+    "concept_explanation": {
+      "title": "Compare optimized and baseline outputs",
+      "text": "Differential testing compares an optimized solution with a simpler independently justified baseline on the same inputs. A disagreement is evidence to investigate; it does not automatically prove which implementation is wrong. Ensure both use the same contract."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Compare rolling fixed-window sums against separately summing every window for [2,5,1,4] with k=2.",
+      "explanation": "The baseline returns [7,6,5]. The rolling approach should produce the same sequence."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.03.v2.practice",
+        "question": "What is the expected second window sum?",
+        "options": [
+          "5",
+          "4",
+          "7",
+          "6"
+        ],
+        "correct_index": 3,
+        "explanation": "The second window is [5,1].",
+        "hints": [
+          "Sum 5 and 1.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.03.v2.check",
+        "question": "If both implementations disagree, what should happen next?",
+        "options": [
+          "Ignore the disagreement",
+          "Always trust faster code",
+          "Always trust shorter code",
+          "Check the contract and a minimal differing case"
+        ],
+        "correct_index": 3,
+        "explanation": "Investigate with independent reasoning.",
+        "hints": [
+          "The baseline must also be correct.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare a hash-based duplicate check with exhaustive pair enumeration on small arrays."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.04.v2",
+    "slug": "kinetic.ct.test.04.v2",
+    "planning_id": "expand.ct.test.04",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Use a metamorphic property",
+    "domain": "ct",
+    "description": "A metamorphic property relates outputs for transformed inputs when a full expected output is difficult to derive.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Use a metamorphic property",
+      "Design a metamorphic test for the frequency of a fixed target after appending that target."
+    ],
+    "concept_explanation": {
+      "title": "Use a metamorphic property",
+      "text": "A metamorphic property relates outputs for transformed inputs when a full expected output is difficult to derive. It must follow from the specification. A property can expose failures but rarely characterizes every correct output by itself."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "For sum, permuting the input must preserve the result. Adding a value x must increase the sum by x.",
+      "explanation": "The sum of [1,4,2] is unchanged when reordered; appending 3 increases it by three."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.04.v2.practice",
+        "question": "Which property is valid for sum?",
+        "options": [
+          "Deleting always preserves sum",
+          "Reordering changes sum",
+          "Reordering preserves sum",
+          "Appending always preserves sum"
+        ],
+        "correct_index": 2,
+        "explanation": "A permutation keeps the same terms.",
+        "hints": [
+          "Addition of integers is commutative.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.04.v2.check",
+        "question": "Does that property alone prove an implementation returns the sum?",
+        "options": [
+          "Yes",
+          "No",
+          "Only when n=2",
+          "Only if sorted"
+        ],
+        "correct_index": 1,
+        "explanation": "It satisfies permutation invariance without computing the sum.",
+        "hints": [
+          "Consider an implementation returning zero for every input.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Design a metamorphic test for the frequency of a fixed target after appending that target."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.05.v2",
+    "slug": "kinetic.ct.test.05.v2",
+    "planning_id": "expand.ct.test.05",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Identify a violated precondition",
+    "domain": "ct",
+    "description": "A precondition describes what must hold before an algorithm applies.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Identify a violated precondition",
+      "Identify the assumption that makes a positive-sum sliding window invalid for arbitrary signed integers."
+    ],
+    "concept_explanation": {
+      "title": "Identify a violated precondition",
+      "text": "A precondition describes what must hold before an algorithm applies. When an optimized method fails, check whether its assumptions were satisfied. A method that is correct for sorted input need not work on arbitrary input; an invalid test is not necessarily an algorithm defect."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Binary search on [5,1,9] for 5 may inspect 1 then discard the left side.",
+      "explanation": "The array is not sorted, so the elimination argument is invalid."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.05.v2.practice",
+        "question": "Which precondition is violated?",
+        "options": [
+          "Target is numeric",
+          "Input is sorted under comparator",
+          "Length is positive",
+          "Array contains target"
+        ],
+        "correct_index": 1,
+        "explanation": "The order is not nondecreasing.",
+        "hints": [
+          "Focus on the justification for discarding half.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.05.v2.check",
+        "question": "If unsorted inputs are valid for the actual task, what is needed?",
+        "options": [
+          "An algorithm that handles them or permitted preprocessing",
+          "Claim the test invalid",
+          "Always return −1",
+          "Ignore them"
+        ],
+        "correct_index": 0,
+        "explanation": "Linear search is a valid candidate for arbitrary order.",
+        "hints": [
+          "The solution must meet the real contract.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Identify the assumption that makes a positive-sum sliding window invalid for arbitrary signed integers."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.06.v2",
+    "slug": "kinetic.ct.test.06.v2",
+    "planning_id": "expand.ct.test.06",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Isolate the first divergent state",
+    "domain": "ct",
+    "description": "Find the first divergent state by comparing a trace with an independently expected state after each operation.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Isolate the first divergent state",
+      "Compare a maximum scan's expected and actual states to isolate the first faulty update."
+    ],
+    "concept_explanation": {
+      "title": "Isolate the first divergent state",
+      "text": "Find the first divergent state by comparing a trace with an independently expected state after each operation. Later incorrect values can be consequences of an earlier mistake. Inspect the update that first breaks the intended invariant."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Expected running sums for [2,4,1] are 2,6,7. Actual trace is 2,4,1.",
+      "explanation": "The first divergence is after processing index one; the earlier total was discarded."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.06.v2.practice",
+        "question": "At which index does the first divergence occur?",
+        "options": [
+          "1",
+          "2",
+          "No divergence",
+          "0"
+        ],
+        "correct_index": 0,
+        "explanation": "At index one, expected six but observed four.",
+        "hints": [
+          "Compare corresponding states in order.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.06.v2.check",
+        "question": "Which kind of update plausibly explains this trace?",
+        "options": [
+          "total starts at zero once",
+          "Increment count separately",
+          "total += x",
+          "total = x"
+        ],
+        "correct_index": 3,
+        "explanation": "Assignment replaces rather than accumulates.",
+        "hints": [
+          "The observed state equals the current element each time.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare a maximum scan's expected and actual states to isolate the first faulty update."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.07.v2",
+    "slug": "kinetic.ct.test.07.v2",
+    "planning_id": "expand.ct.test.07",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Separate root cause from symptom",
+    "domain": "ct",
+    "description": "A symptom is the observed failure.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate root cause from symptom",
+      "Explain a bug report with a separate symptom, cause, repair and regression case."
+    ],
+    "concept_explanation": {
+      "title": "Separate root cause from symptom",
+      "text": "A symptom is the observed failure. The root cause is the underlying condition or implementation defect responsible for it. Repair the cause, not just the final output for one input. Verify the fix against other valid cases."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A sum of three values prints only the final value. Investigation finds total=0 inside the loop.",
+      "explanation": "The incorrect output is the symptom; repeated initialization is the cause."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.07.v2.practice",
+        "question": "Which is the underlying defect?",
+        "options": [
+          "The number of array elements",
+          "The print statement's font",
+          "The displayed number",
+          "Resetting total inside the loop"
+        ],
+        "correct_index": 3,
+        "explanation": "Each reset discards the previous sum.",
+        "hints": [
+          "Identify the operation that destroys state.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.07.v2.check",
+        "question": "Which repair addresses the cause?",
+        "options": [
+          "Ignore the failing input",
+          "Hardcode the example answer",
+          "Initialize once before traversal",
+          "Print the value twice"
+        ],
+        "correct_index": 2,
+        "explanation": "Move initialization outside the loop.",
+        "hints": [
+          "Preserve the accumulator across visits.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Explain a bug report with a separate symptom, cause, repair and regression case."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.08.v2",
+    "slug": "kinetic.ct.test.08.v2",
+    "planning_id": "expand.ct.test.08",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Test a tie policy",
+    "domain": "ct",
+    "description": "Tie policies determine which candidate to return when several are equally good.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test a tie policy",
+      "Test a last-occurrence policy and explain why the tie update differs."
+    ],
+    "concept_explanation": {
+      "title": "Test a tie policy",
+      "text": "Tie policies determine which candidate to return when several are equally good. Design a test with at least two tied candidates and an expected choice based on the contract. A single unique maximum cannot distinguish first and last tie handling."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Return the smallest index of the maximum. Input [7,2,7].",
+      "explanation": "Both indices zero and two contain the maximum, but the required index is zero."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.08.v2.practice",
+        "question": "Expected index?",
+        "options": [
+          "7",
+          "0",
+          "1",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "Index zero wins the tie.",
+        "hints": [
+          "Choose the smallest index among maxima.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.08.v2.check",
+        "question": "Which update preserves the earliest maximum when scanning left to right?",
+        "options": [
+          "Replace when x>=best",
+          "Replace only when x>best",
+          "Always replace",
+          "Replace on smaller values"
+        ],
+        "correct_index": 1,
+        "explanation": "Strict improvement preserves the earlier index.",
+        "hints": [
+          "Do not overwrite a candidate on equality.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Test a last-occurrence policy and explain why the tie update differs."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.09.v2",
+    "slug": "kinetic.ct.test.09.v2",
+    "planning_id": "expand.ct.test.09",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Test integer limits",
+    "domain": "ct",
+    "description": "Integer-limit tests examine values near the representation bounds and operations whose intermediate results may exceed them.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test integer limits",
+      "Choose boundary tests for products and cumulative sums under specified integer limits."
+    ],
+    "concept_explanation": {
+      "title": "Test integer limits",
+      "text": "Integer-limit tests examine values near the representation bounds and operations whose intermediate results may exceed them. Test the mathematical requirement and the target language separately. Do not rely on undefined signed overflow in C or C++."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "The mathematical sum of 2,000,000,000 and 2,000,000,000 is 4,000,000,000, which exceeds a signed 32-bit integer.",
+      "explanation": "A suitable wider representation must be used before performing the addition."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.09.v2.practice",
+        "question": "What is the mathematical sum?",
+        "options": [
+          "2,000,000,000",
+          "4,000,000,000",
+          "0",
+          "−1"
+        ],
+        "correct_index": 1,
+        "explanation": "The sum is four billion.",
+        "hints": [
+          "Add the two equal quantities.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.09.v2.check",
+        "question": "When must widening occur to protect the intermediate addition?",
+        "options": [
+          "Before the addition",
+          "After printing",
+          "Never",
+          "Only after the overflowing addition"
+        ],
+        "correct_index": 0,
+        "explanation": "Converting an already overflowing result cannot recover the exact sum.",
+        "hints": [
+          "The intermediate operation must fit.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Choose boundary tests for products and cumulative sums under specified integer limits."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.test.10.v2",
+    "slug": "kinetic.ct.test.10.v2",
+    "planning_id": "expand.ct.test.10",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.debugging_approach",
+    "srs_concept_tag": "computational_thinking.debugging_approach",
+    "title": "Test an algorithm under adversarial ordering",
+    "domain": "ct",
+    "description": "Adversarial ordering means selecting a valid arrangement likely to stress a particular algorithm or assumption.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Test an algorithm under adversarial ordering",
+      "Construct valid inputs that stress a first-element-pivot partition algorithm, explaining the pivot assumption."
+    ],
+    "concept_explanation": {
+      "title": "Test an algorithm under adversarial ordering",
+      "text": "Adversarial ordering means selecting a valid arrangement likely to stress a particular algorithm or assumption. Consider sorted, reverse-sorted, alternating and duplicate-heavy cases as appropriate. Do not label an ordering worst-case without reasoning about the implementation."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Insertion sort in ascending order shifts elements while earlier values are greater. A reverse-sorted list makes each inserted value move past all previous values.",
+      "explanation": "For distinct values in reverse order, shifts total n(n−1)/2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.test.10.v2.practice",
+        "question": "Which arrangement causes the stated insertion sort to shift most?",
+        "options": [
+          "Strictly descending",
+          "One element",
+          "All equal with strict comparison",
+          "Already ascending"
+        ],
+        "correct_index": 0,
+        "explanation": "Descending distinct values force all possible shifts.",
+        "hints": [
+          "Every new value is smaller than all preceding ones.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.test.10.v2.check",
+        "question": "Why test duplicate-heavy data?",
+        "options": [
+          "It proves all sorting correct",
+          "It removes comparisons",
+          "It always has the same worst case",
+          "It can reveal equality and tie-policy errors"
+        ],
+        "correct_index": 3,
+        "explanation": "Duplicates stress assumptions about distinctness and stability.",
+        "hints": [
+          "Check how equality is handled.",
+          "Derive the expectation independently and inspect the first relevant mismatch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Construct valid inputs that stress a first-element-pivot partition algorithm, explaining the pivot assumption."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
   }
 ]
