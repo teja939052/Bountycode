@@ -6,6 +6,10 @@ from typing import Optional
 from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 import secrets
+import hashlib
+import base64
+from urllib.parse import urlencode, urlsplit
+from sqlalchemy.exc import IntegrityError
 import logging
 import asyncio
 import re
@@ -93,6 +97,8 @@ async def register(
         country=country,
         ip=client_ip,
     )
+    if not created:
+        raise HTTPException(status_code=409, detail="Email already registered")
     user_id = str(user.id)
 
     # Fire-and-forget lifecycle email (must not block or fail the signup).
@@ -521,97 +527,126 @@ async def verify_email(
     return {"message": "Email verified successfully"}
 
 
+# Browser-bound, short-lived OAuth transaction. Never link by email alone.
+_OAUTH_COOKIE = "bc_google_oauth"
+_OAUTH_PATH = "/api/v1/auth/google"
+
+
+def _google_config():
+    origin = settings.CORS_ORIGINS.split(",")[0].strip().rstrip("/")
+    callback = settings.GOOGLE_REDIRECT_URI
+    if not settings.GOOGLE_CLIENT_ID or not settings.GOOGLE_CLIENT_SECRET:
+        raise HTTPException(status_code=503, detail="Google sign-in is not configured")
+    # Use the frontend's same-origin Pages proxy in production.
+    if settings.APP_ENVIRONMENT == "production":
+        if urlsplit(origin).scheme != "https" or callback != origin + _OAUTH_PATH + "/callback":
+            raise HTTPException(status_code=503, detail="Google sign-in callback configuration is invalid")
+    return origin, callback
+
+
 @router.get("/google")
 async def google_login():
-    """Redirect user to Google OAuth consent page."""
-    if not settings.GOOGLE_CLIENT_ID:
-        raise HTTPException(status_code=501, detail="Google OAuth not configured")
-    redirect_uri = settings.GOOGLE_REDIRECT_URI
-    scope = "openid email profile"
-    auth_url = (
-        "https://accounts.google.com/o/oauth2/v2/auth"
-        f"?client_id={settings.GOOGLE_CLIENT_ID}"
-        f"&redirect_uri={redirect_uri}"
-        f"&response_type=code"
-        f"&scope={scope}"
-        "&access_type=offline"
-        "&prompt=consent"
-    )
-    return RedirectResponse(url=auth_url)
+    origin, callback = _google_config()
+    state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
+    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+    params = urlencode({
+        "client_id": settings.GOOGLE_CLIENT_ID,
+        "redirect_uri": callback,
+        "response_type": "code",
+        "scope": "openid email profile",
+        "state": state,
+        "code_challenge": challenge,
+        "code_challenge_method": "S256",
+        "prompt": "select_account",
+    })
+    redirect = RedirectResponse("https://accounts.google.com/o/oauth2/v2/auth?" + params, status_code=303)
+    redirect.set_cookie(_OAUTH_COOKIE, state + "." + verifier, max_age=600,
+                        httponly=True, secure=callback.startswith("https://"),
+                        samesite="lax", path=_OAUTH_PATH)
+    redirect.headers["Cache-Control"] = "no-store"
+    return redirect
 
 
 @router.get("/google/callback")
 async def google_callback(
     request: Request,
-    response: Response,
     session: AsyncSession = Depends(get_session),
 ):
-    """Handle Google OAuth callback — exchange code, find/create user, set cookies, redirect."""
-    auth_service = PostgresAuthService(session)
-    if not settings.GOOGLE_CLIENT_ID or not settings.GOOGLE_CLIENT_SECRET:
-        raise HTTPException(status_code=501, detail="Google OAuth not configured")
+    origin, callback = _google_config()
+
+    def finish(destination):
+        redirect = RedirectResponse(origin + destination, status_code=303)
+        redirect.delete_cookie(_OAUTH_COOKIE, path=_OAUTH_PATH,
+                               secure=callback.startswith("https://"), httponly=True, samesite="lax")
+        redirect.headers["Cache-Control"] = "no-store"
+        return redirect
+
+    cookie = request.cookies.get(_OAUTH_COOKIE, "")
+    saved_state, separator, verifier = cookie.partition(".")
+    state = request.query_params.get("state", "")
     code = request.query_params.get("code")
-    if not code:
-        raise HTTPException(status_code=400, detail="Missing authorization code")
-    token_data = {
-        "client_id": settings.GOOGLE_CLIENT_ID,
-        "client_secret": settings.GOOGLE_CLIENT_SECRET,
-        "code": code,
-        "grant_type": "authorization_code",
-        "redirect_uri": settings.GOOGLE_REDIRECT_URI,
-    }
-    async with httpx.AsyncClient() as client:
-        token_resp = await client.post(
-            "https://oauth2.googleapis.com/token",
-            data=token_data,
-            timeout=30,
-        )
-        token_resp.raise_for_status()
-        token_info = token_resp.json()
-    access_token = token_info.get("access_token")
-    if not access_token:
-        raise HTTPException(status_code=400, detail="Failed to get access token")
-    async with httpx.AsyncClient() as client:
-        user_resp = await client.get(
-            "https://www.googleapis.com/oauth2/v2/userinfo",
-            headers={"Authorization": f"Bearer {access_token}"},
-            timeout=30,
-        )
-        user_resp.raise_for_status()
-        google_user = user_resp.json()
-    google_email = google_user.get("email", "").lower()
-    google_name = google_user.get("name", google_email.split("@")[0])
-    if not google_email:
-        raise HTTPException(status_code=400, detail="Google account has no email")
+    if not separator or not saved_state or not verifier or not state or not secrets.compare_digest(saved_state, state):
+        return finish("/login?oauth=invalid_state")
+    if not code or request.query_params.get("error"):
+        return finish("/login?oauth=cancelled")
 
-    existing = await auth_service.get_user_by_email(google_email)
-    now = datetime.now(timezone.utc)
-    if existing:
-        user_id = str(existing.id)
-        await auth_service.update_user(
-            existing.id,
-            {"last_active": now, "google_id": google_user.get("id")},
-        )
-    else:
-        user, created = await auth_service.create_user(
-            email=google_email,
-            password_hash=None,
-            name=google_name,
-            google_id=google_user.get("id"),
-            country="unknown",
-            ip=None,
-        )
+    try:
+        async with httpx.AsyncClient(timeout=15) as client:
+            token_resp = await client.post("https://oauth2.googleapis.com/token", data={
+                "client_id": settings.GOOGLE_CLIENT_ID,
+                "client_secret": settings.GOOGLE_CLIENT_SECRET,
+                "code": code,
+                "code_verifier": verifier,
+                "grant_type": "authorization_code",
+                "redirect_uri": callback,
+            })
+            token_resp.raise_for_status()
+            access_token = token_resp.json().get("access_token")
+            if not isinstance(access_token, str) or not access_token:
+                return finish("/login?oauth=provider_error")
+            user_resp = await client.get("https://openidconnect.googleapis.com/v1/userinfo",
+                                         headers={"Authorization": "Bearer " + access_token})
+            user_resp.raise_for_status()
+            claims = user_resp.json()
+    except (httpx.HTTPError, ValueError, AttributeError):
+        return finish("/login?oauth=provider_error")
+
+    subject = claims.get("sub")
+    email = claims.get("email")
+    if not isinstance(subject, str) or not subject or len(subject) > 255 or not isinstance(email, str) or claims.get("email_verified") is not True:
+        return finish("/login?oauth=unverified_email")
+    email = email.strip().lower()
+    if not email or "@" not in email or len(email) > 255:
+        return finish("/login?oauth=unverified_email")
+    auth_service = PostgresAuthService(session)
+    try:
+        user = await auth_service.get_user_by_google_id(subject)
+        if user is None:
+            # Existing password accounts must authenticate normally; do not silently link.
+            if await auth_service.get_user_by_email(email):
+                return finish("/login?oauth=existing_account")
+            # Google is not authoritative for arbitrary third-party email addresses.
+            if not email.endswith("@gmail.com") and not claims.get("hd"):
+                return finish("/login?oauth=unverified_email")
+            name = str(claims.get("name") or email.split("@")[0])[:255]
+            # The existing schema requires a password hash. Use an unknowable random password.
+            user, created = await auth_service.create_user(
+                email=email, password_hash=hash_password(secrets.token_urlsafe(32)),
+                name=name, google_id=subject, country="unknown", ip=None,
+            )
+            if not created:
+                return finish("/login?oauth=existing_account")
         user_id = str(user.id)
+        access_jwt = create_access_token(user_id)
+        refresh_jwt, refresh_jti = create_refresh_token(user_id)
+        await auth_service.set_refresh_jti(user.id, refresh_jti)
+        await session.commit()
+    except IntegrityError:
+        await session.rollback()
+        return finish("/login?oauth=existing_account")
 
-    access_token_jwt = create_access_token(user_id)
-    refresh_token, refresh_jti = create_refresh_token(user_id)
-    set_auth_cookie(response, access_token_jwt)
-    set_auth_cookie(response, refresh_token, cookie_name="pp_refresh_token", max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
-    await auth_service.set_refresh_jti(UUID(user_id), refresh_jti)
-    frontend_origin = settings.CORS_ORIGINS.split(",")[0].strip()
-    redirect = RedirectResponse(
-        url=f"{frontend_origin}/?auth=success",
-        status_code=http_status.HTTP_303_SEE_OTHER,
-    )
-    redirect.headers.__dict__["_list"] = response.headers.__dict__.get("_list", [])
+    redirect = finish("/dashboard")
+    set_auth_cookie(redirect, access_jwt)
+    set_auth_cookie(redirect, refresh_jwt, cookie_name="pp_refresh_token",
+                    max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
     return redirect
