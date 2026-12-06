@@ -45,7 +45,7 @@ def test_draft_curriculum_identity_and_release_boundary():
             assert expected[pid]["domain"] == "pseudocode"
         else:
             expected[pid] = {"topic": unit["title"], "domain": "pseudocode"}
-    assert expansion["lock"]["batch_target_new_units"] == 100
+    assert expansion["lock"]["batch_target_new_units"] == 150
     language_units = {}
     for key, domain in (("c_language", "c"), ("cpp_language", "cpp"), ("python_language", "python"), ("java_language", "java")):
         language_units[domain] = [u for group in expansion[key]["groups"] for u in group["units"]]
@@ -149,7 +149,7 @@ def test_draft_curriculum_identity_and_release_boundary():
     assert not (set(batch5["lesson_ids"]) & earlier_ids)
     assert Counter(lessons[slug]["domain"] for slug in batch5["lesson_ids"]) == {"java": 34, "dsa": 66}
     authored_prereq = [u for u in prereq_units if u["status"] == "DRAFT_AUTHORED"]
-    assert len(authored_prereq) == expansion["progress"]["dsa_prerequisite_units_authored"] == 66
+    assert len(authored_prereq) == expansion["progress"]["dsa_prerequisite_units_authored"] == 90
     for unit in authored_prereq:
         row = lessons[unit["draft_lesson_id"]]
         assert row["planning_id"] == unit["planning_id"]
@@ -165,6 +165,15 @@ def test_draft_curriculum_identity_and_release_boundary():
         step = next(s for s in public["steps"] if "teaching_cases" in s)
         assert step["step_type"] == "explain" and step["teaching_cases"] == cases
         assert all("teaching_cases" not in q for q in public["assessment"]["questions"])
+    batch6 = expansion["production_batches"][5]
+    assert batch6["target_new_units"] == 150
+    assert 24 <= batch6["new_units"] <= 150
+    assert len(set(batch6["lesson_ids"])) == len(batch6["lesson_ids"]) == batch6["new_units"]
+    assert not ({slug for b in expansion["production_batches"][:5] for slug in b["lesson_ids"]} & set(batch6["lesson_ids"]))
+    for slug in batch6["lesson_ids"]:
+        row = lessons[slug]
+        assert row["domain"] == "dsa"
+        assert set(row["worked_example"]["language_lenses"]) == {"c", "cpp", "python", "java"}
     pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
     assert len(pseudo_authored) == 90
