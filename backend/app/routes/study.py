@@ -200,12 +200,20 @@ async def save_study_preferences(req: StudyPreferencesUpdate, user=Depends(get_c
 @router.get("/evidence")
 async def get_study_evidence(user=Depends(get_current_user)):
     """Return recorded learner evidence without substituting readiness estimates."""
-    from datetime import datetime, timezone
+    from datetime import timezone
     from app.services.skill_assessment import get_user_skills
-    uid = str(user["id"])
-    skills = await get_user_skills(uid)
-    return {"skills": skills, "reviews_due": None,
-            "completed_missions": None, "independent_attempts": None,
+    from app.services.skill_taxonomy import is_canonical
+    from app.services.evidence_aggregate import independent_rows, independent_summary
+    from app.repositories.learning import ReviewCardRepository
+    uid = UUID(str(user["id"]))
+    skills = await get_user_skills(str(uid))
+    skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".",1)[0]}
+              for s in skills if is_canonical(s.get("name",""))]
+    async with get_session_factory()() as session:
+        independent = independent_summary(await independent_rows(session, uid))["distinct_questions"]
+        due = await ReviewCardRepository(session).count_due(uid)
+    return {"skills": skills, "reviews_due": due,
+            "completed_missions": None, "independent_attempts": independent,
             "as_of": datetime.now(timezone.utc).isoformat()}
 
 
