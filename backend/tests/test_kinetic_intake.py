@@ -84,7 +84,7 @@ def test_draft_curriculum_identity_and_release_boundary():
                 assert expected[pid]["domain"] == subject["domain"]
             else:
                 assert subject["domain"] == "oop" or pid.startswith("expand." + subject["domain"] + ".")
-                expected[pid] = {"topic": u["title"], "domain": "oop"}
+                expected[pid] = {"topic": u["title"], "domain": subject["domain"]}
     lessons = load_kinetic_intake()
     supplemental = expansion["supplemental_batches"]
     assert len(supplemental) == 1 and supplemental[0]["batch_id"] == "batch09"
