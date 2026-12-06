@@ -1,35 +1,37 @@
-/* Cloudflare Pages Function: same-origin /api/* proxy → Render backend.
- *
- * Why: the SPA calls same-origin `/api/...` (see services/api/request.ts
- * with empty VITE_API_URL). This proxy forwards those calls to the real
- * API, so (1) no CORS / preview-domain allowlisting, (2) auth cookies stay
- * first-party, (3) the backend URL is a runtime Pages secret (API_URL),
- * never baked into the JS bundle. Direct cross-origin mode (VITE_API_URL
- * set) keeps working unchanged.
- */
-export async function onRequest({ request, env }) {
-  const apiBase = (env.API_URL || "").replace(/\/+$/, "");
-  if (!apiBase) {
-    return new Response("API_URL not configured", { status: 503 });
+// Cloudflare Pages → Render API, preserving first-party HttpOnly cookies.
+export async function onRequest({request, env}) {
+  const incoming = new URL(request.url);
+  let upstream;
+  try {
+    upstream = new URL(env.API_URL);
+    if (upstream.protocol !== "https:" || upstream.username || upstream.password ||
+        upstream.pathname !== "/" || upstream.search || upstream.hash ||
+        upstream.origin === incoming.origin) throw new Error("invalid origin");
+  } catch {
+    return Response.json({detail:"Backend origin is not configured"}, {status:503,headers:{"Cache-Control":"no-store"}});
   }
-  const url = new URL(request.url);
-  const target = apiBase + url.pathname + url.search;
-
+  if (!incoming.pathname.startsWith("/api/")) return new Response("Not found",{status:404});
+  const origin = request.headers.get("Origin");
+  if (!["GET","HEAD","OPTIONS"].includes(request.method) && origin && origin !== incoming.origin) {
+    return Response.json({detail:"Cross-origin request refused"},{status:403,headers:{"Cache-Control":"no-store"}});
+  }
+  upstream.pathname = incoming.pathname;
+  upstream.search = incoming.search;
   const headers = new Headers(request.headers);
-  headers.delete("host");
-  headers.delete("content-length");
-
-  const init = {
-    method: request.method,
-    headers,
-    redirect: "manual",
-  };
-  if (request.method !== "GET" && request.method !== "HEAD") {
+  for (const key of ["host","connection","content-length","x-forwarded-host","x-forwarded-proto","x-forwarded-for","forwarded"]) headers.delete(key);
+  headers.set("X-Forwarded-Host",incoming.host);
+  headers.set("X-Forwarded-Proto","https");
+  const init = {method:request.method,headers,redirect:"manual"};
+  if (!["GET","HEAD"].includes(request.method)) {
     init.body = request.body;
     init.duplex = "half";
   }
-  const upstream = await fetch(target, init);
-
-  const out = new Headers(upstream.headers);
-  return new Response(upstream.body, { status: upstream.status, headers: out });
+  try {
+    const response = await fetch(upstream.toString(),init);
+    const result = new Response(response.body,response);
+    result.headers.set("Cache-Control","private, no-store");
+    return result;
+  } catch {
+    return Response.json({detail:"Backend temporarily unreachable"},{status:502,headers:{"Cache-Control":"no-store"}});
+  }
 }
