@@ -2180,9 +2180,9 @@
         },
         {
           "label": "Case B",
-          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\ninterface A{default String f(){return \"A\";}} interface B{default String f(){return \"B\";}} static class C implements A,B{public String f(){return A.super.f()+B.super.f();}}\npublic static void main(String[] args) throws Exception {\nA x=new C();System.out.println(x.f());\n}\n}\n",
-          "illustrative_output": "AB\n",
-          "reasoning": "A class implementing unrelated interfaces with conflicting defaults must explicitly resolve the conflict. InterfaceName.super.method() can invoke an inherited direct-interface default. The changed case prints \"AB\"."
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\ninterface A{default String f(){return \"A\";}} interface B{default String f(){return \"B\";}} static class C implements A,B{public String f(){return A.super.f()+B.super.f();}}\npublic static void main(String[] args) throws Exception {\nclass ChooseB implements A,B{public String f(){return B.super.f();}} A x=new ChooseB();System.out.println(x.f());\n}\n}\n",
+          "illustrative_output": "B\n",
+          "reasoning": "The concrete class explicitly overrides the default and delegates to the B implementation."
         }
       ]
     },
@@ -2191,17 +2191,17 @@
         "id": "kinetic.java.application.24.v2.practice",
         "question": "Predict Case B's exact output.",
         "options": [
+          "AB",
           "Compilation fails",
           "No output",
-          "null",
-          "AB"
+          "B"
         ],
         "correct_index": 3,
         "hints": [
           "Java rejects ambiguous inherited defaults.",
           "Trace the changed statements in order."
         ],
-        "explanation": "A class implementing unrelated interfaces with conflicting defaults must explicitly resolve the conflict. InterfaceName.super.method() can invoke an inherited direct-interface default."
+        "explanation": "The concrete class explicitly overrides the default and delegates to the B implementation."
       }
     ],
     "assessment": [
@@ -2539,22 +2539,22 @@
     "worked_example": {
       "title": "Predict and compare",
       "problem": "Inspect the changed code and predict its result.",
-      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nList<Integer>a=new ArrayList<>(List.of(4,1,9));a.remove(1);System.out.println(a);\n}\n}\n",
-      "expected_stdout": "[4, 9]\n",
+      "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nList<Integer>a=new ArrayList<>(List.of(1,9,4));a.remove(1);System.out.println(a);\n}\n}\n",
+      "expected_stdout": "[1, 4]\n",
       "explanation": "List<Integer>.remove(int) removes by index, while remove(Object) removes the first equal value. Use Integer.valueOf to select the value overload.",
       "compile_standard": "java17",
       "teaching_cases": [
         {
           "label": "Case A",
-          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nList<Integer>a=new ArrayList<>(List.of(4,1,9));a.remove(1);System.out.println(a);\n}\n}\n",
-          "illustrative_output": "[4, 9]\n",
-          "reasoning": "List<Integer>.remove(int) removes by index, while remove(Object) removes the first equal value. Use Integer.valueOf to select the value overload. The first case prints \"[4, 9]\"."
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nList<Integer>a=new ArrayList<>(List.of(1,9,4));a.remove(1);System.out.println(a);\n}\n}\n",
+          "illustrative_output": "[1, 4]\n",
+          "reasoning": "The primitive int argument selects index 1, which contains 9."
         },
         {
           "label": "Case B",
-          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nList<Integer>a=new ArrayList<>(List.of(4,1,9));a.remove(Integer.valueOf(1));System.out.println(a);\n}\n}\n",
-          "illustrative_output": "[4, 9]\n",
-          "reasoning": "List<Integer>.remove(int) removes by index, while remove(Object) removes the first equal value. Use Integer.valueOf to select the value overload. The changed case prints \"[4, 9]\"."
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nList<Integer>a=new ArrayList<>(List.of(1,9,4));a.remove(Integer.valueOf(1));System.out.println(a);\n}\n}\n",
+          "illustrative_output": "[9, 4]\n",
+          "reasoning": "The boxed Integer argument selects removal by value, deleting the first 1."
         }
       ]
     },
@@ -2563,17 +2563,17 @@
         "id": "kinetic.java.application.28.v2.practice",
         "question": "Predict Case B's exact output.",
         "options": [
+          "[1, 4]",
           "Compilation fails",
           "No output",
-          "null",
-          "[4, 9]"
+          "[9, 4]"
         ],
         "correct_index": 3,
         "hints": [
           "The int argument selects the index overload.",
           "Trace the changed statements in order."
         ],
-        "explanation": "List<Integer>.remove(int) removes by index, while remove(Object) removes the first equal value. Use Integer.valueOf to select the value overload."
+        "explanation": "The boxed Integer argument selects removal by value, deleting the first 1."
       }
     ],
     "assessment": [
@@ -3110,9 +3110,9 @@
         },
         {
           "label": "Case B",
-          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nint a=Integer.MIN_VALUE,b=1;System.out.println(Integer.compare(a,b)<0);\n}\n}\n",
-          "illustrative_output": "true\n",
-          "reasoning": "Comparator subtraction can overflow and violate the comparison contract. Integer.compare and comparingInt compare without subtraction overflow. The changed case prints \"true\"."
+          "code": "import java.util.*;\nimport java.io.*;\nimport java.nio.file.*;\nimport java.util.concurrent.*;\nimport java.util.stream.*;\npublic class Main {\n\npublic static void main(String[] args) throws Exception {\nint a=Integer.MIN_VALUE,b=1;System.out.println(Integer.compare(a,b)>0);\n}\n}\n",
+          "illustrative_output": "false\n",
+          "reasoning": "Integer.compare correctly reports MIN_VALUE is less than 1; subtraction wraps and incorrectly suggests it is greater."
         }
       ]
     },
@@ -3121,17 +3121,17 @@
         "id": "kinetic.java.application.34.v2.practice",
         "question": "Predict Case B's exact output.",
         "options": [
-          "Compilation fails",
           "true",
-          "No output",
-          "null"
+          "false",
+          "Compilation fails",
+          "No output"
         ],
         "correct_index": 1,
         "hints": [
           "The difference may exceed the signed int range.",
           "Trace the changed statements in order."
         ],
-        "explanation": "Comparator subtraction can overflow and violate the comparison contract. Integer.compare and comparingInt compare without subtraction overflow."
+        "explanation": "Integer.compare correctly reports MIN_VALUE is less than 1; subtraction wraps and incorrectly suggests it is greater."
       }
     ],
     "assessment": [
