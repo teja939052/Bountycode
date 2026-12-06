@@ -1,0 +1,2927 @@
+[
+  {
+    "lesson_id": "kinetic.ct.specify.01.v2",
+    "slug": "kinetic.ct.specify.01.v2",
+    "planning_id": "plan.ct.001",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Problem definition",
+    "domain": "ct",
+    "description": "A problem definition states the result to produce before choosing a method.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Problem definition",
+      "Rewrite a vague request to find good products into an explicit measurable requirement."
+    ],
+    "concept_explanation": {
+      "title": "Problem definition",
+      "text": "A problem definition states the result to produce before choosing a method. Identify the goal, what is given, and what counts as a correct answer. Do not confuse a suggested implementation with a requirement."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Given a list of marks, report how many students scored at least 40.",
+      "explanation": "The goal is a count, not a sorted list or the passing marks themselves."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.01.v2.practice",
+        "question": "What is required?",
+        "options": [
+          "Sort marks",
+          "Count qualifying marks",
+          "Return highest mark",
+          "Print every student"
+        ],
+        "correct_index": 1,
+        "explanation": "The phrase how many requires a count.",
+        "hints": [
+          "Look for the requested output.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.01.v2.check",
+        "question": "If marks are [39,40,90], what is correct?",
+        "options": [
+          "40",
+          "2",
+          "90",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "40 and 90 qualify.",
+        "hints": [
+          "Include the threshold.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Rewrite a vague request to find good products into an explicit measurable requirement."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.02.v2",
+    "slug": "kinetic.ct.specify.02.v2",
+    "planning_id": "plan.ct.002",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Inputs and outputs",
+    "domain": "ct",
+    "description": "Define input and output separately.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inputs and outputs",
+      "Specify input and output for a function that finds all matching positions."
+    ],
+    "concept_explanation": {
+      "title": "Inputs and outputs",
+      "text": "Define input and output separately. Input includes the data representation and units; output specifies type, order and meaning. An algorithm can compute the right number but still violate the output contract."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Find the first position of 8 in [3,8,8]. Return a zero-based index, or −1 if absent.",
+      "explanation": "The required result is integer 1, not value 8 or count 2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.02.v2.practice",
+        "question": "What is output for target 8?",
+        "options": [
+          "2",
+          "1",
+          "0",
+          "8"
+        ],
+        "correct_index": 1,
+        "explanation": "The first 8 is at index one.",
+        "hints": [
+          "Return position rather than value.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.02.v2.check",
+        "question": "What is output for target 7?",
+        "options": [
+          "7",
+          "-1",
+          "0",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "No element matches.",
+        "hints": [
+          "Use the specified absence marker.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Specify input and output for a function that finds all matching positions."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.03.v2",
+    "slug": "kinetic.ct.specify.03.v2",
+    "planning_id": "plan.ct.003",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.complexity_awareness",
+    "srs_concept_tag": "computational_thinking.complexity_awareness",
+    "title": "Constraints",
+    "domain": "ct",
+    "description": "Constraints establish valid input and help choose an algorithm.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Constraints",
+      "Given n≤50 versus n≤100,000, compare two candidate approaches without claiming measured runtimes."
+    ],
+    "concept_explanation": {
+      "title": "Constraints",
+      "text": "Constraints establish valid input and help choose an algorithm. They may describe size, value ranges, order, uniqueness and resource limits. Check each constraint separately before assuming a shortcut is valid."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "n can be 100,000; task asks whether a duplicate exists. Checking every unordered pair would visit up to 4,999,950,000 pairs.",
+      "explanation": "A set-based scan is a candidate because it avoids enumerating all pairs; its memory and hashing assumptions need consideration."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.03.v2.practice",
+        "question": "Which fact makes all-pairs enumeration concerning?",
+        "options": [
+          "Output is Boolean",
+          "Variable is named n",
+          "Array values are integers",
+          "n can be 100,000"
+        ],
+        "correct_index": 3,
+        "explanation": "Quadratic enumeration grows rapidly.",
+        "hints": [
+          "Estimate the number of candidate pairs.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.03.v2.check",
+        "question": "Which constraint would justify sorted-order reasoning?",
+        "options": [
+          "Result is Boolean",
+          "n is even",
+          "Values are sorted",
+          "Values have names"
+        ],
+        "correct_index": 2,
+        "explanation": "Sortedness permits ordered elimination.",
+        "hints": [
+          "Look for an order guarantee.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Given n≤50 versus n≤100,000, compare two candidate approaches without claiming measured runtimes."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.04.v2",
+    "slug": "kinetic.ct.specify.04.v2",
+    "planning_id": "expand.ct.specify.04",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Separate examples from requirements",
+    "domain": "ct",
+    "description": "Examples illustrate requirements but rarely define them completely.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate examples from requirements",
+      "Identify three incidental properties of a sample and design tests that vary them."
+    ],
+    "concept_explanation": {
+      "title": "Separate examples from requirements",
+      "text": "Examples illustrate requirements but rarely define them completely. Extract general rules from the specification; then construct cases not shown in the examples. Passing one example does not justify extrapolating an unstated rule."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Example: [1,2,3] has maximum 3. The requirement permits arbitrary nonempty integer lists.",
+      "explanation": "The example is positive and sorted; neither property is guaranteed."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.04.v2.practice",
+        "question": "Which extra test is most useful against assuming positive inputs?",
+        "options": [
+          "[1]",
+          "[1,2,3] again",
+          "[2,3,4]",
+          "[-7,-2]"
+        ],
+        "correct_index": 3,
+        "explanation": "An all-negative list exposes an invalid zero initialization.",
+        "hints": [
+          "Choose a valid input outside the example's incidental properties.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.04.v2.check",
+        "question": "Does one sorted example establish that all input is sorted?",
+        "options": [
+          "Yes",
+          "No",
+          "Only with three items",
+          "Only if maximum is asked"
+        ],
+        "correct_index": 1,
+        "explanation": "Examples do not establish universal preconditions.",
+        "hints": [
+          "Check the stated guarantee.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Identify three incidental properties of a sample and design tests that vary them."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.05.v2",
+    "slug": "kinetic.ct.specify.05.v2",
+    "planning_id": "expand.ct.specify.05",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Specify missing-result behavior",
+    "domain": "ct",
+    "description": "A missing result needs an explicit representation.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Specify missing-result behavior",
+      "Choose and justify a missing-result contract for a dictionary lookup where zero is a valid value."
+    ],
+    "concept_explanation": {
+      "title": "Specify missing-result behavior",
+      "text": "A missing result needs an explicit representation. A sentinel works only if it cannot be mistaken for a valid answer under the contract. Alternatives include an optional value, status flag or documented error."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Search returns a zero-based index or −1. For a missing maximum of arbitrary integers, −1 could also be a valid maximum.",
+      "explanation": "An index sentinel is unambiguous because valid nonnegative indices exclude −1. The maximum requires a different policy."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.05.v2.practice",
+        "question": "Which is an unambiguous absent nonnegative index?",
+        "options": [
+          "0",
+          "1",
+          "-1",
+          "Length minus one"
+        ],
+        "correct_index": 2,
+        "explanation": "−1 is not a valid nonnegative index.",
+        "hints": [
+          "Pick a value outside the valid range.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.05.v2.check",
+        "question": "Why is −1 ambiguous as a missing maximum?",
+        "options": [
+          "It can be a real maximum",
+          "Every input is positive",
+          "It cannot be printed",
+          "It is never an integer"
+        ],
+        "correct_index": 0,
+        "explanation": "The same value could mean found or missing.",
+        "hints": [
+          "Consider a list containing only −1.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Choose and justify a missing-result contract for a dictionary lookup where zero is a valid value."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.06.v2",
+    "slug": "kinetic.ct.specify.06.v2",
+    "planning_id": "expand.ct.specify.06",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Specify ties and multiple answers",
+    "domain": "ct",
+    "description": "When several answers satisfy a condition, the contract must say whether any answer, all answers, or a specific tie-break is required.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Specify ties and multiple answers",
+      "Define a tie policy for choosing the earliest highest-scoring student."
+    ],
+    "concept_explanation": {
+      "title": "Specify ties and multiple answers",
+      "text": "When several answers satisfy a condition, the contract must say whether any answer, all answers, or a specific tie-break is required. This changes both algorithm design and validation."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Find two distinct indices summing to 5 in [1,4,2,3]. Both (0,1) and (2,3) work.",
+      "explanation": "If any pair is acceptable, both pass; if the lexicographically smallest pair is required, (0,1) is needed."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.06.v2.practice",
+        "question": "Which pair satisfies the sum?",
+        "options": [
+          "(0,1)",
+          "(1,3)",
+          "(2,2)",
+          "(0,2)"
+        ],
+        "correct_index": 0,
+        "explanation": "1+4=5.",
+        "hints": [
+          "Add the values at distinct positions.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.06.v2.check",
+        "question": "If all valid unordered pairs are requested, how many are there?",
+        "options": [
+          "2",
+          "4",
+          "0",
+          "1"
+        ],
+        "correct_index": 0,
+        "explanation": "There are two: (0,1) and (2,3).",
+        "hints": [
+          "List pairs with increasing indices.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Define a tie policy for choosing the earliest highest-scoring student."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.07.v2",
+    "slug": "kinetic.ct.specify.07.v2",
+    "planning_id": "expand.ct.specify.07",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "State indexing conventions",
+    "domain": "ct",
+    "description": "An indexing convention defines whether the first position is zero or one and whether range endpoints are inclusive.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "State indexing conventions",
+      "Translate a set of one-based inclusive queries into zero-based half-open ranges."
+    ],
+    "concept_explanation": {
+      "title": "State indexing conventions",
+      "text": "An indexing convention defines whether the first position is zero or one and whether range endpoints are inclusive. Translate at the boundary of the program rather than mixing conventions internally."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A query asks for one-based positions 2 through 4 inclusive in [7,8,9,10,11].",
+      "explanation": "Convert to zero-based indices 1 through 3, or half-open interval [1,4)."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.07.v2.practice",
+        "question": "Which value is first in the requested range?",
+        "options": [
+          "9",
+          "10",
+          "7",
+          "8"
+        ],
+        "correct_index": 3,
+        "explanation": "Index one holds eight.",
+        "hints": [
+          "Subtract one from the first position.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.07.v2.check",
+        "question": "Which zero-based half-open range matches?",
+        "options": [
+          "[0,4)",
+          "[2,4)",
+          "[1,3)",
+          "[1,4)"
+        ],
+        "correct_index": 3,
+        "explanation": "Indices 1,2,3 are selected.",
+        "hints": [
+          "Include original position four by excluding index four.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Translate a set of one-based inclusive queries into zero-based half-open ranges."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.08.v2",
+    "slug": "kinetic.ct.specify.08.v2",
+    "planning_id": "expand.ct.specify.08",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Specify valid and invalid data",
+    "domain": "ct",
+    "description": "Separate parsing constraints from semantic constraints.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Specify valid and invalid data",
+      "Specify validation for a rectangular matrix with positive dimensions and exactly the required number of entries."
+    ],
+    "concept_explanation": {
+      "title": "Specify valid and invalid data",
+      "text": "Separate parsing constraints from semantic constraints. Text may represent a number correctly yet still violate the allowed domain. For problems with guaranteed input, reason only over valid inputs; for general software, define explicit handling of invalid inputs."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "An age field must be an integer from 0 to 120. '140' parses as an integer but violates the domain.",
+      "explanation": "Successful parsing does not establish validity."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.08.v2.practice",
+        "question": "Which input parses but violates the domain?",
+        "options": [
+          "'0'",
+          "'21'",
+          "'140'",
+          "'abc'"
+        ],
+        "correct_index": 2,
+        "explanation": "140 exceeds 120.",
+        "hints": [
+          "Look for numeric text outside the range.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.08.v2.check",
+        "question": "Which requirement handles a blank field?",
+        "options": [
+          "Index ordering",
+          "Missing-input policy",
+          "Sorting direction",
+          "Time complexity"
+        ],
+        "correct_index": 1,
+        "explanation": "The input contract must define absent data.",
+        "hints": [
+          "A blank is not a valid age.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Specify validation for a rectangular matrix with positive dimensions and exactly the required number of entries."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.09.v2",
+    "slug": "kinetic.ct.specify.09.v2",
+    "planning_id": "expand.ct.specify.09",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.abstraction",
+    "srs_concept_tag": "computational_thinking.abstraction",
+    "title": "Identify mutable versus read-only inputs",
+    "domain": "ct",
+    "description": "A read-only input contract forbids modifying caller-visible data.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Identify mutable versus read-only inputs",
+      "Explain how a read-only constraint changes a duplicate-detection approach."
+    ],
+    "concept_explanation": {
+      "title": "Identify mutable versus read-only inputs",
+      "text": "A read-only input contract forbids modifying caller-visible data. In-place algorithms may save auxiliary storage but change the input. Choose a copy or a nonmutating method when the original order or contents must be preserved."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Compute the median of a list while preserving its original order. Sorting the original list violates that requirement.",
+      "explanation": "Sorting a copy is one alternative, with additional storage."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.09.v2.practice",
+        "question": "Which approach preserves original order?",
+        "options": [
+          "Sort original in place",
+          "Sort a separate copy",
+          "Delete smallest values",
+          "Swap original endpoints"
+        ],
+        "correct_index": 1,
+        "explanation": "A copy permits reordering without changing the input.",
+        "hints": [
+          "Choose a separate representation.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.09.v2.check",
+        "question": "What tradeoff does a full copy usually add?",
+        "options": [
+          "No storage",
+          "Guaranteed O(1) runtime",
+          "No need for sorting",
+          "O(n) extra storage"
+        ],
+        "correct_index": 3,
+        "explanation": "Storage grows with input length.",
+        "hints": [
+          "Count copied elements.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Explain how a read-only constraint changes a duplicate-detection approach."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.specify.10.v2",
+    "slug": "kinetic.ct.specify.10.v2",
+    "planning_id": "expand.ct.specify.10",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Resolve ambiguous wording",
+    "domain": "ct",
+    "description": "Ambiguity is resolved by asking a targeted question or stating a defensible assumption.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Resolve ambiguous wording",
+      "Write a precise specification for second-largest queries, including insufficient distinct values."
+    ],
+    "concept_explanation": {
+      "title": "Resolve ambiguous wording",
+      "text": "Ambiguity is resolved by asking a targeted question or stating a defensible assumption. Focus on details that change correctness: range boundaries, ties, order, duplicates and missing results. Avoid guessing when a requirement conflicts."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Request: find the second largest value in [5,5,3].",
+      "explanation": "If duplicates count, answer is 5; if second distinct value is required, answer is 3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.specify.10.v2.practice",
+        "question": "Which clarification matters?",
+        "options": [
+          "Are repeated values counted as separate ranks?",
+          "What color is output?",
+          "What is variable name?",
+          "What editor is used?"
+        ],
+        "correct_index": 0,
+        "explanation": "The ranking rule changes the result.",
+        "hints": [
+          "Find the two possible answers.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.specify.10.v2.check",
+        "question": "Under second distinct largest, what is output?",
+        "options": [
+          "2",
+          "0",
+          "5",
+          "3"
+        ],
+        "correct_index": 3,
+        "explanation": "Three is the next distinct value.",
+        "hints": [
+          "Ignore repeated copies of the largest value.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Write a precise specification for second-largest queries, including insufficient distinct values."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.02.v2",
+    "slug": "kinetic.ct.decompose.02.v2",
+    "planning_id": "plan.ct.005",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.abstraction",
+    "srs_concept_tag": "computational_thinking.abstraction",
+    "title": "Abstraction",
+    "domain": "ct",
+    "description": "Abstraction retains the details necessary to solve a problem and hides irrelevant detail.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Abstraction",
+      "Build a minimal data model for checking whether a room is available."
+    ],
+    "concept_explanation": {
+      "title": "Abstraction",
+      "text": "Abstraction retains the details necessary to solve a problem and hides irrelevant detail. A model must preserve constraints affecting the answer. It is not simply deleting information indiscriminately."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "To compute order totals, each order needs item prices and quantities; display color does not affect arithmetic.",
+      "explanation": "Model the order as price–quantity pairs rather than complete screen state."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.02.v2.practice",
+        "question": "Which detail is needed for the total?",
+        "options": [
+          "Screen resolution",
+          "Font",
+          "Button color",
+          "Price"
+        ],
+        "correct_index": 3,
+        "explanation": "Price contributes to the calculation.",
+        "hints": [
+          "Keep information affecting the requested result.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.02.v2.check",
+        "question": "If the discount depends on membership, what must be retained?",
+        "options": [
+          "Processor name",
+          "Membership state",
+          "Only font",
+          "Nothing new"
+        ],
+        "correct_index": 1,
+        "explanation": "Membership influences the amount.",
+        "hints": [
+          "The model must preserve decision-relevant inputs.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Build a minimal data model for checking whether a room is available."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.03.v2",
+    "slug": "kinetic.ct.decompose.03.v2",
+    "planning_id": "expand.ct.decompose.03",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Separate validation from calculation",
+    "domain": "ct",
+    "description": "Validation establishes whether data meets its contract; calculation computes the result for valid data.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Separate validation from calculation",
+      "Separate checking a list of expenses from computing a budget total."
+    ],
+    "concept_explanation": {
+      "title": "Separate validation from calculation",
+      "text": "Validation establishes whether data meets its contract; calculation computes the result for valid data. Separating them makes error handling and calculation easier to test independently. Some algorithms still rely on preconditions rather than validating every call."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Compute average marks only when the list is nonempty and each mark is 0..100.",
+      "explanation": "Validation checks the domain; calculation divides sum by count."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.03.v2.practice",
+        "question": "Which operation is validation?",
+        "options": [
+          "Format result",
+          "Sum marks",
+          "Check list is nonempty",
+          "Divide total"
+        ],
+        "correct_index": 2,
+        "explanation": "A nonempty list is required before division.",
+        "hints": [
+          "Identify a prerequisite rather than the result.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.03.v2.check",
+        "question": "Why separate calculation from validation?",
+        "options": [
+          "No tests needed",
+          "Clear responsibilities and independent tests",
+          "All inputs become valid",
+          "Runtime becomes constant"
+        ],
+        "correct_index": 1,
+        "explanation": "The calculator can be tested under its defined preconditions.",
+        "hints": [
+          "Think about independently checking behavior.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Separate checking a list of expenses from computing a budget total."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.04.v2",
+    "slug": "kinetic.ct.decompose.04.v2",
+    "planning_id": "expand.ct.decompose.04",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Choose subproblem interfaces",
+    "domain": "ct",
+    "description": "A subproblem interface states the inputs and outputs needed by the surrounding solution.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose subproblem interfaces",
+      "Specify interfaces for reading scores, computing pass count and formatting a report."
+    ],
+    "concept_explanation": {
+      "title": "Choose subproblem interfaces",
+      "text": "A subproblem interface states the inputs and outputs needed by the surrounding solution. A good interface exposes essential data without requiring the caller to know implementation details. Avoid sharing unnecessary mutable state."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A function countPasses(marks,threshold) returns the count of qualifying marks.",
+      "explanation": "The caller supplies the data and rule; the implementation need not display anything."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.04.v2.practice",
+        "question": "Which is the best output contract?",
+        "options": [
+          "Pass count as an integer",
+          "An unrelated file path",
+          "The screen color",
+          "The last mark only"
+        ],
+        "correct_index": 0,
+        "explanation": "The count is the requested result.",
+        "hints": [
+          "Return what the next stage needs.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.04.v2.check",
+        "question": "What makes threshold a useful parameter?",
+        "options": [
+          "It permits reuse with different cutoff values",
+          "It always speeds sorting",
+          "It removes marks",
+          "It hides the rule"
+        ],
+        "correct_index": 0,
+        "explanation": "The same behavior can serve several thresholds.",
+        "hints": [
+          "A caller can vary the cutoff explicitly.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Specify interfaces for reading scores, computing pass count and formatting a report."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.05.v2",
+    "slug": "kinetic.ct.decompose.05.v2",
+    "planning_id": "expand.ct.decompose.05",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Compose subproblem outputs",
+    "domain": "ct",
+    "description": "Subproblem outputs can feed later subproblems.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compose subproblem outputs",
+      "Connect a distance conversion function to a travel-cost calculator with explicit units."
+    ],
+    "concept_explanation": {
+      "title": "Compose subproblem outputs",
+      "text": "Subproblem outputs can feed later subproblems. Check type, units and meaning at each connection. If a function returns a percentage from 0 to 100, do not treat it as a fraction from 0 to 1 without conversion."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "subtotal=200, discount fraction=0.10. Final=subtotal×(1−fraction).",
+      "explanation": "The result is 180. Passing the number 10 as a fraction would be a unit mismatch."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.05.v2.practice",
+        "question": "What is final amount?",
+        "options": [
+          "180",
+          "190",
+          "200",
+          "20"
+        ],
+        "correct_index": 0,
+        "explanation": "The discount is twenty.",
+        "hints": [
+          "Subtract 10% of 200.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.05.v2.check",
+        "question": "Which value represents a 15% fraction?",
+        "options": [
+          "0.15",
+          "150",
+          "15",
+          "1.5"
+        ],
+        "correct_index": 0,
+        "explanation": "15% equals 0.15.",
+        "hints": [
+          "Divide a percentage by one hundred.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Connect a distance conversion function to a travel-cost calculator with explicit units."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.06.v2",
+    "slug": "kinetic.ct.decompose.06.v2",
+    "planning_id": "expand.ct.decompose.06",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.problem_decomposition",
+    "srs_concept_tag": "computational_thinking.problem_decomposition",
+    "title": "Independent versus dependent subproblems",
+    "domain": "ct",
+    "description": "Independent subproblems can be solved without each other's results.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Independent versus dependent subproblems",
+      "Draw dependencies among reading input, validating it, calculating summaries and displaying results."
+    ],
+    "concept_explanation": {
+      "title": "Independent versus dependent subproblems",
+      "text": "Independent subproblems can be solved without each other's results. Dependent subproblems require an ordering. Identify dependencies before deciding whether stages can run separately or be combined."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Calculate total marks and count subjects independently; average depends on both results.",
+      "explanation": "The two summaries can be obtained in either order; division waits for both."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.06.v2.practice",
+        "question": "Which result depends on the other two?",
+        "options": [
+          "Average",
+          "Original marks",
+          "Total marks",
+          "Subject count"
+        ],
+        "correct_index": 0,
+        "explanation": "Average is total divided by count.",
+        "hints": [
+          "Find the result formed from both summaries.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.06.v2.check",
+        "question": "Can total and count be computed in one pass?",
+        "options": [
+          "Only for positive marks",
+          "No",
+          "Yes",
+          "Only when sorted"
+        ],
+        "correct_index": 2,
+        "explanation": "Maintain two independent summaries.",
+        "hints": [
+          "Both read the same collection.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Draw dependencies among reading input, validating it, calculating summaries and displaying results."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.07.v2",
+    "slug": "kinetic.ct.decompose.07.v2",
+    "planning_id": "expand.ct.decompose.07",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Identify repeated responsibilities",
+    "domain": "ct",
+    "description": "Repeated responsibilities reveal opportunities to extract a common operation.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Identify repeated responsibilities",
+      "Find a repeated operation in a small mark-processing program and propose a reusable interface."
+    ],
+    "concept_explanation": {
+      "title": "Identify repeated responsibilities",
+      "text": "Repeated responsibilities reveal opportunities to extract a common operation. Look for the same input-to-output rule in different parts of a program. Extract only genuine shared behavior; similar-looking code can have different contracts."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Three reports each calculate price×quantity for a line item.",
+      "explanation": "A reusable lineTotal function captures the common responsibility."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.07.v2.practice",
+        "question": "Which behavior is shared?",
+        "options": [
+          "User identity",
+          "Report titles",
+          "Line-total calculation",
+          "Output filename"
+        ],
+        "correct_index": 2,
+        "explanation": "Price times quantity is the same rule.",
+        "hints": [
+          "Look for the repeated calculation.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.07.v2.check",
+        "question": "If one report includes tax and another excludes it, what should you do?",
+        "options": [
+          "Assume formulas are identical",
+          "Clarify distinct contracts or parameters",
+          "Delete tax",
+          "Copy blindly"
+        ],
+        "correct_index": 1,
+        "explanation": "Make the difference explicit.",
+        "hints": [
+          "Similar syntax does not guarantee same meaning.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Find a repeated operation in a small mark-processing program and propose a reusable interface."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.08.v2",
+    "slug": "kinetic.ct.decompose.08.v2",
+    "planning_id": "expand.ct.decompose.08",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.abstraction",
+    "srs_concept_tag": "computational_thinking.abstraction",
+    "title": "Model entities and relationships",
+    "domain": "ct",
+    "description": "Entities represent relevant objects; relationships connect them.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Model entities and relationships",
+      "Model customers, orders and items with relationships sufficient to compute order totals."
+    ],
+    "concept_explanation": {
+      "title": "Model entities and relationships",
+      "text": "Entities represent relevant objects; relationships connect them. Choose stable identifiers and cardinalities according to the task. A relationship can be represented separately when many objects connect to many others."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Students enroll in courses; a student can enroll in several courses and a course has several students.",
+      "explanation": "Enrollment pairs (studentID,courseID) model the many-to-many relationship."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.08.v2.practice",
+        "question": "Which representation captures enrollment?",
+        "options": [
+          "Only student name",
+          "A pair of student and course identifiers",
+          "Only course count",
+          "Font settings"
+        ],
+        "correct_index": 1,
+        "explanation": "The pair identifies an enrollment.",
+        "hints": [
+          "Connect the two relevant entities.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.08.v2.check",
+        "question": "If two students share a name, why use studentID?",
+        "options": [
+          "IDs can distinguish separate students",
+          "IDs sort all courses",
+          "Names are always invalid",
+          "Names cannot be stored"
+        ],
+        "correct_index": 0,
+        "explanation": "Names need not be unique.",
+        "hints": [
+          "Choose stable identity.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Model customers, orders and items with relationships sufficient to compute order totals."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.09.v2",
+    "slug": "kinetic.ct.decompose.09.v2",
+    "planning_id": "expand.ct.decompose.09",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.abstraction",
+    "srs_concept_tag": "computational_thinking.abstraction",
+    "title": "Model a changing state",
+    "domain": "ct",
+    "description": "State is the information needed to determine future behavior together with future inputs.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Model a changing state",
+      "Model a one-slot parking gate and specify transitions for entry and exit."
+    ],
+    "concept_explanation": {
+      "title": "Model a changing state",
+      "text": "State is the information needed to determine future behavior together with future inputs. A model should retain enough state for the decision without necessarily preserving all history."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A turnstile has states locked and unlocked. A valid ticket changes locked to unlocked; a passage changes unlocked to locked.",
+      "explanation": "Current state and event determine the next state in this simplified model."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.09.v2.practice",
+        "question": "After a valid ticket from locked, what is state?",
+        "options": [
+          "Unlocked",
+          "Both",
+          "Unknown",
+          "Locked"
+        ],
+        "correct_index": 0,
+        "explanation": "The ticket unlocks the gate.",
+        "hints": [
+          "Apply the defined transition.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.09.v2.check",
+        "question": "After passage from unlocked, what is state?",
+        "options": [
+          "No state",
+          "Ticket",
+          "Unlocked",
+          "Locked"
+        ],
+        "correct_index": 3,
+        "explanation": "The gate locks again.",
+        "hints": [
+          "Use the passage transition.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Model a one-slot parking gate and specify transitions for entry and exit."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.decompose.10.v2",
+    "slug": "kinetic.ct.decompose.10.v2",
+    "planning_id": "expand.ct.decompose.10",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Model events and transitions",
+    "domain": "ct",
+    "description": "An event is an occurrence; a transition is the state change it triggers under the model's rules.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Model events and transitions",
+      "Define a transition table for a homework submission with draft, submitted and graded states."
+    ],
+    "concept_explanation": {
+      "title": "Model events and transitions",
+      "text": "An event is an occurrence; a transition is the state change it triggers under the model's rules. An event may be rejected or leave state unchanged. Make invalid transitions explicit rather than silently inventing behavior."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A booking is pending, confirmed or cancelled. confirm is allowed only from pending; cancellation is allowed from pending or confirmed; cancelled is terminal.",
+      "explanation": "A confirmation after cancellation must not recreate a confirmed booking."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.decompose.10.v2.practice",
+        "question": "What state follows confirm from pending?",
+        "options": [
+          "Cancelled",
+          "Unknown",
+          "Pending",
+          "Confirmed"
+        ],
+        "correct_index": 3,
+        "explanation": "Confirmation is allowed from pending.",
+        "hints": [
+          "Apply the permitted transition.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.decompose.10.v2.check",
+        "question": "What should confirm from cancelled do under this rule?",
+        "options": [
+          "Delete every booking",
+          "Reopen booking",
+          "Reject or remain cancelled",
+          "Confirm twice"
+        ],
+        "correct_index": 2,
+        "explanation": "The transition is not permitted.",
+        "hints": [
+          "Cancelled is terminal.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Define a transition table for a homework submission with draft, submitted and graded states."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.01.v2",
+    "slug": "kinetic.ct.recognize.01.v2",
+    "planning_id": "plan.ct.006",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Pattern recognition",
+    "domain": "ct",
+    "description": "Pattern recognition identifies reusable problem structure, not matching keywords.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Pattern recognition",
+      "Classify three pair-sum variants by constraints and choose candidate approaches."
+    ],
+    "concept_explanation": {
+      "title": "Pattern recognition",
+      "text": "Pattern recognition identifies reusable problem structure, not matching keywords. Compare input constraints, required output and operations with known algorithmic mechanisms. A pattern is only useful when its assumptions hold."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Find a pair summing to T in a sorted array versus an unsorted array.",
+      "explanation": "Sorted order supports elimination by moving endpoints; unsorted input needs a different method or a permitted sorting step."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.01.v2.practice",
+        "question": "Which feature permits sorted two-pointer elimination?",
+        "options": [
+          "Target is named T",
+          "The word pair",
+          "Sorted order",
+          "Large font"
+        ],
+        "correct_index": 2,
+        "explanation": "Moving an endpoint has a predictable effect only with order.",
+        "hints": [
+          "The method relies on ordered values.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.01.v2.check",
+        "question": "Can the same endpoint rule be assumed for arbitrary unsorted data?",
+        "options": [
+          "Yes",
+          "No",
+          "Only with n even",
+          "Only when target is zero"
+        ],
+        "correct_index": 1,
+        "explanation": "Unsorted order breaks the elimination argument.",
+        "hints": [
+          "Check the method's precondition.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Classify three pair-sum variants by constraints and choose candidate approaches."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.02.v2",
+    "slug": "kinetic.ct.recognize.02.v2",
+    "planning_id": "expand.ct.recognize.02",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Recognize repeated computation",
+    "domain": "ct",
+    "description": "Repeated computation can waste effort when the same quantity is calculated many times.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize repeated computation",
+      "Identify repeated calculations in a system answering many total-score queries."
+    ],
+    "concept_explanation": {
+      "title": "Recognize repeated computation",
+      "text": "Repeated computation can waste effort when the same quantity is calculated many times. Look for reusable summaries, shared intermediate results or memoizable subproblems. Reuse only when dependencies and inputs are unchanged."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Answer many range-sum queries on an unchanged array.",
+      "explanation": "Computing every sum separately repeats overlapping additions. Prefix sums are a candidate."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.02.v2.practice",
+        "question": "Which repeated work can be reused?",
+        "options": [
+          "Every character of query text",
+          "Sums of common prefixes",
+          "Random outcomes",
+          "File names"
+        ],
+        "correct_index": 1,
+        "explanation": "Prefix totals support subtraction-based range queries.",
+        "hints": [
+          "Look for a summary shared by different ranges.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.02.v2.check",
+        "question": "If values change between queries, what must be reconsidered?",
+        "options": [
+          "Whether the precomputed summary stays valid",
+          "Only output font",
+          "Array name",
+          "Nothing"
+        ],
+        "correct_index": 0,
+        "explanation": "Updates may invalidate it.",
+        "hints": [
+          "The summary depends on the data.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Identify repeated calculations in a system answering many total-score queries."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.03.v2",
+    "slug": "kinetic.ct.recognize.03.v2",
+    "planning_id": "expand.ct.recognize.03",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Recognize membership queries",
+    "domain": "ct",
+    "description": "Membership asks whether a key exists, not how many times it occurs or where it first appears.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize membership queries",
+      "Distinguish membership, frequency and first-index queries for an inventory."
+    ],
+    "concept_explanation": {
+      "title": "Recognize membership queries",
+      "text": "Membership asks whether a key exists, not how many times it occurs or where it first appears. A set may serve membership efficiently under appropriate equality and hashing assumptions. Additional requirements can require a map or another structure."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Check whether a student ID has appeared in the current list of submissions.",
+      "explanation": "Keep a set of previously seen IDs; repeated insertion detects duplication."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.03.v2.practice",
+        "question": "Which information is sufficient for membership?",
+        "options": [
+          "Sum of IDs",
+          "Largest ID only",
+          "List length only",
+          "Set of seen IDs"
+        ],
+        "correct_index": 3,
+        "explanation": "A set directly represents presence.",
+        "hints": [
+          "Store distinct keys.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.03.v2.check",
+        "question": "If the task asks number of occurrences, what extra information is needed?",
+        "options": [
+          "Only a Boolean",
+          "Only the final index",
+          "None",
+          "Counts per key"
+        ],
+        "correct_index": 3,
+        "explanation": "Store a count for each key.",
+        "hints": [
+          "Presence and frequency differ.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Distinguish membership, frequency and first-index queries for an inventory."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.04.v2",
+    "slug": "kinetic.ct.recognize.04.v2",
+    "planning_id": "expand.ct.recognize.04",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Recognize contiguous intervals",
+    "domain": "ct",
+    "description": "A contiguous interval contains every position between its endpoints.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize contiguous intervals",
+      "Explain how maximum sum of k consecutive values differs from choosing any k values."
+    ],
+    "concept_explanation": {
+      "title": "Recognize contiguous intervals",
+      "text": "A contiguous interval contains every position between its endpoints. Problems over consecutive segments differ from problems over arbitrary subsets or subsequences. This distinction narrows the candidate algorithm family."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Find the maximum sum of three consecutive daily sales.",
+      "explanation": "Each candidate is a fixed-length contiguous window. Choosing three arbitrary days violates the requirement."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.04.v2.practice",
+        "question": "Which candidate is contiguous for [a,b,c,d]?",
+        "options": [
+          "a,d,b",
+          "a,c,b",
+          "a,c,d",
+          "a,b,c"
+        ],
+        "correct_index": 3,
+        "explanation": "The first three positions are consecutive.",
+        "hints": [
+          "No gaps or reordering.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.04.v2.check",
+        "question": "Which technique is a candidate for all fixed-length sums?",
+        "options": [
+          "Ignore the window size",
+          "Rolling window sum",
+          "Sort away original order",
+          "Enumerate all subsets"
+        ],
+        "correct_index": 1,
+        "explanation": "Subtract the leaving value and add the entering one.",
+        "hints": [
+          "Use overlap between adjacent windows.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Explain how maximum sum of k consecutive values differs from choosing any k values."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.05.v2",
+    "slug": "kinetic.ct.recognize.05.v2",
+    "planning_id": "expand.ct.recognize.05",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Recognize sorted-order opportunities",
+    "domain": "ct",
+    "description": "Sorted order supports elimination, merging and some efficient searches.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize sorted-order opportunities",
+      "Compare one search in unsorted data with repeated searches in data that can be preprocessed."
+    ],
+    "concept_explanation": {
+      "title": "Recognize sorted-order opportunities",
+      "text": "Sorted order supports elimination, merging and some efficient searches. Check whether order is guaranteed, whether sorting is allowed, and whether original positions must survive. Sorting has a cost and may change the required semantics."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Find a target in an already sorted array of many values.",
+      "explanation": "Binary search can eliminate a half at each comparison, assuming the ordering matches the comparator."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.05.v2.practice",
+        "question": "Which precondition supports binary search?",
+        "options": [
+          "Target at middle",
+          "Even length",
+          "Sorted under the comparison rule",
+          "All values distinct always"
+        ],
+        "correct_index": 2,
+        "explanation": "Sortedness is essential.",
+        "hints": [
+          "Ordered comparisons must justify discarding candidates.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.05.v2.check",
+        "question": "If original indices are required and sorting is permitted, what must be preserved?",
+        "options": [
+          "Original index information",
+          "Only sorted values",
+          "Only length",
+          "No metadata"
+        ],
+        "correct_index": 0,
+        "explanation": "Associate values with their original indices.",
+        "hints": [
+          "Sorting changes positions.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare one search in unsorted data with repeated searches in data that can be preprocessed."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.06.v2",
+    "slug": "kinetic.ct.recognize.06.v2",
+    "planning_id": "expand.ct.recognize.06",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Recognize monotone feasibility",
+    "domain": "ct",
+    "description": "A monotone feasibility predicate changes truth at most once across an ordered candidate domain.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize monotone feasibility",
+      "Define a monotone predicate for a minimum time limit in a simplified fixed-work scheduling problem."
+    ],
+    "concept_explanation": {
+      "title": "Recognize monotone feasibility",
+      "text": "A monotone feasibility predicate changes truth at most once across an ordered candidate domain. This can support binary search on an answer, not merely lookup in an array. Prove monotonicity before using the technique."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A container capacity C is feasible if it can hold a fixed total of 12 units. Capacities 10,11 fail; 12,13 pass.",
+      "explanation": "Increasing capacity cannot invalidate this simple feasibility rule."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.06.v2.practice",
+        "question": "Which is the minimum feasible capacity?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "correct_index": 2,
+        "explanation": "Capacity 12 is enough.",
+        "hints": [
+          "Find the first true candidate.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.06.v2.check",
+        "question": "Which truth sequence is not monotone?",
+        "options": [
+          "T,T,F,F",
+          "F,T,F,T",
+          "T,T,T,T",
+          "F,F,T,T"
+        ],
+        "correct_index": 1,
+        "explanation": "Alternating truth values break monotonicity.",
+        "hints": [
+          "Look for multiple changes.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Define a monotone predicate for a minimum time limit in a simplified fixed-work scheduling problem."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.07.v2",
+    "slug": "kinetic.ct.recognize.07.v2",
+    "planning_id": "expand.ct.recognize.07",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Recognize repeated subproblems",
+    "domain": "ct",
+    "description": "Overlapping subproblems occur when different computation paths ask for the same subproblem state.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize repeated subproblems",
+      "Identify an appropriate state key for a grid-path problem with fixed obstacles."
+    ],
+    "concept_explanation": {
+      "title": "Recognize repeated subproblems",
+      "text": "Overlapping subproblems occur when different computation paths ask for the same subproblem state. Memoization can reuse a completed result if that state contains all relevant inputs. This does not make every recursive algorithm efficient."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Naive Fibonacci recursion asks for fib(3) from more than one branch when computing fib(5).",
+      "explanation": "The result for a given n is reusable because it depends only on n."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.07.v2.practice",
+        "question": "What is the repeated state?",
+        "options": [
+          "The same Fibonacci argument",
+          "Only caller location",
+          "Screen text",
+          "Function name alone"
+        ],
+        "correct_index": 0,
+        "explanation": "The argument n identifies the subproblem.",
+        "hints": [
+          "Identify which input determines the result.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.07.v2.check",
+        "question": "When is caching by n insufficient?",
+        "options": [
+          "When n is zero",
+          "When the result is deterministic in n",
+          "When the function also depends on another changing input",
+          "When n is an integer"
+        ],
+        "correct_index": 2,
+        "explanation": "A different hidden input can change the result.",
+        "hints": [
+          "The key must include relevant dependencies.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Identify an appropriate state key for a grid-path problem with fixed obstacles."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.08.v2",
+    "slug": "kinetic.ct.recognize.08.v2",
+    "planning_id": "expand.ct.recognize.08",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Recognize connectivity",
+    "domain": "ct",
+    "description": "Connectivity asks whether entities are linked directly or through a chain.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize connectivity",
+      "Model friends connected by mutual friendship and distinguish direct friendship from reachability."
+    ],
+    "concept_explanation": {
+      "title": "Recognize connectivity",
+      "text": "Connectivity asks whether entities are linked directly or through a chain. Model vertices and edges, then reason about reachability or components. Edge direction matters; a connection in one direction may not imply its reverse."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Undirected links A–B and B–C; D has no links.",
+      "explanation": "A, B and C form one component; D forms another."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.08.v2.practice",
+        "question": "Can A reach C?",
+        "options": [
+          "Only if D joins",
+          "Only if labels sorted",
+          "Yes via B",
+          "No because no direct edge"
+        ],
+        "correct_index": 2,
+        "explanation": "A–B–C connects them.",
+        "hints": [
+          "A path can contain multiple edges.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.08.v2.check",
+        "question": "How many connected components?",
+        "options": [
+          "4",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 2,
+        "explanation": "One group is A,B,C and the other D.",
+        "hints": [
+          "Group all mutually reachable nodes.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Model friends connected by mutual friendship and distinguish direct friendship from reachability."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.09.v2",
+    "slug": "kinetic.ct.recognize.09.v2",
+    "planning_id": "expand.ct.recognize.09",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Recognize ordering dependencies",
+    "domain": "ct",
+    "description": "Ordering dependencies specify that one task must occur before another.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize ordering dependencies",
+      "Model a set of course prerequisites and check whether a proposed order is valid."
+    ],
+    "concept_explanation": {
+      "title": "Recognize ordering dependencies",
+      "text": "Ordering dependencies specify that one task must occur before another. A directed acyclic graph can represent prerequisites. A cycle may make a complete valid order impossible. Multiple valid orders can exist."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "A and B both precede C; no relation between A and B.",
+      "explanation": "Either A,B,C or B,A,C satisfies the prerequisites."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.09.v2.practice",
+        "question": "Which order violates the requirements?",
+        "options": [
+          "Both first orders",
+          "A,B,C",
+          "B,A,C",
+          "C,A,B"
+        ],
+        "correct_index": 3,
+        "explanation": "C cannot precede A and B.",
+        "hints": [
+          "C needs both prerequisites first.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.09.v2.check",
+        "question": "What if C also must precede A?",
+        "options": [
+          "Always easier",
+          "A directed cycle exists",
+          "All tasks become independent",
+          "Only alphabetic order works"
+        ],
+        "correct_index": 1,
+        "explanation": "Neither can be scheduled first under both constraints.",
+        "hints": [
+          "A precedes C and C precedes A.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Model a set of course prerequisites and check whether a proposed order is valid."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.recognize.10.v2",
+    "slug": "kinetic.ct.recognize.10.v2",
+    "planning_id": "expand.ct.recognize.10",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.pattern_recognition",
+    "srs_concept_tag": "computational_thinking.pattern_recognition",
+    "title": "Recognize a pattern counterexample",
+    "domain": "ct",
+    "description": "A pattern counterexample is a valid case that defeats a proposed shortcut.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Recognize a pattern counterexample",
+      "Construct a counterexample to a greedy shortcut for a problem of your choice."
+    ],
+    "concept_explanation": {
+      "title": "Recognize a pattern counterexample",
+      "text": "A pattern counterexample is a valid case that defeats a proposed shortcut. Find the assumption the shortcut relies on and deliberately violate it while preserving the task's real input contract."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Shortcut: find a maximum-sum contiguous segment by selecting the largest individual values. Input [5,-10,6], segment length two.",
+      "explanation": "The largest two values are 5 and 6, but they are not consecutive. The valid window sums are −5 and −4."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.recognize.10.v2.practice",
+        "question": "Which is the maximum length-two contiguous sum?",
+        "options": [
+          "11",
+          "6",
+          "-4",
+          "-10"
+        ],
+        "correct_index": 2,
+        "explanation": "−10+6=−4 is greater than −5.",
+        "hints": [
+          "Enumerate actual consecutive windows.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.recognize.10.v2.check",
+        "question": "Which assumption did the shortcut ignore?",
+        "options": [
+          "Input must be positive",
+          "Length must be even",
+          "Values must be sorted",
+          "Elements must be consecutive"
+        ],
+        "correct_index": 3,
+        "explanation": "Contiguity restricts candidate choices.",
+        "hints": [
+          "The largest values are separated.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Construct a counterexample to a greedy shortcut for a problem of your choice."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.01.v2",
+    "slug": "kinetic.ct.construct.01.v2",
+    "planning_id": "plan.ct.007",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Algorithm design",
+    "domain": "ct",
+    "description": "Algorithm design converts a requirement into finite, precise steps.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Algorithm design",
+      "Design a finite algorithm for counting values in an inclusive range."
+    ],
+    "concept_explanation": {
+      "title": "Algorithm design",
+      "text": "Algorithm design converts a requirement into finite, precise steps. Start with a correct straightforward approach before optimizing. State the maintained information, decisions and stopping rule."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Find the total of positive values in [−2,4,0,3].",
+      "explanation": "Initialize total zero; visit every value; add only positives; return total seven."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.01.v2.practice",
+        "question": "What state is needed during the scan?",
+        "options": [
+          "Sorted copy always",
+          "Every negative index",
+          "Random number",
+          "Running positive sum"
+        ],
+        "correct_index": 3,
+        "explanation": "A running total is sufficient.",
+        "hints": [
+          "Keep the information needed for the output.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.01.v2.check",
+        "question": "What is the result?",
+        "options": [
+          "4",
+          "0",
+          "5",
+          "7"
+        ],
+        "correct_index": 3,
+        "explanation": "4+3=7.",
+        "hints": [
+          "Add only values greater than zero.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Design a finite algorithm for counting values in an inclusive range."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.02.v2",
+    "slug": "kinetic.ct.construct.02.v2",
+    "planning_id": "plan.ct.024",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.flowcharts",
+    "srs_concept_tag": "computational_thinking.flowcharts",
+    "title": "Flowcharts",
+    "domain": "ct",
+    "description": "A flowchart represents control flow: start/end, actions and decisions connected by directed arrows.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Flowcharts",
+      "Draw a flowchart for a loop that sums n input values and includes the final failed condition."
+    ],
+    "concept_explanation": {
+      "title": "Flowcharts",
+      "text": "A flowchart represents control flow: start/end, actions and decisions connected by directed arrows. A loop returns to a decision after updating state. Label true and false branches; avoid drawing a diagram that omits a stopping path."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Start → read n → decision n%2=0 → output even or odd → end.",
+      "explanation": "Each valid input follows exactly one decision branch and reaches end."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.02.v2.practice",
+        "question": "Which node selects between branches?",
+        "options": [
+          "Decision",
+          "End",
+          "Start",
+          "Input action"
+        ],
+        "correct_index": 0,
+        "explanation": "The decision evaluates the condition.",
+        "hints": [
+          "Find the conditional test.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.02.v2.check",
+        "question": "What label belongs on the branch for n=7?",
+        "options": [
+          "Both true and false",
+          "True for n%2=0",
+          "False for n%2=0",
+          "Loop forever"
+        ],
+        "correct_index": 2,
+        "explanation": "The remainder is one.",
+        "hints": [
+          "Seven is odd.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Draw a flowchart for a loop that sums n input values and includes the final failed condition."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.03.v2",
+    "slug": "kinetic.ct.construct.03.v2",
+    "planning_id": "expand.ct.construct.03",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Construct a brute-force baseline",
+    "domain": "ct",
+    "description": "A brute-force baseline explicitly considers every candidate required by the contract.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Construct a brute-force baseline",
+      "Design a brute-force oracle for maximum fixed-length window sum."
+    ],
+    "concept_explanation": {
+      "title": "Construct a brute-force baseline",
+      "text": "A brute-force baseline explicitly considers every candidate required by the contract. It can be valuable as a correctness oracle for small inputs, even when too expensive at scale. Define the candidate space and acceptance test."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Check whether distinct positions in [2,5,9] sum to 7.",
+      "explanation": "Test pairs (0,1),(0,2),(1,2); (0,1) succeeds."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.03.v2.practice",
+        "question": "Which pair succeeds?",
+        "options": [
+          "(1,2)",
+          "(0,0)",
+          "(0,1)",
+          "(0,2)"
+        ],
+        "correct_index": 2,
+        "explanation": "2+5=7.",
+        "hints": [
+          "Use distinct indices and add their values.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.03.v2.check",
+        "question": "Why keep a slow correct baseline?",
+        "options": [
+          "It always scales best",
+          "It can check optimized outputs on small cases",
+          "It removes all edge cases",
+          "It avoids knowing the contract"
+        ],
+        "correct_index": 1,
+        "explanation": "A baseline provides comparison evidence.",
+        "hints": [
+          "Think about independent verification.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Design a brute-force oracle for maximum fixed-length window sum."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.04.v2",
+    "slug": "kinetic.ct.construct.04.v2",
+    "planning_id": "expand.ct.construct.04",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Choose an enumeration space",
+    "domain": "ct",
+    "description": "The enumeration space is the set of candidates considered.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose an enumeration space",
+      "Define the candidate space for choosing three distinct positions without regard to order."
+    ],
+    "concept_explanation": {
+      "title": "Choose an enumeration space",
+      "text": "The enumeration space is the set of candidates considered. It must include all candidates allowed by the contract and exclude invalid ones, or check validity explicitly. Ordered pairs and unordered pairs are different spaces."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "For three indices, distinct ordered pairs number 3×2=6; distinct unordered pairs number 3.",
+      "explanation": "Order matters for the first problem but not the second."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.04.v2.practice",
+        "question": "How many distinct ordered pairs for n=4?",
+        "options": [
+          "4",
+          "6",
+          "12",
+          "16"
+        ],
+        "correct_index": 2,
+        "explanation": "4×3=12.",
+        "hints": [
+          "Each first index has three remaining choices.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.04.v2.check",
+        "question": "How many unordered distinct pairs for n=4?",
+        "options": [
+          "6",
+          "12",
+          "16",
+          "4"
+        ],
+        "correct_index": 0,
+        "explanation": "4×3/2=6.",
+        "hints": [
+          "Count each mirrored pair only once.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Define the candidate space for choosing three distinct positions without regard to order."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.05.v2",
+    "slug": "kinetic.ct.construct.05.v2",
+    "planning_id": "expand.ct.construct.05",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Exclude duplicate candidates",
+    "domain": "ct",
+    "description": "Exclude duplicate candidates by choosing a canonical representation when the task treats permutations as identical.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exclude duplicate candidates",
+      "Explain the difference between deduplicating value pairs and deduplicating index pairs."
+    ],
+    "concept_explanation": {
+      "title": "Exclude duplicate candidates",
+      "text": "Exclude duplicate candidates by choosing a canonical representation when the task treats permutations as identical. For unordered distinct pairs, increasing index order i<j visits each pair once. Do not remove different valid candidates merely because their values coincide."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Array [4,4,4] contains three distinct unordered index pairs: (0,1),(0,2),(1,2).",
+      "explanation": "Equal values do not make distinct index pairs identical."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.05.v2.practice",
+        "question": "How many unordered index pairs?",
+        "options": [
+          "2",
+          "3",
+          "6",
+          "1"
+        ],
+        "correct_index": 1,
+        "explanation": "Three different position pairs exist.",
+        "hints": [
+          "Count index combinations, not distinct values.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.05.v2.check",
+        "question": "Which condition excludes mirrored pairs and self-pairs?",
+        "options": [
+          "i!=j",
+          "i==j",
+          "i<=j",
+          "i<j"
+        ],
+        "correct_index": 3,
+        "explanation": "i<j keeps each distinct unordered pair once.",
+        "hints": [
+          "Require a strict canonical order.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Explain the difference between deduplicating value pairs and deduplicating index pairs."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.06.v2",
+    "slug": "kinetic.ct.construct.06.v2",
+    "planning_id": "expand.ct.construct.06",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Represent decisions in a table",
+    "domain": "ct",
+    "description": "A decision table lists relevant condition combinations and expected actions.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Represent decisions in a table",
+      "Create the eight-case truth table for this three-condition rule."
+    ],
+    "concept_explanation": {
+      "title": "Represent decisions in a table",
+      "text": "A decision table lists relevant condition combinations and expected actions. It is helpful when business rules interact. Translate each rule to an explicit case and check that coverage and precedence are clear."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Shipping is free for a member OR subtotal≥500, except restricted items always incur shipping.",
+      "explanation": "Restricted status takes priority; otherwise either eligibility condition suffices."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.06.v2.practice",
+        "question": "Member=true, subtotal=600, restricted=true: free?",
+        "options": [
+          "Depends on member age",
+          "Always unknown",
+          "Yes",
+          "No"
+        ],
+        "correct_index": 3,
+        "explanation": "Restricted items override eligibility.",
+        "hints": [
+          "Apply the exception first.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.06.v2.check",
+        "question": "Member=false, subtotal=500, restricted=false: free?",
+        "options": [
+          "Not enough data",
+          "Yes",
+          "No",
+          "Only above 500"
+        ],
+        "correct_index": 1,
+        "explanation": "The subtotal satisfies eligibility.",
+        "hints": [
+          "The threshold includes equality.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Create the eight-case truth table for this three-condition rule."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.07.v2",
+    "slug": "kinetic.ct.construct.07.v2",
+    "planning_id": "expand.ct.construct.07",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.abstraction",
+    "srs_concept_tag": "computational_thinking.abstraction",
+    "title": "Choose state to retain",
+    "domain": "ct",
+    "description": "State selection asks what information must persist between steps.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose state to retain",
+      "Choose state for detecting whether a value has appeared earlier in a stream."
+    ],
+    "concept_explanation": {
+      "title": "Choose state to retain",
+      "text": "State selection asks what information must persist between steps. A compact summary can replace history only when it suffices for the required answer. If future decisions depend on order or previous keys, a scalar total may not be enough."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Compute sum and count of a stream without storing every value.",
+      "explanation": "Maintain sum and count; these suffice to derive the mean when count>0."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.07.v2.practice",
+        "question": "Which pair of state variables is sufficient?",
+        "options": [
+          "First and last only",
+          "Sum and count",
+          "Last value and font",
+          "Maximum and minimum only"
+        ],
+        "correct_index": 1,
+        "explanation": "Sum divided by count gives mean.",
+        "hints": [
+          "The mean needs total and number of observations.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.07.v2.check",
+        "question": "Do sum and count suffice to recover every original value?",
+        "options": [
+          "Yes",
+          "No",
+          "Only with negative values",
+          "Always for three values"
+        ],
+        "correct_index": 1,
+        "explanation": "[1,3] and [2,2] have the same sum and count.",
+        "hints": [
+          "Different lists can share summaries.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Choose state for detecting whether a value has appeared earlier in a stream."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.08.v2",
+    "slug": "kinetic.ct.construct.08.v2",
+    "planning_id": "expand.ct.construct.08",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Construct a one-pass solution",
+    "domain": "ct",
+    "description": "A one-pass solution updates its retained state as each input element is processed once.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Construct a one-pass solution",
+      "Construct a one-pass solution that returns sum, count and maximum for a nonempty list."
+    ],
+    "concept_explanation": {
+      "title": "Construct a one-pass solution",
+      "text": "A one-pass solution updates its retained state as each input element is processed once. Identify the invariant, then determine whether the final state suffices. Some tasks require extra memory or further passes."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "Find both minimum and maximum of a nonempty stream.",
+      "explanation": "Initialize both from the first element. For each later value update the appropriate extremum."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.08.v2.practice",
+        "question": "Which initial state is safe?",
+        "options": [
+          "Both zero always",
+          "Both first element",
+          "Both length",
+          "Both negative one"
+        ],
+        "correct_index": 1,
+        "explanation": "The first value is a valid candidate for both.",
+        "hints": [
+          "Use an actual element of the nonempty input.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.08.v2.check",
+        "question": "How many passes are needed for these summaries?",
+        "options": [
+          "Two necessarily",
+          "n",
+          "n²",
+          "One"
+        ],
+        "correct_index": 3,
+        "explanation": "Each value is inspected once.",
+        "hints": [
+          "Both summaries can update in the same traversal.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Construct a one-pass solution that returns sum, count and maximum for a nonempty list."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.09.v2",
+    "slug": "kinetic.ct.construct.09.v2",
+    "planning_id": "expand.ct.construct.09",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Choose when to stop",
+    "domain": "ct",
+    "description": "Early stopping is valid when additional candidates cannot change the required result.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Choose when to stop",
+      "Compare stopping rules for first occurrence, existence and frequency."
+    ],
+    "concept_explanation": {
+      "title": "Choose when to stop",
+      "text": "Early stopping is valid when additional candidates cannot change the required result. The stopping condition follows from the contract and invariant, not from impatience. Counting all matches usually needs more work than finding any match."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "For existence of target 4 in [4,1,4], the first match proves true.",
+      "explanation": "Later matches cannot make true become false, so the scan may stop."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.09.v2.practice",
+        "question": "When may an existence scan stop with true?",
+        "options": [
+          "First match",
+          "Always after two items",
+          "Only after sorting",
+          "First mismatch"
+        ],
+        "correct_index": 0,
+        "explanation": "A match is sufficient.",
+        "hints": [
+          "One witness proves existence.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.09.v2.check",
+        "question": "When counting all occurrences, can it stop at the first match?",
+        "options": [
+          "Only if length is odd",
+          "Only for zero",
+          "Always",
+          "No, unless other guarantees justify it"
+        ],
+        "correct_index": 3,
+        "explanation": "The contract requires all occurrences.",
+        "hints": [
+          "Later matches can change the count.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Compare stopping rules for first occurrence, existence and frequency."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.ct.construct.10.v2",
+    "slug": "kinetic.ct.construct.10.v2",
+    "planning_id": "expand.ct.construct.10",
+    "version": "1.0.0",
+    "skill_id": "computational_thinking.algorithmic_thinking",
+    "srs_concept_tag": "computational_thinking.algorithmic_thinking",
+    "title": "Translate a plan into testable steps",
+    "domain": "ct",
+    "description": "Turn each step in a plan into behavior that can be checked against an independent expectation.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Translate a plan into testable steps",
+      "Translate a vague order-validation plan into three testable actions."
+    ],
+    "concept_explanation": {
+      "title": "Translate a plan into testable steps",
+      "text": "Turn each step in a plan into behavior that can be checked against an independent expectation. Define input state, action and resulting state. This is more useful than vague instructions such as process the data correctly."
+    },
+    "worked_example": {
+      "title": "Reason through a concrete case",
+      "problem": "For removing invalid marks: read one mark, test 0≤mark≤100, retain valid marks in original order.",
+      "explanation": "Each action has a testable result, including boundary marks."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.ct.construct.10.v2.practice",
+        "question": "Which is a testable action?",
+        "options": [
+          "Improve the app",
+          "Do magic",
+          "Make everything good",
+          "Retain mark if 0≤mark≤100"
+        ],
+        "correct_index": 3,
+        "explanation": "The condition defines acceptance.",
+        "hints": [
+          "Choose a precise predicate and behavior.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.ct.construct.10.v2.check",
+        "question": "For [−1,0,100,101], what is retained?",
+        "options": [
+          "All",
+          "[-1,101]",
+          "[0,100]",
+          "[0]"
+        ],
+        "correct_index": 2,
+        "explanation": "Only zero and one hundred are valid.",
+        "hints": [
+          "Both endpoints are included.",
+          "Use the stated requirement and compare each candidate against a concrete example."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply the reasoning to a new situation",
+      "problem": "Translate a vague order-validation plan into three testable actions."
+    },
+    "source_provenance": {
+      "source": "original authored computational thinking curriculum"
+    },
+    "review_state": "unverified"
+  }
+]
