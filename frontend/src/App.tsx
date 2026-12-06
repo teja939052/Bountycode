@@ -30,6 +30,7 @@ import { ThemeProvider } from "./components/ThemeProvider";
 import { JuiceProvider, useJuice } from "./juice/JuiceProvider";
 import CookieBanner from "./components/CookieBanner";
 import Landing from "./pages/Landing";
+import LaunchDashboard, { PreviewOnboarding } from "./pages/LaunchDashboard";
 
 const AuthLayout = lazy(() => import("./components/AuthLayout"));
 const Onboarding = lazy(() => import("./components/Onboarding"));
@@ -199,7 +200,7 @@ function AnimatedRoutes() {
         path="/onboarding"
         element={
           <ProtectedRoute>
-            <OnboardingFlow />
+            <PreviewOnboarding />
           </ProtectedRoute>
         }
       />
@@ -213,7 +214,7 @@ function AnimatedRoutes() {
           </ProtectedRoute>
         }
       >
-        <Route path="/dashboard" element={<StudentDashboard />} />
+        <Route path="/dashboard" element={<LaunchDashboard />} />
         <Route
           path="/student-dashboard"
           element={<Navigate to="/dashboard" replace />}
