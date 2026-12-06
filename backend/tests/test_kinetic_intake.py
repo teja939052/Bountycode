@@ -306,3 +306,21 @@ def test_draft_option_positions_are_not_constant():
     positions = Counter(q["correct_index"] for row in lessons.values()
                         for q in row["interactive_practice"] + row["assessment"])
     assert set(positions) == {0, 1, 2, 3}
+
+
+def test_placement_expansion_batch12_contract():
+    plan = json.loads((INTAKE / "kinetic_curriculum_v2_plan.json").read_text(encoding="utf-8"))
+    batch = next(b for b in plan["placement_expansion_batches"] if b["batch_id"] == "placement-batch-12")
+    lessons = load_kinetic_intake()
+    ids = batch["lesson_ids"]
+    assert len(ids) == len(set(ids)) == batch["new_units"] == 150
+    assert Counter(lessons[s]["domain"] for s in ids) == {"quant":60,"reasoning":45,"verbal":45}
+    for slug in ids:
+        row = lessons[slug]
+        prompts = [row["worked_example"]["problem"]] + [q["question"] for q in row["interactive_practice"] + row["assessment"]]
+        assert len(prompts) == len(set(prompts)) == 3
+        assert not lesson_available(row, slug, preview=False)
+        for q in row["interactive_practice"] + row["assessment"]:
+            assert len(q["options"]) == len(set(q["options"])) == 4
+            assert len(q["hints"]) >= 2
+            assert q["explanation"].strip()
