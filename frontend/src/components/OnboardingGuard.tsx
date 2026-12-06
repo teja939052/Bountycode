@@ -1,34 +1,20 @@
-import { useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
+import {useEffect,useState} from "react";
+import {Navigate} from "react-router-dom";
 import Spinner from "./ui/Spinner";
-import { requestWithRetry } from "../services/api/request.ts";
-
-export default function OnboardingGuard({ children }) {
-  const [status, setStatus] = useState({ loading: true, completed: false });
-
-  useEffect(() => {
-    const check = async () => {
-      try {
-        const data = await requestWithRetry("/api/v1/auth/onboarding-status");
-        setStatus({ loading: false, completed: data.completed });
-      } catch {
-        setStatus({ loading: false, completed: true });
-      }
-    };
-    check();
-  }, []);
-
-  if (status.loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Spinner size="lg" />
-      </div>
-    );
-  }
-
-  if (!status.completed) {
-    return <Navigate to="/onboarding" replace />;
-  }
-
-  return children;
+import {requestWithRetry} from "../services/api/request.ts";
+export default function OnboardingGuard({children}){
+ const [status,setStatus]=useState<"loading"|"completed"|"required"|"error">("loading");
+ const [retry,setRetry]=useState(0);
+ useEffect(()=>{
+  const controller=new AbortController();
+  setStatus("loading");
+  requestWithRetry<{completed:boolean}>("/api/v1/auth/onboarding-status",{signal:controller.signal})
+   .then(data=>{if(!controller.signal.aborted)setStatus(data.completed===true?"completed":data.completed===false?"required":"error")})
+   .catch(()=>{if(!controller.signal.aborted)setStatus("error")});
+  return()=>controller.abort();
+ },[retry]);
+ if(status==="loading")return <div className="min-h-screen flex items-center justify-center"><Spinner size="lg"/></div>;
+ if(status==="required")return <Navigate to="/onboarding" replace/>;
+ if(status==="error")return <div role="alert" className="mx-auto max-w-lg p-8 text-center"><h1 className="text-xl font-bold">Could not load your learning profile</h1><p className="mt-2 text-slate-600">Check your connection and try again. Your saved preferences are not changed.</p><button onClick={()=>setRetry(n=>n+1)} className="mt-5 rounded-xl bg-blue-700 px-5 py-3 text-white">Try again</button></div>;
+ return children;
 }
