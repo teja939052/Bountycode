@@ -3,7 +3,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from app.middleware.auth import get_current_user, require_admin
 from app.services.health_checker import get_health_checker, init_health_checker
-from app.database import get_session
+from app.database import ping_db
+import asyncio
 
 router = APIRouter(prefix="/api/v1/health", tags=["health"])
 
@@ -18,7 +19,7 @@ async def ping():
 
 
 @router.get("/status")
-async def full_health_check():
+async def full_health_check(admin=Depends(require_admin)):
     """
     Get comprehensive system health status.
     
@@ -44,21 +45,13 @@ async def full_health_check():
 
 @router.get("/ready")
 async def readiness():
-    """
-    Kubernetes-style readiness probe.
-    Returns 200 if service is ready to accept traffic.
-    """
+    """Readiness depends on the required PostgreSQL connection, not optional AI."""
     try:
-        checker = get_health_checker()
-        is_ready = await checker.is_healthy()
-        
-        if is_ready:
-            return {"ready": True, "message": "Service is ready"}
-        else:
-            return {"ready": False, "message": "Service is degraded"}
-            
-    except Exception as e:
-        return {"ready": False, "message": f"Readiness check failed: {e}"}
+        if await asyncio.wait_for(ping_db(), timeout=5):
+            return {"ready": True}
+    except Exception:
+        pass
+    raise HTTPException(status_code=503, detail="Required database unavailable")
 
 
 @router.get("/live")
@@ -87,7 +80,7 @@ async def get_metrics(admin=Depends(require_admin)):
 
 
 @router.get("/dependencies")
-async def check_dependencies():
+async def check_dependencies(admin=Depends(require_admin)):
     """Check all external service dependencies."""
     try:
         checker = get_health_checker()
@@ -95,7 +88,7 @@ async def check_dependencies():
         
         return {
             "dependencies": {
-                "mongodb": health["checks"].get("database"),
+                "postgresql": health["checks"].get("database"),
                 "openrouter_ai": health["checks"].get("ai_service"),
                 "redis_cache": health["checks"].get("cache"),
                 "job_queue": health["checks"].get("request_queue"),

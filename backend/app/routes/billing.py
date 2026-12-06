@@ -58,37 +58,13 @@ async def _get_billing_repo(session: AsyncSession) -> BillingRecordRepository:
 # ── Customer Portal ────────────────────────────────────────────────────────
 
 @router.get("/customer-portal")
-async def customer_portal(user=Depends(get_current_user)):
-    """Render the customer portal page with usage stats and upgrade options."""
-    async with get_session() as session:
-        user_repo = await _get_user_repo(session)
-        user = await user_repo.get_by_id(user["id"])
-
-        # Get usage stats from the updated usage service
-        from app.services.usage import check_and_reset_monthly_usage, get_usage_stats
-        usage = await get_usage_stats(user["id"])
-
-        # Get available plans
-        plan_options = []
-        for plan_type in ["pro", "lifetime"]:
-            monthly_price = PRICING["monthly"][plan_type]
-            yearly_price = PRICING["yearly"][plan_type]
-            plan_options.append({
-                "plan": plan_type,
-                "monthly_price": monthly_price,
-                "yearly_price": yearly_price,
-                "is_current": user.plan == plan_type,
-            })
-
-        return {
-            "success": True,
-            "data": {
-                "user": {"id": str(user.id), "name": user.name, "email": user.email, "plan": user.plan},
-                "usage": usage,
-                "plan_options": plan_options,
-                "frontend_url": FRONTEND_URL,
-            },
-        }
+async def customer_portal(user=Depends(get_current_user), session: AsyncSession=Depends(get_session)):
+    account = await UserRepository(session).get_by_id(uuid.UUID(str(user["id"])))
+    if account is None:
+        raise HTTPException(404, "User not found")
+    from app.services.usage import get_usage_stats
+    return {"success": True, "data": {"user": {"id": str(account.id), "name": account.name, "email": account.email, "plan": account.plan},
+            "usage": await get_usage_stats(str(account.id)), "plan_options": [], "checkout_enabled": False}}
 
 
 # ── Coupon routes ──────────────────────────────────────────────────────────
@@ -100,15 +76,13 @@ class CouponValidate(BaseModel):
 @router.post("/coupon/validate")
 async def validate_coupon_endpoint(payload: CouponValidate, user=Depends(get_current_user)):
     """Validate a coupon code for a user."""
-    valid, message, discount = validate_coupon(payload.code, user["id"])
-    return {"success": valid, "message": message, "discount": discount}
+    checkout_unavailable()
 
 
 @router.post("/coupon/apply")
 async def apply_coupon_endpoint(payload: CouponValidate, user=Depends(get_current_user)):
     """Apply a coupon to the user's account."""
-    success, message = apply_coupon_service(payload.code, user["id"])
-    return {"success": success, "message": message}
+    checkout_unavailable()
 
 
 # ── Payment routes ─────────────────────────────────────────────────────────
@@ -118,114 +92,62 @@ class CreatePaymentIntent(BaseModel):
     payment_method_id: str = Field(min_length=1)
 
 
+def checkout_unavailable():
+    raise HTTPException(503, "Paid checkout is not enabled until payment and entitlement verification is complete")
+
+
+@router.get("/checkout-status")
+async def checkout_status():
+    return {"enabled": False, "reason": "Paid checkout is not yet available. No payment is required to browse free preparation."}
+
+
 @router.post("/create-payment-intent")
 async def create_payment_intent(payload: CreatePaymentIntent, user=Depends(get_current_user)):
-    """Create a PayPal/PaymentIntent for plan upgrade."""
-    if payload.plan not in ("pro", "lifetime"):
-        raise HTTPException(status_code=400, detail="Invalid plan")
+    checkout_unavailable()
 
-    # Use the revenue service to record the intent
-    async with get_session() as session:
-        await record_payment(
-            user_id=user["id"],
-            amount=PRICING["monthly"][payload.plan]
-            if payload.plan == "pro"
-            else PRICING["yearly"][payload.plan],
-            currency="USD",
-            payment_type="subscription",
-            provider="paypal",
-            metadata={"plan": payload.plan, "user_id": str(user["id"])},
-        )
 
-    # Return PayPal approval link
-    async with get_session() as session:
-        user_repo = UserRepository(session)
-        user = await user_repo.get_by_id(user["id"])
-
-    # Build PayPal API call
-    async with httpx.AsyncClient() as client:
-        auth = (settings.PAYPAL_CLIENT_ID, settings.PAYPAL_CLIENT_SECRET)
-        headers = {"Accept": "application/json", "Accept-Language": "en_US"}
-        intent = "CAPTURE" if settings.PAYPAL_MODE == "live" else "AUTHORIZE"
-
-        paypal_url = f"{PAYPAL_BASE}/v1/payments/authorization/{payload.plan}"
-        # ... (PayPal integration continues)
-
-    return {"success": True, "approval_url": f"{FRONTEND_URL}/billing/paypal/redirect"}
+# Preserve legacy client URLs, but never redirect or record a payment that did not happen.
+@router.post("/checkout")
+@router.post("/checkout/lifetime")
+@router.post("/checkout/yearly")
+@router.post("/checkout/team")
+@router.post("/checkout/enterprise")
+@router.post("/checkout/stripe")
+@router.post("/capture")
+async def legacy_checkout(user=Depends(get_current_user)):
+    checkout_unavailable()
 
 
 # ── Revenue tracking ──────────────────────────────────────────────────────
 
 @router.post("/revenue-event")
-async def record_revenue_event_endpoint(
-    payload: dict, user=Depends(get_current_user)
-):
-    """Record a revenue event (for analytics)."""
-    await record_revenue_event(
-        user_id=user["id"],
-        event_type=payload.get("event_type", "payment"),
-        amount=payload.get("amount"),
-        currency=payload.get("currency", "USD"),
-        metadata=payload.get("metadata", {}),
-    )
-    return {"success": True}
+async def record_revenue_event_endpoint(payload: dict, user=Depends(get_current_user)):
+    raise HTTPException(403, "Revenue is recorded only by a verified payment processor")
 
 
 # ── Usage stats ──────────────────────────────────────────────────────────
 
 @router.get("/usage/stats")
 async def usage_stats_endpoint(user=Depends(get_current_user)):
-    """Get user usage statistics for tier gating."""
-    async with get_session() as session:
-        from app.services.usage import get_usage_stats
-        stats = await get_usage_stats(user["id"])
-    return {"success": True, "data": stats}
+    from app.services.usage import get_usage_stats
+    return {"success": True, "data": await get_usage_stats(user["id"])}
 
 
 # ── Plan management ──────────────────────────────────────────────────────
 
 @router.post("/plan/upgrade")
 async def upgrade_plan(payload: dict, user=Depends(get_current_user)):
-    """Handle plan upgrade (pro/lifetime)."""
-    new_plan = payload.get("plan")
-    if new_plan not in ("pro", "lifetime"):
-        raise HTTPException(status_code=400, detail="Invalid plan")
-
-    async with get_session() as session:
-        user_repo = UserRepository(session)
-        user = await user_repo.get_by_id(user["id"])
-
-        # Update plan
-        await user_repo.update(user["id"], {"plan": new_plan})
-
-        # Record revenue event
-        await record_payment(
-            user_id=user["id"],
-            amount=PRICING["yearly"][new_plan]
-            if new_plan == "lifetime"
-            else PRICING["monthly"][new_plan],
-            currency="USD",
-            payment_type="subscription",
-            provider="internal",
-            metadata={"plan": new_plan, "upgraded_from": user.plan},
-        )
-
-    return {"success": True, "new_plan": new_plan}
+    raise HTTPException(403, "Paid access requires a verified payment; direct upgrades are disabled")
 
 
 # ── Trial routes ─────────────────────────────────────────────────────────
 
 @router.post("/trial/start")
 async def start_trial_endpoint(user=Depends(get_current_user)):
-    """Start a 7-day free trial."""
-    from app.services.trial import start_trial
-    result = await start_trial(user["id"])
-    return {"success": True, "data": result}
+    checkout_unavailable()
 
 
 @router.post("/trial/check")
 async def check_trial(user=Depends(get_current_user)):
     """Check trial status."""
-    from app.services.trial import get_trial_status
-    result = await get_trial_status(user["id"])
-    return {"success": True, "data": result}
+    return {"success": True, "data": {"available": False, "active": False, "plan": user.get("plan","free")}}

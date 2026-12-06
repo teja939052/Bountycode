@@ -1,24 +1,16 @@
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
 from app.middleware.auth import get_current_user
-from app.services.trial import start_trial, check_trial_status, cancel_trial
 
-router = APIRouter(prefix="/api/v1/trial", tags=["trial"])
-
+router=APIRouter(prefix="/api/v1/trial",tags=["trial"])
 
 @router.post("/start")
 async def start_user_trial(user=Depends(get_current_user)):
-    existing = await check_trial_status(user["id"])
-    if existing.get("active"):
-        return existing
-    return await start_trial(user["id"])
-
+    raise HTTPException(503,"New paid-tier trials are not enabled")
 
 @router.get("/status")
 async def get_trial_status(user=Depends(get_current_user)):
-    return await check_trial_status(user["id"])
-
+    return {"active":False,"trial_active":False,"available":False,"plan":user.get("plan","free")}
 
 @router.post("/cancel")
 async def cancel_user_trial(user=Depends(get_current_user)):
-    return await cancel_trial(user["id"])
+    raise HTTPException(409,"Trial changes are not enabled; existing account access is unchanged")

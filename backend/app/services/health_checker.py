@@ -24,12 +24,12 @@ class HealthChecker:
         """Check PostgreSQL connectivity and performance."""
         start = time.time()
         try:
-            from app.database import get_session
-            healthy = await ping_db()
+            from app.database import ping_db
+            healthy = await asyncio.wait_for(ping_db(), timeout=5)
             duration = (time.time() - start) * 1000
 
             return {
-                "status": "healthy" if duration < 100 else "degraded",
+                "status": ("healthy" if duration < 100 else "degraded") if healthy else "unhealthy",
                 "latency_ms": round(duration, 2),
                 "message": "PostgreSQL responding normally" if healthy else "PostgreSQL not responding",
             }
@@ -118,10 +118,10 @@ class HealthChecker:
             memory_percent = process.memory_percent()
 
             status = "healthy"
-            if memory_percent > 80:
-                status = "warning"
-            elif memory_percent > 90:
+            if memory_percent > 90:
                 status = "critical"
+            elif memory_percent > 80:
+                status = "warning"
 
             return {
                 "status": status,
@@ -173,7 +173,7 @@ class HealthChecker:
             return_exceptions=True,
         )
 
-        db_check, ai_check, cache_check, memory_check, queue_check = checks
+        db_check, ai_check, cache_check, memory_check, queue_check = [c if isinstance(c, dict) else {"status": "unhealthy", "message": "Check failed"} for c in checks]
 
         # Determine overall status
         all_statuses = [
