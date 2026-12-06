@@ -316,3 +316,41 @@ async def cancel_mission(mission_id: UUID, user=Depends(get_current_user)):
         result = await daily_missions.cancel(session, UUID(str(user["id"])), mission_id)
         await session.commit()
         return result
+
+
+@router.get("/reviews")
+async def list_due_reviews(user=Depends(get_current_user)):
+    """Due canonical skill cards with actual released independent check availability."""
+    from sqlalchemy import cast, String
+    from datetime import timezone
+    from app.models.learning import ReviewCard, Skill
+    from app.services.released_assessment import catalog
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        rows = (await session.execute(select(ReviewCard, Skill.name).join(
+            Skill, ReviewCard.problem_id == cast(Skill.id, String)
+        ).where(ReviewCard.user_id == uid, ReviewCard.next_review <= datetime.now(timezone.utc),
+                Skill.is_active.is_(True)).order_by(ReviewCard.next_review, ReviewCard.id).limit(50))).all()
+        available = {r["skill_id"]: r["available"] for r in await catalog(session, uid)}
+        return {"reviews": [{"card_id": str(card.id), "skill_id": name,
+                            "due_at": card.next_review.isoformat(), "available": available.get(name, 0)}
+                            for card, name in rows]}
+
+
+@router.post("/reviews/{card_id}/start")
+async def start_due_review(card_id: UUID, user=Depends(get_current_user)):
+    """Open the existing assessment runtime; never advance the SRS from a click."""
+    from sqlalchemy import cast, String
+    from app.models.learning import ReviewCard, Skill
+    from app.services.released_assessment import start
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        name = (await session.execute(select(Skill.name).join(
+            ReviewCard, ReviewCard.problem_id == cast(Skill.id, String)
+        ).where(ReviewCard.id == card_id, ReviewCard.user_id == uid,
+                Skill.is_active.is_(True)))).scalar_one_or_none()
+        if name is None:
+            raise HTTPException(404, "Review card not found")
+        result = await start(session, uid, name, review_card_id=card_id)
+        await session.commit()
+        return result
