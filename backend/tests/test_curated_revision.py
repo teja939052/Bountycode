@@ -39,3 +39,17 @@ def test_real_dsa_four_language_references():
 
 def test_known_git_blob_sha():
     assert blob_sha(b"hello\n")=="ce013625030ba8dba906f756967f9e9ca394464a"
+
+
+def test_hybrid_patterns_are_complete_and_exact():
+    from app.services.company_lens import directory
+    rows,_=inventory()
+    patterns=hybrid()["patterns"]
+    assert len(directory())==20
+    assert sum(p["questions"] for p in patterns)==len(rows)
+    assert len({(p["domain"],p["pattern"]) for p in patterns})==len(patterns)
+    for p in patterns[:15]:
+        result=browse(domain=p["domain"],pattern=p["pattern"],limit=100)
+        assert result["total"]==p["questions"]
+        assert all(q["pattern"]==p["pattern"] for q in result["items"])
+        assert question(p["worked_example_id"])["pattern"]==p["pattern"]
