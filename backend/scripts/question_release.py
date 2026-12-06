@@ -53,6 +53,9 @@ async def run(args):
                 raise ValueError("Existing release binding; replacement requires version migration")
             if not args.version or not args.skill or not is_canonical(args.skill) or not 1 <= (args.minutes or 0) <= 120:
                 raise ValueError("Explicit version, canonical skill and minutes required")
+            binding = raw.get("candidate_binding")
+            if binding is not None and binding != {"version":args.version,"skill_id":args.skill,"estimated_minutes":args.minutes}:
+                raise ValueError("Registration does not match reviewed candidate binding")
             skill = (await session.execute(select(Skill).where(
                 Skill.name == args.skill, Skill.is_active.is_(True)))).scalar_one_or_none()
             if skill is None:
