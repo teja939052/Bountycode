@@ -70,6 +70,7 @@ type Step = {
 
 type LessonContent = {
   language?: string;
+  teaching_mode?: "concise_explanation" | "worked_example" | "interactive_lab" | null;
   id: string;
   slug: string;
   title: string;
@@ -520,9 +521,9 @@ export default function LessonPlayer() {
                   : "You passed the final assessment. Keep the skill fresh with spaced practice."
               : "Keep practicing. Review the explanation and try again."}
           </p>
-          {completionData && (
+          {completionData && completionData.verified_completion === true && Number(completionData.xp_earned) > 0 && (
             <p className="text-sm text-brand-sky mb-4">
-              XP earned: {completionData.xp_earned ?? 0}
+              XP earned: {completionData.xp_earned}
             </p>
           )}
           <div className="flex justify-center gap-3">
@@ -678,12 +679,12 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
-  const showFoundationLab = import.meta.env.VITE_FOUNDATION_LABS_PREVIEW === "true" && currentStep === 0 && step.step_type === "explain";
+  const showFoundationLab = import.meta.env.VITE_FOUNDATION_LABS_PREVIEW === "true" && currentStep === 0 && step.step_type === "explain" && (lesson.teaching_mode == null || lesson.teaching_mode === "interactive_lab");
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
   const progress = ((currentStep + 1) / (lesson.steps.length + 1)) * 100;
-  const preferredLanguage = String(learnerProfile?.preferred_language || "cpp").toLowerCase();
+  const preferredLanguage = String(lesson.language || learnerProfile?.preferred_language || "cpp").toLowerCase();
   const preferredLanguageLabel = ({
     c: "C",
     cpp: "C++",
