@@ -2694,7 +2694,8 @@
     "performance": "No external LLM required for core teaching. Lightweight SVG and lazy-loaded interactive modules; measure real low-bandwidth Android performance before claiming acceptance.",
     "integration": "Every curriculum batch must be registered in the shared lesson service, exercise authenticated lesson and grading APIs in isolated PostgreSQL CI, verify preview-only content cannot produce evidence or XP, reconcile canonical skill mappings and verify laboratory bindings. Released independent assessments use the existing hash-bound question release resolver and canonical evidence writer. Report actual database/API coverage, unresolved connections and test results; do not promote drafts or write production data merely to meet a target.",
     "batch_production": "Standard target: 100 distinct newly authored learning units per batch, starting with the next content-production batch. Count new identities only, not reused material, revisions, simulations, questions, translations or commits. Respect the locked subject allocations; continue into the next prerequisite-appropriate track when fewer than 100 units remain in a track. The final curriculum batch may be smaller. If execution or verification is blocked, report the actual count and keep the batch incomplete rather than padding, duplicating or calling drafts released.",
-    "student_experience_acceptance": "Each unit must teach a measurable outcome with prerequisite connections, purpose and intuition, an accurate explanation, a concrete worked example, meaningful learner application, progressive question-specific hints and specific feedback, and a distinct transfer or independent assessment plan. Use concise explanations, traces, code, diagrams, or deterministic simulations according to the concept; no forced gamification, animation, tutor calls or navigation clicks. For coding units include correct runnable examples in the relevant track language and verify them before release; use other languages only when pedagogically relevant. Accessibility, low-bandwidth mobile performance, independent evidence integrity, diagnosis, repair, unseen retest and release controls are not waived to reach the batch target."
+    "student_experience_acceptance": "Each unit must teach a measurable outcome with prerequisite connections, purpose and intuition, an accurate explanation, a concrete worked example, meaningful learner application, progressive question-specific hints and specific feedback, and a distinct transfer or independent assessment plan. Use concise explanations, traces, code, diagrams, or deterministic simulations according to the concept; no forced gamification, animation, tutor calls or navigation clicks. For coding units include correct runnable examples in the relevant track language and verify them before release; use other languages only when pedagogically relevant. Accessibility, low-bandwidth mobile performance, independent evidence integrity, diagnosis, repair, unseen retest and release controls are not waived to reach the batch target.",
+    "multilingual_dsa": "Teach one shared algorithmic objective, pseudocode and intuition, with explicitly authored implementations and library contracts for all four supported languages. Language lenses do not count as new lessons. Maintain canonical skill and formative question identity. Compiler parity and language-specific boundary tests required; production independent assessments remain separately released."
   },
   "lock": {
     "approved_on": "2026-12-06",
@@ -2732,7 +2733,8 @@
     "java_units_authored": 120,
     "java_v2_units_authored": 116,
     "dsa_prerequisite_units_planned": 90,
-    "dsa_prerequisite_units_authored": 66
+    "dsa_prerequisite_units_authored": 66,
+    "dsa_prerequisite_four_language_lessons": 10
   },
   "computational_thinking": {
     "status": "DRAFT_AUTHORED",
@@ -8487,7 +8489,7 @@
           },
           {
             "planning_id": "expand.dsa.prereq.31",
-            "title": "Choose the efficient Python queue endpoint",
+            "title": "Choose efficient queue endpoints in each language",
             "status": "DRAFT_AUTHORED",
             "draft_lesson_id": "kinetic.dsa.prereq.31.v2",
             "teaching_mode": "worked_example"
@@ -8875,5 +8877,13 @@
         ]
       }
     ]
+  },
+  "dsa_coverage_overlay": {
+    "file": "kinetic_dsa_50_family_coverage.json",
+    "families": 50,
+    "status": "PENDING_EDITORIAL_RECONCILIATION",
+    "four_language_enriched_dsa_lessons": 10,
+    "language_cases": 80,
+    "not_new_units": true
   }
 }
