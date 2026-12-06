@@ -8,7 +8,11 @@ from pathlib import Path
 from app.services.skill_taxonomy import is_canonical
 
 INTAKE = Path(__file__).resolve().parents[2] / "data" / "intake" / "experience_v1" / "consolidated"
-DRAFT_FILES = (INTAKE / "kinetic_cross_subject_v1.json", INTAKE / "kinetic_beginner_v2.json")
+DRAFT_FILES = (
+    INTAKE / "kinetic_cross_subject_v1.json",
+    INTAKE / "kinetic_beginner_v2.json",
+    INTAKE / "kinetic_ct_v2.json",
+)
 
 def load_kinetic_intake():
     rows = []
