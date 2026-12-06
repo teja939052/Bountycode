@@ -1,11 +1,14 @@
 """Learning domain models — skills, skill states, attempts, evidence, mastery, SRS, repair."""
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import (
     Boolean,
+    Date,
+    CheckConstraint,
+    Index,
     BigInteger,
     DateTime,
     ForeignKey,
@@ -549,3 +552,31 @@ class LearningSession(Base):
     )
 
     user: Mapped["User"] = relationship()
+
+
+class DailyLearningMission(Base):
+    """Budget reservation and formative navigation, never a mastery record."""
+    __tablename__ = "daily_learning_missions"
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, server_default=text("gen_random_uuid()"))
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    study_date: Mapped[date] = mapped_column(Date, nullable=False)
+    action_id: Mapped[str] = mapped_column(String(300), nullable=False)
+    content_id: Mapped[str] = mapped_column(String(255), nullable=False)
+    content_version: Mapped[str] = mapped_column(String(100), nullable=False)
+    skill_id: Mapped[str] = mapped_column(String(255), nullable=False)
+    domain: Mapped[str] = mapped_column(String(100), nullable=False)
+    title: Mapped[str] = mapped_column(Text, nullable=False)
+    estimated_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(String(20), nullable=False, default="in_progress", server_default="in_progress")
+    revision: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    step_index: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    phase: Mapped[str] = mapped_column(String(20), nullable=False, default="learn", server_default="learn")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    completed_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    __table_args__ = (
+        UniqueConstraint("user_id", "study_date", "action_id", name="uq_daily_learning_mission_action"),
+        CheckConstraint("status IN ('in_progress','completed','cancelled')", name="ck_daily_learning_mission_status"),
+        CheckConstraint("estimated_minutes BETWEEN 1 AND 720 AND step_index >= 0 AND revision >= 0", name="ck_daily_learning_mission_bounds"),
+        CheckConstraint("phase IN ('learn','assessment')", name="ck_daily_learning_mission_phase"),
+        Index("uq_daily_learning_mission_active", "user_id", "study_date", unique=True, postgresql_where=text("status = 'in_progress'")),
+    )
