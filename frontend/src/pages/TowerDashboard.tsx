@@ -134,7 +134,7 @@ export default function TowerDashboard() {
   const zoneColors = TOWER_COLORS[currentZone.stage];
 
   const xpProgress = tower.xp_to_next > 0
-    ? Math.round((tower.xp / (tower.xp + tower.xp_to_next)) * 100)
+    ? Math.round((tower.diamonds / (tower.diamonds + tower.xp_to_next)) * 100)
     : 0;
 
   return (
@@ -174,7 +174,7 @@ export default function TowerDashboard() {
                   />
                 </div>
                 <span className="text-[10px] font-mono text-text-muted shrink-0">
-                  {tower.xp?.toLocaleString()} XP
+                  {tower.diamonds?.toLocaleString()} Diamonds
                 </span>
               </div>
             </div>

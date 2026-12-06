@@ -91,6 +91,25 @@ async def assessment_answer(session_id: UUID, req: PracticeAnswer, user=Depends(
     return result
 
 # Static paths must precede the parameterized detail path.
+def summarize_topics(items):
+    """Aggregate only the question store's released public catalog."""
+    result = {}
+    for item in items:
+        topic = item.get("topic")
+        if not isinstance(topic, str) or not topic.strip():
+            continue
+        entry = result.setdefault(topic, {"topic": topic, "total": 0, "easy": 0, "medium": 0, "hard": 0})
+        entry["total"] += 1
+        difficulty = str(item.get("difficulty", "")).lower()
+        if difficulty in {"easy", "medium", "hard"}:
+            entry[difficulty] += 1
+    return [result[key] for key in sorted(result, key=str.casefold)]
+
+
+@router.get("/topics")
+async def get_question_topics(user=Depends(get_current_user)):
+    return {"topics": summarize_topics(await question_store.load_all_trusted())}
+
 @router.get("/filters")
 async def get_question_filters(user=Depends(get_current_user)):
     items = await question_store.load_all_trusted()

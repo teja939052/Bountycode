@@ -5,7 +5,7 @@ from app.content.curriculum.kinetic_intake import INTAKE
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.content.lesson_public import public_lesson_content
 from app.content.lesson_access import lesson_available
-from test_kinetic_language_examples import run_language_example
+from tests.test_kinetic_language_examples import run_language_example
 
 ROWS = json.loads((INTAKE / "kinetic_batch09_cross_subject_drafts.json").read_text(encoding="utf-8"))
 DSA = [r for r in ROWS if r["domain"] == "dsa"]
