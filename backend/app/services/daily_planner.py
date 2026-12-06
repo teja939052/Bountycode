@@ -15,7 +15,9 @@ dict format are unchanged.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime
+from zoneinfo import ZoneInfo
+from collections import Counter
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 import logging
@@ -23,7 +25,6 @@ import logging
 from app.database import get_session_factory, AsyncSession
 from app.repositories.identity import UserRepository, UserProfileRepository
 from app.services.skill_assessment import get_user_skills
-from app.services.adaptive_learning import get_due_reviews, get_open_repairs
 from app.services.candidate_catalog import (
     CatalogRecord,
     plan_from_snapshot,
@@ -137,6 +138,7 @@ class DailyPlan:
     accounted_minutes: int = 0
     targets: List[dict] = field(default_factory=list)
     excluded: Dict[str, str] = field(default_factory=dict)
+    eligible_catalog_count: int = 0
 
 
 class _Signal:
@@ -160,45 +162,26 @@ class DailyPlanner:
         user_id: str,
         study_budget_minutes: Optional[int] = None,
         target_date: Optional[date] = None,
+        *, snapshot: Optional[dict] = None,
     ) -> DailyPlan:
         """Generate a personalized daily study plan.
 
         Uses plan_from_snapshot from candidate_catalog which wires
         CatalogRecord → build_candidates → schedule_day with score_action.
         """
-        target_date = target_date or date.today()
+        target_date = target_date or datetime.now(ZoneInfo('Asia/Kolkata')).date()
 
-        # ── Server-owned user context ──────────────────────────────────
-        async with get_session_factory()() as session:
-            user_repo = UserRepository(session)
-            profile_repo = UserProfileRepository(session)
-            user = await user_repo.get_by_id(UUID(user_id))
-            if not user:
-                raise ValueError(f"user_not_found: {user_id}")
-            profile = await profile_repo.get_by_user_id(user.id)
-            preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
-
-        # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
-        skills = await get_user_skills(user_id)
-        # Use the canonical skill name, not its PostgreSQL UUID, for the graph.
-        skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".", 1)[0]}
-                  for s in skills if is_canonical(s.get("name", ""))]
-        signals: List[_Signal] = []
-        for s in skills:
-            mp = s.get("mastery_probability")
-            if s.get("status") == "insufficient_evidence":
-                mp = None  # unknown, not zero
-            signals.append(_Signal(
-                skill_id=s["skill_id"],
-                mastery=mp,
-                independent_count=int(s.get("distinct_questions", 0)),
-            ))
+        snapshot = snapshot if snapshot is not None else await self.load_snapshot(user_id)
+        preferences = snapshot["preferences"]
+        skills = snapshot["skills"]
+        signals = snapshot["signals"]
+        legacy_target = snapshot["legacy_target"]
 
         # Target options come from the stored profile, not from the browser.
         selected = preferences.get("targets")
         if selected is None:
-            selected = ([{"company_id": profile.target_company, "role_id": profile.target_role or "general", "deadline": None}]
-                        if profile and profile.target_company else [])
+            selected = ([{"company_id": legacy_target[0], "role_id": legacy_target[1] or "general", "deadline": None}]
+                        if legacy_target else [])
         targets: List[Target] = []
         display_targets = []
         for item in selected:
@@ -221,18 +204,20 @@ class DailyPlanner:
 
         # ── Budget ─────────────────────────────────────────────────────
         weekly = preferences.get("weekday_minutes")
-        default_budget = weekly[target_date.weekday()] if isinstance(weekly, list) and len(weekly) == 7 else self._default_budget_from_skills(skills)
+        default_budget = weekly[target_date.weekday()] if isinstance(weekly, list) and len(weekly) == 7 and all(type(v) is int and 0 <= v <= 720 for v in weekly) else [30, 30, 30, 30, 30, 0, 0][target_date.weekday()]
         budget = default_budget if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
-        due_reviews = await get_due_reviews(user_id, limit=10)
-        open_repairs = await get_open_repairs(user_id)
+        # These obligations are not scheduled until their launch bindings exist.
+        # Do not run unused database queries seven times per forecast.
 
         # ── Language ───────────────────────────────────────────────────
-        language = preferences.get("language")
+        language = preferences.get("language", "python")
+        if language not in {"c", "cpp", "python", "java"}:
+            language = "python"
 
         # ── Catalog records: real versioned content ────────────────────
-        records = self._build_catalog_records(skills, due_reviews, open_repairs)
+        records = self._build_catalog_records(skills)
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -288,7 +273,40 @@ class DailyPlanner:
             accounted_minutes=schedule.accounted_minutes,
             targets=display_targets,
             excluded=dict(schedule.excluded),
+            eligible_catalog_count=len(records),
         )
+
+    async def load_snapshot(self, user_id: str) -> dict:
+        """One database/evidence snapshot for all seven forecast days."""
+        # ── Server-owned user context ──────────────────────────────────
+        async with get_session_factory()() as session:
+            user_repo = UserRepository(session)
+            profile_repo = UserProfileRepository(session)
+            user = await user_repo.get_by_id(UUID(user_id))
+            if not user:
+                raise ValueError(f"user_not_found: {user_id}")
+            profile = await profile_repo.get_by_user_id(user.id)
+            preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
+            legacy_target = (profile.target_company, profile.target_role) if profile and profile.target_company else None
+
+        # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
+        skills = await get_user_skills(user_id)
+        # Use the canonical skill name, not its PostgreSQL UUID, for the graph.
+        skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".", 1)[0]}
+                  for s in skills if is_canonical(s.get("name", ""))]
+        signals: List[_Signal] = []
+        for s in skills:
+            mp = s.get("mastery_probability")
+            if s.get("status") == "insufficient_evidence":
+                mp = None  # unknown, not zero
+            signals.append(_Signal(
+                skill_id=s["skill_id"],
+                mastery=mp,
+                independent_count=int(s.get("distinct_questions", 0)),
+            ))
+
+
+        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
@@ -431,7 +449,23 @@ async def get_daily_plan(
     plan = await daily_planner.generate_daily_plan(
         user_id, study_budget_minutes, target_date
     )
+    return serialize_daily_plan(plan)
+
+
+def serialize_daily_plan(plan: DailyPlan) -> dict:
+    """One response contract for Today and Week, with honest empty states."""
+    if plan.study_budget_minutes == 0:
+        status = "rest_day"
+    elif plan.tasks:
+        status = "ready"
+    elif plan.eligible_catalog_count == 0:
+        status = "no_released_content"
+    else:
+        status = "no_eligible_activity"
     return {
+        "status": status,
+        "catalog_count": plan.eligible_catalog_count,
+        "excluded_counts": dict(Counter(plan.excluded.values())),
         "revision": 1,
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
@@ -459,3 +493,10 @@ async def get_daily_plan(
         "next_action": asdict(plan.next_action) if plan.next_action else None,
         "excluded": plan.excluded,
     }
+
+
+async def get_weekly_plan(user_id: str, start: date) -> list[dict]:
+    snapshot = await daily_planner.load_snapshot(user_id)
+    return [serialize_daily_plan(await daily_planner.generate_daily_plan(
+        user_id, target_date=start + timedelta(days=offset), snapshot=snapshot))
+        for offset in range(7)]
