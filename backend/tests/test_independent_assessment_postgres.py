@@ -114,6 +114,14 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                             assert dto["skill_id"] == raw["skill_id"]
                             assert dto["teaching_mode"] == raw["teaching_mode"]
                             assert dto["mode"] == "formative"
+                            cases = raw.get("worked_example", {}).get("teaching_cases")
+                            if cases:
+                                dynamic = [step for step in dto["steps"] if "teaching_cases" in step]
+                                assert len(dynamic) == 1, slug
+                                assert dynamic[0]["step_type"] == "explain"
+                                assert dynamic[0]["teaching_cases"] == cases
+                                assert all("teaching_cases" not in q for q in dto["assessment"]["questions"])
+
                             assert all("correct_index" not in step for step in dto["steps"])
                             assert all("correct_index" not in q and "hints" not in q
                                        for q in dto["assessment"]["questions"])
