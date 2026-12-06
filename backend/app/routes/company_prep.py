@@ -2,6 +2,8 @@
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 from app.middleware.auth import get_current_user
+from app.database import get_session
+from pydantic import BaseModel, Field
 from app.services import question_store
 from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL
 from app.services.skill_taxonomy import all_canonical_ids
@@ -30,7 +32,9 @@ async def get_blueprint(company_name:str):
 
 @router.get("/directory")
 async def company_directory(user=Depends(get_current_user)):
-    return {"companies":directory()}
+    from app.services.curated_revision import company_coverage
+    coverage=company_coverage()
+    return {"companies":[{**c,"tagged_questions":coverage[c["id"]]} for c in directory()]}
 
 @router.get("/lens/{company}")
 async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:int=Query(1,ge=1),
@@ -146,12 +150,14 @@ async def start_company_assessment(company:str,ai_mode:str=Query("prohibited"),u
 async def revision_catalog(company:str=Query("unified"),domain:str=Query(""),topic:str=Query(""),
                            difficulty:str=Query(""),language:str=Query(""),search:str=Query("",max_length=200),
                            page:int=Query(1,ge=1),limit:int=Query(24,ge=1,le=100),
-                           tagged_only:bool=Query(False),pattern:str=Query("",max_length=300),user=Depends(get_current_user)):
-    from app.services.curated_revision import browse
+                           tagged_only:bool=Query(False),pattern:str=Query("",max_length=300),question_format:str=Query("",max_length=100),user=Depends(get_current_user),session=Depends(get_session)):
+    from app.services.curated_revision import browse, reviewed_items
     key=company_id(company)
     if key!="unified" and key not in BLUEPRINTS and key not in PLANNED:
         raise HTTPException(404,"Unknown company")
-    return browse(key,domain,topic,difficulty,language,search,page,limit,tagged_only,pattern)
+    result=browse(key,domain,topic,difficulty,language,search,page,limit,tagged_only,pattern,question_format)
+    reviewed=await reviewed_items(session,UUID(str(user["id"])),[q["id"] for q in result["items"]])
+    return {**result,"items":[{**q,"reviewed":q["id"] in reviewed} for q in result["items"]]}
 
 @router.get("/revision/hybrid")
 async def revision_hybrid(user=Depends(get_current_user)):
@@ -172,3 +178,19 @@ async def revision_answer(item_id:str,language:str=Query(""),user=Depends(get_cu
     result=answer(item_id,language)
     if result is None:raise HTTPException(404,"Revision item unavailable")
     return result
+
+
+class RevisionReviewed(BaseModel):
+    version:str=Field(min_length=64,max_length=64)
+
+@router.post("/revision/item/{item_id}/reviewed")
+async def revision_reviewed(item_id:str,req:RevisionReviewed,user=Depends(get_current_user),session=Depends(get_session)):
+    from app.services.curated_revision import mark_reviewed
+    try:
+        saved=await mark_reviewed(session,UUID(str(user["id"])),item_id,req.version)
+    except ValueError as exc:
+        raise HTTPException(409,str(exc)) from exc
+    if not saved:
+        raise HTTPException(409,"Conflicting revision state")
+    await session.commit()
+    return {"id":item_id,"reviewed":True,"graded":False}
