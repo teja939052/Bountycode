@@ -225,681 +225,6 @@
     "review_state": "unverified"
   },
   {
-    "lesson_id": "kinetic.beginner.state.01.v1",
-    "slug": "kinetic.beginner.state.01.v1",
-    "planning_id": "expand.foundation.state.01",
-    "version": "1.0.0",
-    "skill_id": "coding.variables",
-    "srs_concept_tag": "coding.variables",
-    "title": "Literal versus variable",
-    "domain": "shared_programming",
-    "description": "A literal writes a concrete value directly in source code, such as 7 or \"hello\".",
-    "difficulty": "beginner",
-    "est_minutes": 5,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "concise_explanation",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Literal versus variable",
-      "Explain how naming a tax rate avoids repeating a magic number."
-    ],
-    "concept_explanation": {
-      "title": "Literal versus variable",
-      "text": "A literal writes a concrete value directly in source code, such as 7 or \"hello\". A variable is a named binding that lets later instructions refer to a value. The exact storage model varies by language, but reading and assigning names is a common mental model."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "score = 7; bonus = 3; total = score + bonus",
-      "explanation": "7 and 3 are integer literals. score and bonus are names. total receives the calculated value 10."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.state.01.v1.practice",
-        "question": "Which token is an integer literal?",
-        "options": [
-          "score",
-          "total",
-          "7",
-          "bonus"
-        ],
-        "correct_index": 2,
-        "explanation": "7 and 3 are integer literals. score and bonus are names. total receives the calculated value 10.",
-        "hints": [
-          "Look for a value written directly.",
-          "A name refers to a value but is not itself the literal."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.state.01.v1.check",
-        "question": "What value does total receive?",
-        "options": [
-          "73",
-          "7",
-          "3",
-          "10"
-        ],
-        "correct_index": 3,
-        "explanation": "Read the values of score and bonus, then add them.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Read the values of score and bonus, then add them."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Explain how naming a tax rate avoids repeating a magic number."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
-    "lesson_id": "kinetic.beginner.state.04.v1",
-    "slug": "kinetic.beginner.state.04.v1",
-    "planning_id": "expand.foundation.state.04",
-    "version": "1.0.0",
-    "skill_id": "coding.variables",
-    "srs_concept_tag": "coding.variables",
-    "title": "Reassignment",
-    "domain": "shared_programming",
-    "description": "Assignment evaluates its right-hand expression using the current state, then changes the target binding or storage location.",
-    "difficulty": "beginner",
-    "est_minutes": 9,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Reassignment",
-      "Dry-run a balance that receives a deposit and then a withdrawal."
-    ],
-    "concept_explanation": {
-      "title": "Reassignment",
-      "text": "Assignment evaluates its right-hand expression using the current state, then changes the target binding or storage location. A later assignment can replace an earlier value. It is an operation in time, not an algebraic equation that must remain true forever."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "x = 4; x = x + 2; x = x * 3",
-      "explanation": "The states are 4, then 6, then 18. Each right-hand expression uses the value from the preceding state."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.state.04.v1.practice",
-        "question": "What is x immediately after x = x + 2?",
-        "options": [
-          "4",
-          "2",
-          "6",
-          "12"
-        ],
-        "correct_index": 2,
-        "explanation": "The states are 4, then 6, then 18. Each right-hand expression uses the value from the preceding state.",
-        "hints": [
-          "Evaluate the right side before writing.",
-          "Use the current value 4."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.state.04.v1.check",
-        "question": "What is x after all three assignments?",
-        "options": [
-          "18",
-          "6",
-          "12",
-          "24"
-        ],
-        "correct_index": 0,
-        "explanation": "The final expression uses 6, not the original 4.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "The final expression uses 6, not the original 4."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Dry-run a balance that receives a deposit and then a withdrawal."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
-    "lesson_id": "kinetic.beginner.state.06.v1",
-    "slug": "kinetic.beginner.state.06.v1",
-    "planning_id": "expand.foundation.state.06",
-    "version": "1.0.0",
-    "skill_id": "coding.variables",
-    "srs_concept_tag": "coding.variables",
-    "title": "Swap with a temporary",
-    "domain": "shared_programming",
-    "description": "To exchange two values using ordinary sequential assignment, save one value before overwriting it.",
-    "difficulty": "beginner",
-    "est_minutes": 9,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Swap with a temporary",
-      "Use the same swap operation to explain one adjacent swap in bubble sort."
-    ],
-    "concept_explanation": {
-      "title": "Swap with a temporary",
-      "text": "To exchange two values using ordinary sequential assignment, save one value before overwriting it. The temporary variable preserves information that would otherwise be lost. Some languages support parallel assignment; the temporary technique illustrates the universal state transition."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "a=3; b=8; temp=a; a=b; b=temp",
-      "explanation": "temp retains 3, a becomes 8, and b becomes 3. The original pair is preserved with its positions exchanged."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.state.06.v1.practice",
-        "question": "After temp=a and a=b, what is temp?",
-        "options": [
-          "8",
-          "3",
-          "11",
-          "0"
-        ],
-        "correct_index": 1,
-        "explanation": "temp retains 3, a becomes 8, and b becomes 3. The original pair is preserved with its positions exchanged.",
-        "hints": [
-          "Track the saved value before a changes.",
-          "A copied integer value does not change when a is reassigned."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.state.06.v1.check",
-        "question": "Why does a=b; b=a fail to swap distinct integers?",
-        "options": [
-          "It reverses twice",
-          "It changes their types",
-          "It loses the original a before b is assigned",
-          "It always causes overflow"
-        ],
-        "correct_index": 2,
-        "explanation": "Both assignments end up using the original b.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Both assignments end up using the original b."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Use the same swap operation to explain one adjacent swap in bubble sort."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
-    "lesson_id": "kinetic.beginner.expressions.02.v1",
-    "slug": "kinetic.beginner.expressions.02.v1",
-    "planning_id": "expand.foundation.expressions.02",
-    "version": "1.0.0",
-    "skill_id": "coding.expressions",
-    "srs_concept_tag": "coding.expressions",
-    "title": "Expression precedence",
-    "domain": "shared_programming",
-    "description": "Operator precedence decides how an expression groups when parentheses are absent.",
-    "difficulty": "beginner",
-    "est_minutes": 9,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Expression precedence",
-      "Add parentheses to make a complex bill calculation unambiguous."
-    ],
-    "concept_explanation": {
-      "title": "Expression precedence",
-      "text": "Operator precedence decides how an expression groups when parentheses are absent. Multiplication normally binds more tightly than addition in C, C++, Python and Java. Parentheses explicitly change grouping. Evaluation order of side effects is a separate language-specific issue."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "2 + 3 * 4 versus (2 + 3) * 4",
-      "explanation": "The first expression gives 14; parentheses make the second give 20."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.expressions.02.v1.practice",
-        "question": "Evaluate 2 + 3 * 4.",
-        "options": [
-          "20",
-          "14",
-          "24",
-          "9"
-        ],
-        "correct_index": 1,
-        "explanation": "The first expression gives 14; parentheses make the second give 20.",
-        "hints": [
-          "Find which operation binds more tightly.",
-          "Multiply before adding."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.expressions.02.v1.check",
-        "question": "Evaluate (2 + 3) * 4.",
-        "options": [
-          "14",
-          "12",
-          "20",
-          "9"
-        ],
-        "correct_index": 2,
-        "explanation": "Parentheses group the addition first.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Parentheses group the addition first."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Add parentheses to make a complex bill calculation unambiguous."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
-    "lesson_id": "kinetic.beginner.expressions.08.v1",
-    "slug": "kinetic.beginner.expressions.08.v1",
-    "planning_id": "expand.foundation.expressions.08",
-    "version": "1.0.0",
-    "skill_id": "coding.booleans",
-    "srs_concept_tag": "coding.booleans",
-    "title": "Truth tables",
-    "domain": "shared_programming",
-    "description": "Boolean logic combines conditions rather than numbers.",
-    "difficulty": "beginner",
-    "est_minutes": 9,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Truth tables",
-      "Create a truth table for a discount available to a member OR a student."
-    ],
-    "concept_explanation": {
-      "title": "Truth tables",
-      "text": "Boolean logic combines conditions rather than numbers. AND is true only when both inputs are true; OR is true when at least one is true; NOT reverses truth. A truth table lists all possible input combinations, making the rule testable."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "Eligible = passedExam AND paidFee. Case: passedExam=true, paidFee=false.",
-      "explanation": "The result is false; both requirements must hold."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.expressions.08.v1.practice",
-        "question": "If both inputs are false, what is their OR?",
-        "options": [
-          "True",
-          "False",
-          "Undefined",
-          "Both"
-        ],
-        "correct_index": 1,
-        "explanation": "The result is false; both requirements must hold.",
-        "hints": [
-          "At least one input must be true.",
-          "Neither of these inputs is true."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.expressions.08.v1.check",
-        "question": "If passedExam=true and paidFee=false, what is their AND?",
-        "options": [
-          "True",
-          "Depends on language",
-          "False",
-          "1 or 2"
-        ],
-        "correct_index": 2,
-        "explanation": "One unmet requirement makes the conjunction false.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "One unmet requirement makes the conjunction false."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Create a truth table for a discount available to a member OR a student."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
-    "lesson_id": "kinetic.beginner.branching.05.v1",
-    "slug": "kinetic.beginner.branching.05.v1",
-    "planning_id": "expand.foundation.branching.05",
-    "version": "1.0.0",
-    "skill_id": "coding.conditionals",
-    "srs_concept_tag": "coding.conditionals",
-    "title": "Mutually exclusive cases",
-    "domain": "shared_programming",
-    "description": "An else-if chain executes at most one matching branch.",
-    "difficulty": "beginner",
-    "est_minutes": 9,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Mutually exclusive cases",
-      "Design a non-overlapping classification for scores from 0 to 100."
-    ],
-    "concept_explanation": {
-      "title": "Mutually exclusive cases",
-      "text": "An else-if chain executes at most one matching branch. An ordered chain is useful for mutually exclusive categories. Conditions can overlap numerically; ordering and the control structure decide which action runs."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "if score>=90: grade=A; elif score>=75: grade=B; else: grade=C. score=95.",
-      "explanation": "The first condition succeeds; the second is not evaluated as another branch. Grade is A."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.branching.05.v1.practice",
-        "question": "Which grade is assigned for 95?",
-        "options": [
-          "B",
-          "C",
-          "A",
-          "Both A and B"
-        ],
-        "correct_index": 2,
-        "explanation": "The first condition succeeds; the second is not evaluated as another branch. Grade is A.",
-        "hints": [
-          "Start with the first condition.",
-          "Stop at the first selected branch."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.branching.05.v1.check",
-        "question": "What can happen if the first two conditions become independent if statements assigning the same grade variable?",
-        "options": [
-          "Both can run and the later assignment can overwrite the first",
-          "Neither runs",
-          "Always a compile error",
-          "They become mutually exclusive automatically"
-        ],
-        "correct_index": 0,
-        "explanation": "Independent if statements do not exclude one another.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Independent if statements do not exclude one another."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Design a non-overlapping classification for scores from 0 to 100."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
-    "lesson_id": "kinetic.beginner.loops.14.v1",
-    "slug": "kinetic.beginner.loops.14.v1",
-    "planning_id": "expand.foundation.loops.14",
-    "version": "1.0.0",
-    "skill_id": "coding.loops",
-    "srs_concept_tag": "coding.loops",
-    "title": "Counter pattern",
-    "domain": "shared_programming",
-    "description": "A counter records how many events satisfy a condition.",
-    "difficulty": "beginner",
-    "est_minutes": 9,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Counter pattern",
-      "Write a function to count odd values without summing them."
-    ],
-    "concept_explanation": {
-      "title": "Counter pattern",
-      "text": "A counter records how many events satisfy a condition. Initialize it once before the loop, then increment only for matching items. It is different from an accumulator that sums the actual values."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "a=[2,7,4,9]; count=0; for each x: if x>5: count=count+1",
-      "explanation": "Only 7 and 9 match, so the counter goes 0,0,1,1,2."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.loops.14.v1.practice",
-        "question": "What is count after processing the first three values?",
-        "options": [
-          "3",
-          "1",
-          "2",
-          "13"
-        ],
-        "correct_index": 1,
-        "explanation": "Only 7 and 9 match, so the counter goes 0,0,1,1,2.",
-        "hints": [
-          "Check the condition for 2, 7 and 4.",
-          "Increment only when a value exceeds 5."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.loops.14.v1.check",
-        "question": "What is the final count?",
-        "options": [
-          "4",
-          "16",
-          "2",
-          "22"
-        ],
-        "correct_index": 2,
-        "explanation": "There are exactly two qualifying values.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "There are exactly two qualifying values."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Write a function to count odd values without summing them."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
-    "lesson_id": "kinetic.beginner.functions.04.v1",
-    "slug": "kinetic.beginner.functions.04.v1",
-    "planning_id": "expand.foundation.functions.04",
-    "version": "1.0.0",
-    "skill_id": "coding.return_values",
-    "srs_concept_tag": "coding.return_values",
-    "title": "Return versus print",
-    "domain": "shared_programming",
-    "description": "Printing communicates with the user or output stream.",
-    "difficulty": "beginner",
-    "est_minutes": 9,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Return versus print",
-      "Separate a calculation function from the function that formats and prints its result."
-    ],
-    "concept_explanation": {
-      "title": "Return versus print",
-      "text": "Printing communicates with the user or output stream. Returning gives a computed value to the caller, which can use it in another expression. A function may do either or both. In Python, a function reaching its end without an explicit return yields None."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "def double(x): return x*2\\ny=double(4)+1",
-      "explanation": "double returns 8, allowing the caller to calculate y=9. No print occurs unless another statement requests it."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.functions.04.v1.practice",
-        "question": "What is y?",
-        "options": [
-          "8",
-          "4",
-          "None",
-          "9"
-        ],
-        "correct_index": 3,
-        "explanation": "double returns 8, allowing the caller to calculate y=9. No print occurs unless another statement requests it.",
-        "hints": [
-          "Evaluate the function result first.",
-          "Add one to the returned value."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.functions.04.v1.check",
-        "question": "If double prints x*2 instead of returning it, what does double(4) return in Python?",
-        "options": [
-          "8",
-          "None",
-          "4",
-          "A string"
-        ],
-        "correct_index": 1,
-        "explanation": "A print call is not a return statement.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "A print call is not a return statement."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Separate a calculation function from the function that formats and prints its result."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
-    "lesson_id": "kinetic.beginner.collections.01.v1",
-    "slug": "kinetic.beginner.collections.01.v1",
-    "planning_id": "expand.foundation.collections.01",
-    "version": "1.0.0",
-    "skill_id": "dsa.arrays",
-    "srs_concept_tag": "dsa.arrays",
-    "title": "Array index versus value",
-    "domain": "shared_programming",
-    "description": "An index identifies a position; a value is what the position contains.",
-    "difficulty": "beginner",
-    "est_minutes": 9,
-    "xp_reward": 0,
-    "trust_status": "UNVERIFIED",
-    "publication_status": "UNPUBLISHED",
-    "teaching_mode": "worked_example",
-    "formative_acknowledgment": "feedback_only",
-    "learning_objectives": [
-      "Array index versus value",
-      "Implement first occurrence and count occurrences as separate array functions."
-    ],
-    "concept_explanation": {
-      "title": "Array index versus value",
-      "text": "An index identifies a position; a value is what the position contains. In the zero-based indexed sequence used here, valid indices run from 0 to length minus one. Values can repeat or happen to equal indices without changing this distinction."
-    },
-    "worked_example": {
-      "title": "Connect the rule to a concrete example",
-      "problem": "a=[5,0,5,9]; a[1] is 0; a[3] is 9.",
-      "explanation": "The two occurrences of value 5 have indices 0 and 2. Value 0 is stored at index 1."
-    },
-    "interactive_practice": [
-      {
-        "id": "kinetic.beginner.collections.01.v1.practice",
-        "question": "Which index stores value 0?",
-        "options": [
-          "0",
-          "1",
-          "2",
-          "3"
-        ],
-        "correct_index": 1,
-        "explanation": "The two occurrences of value 5 have indices 0 and 2. Value 0 is stored at index 1.",
-        "hints": [
-          "Read the labels of the positions.",
-          "Start counting positions from zero."
-        ]
-      }
-    ],
-    "assessment": [
-      {
-        "id": "kinetic.beginner.collections.01.v1.check",
-        "question": "What are all indices containing 5?",
-        "options": [
-          "5",
-          "1 and 3",
-          "0 and 2",
-          "0 only"
-        ],
-        "correct_index": 2,
-        "explanation": "Search each position, not the numerical index value.",
-        "hints": [
-          "Recall the rule from the explanation without looking at the answer.",
-          "Search each position, not the numerical index value."
-        ]
-      }
-    ],
-    "transfer_task": {
-      "title": "Transfer to a new situation",
-      "problem": "Implement first occurrence and count occurrences as separate array functions."
-    },
-    "source_provenance": {
-      "source": "original authored beginner curriculum"
-    },
-    "review_state": "unverified"
-  },
-  {
     "lesson_id": "kinetic.beginner.computer-model.04.v1",
     "slug": "kinetic.beginner.computer-model.04.v1",
     "planning_id": "expand.foundation.computer-model.04",
@@ -1275,6 +600,81 @@
     "review_state": "unverified"
   },
   {
+    "lesson_id": "kinetic.beginner.state.01.v1",
+    "slug": "kinetic.beginner.state.01.v1",
+    "planning_id": "expand.foundation.state.01",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Literal versus variable",
+    "domain": "shared_programming",
+    "description": "A literal writes a concrete value directly in source code, such as 7 or \"hello\".",
+    "difficulty": "beginner",
+    "est_minutes": 5,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "concise_explanation",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Literal versus variable",
+      "Explain how naming a tax rate avoids repeating a magic number."
+    ],
+    "concept_explanation": {
+      "title": "Literal versus variable",
+      "text": "A literal writes a concrete value directly in source code, such as 7 or \"hello\". A variable is a named binding that lets later instructions refer to a value. The exact storage model varies by language, but reading and assigning names is a common mental model."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "score = 7; bonus = 3; total = score + bonus",
+      "explanation": "7 and 3 are integer literals. score and bonus are names. total receives the calculated value 10."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.01.v1.practice",
+        "question": "Which token is an integer literal?",
+        "options": [
+          "score",
+          "total",
+          "7",
+          "bonus"
+        ],
+        "correct_index": 2,
+        "explanation": "7 and 3 are integer literals. score and bonus are names. total receives the calculated value 10.",
+        "hints": [
+          "Look for a value written directly.",
+          "A name refers to a value but is not itself the literal."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.01.v1.check",
+        "question": "What value does total receive?",
+        "options": [
+          "73",
+          "7",
+          "3",
+          "10"
+        ],
+        "correct_index": 3,
+        "explanation": "Read the values of score and bonus, then add them.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Read the values of score and bonus, then add them."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Explain how naming a tax rate avoids repeating a magic number."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
     "lesson_id": "kinetic.beginner.state.02.v1",
     "slug": "kinetic.beginner.state.02.v1",
     "planning_id": "expand.foundation.state.02",
@@ -1425,6 +825,81 @@
     "review_state": "unverified"
   },
   {
+    "lesson_id": "kinetic.beginner.state.04.v1",
+    "slug": "kinetic.beginner.state.04.v1",
+    "planning_id": "expand.foundation.state.04",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Reassignment",
+    "domain": "shared_programming",
+    "description": "Assignment evaluates its right-hand expression using the current state, then changes the target binding or storage location.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Reassignment",
+      "Dry-run a balance that receives a deposit and then a withdrawal."
+    ],
+    "concept_explanation": {
+      "title": "Reassignment",
+      "text": "Assignment evaluates its right-hand expression using the current state, then changes the target binding or storage location. A later assignment can replace an earlier value. It is an operation in time, not an algebraic equation that must remain true forever."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "x = 4; x = x + 2; x = x * 3",
+      "explanation": "The states are 4, then 6, then 18. Each right-hand expression uses the value from the preceding state."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.04.v1.practice",
+        "question": "What is x immediately after x = x + 2?",
+        "options": [
+          "4",
+          "2",
+          "6",
+          "12"
+        ],
+        "correct_index": 2,
+        "explanation": "The states are 4, then 6, then 18. Each right-hand expression uses the value from the preceding state.",
+        "hints": [
+          "Evaluate the right side before writing.",
+          "Use the current value 4."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.04.v1.check",
+        "question": "What is x after all three assignments?",
+        "options": [
+          "18",
+          "6",
+          "12",
+          "24"
+        ],
+        "correct_index": 0,
+        "explanation": "The final expression uses 6, not the original 4.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "The final expression uses 6, not the original 4."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Dry-run a balance that receives a deposit and then a withdrawal."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
     "lesson_id": "kinetic.beginner.state.05.v1",
     "slug": "kinetic.beginner.state.05.v1",
     "planning_id": "expand.foundation.state.05",
@@ -1493,6 +968,81 @@
     "transfer_task": {
       "title": "Transfer to a new situation",
       "problem": "Construct a trace table for a running total and a separate count."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.state.06.v1",
+    "slug": "kinetic.beginner.state.06.v1",
+    "planning_id": "expand.foundation.state.06",
+    "version": "1.0.0",
+    "skill_id": "coding.variables",
+    "srs_concept_tag": "coding.variables",
+    "title": "Swap with a temporary",
+    "domain": "shared_programming",
+    "description": "To exchange two values using ordinary sequential assignment, save one value before overwriting it.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Swap with a temporary",
+      "Use the same swap operation to explain one adjacent swap in bubble sort."
+    ],
+    "concept_explanation": {
+      "title": "Swap with a temporary",
+      "text": "To exchange two values using ordinary sequential assignment, save one value before overwriting it. The temporary variable preserves information that would otherwise be lost. Some languages support parallel assignment; the temporary technique illustrates the universal state transition."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "a=3; b=8; temp=a; a=b; b=temp",
+      "explanation": "temp retains 3, a becomes 8, and b becomes 3. The original pair is preserved with its positions exchanged."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.state.06.v1.practice",
+        "question": "After temp=a and a=b, what is temp?",
+        "options": [
+          "8",
+          "3",
+          "11",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "temp retains 3, a becomes 8, and b becomes 3. The original pair is preserved with its positions exchanged.",
+        "hints": [
+          "Track the saved value before a changes.",
+          "A copied integer value does not change when a is reassigned."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.state.06.v1.check",
+        "question": "Why does a=b; b=a fail to swap distinct integers?",
+        "options": [
+          "It reverses twice",
+          "It changes their types",
+          "It loses the original a before b is assigned",
+          "It always causes overflow"
+        ],
+        "correct_index": 2,
+        "explanation": "Both assignments end up using the original b.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Both assignments end up using the original b."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Use the same swap operation to explain one adjacent swap in bubble sort."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -2175,6 +1725,81 @@
     "review_state": "unverified"
   },
   {
+    "lesson_id": "kinetic.beginner.expressions.02.v1",
+    "slug": "kinetic.beginner.expressions.02.v1",
+    "planning_id": "expand.foundation.expressions.02",
+    "version": "1.0.0",
+    "skill_id": "coding.expressions",
+    "srs_concept_tag": "coding.expressions",
+    "title": "Expression precedence",
+    "domain": "shared_programming",
+    "description": "Operator precedence decides how an expression groups when parentheses are absent.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Expression precedence",
+      "Add parentheses to make a complex bill calculation unambiguous."
+    ],
+    "concept_explanation": {
+      "title": "Expression precedence",
+      "text": "Operator precedence decides how an expression groups when parentheses are absent. Multiplication normally binds more tightly than addition in C, C++, Python and Java. Parentheses explicitly change grouping. Evaluation order of side effects is a separate language-specific issue."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "2 + 3 * 4 versus (2 + 3) * 4",
+      "explanation": "The first expression gives 14; parentheses make the second give 20."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.02.v1.practice",
+        "question": "Evaluate 2 + 3 * 4.",
+        "options": [
+          "20",
+          "14",
+          "24",
+          "9"
+        ],
+        "correct_index": 1,
+        "explanation": "The first expression gives 14; parentheses make the second give 20.",
+        "hints": [
+          "Find which operation binds more tightly.",
+          "Multiply before adding."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.02.v1.check",
+        "question": "Evaluate (2 + 3) * 4.",
+        "options": [
+          "14",
+          "12",
+          "20",
+          "9"
+        ],
+        "correct_index": 2,
+        "explanation": "Parentheses group the addition first.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Parentheses group the addition first."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Add parentheses to make a complex bill calculation unambiguous."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
     "lesson_id": "kinetic.beginner.expressions.03.v1",
     "slug": "kinetic.beginner.expressions.03.v1",
     "planning_id": "expand.foundation.expressions.03",
@@ -2543,6 +2168,81 @@
     "transfer_task": {
       "title": "Transfer to a new situation",
       "problem": "Compare eligibility rules that require both a pass and attendance versus either one."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.expressions.08.v1",
+    "slug": "kinetic.beginner.expressions.08.v1",
+    "planning_id": "expand.foundation.expressions.08",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Truth tables",
+    "domain": "shared_programming",
+    "description": "Boolean logic combines conditions rather than numbers.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Truth tables",
+      "Create a truth table for a discount available to a member OR a student."
+    ],
+    "concept_explanation": {
+      "title": "Truth tables",
+      "text": "Boolean logic combines conditions rather than numbers. AND is true only when both inputs are true; OR is true when at least one is true; NOT reverses truth. A truth table lists all possible input combinations, making the rule testable."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "Eligible = passedExam AND paidFee. Case: passedExam=true, paidFee=false.",
+      "explanation": "The result is false; both requirements must hold."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.expressions.08.v1.practice",
+        "question": "If both inputs are false, what is their OR?",
+        "options": [
+          "True",
+          "False",
+          "Undefined",
+          "Both"
+        ],
+        "correct_index": 1,
+        "explanation": "The result is false; both requirements must hold.",
+        "hints": [
+          "At least one input must be true.",
+          "Neither of these inputs is true."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.expressions.08.v1.check",
+        "question": "If passedExam=true and paidFee=false, what is their AND?",
+        "options": [
+          "True",
+          "Depends on language",
+          "False",
+          "1 or 2"
+        ],
+        "correct_index": 2,
+        "explanation": "One unmet requirement makes the conjunction false.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "One unmet requirement makes the conjunction false."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Create a truth table for a discount available to a member OR a student."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
@@ -3593,6 +3293,1056 @@
     "transfer_task": {
       "title": "Transfer to a new situation",
       "problem": "Describe different handling for an empty file and an input containing one zero."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.01.v1",
+    "slug": "kinetic.beginner.branching.01.v1",
+    "planning_id": "expand.foundation.branching.01",
+    "version": "1.0.0",
+    "skill_id": "coding.conditions",
+    "srs_concept_tag": "coding.conditions",
+    "title": "Single if",
+    "domain": "shared_programming",
+    "description": "A single if executes an action only when its condition is true.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Single if",
+      "Write a condition that applies a discount only to qualifying totals."
+    ],
+    "concept_explanation": {
+      "title": "Single if",
+      "text": "A single if executes an action only when its condition is true. If the condition is false, execution skips the body and continues after it. This makes optional actions possible without repeating code."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "balance=80; if balance>=100: balance=balance-100. Then report balance.",
+      "explanation": "The condition is false, so the subtraction is skipped and balance stays 80."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.01.v1.practice",
+        "question": "For balance=150, what remains after this rule?",
+        "options": [
+          "150",
+          "50",
+          "100",
+          "0"
+        ],
+        "correct_index": 1,
+        "explanation": "150 satisfies the threshold, so 150−100=50.",
+        "hints": [
+          "Test the condition before subtracting.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.01.v1.check",
+        "question": "For balance=99, what remains?",
+        "options": [
+          "99",
+          "-1",
+          "100",
+          "0"
+        ],
+        "correct_index": 0,
+        "explanation": "99 does not meet the threshold; no subtraction occurs.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write a condition that applies a discount only to qualifying totals."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.02.v1",
+    "slug": "kinetic.beginner.branching.02.v1",
+    "planning_id": "expand.foundation.branching.02",
+    "version": "1.0.0",
+    "skill_id": "coding.conditions",
+    "srs_concept_tag": "coding.conditions",
+    "title": "if else",
+    "domain": "shared_programming",
+    "description": "An if-else statement selects exactly one of two branches when evaluation succeeds.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "if else",
+      "Design an even/odd classification for integers."
+    ],
+    "concept_explanation": {
+      "title": "if else",
+      "text": "An if-else statement selects exactly one of two branches when evaluation succeeds. Use it when two mutually exclusive outcomes cover every permitted input. After the selected branch, execution continues with common statements."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "if marks>=40: result='pass'; else: result='fail'. marks=40.",
+      "explanation": "The inclusive threshold is true, so the first branch assigns pass."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.02.v1.practice",
+        "question": "What result is assigned for marks=39?",
+        "options": [
+          "fail",
+          "both",
+          "undefined",
+          "pass"
+        ],
+        "correct_index": 0,
+        "explanation": "39 is below 40, so the else branch assigns fail.",
+        "hints": [
+          "Compare 39 with the threshold.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.02.v1.check",
+        "question": "How many branches run for a valid marks value?",
+        "options": [
+          "Two",
+          "Depends on marks",
+          "Zero always",
+          "One"
+        ],
+        "correct_index": 3,
+        "explanation": "The construct selects exactly one of the two branches.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Design an even/odd classification for integers."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.03.v1",
+    "slug": "kinetic.beginner.branching.03.v1",
+    "planning_id": "expand.foundation.branching.03",
+    "version": "1.0.0",
+    "skill_id": "coding.conditionals",
+    "srs_concept_tag": "coding.conditionals",
+    "title": "Else-if chain",
+    "domain": "shared_programming",
+    "description": "An else-if chain tries conditions in order until one succeeds, then skips the remaining branches.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Else-if chain",
+      "Reorder an incorrectly arranged grade-classification chain."
+    ],
+    "concept_explanation": {
+      "title": "Else-if chain",
+      "text": "An else-if chain tries conditions in order until one succeeds, then skips the remaining branches. Arrange overlapping thresholds from most restrictive to least restrictive when the higher category should take priority."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "if x>=90: A; elif x>=75: B; elif x>=60: C; else: D. x=82.",
+      "explanation": "The first test fails, the second succeeds, and B is selected."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.03.v1.practice",
+        "question": "What category does x=60 receive?",
+        "options": [
+          "C",
+          "D",
+          "A",
+          "B"
+        ],
+        "correct_index": 0,
+        "explanation": "60 fails the first two comparisons but satisfies the third.",
+        "hints": [
+          "Evaluate the thresholds in their written order.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.03.v1.check",
+        "question": "If x>=60 is tested first, what would x=95 receive under that ordering?",
+        "options": [
+          "D",
+          "A",
+          "B",
+          "C"
+        ],
+        "correct_index": 3,
+        "explanation": "The broad first condition would select C before A is considered.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Reorder an incorrectly arranged grade-classification chain."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.04.v1",
+    "slug": "kinetic.beginner.branching.04.v1",
+    "planning_id": "expand.foundation.branching.04",
+    "version": "1.0.0",
+    "skill_id": "coding.conditionals",
+    "srs_concept_tag": "coding.conditionals",
+    "title": "Nested decisions",
+    "domain": "shared_programming",
+    "description": "Nested decisions evaluate an inner condition only inside a selected outer branch.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Nested decisions",
+      "Compare nested checks with a combined AND condition when distinct error messages are not needed."
+    ],
+    "concept_explanation": {
+      "title": "Nested decisions",
+      "text": "Nested decisions evaluate an inner condition only inside a selected outer branch. Use nesting when a later question depends on an earlier answer. Keep indentation or braces clear, and simplify to a compound condition when the behaviors truly match."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "If account is active: if balance>=fee: allow; else: insufficient funds. Otherwise: inactive.",
+      "explanation": "The balance test is relevant only to active accounts."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.04.v1.practice",
+        "question": "For inactive account and enough balance, which message applies?",
+        "options": [
+          "both allow and inactive",
+          "allow",
+          "insufficient funds",
+          "inactive"
+        ],
+        "correct_index": 3,
+        "explanation": "Inactive accounts skip the balance decision.",
+        "hints": [
+          "First check whether the outer branch is entered.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.04.v1.check",
+        "question": "For active account with balance below fee, which result applies?",
+        "options": [
+          "inactive",
+          "allow",
+          "insufficient funds",
+          "no result"
+        ],
+        "correct_index": 2,
+        "explanation": "Enter the outer branch, then select the inner else.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare nested checks with a combined AND condition when distinct error messages are not needed."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.05.v1",
+    "slug": "kinetic.beginner.branching.05.v1",
+    "planning_id": "expand.foundation.branching.05",
+    "version": "1.0.0",
+    "skill_id": "coding.conditionals",
+    "srs_concept_tag": "coding.conditionals",
+    "title": "Mutually exclusive cases",
+    "domain": "shared_programming",
+    "description": "An else-if chain executes at most one matching branch.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Mutually exclusive cases",
+      "Design a non-overlapping classification for scores from 0 to 100."
+    ],
+    "concept_explanation": {
+      "title": "Mutually exclusive cases",
+      "text": "An else-if chain executes at most one matching branch. An ordered chain is useful for mutually exclusive categories. Conditions can overlap numerically; ordering and the control structure decide which action runs."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "if score>=90: grade=A; elif score>=75: grade=B; else: grade=C. score=95.",
+      "explanation": "The first condition succeeds; the second is not evaluated as another branch. Grade is A."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.05.v1.practice",
+        "question": "Which grade is assigned for 95?",
+        "options": [
+          "B",
+          "C",
+          "A",
+          "Both A and B"
+        ],
+        "correct_index": 2,
+        "explanation": "The first condition succeeds; the second is not evaluated as another branch. Grade is A.",
+        "hints": [
+          "Start with the first condition.",
+          "Stop at the first selected branch."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.05.v1.check",
+        "question": "What can happen if the first two conditions become independent if statements assigning the same grade variable?",
+        "options": [
+          "Both can run and the later assignment can overwrite the first",
+          "Neither runs",
+          "Always a compile error",
+          "They become mutually exclusive automatically"
+        ],
+        "correct_index": 0,
+        "explanation": "Independent if statements do not exclude one another.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Independent if statements do not exclude one another."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Design a non-overlapping classification for scores from 0 to 100."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.06.v1",
+    "slug": "kinetic.beginner.branching.06.v1",
+    "planning_id": "expand.foundation.branching.06",
+    "version": "1.0.0",
+    "skill_id": "coding.conditionals",
+    "srs_concept_tag": "coding.conditionals",
+    "title": "Independent if statements",
+    "domain": "shared_programming",
+    "description": "Independent if statements are each evaluated in sequence; several bodies can run.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Independent if statements",
+      "Decide whether independent conditions or an exclusive chain fits multiple discount eligibility."
+    ],
+    "concept_explanation": {
+      "title": "Independent if statements",
+      "text": "Independent if statements are each evaluated in sequence; several bodies can run. This is useful when multiple actions may apply to the same input. An else-if chain instead chooses at most one branch."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "score=85; points=0; if score>=60: points+=1; if score>=80: points+=2.",
+      "explanation": "Both conditions are true, so points becomes 3."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.06.v1.practice",
+        "question": "What is points for score=70?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "Only the first condition is true, adding one.",
+        "hints": [
+          "Evaluate each condition independently.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.06.v1.check",
+        "question": "What would points be for 85 if the second if became elif?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "0"
+        ],
+        "correct_index": 0,
+        "explanation": "The successful first branch prevents evaluation of the elif.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Decide whether independent conditions or an exclusive chain fits multiple discount eligibility."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.07.v1",
+    "slug": "kinetic.beginner.branching.07.v1",
+    "planning_id": "expand.foundation.branching.07",
+    "version": "1.0.0",
+    "skill_id": "coding.comparisons",
+    "srs_concept_tag": "coding.comparisons",
+    "title": "Boundary comparisons",
+    "domain": "shared_programming",
+    "description": "Boundary comparisons decide what happens at a threshold.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "interactive_lab",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boundary comparisons",
+      "Build boundary tests for free shipping at ₹500 or above."
+    ],
+    "concept_explanation": {
+      "title": "Boundary comparisons",
+      "text": "Boundary comparisons decide what happens at a threshold. A one-character difference between > and >= can exclude an intended case. Test the threshold itself and nearby values instead of testing only typical inputs."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A minimum score of 40 qualifies. Test scores 39,40,41 against score>=40.",
+      "explanation": "The expected results are false, true, true. A strict > would wrongly reject 40."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.07.v1.practice",
+        "question": "Which condition implements minimum score 40 inclusive?",
+        "options": [
+          "score>=40",
+          "score<40",
+          "score!=40",
+          "score>40"
+        ],
+        "correct_index": 0,
+        "explanation": "The >= operator accepts equality as well as greater values.",
+        "hints": [
+          "Include the boundary itself.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.07.v1.check",
+        "question": "Which input distinguishes score>40 from score>=40?",
+        "options": [
+          "41",
+          "100",
+          "39",
+          "40"
+        ],
+        "correct_index": 3,
+        "explanation": "Only the equality case produces different outcomes.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Build boundary tests for free shipping at ₹500 or above."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.08.v1",
+    "slug": "kinetic.beginner.branching.08.v1",
+    "planning_id": "expand.foundation.branching.08",
+    "version": "1.0.0",
+    "skill_id": "coding.comparisons",
+    "srs_concept_tag": "coding.comparisons",
+    "title": "Inclusive versus exclusive ranges",
+    "domain": "shared_programming",
+    "description": "Ranges can include or exclude each endpoint independently.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Inclusive versus exclusive ranges",
+      "Translate a half-open date or array slice into two comparisons."
+    ],
+    "concept_explanation": {
+      "title": "Inclusive versus exclusive ranges",
+      "text": "Ranges can include or exclude each endpoint independently. A half-open interval [start,end) includes start and excludes end; this convention is useful for indices because its length is end−start. State the interval explicitly before writing conditions."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Valid index for length 5: 0<=i<5. Valid positions are 0,1,2,3,4.",
+      "explanation": "There are five positions. Index 5 is outside the sequence."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.08.v1.practice",
+        "question": "Which index is invalid for this range?",
+        "options": [
+          "4",
+          "5",
+          "0",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "Index 5 equals the excluded endpoint.",
+        "hints": [
+          "The upper endpoint is excluded.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.08.v1.check",
+        "question": "How many integers are in [3,8)?",
+        "options": [
+          "8",
+          "4",
+          "5",
+          "6"
+        ],
+        "correct_index": 2,
+        "explanation": "Subtract the lower endpoint from the excluded upper endpoint.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Translate a half-open date or array slice into two comparisons."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.09.v1",
+    "slug": "kinetic.beginner.branching.09.v1",
+    "planning_id": "expand.foundation.branching.09",
+    "version": "1.0.0",
+    "skill_id": "coding.conditionals",
+    "srs_concept_tag": "coding.conditionals",
+    "title": "Switch or match where supported",
+    "domain": "shared_programming",
+    "description": "A multiway selection can express discrete alternatives clearly.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Switch or match where supported",
+      "Compare a discrete menu implemented with if-else and with C switch."
+    ],
+    "concept_explanation": {
+      "title": "Switch or match where supported",
+      "text": "A multiway selection can express discrete alternatives clearly. Traditional C and C++ switch cases can fall through unless control exits; Java has both traditional and newer switch forms. Python match uses structural pattern matching, not identical switch semantics. Learn each language's contract instead of blindly translating syntax."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "C: switch(n){case 1: printf(\"A\"); break; case 2: printf(\"B\"); break; default: printf(\"?\");}",
+      "explanation": "With n=2, control starts at case 2 and break exits the switch; B is printed."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.09.v1.practice",
+        "question": "For n=3, what prints?",
+        "options": [
+          "Nothing",
+          "A",
+          "B",
+          "?"
+        ],
+        "correct_index": 3,
+        "explanation": "No numbered case matches, so default executes.",
+        "hints": [
+          "Find the matching case or fallback.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.09.v1.check",
+        "question": "In a traditional C switch, what may happen without break after a matching case?",
+        "options": [
+          "The switch repeats forever",
+          "Execution falls through into the next case body",
+          "Every case condition is retested",
+          "Compilation always fails"
+        ],
+        "correct_index": 1,
+        "explanation": "Execution can continue through subsequent labels.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Compare a discrete menu implemented with if-else and with C switch."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.10.v1",
+    "slug": "kinetic.beginner.branching.10.v1",
+    "planning_id": "expand.foundation.branching.10",
+    "version": "1.0.0",
+    "skill_id": "coding.booleans",
+    "srs_concept_tag": "coding.booleans",
+    "title": "Boolean guard simplification",
+    "domain": "shared_programming",
+    "description": "Simplify Boolean guards by reasoning about equivalence, not merely reducing the number of symbols.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Boolean guard simplification",
+      "Build a truth table to verify two equivalent access-control guards."
+    ],
+    "concept_explanation": {
+      "title": "Boolean guard simplification",
+      "text": "Simplify Boolean guards by reasoning about equivalence, not merely reducing the number of symbols. De Morgan's laws transform NOT(A AND B) into NOT A OR NOT B, and NOT(A OR B) into NOT A AND NOT B. This assumes Boolean truth values; side effects and evaluation order still require care."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "Reject when NOT(hasID AND hasTicket). Equivalent: NOT hasID OR NOT hasTicket.",
+      "explanation": "Either missing requirement causes rejection."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.10.v1.practice",
+        "question": "Which expression equals NOT(A OR B) for Boolean inputs?",
+        "options": [
+          "NOT A OR NOT B",
+          "NOT A AND NOT B",
+          "A AND B",
+          "A OR NOT B"
+        ],
+        "correct_index": 1,
+        "explanation": "Both A and B must be false for their OR to be false.",
+        "hints": [
+          "Negation of an OR requires both alternatives to be false.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.10.v1.check",
+        "question": "If A=true and B=false, what is NOT(A AND B)?",
+        "options": [
+          "True",
+          "A only",
+          "Undefined",
+          "False"
+        ],
+        "correct_index": 0,
+        "explanation": "A AND B is false, then negation makes it true.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Build a truth table to verify two equivalent access-control guards."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.branching.11.v1",
+    "slug": "kinetic.beginner.branching.11.v1",
+    "planning_id": "expand.foundation.branching.11",
+    "version": "1.0.0",
+    "skill_id": "coding.testing",
+    "srs_concept_tag": "coding.testing",
+    "title": "Decision-table testing",
+    "domain": "shared_programming",
+    "description": "A decision table lists combinations of relevant conditions and their expected outcomes.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Decision-table testing",
+      "Build a decision table for an eligibility rule with three Boolean conditions."
+    ],
+    "concept_explanation": {
+      "title": "Decision-table testing",
+      "text": "A decision table lists combinations of relevant conditions and their expected outcomes. It turns verbal rules into explicit cases and reveals missing or contradictory branches. Include all relevant combinations for a small set of Boolean conditions."
+    },
+    "worked_example": {
+      "title": "Trace the mechanism",
+      "problem": "A discount applies only when member AND purchase>=500. The four cases are neither, member only, threshold only, and both.",
+      "explanation": "Only the both-true case receives the discount."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.branching.11.v1.practice",
+        "question": "How many combinations exist for two independent Boolean inputs?",
+        "options": [
+          "3",
+          "4",
+          "8",
+          "2"
+        ],
+        "correct_index": 1,
+        "explanation": "Two choices times two choices gives four combinations.",
+        "hints": [
+          "Each of the two inputs has two choices.",
+          "Trace each relevant condition and state change before choosing."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.branching.11.v1.check",
+        "question": "Which test reveals an accidental OR in place of AND?",
+        "options": [
+          "Member true, threshold false",
+          "Repeat both true",
+          "Both true",
+          "Both false"
+        ],
+        "correct_index": 0,
+        "explanation": "The intended rule rejects that case, while OR accepts it.",
+        "hints": [
+          "Recall the branching rule before looking at choices.",
+          "Trace the relevant condition and its selected branch."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Build a decision table for an eligibility rule with three Boolean conditions."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.loops.14.v1",
+    "slug": "kinetic.beginner.loops.14.v1",
+    "planning_id": "expand.foundation.loops.14",
+    "version": "1.0.0",
+    "skill_id": "coding.loops",
+    "srs_concept_tag": "coding.loops",
+    "title": "Counter pattern",
+    "domain": "shared_programming",
+    "description": "A counter records how many events satisfy a condition.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Counter pattern",
+      "Write a function to count odd values without summing them."
+    ],
+    "concept_explanation": {
+      "title": "Counter pattern",
+      "text": "A counter records how many events satisfy a condition. Initialize it once before the loop, then increment only for matching items. It is different from an accumulator that sums the actual values."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "a=[2,7,4,9]; count=0; for each x: if x>5: count=count+1",
+      "explanation": "Only 7 and 9 match, so the counter goes 0,0,1,1,2."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.loops.14.v1.practice",
+        "question": "What is count after processing the first three values?",
+        "options": [
+          "3",
+          "1",
+          "2",
+          "13"
+        ],
+        "correct_index": 1,
+        "explanation": "Only 7 and 9 match, so the counter goes 0,0,1,1,2.",
+        "hints": [
+          "Check the condition for 2, 7 and 4.",
+          "Increment only when a value exceeds 5."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.loops.14.v1.check",
+        "question": "What is the final count?",
+        "options": [
+          "4",
+          "16",
+          "2",
+          "22"
+        ],
+        "correct_index": 2,
+        "explanation": "There are exactly two qualifying values.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "There are exactly two qualifying values."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Write a function to count odd values without summing them."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.functions.04.v1",
+    "slug": "kinetic.beginner.functions.04.v1",
+    "planning_id": "expand.foundation.functions.04",
+    "version": "1.0.0",
+    "skill_id": "coding.return_values",
+    "srs_concept_tag": "coding.return_values",
+    "title": "Return versus print",
+    "domain": "shared_programming",
+    "description": "Printing communicates with the user or output stream.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Return versus print",
+      "Separate a calculation function from the function that formats and prints its result."
+    ],
+    "concept_explanation": {
+      "title": "Return versus print",
+      "text": "Printing communicates with the user or output stream. Returning gives a computed value to the caller, which can use it in another expression. A function may do either or both. In Python, a function reaching its end without an explicit return yields None."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "def double(x): return x*2\\ny=double(4)+1",
+      "explanation": "double returns 8, allowing the caller to calculate y=9. No print occurs unless another statement requests it."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.functions.04.v1.practice",
+        "question": "What is y?",
+        "options": [
+          "8",
+          "4",
+          "None",
+          "9"
+        ],
+        "correct_index": 3,
+        "explanation": "double returns 8, allowing the caller to calculate y=9. No print occurs unless another statement requests it.",
+        "hints": [
+          "Evaluate the function result first.",
+          "Add one to the returned value."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.functions.04.v1.check",
+        "question": "If double prints x*2 instead of returning it, what does double(4) return in Python?",
+        "options": [
+          "8",
+          "None",
+          "4",
+          "A string"
+        ],
+        "correct_index": 1,
+        "explanation": "A print call is not a return statement.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "A print call is not a return statement."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Separate a calculation function from the function that formats and prints its result."
+    },
+    "source_provenance": {
+      "source": "original authored beginner curriculum"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "lesson_id": "kinetic.beginner.collections.01.v1",
+    "slug": "kinetic.beginner.collections.01.v1",
+    "planning_id": "expand.foundation.collections.01",
+    "version": "1.0.0",
+    "skill_id": "dsa.arrays",
+    "srs_concept_tag": "dsa.arrays",
+    "title": "Array index versus value",
+    "domain": "shared_programming",
+    "description": "An index identifies a position; a value is what the position contains.",
+    "difficulty": "beginner",
+    "est_minutes": 9,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Array index versus value",
+      "Implement first occurrence and count occurrences as separate array functions."
+    ],
+    "concept_explanation": {
+      "title": "Array index versus value",
+      "text": "An index identifies a position; a value is what the position contains. In the zero-based indexed sequence used here, valid indices run from 0 to length minus one. Values can repeat or happen to equal indices without changing this distinction."
+    },
+    "worked_example": {
+      "title": "Connect the rule to a concrete example",
+      "problem": "a=[5,0,5,9]; a[1] is 0; a[3] is 9.",
+      "explanation": "The two occurrences of value 5 have indices 0 and 2. Value 0 is stored at index 1."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.beginner.collections.01.v1.practice",
+        "question": "Which index stores value 0?",
+        "options": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ],
+        "correct_index": 1,
+        "explanation": "The two occurrences of value 5 have indices 0 and 2. Value 0 is stored at index 1.",
+        "hints": [
+          "Read the labels of the positions.",
+          "Start counting positions from zero."
+        ]
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.beginner.collections.01.v1.check",
+        "question": "What are all indices containing 5?",
+        "options": [
+          "5",
+          "1 and 3",
+          "0 and 2",
+          "0 only"
+        ],
+        "correct_index": 2,
+        "explanation": "Search each position, not the numerical index value.",
+        "hints": [
+          "Recall the rule from the explanation without looking at the answer.",
+          "Search each position, not the numerical index value."
+        ]
+      }
+    ],
+    "transfer_task": {
+      "title": "Transfer to a new situation",
+      "problem": "Implement first occurrence and count occurrences as separate array functions."
     },
     "source_provenance": {
       "source": "original authored beginner curriculum"
