@@ -1,0 +1,1792 @@
+[
+  {
+    "slug": "kinetic.dsa.pattern.greedy.01.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.01.v3",
+    "planning_id": "expand.pattern.greedy.01",
+    "title": "Local choice",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "A greedy algorithm commits to a locally preferred feasible choice. For minimum number of identical-capacity containers when items are divisible, repeatedly fill one container to capacity; the lower bound ceil(total/capacity) is achievable. This proof does not apply to indivisible bin packing.",
+    "concept_explanation": {
+      "title": "Local choice",
+      "text": "A greedy algorithm commits to a locally preferred feasible choice. For minimum number of identical-capacity containers when items are divisible, repeatedly fill one container to capacity; the lower bound ceil(total/capacity) is achievable. This proof does not apply to indivisible bin packing."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Local choice",
+      "Give an indivisible packing case where a particular local packing order is suboptimal."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[9]\nn=len(a)\nprint(a[0]//4+int(a[0]%4!=0))\n",
+      "expected_stdout": "3\n",
+      "explanation": "A greedy algorithm commits to a locally preferred feasible choice. For minimum number of identical-capacity containers when items are divisible, repeatedly fill one container to capacity; the lower bound ceil(total/capacity) is achievable. This proof does not apply to indivisible bin packing.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Partial last",
+          "code": "a=[9]\nn=len(a)\nprint(a[0]//4+int(a[0]%4!=0))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Two full containers and one partial."
+        },
+        {
+          "label": "Exact",
+          "code": "a=[12]\nn=len(a)\nprint(a[0]//4+int(a[0]%4!=0))\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Three full containers."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(1) arithmetic for the count.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Partial last",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={9};int n=1;\nprintf(\"%lld\\n\",(long long)(a[0]/4+(a[0]%4!=0?1:0)));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Two full containers and one partial."
+            },
+            {
+              "label": "Exact",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[1]={12};int n=1;\nprintf(\"%lld\\n\",(long long)(a[0]/4+(a[0]%4!=0?1:0)));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three full containers."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(1) arithmetic for the count.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Partial last",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={9};int n=(int)a.size();\nstd::cout<<(a[0]/4+(a[0]%4!=0?1:0))<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Two full containers and one partial."
+            },
+            {
+              "label": "Exact",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={12};int n=(int)a.size();\nstd::cout<<(a[0]/4+(a[0]%4!=0?1:0))<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three full containers."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(1) arithmetic for the count.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Partial last",
+              "code": "a=[9]\nn=len(a)\nprint(a[0]//4+int(a[0]%4!=0))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Two full containers and one partial."
+            },
+            {
+              "label": "Exact",
+              "code": "a=[12]\nn=len(a)\nprint(a[0]//4+int(a[0]%4!=0))\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three full containers."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(1) arithmetic for the count.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Partial last",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={9};int n=a.length;\nSystem.out.println(a[0]/4+(a[0]%4!=0?1:0));\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Two full containers and one partial."
+            },
+            {
+              "label": "Exact",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={12};int n=a.length;\nSystem.out.println(a[0]/4+(a[0]%4!=0?1:0));\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Three full containers."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.01.v3.practice",
+        "question": "Predict the exact output of \"Exact\".",
+        "options": [
+          "No output",
+          "3",
+          "An error occurs",
+          "0"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Derive a lower bound from total capacity.",
+          "Divisibility makes filling to capacity possible."
+        ],
+        "explanation": "Three full containers."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.01.v3.check",
+        "question": "Why is this local fill rule optimal for divisible items?",
+        "options": [
+          "All greedy algorithms are optimal",
+          "Items must be indivisible",
+          "Each container holds at most capacity and the lower bound is achievable",
+          "The first container always remains empty"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Derive a lower bound from total capacity.",
+          "Divisibility makes filling to capacity possible."
+        ],
+        "explanation": "A greedy algorithm commits to a locally preferred feasible choice. For minimum number of identical-capacity containers when items are divisible, repeatedly fill one container to capacity; the lower bound ceil(total/capacity) is achievable. This proof does not apply to indivisible bin packing."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Give an indivisible packing case where a particular local packing order is suboptimal."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.02.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.02.v3",
+    "planning_id": "expand.pattern.greedy.02",
+    "title": "Feasibility",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Feasibility checks enforce constraints before accepting a candidate. In a bounded budget, take ascending nonnegative item costs while each fits. If maximizing count with equal benefit, this produces a longest affordable cheapest prefix.",
+    "concept_explanation": {
+      "title": "Feasibility",
+      "text": "Feasibility checks enforce constraints before accepting a candidate. In a bounded budget, take ascending nonnegative item costs while each fits. If maximizing count with equal benefit, this produces a longest affordable cheapest prefix."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Feasibility",
+      "Prove that any k items cost at least the k cheapest items."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,3,9]\nn=len(a)\nrem=6;c=0\nfor x in a:\n    if x>rem:break\n    rem-=x;c+=1\nprint(c)\n",
+      "expected_stdout": "3\n",
+      "explanation": "Feasibility checks enforce constraints before accepting a candidate. In a bounded budget, take ascending nonnegative item costs while each fits. If maximizing count with equal benefit, this produces a longest affordable cheapest prefix.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Budget six",
+          "code": "a=[1,2,3,9]\nn=len(a)\nrem=6;c=0\nfor x in a:\n    if x>rem:break\n    rem-=x;c+=1\nprint(c)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Costs 1+2+3 exactly fit."
+        },
+        {
+          "label": "Nothing fits",
+          "code": "a=[4,7,8]\nn=len(a)\nrem=3;c=0\nfor x in a:\n    if x>rem:break\n    rem-=x;c+=1\nprint(c)\n",
+          "illustrative_output": "0\n",
+          "reasoning": "The cheapest item exceeds budget."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(n) after sorting; O(n log n) including sorting.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Budget six",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,3,9};int n=4;\nint rem=6,c=0;for(int i=0;i<n;i++){if(a[i]>rem)break;rem-=a[i];c++;}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Costs 1+2+3 exactly fit."
+            },
+            {
+              "label": "Nothing fits",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={4,7,8};int n=3;\nint rem=3,c=0;for(int i=0;i<n;i++){if(a[i]>rem)break;rem-=a[i];c++;}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The cheapest item exceeds budget."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(n) after sorting; O(n log n) including sorting.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Budget six",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,9};int n=(int)a.size();\nint rem=6,c=0;for(int i=0;i<n;i++){if(a[i]>rem)break;rem-=a[i];c++;}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Costs 1+2+3 exactly fit."
+            },
+            {
+              "label": "Nothing fits",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,7,8};int n=(int)a.size();\nint rem=3,c=0;for(int i=0;i<n;i++){if(a[i]>rem)break;rem-=a[i];c++;}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The cheapest item exceeds budget."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(n) after sorting; O(n log n) including sorting.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Budget six",
+              "code": "a=[1,2,3,9]\nn=len(a)\nrem=6;c=0\nfor x in a:\n    if x>rem:break\n    rem-=x;c+=1\nprint(c)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Costs 1+2+3 exactly fit."
+            },
+            {
+              "label": "Nothing fits",
+              "code": "a=[4,7,8]\nn=len(a)\nrem=3;c=0\nfor x in a:\n    if x>rem:break\n    rem-=x;c+=1\nprint(c)\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The cheapest item exceeds budget."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(n) after sorting; O(n log n) including sorting.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Budget six",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,9};int n=a.length;\nint rem=6,c=0;for(int i=0;i<n;i++){if(a[i]>rem)break;rem-=a[i];c++;}System.out.println(c);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Costs 1+2+3 exactly fit."
+            },
+            {
+              "label": "Nothing fits",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,7,8};int n=a.length;\nint rem=3,c=0;for(int i=0;i<n;i++){if(a[i]>rem)break;rem-=a[i];c++;}System.out.println(c);\n}}\n",
+              "illustrative_output": "0\n",
+              "reasoning": "The cheapest item exceeds budget."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.02.v3.practice",
+        "question": "Predict the exact output of \"Nothing fits\".",
+        "options": [
+          "3",
+          "No output",
+          "0",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "A feasible solution stays within budget.",
+          "The input is sorted ascending."
+        ],
+        "explanation": "The cheapest item exceeds budget."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.02.v3.check",
+        "question": "Which condition is checked before accepting a cost?",
+        "options": [
+          "cost equals original budget",
+          "cost is largest available",
+          "cost is odd",
+          "cost <= remaining budget"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "A feasible solution stays within budget.",
+          "The input is sorted ascending."
+        ],
+        "explanation": "Feasibility checks enforce constraints before accepting a candidate. In a bounded budget, take ascending nonnegative item costs while each fits. If maximizing count with equal benefit, this produces a longest affordable cheapest prefix."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Prove that any k items cost at least the k cheapest items."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.03.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.03.v3",
+    "planning_id": "expand.pattern.greedy.03",
+    "title": "Exchange argument",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "An exchange argument transforms an optimal solution to include a greedy choice without worsening its objective. For selecting one affordable item of equal benefit, replacing a selected expensive item with a cheaper item preserves feasibility and benefit. The fixture reports remaining budget before and after exchange.",
+    "concept_explanation": {
+      "title": "Exchange argument",
+      "text": "An exchange argument transforms an optimal solution to include a greedy choice without worsening its objective. For selecting one affordable item of equal benefit, replacing a selected expensive item with a cheaper item preserves feasibility and benefit. The fixture reports remaining budget before and after exchange."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Exchange argument",
+      "Write the exchange proof for selecting the maximum count of affordable equal-benefit items."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[7,3]\nn=len(a)\nprint(10-a[0],10-a[1])\n",
+      "expected_stdout": "3 7\n",
+      "explanation": "An exchange argument transforms an optimal solution to include a greedy choice without worsening its objective. For selecting one affordable item of equal benefit, replacing a selected expensive item with a cheaper item preserves feasibility and benefit. The fixture reports remaining budget before and after exchange.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Exchange",
+          "code": "a=[7,3]\nn=len(a)\nprint(10-a[0],10-a[1])\n",
+          "illustrative_output": "3 7\n",
+          "reasoning": "Replace cost 7 with cost 3."
+        },
+        {
+          "label": "Equal cost",
+          "code": "a=[4,4]\nn=len(a)\nprint(8-a[0],8-a[1])\n",
+          "illustrative_output": "4 4\n",
+          "reasoning": "The replacement does not change slack."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(1) exchange illustration.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Exchange",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={7,3};int n=2;\nprintf(\"%lld %lld\\n\",(long long)(10-a[0]),(long long)(10-a[1]));\nreturn 0;}\n",
+              "illustrative_output": "3 7\n",
+              "reasoning": "Replace cost 7 with cost 3."
+            },
+            {
+              "label": "Equal cost",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[2]={4,4};int n=2;\nprintf(\"%lld %lld\\n\",(long long)(8-a[0]),(long long)(8-a[1]));\nreturn 0;}\n",
+              "illustrative_output": "4 4\n",
+              "reasoning": "The replacement does not change slack."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(1) exchange illustration.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Exchange",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={7,3};int n=(int)a.size();\nstd::cout<<(10-a[0])<<\" \"<<(10-a[1])<<\"\\n\";\n}\n",
+              "illustrative_output": "3 7\n",
+              "reasoning": "Replace cost 7 with cost 3."
+            },
+            {
+              "label": "Equal cost",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,4};int n=(int)a.size();\nstd::cout<<(8-a[0])<<\" \"<<(8-a[1])<<\"\\n\";\n}\n",
+              "illustrative_output": "4 4\n",
+              "reasoning": "The replacement does not change slack."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(1) exchange illustration.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Exchange",
+              "code": "a=[7,3]\nn=len(a)\nprint(10-a[0],10-a[1])\n",
+              "illustrative_output": "3 7\n",
+              "reasoning": "Replace cost 7 with cost 3."
+            },
+            {
+              "label": "Equal cost",
+              "code": "a=[4,4]\nn=len(a)\nprint(8-a[0],8-a[1])\n",
+              "illustrative_output": "4 4\n",
+              "reasoning": "The replacement does not change slack."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(1) exchange illustration.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Exchange",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={7,3};int n=a.length;\nSystem.out.println((10-a[0])+\" \"+(10-a[1]));\n}}\n",
+              "illustrative_output": "3 7\n",
+              "reasoning": "Replace cost 7 with cost 3."
+            },
+            {
+              "label": "Equal cost",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,4};int n=a.length;\nSystem.out.println((8-a[0])+\" \"+(8-a[1]));\n}}\n",
+              "illustrative_output": "4 4\n",
+              "reasoning": "The replacement does not change slack."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.03.v3.practice",
+        "question": "Predict the exact output of \"Equal cost\".",
+        "options": [
+          "3 7",
+          "No output",
+          "An error occurs",
+          "4 4"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Replace a chosen item by the greedy one.",
+          "Check whether any constraints become worse."
+        ],
+        "explanation": "The replacement does not change slack."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.03.v3.check",
+        "question": "What must an exchange proof preserve?",
+        "options": [
+          "Feasibility and objective quality",
+          "Exact input order in every problem",
+          "The original choice regardless of cost",
+          "Every rejected candidate"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Replace a chosen item by the greedy one.",
+          "Check whether any constraints become worse."
+        ],
+        "explanation": "An exchange argument transforms an optimal solution to include a greedy choice without worsening its objective. For selecting one affordable item of equal benefit, replacing a selected expensive item with a cheaper item preserves feasibility and benefit. The fixture reports remaining budget before and after exchange."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write the exchange proof for selecting the maximum count of affordable equal-benefit items."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.04.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.04.v3",
+    "planning_id": "expand.pattern.greedy.04",
+    "title": "Activity selection",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Activity selection is greedy under the unweighted maximum-count objective. Given end-sorted nonempty half-open activities, accept each compatible earliest-finishing one. Its earlier finish leaves at least as many future choices.",
+    "concept_explanation": {
+      "title": "Activity selection",
+      "text": "Activity selection is greedy under the unweighted maximum-count objective. Given end-sorted nonempty half-open activities, accept each compatible earliest-finishing one. Its earlier finish leaves at least as many future choices."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Activity selection",
+      "Compare earliest finish with earliest start on a counterexample."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,2,2,4,3,5,5,6]\nn=len(a)\nend=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=end:end=a[i+1];c+=1\nprint(c)\n",
+      "expected_stdout": "3\n",
+      "explanation": "Activity selection is greedy under the unweighted maximum-count objective. Given end-sorted nonempty half-open activities, accept each compatible earliest-finishing one. Its earlier finish leaves at least as many future choices.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Compatible",
+          "code": "a=[1,2,2,4,3,5,5,6]\nn=len(a)\nend=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=end:end=a[i+1];c+=1\nprint(c)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "Select [1,2),[2,4),[5,6)."
+        },
+        {
+          "label": "Nested",
+          "code": "a=[2,3,1,5,5,7]\nn=len(a)\nend=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=end:end=a[i+1];c+=1\nprint(c)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Choose the shorter ending activity and the later one."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(n) after sorting; O(n log n) total.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Compatible",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[8]={1,2,2,4,3,5,5,6};int n=8;\nint end=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=end){end=a[i+1];c++;}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Select [1,2),[2,4),[5,6)."
+            },
+            {
+              "label": "Nested",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={2,3,1,5,5,7};int n=6;\nint end=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=end){end=a[i+1];c++;}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Choose the shorter ending activity and the later one."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(n) after sorting; O(n log n) total.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Compatible",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,2,4,3,5,5,6};int n=(int)a.size();\nint end=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=end){end=a[i+1];c++;}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Select [1,2),[2,4),[5,6)."
+            },
+            {
+              "label": "Nested",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,3,1,5,5,7};int n=(int)a.size();\nint end=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=end){end=a[i+1];c++;}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Choose the shorter ending activity and the later one."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(n) after sorting; O(n log n) total.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Compatible",
+              "code": "a=[1,2,2,4,3,5,5,6]\nn=len(a)\nend=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=end:end=a[i+1];c+=1\nprint(c)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Select [1,2),[2,4),[5,6)."
+            },
+            {
+              "label": "Nested",
+              "code": "a=[2,3,1,5,5,7]\nn=len(a)\nend=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=end:end=a[i+1];c+=1\nprint(c)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Choose the shorter ending activity and the later one."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(n) after sorting; O(n log n) total.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Compatible",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,2,4,3,5,5,6};int n=a.length;\nint end=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=end){end=a[i+1];c++;}System.out.println(c);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "Select [1,2),[2,4),[5,6)."
+            },
+            {
+              "label": "Nested",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,3,1,5,5,7};int n=a.length;\nint end=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=end){end=a[i+1];c++;}System.out.println(c);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Choose the shorter ending activity and the later one."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.04.v3.practice",
+        "question": "Predict the exact output of \"Nested\".",
+        "options": [
+          "2",
+          "3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "All activities contribute one to the objective.",
+          "The earliest finish leaves the broadest remaining time."
+        ],
+        "explanation": "Choose the shorter ending activity and the later one."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.04.v3.check",
+        "question": "What objective is guaranteed by earliest finish under this contract?",
+        "options": [
+          "Maximum arbitrary total reward",
+          "Maximum number of nonoverlapping activities",
+          "Maximum occupied duration",
+          "Minimum first start"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "All activities contribute one to the objective.",
+          "The earliest finish leaves the broadest remaining time."
+        ],
+        "explanation": "Activity selection is greedy under the unweighted maximum-count objective. Given end-sorted nonempty half-open activities, accept each compatible earliest-finishing one. Its earlier finish leaves at least as many future choices."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare earliest finish with earliest start on a counterexample."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.05.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.05.v3",
+    "planning_id": "expand.pattern.greedy.05",
+    "title": "Fractional knapsack",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Fractional knapsack allows taking any fraction of an item, so select by descending value/weight density. For the bounded fixtures, values are exact multiples of positive weights; the input is already density sorted and the result uses exact integer arithmetic.",
+    "concept_explanation": {
+      "title": "Fractional knapsack",
+      "text": "Fractional knapsack allows taking any fraction of an item, so select by descending value/weight density. For the bounded fixtures, values are exact multiples of positive weights; the input is already density sorted and the result uses exact integer arithmetic."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Fractional knapsack",
+      "Handle nonintegral densities using exact ratios or a specified numerical tolerance."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,10,4,12,3,3]\nn=len(a)\ncap=4;total=0\nfor w,v in zip(a[::2],a[1::2]):\n    take=min(w,cap);total+=take*(v//w);cap-=take\nprint(total)\n",
+      "expected_stdout": "16\n",
+      "explanation": "Fractional knapsack allows taking any fraction of an item, so select by descending value/weight density. For the bounded fixtures, values are exact multiples of positive weights; the input is already density sorted and the result uses exact integer arithmetic.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Fraction needed",
+          "code": "a=[2,10,4,12,3,3]\nn=len(a)\ncap=4;total=0\nfor w,v in zip(a[::2],a[1::2]):\n    take=min(w,cap);total+=take*(v//w);cap-=take\nprint(total)\n",
+          "illustrative_output": "16\n",
+          "reasoning": "Take all weight 2 at density 5, then two units at density 3."
+        },
+        {
+          "label": "Small capacity",
+          "code": "a=[3,12,2,6]\nn=len(a)\ncap=2;total=0\nfor w,v in zip(a[::2],a[1::2]):\n    take=min(w,cap);total+=take*(v//w);cap-=take\nprint(total)\n",
+          "illustrative_output": "8\n",
+          "reasoning": "Take two units at density 4."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(n) after density sorting; O(n log n) total.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Fraction needed",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={2,10,4,12,3,3};int n=6;\nint cap=4,total=0;for(int i=0;i<n&&cap>0;i+=2){int take=a[i]<cap?a[i]:cap;total+=take*(a[i+1]/a[i]);cap-=take;}printf(\"%lld\\n\",(long long)(total));\nreturn 0;}\n",
+              "illustrative_output": "16\n",
+              "reasoning": "Take all weight 2 at density 5, then two units at density 3."
+            },
+            {
+              "label": "Small capacity",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={3,12,2,6};int n=4;\nint cap=2,total=0;for(int i=0;i<n&&cap>0;i+=2){int take=a[i]<cap?a[i]:cap;total+=take*(a[i+1]/a[i]);cap-=take;}printf(\"%lld\\n\",(long long)(total));\nreturn 0;}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Take two units at density 4."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(n) after density sorting; O(n log n) total.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Fraction needed",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,10,4,12,3,3};int n=(int)a.size();\nint cap=4,total=0;for(int i=0;i<n&&cap>0;i+=2){int take=a[i]<cap?a[i]:cap;total+=take*(a[i+1]/a[i]);cap-=take;}std::cout<<(total)<<\"\\n\";\n}\n",
+              "illustrative_output": "16\n",
+              "reasoning": "Take all weight 2 at density 5, then two units at density 3."
+            },
+            {
+              "label": "Small capacity",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={3,12,2,6};int n=(int)a.size();\nint cap=2,total=0;for(int i=0;i<n&&cap>0;i+=2){int take=a[i]<cap?a[i]:cap;total+=take*(a[i+1]/a[i]);cap-=take;}std::cout<<(total)<<\"\\n\";\n}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Take two units at density 4."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(n) after density sorting; O(n log n) total.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Fraction needed",
+              "code": "a=[2,10,4,12,3,3]\nn=len(a)\ncap=4;total=0\nfor w,v in zip(a[::2],a[1::2]):\n    take=min(w,cap);total+=take*(v//w);cap-=take\nprint(total)\n",
+              "illustrative_output": "16\n",
+              "reasoning": "Take all weight 2 at density 5, then two units at density 3."
+            },
+            {
+              "label": "Small capacity",
+              "code": "a=[3,12,2,6]\nn=len(a)\ncap=2;total=0\nfor w,v in zip(a[::2],a[1::2]):\n    take=min(w,cap);total+=take*(v//w);cap-=take\nprint(total)\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Take two units at density 4."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(n) after density sorting; O(n log n) total.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Fraction needed",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,10,4,12,3,3};int n=a.length;\nint cap=4,total=0;for(int i=0;i<n&&cap>0;i+=2){int take=a[i]<cap?a[i]:cap;total+=take*(a[i+1]/a[i]);cap-=take;}System.out.println(total);\n}}\n",
+              "illustrative_output": "16\n",
+              "reasoning": "Take all weight 2 at density 5, then two units at density 3."
+            },
+            {
+              "label": "Small capacity",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={3,12,2,6};int n=a.length;\nint cap=2,total=0;for(int i=0;i<n&&cap>0;i+=2){int take=a[i]<cap?a[i]:cap;total+=take*(a[i+1]/a[i]);cap-=take;}System.out.println(total);\n}}\n",
+              "illustrative_output": "8\n",
+              "reasoning": "Take two units at density 4."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.05.v3.practice",
+        "question": "Predict the exact output of \"Small capacity\".",
+        "options": [
+          "16",
+          "8",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare value gained per unit of capacity.",
+          "An indivisible item cannot always be partially replaced."
+        ],
+        "explanation": "Take two units at density 4."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.05.v3.check",
+        "question": "Why does density sorting work for fractional but not necessarily 0/1 knapsack?",
+        "options": [
+          "0/1 items are always divisible",
+          "Every density is equal",
+          "Fractions permit exchanging equal weights between items",
+          "Greedy avoids considering capacity"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare value gained per unit of capacity.",
+          "An indivisible item cannot always be partially replaced."
+        ],
+        "explanation": "Fractional knapsack allows taking any fraction of an item, so select by descending value/weight density. For the bounded fixtures, values are exact multiples of positive weights; the input is already density sorted and the result uses exact integer arithmetic."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Handle nonintegral densities using exact ratios or a specified numerical tolerance."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.06.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.06.v3",
+    "planning_id": "expand.pattern.greedy.06",
+    "title": "Job sequencing assumptions",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Unit-duration job sequencing with deadlines and nonnegative profits can choose jobs in descending profit order, placing each in the latest free slot no later than its deadline. The latest placement preserves earlier slots for tighter deadlines. Input triples are simplified to deadline/profit pairs already profit sorted.",
+    "concept_explanation": {
+      "title": "Job sequencing assumptions",
+      "text": "Unit-duration job sequencing with deadlines and nonnegative profits can choose jobs in descending profit order, placing each in the latest free slot no later than its deadline. The latest placement preserves earlier slots for tighter deadlines. Input triples are simplified to deadline/profit pairs already profit sorted."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Job sequencing assumptions",
+      "Test different deadlines and explain why arbitrary-duration jobs break this rule."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[2,50,1,40,2,20]\nn=len(a)\nused=set();profit=0\nfor i in range(0,n,2):\n    for t in range(a[i],0,-1):\n        if t not in used:used.add(t);profit+=a[i+1];break\nprint(profit)\n",
+      "expected_stdout": "90\n",
+      "explanation": "Unit-duration job sequencing with deadlines and nonnegative profits can choose jobs in descending profit order, placing each in the latest free slot no later than its deadline. The latest placement preserves earlier slots for tighter deadlines. Input triples are simplified to deadline/profit pairs already profit sorted.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Three jobs",
+          "code": "a=[2,50,1,40,2,20]\nn=len(a)\nused=set();profit=0\nfor i in range(0,n,2):\n    for t in range(a[i],0,-1):\n        if t not in used:used.add(t);profit+=a[i+1];break\nprint(profit)\n",
+          "illustrative_output": "90\n",
+          "reasoning": "Place 50 at slot 2, 40 at slot 1."
+        },
+        {
+          "label": "Same deadline",
+          "code": "a=[1,30,1,20]\nn=len(a)\nused=set();profit=0\nfor i in range(0,n,2):\n    for t in range(a[i],0,-1):\n        if t not in used:used.add(t);profit+=a[i+1];break\nprint(profit)\n",
+          "illustrative_output": "30\n",
+          "reasoning": "Only the highest profit fits."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(nD) slot scan after sorting; D maximum deadline, bounded fixture.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Three jobs",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={2,50,1,40,2,20};int n=6;\nint used[8]={0};int profit=0;for(int i=0;i<n;i+=2)for(int t=a[i];t>=1;t--)if(used[t]==0){used[t]=1;profit+=a[i+1];break;}printf(\"%lld\\n\",(long long)(profit));\nreturn 0;}\n",
+              "illustrative_output": "90\n",
+              "reasoning": "Place 50 at slot 2, 40 at slot 1."
+            },
+            {
+              "label": "Same deadline",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,30,1,20};int n=4;\nint used[8]={0};int profit=0;for(int i=0;i<n;i+=2)for(int t=a[i];t>=1;t--)if(used[t]==0){used[t]=1;profit+=a[i+1];break;}printf(\"%lld\\n\",(long long)(profit));\nreturn 0;}\n",
+              "illustrative_output": "30\n",
+              "reasoning": "Only the highest profit fits."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(nD) slot scan after sorting; D maximum deadline, bounded fixture.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Three jobs",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,50,1,40,2,20};int n=(int)a.size();\nint used[8]={0};int profit=0;for(int i=0;i<n;i+=2)for(int t=a[i];t>=1;t--)if(used[t]==0){used[t]=1;profit+=a[i+1];break;}std::cout<<(profit)<<\"\\n\";\n}\n",
+              "illustrative_output": "90\n",
+              "reasoning": "Place 50 at slot 2, 40 at slot 1."
+            },
+            {
+              "label": "Same deadline",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,30,1,20};int n=(int)a.size();\nint used[8]={0};int profit=0;for(int i=0;i<n;i+=2)for(int t=a[i];t>=1;t--)if(used[t]==0){used[t]=1;profit+=a[i+1];break;}std::cout<<(profit)<<\"\\n\";\n}\n",
+              "illustrative_output": "30\n",
+              "reasoning": "Only the highest profit fits."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(nD) slot scan after sorting; D maximum deadline, bounded fixture.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Three jobs",
+              "code": "a=[2,50,1,40,2,20]\nn=len(a)\nused=set();profit=0\nfor i in range(0,n,2):\n    for t in range(a[i],0,-1):\n        if t not in used:used.add(t);profit+=a[i+1];break\nprint(profit)\n",
+              "illustrative_output": "90\n",
+              "reasoning": "Place 50 at slot 2, 40 at slot 1."
+            },
+            {
+              "label": "Same deadline",
+              "code": "a=[1,30,1,20]\nn=len(a)\nused=set();profit=0\nfor i in range(0,n,2):\n    for t in range(a[i],0,-1):\n        if t not in used:used.add(t);profit+=a[i+1];break\nprint(profit)\n",
+              "illustrative_output": "30\n",
+              "reasoning": "Only the highest profit fits."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(nD) slot scan after sorting; D maximum deadline, bounded fixture.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Three jobs",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,50,1,40,2,20};int n=a.length;\nint[] used=new int[8];int profit=0;for(int i=0;i<n;i+=2)for(int t=a[i];t>=1;t--)if(used[t]==0){used[t]=1;profit+=a[i+1];break;}System.out.println(profit);\n}}\n",
+              "illustrative_output": "90\n",
+              "reasoning": "Place 50 at slot 2, 40 at slot 1."
+            },
+            {
+              "label": "Same deadline",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,30,1,20};int n=a.length;\nint[] used=new int[8];int profit=0;for(int i=0;i<n;i+=2)for(int t=a[i];t>=1;t--)if(used[t]==0){used[t]=1;profit+=a[i+1];break;}System.out.println(profit);\n}}\n",
+              "illustrative_output": "30\n",
+              "reasoning": "Only the highest profit fits."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.06.v3.practice",
+        "question": "Predict the exact output of \"Same deadline\".",
+        "options": [
+          "90",
+          "No output",
+          "30",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Jobs each occupy one slot.",
+          "Earlier free slots are more restrictive resources."
+        ],
+        "explanation": "Only the highest profit fits."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.06.v3.check",
+        "question": "Why place an accepted job in the latest available slot?",
+        "options": [
+          "Every job must finish after deadline",
+          "It maximizes duration",
+          "It sorts by task name",
+          "Preserve earlier slots for jobs with tighter deadlines"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Jobs each occupy one slot.",
+          "Earlier free slots are more restrictive resources."
+        ],
+        "explanation": "Unit-duration job sequencing with deadlines and nonnegative profits can choose jobs in descending profit order, placing each in the latest free slot no later than its deadline. The latest placement preserves earlier slots for tighter deadlines. Input triples are simplified to deadline/profit pairs already profit sorted."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Test different deadlines and explain why arbitrary-duration jobs break this rule."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.07.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.07.v3",
+    "planning_id": "expand.pattern.greedy.07",
+    "title": "Minimum platforms",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Minimum platforms equals peak simultaneous trains under the specified time convention. Here an arrival at an existing departure time needs a separate platform (closed occupancy); this differs from half-open meeting-room semantics.",
+    "concept_explanation": {
+      "title": "Minimum platforms",
+      "text": "Minimum platforms equals peak simultaneous trains under the specified time convention. Here an arrival at an existing departure time needs a separate platform (closed occupancy); this differs from half-open meeting-room semantics."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Minimum platforms",
+      "Implement sorted events and compare closed versus half-open answers."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[1,3,3,5]\nn=len(a)\nprint(max(sum(s<=t<=e for s,e in zip(a[::2],a[1::2])) for t in a[::2]))\n",
+      "expected_stdout": "2\n",
+      "explanation": "Minimum platforms equals peak simultaneous trains under the specified time convention. Here an arrival at an existing departure time needs a separate platform (closed occupancy); this differs from half-open meeting-room semantics.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Touching trains",
+          "code": "a=[1,3,3,5]\nn=len(a)\nprint(max(sum(s<=t<=e for s,e in zip(a[::2],a[1::2])) for t in a[::2]))\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Both trains occupy time 3."
+        },
+        {
+          "label": "Separated",
+          "code": "a=[1,2,3,4]\nn=len(a)\nprint(max(sum(s<=t<=e for s,e in zip(a[::2],a[1::2])) for t in a[::2]))\n",
+          "illustrative_output": "1\n",
+          "reasoning": "No simultaneous occupancy."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(n²) reference; sorted event sweep O(n log n).",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Touching trains",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,3,3,5};int n=4;\nint best=0;for(int i=0;i<n;i+=2){int c=0;for(int j=0;j<n;j+=2)if(a[j]<=a[i]&&a[i]<=a[j+1])c++;if(c>best)best=c;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both trains occupy time 3."
+            },
+            {
+              "label": "Separated",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[4]={1,2,3,4};int n=4;\nint best=0;for(int i=0;i<n;i+=2){int c=0;for(int j=0;j<n;j+=2)if(a[j]<=a[i]&&a[i]<=a[j+1])c++;if(c>best)best=c;}printf(\"%lld\\n\",(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "No simultaneous occupancy."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(n²) reference; sorted event sweep O(n log n).",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Touching trains",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,3,3,5};int n=(int)a.size();\nint best=0;for(int i=0;i<n;i+=2){int c=0;for(int j=0;j<n;j+=2)if(a[j]<=a[i]&&a[i]<=a[j+1])c++;if(c>best)best=c;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both trains occupy time 3."
+            },
+            {
+              "label": "Separated",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={1,2,3,4};int n=(int)a.size();\nint best=0;for(int i=0;i<n;i+=2){int c=0;for(int j=0;j<n;j+=2)if(a[j]<=a[i]&&a[i]<=a[j+1])c++;if(c>best)best=c;}std::cout<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "No simultaneous occupancy."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(n²) reference; sorted event sweep O(n log n).",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Touching trains",
+              "code": "a=[1,3,3,5]\nn=len(a)\nprint(max(sum(s<=t<=e for s,e in zip(a[::2],a[1::2])) for t in a[::2]))\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both trains occupy time 3."
+            },
+            {
+              "label": "Separated",
+              "code": "a=[1,2,3,4]\nn=len(a)\nprint(max(sum(s<=t<=e for s,e in zip(a[::2],a[1::2])) for t in a[::2]))\n",
+              "illustrative_output": "1\n",
+              "reasoning": "No simultaneous occupancy."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(n²) reference; sorted event sweep O(n log n).",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Touching trains",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,3,3,5};int n=a.length;\nint best=0;for(int i=0;i<n;i+=2){int c=0;for(int j=0;j<n;j+=2)if(a[j]<=a[i]&&a[i]<=a[j+1])c++;if(c>best)best=c;}System.out.println(best);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Both trains occupy time 3."
+            },
+            {
+              "label": "Separated",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={1,2,3,4};int n=a.length;\nint best=0;for(int i=0;i<n;i+=2){int c=0;for(int j=0;j<n;j+=2)if(a[j]<=a[i]&&a[i]<=a[j+1])c++;if(c>best)best=c;}System.out.println(best);\n}}\n",
+              "illustrative_output": "1\n",
+              "reasoning": "No simultaneous occupancy."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.07.v3.practice",
+        "question": "Predict the exact output of \"Separated\".",
+        "options": [
+          "2",
+          "No output",
+          "An error occurs",
+          "1"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "The shared endpoint is occupied by both trains.",
+          "Tie convention determines simultaneous count."
+        ],
+        "explanation": "No simultaneous occupancy."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.07.v3.check",
+        "question": "Which event is processed first when arrival equals departure under this policy?",
+        "options": [
+          "Arrival before departure",
+          "Departure before arrival",
+          "Discard both",
+          "Always random"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The shared endpoint is occupied by both trains.",
+          "Tie convention determines simultaneous count."
+        ],
+        "explanation": "Minimum platforms equals peak simultaneous trains under the specified time convention. Here an arrival at an existing departure time needs a separate platform (closed occupancy); this differs from half-open meeting-room semantics."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement sorted events and compare closed versus half-open answers."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.08.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.08.v3",
+    "planning_id": "expand.pattern.greedy.08",
+    "title": "Interval scheduling",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Interval scheduling requires a compatibility rule and a defined objective. For half-open fixed intervals sorted by end, the next start may equal the previous end. To count a feasible selected chain, check every accepted start against the last selected end.",
+    "concept_explanation": {
+      "title": "Interval scheduling",
+      "text": "Interval scheduling requires a compatibility rule and a defined objective. For half-open fixed intervals sorted by end, the next start may equal the previous end. To count a feasible selected chain, check every accepted start against the last selected end."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Interval scheduling",
+      "Change to closed intervals and quantify the difference."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[0,2,2,4,4,6]\nn=len(a)\nlast=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=last:last=a[i+1];c+=1\nprint(c)\n",
+      "expected_stdout": "3\n",
+      "explanation": "Interval scheduling requires a compatibility rule and a defined objective. For half-open fixed intervals sorted by end, the next start may equal the previous end. To count a feasible selected chain, check every accepted start against the last selected end.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Touching",
+          "code": "a=[0,2,2,4,4,6]\nn=len(a)\nlast=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=last:last=a[i+1];c+=1\nprint(c)\n",
+          "illustrative_output": "3\n",
+          "reasoning": "All three are compatible."
+        },
+        {
+          "label": "Conflict",
+          "code": "a=[0,3,1,4,3,5]\nn=len(a)\nlast=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=last:last=a[i+1];c+=1\nprint(c)\n",
+          "illustrative_output": "2\n",
+          "reasoning": "Middle interval conflicts with first."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(n) ordered scan; O(n log n) sorting.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Touching",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,2,2,4,4,6};int n=6;\nint last=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=last){last=a[i+1];c++;}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "All three are compatible."
+            },
+            {
+              "label": "Conflict",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[6]={0,3,1,4,3,5};int n=6;\nint last=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=last){last=a[i+1];c++;}printf(\"%lld\\n\",(long long)(c));\nreturn 0;}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Middle interval conflicts with first."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(n) ordered scan; O(n log n) sorting.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Touching",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,2,2,4,4,6};int n=(int)a.size();\nint last=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=last){last=a[i+1];c++;}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "All three are compatible."
+            },
+            {
+              "label": "Conflict",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={0,3,1,4,3,5};int n=(int)a.size();\nint last=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=last){last=a[i+1];c++;}std::cout<<(c)<<\"\\n\";\n}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Middle interval conflicts with first."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(n) ordered scan; O(n log n) sorting.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Touching",
+              "code": "a=[0,2,2,4,4,6]\nn=len(a)\nlast=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=last:last=a[i+1];c+=1\nprint(c)\n",
+              "illustrative_output": "3\n",
+              "reasoning": "All three are compatible."
+            },
+            {
+              "label": "Conflict",
+              "code": "a=[0,3,1,4,3,5]\nn=len(a)\nlast=-10**6;c=0\nfor i in range(0,n,2):\n    if a[i]>=last:last=a[i+1];c+=1\nprint(c)\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Middle interval conflicts with first."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(n) ordered scan; O(n log n) sorting.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Touching",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,2,2,4,4,6};int n=a.length;\nint last=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=last){last=a[i+1];c++;}System.out.println(c);\n}}\n",
+              "illustrative_output": "3\n",
+              "reasoning": "All three are compatible."
+            },
+            {
+              "label": "Conflict",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={0,3,1,4,3,5};int n=a.length;\nint last=-1000000,c=0;for(int i=0;i<n;i+=2)if(a[i]>=last){last=a[i+1];c++;}System.out.println(c);\n}}\n",
+              "illustrative_output": "2\n",
+              "reasoning": "Middle interval conflicts with first."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.08.v3.practice",
+        "question": "Predict the exact output of \"Conflict\".",
+        "options": [
+          "2",
+          "3",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "No time is shared at the excluded end.",
+          "Track the last selected interval, not the last examined."
+        ],
+        "explanation": "Middle interval conflicts with first."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.08.v3.check",
+        "question": "Which comparison permits touching half-open activities?",
+        "options": [
+          "start > previous end only",
+          "start >= previous end",
+          "start < previous end",
+          "start == previous start"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "No time is shared at the excluded end.",
+          "Track the last selected interval, not the last examined."
+        ],
+        "explanation": "Interval scheduling requires a compatibility rule and a defined objective. For half-open fixed intervals sorted by end, the next start may equal the previous end. To count a feasible selected chain, check every accepted start against the last selected end."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Change to closed intervals and quantify the difference."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.09.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.09.v3",
+    "planning_id": "expand.pattern.greedy.09",
+    "title": "Greedy counterexamples",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Greedy needs a correctness argument; coin change using largest denomination first fails for some denominations. For positive coins sorted descending and target 6, [4,3,1] gives greedy 4+1+1 but optimum 3+3. Compare greedy and exact DP.",
+    "concept_explanation": {
+      "title": "Greedy counterexamples",
+      "text": "Greedy needs a correctness argument; coin change using largest denomination first fails for some denominations. For positive coins sorted descending and target 6, [4,3,1] gives greedy 4+1+1 but optimum 3+3. Compare greedy and exact DP."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Greedy counterexamples",
+      "Find another coin system where greedy fails and test against DP."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[4,3,1]\nn=len(a)\nrem=6;g=0\nfor x in a:g+=rem//x;rem%=x\ndp=[0]+[1000]*6\nfor t in range(1,6+1):\n    dp[t]=min((dp[t-x]+1 for x in a if x<=t),default=1000)\nprint(g,dp[6])\n",
+      "expected_stdout": "3 2\n",
+      "explanation": "Greedy needs a correctness argument; coin change using largest denomination first fails for some denominations. For positive coins sorted descending and target 6, [4,3,1] gives greedy 4+1+1 but optimum 3+3. Compare greedy and exact DP.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Counterexample",
+          "code": "a=[4,3,1]\nn=len(a)\nrem=6;g=0\nfor x in a:g+=rem//x;rem%=x\ndp=[0]+[1000]*6\nfor t in range(1,6+1):\n    dp[t]=min((dp[t-x]+1 for x in a if x<=t),default=1000)\nprint(g,dp[6])\n",
+          "illustrative_output": "3 2\n",
+          "reasoning": "Greedy takes three coins, optimum two."
+        },
+        {
+          "label": "Canonical example",
+          "code": "a=[5,2,1]\nn=len(a)\nrem=7;g=0\nfor x in a:g+=rem//x;rem%=x\ndp=[0]+[1000]*7\nfor t in range(1,7+1):\n    dp[t]=min((dp[t-x]+1 for x in a if x<=t),default=1000)\nprint(g,dp[7])\n",
+          "illustrative_output": "2 2\n",
+          "reasoning": "Both take 5+2."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(n) greedy after sorting; O(nT) exact DP.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Counterexample",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={4,3,1};int n=3;\nint rem=6,g=0;for(int i=0;i<n;i++){g+=rem/a[i];rem%=a[i];}int dp[32]={0};for(int t=1;t<=6;t++){dp[t]=1000;for(int i=0;i<n;i++)if(a[i]<=t&&dp[t-a[i]]+1<dp[t])dp[t]=dp[t-a[i]]+1;}printf(\"%lld %lld\\n\",(long long)(g),(long long)(dp[6]));\nreturn 0;}\n",
+              "illustrative_output": "3 2\n",
+              "reasoning": "Greedy takes three coins, optimum two."
+            },
+            {
+              "label": "Canonical example",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={5,2,1};int n=3;\nint rem=7,g=0;for(int i=0;i<n;i++){g+=rem/a[i];rem%=a[i];}int dp[32]={0};for(int t=1;t<=7;t++){dp[t]=1000;for(int i=0;i<n;i++)if(a[i]<=t&&dp[t-a[i]]+1<dp[t])dp[t]=dp[t-a[i]]+1;}printf(\"%lld %lld\\n\",(long long)(g),(long long)(dp[7]));\nreturn 0;}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Both take 5+2."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(n) greedy after sorting; O(nT) exact DP.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Counterexample",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={4,3,1};int n=(int)a.size();\nint rem=6,g=0;for(int i=0;i<n;i++){g+=rem/a[i];rem%=a[i];}int dp[32]={0};for(int t=1;t<=6;t++){dp[t]=1000;for(int i=0;i<n;i++)if(a[i]<=t&&dp[t-a[i]]+1<dp[t])dp[t]=dp[t-a[i]]+1;}std::cout<<(g)<<\" \"<<(dp[6])<<\"\\n\";\n}\n",
+              "illustrative_output": "3 2\n",
+              "reasoning": "Greedy takes three coins, optimum two."
+            },
+            {
+              "label": "Canonical example",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={5,2,1};int n=(int)a.size();\nint rem=7,g=0;for(int i=0;i<n;i++){g+=rem/a[i];rem%=a[i];}int dp[32]={0};for(int t=1;t<=7;t++){dp[t]=1000;for(int i=0;i<n;i++)if(a[i]<=t&&dp[t-a[i]]+1<dp[t])dp[t]=dp[t-a[i]]+1;}std::cout<<(g)<<\" \"<<(dp[7])<<\"\\n\";\n}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Both take 5+2."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(n) greedy after sorting; O(nT) exact DP.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Counterexample",
+              "code": "a=[4,3,1]\nn=len(a)\nrem=6;g=0\nfor x in a:g+=rem//x;rem%=x\ndp=[0]+[1000]*6\nfor t in range(1,6+1):\n    dp[t]=min((dp[t-x]+1 for x in a if x<=t),default=1000)\nprint(g,dp[6])\n",
+              "illustrative_output": "3 2\n",
+              "reasoning": "Greedy takes three coins, optimum two."
+            },
+            {
+              "label": "Canonical example",
+              "code": "a=[5,2,1]\nn=len(a)\nrem=7;g=0\nfor x in a:g+=rem//x;rem%=x\ndp=[0]+[1000]*7\nfor t in range(1,7+1):\n    dp[t]=min((dp[t-x]+1 for x in a if x<=t),default=1000)\nprint(g,dp[7])\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Both take 5+2."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(n) greedy after sorting; O(nT) exact DP.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Counterexample",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={4,3,1};int n=a.length;\nint rem=6,g=0;for(int i=0;i<n;i++){g+=rem/a[i];rem%=a[i];}int[] dp=new int[32];for(int t=1;t<=6;t++){dp[t]=1000;for(int i=0;i<n;i++)if(a[i]<=t&&dp[t-a[i]]+1<dp[t])dp[t]=dp[t-a[i]]+1;}System.out.println((g)+\" \"+(dp[6]));\n}}\n",
+              "illustrative_output": "3 2\n",
+              "reasoning": "Greedy takes three coins, optimum two."
+            },
+            {
+              "label": "Canonical example",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={5,2,1};int n=a.length;\nint rem=7,g=0;for(int i=0;i<n;i++){g+=rem/a[i];rem%=a[i];}int[] dp=new int[32];for(int t=1;t<=7;t++){dp[t]=1000;for(int i=0;i<n;i++)if(a[i]<=t&&dp[t-a[i]]+1<dp[t])dp[t]=dp[t-a[i]]+1;}System.out.println((g)+\" \"+(dp[7]));\n}}\n",
+              "illustrative_output": "2 2\n",
+              "reasoning": "Both take 5+2."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.09.v3.practice",
+        "question": "Predict the exact output of \"Canonical example\".",
+        "options": [
+          "3 2",
+          "2 2",
+          "No output",
+          "An error occurs"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compare [4,3,1] for target six.",
+          "A local largest choice can block a better combination."
+        ],
+        "explanation": "Both take 5+2."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.09.v3.check",
+        "question": "What does one counterexample prove?",
+        "options": [
+          "Every greedy rule is invalid",
+          "DP always takes constant time",
+          "The proposed greedy rule is not universally optimal",
+          "The coin denominations are illegal"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare [4,3,1] for target six.",
+          "A local largest choice can block a better combination."
+        ],
+        "explanation": "Greedy needs a correctness argument; coin change using largest denomination first fails for some denominations. For positive coins sorted descending and target 6, [4,3,1] gives greedy 4+1+1 but optimum 3+3. Compare greedy and exact DP."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Find another coin system where greedy fails and test against DP."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.dsa.pattern.greedy.10.v3",
+    "lesson_id": "kinetic.dsa.pattern.greedy.10.v3",
+    "planning_id": "expand.pattern.greedy.10",
+    "title": "Compare DP",
+    "version": "1.0.0",
+    "skill_id": "dsa.greedy",
+    "srs_concept_tag": "dsa.greedy",
+    "domain": "dsa",
+    "language": "python",
+    "description": "Greedy and DP differ in what information they retain. For maximum sum of nonadjacent nonnegative values, selecting the largest remaining item first can block two compatible neighbors. A DP tracks the best prefix with or without its last item.",
+    "concept_explanation": {
+      "title": "Compare DP",
+      "text": "Greedy and DP differ in what information they retain. For maximum sum of nonadjacent nonnegative values, selecting the largest remaining item first can block two compatible neighbors. A DP tracks the best prefix with or without its last item."
+    },
+    "difficulty": "intermediate",
+    "est_minutes": 15,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Compare DP",
+      "Generalize to n values with the house-robber recurrence and compare exhaustive subsets."
+    ],
+    "worked_example": {
+      "title": "Trace and implement the algorithm",
+      "problem": "Read the contract, trace the two inputs and predict the result before revealing.",
+      "code": "a=[6,10,6]\nn=len(a)\nprint(a[1],max(a[1],a[0]+a[2]))\n",
+      "expected_stdout": "10 12\n",
+      "explanation": "Greedy and DP differ in what information they retain. For maximum sum of nonadjacent nonnegative values, selecting the largest remaining item first can block two compatible neighbors. A DP tracks the best prefix with or without its last item.",
+      "compile_standard": "python3",
+      "teaching_cases": [
+        {
+          "label": "Greedy loses",
+          "code": "a=[6,10,6]\nn=len(a)\nprint(a[1],max(a[1],a[0]+a[2]))\n",
+          "illustrative_output": "10 12\n",
+          "reasoning": "Middle 10 blocks both sixes; DP chooses both."
+        },
+        {
+          "label": "Greedy wins",
+          "code": "a=[2,9,3]\nn=len(a)\nprint(a[1],max(a[1],a[0]+a[2]))\n",
+          "illustrative_output": "9 9\n",
+          "reasoning": "Middle 9 is better than ends totaling 5."
+        }
+      ],
+      "language_lenses": {
+        "c": {
+          "overview": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "library": "C: explicit sorting/selection loops, bounded buffers and widened numeric state.",
+          "complexity": "O(1) three-item counterexample; general DP O(n) time.",
+          "pitfall": "Greedy feasibility does not by itself prove optimality.",
+          "compile_standard": "c17",
+          "teaching_cases": [
+            {
+              "label": "Greedy loses",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={6,10,6};int n=3;\nint g=a[1],ends=a[0]+a[2];int best=g>ends?g:ends;printf(\"%lld %lld\\n\",(long long)(g),(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "10 12\n",
+              "reasoning": "Middle 10 blocks both sixes; DP chooses both."
+            },
+            {
+              "label": "Greedy wins",
+              "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <limits.h>\n\nint main(void){int a[3]={2,9,3};int n=3;\nint g=a[1],ends=a[0]+a[2];int best=g>ends?g:ends;printf(\"%lld %lld\\n\",(long long)(g),(long long)(best));\nreturn 0;}\n",
+              "illustrative_output": "9 9\n",
+              "reasoning": "Middle 9 is better than ends totaling 5."
+            }
+          ]
+        },
+        "cpp": {
+          "overview": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "library": "C++: sort, vector, priority_queue and consistent comparator; explicit fixtures expose choice rules.",
+          "complexity": "O(1) three-item counterexample; general DP O(n) time.",
+          "pitfall": "Never use an overflow-prone subtraction comparator.",
+          "compile_standard": "c++17",
+          "teaching_cases": [
+            {
+              "label": "Greedy loses",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={6,10,6};int n=(int)a.size();\nint g=a[1],ends=a[0]+a[2];int best=g>ends?g:ends;std::cout<<(g)<<\" \"<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "10 12\n",
+              "reasoning": "Middle 10 blocks both sixes; DP chooses both."
+            },
+            {
+              "label": "Greedy wins",
+              "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <climits>\n#include <queue>\n#include <stack>\n#include <deque>\n#include <unordered_map>\n#include <unordered_set>\n#include <map>\n#include <set>\n#include <functional>\n\nint main(){std::vector<int> a={2,9,3};int n=(int)a.size();\nint g=a[1],ends=a[0]+a[2];int best=g>ends?g:ends;std::cout<<(g)<<\" \"<<(best)<<\"\\n\";\n}\n",
+              "illustrative_output": "9 9\n",
+              "reasoning": "Middle 9 is better than ends totaling 5."
+            }
+          ]
+        },
+        "python": {
+          "overview": "Python: sorted with key functions, heapq and exact integers.",
+          "library": "Python: sorted with key functions, heapq and exact integers.",
+          "complexity": "O(1) three-item counterexample; general DP O(n) time.",
+          "pitfall": "A plausible local rule needs proof or a counterexample search.",
+          "compile_standard": "python3",
+          "teaching_cases": [
+            {
+              "label": "Greedy loses",
+              "code": "a=[6,10,6]\nn=len(a)\nprint(a[1],max(a[1],a[0]+a[2]))\n",
+              "illustrative_output": "10 12\n",
+              "reasoning": "Middle 10 blocks both sixes; DP chooses both."
+            },
+            {
+              "label": "Greedy wins",
+              "code": "a=[2,9,3]\nn=len(a)\nprint(a[1],max(a[1],a[0]+a[2]))\n",
+              "illustrative_output": "9 9\n",
+              "reasoning": "Middle 9 is better than ends totaling 5."
+            }
+          ]
+        },
+        "java": {
+          "overview": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "library": "Java: Arrays.sort or collections with Comparator, PriorityQueue and long arithmetic.",
+          "complexity": "O(1) three-item counterexample; general DP O(n) time.",
+          "pitfall": "Integer division truncates; choose an exact representation or deliberate fraction.",
+          "compile_standard": "java17",
+          "teaching_cases": [
+            {
+              "label": "Greedy loses",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={6,10,6};int n=a.length;\nint g=a[1],ends=a[0]+a[2];int best=g>ends?g:ends;System.out.println((g)+\" \"+(best));\n}}\n",
+              "illustrative_output": "10 12\n",
+              "reasoning": "Middle 10 blocks both sixes; DP chooses both."
+            },
+            {
+              "label": "Greedy wins",
+              "code": "import java.util.*;\npublic class Main{\npublic static void main(String[] args){int[] a={2,9,3};int n=a.length;\nint g=a[1],ends=a[0]+a[2];int best=g>ends?g:ends;System.out.println((g)+\" \"+(best));\n}}\n",
+              "illustrative_output": "9 9\n",
+              "reasoning": "Middle 9 is better than ends totaling 5."
+            }
+          ]
+        }
+      }
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.10.v3.practice",
+        "question": "Predict the exact output of \"Greedy wins\".",
+        "options": [
+          "10 12",
+          "No output",
+          "9 9",
+          "An error occurs"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Compare conflicting middle and two compatible ends.",
+          "Future choices depend on previous choices."
+        ],
+        "explanation": "Middle 9 is better than ends totaling 5."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.dsa.pattern.greedy.10.v3.check",
+        "question": "Why retain alternative prefix results in DP?",
+        "options": [
+          "DP always selects every element",
+          "All values must be sorted",
+          "Greedy never respects constraints",
+          "A locally best choice can eliminate a better combination"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Compare conflicting middle and two compatible ends.",
+          "Future choices depend on previous choices."
+        ],
+        "explanation": "Greedy and DP differ in what information they retain. For maximum sum of nonadjacent nonnegative values, selecting the largest remaining item first can block two compatible neighbors. A DP tracks the best prefix with or without its last item."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Generalize to n values with the house-robber recurrence and compare exhaustive subsets."
+    },
+    "source_provenance": {
+      "source": "Original multilingual pattern instruction; no employer attribution"
+    },
+    "review_state": "unverified"
+  }
+]
