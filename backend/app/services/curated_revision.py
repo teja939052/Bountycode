@@ -11,7 +11,7 @@ import hashlib
 import json
 import re
 from app.services.company_lens import company_id, BLUEPRINTS, PLANNED, GROUPS
-from app.services.skill_taxonomy import graph_skill_id
+from app.services.skill_taxonomy import graph_skill_id, CANONICAL_SKILL_DOMAINS
 
 ROOT=Path(__file__).resolve().parents[2]
 MANIFEST=ROOT/"app/data/releases/founder_curated_revision_manifest.json"
@@ -74,6 +74,48 @@ def language_set(raw,domain):
         langs.add(domain)
     return sorted(langs)
 
+def topic_key(value):
+    return re.sub(r"[^a-z0-9]+","_",plain(value).casefold()).strip("_")
+
+# Exact, domain-scoped topic aliases. Never assign a generic fallback skill.
+TOPIC_ALIASES = {
+    ("aptitude","number_system"): "aptitude.number_systems",
+    ("aptitude","percentages"): "aptitude.percentage_fundamentals",
+    ("aptitude","simplification_and_approximation"): "aptitude.simplification",
+    ("aptitude","hcf_and_lcm"): "aptitude.hcf_lcm",
+    ("aptitude","fractions_and_decimals"): "aptitude.fractions_decimals",
+    ("aptitude","ratio_and_proportion"): "aptitude.ratio_proportion",
+    ("aptitude","problems_on_ages"): "aptitude.ages",
+    ("aptitude","time_speed_and_distance"): "aptitude.speed_time_distance",
+    ("aptitude","trains_boats_and_streams"): "aptitude.trains_boats_streams",
+    ("aptitude","pipes_and_cisterns"): "aptitude.pipes_cisterns",
+    ("aptitude","permutations_and_combinations"): "aptitude.permutations_combinations",
+    ("aptitude","mixtures_and_alligation"): "aptitude.mixtures_alligation",
+    ("reasoning","coding_and_decoding"): "reasoning.coding_decoding",
+    ("reasoning","directions"): "reasoning.direction_sense",
+    ("reasoning","ranking_and_ordering"): "reasoning.ordering_ranking",
+    ("reasoning","clocks_and_calendars"): "reasoning.clocks_calendars",
+    ("verbal","vocabulary_synonyms"): "verbal.vocabulary",
+    ("verbal","vocabulary_antonyms"): "verbal.vocabulary",
+    ("verbal","subject_verb_agreement"): "verbal.grammar",
+    ("verbal","tenses_and_verb_forms"): "verbal.grammar",
+    ("verbal","articles_and_prepositions"): "verbal.grammar",
+    ("verbal","sentence_ordering"): "verbal.para_jumbles",
+}
+
+def revision_skill(raw,domain):
+    for key in ("canonical_skill_id","skill_id","skill_id_candidate","canonical_skill"):
+        candidate=graph_skill_id(raw.get(key))
+        if candidate:
+            return candidate
+    topic=topic_key(raw.get("topic") or raw.get("topic_slug"))
+    alias=TOPIC_ALIASES.get((domain,topic))
+    if alias:
+        return graph_skill_id(alias)
+    candidates={domain+"."+key for key,label in CANONICAL_SKILL_DOMAINS.get(domain,{}).items()
+                if topic and topic in {topic_key(key),topic_key(label)}}
+    return next(iter(candidates)) if len(candidates)==1 else None
+
 def revision_item(bank,raw):
     domain=source_domain(raw,bank["domain"])
     prompt=plain(raw.get("question") or raw.get("prompt") or raw.get("text"))
@@ -84,7 +126,7 @@ def revision_item(bank,raw):
         "title":plain(raw.get("title")) or prompt[:160],"difficulty":plain(raw.get("difficulty")).lower() or "unspecified",
         "format":plain(raw.get("question_type") or raw.get("type")) or ("single_choice" if options(raw) else "reference"),
         "languages":language_set(raw,domain),"companies":source_tags(raw),
-        "canonical_skill":next((sid for key in ("canonical_skill_id","skill_id","skill_id_candidate","canonical_skill") if (sid:=graph_skill_id(raw.get(key)))),None),
+        "canonical_skill":revision_skill(raw,domain),
         "pattern":plain(raw.get("pattern_id") or raw.get("pattern")) or structure(raw,domain),
         "mode":"founder_reviewed_revision","graded":False}
 
@@ -129,7 +171,7 @@ def company_relation(item,company):
     if company in PLANNED:return "shared_pattern"
     return None
 
-def browse(company="unified",domain="",topic="",difficulty="",language="",search="",page=1,limit=24,tagged_only=False,pattern=""):
+def browse(company="unified",domain="",topic="",difficulty="",language="",search="",page=1,limit=24,tagged_only=False,pattern="",question_format=""):
     rows,status=inventory()
     items=[]
     for item,_,_ in rows.values():
@@ -139,8 +181,10 @@ def browse(company="unified",domain="",topic="",difficulty="",language="",search
     facets={"domains":dict(Counter(q["domain"] for q in items)),
             "topics":dict(Counter(q["topic"] for q in items if not domain or q["domain"]==domain)),
             "difficulties":dict(Counter(q["difficulty"] for q in items)),
-            "languages":dict(Counter(lang for q in items for lang in q["languages"]))}
+            "languages":dict(Counter(lang for q in items for lang in q["languages"])),
+            "formats":dict(Counter(q["format"] for q in items))}
     filtered=[q for q in items if (not domain or q["domain"]==domain) and (not topic or q["topic"]==topic)
+        and (not question_format or q["format"]==question_format)
         and (not pattern or q["pattern"]==pattern)
         and (not difficulty or q["difficulty"]==difficulty) and (not language or not q["languages"] or language in q["languages"])
         and (not search or search.casefold() in (q["title"]+" "+q["source_id"]+" "+q["topic"]+" "+q["pattern"]).casefold())]
@@ -191,7 +235,7 @@ def question(item_id):
         examples=[{k:plain(e[k]) for k in ("input_display","output_display","input","output","explanation") if k in e}
                   for e in examples if isinstance(e,dict)]
     else:examples=[]
-    return {**item,"question":plain(raw.get("question") or raw.get("prompt") or raw.get("text")),
+    return {**item,"version":revision_version(item_id),"question":plain(raw.get("question") or raw.get("prompt") or raw.get("text")),
             "code":plain(raw.get("question_code") or raw.get("code_snippet") or raw.get("starter_code") or raw.get("code")),
             "options":options(raw),"hints":strings(raw.get("hints")),"examples":examples,
             "dataset_ids":strings(raw.get("dataset_ids"))+strings(raw.get("dataset_id")),
@@ -218,3 +262,50 @@ def answer(item_id,language=""):
             "reference_implementations":{k:v for k,v in implementations.items() if not language or k==language},
             "reference_code":plain(raw.get("reference_code") or raw.get("solution_code") or raw.get("corrected_code") or raw.get("repaired_code")),
             "graded":False,"mode":"reference_review"}
+
+
+def revision_version(item_id):
+    found=inventory()[0].get(item_id)
+    if not found:
+        return None
+    return hashlib.sha256(json.dumps(found[1],sort_keys=True,ensure_ascii=False,
+                                      separators=(",",":")).encode()).hexdigest()
+
+@lru_cache(maxsize=1)
+def company_coverage():
+    rows,_=inventory()
+    counts=Counter(c for item,_,_ in rows.values() for c in item["companies"])
+    return {c:counts[c] for c in sorted(set(BLUEPRINTS)|set(PLANNED))}
+
+REVISION_PREFIX="curated-revision:"
+REVISION_STATE="reference_review"
+
+async def reviewed_items(session,uid,item_ids):
+    from sqlalchemy import select
+    from app.models.learning import LearningSession
+    keys={REVISION_PREFIX+i:i for i in item_ids}
+    if not keys:
+        return set()
+    rows=(await session.execute(select(LearningSession.lesson_id,LearningSession.content_version).where(
+        LearningSession.user_id==uid,LearningSession.state==REVISION_STATE,
+        LearningSession.completed.is_(True),LearningSession.lesson_id.in_(keys)))).all()
+    return {keys[key] for key,version in rows if revision_version(keys[key])==version}
+
+async def mark_reviewed(session,uid,item_id,version):
+    from sqlalchemy.dialects.postgresql import insert
+    from app.models.learning import LearningSession
+    from datetime import datetime, timezone
+    current=revision_version(item_id)
+    if current is None or version!=current or len(REVISION_PREFIX+item_id)>255:
+        raise ValueError("Question unavailable or source version changed")
+    now=datetime.now(timezone.utc)
+    stmt=insert(LearningSession).values(user_id=uid,lesson_id=REVISION_PREFIX+item_id,
+        content_version=current,state=REVISION_STATE,current_step_index=0,step_results={"reference_reviewed":True},
+        submissions=[],hints_used={},simulation_states={},max_retries_per_step=1,completed=True,completed_at=now)
+    stmt=stmt.on_conflict_do_update(index_elements=["user_id","lesson_id"],
+        set_={"content_version":current,"completed":True,"completed_at":now,"updated_at":now,
+              "step_results":{"reference_reviewed":True}},
+        where=(LearningSession.state==REVISION_STATE)&
+              ((LearningSession.content_version!=current)|LearningSession.completed.is_(False)))
+    await session.execute(stmt)
+    return item_id in await reviewed_items(session,uid,[item_id])
