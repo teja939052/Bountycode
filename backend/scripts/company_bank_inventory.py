@@ -55,15 +55,52 @@ def records(payload):
         return result
     raise ValueError("unsupported bank envelope")
 
+def source_tags(raw):
+    tags=raw.get("companies") or raw.get("company") or raw.get("company_tags") or []
+    tags=[tags] if isinstance(tags,str) else tags if isinstance(tags,list) else []
+    associations=raw.get("company_associations") or []
+    if isinstance(associations,list):
+        tags += [a.get("company") for a in associations if isinstance(a,dict)]
+    return sorted({company_id(t) for t in tags if isinstance(t,str) and t.strip()})
+
+
 def normalized_choice(raw):
-    """No inferred answer: preserve explicit key and conflicting keys fail."""
+    """Reconcile explicit letter, numeric-index and exact-text keys only."""
     kind=raw.get("type") or raw.get("question_type") or raw.get("format")
-    if kind not in {"single_choice","mcq","multiple_choice","aptitude","logical","reasoning","verbal","pseudocode","cs_fundamentals"}:
+    if kind and kind not in {"single_choice","mcq","multiple_choice","aptitude","logical","reasoning","verbal","pseudocode","cs_fundamentals"}:
         raise ValueError("format requires dedicated runtime or editorial adapter")
-    if not raw.get("options"):
+    options=raw.get("options")
+    if isinstance(options,dict):
+        options=[{"id":k,"text":v} for k,v in sorted(options.items())]
+    if not isinstance(options,list) or len(options)<2:
         raise ValueError("no explicit options")
-    q={**raw,"type":"mcq"}
+    labels=[v.get("id") if isinstance(v,dict) else chr(65+i) for i,v in enumerate(options)]
+    values=[v.get("text") if isinstance(v,dict) else v for v in options]
+    keys=[]
+    for name in ("correct_option_id","answer_key"):
+        if raw.get(name) is not None:
+            match=[i for i,v in enumerate(labels) if v==raw[name]]
+            if len(match)!=1:raise ValueError("invalid option identifier")
+            keys.extend(match)
+    if raw.get("correct_index") is not None:
+        ix=raw["correct_index"]
+        if type(ix) is not int or not 0<=ix<len(values):raise ValueError("invalid index")
+        keys.append(ix)
+    for name in ("correct_answer","answer","answer_text"):
+        if raw.get(name) is not None:
+            val=raw[name]
+            # Some banks explicitly store the letter in answer and text in answer_text.
+            match=[i for i,v in enumerate(labels) if v==val] if name=="answer" and val in labels else [i for i,v in enumerate(values) if v==val]
+            if len(match)!=1:raise ValueError("ambiguous or unmatched answer")
+            keys.extend(match)
+    keys.extend(i for i,v in enumerate(options) if isinstance(v,dict) and v.get("is_correct") is True)
+    if not keys or len(set(keys))!=1:raise ValueError("missing or conflicting answer key")
+    q={"id":raw.get("id"),"type":"mcq","question":raw.get("question") or raw.get("prompt") or raw.get("text"),
+       "topic":raw.get("topic"),"difficulty":str(raw.get("difficulty","")).lower(),
+       "options":values,"correct_index":keys[0],"companies":source_tags(raw),
+       "hints":raw.get("hints") or [],"explanation":raw.get("explanation") or raw.get("solution")}
     return normalize_question(q)
+
 
 def build():
     result=[];ids=defaultdict(list);stems=defaultdict(list)
@@ -84,7 +121,7 @@ def build():
             tags=[tags] if isinstance(tags,str) else tags if isinstance(tags,list) else []
             row={"id":key,"source_sha256":digest(raw),"format":raw.get("question_type") or raw.get("type") or raw.get("format"),
                  "skill_id":next((s for k in ("canonical_skill_id","skill_id","canonical_skill") if (s:=graph_skill_id(raw.get(k)))),None),
-                 "company_tags":sorted({company_id(t) for t in tags if isinstance(t,str)}),
+                 "company_tags":source_tags(raw),
                  "review_state":raw.get("trust_status") or raw.get("trust_state") or raw.get("review_status"),
                  "publication_authorized":False}
             if isinstance(key,str):ids[key].append(name)
