@@ -48,6 +48,13 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
                           "example": example.get("problem")})
     for item in raw.get("interactive_practice", []):
         steps.append(_choice(item, len(steps)+1, "practice"))
+    if raw.get("planning_id") and raw.get("trust_status") == "UNVERIFIED":
+        transfer = raw.get("transfer_task")
+        if isinstance(transfer, dict) and isinstance(transfer.get("problem"), str):
+            steps.append({"step_id": lesson_id + ":transfer", "step_number": len(steps)+1,
+                          "step_type": "explain", "title": transfer.get("title") or "Transfer",
+                          "content": "Apply the mechanism in a different situation. " + transfer["problem"] +
+                                     "\n\nExplain your reasoning before checking understanding. This is ungraded practice."})
     assessment = raw.get("assessment")
     questions = assessment.get("questions", []) if isinstance(assessment, dict) else assessment
     if not isinstance(questions, list) or not questions:
@@ -57,8 +64,9 @@ def adapt_for_lesson_player(raw: dict[str, Any], slug: str) -> dict[str, Any]:
     return {
         "id": lesson_id, "slug": slug, "title": raw.get("title") or slug,
         "domain": raw.get("domain") or "Foundations", "difficulty": raw.get("difficulty") or "beginner",
+        "language": raw.get("language"), "description": raw.get("description"),
         "duration_min": raw.get("est_minutes", 10), "xp_reward": 0,
-        "version": raw.get("version"), "skill_id": raw.get("srs_concept_tag"),
+        "version": raw.get("version"), "skill_id": raw.get("skill_id") or raw.get("srs_concept_tag"),
         "learning_objectives": deepcopy(raw.get("learning_objectives", [])),
         "prerequisites": deepcopy(raw.get("prerequisites", [])),
         "steps": steps, "practice_questions": [], "srs_cards": [],
