@@ -45,8 +45,42 @@ def test_draft_curriculum_identity_and_release_boundary():
             assert expected[pid]["domain"] == "pseudocode"
         else:
             expected[pid] = {"topic": unit["title"], "domain": "pseudocode"}
+    assert expansion["lock"]["batch_target_new_units"] == 100
+    language_units = {}
+    for key, domain in (("c_language", "c"), ("cpp_language", "cpp")):
+        language_units[domain] = [u for group in expansion[key]["groups"] for u in group["units"]]
+        assert expansion[key]["target_units"] == expansion["targets"][domain]
+        assert len(language_units[domain]) == len({u["planning_id"] for u in language_units[domain]})
+        for unit in language_units[domain]:
+            pid = unit["planning_id"]
+            if pid in expected:
+                assert expected[pid]["topic"] == unit["title"]
+                assert expected[pid]["domain"] == domain
+            else:
+                expected[pid] = {"topic": unit["title"], "domain": domain}
     lessons = load_kinetic_intake()
-    assert len(lessons) >= 349
+    assert len(lessons) >= 449
+    assert len(language_units["c"]) == 100
+    assert len(language_units["cpp"]) >= 4
+    for units in language_units.values():
+        for unit in units:
+            if unit["status"] == "DRAFT_AUTHORED":
+                row = lessons[unit["draft_lesson_id"]]
+                assert row["planning_id"] == unit["planning_id"]
+                assert row["teaching_mode"] == unit["teaching_mode"]
+    assert all(u["status"] == "DRAFT_AUTHORED" for u in language_units["c"])
+    batch = expansion["production_batches"][0]
+    assert batch["target_new_units"] == batch["new_units"] == 100
+    assert len(batch["lesson_ids"]) == len(set(batch["lesson_ids"])) == 100
+    assert Counter(lessons[slug]["domain"] for slug in batch["lesson_ids"]) == {"c": 96, "cpp": 4}
+    for slug in batch["lesson_ids"]:
+        row = lessons[slug]
+        example = row["worked_example"]
+        assert example["code"].strip() and example["expected_stdout"].endswith("\n")
+        assert example["compile_standard"] == ("c17" if row["domain"] == "c" else "c++17")
+        public = public_lesson_content(adapt_for_lesson_player(row, slug))
+        assert public["language"] == row["language"]
+        assert any(step.get("code") == example["code"] for step in public["steps"])
     pseudo_authored = [u for u in pseudo_units if u["status"] == "DRAFT_AUTHORED"]
     assert len(pseudo_authored) == expansion["progress"]["pseudocode_units_authored"]
     assert len(pseudo_authored) == 90
