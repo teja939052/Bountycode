@@ -106,7 +106,7 @@ export default {
         red: { DEFAULT: "#EF4444", soft: "rgba(239, 68, 68, 0.10)" },
 
         // ── Coddy compat (kept for existing references) ──
-        coddy: { DEFAULT: "#29ABE2", dark: "#34B4E4", button: "#0077FF", buttonShadow: "#005DC8", deep: "#007ACCC", darkTheme: "#1B78A0" },
+        coddy: { DEFAULT: "#29ABE2", dark: "#34B4E4", button: "#0077FF", buttonShadow: "#005DC8", deep: "#007ACC", darkTheme: "#1B78A0" },
         streak: { DEFAULT: "#E85A18", light: "#F4C4B4", 500: "#E85A18", 600: "#C94E15", 900: "#7B2E0C" },
         score: { DEFAULT: "#FCAD00", light: "#FDE6A5", 500: "#FCAD00", 600: "#E69A00", 900: "#8B6A00" },
         energy: { DEFAULT: "#3E39B8", light: "#D6D4EC", 500: "#3E39B8", 600: "#332FA8", 900: "#23217A" },
