@@ -15,6 +15,7 @@ BATCH_IDS = [slug for batch in PLAN["production_batches"] for slug in batch["les
 EXAMPLES = [
     (slug, index, case["code"], case["illustrative_output"])
     for slug in BATCH_IDS
+    if LESSONS[slug]["worked_example"].get("code")
     for index, case in enumerate(LESSONS[slug]["worked_example"].get("teaching_cases") or [
         {"code": LESSONS[slug]["worked_example"]["code"],
          "illustrative_output": LESSONS[slug]["worked_example"]["expected_stdout"]}
