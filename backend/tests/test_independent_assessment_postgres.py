@@ -6,6 +6,7 @@ This checks ORM schema integration, not production migration compatibility.
 """
 import os
 from uuid import uuid4
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 import pytest
 from sqlalchemy import select, func, text
@@ -49,10 +50,14 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     db.add_all([user,other,skill])
                     await db.flush()
                     fixtures={}
-                    for i in range(3):
+                    for i in range(5):
                         q={"id":f"fixture-{i}","type":"mcq","topic":"variables","difficulty":"medium",
                            "question":f"Which is an integer? {i}","options":["4","text"],"correct_index":0,
-                           "assessment_only":True,"explanation":"4 is an integer."}
+                           "assessment_only":True,"explanation":"4 is an integer.", "family": f"fixture-family-{i}"}
+                        if i == 1:
+                            q["misconception_by_option"] = {"1": "integer-type"}
+                        if i == 2:
+                            q["retest_misconceptions"] = ["integer-type"]
                         fixtures[q["id"]]=q
                         db.add(QuestionMetadata(question_id=q["id"],topic=q["topic"],difficulty=q["difficulty"],
                             trust_status="TRUSTED",serving_status="PUBLISHED",is_active=True,content_bank="fixture",
@@ -60,7 +65,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     await db.flush()
                     monkeypatch.setattr(question_store,"get_source_question",lambda bank,qid:fixtures.get(qid))
                     assert await question_store.find(session=db)==[]
-                    assert (await checks.catalog(db,user.id))[0]["available"]==3
+                    assert (await checks.catalog(db,user.id))[0]["available"]==5
                     # Exercise the real HTTP route, using the isolated PostgreSQL schema.
                     # Published lesson and questions below are test fixtures, not live content.
                     lesson_slug = "fixture-variables"
@@ -96,7 +101,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         initial = await client.get(endpoint)
                         assert initial.status_code == 200
                         assert initial.json() == {
-                            "skill_id": skill.name, "status": "available", "assessment_available": 3,
+                            "skill_id": skill.name, "status": "available", "assessment_available": 5,
                             "mastery": None, "open_repair_count": 0,
                         }
                         # Every future authored batch inherits this real API contract.
@@ -207,7 +212,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
                         after = (await client.get(endpoint)).json()
                         assert after["mastery"] == {"level": "level_1", "recorded_attempts": 2}
-                        assert after["assessment_available"] == 1
+                        assert after["assessment_available"] == 3
                         assert after["open_repair_count"] == 1
                         missions = (await client.get("/api/v1/repair/missions")).json()["missions"]
                         assert len(missions) == 1 and missions[0]["skill_id"] == skill.name
@@ -237,13 +242,32 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         answered = await client.post(check_path + "/answer", json=payload)
                         assert answered.status_code == 200, answered.text
                         assert answered.json()["result"]["correct"] is True
-                        assert answered.json()["repair_resolution_verified"] is False
+                        assert answered.json()["repair_resolution_verified"] is True
                         assert (await client.post(check_path + "/answer", json=payload)).json() == answered.json()
-                        assert (await client.get("/api/v1/repair/missions")).json()["missions"][0]["status"] == "open"
-                        assert (await client.post(followup_path)).status_code == 409
+                        assert (await client.get("/api/v1/repair/missions")).json()["missions"] == []
+                        assert (await client.post(followup_path)).status_code == 404
                         for model in (LearningAttempt, LearningEvidence, BKTObservation):
                             assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 3
 
+                    # A due card may be opened only by its owner, when due.
+                    card = (await db.execute(select(ReviewCard))).scalar_one()
+                    with pytest.raises(HTTPException) as exc:
+                        await checks.start(db, other.id, skill.name, review_card_id=card.id)
+                    assert exc.value.status_code == 404
+                    with pytest.raises(HTTPException) as exc:
+                        await checks.start(db, user.id, skill.name, review_card_id=card.id)
+                    assert exc.value.status_code == 409
+                    attempts = (await db.execute(select(LearningAttempt))).scalars().all()
+                    for attempt in attempts:
+                        attempt.created_at = datetime.now(timezone.utc) - timedelta(days=2)
+                    card.next_review = datetime.now(timezone.utc) - timedelta(minutes=1)
+                    await db.flush()
+                    review = await checks.start(db, user.id, skill.name, review_card_id=card.id)
+                    assert review["review_card_id"] == str(card.id)
+                    result = await checks.answer(db, user.id, __import__("uuid").UUID(review["session_id"]), uuid4(), "0", "v1")
+                    assert result["result"]["retention_verified"] is True
+                    assert card.next_review > datetime.now(timezone.utc)
+                    assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 4
                     await db.commit()
                 await conn.execute(text("DROP SCHEMA "+schema+" CASCADE"))
     finally:
