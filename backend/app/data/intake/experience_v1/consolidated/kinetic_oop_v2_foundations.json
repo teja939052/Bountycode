@@ -1,0 +1,762 @@
+[
+  {
+    "slug": "kinetic.oop.001.v2",
+    "lesson_id": "kinetic.oop.001.v2",
+    "planning_id": "expand.oop.001",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Class and object",
+    "domain": "oop",
+    "description": "A class defines behavior and state structure; an object is a particular instance with its own state. Java and C++ have class syntax, Python classes create objects dynamically, while C represents state and operations using structs and functions rather than built-in classes.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Class and object and apply it to a new case.",
+      "Implement two independent counters in C, C++, Python and Java."
+    ],
+    "concept_explanation": {
+      "title": "Class and object",
+      "text": "A class defines behavior and state structure; an object is a particular instance with its own state. Java and C++ have class syntax, Python classes create objects dynamically, while C represents state and operations using structs and functions rather than built-in classes."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Two bank account objects start with balance 100. Deposit 20 into the first only. Second balance?",
+      "explanation": "The second remains 100."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.001.v2.practice",
+        "question": "Two bank account objects start with balance 100. Deposit 20 into the first only. Second balance?",
+        "options": [
+          "120",
+          "100",
+          "0",
+          "220"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Each instance has independent state unless shared explicitly.",
+          "Only the first object is modified."
+        ],
+        "explanation": "The second remains 100."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.001.v2.check",
+        "question": "Which C approach resembles a stateful object without built-in classes?",
+        "options": [
+          "A global variable for every instance",
+          "A preprocessor comment",
+          "A struct holding fields and functions taking a pointer to it",
+          "A Java class declaration in C"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Separate state from operations.",
+          "Pass the specific instance to functions."
+        ],
+        "explanation": "A struct plus functions can model object-like behavior."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement two independent counters in C, C++, Python and Java."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.002.v2",
+    "lesson_id": "kinetic.oop.002.v2",
+    "planning_id": "expand.oop.002",
+    "version": "1.0.0",
+    "skill_id": "coding.encapsulation",
+    "srs_concept_tag": "coding.encapsulation",
+    "title": "Encapsulation and invariants",
+    "domain": "oop",
+    "description": "Encapsulation hides or mediates representation access so operations preserve invariants. Java/C++ access controls can restrict fields; Python uses conventions and properties; C can use an opaque struct with public functions.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Encapsulation and invariants and apply it to a new case.",
+      "Design a bounded queue interface and enforce full/empty invariants in each language."
+    ],
+    "concept_explanation": {
+      "title": "Encapsulation and invariants",
+      "text": "Encapsulation hides or mediates representation access so operations preserve invariants. Java/C++ access controls can restrict fields; Python uses conventions and properties; C can use an opaque struct with public functions."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Account balance must never be negative. Which design enforces the rule most directly?",
+      "explanation": "A checked method preserves the invariant."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.002.v2.practice",
+        "question": "Account balance must never be negative. Which design enforces the rule most directly?",
+        "options": [
+          "Public balance set to any value",
+          "Only a comment stating the rule",
+          "Withdraw method checks available balance before updating",
+          "A global balance shared by accounts"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Protect the update operation.",
+          "Reject invalid state transitions."
+        ],
+        "explanation": "A checked method preserves the invariant."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.002.v2.check",
+        "question": "Which C design can hide struct fields from callers?",
+        "options": [
+          "Expose every field in the header",
+          "Use only macros without state",
+          "Declare every variable global",
+          "Forward-declare the struct in a header and define it in the implementation"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Callers can hold pointers to incomplete types.",
+          "Keep the definition private."
+        ],
+        "explanation": "An opaque struct restricts direct field access."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Design a bounded queue interface and enforce full/empty invariants in each language."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.003.v2",
+    "lesson_id": "kinetic.oop.003.v2",
+    "planning_id": "expand.oop.003",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Abstraction through interfaces",
+    "domain": "oop",
+    "description": "Abstraction exposes what an operation promises while hiding implementation details. A queue interface specifies enqueue/dequeue semantics independently of array or linked-node storage. C can use function tables, C++ abstract classes, Python protocols/duck typing, Java interfaces.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Abstraction through interfaces and apply it to a new case.",
+      "Write a queue interface contract, then outline two implementations."
+    ],
+    "concept_explanation": {
+      "title": "Abstraction through interfaces",
+      "text": "Abstraction exposes what an operation promises while hiding implementation details. A queue interface specifies enqueue/dequeue semantics independently of array or linked-node storage. C can use function tables, C++ abstract classes, Python protocols/duck typing, Java interfaces."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "What should a caller of a queue need to know?",
+      "explanation": "FIFO and error policy define the abstraction."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.003.v2.practice",
+        "question": "What should a caller of a queue need to know?",
+        "options": [
+          "Every private array index",
+          "Exact node allocation address",
+          "All compiler flags",
+          "FIFO operation contracts and error behavior"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Separate behavior from representation.",
+          "Callers rely on stable contracts."
+        ],
+        "explanation": "FIFO and error policy define the abstraction."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.003.v2.check",
+        "question": "Replacing an array queue with a linked queue without changing callers demonstrates what?",
+        "options": [
+          "Implementation independence",
+          "Mandatory inheritance",
+          "Loss of all state",
+          "A different FIFO contract necessarily"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Keep the interface behavior unchanged.",
+          "Change only representation."
+        ],
+        "explanation": "The abstraction permits implementation substitution."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Write a queue interface contract, then outline two implementations."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.004.v2",
+    "lesson_id": "kinetic.oop.004.v2",
+    "planning_id": "expand.oop.004",
+    "version": "1.0.0",
+    "skill_id": "coding.classes",
+    "srs_concept_tag": "coding.classes",
+    "title": "Construction and initialization",
+    "domain": "oop",
+    "description": "Construction establishes a valid initial state. C++ constructors and Java constructors initialize objects, Python __init__ configures an already created instance, and C uses explicit initialization functions or aggregate initializers. Do not expose partially initialized state.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Construction and initialization and apply it to a new case.",
+      "Implement valid and invalid construction cases for a stack."
+    ],
+    "concept_explanation": {
+      "title": "Construction and initialization",
+      "text": "Construction establishes a valid initial state. C++ constructors and Java constructors initialize objects, Python __init__ configures an already created instance, and C uses explicit initialization functions or aggregate initializers. Do not expose partially initialized state."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A bounded stack capacity must be positive. When should invalid capacity be rejected?",
+      "explanation": "Validate capacity before making the stack usable."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.004.v2.practice",
+        "question": "A bounded stack capacity must be positive. When should invalid capacity be rejected?",
+        "options": [
+          "During creation or initialization before use",
+          "Only after the tenth push",
+          "Never",
+          "After freeing the stack"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Establish invariants at creation.",
+          "An invalid object should not escape."
+        ],
+        "explanation": "Validate capacity before making the stack usable."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.004.v2.check",
+        "question": "In Python, which method commonly initializes instance attributes after creation?",
+        "options": [
+          "__str__",
+          "__init__",
+          "__len__",
+          "__eq__"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Think of initialization, not printing or comparison.",
+          "It is called during normal instance creation."
+        ],
+        "explanation": "__init__ initializes attributes."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Implement valid and invalid construction cases for a stack."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.005.v2",
+    "lesson_id": "kinetic.oop.005.v2",
+    "planning_id": "expand.oop.005",
+    "version": "1.0.0",
+    "skill_id": "coding.inheritance",
+    "srs_concept_tag": "coding.inheritance",
+    "title": "Inheritance and substitution",
+    "domain": "oop",
+    "description": "Inheritance can express an is-a relationship when the derived type honors the base type's contract. It is not the same as composition. C lacks language-level inheritance; C++, Python and Java support it with different rules.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Inheritance and substitution and apply it to a new case.",
+      "Compare inheritance and composition for payment methods."
+    ],
+    "concept_explanation": {
+      "title": "Inheritance and substitution",
+      "text": "Inheritance can express an is-a relationship when the derived type honors the base type's contract. It is not the same as composition. C lacks language-level inheritance; C++, Python and Java support it with different rules."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A Printer owns a NetworkConnection. Which relation is most natural?",
+      "explanation": "A printer has a connection."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.005.v2.practice",
+        "question": "A Printer owns a NetworkConnection. Which relation is most natural?",
+        "options": [
+          "Printer is a NetworkConnection",
+          "Composition",
+          "Multiple inheritance always",
+          "No relationship"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Owning a component is has-a.",
+          "Inheritance should preserve substitutability."
+        ],
+        "explanation": "A printer has a connection."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.005.v2.check",
+        "question": "A derived class rejects inputs permitted by its base contract. What risk arises?",
+        "options": [
+          "It automatically improves correctness",
+          "No change is observable",
+          "Substitution may break callers",
+          "All base methods become static"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Clients rely on the base contract.",
+          "Strengthening preconditions can break valid calls."
+        ],
+        "explanation": "The subtype may no longer honor base expectations."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare inheritance and composition for payment methods."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.006.v2",
+    "lesson_id": "kinetic.oop.006.v2",
+    "planning_id": "expand.oop.006",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Runtime polymorphism",
+    "domain": "oop",
+    "description": "Runtime polymorphism selects an implementation according to the actual object. Java instance method overriding and C++ virtual dispatch support it; Python dynamically resolves methods; C can explicitly dispatch through function pointers.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Runtime polymorphism and apply it to a new case.",
+      "Model two shape area operations using each language's available dispatch mechanism."
+    ],
+    "concept_explanation": {
+      "title": "Runtime polymorphism",
+      "text": "Runtime polymorphism selects an implementation according to the actual object. Java instance method overriding and C++ virtual dispatch support it; Python dynamically resolves methods; C can explicitly dispatch through function pointers."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A base reference refers to a Dog object; overridden speak uses runtime dispatch. Which behavior executes?",
+      "explanation": "The overridden Dog behavior is selected."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.006.v2.practice",
+        "question": "A base reference refers to a Dog object; overridden speak uses runtime dispatch. Which behavior executes?",
+        "options": [
+          "Base speak always",
+          "Neither method",
+          "Dog's speak",
+          "A randomly chosen method"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "The actual instance is Dog.",
+          "Assume the call participates in dynamic dispatch."
+        ],
+        "explanation": "The overridden Dog behavior is selected."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.006.v2.check",
+        "question": "In C++, what declaration normally enables virtual dispatch of a base instance method?",
+        "options": [
+          "constexpr only",
+          "typedef",
+          "static",
+          "virtual"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Dynamic dispatch requires virtual method semantics.",
+          "Static methods do not use object dispatch."
+        ],
+        "explanation": "Virtual methods support overriding dispatch."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Model two shape area operations using each language's available dispatch mechanism."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.007.v2",
+    "lesson_id": "kinetic.oop.007.v2",
+    "planning_id": "expand.oop.007",
+    "version": "1.0.0",
+    "skill_id": "coding.polymorphism",
+    "srs_concept_tag": "coding.polymorphism",
+    "title": "Overloading versus overriding",
+    "domain": "oop",
+    "description": "Overloading selects among same-name call signatures in languages that support it; overriding replaces inherited behavior under a compatible method contract. Python does not provide Java-style overload selection by repeated same-name definitions; C has no built-in function overloading.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Overloading versus overriding and apply it to a new case.",
+      "Compare repeated method definitions in Python with Java overloads."
+    ],
+    "concept_explanation": {
+      "title": "Overloading versus overriding",
+      "text": "Overloading selects among same-name call signatures in languages that support it; overriding replaces inherited behavior under a compatible method contract. Python does not provide Java-style overload selection by repeated same-name definitions; C has no built-in function overloading."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Java defines add(int,int) and add(double,double). Which concept?",
+      "explanation": "Different signatures define overloads."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.007.v2.practice",
+        "question": "Java defines add(int,int) and add(double,double). Which concept?",
+        "options": [
+          "Overriding",
+          "Encapsulation only",
+          "Composition",
+          "Overloading"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Same name but different parameter types.",
+          "No inherited method replacement is required."
+        ],
+        "explanation": "Different signatures define overloads."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.007.v2.check",
+        "question": "A subclass implements a compatible inherited instance method. Which concept?",
+        "options": [
+          "Overriding",
+          "Overloading necessarily",
+          "Field shadowing only",
+          "Object destruction"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Same inherited contract, different behavior.",
+          "Distinguish signature choice from implementation replacement."
+        ],
+        "explanation": "The subclass overrides the method."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare repeated method definitions in Python with Java overloads."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.008.v2",
+    "lesson_id": "kinetic.oop.008.v2",
+    "planning_id": "expand.oop.008",
+    "version": "1.0.0",
+    "skill_id": "coding.composition",
+    "srs_concept_tag": "coding.composition",
+    "title": "Composition and dependency delegation",
+    "domain": "oop",
+    "description": "Composition builds behavior by combining objects with clear responsibilities. Delegation forwards part of a request to a collaborator. This can avoid rigid inheritance hierarchies and make testing easier.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Composition and dependency delegation and apply it to a new case.",
+      "Refactor a class with mixed storage and presentation responsibilities into collaborating components."
+    ],
+    "concept_explanation": {
+      "title": "Composition and dependency delegation",
+      "text": "Composition builds behavior by combining objects with clear responsibilities. Delegation forwards part of a request to a collaborator. This can avoid rigid inheritance hierarchies and make testing easier."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A ReportService uses an injected Formatter. Which benefit is most direct?",
+      "explanation": "Injection enables controlled collaborators."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.008.v2.practice",
+        "question": "A ReportService uses an injected Formatter. Which benefit is most direct?",
+        "options": [
+          "Formatter can be replaced by a test double",
+          "Every object shares one global state",
+          "Testing becomes impossible",
+          "Formatter must inherit ReportService"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "The dependency is passed explicitly.",
+          "Choose a substitute with the same contract."
+        ],
+        "explanation": "Injection enables controlled collaborators."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.008.v2.check",
+        "question": "Which relationship describes Car containing an Engine?",
+        "options": [
+          "Is-a",
+          "Has-a",
+          "Same object identity always",
+          "No association"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "The engine is a component.",
+          "The car is not itself an engine."
+        ],
+        "explanation": "Composition models the component."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Refactor a class with mixed storage and presentation responsibilities into collaborating components."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.009.v2",
+    "lesson_id": "kinetic.oop.009.v2",
+    "planning_id": "expand.oop.009",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Identity equality and hashing",
+    "domain": "oop",
+    "description": "Identity asks whether references denote the same object; value equality asks whether selected data is equivalent. Hash keys must obey equal values having equal hash codes and stable equality while stored. Languages differ: Python is, Java reference ==, C pointer comparison, C++ pointer identity.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Identity equality and hashing and apply it to a new case.",
+      "Define equality and hash behavior for a coordinate key and test collisions."
+    ],
+    "concept_explanation": {
+      "title": "Identity equality and hashing",
+      "text": "Identity asks whether references denote the same object; value equality asks whether selected data is equivalent. Hash keys must obey equal values having equal hash codes and stable equality while stored. Languages differ: Python is, Java reference ==, C pointer comparison, C++ pointer identity."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "Two separate student objects have the same ID and value-based equality. Are they necessarily identical objects?",
+      "explanation": "Separate objects may compare equal by value."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.009.v2.practice",
+        "question": "Two separate student objects have the same ID and value-based equality. Are they necessarily identical objects?",
+        "options": [
+          "Yes always",
+          "No",
+          "Only if names differ",
+          "Only if hash codes differ"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Equal data does not imply same allocation.",
+          "Separate identity and value contracts."
+        ],
+        "explanation": "Separate objects may compare equal by value."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.009.v2.check",
+        "question": "Two equal hash keys must have what relationship?",
+        "options": [
+          "Different hash codes always",
+          "Same memory address always",
+          "Equal hash codes",
+          "No equality rule"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "Hash lookup must find equivalent keys.",
+          "Different keys may still collide."
+        ],
+        "explanation": "Equal keys require compatible hashes."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Define equality and hash behavior for a coordinate key and test collisions."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  },
+  {
+    "slug": "kinetic.oop.010.v2",
+    "lesson_id": "kinetic.oop.010.v2",
+    "planning_id": "expand.oop.010",
+    "version": "1.0.0",
+    "skill_id": "coding.oop",
+    "srs_concept_tag": "coding.oop",
+    "title": "Object lifetime and resource ownership",
+    "domain": "oop",
+    "description": "Memory lifetime and resource lifetime are separate. C uses explicit allocation/free, C++ RAII can tie resources to object lifetime, Java and Python have managed memory but external resources should be explicitly closed with suitable language constructs.",
+    "difficulty": "beginner",
+    "est_minutes": 12,
+    "xp_reward": 0,
+    "trust_status": "UNVERIFIED",
+    "publication_status": "UNPUBLISHED",
+    "teaching_mode": "worked_example",
+    "formative_acknowledgment": "feedback_only",
+    "learning_objectives": [
+      "Explain Object lifetime and resource ownership and apply it to a new case.",
+      "Compare C cleanup paths, C++ RAII, Python with and Java try-with-resources."
+    ],
+    "concept_explanation": {
+      "title": "Object lifetime and resource ownership",
+      "text": "Memory lifetime and resource lifetime are separate. C uses explicit allocation/free, C++ RAII can tie resources to object lifetime, Java and Python have managed memory but external resources should be explicitly closed with suitable language constructs."
+    },
+    "worked_example": {
+      "title": "Understand through an example",
+      "problem": "A file object is no longer needed. What is the safest general policy?",
+      "explanation": "Deterministic cleanup releases resources predictably."
+    },
+    "interactive_practice": [
+      {
+        "id": "kinetic.oop.010.v2.practice",
+        "question": "A file object is no longer needed. What is the safest general policy?",
+        "options": [
+          "Wait indefinitely for garbage collection",
+          "Assume memory collection instantly closes everything",
+          "Close the file deterministically using the language's resource mechanism",
+          "Leak the handle deliberately"
+        ],
+        "correct_index": 2,
+        "hints": [
+          "File handles are external resources.",
+          "End resource usage explicitly."
+        ],
+        "explanation": "Deterministic cleanup releases resources predictably."
+      }
+    ],
+    "assessment": [
+      {
+        "id": "kinetic.oop.010.v2.check",
+        "question": "What is a common C++ technique for releasing owned resources at scope exit?",
+        "options": [
+          "A global mutable flag only",
+          "A Python decorator",
+          "Ignoring destructors",
+          "RAII"
+        ],
+        "correct_index": 3,
+        "hints": [
+          "Associate resource ownership with object lifetime.",
+          "Destructors can release resources."
+        ],
+        "explanation": "RAII provides scope-bound cleanup."
+      }
+    ],
+    "transfer_task": {
+      "title": "Apply independently",
+      "problem": "Compare C cleanup paths, C++ RAII, Python with and Java try-with-resources."
+    },
+    "source_provenance": {
+      "source": "Original placement-aligned instruction",
+      "note": "No claim of actual employer questions."
+    },
+    "review_state": "unverified"
+  }
+]
