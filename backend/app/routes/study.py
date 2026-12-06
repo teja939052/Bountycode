@@ -261,3 +261,54 @@ async def get_activity_summary(user=Depends(get_current_user)):
             "calendar": [{"date": (today-timedelta(days=i)).isoformat(),
                           "attempts": counts.get(today-timedelta(days=i), 0)} for i in range(83,-1,-1)],
             "milestones": [label for threshold,label in [(1,"First active day"),(7,"Seven active days"),(30,"Thirty active days")] if len(counts)>=threshold]}
+
+
+# Daily missions are owned reservations, not a second learning or scoring engine.
+class MissionStart(BaseModel):
+    action_id: str = Field(min_length=1, max_length=300)
+    version: str = Field(min_length=1, max_length=100)
+    budget_minutes: StrictInt = Field(ge=0, le=720)
+
+
+class MissionBookmark(BaseModel):
+    revision: StrictInt = Field(ge=0)
+    step_index: StrictInt = Field(ge=0)
+    phase: str = Field(pattern=r"^(learn|assessment)$")
+
+
+@router.post("/missions/start")
+async def start_mission(req: MissionStart, user=Depends(get_current_user)):
+    from app.services import daily_missions
+    async with get_session_factory()() as session:
+        result = await daily_missions.start(session, UUID(str(user["id"])), req.action_id,
+                                            req.version, req.budget_minutes)
+        await session.commit()
+        return result
+
+
+@router.get("/missions/{mission_id}")
+async def get_mission(mission_id: UUID, user=Depends(get_current_user)):
+    from app.services import daily_missions
+    async with get_session_factory()() as session:
+        row = await daily_missions.owned(session, UUID(str(user["id"])), mission_id)
+        daily_missions.released_steps(row)
+        return daily_missions.view(row)
+
+
+@router.put("/missions/{mission_id}/bookmark")
+async def save_mission_bookmark(mission_id: UUID, req: MissionBookmark, user=Depends(get_current_user)):
+    from app.services import daily_missions
+    async with get_session_factory()() as session:
+        result = await daily_missions.bookmark(session, UUID(str(user["id"])), mission_id,
+                                               req.revision, req.step_index, req.phase)
+        await session.commit()
+        return result
+
+
+@router.post("/missions/{mission_id}/cancel")
+async def cancel_mission(mission_id: UUID, user=Depends(get_current_user)):
+    from app.services import daily_missions
+    async with get_session_factory()() as session:
+        result = await daily_missions.cancel(session, UUID(str(user["id"])), mission_id)
+        await session.commit()
+        return result
