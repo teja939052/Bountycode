@@ -57,7 +57,7 @@ def records(payload):
 
 def source_tags(raw):
     tags=raw.get("companies") or raw.get("company") or raw.get("company_tags") or []
-    tags=[tags] if isinstance(tags,str) else tags if isinstance(tags,list) else []
+    tags=[tags] if isinstance(tags,str) else list(tags) if isinstance(tags,list) else []
     associations=raw.get("company_associations") or []
     if isinstance(associations,list):
         tags += [a.get("company") for a in associations if isinstance(a,dict)]
