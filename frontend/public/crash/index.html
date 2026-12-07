@@ -22,7 +22,7 @@
 (function(){
 'use strict';
 const $=id=>document.getElementById(id), c=$('field'), ctx=c.getContext('2d');
-try { const path=sessionStorage.getItem('bc.crash.return'); if(path){const url=new URL(path,location.origin);if(url.origin===location.origin&&!/^\/crash(?:\/|$|\.html)/.test(url.pathname))$('retry').href=url.pathname+url.search+url.hash;}const ref=sessionStorage.getItem('bc.crash.ref');if(ref&&/^[a-zA-Z0-9-]{1,80}$/.test(ref))$('reference').textContent='Error reference: '+ref; }catch{}
+try { const path=sessionStorage.getItem('bc.crash.return'); if(path){const url=new URL(path,location.origin);if(url.origin===location.origin&&!/^\/crash(?:\/|$|\.html)/.test(url.pathname))$('retry').href=url.origin+url.pathname+url.search+url.hash;}const ref=sessionStorage.getItem('bc.crash.ref');if(ref&&/^[a-zA-Z0-9-]{1,80}$/.test(ref))$('reference').textContent='Error reference: '+ref; }catch{}
 if(!ctx){$('status').textContent='Canvas is unavailable. Retry the app above.';return;}
 const W=960,H=540, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let best=0;try{best=Math.max(0,Number(localStorage.getItem('bc.byte-rescue.best'))||0)}catch{}
@@ -44,7 +44,7 @@ trail-=dt;if(trail<=0){burst(bird.x-18,bird.y,'#79b6a0',2);trail=.07}
 for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);
 for(const it of items){it.x-=speed*dt;it.y=clamp(it.base+Math.sin(elapsed*2.6+it.phase)*(it.kind==='bug'?18:7),25,H-25);if(Math.hypot(it.x-bird.x,it.y-bird.y)<it.r+17){if(it.kind==='bug'){if(inv<=0){if(shield){shield=0}else{hearts--;combo=0}inv=1.2;shake=.19;tone(120);burst(it.x,it.y,'#c34c47',14);it.dead=true;if(hearts<=0){save();hud();state('over');return}}}else{it.dead=true;if(it.kind==='shield'){shield=1;tone(520)}else{combo++;score+=10*Math.min(5,1+Math.floor(combo/4));save();tone(420+Math.min(combo,12)*35)}burst(it.x,it.y,it.kind==='shield'?'#168e69':'#e7a62b',12)}}else if(it.x<-40&&it.kind==='coin')combo=0}
 items=items.filter(it=>!it.dead&&it.x>=-40);hud();}
-function rr(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function rr(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();if(typeof ctx.roundRect==='function')ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
 function circle(x,y,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()}
 function text(s,x,y,size,color,weight=700){ctx.fillStyle=color;ctx.font=weight+' '+size+'px system-ui';ctx.textAlign='center';ctx.fillText(s,x,y)}
 function draw(){ctx.clearRect(0,0,W,H);const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#c8e9d9');g.addColorStop(1,'#f6efcf');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
