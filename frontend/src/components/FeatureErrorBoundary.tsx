@@ -1,5 +1,6 @@
 import { Component, type ReactNode, type ErrorInfo } from "react";
 import { Link } from "react-router-dom";
+import { openCrashArcade } from "../services/crashRecovery";
 import { AlertTriangle, RefreshCw, ChevronDown, ChevronUp } from "lucide-react";
 
 interface FeatureErrorBoundaryProps {
@@ -79,7 +80,9 @@ export default class FeatureErrorBoundary extends Component<
               </Link>
             </div>
 
-            {this.state.error && (
+            <button type="button" onClick={() => openCrashArcade()} className="mt-4 btn-secondary">Play Byte Rescue</button>
+
+            {import.meta.env.DEV && this.state.error && (
               <div className="mt-5 text-left">
                 <button
                   onClick={this.toggleDetails}
