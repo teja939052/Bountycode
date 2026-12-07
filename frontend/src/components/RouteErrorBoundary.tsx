@@ -1,5 +1,6 @@
 import { Component, type ReactNode, type ErrorInfo } from "react";
 import { Link } from "react-router-dom";
+import { openCrashArcade } from "../services/crashRecovery";
 
 interface RouteErrorBoundaryProps {
   children?: ReactNode;
@@ -19,6 +20,7 @@ export default class RouteErrorBoundary extends Component<RouteErrorBoundaryProp
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     console.error("Route error:", error, info?.componentStack);
+    openCrashArcade();
   }
 
   render() {
@@ -28,10 +30,11 @@ export default class RouteErrorBoundary extends Component<RouteErrorBoundaryProp
           <div className="card max-w-md w-full text-center p-8">
             <p className="text-4xl mb-4">⚠️</p>
             <h2 className="text-xl font-bold text-text-primary mb-2">Something went wrong</h2>
-            <p className="text-gray-500 text-sm mb-6">{this.state.error?.message || "An unexpected error occurred"}</p>
+            <p className="text-gray-500 text-sm mb-6">An unexpected error occurred. Unsaved changes may not have been saved.</p>
             <div className="flex gap-3 justify-center">
               <button onClick={() => this.setState({ hasError: false })} className="btn-primary">Try Again</button>
               <Link to="/dashboard" className="btn-secondary">Go to Dashboard</Link>
+              <a href="/crash/" className="btn-secondary">Play Byte Rescue</a>
             </div>
           </div>
         </div>
