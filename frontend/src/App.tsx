@@ -42,6 +42,7 @@ const CelebrationOverlay = lazy(
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import ReleasedPracticePage from "./pages/ReleasedPracticePage";
+import JourneyTeaching from "./components/learning/experience/JourneyTeaching";
 import DailyChallengeLaunch from "./pages/DailyChallengeLaunch";
 import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
@@ -181,6 +182,7 @@ function AnimatedRoutes() {
   return (
     <Routes location={location} key={location.pathname}>
       <Route path="/" element={<LaunchLanding />} />
+      <Route path="/demo/journey" element={<div className="min-h-screen bg-[#f5f7f4] p-4 sm:p-8"><div className="mx-auto max-w-[1400px]"><JourneyTeaching demoOnly/></div></div>} />
       <Route path="/login" element={<LaunchAuth key="login" mode="login" />} />
       <Route path="/register" element={<LaunchAuth key="register" mode="register" />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -795,7 +797,7 @@ function PageSuspense({ children }) {
 
 function AppContent() {
   const launchLocation = useLocation();
-  const focusedLaunch = ["/", "/login", "/register", "/onboarding"].includes(launchLocation.pathname);
+  const focusedLaunch = ["/", "/login", "/register", "/onboarding", "/demo/journey"].includes(launchLocation.pathname);
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({

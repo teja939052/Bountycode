@@ -13,7 +13,7 @@ const storage="bountycode:journey-demo:v1";
 const labels:Record<Language,string>={c:"C",cpp:"C++",python:"Python",java:"Java"};
 const stages=["Understand","Trace","Check","Recap"];
 function readState(){try{return restoreState(JSON.parse(sessionStorage.getItem(storage)||"null"))}catch{return {...initialState,done:[]}}}
-export default function JourneyTeaching(){
+export default function JourneyTeaching({demoOnly=false}:{demoOnly?:boolean}={}){
  const [state,setState]=useState<DemoState>(readState);
  const [action,setAction]=useState("");
  const [choice,setChoice]=useState<number|null>(null),[checked,setChecked]=useState(false),[hint,setHint]=useState(false);
@@ -21,10 +21,10 @@ export default function JourneyTeaching(){
  const root=useRef<HTMLDivElement>(null);
  const lesson=lessons[state.lesson],frame=lesson.frames[state.frame];
  useEffect(()=>{try{sessionStorage.setItem(storage,JSON.stringify(state))}catch{}},[state]);
- useEffect(()=>{let active=true;const controller=new AbortController();setCatalogError(false);
+ useEffect(()=>{if(demoOnly)return;let active=true;const controller=new AbortController();setCatalogError(false);
   request<{lessons:ReleasedLesson[]}>("/api/v1/lessons",{cache:"no-store",signal:controller.signal},0).then(data=>{if(!Array.isArray(data.lessons))throw Error("Invalid lesson catalog");if(active)setCatalog(data.lessons.filter(x=>x.released===true))}).catch(()=>{if(active)setCatalogError(true)});
   return()=>{active=false;controller.abort()};
- },[retry]);
+ },[retry,demoOnly]);
  useEffect(()=>{if(!root.current||window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)return;const ctx=gsap.context(()=>gsap.fromTo("[data-journey-enter]",{y:7},{y:0,duration:.25,ease:"power2.out",clearProps:"transform"}),root.current);return()=>ctx.revert()},[state.lesson,state.stage,state.frame]);
  function selectLesson(index:number){setAction("");setState(s=>({...s,lesson:index,stage:0,frame:0}));setChoice(null);setChecked(false);setHint(false)}
  function selectLanguage(language:Language){setAction("");setState(s=>({...s,language,stage:0,frame:0}));setChoice(null);setChecked(false);setHint(false)}
@@ -50,8 +50,8 @@ export default function JourneyTeaching(){
    </article>
    <CaptainByte state={state} wrong={checked&&choice!==lesson.correct} hint={hint} action={action}/>
   </div>
-  <section className={panel}><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold"><BookOpen size={20} className="mr-2 inline text-emerald-800"/> Released learning library</h2><Link className="text-sm font-medium text-emerald-800 underline" to="/prepare?area=progress">View recorded evidence</Link></div>
+  {demoOnly?<section className={panel}><h2 className="text-xl font-semibold">Continue into BountyCode</h2><p className="mt-2 text-sm text-slate-700">This standalone demonstration uses only sample content and browser-tab progress. Sign in to access your personal workspace.</p><Link to="/prepare?area=journey" className={primary+" mt-4 inline-block"}>Open your learning workspace →</Link></section>:<section className={panel}><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold"><BookOpen size={20} className="mr-2 inline text-emerald-800"/> Released learning library</h2><Link className="text-sm font-medium text-emerald-800 underline" to="/prepare?area=progress">View recorded evidence</Link></div>
    {catalogError?<div className="mt-3 flex flex-wrap items-center gap-3"><p role="alert" className="text-sm text-slate-700">Could not load the live catalog. The demo above remains available.</p><button className="rounded-lg border px-3 py-2 text-sm" onClick={()=>setRetry(r=>r+1)}><RotateCcw size={15} className="inline"/> Retry</button></div>:catalog===null?<p role="status" className="mt-3 text-sm text-slate-600">Loading reviewed lessons…</p>:visible.length===0?<p className="mt-3 text-sm text-slate-700">No released lessons for this language yet. The demo is separate from the published curriculum.</p>:<div className="mt-4 grid gap-3 sm:grid-cols-2">{visible.map(l=><Link key={l.id} to={"/lessons/"+encodeURIComponent(l.id)} className="rounded-xl border border-slate-200 p-4 hover:border-emerald-700"><p className="text-xs text-slate-600">{l.domain??"Foundations"} · {l.duration_min??l.est_minutes??0} min</p><h3 className="mt-1 font-semibold">{l.title}</h3><span className="mt-2 inline-block text-sm font-medium text-emerald-800">Start lesson →</span></Link>)}</div>}
-  </section>
+  </section>}
  </div>
 }
