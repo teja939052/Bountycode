@@ -63,8 +63,10 @@ async def create_study_session(
     raise HTTPException(503, "Durable study session creation is not connected")
 
 
+from datetime import date as CalendarDate
+
 class DailyBudgetUpdate(BaseModel):
-    date: date
+    date: CalendarDate
     revision: StrictInt = Field(ge=0)
     minutes: StrictInt = Field(ge=0, le=720)
 

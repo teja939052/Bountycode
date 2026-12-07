@@ -80,9 +80,7 @@ export const experienceApi: ExperiencePort = {
   async execute(command: Command, _operationId: string): Promise<Screen> {
     switch (command.kind) {
       case "budget": {
-        const current=await today();
-        if(current.kind!=="today")throw Error("Plan unavailable");
-        const plan=await request<DailyPlan>("/api/v1/study/today/budget",{method:"PUT",cache:"no-store",body:JSON.stringify({date:current.plan.date,revision:command.revision,minutes:command.minutes})},0);
+        const plan=await request<DailyPlan>("/api/v1/study/today/budget",{method:"PUT",cache:"no-store",body:JSON.stringify({date:command.date,revision:command.revision,minutes:command.minutes})},0);
         if(!Array.isArray(plan.missions)||!Array.isArray(plan.targets))throw Error("Invalid daily plan response");
         return {kind:"today",plan};
       }
