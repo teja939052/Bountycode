@@ -12,7 +12,7 @@ function verify(code, URLClass){
  const window={addEventListener:(k,v)=>handlers.set(k,v)};
  const fixedMath=Object.create(Math);fixedMath.random=()=>.5;
  new Function("document","window","location","sessionStorage","localStorage","matchMedia","requestAnimationFrame","cancelAnimationFrame","Math","URL",code)(document,window,{origin:"https://example.test"},storage(session),storage(local),()=>({matches:true}),fn=>{frames.set(++id,fn);return id},n=>frames.delete(n),fixedMath,URLClass);
- assert(element("retry").href==="/prepare?area=journey","safe retry route");
+ assert(element("retry").href==="https://example.test/prepare?area=journey","safe retry route");
  assert(element("reference").textContent==="Error reference: test-123","error ref");
  assert(element("score").textContent===0,"initial score");
  element("play").onclick();assert(frames.size===1,"start schedules one frame");
