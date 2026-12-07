@@ -2,6 +2,18 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // A failed entry module cannot call React's error boundaries.
+      window.addEventListener("error", function (event) {
+        var target = event.target;
+        if (!target || target.tagName !== "SCRIPT" || target.type !== "module") return;
+        try {
+          sessionStorage.setItem("bc.crash.return", location.pathname + location.search + location.hash);
+          sessionStorage.removeItem("bc.crash.ref");
+        } catch (_) {}
+        location.replace("/crash/");
+      }, true);
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#10b981" />
@@ -61,7 +73,7 @@
     </script>
   </head>
   <body class="antialiased">
-    <div id="root"></div>
+    <div id="root"><p style="padding:24px;font:16px system-ui">Loading BountyCode… <a href="/crash/">Open recovery arcade</a></p></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
