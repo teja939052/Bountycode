@@ -83,7 +83,9 @@ async def start(session,uid,action_id,version,budget):
     await lock_user(session,uid)
     day=today()
     snapshot=await daily_planner.load_snapshot(str(uid),session=session)
-    plan=serialize_daily_plan(await daily_planner.generate_daily_plan(str(uid),study_budget_minutes=budget,target_date=day,snapshot=snapshot))
+    plan=serialize_daily_plan(await daily_planner.generate_daily_plan(str(uid),target_date=day,snapshot=snapshot))
+    if plan["budget_minutes"] != budget:
+        raise HTTPException(409,"Saved daily budget changed; reload")
     item=next((x for x in plan["missions"] if x["id"]==action_id),None)
     if not item or item["kind"]!="lesson" or item["version"]!=version or plan["next_action_id"]!=action_id:
         raise HTTPException(409,"Plan changed; reload the next recommended activity")

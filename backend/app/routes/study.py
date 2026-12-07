@@ -341,29 +341,26 @@ from datetime import date as CalendarDate
 class DailyBudgetUpdate(BaseModel):
     date: CalendarDate
     revision: StrictInt = Field(ge=0)
-    minutes: StrictInt = Field(ge=0,le=720)
+    minutes: StrictInt = Field(ge=0, le=720)
 
 @router.put("/today/budget")
-async def save_daily_budget(req: DailyBudgetUpdate,user=Depends(get_current_user)):
-    from app.services.daily_planner import daily_planner,serialize_daily_plan
-    day=datetime.now(ZoneInfo("Asia/Kolkata")).date()
+async def save_daily_budget(req: DailyBudgetUpdate, user=Depends(get_current_user)):
+    from app.services.daily_budget import budget_update
+    day = datetime.now(ZoneInfo("Asia/Kolkata")).date()
     if req.date != day:
-        raise HTTPException(409,"Study day changed; reload")
-    uid=UUID(str(user["id"]))
+        raise HTTPException(409, "Study day changed; reload")
+    uid = UUID(str(user["id"]))
     async with get_session_factory()() as session:
-        account=(await session.execute(select(User).where(User.id==uid).with_for_update())).scalar_one_or_none()
+        account = (await session.execute(select(User).where(User.id == uid).with_for_update())).scalar_one_or_none()
         if account is None:
-            raise HTTPException(404,"User not found")
-        prefs=dict((account.onboarding or {}).get(PREFERENCE_KEY) or {})
-        old=prefs.get("daily_budget_override") or {}
-        rev=old.get("revision",0) if old.get("date")==day.isoformat() else 0
-        if rev==req.revision:
-            prefs["daily_budget_override"]={"date":day.isoformat(),"minutes":req.minutes,"revision":rev+1}
-            account.onboarding={**(account.onboarding or {}),PREFERENCE_KEY:prefs}
-            await session.flush()
-        elif not (rev==req.revision+1 and old.get("minutes")==req.minutes):
-            raise HTTPException(409,"Budget changed on another device; reload")
-        snapshot=await daily_planner.load_snapshot(str(uid),session=session)
-        result=serialize_daily_plan(await daily_planner.generate_daily_plan(str(uid),target_date=day,snapshot=snapshot))
+            raise HTTPException(404, "User not found")
+        try:
+            updated = budget_update(account.onboarding, day, req.minutes, req.revision)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc))
+        if updated is not None:
+            account.onboarding = updated
         await session.commit()
-        return result
+    # Re-read the canonical plan after commit; no nested session or competing writer.
+    return await get_daily_plan(str(uid), target_date=day)
+

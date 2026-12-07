@@ -44,6 +44,7 @@ from app.services.formative_progress import project_history, STATE as FORMATIVE_
 from app.services.daily_reservations import project_reservations, STATE as RESERVATION_STATE
 from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
+from app.services.daily_budget import saved_budget
 
 logger = logging.getLogger(__name__)
 
@@ -213,10 +214,8 @@ class DailyPlanner:
         # ── Budget ─────────────────────────────────────────────────────
         weekly = preferences.get("weekday_minutes")
         default_budget = weekly[target_date.weekday()] if isinstance(weekly, list) and len(weekly) == 7 and all(type(v) is int and 0 <= v <= 720 for v in weekly) else [30, 30, 30, 30, 30, 0, 0][target_date.weekday()]
-        override = preferences.get("daily_budget_override") or {}
-        if override.get("date") == target_date.isoformat() and type(override.get("minutes")) is int and 0 <= override["minutes"] <= 720:
-            default_budget = override["minutes"]
-        budget = default_budget if study_budget_minutes is None else study_budget_minutes
+        override, revision = saved_budget(snapshot.get("onboarding"), target_date)
+        budget = (default_budget if override is None else override) if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
         # These obligations are not scheduled until their launch bindings exist.
@@ -297,7 +296,7 @@ class DailyPlanner:
             targets=display_targets,
             excluded=dict(schedule.excluded),
             eligible_catalog_count=len(snapshot["records"]),
-            revision=int(override.get("revision",0)) if override.get("date")==target_date.isoformat() else 0,
+            revision=revision,
         )
 
     async def load_snapshot(self, user_id: str, *, session=None) -> dict:
@@ -312,7 +311,8 @@ class DailyPlanner:
         if not user:
             raise ValueError(f"user_not_found: {user_id}")
         profile = await profile_repo.get_by_user_id(user.id)
-        preferences = (user.onboarding or {}).get("preparation_preferences_v1") or {}
+        onboarding = dict(user.onboarding or {})
+        preferences = onboarding.get("preparation_preferences_v1") or {}
         legacy_target = (profile.target_company, profile.target_role) if profile and profile.target_company else None
 
         # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
@@ -344,7 +344,7 @@ class DailyPlanner:
         questions = await released_questions(session=session)
         checks = await assessment_catalog(session, UUID(user_id))
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
-        return {"preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "reservations": reservations}
+        return {"onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "reservations": reservations}
 
     # ── Helpers ────────────────────────────────────────────────────────
 

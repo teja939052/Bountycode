@@ -92,7 +92,7 @@ jobs:
       - name: Launch API and public content regressions
         run: |
           set -o pipefail
-          python -m pytest -q tests/test_launch_study_contract.py tests/test_launch_lesson_public_boundary.py tests/test_launch_oauth.py tests/test_prerequisite_graph.py tests/test_release_preflight.py tests/test_formative_progress.py tests/test_foundation_release_packet.py tests/test_company_lens.py tests/test_curated_revision.py tests/test_retrieval_policy.py tests/test_daily_reservations.py tests/test_billing_launch_gate.py tests/test_health_readiness.py tests/test_razorpay_sandbox.py tests/test_initial_candidate_crosscheck.py tests/test_route_parity.py tests/test_launch_route_registry.py 2>&1 | tee launch-regression-results.txt
+          python -m pytest -q tests/test_launch_study_contract.py tests/test_launch_lesson_public_boundary.py tests/test_launch_oauth.py tests/test_prerequisite_graph.py tests/test_release_preflight.py tests/test_formative_progress.py tests/test_foundation_release_packet.py tests/test_company_lens.py tests/test_curated_revision.py tests/test_retrieval_policy.py tests/test_daily_reservations.py tests/test_billing_launch_gate.py tests/test_health_readiness.py tests/test_razorpay_sandbox.py tests/test_initial_candidate_crosscheck.py tests/test_route_parity.py tests/test_launch_route_registry.py tests/test_daily_budget_policy.py 2>&1 | tee launch-regression-results.txt
 
       - name: Retain launch test evidence
         if: always()
@@ -202,7 +202,7 @@ jobs:
         run: npx vitest run src/components/learning/foundation-labs/linearSearch.test.ts src/components/learning/foundation-labs/bubbleSort.test.ts src/components/learning/foundation-labs/structureLabs.test.ts src/components/learning/foundation-labs/crossSubject.test.ts src/components/learning/foundation-labs/beginnerDecisions.test.ts src/components/learning/foundation-labs/beginnerLoops.test.ts src/components/learning/foundation-labs/beginnerCollections.test.ts src/components/learning/foundation-labs/ctReasoning.test.ts src/components/learning/foundation-labs/pseudocodeLabs.test.ts src/components/learning/foundation-labs/cMemoryLabs.test.ts src/components/learning/TeachingCaseLab.test.tsx src/components/learning/LanguageTeachingLab.test.tsx src/components/learning/foundation-labs/pythonObjectLabs.test.ts src/components/learning/foundation-labs/patternClosureLabs.test.ts src/components/learning/foundation-labs/patternClosureLabsMore.test.ts src/components/learning/studio/spatial.test.ts src/pages/MockOA.presets.test.ts
 
       - name: Light-theme accessibility palette regressions
-        run: npx vitest run src/components/learning/experience/palette.test.js
+        run: npx vitest run src/components/learning/experience/palette.test.js src/components/learning/experience/demoSchedule.test.ts src/components/learning/experience/journeyDemoModel.test.ts
 
       - name: Founder vision client contract regressions
         run: npx vitest run src/services/api/experience.consolidation.test.ts
