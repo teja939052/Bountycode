@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from "react";
-import {Link} from "react-router-dom";
+import {Link,useLocation} from "react-router-dom";
 import {ArrowRight,BookOpen,CheckCircle2,ChevronLeft,Code2,Lightbulb,Play,RotateCcw} from "lucide-react";
 import {gsap} from "gsap";
 import {CaptainByte,ConceptVisual,chapters} from "./JourneyDemoVisuals";
@@ -14,7 +14,8 @@ const labels:Record<Language,string>={c:"C",cpp:"C++",python:"Python",java:"Java
 const stages=["Understand","Trace","Check","Recap"];
 function readState(){try{return restoreState(JSON.parse(sessionStorage.getItem(storage)||"null"))}catch{return {...initialState,done:[]}}}
 export default function JourneyTeaching({demoOnly=false}:{demoOnly?:boolean}={}){
- const [state,setState]=useState<DemoState>(readState);
+ const location=useLocation();
+ const [state,setState]=useState<DemoState>(()=>{const s=readState(),q=new URLSearchParams(location.search),i=lessons.findIndex(l=>l.id===q.get("concept")),lang=q.get("lang") as Language;return {...s,language:languages.includes(lang)?lang:s.language,lesson:i<0?s.lesson:i,stage:i<0?s.stage:0,frame:i<0?s.frame:0};});
  const [action,setAction]=useState("");
  const [choice,setChoice]=useState<number|null>(null),[checked,setChecked]=useState(false),[hint,setHint]=useState(false);
  const [catalog,setCatalog]=useState<ReleasedLesson[]|null>(null),[catalogError,setCatalogError]=useState(false),[retry,setRetry]=useState(0);

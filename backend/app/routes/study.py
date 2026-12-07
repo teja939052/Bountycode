@@ -63,6 +63,32 @@ async def create_study_session(
     raise HTTPException(503, "Durable study session creation is not connected")
 
 
+class DailyBudgetUpdate(BaseModel):
+    date: date
+    revision: StrictInt = Field(ge=0)
+    minutes: StrictInt = Field(ge=0, le=720)
+
+@router.put("/today/budget")
+async def save_daily_budget(req: DailyBudgetUpdate, user=Depends(get_current_user)):
+    from app.services.daily_budget import budget_update
+    day = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    if req.date != day:
+        raise HTTPException(409, "Study day changed; reload")
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        account = (await session.execute(select(User).where(User.id == uid).with_for_update())).scalar_one_or_none()
+        if account is None:
+            raise HTTPException(404, "User not found")
+        try:
+            updated = budget_update(account.onboarding, day, req.minutes, req.revision)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc))
+        if updated is not None:
+            account.onboarding = updated
+        await session.commit()
+    # Re-read the canonical plan after commit; no nested session or competing writer.
+    return await get_daily_plan(str(uid), target_date=day)
+
 @router.get("/today")
 async def get_study_today(user=Depends(get_current_user), budget_minutes: Optional[int] = Query(None, ge=0, le=720)):
     """Get today's personalized study plan.
