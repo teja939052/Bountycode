@@ -797,7 +797,7 @@ function PageSuspense({ children }) {
 
 function AppContent() {
   const launchLocation = useLocation();
-  const focusedLaunch = ["/", "/login", "/register", "/onboarding", "/demo/journey"].includes(launchLocation.pathname);
+  const focusedLaunch = ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname);
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({
