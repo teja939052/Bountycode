@@ -21,6 +21,31 @@ function verify(code, URLClass){
  element("play").onclick();assert(frames.size===0,"pause stops frame");element("play").onclick();assert(frames.size===1,"resume one frame");
  document.hidden=true;docHandlers.get("visibilitychange")();assert(frames.size===0,"hidden pause");
  element("restart").onclick();assert(element("score").textContent===0&&frames.size===1,"restart resets and starts once");
- return "PASS: initial render, return route, reference, start, 320 simulated frames, coin collection, score persistence, pause/resume, hidden pause, restart";
+ element("pulse").onclick();assert(element("pulse").disabled===true&&element("pulse").textContent.includes("8s"),"pulse cooldown");
+ element("dash").onclick();assert(element("dash").disabled===true&&element("dash").textContent.includes("3s"),"dash cooldown");
+ element("restart").onclick();assert(!element("pulse").disabled&&!element("dash").disabled,"abilities reset");
+ // White-box checks run only in this smoke test, never in shipped HTML.
+ const extra = `
+ reset();state('playing');elapsed=25;beginBoss();
+ if(!boss||boss.hp!==3)throw Error('guardian spawn');
+ bird.x=boss.x-100;bird.y=boss.y;rescuePulse();
+ if(boss.hp!==2||cooldown!==8)throw Error('pulse damages guardian');
+ rescuePulse();if(boss.hp!==2)throw Error('cooldown blocks repeat');
+ boss.hp=0;bossTick(.016);
+ if(boss||worldIndex!==1||guardians!==1||score!==100)throw Error('guardian reward/world progression');
+ if(!medals.has('Guardian breaker'))throw Error('guardian medal');
+ score=400;save();hud();
+ if($('skin2').disabled)throw Error('skin unlock');
+ $('skin2').onclick();if(skin!==2)throw Error('skin select');
+ if(localStorage.getItem('bc.byte-rescue.skin')!=='2')throw Error('skin persistence');
+ reset();if(worldIndex!==0||boss||guardians||score||cooldown||dashCooldown)throw Error('run reset');
+ if(skin!==2||!medals.has('Guardian breaker'))throw Error('cosmetic progress survives restart');
+ `;
+ const marker='})();';
+ const instrumented=code.slice(0,code.lastIndexOf(marker))+extra+marker;
+ frames.clear();
+ new Function("document","window","location","sessionStorage","localStorage","matchMedia","requestAnimationFrame","cancelAnimationFrame","Math","URL",instrumented)(document,window,{origin:"https://example.test"},storage(session),storage(local),()=>({matches:true}),fn=>{frames.set(++id,fn);return id},n=>frames.delete(n),fixedMath,URLClass);
+
+ return "PASS: initial render, return route, reference, start, 320 simulated frames, coin collection, score persistence, pause/resume, hidden pause, restart, pulse/dash cooldown, guardian reward, world transition, skin unlock and persistence";
 }
 console.log(verify(code, URL));
