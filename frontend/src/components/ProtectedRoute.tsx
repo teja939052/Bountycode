@@ -1,10 +1,12 @@
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
+import { returnState } from "../utils/returnTo";
 import type { ReactNode } from "react";
 import useAuthStore from "../store/authStore";
 import Spinner from "./ui/Spinner";
 
 export default function ProtectedRoute({ children }: { children?: ReactNode }) {
   const { user, loading } = useAuthStore();
+  const location=useLocation();
 
   if (loading) {
     return (
@@ -15,7 +17,7 @@ export default function ProtectedRoute({ children }: { children?: ReactNode }) {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/login" replace state={returnState(location)} />;
   }
 
   return children;

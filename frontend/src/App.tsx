@@ -42,6 +42,7 @@ const CelebrationOverlay = lazy(
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import ReleasedPracticePage from "./pages/ReleasedPracticePage";
+import JourneyTeaching from "./components/learning/experience/JourneyTeaching";
 import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
@@ -180,6 +181,7 @@ function AnimatedRoutes() {
   return (
     <Routes location={location} key={location.pathname}>
       <Route path="/" element={<LaunchLanding />} />
+      <Route path="/demo/journey" element={<div className="min-h-screen bg-[#f5f7f4] p-4 sm:p-8"><div className="mx-auto max-w-[1400px]"><JourneyTeaching demoOnly/></div></div>} />
       <Route path="/login" element={<LaunchAuth key="login" mode="login" />} />
       <Route path="/register" element={<LaunchAuth key="register" mode="register" />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -757,7 +759,6 @@ function AnimatedRoutes() {
         />
 
         {/* Gamification Hub Redirects */}
-        <Route path="/daily-drill" element={<Navigate to="/tower" replace />}         />
 
         {/* Removed-page redirects (August 2026 cleanup) — keep old links alive */}
         <Route path="/academy" element={<Navigate to="/prepare?area=journey" replace />} />
@@ -766,22 +767,19 @@ function AnimatedRoutes() {
         <Route path="/company-prep" element={<Navigate to="/prepare?area=companies" replace />} />
         <Route path="/quiz" element={<Navigate to="/question-bank" replace />} />
         <Route path="/levels" element={<Navigate to="/tower" replace />} />
-        <Route path="/modules" element={<Navigate to="/learn/modules" replace />} />
         <Route path="/onboarding/diagnostic" element={<Navigate to="/onboarding" replace />} />
         <Route path="/mass-recruiter" element={<Navigate to="/question-bank" replace />} />
         <Route path="/admin/content-corpus" element={<Navigate to="/admin-content" replace />} />
         <Route path="/admin/exam-review" element={<Navigate to="/admin-content" replace />} />
 
         {/* Six primary navigation hubs (canonical destinations) */}
-        <Route path="/profile" element={<StudentDashboard />} />
         <Route path="/company-tracks" element={<Navigate to="/prepare?area=companies" replace />} />
 
         {/* Parameterized removed-page redirects */}
         <Route path="/tracks/:param" element={<Navigate to="/company-tracks" replace />} />
-        <Route path="/question/:param" element={<Navigate to="/question-bank/:param" replace />} />
-        <Route path="/learn/lesson/:param" element={<Navigate to="/learn/:param" replace />} />
+        <Route path="/question/:param" element={<LegacyQuestionRoute />} />
         <Route path="/modules/:param" element={<Navigate to="/learn/modules" replace />} />
-        <Route path="/pattern/:param" element={<Navigate to="/problems/:param" replace />} />
+        <Route path="/pattern/:param" element={<Navigate to="/problems" replace />} />
         <Route path="/worlds/:param" element={<Navigate to="/company-tracks" replace />} />
         <Route path="/mission/sliding-window" element={<Navigate to="/question-bank" replace />} />
         <Route path="/mission/sliding-window/result" element={<Navigate to="/question-bank" replace />} />
@@ -799,7 +797,7 @@ function PageSuspense({ children }) {
 
 function AppContent() {
   const launchLocation = useLocation();
-  const focusedLaunch = ["/", "/login", "/register", "/onboarding"].includes(launchLocation.pathname);
+  const focusedLaunch = ["/", "/login", "/register", "/onboarding", "/demo/journey"].includes(launchLocation.pathname);
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({
@@ -961,3 +959,5 @@ export default function App() {
 function SubjectOverviewRoute(){const {subjectKey}=useParams();return subjectKey?<SubjectOverview subjectKey={subjectKey}/>:<Navigate to="/learn" replace/>;}
 function ModuleOverviewRoute(){const {skillId}=useParams();return skillId?<ModuleOverview skillId={skillId}/>:<Navigate to="/learn" replace/>;}
 function ConceptWorkspaceRoute(){const {lessonId}=useParams();return lessonId?<ConceptWorkspace lessonId={lessonId}/>:<Navigate to="/learn" replace/>;}
+
+function LegacyQuestionRoute(){const {param}=useParams();return <Navigate to={param?"/question-bank/"+encodeURIComponent(param):"/question-bank"} replace/>;}
