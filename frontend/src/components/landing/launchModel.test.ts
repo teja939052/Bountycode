@@ -1,0 +1,2 @@
+import {describe,it,expect} from "vitest";import {shelf,initialSearch,compare} from "./launchModel";
+describe("landing concept preview",()=>{it("finds each target and handles absent values in logarithmic comparisons",()=>{for(let target=-2;target<=110;target++){let s=initialSearch();while(!s.finished&&s.count<10)s=compare(target,s);expect(s.finished).toBe(true);expect(s.found).toBe(shelf.some(n=>n===target));if(s.found)expect(shelf[s.mid!]).toBe(target);expect(s.count).toBeLessThanOrEqual(4);expect(compare(target,s)).toBe(s)}})});
