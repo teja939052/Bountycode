@@ -1,6 +1,8 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 
 export default function AuthLayout() {
+  const location=useLocation();
+  if(location.pathname==="/dashboard")return <Outlet/>;
   return (
     <div className="flex min-h-[calc(100vh-64px)] bg-[color:var(--bg-base,#f6f3ea)]">
       <main className="flex-1 overflow-y-auto">
