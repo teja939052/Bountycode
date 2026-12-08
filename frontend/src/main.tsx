@@ -7,6 +7,9 @@ import { installGlobalErrorTracker } from "./services/errorTracker";
 import { initSentry } from "./observability/sentry";
 import { openCrashArcade } from "./services/crashRecovery";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { captureRecoveryLink } from "./services/recoveryLink";
+
+captureRecoveryLink();
 
 function renderBootShell(rootEl: HTMLElement) {
   rootEl.innerHTML = `

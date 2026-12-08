@@ -1,148 +1,44 @@
-import { useState, useEffect } from "react";
-import { useNavigate, useSearchParams, Link } from "react-router-dom";
-import api from "../services/api";
+import { useState, type FormEvent } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowLeft, LockKeyhole, ShieldCheck } from "lucide-react";
+import { authApi } from "../services/api/auth";
+import { getRecoveryLink, clearRecoveryLink } from "../services/recoveryLink";
+const inputClass="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100";
+const primaryClass="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50";
+const secondaryClass="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-3 font-semibold text-slate-800 hover:bg-slate-50";
 
-export default function ResetPassword() {
-  const [searchParams] = useSearchParams();
-  const urlToken = searchParams.get("token") || "";
-  const urlEmail = searchParams.get("email") || "";
-  const navigate = useNavigate();
-  const [email, setEmail] = useState(urlEmail);
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (urlToken) {
-      document.getElementById("token")?.focus();
-    }
-  }, [urlToken]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
+export default function ResetPassword(){
+  const [params]=useSearchParams();
+  const owner=params.get("mode")==="owner";
+  const [link]=useState(getRecoveryLink);
+  const [email,setEmail]=useState(link.email),[password,setPassword]=useState(""),[confirm,setConfirm]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false),[done,setDone]=useState(false);
+  const available=owner||!!link.token;
+  async function submit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();if(busy||!available||done)return;
     setError("");
-    setMessage("");
-
-    if (newPassword !== confirmPassword) {
-      setError("Passwords do not match");
-      setLoading(false);
-      return;
-    }
-
-    if (newPassword.length < 8) {
-      setError("Password must be at least 8 characters");
-      setLoading(false);
-      return;
-    }
-
-    try {
-      await api.resetPassword(email, urlToken, newPassword);
-      setMessage("Password reset successful. You can now log in.");
-      setTimeout(() => navigate("/login"), 2000);
-    } catch (err) {
-      setError(err.message || "Reset failed");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-surface-base py-12 px-4">
-      <div className="max-w-md w-full space-y-8">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-text-primary">
-            Set new password
-          </h2>
-          <p className="mt-2 text-center text-sm text-brand-secondary">
-            Choose a strong password for your account.
-          </p>
-        </div>
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="rounded-md shadow-sm -space-y-px">
-            <div>
-              <label htmlFor="email" className="sr-only">Email address</label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                required
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-brand-primary/20 placeholder-brand-dim text-text-primary rounded-t-md focus:outline-none focus:ring-brand-primary focus:border-brand-primary focus:z-10 sm:text-sm"
-                placeholder="Email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
-            </div>
-            <div>
-              <label htmlFor="token" className="sr-only">Reset token</label>
-              <input
-                id="token"
-                name="token"
-                type="text"
-                required
-                readOnly
-                value={urlToken}
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-brand-primary/20 placeholder-brand-dim text-brand-dim bg-surface-card focus:outline-none focus:ring-brand-primary focus:border-brand-primary focus:z-10 sm:text-sm"
-                placeholder="Reset token auto-filled"
-              />
-              <p className="text-[10px] text-brand-dim mt-1">Token auto-filled from email link</p>
-            </div>
-            <div>
-              <label htmlFor="new-password" className="sr-only">New password</label>
-              <input
-                id="new-password"
-                name="new_password"
-                type="password"
-                required
-                minLength={8}
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-brand-primary/20 placeholder-brand-dim text-text-primary focus:outline-none focus:ring-brand-primary focus:border-brand-primary focus:z-10 sm:text-sm"
-                placeholder="New password (min 8 characters)"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-              />
-            </div>
-            <div>
-              <label htmlFor="confirm-password" className="sr-only">Confirm password</label>
-              <input
-                id="confirm-password"
-                name="confirm_password"
-                type="password"
-                required
-                minLength={8}
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-brand-primary/20 placeholder-brand-dim text-text-primary rounded-b-md focus:outline-none focus:ring-brand-primary focus:border-brand-primary focus:z-10 sm:text-sm"
-                placeholder="Confirm new password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-              />
-            </div>
-          </div>
-
-          {error && (
-            <div className="text-brand-accent text-sm text-center">{error}</div>
-          )}
-          {message && (
-            <div className="text-brand-emerald text-sm text-center">{message}</div>
-          )}
-
-          <div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-brand-primary hover:bg-brand-primary/80 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-primary disabled:opacity-50"
-            >
-              {loading ? "Resetting..." : "Reset password"}
-            </button>
-          </div>
-
-          <div className="text-sm text-center">
-            <Link to="/login" className="font-medium text-brand-secondary hover:text-brand-primary">
-              Back to login
-            </Link>
-          </div>
-        </form>
-      </div>
-    </div>
-  );
+    if(password!==confirm){setError("Passwords do not match.");return;}
+    if(new TextEncoder().encode(password).length>72){setError("Password exceeds the supported maximum length.");return;}
+    if(password.length<8||!/[0-9]/.test(password)||!/[!@#$%^&*(),.?":{}|<>]/.test(password)){setError("Use at least 8 characters, a number and a special character.");return;}
+    setBusy(true);
+    try{
+      await authApi.resetPassword(email.trim(),owner?"":link.token,password);
+      clearRecoveryLink();setPassword("");setConfirm("");setDone(true);
+    }catch(e){setError(e instanceof Error?e.message:"Password reset failed.");}
+    finally{setBusy(false);}
+  }
+  return <main className="min-h-screen bg-white px-5 py-10 text-slate-900"><div className="mx-auto flex min-h-[80vh] max-w-md flex-col justify-center">
+    <Link to="/forgot-password" className="mb-8 inline-flex items-center gap-2 text-sm text-slate-600"><ArrowLeft size={16}/> Back to recovery</Link>
+    <div className="mb-6 flex items-center gap-3"><div className="rounded-xl bg-emerald-50 p-3 text-emerald-700"><ShieldCheck size={27}/></div><span className="font-bold tracking-tight">BountyCode</span></div>
+    <h1 className="text-3xl font-bold tracking-tight">{done?"Password updated.":"Choose a new password."}</h1>
+    <p className="mt-3 text-sm leading-6 text-slate-600">{done?"All previous sessions have been revoked. Sign in again using your new password.":owner?"Enter your registered administrator email and a new password. Your Google recovery proof expires in 10 minutes.":"Choose a password that you do not use on other sites."}</p>
+    {done?<a href="/login" className={primaryClass+" mt-8"}>Sign in again</a>:!available?<div className="mt-8 space-y-4"><p role="alert" className="text-sm text-red-700">This recovery link is missing or was cleared. Request a new one.</p><Link to="/forgot-password" className={primaryClass}>Request a new link</Link></div>:
+      <form onSubmit={submit} className="mt-8 space-y-4">
+        <label className="block space-y-2 text-sm font-medium">Registered email<input className={inputClass} type="email" autoComplete="email" required maxLength={254} value={email} onChange={e=>setEmail(e.target.value)} readOnly={!owner&&!!link.email}/></label>
+        <label className="block space-y-2 text-sm font-medium">New password<input className={inputClass} type="password" autoComplete="new-password" minLength={8} maxLength={72} required value={password} onChange={e=>setPassword(e.target.value)}/></label>
+        <label className="block space-y-2 text-sm font-medium">Confirm password<input className={inputClass} type="password" autoComplete="new-password" minLength={8} maxLength={72} required value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>
+        <p className="text-xs text-slate-500">At least 8 characters, one number and one special character.</p>
+        {error&&<p role="alert" className="text-sm text-red-700">{error}</p>}
+        <button className={primaryClass} type="submit" disabled={busy}><LockKeyhole size={17}/>{busy?"Updating…":"Set new password"}</button>
+      </form>}
+  </div></main>;
 }

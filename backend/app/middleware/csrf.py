@@ -10,7 +10,7 @@ class CookieOriginMiddleware(BaseHTTPMiddleware):
             settings = get_settings()
             origin = request.headers.get("origin")
             allowed = {o.strip().rstrip("/") for o in settings.CORS_ORIGINS.split(",") if o.strip() and o.strip() != "*"}
-            has_session = any(k in request.cookies for k in ("pp_token", "pp_refresh_token", "bc_google_oauth"))
+            has_session = any(k in request.cookies for k in ("pp_token", "pp_refresh_token", "bc_google_oauth", "bc_owner_recovery"))
             cross_site = request.headers.get("sec-fetch-site") == "cross-site"
             if cross_site or (origin is not None and origin not in allowed) or (
                 has_session and not origin and settings.APP_ENVIRONMENT.lower() == "production"
