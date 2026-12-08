@@ -49,6 +49,17 @@ def _admin_emails() -> set:
     return {e.strip().lower() for e in emails.split(",") if e.strip()}
 
 
+def _is_owner(user: User) -> bool:
+    """Require an explicitly pinned account and verified email; fail closed."""
+    try:
+        owner_id = UUID(settings.ADMIN_USER_ID.strip())
+        return (UUID(str(user.id)) == owner_id
+                and bool(user.email_verified)
+                and user.email.strip().lower() in _admin_emails())
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+
 def _finalize_user(user: User) -> Dict[str, Any]:
     """Strip sensitive fields and compute server-authoritative role/is_admin.
 
@@ -72,7 +83,7 @@ def _finalize_user(user: User) -> Dict[str, Any]:
         "created_at": user.created_at.isoformat() if user.created_at else None,
         "password_hash": None,  # Never expose password hash
     }
-    is_admin = user.email.lower() in _admin_emails()
+    is_admin = _is_owner(user)
     user_dict["is_admin"] = is_admin
     user_dict["role"] = "admin" if is_admin else None
     return user_dict
@@ -360,18 +371,9 @@ async def get_current_user(
         if not user_id:
             raise HTTPException(status_code=401, detail="Invalid token payload")
 
-        # Check cache first (sanitized user dict only — no derived privileges cached)
-        cache_key = f"user:{user_id}"
-        cached_user = await cache.get("auth", cache_key)
-        if cached_user:
-            return cached_user
-
-        # Fetch from database via repository
-        user_dict = await _user_from_payload(payload, session)
-
-        # Cache the sanitized user dict
-        await cache.set("auth", cache_key, user_dict, ttl=USER_CACHE_TTL)
-        return user_dict
+        # Re-read the authoritative account on every request. Cached roles must
+        # never survive revocation or a changed owner configuration.
+        return await _user_from_payload(payload, session)
 
     except HTTPException:
         raise
@@ -454,6 +456,6 @@ async def require_admin(user=Depends(get_current_user)):
     Raises:
         HTTPException: 403 if the user is not an admin.
     """
-    if user.get("role") == "admin" or user.get("is_admin") is True:
+    if user.get("role") == "admin" and user.get("is_admin") is True:
         return user
     raise HTTPException(status_code=403, detail="Admin access required")
