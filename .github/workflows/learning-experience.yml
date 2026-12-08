@@ -1,52 +1,27 @@
 name: Learning Experience
 
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "backend/app/routes/company_lessons.py"
-      - "backend/app/routes/academy_profile.py"
-      - "backend/app/routes/academy_diagnostic.py"
-      - "backend/app/routes/academy_plan.py"
-      - "backend/app/routes/quiz.py"
-      - "backend/app/services/lessons/**"
-      - "backend/app/services/lesson_service.py"
-      - "backend/app/services/skill_assessment.py"
-      - "backend/tests/test_lessons.py"
-      - "backend/app/scripts/audit_lesson_catalog.py"
-      - "backend/app/services/adaptive_learning.py"
-      - "backend/app/services/journey_engine.py"
-      - "backend/app/services/spaced_repetition.py"
-      - "backend/app/services/study_engine.py"
-      - "backend/tests/test_academy_profile.py"
-      - "backend/tests/test_academy_diagnostic.py"
-      - "backend/tests/test_academy_plan.py"
-      - "backend/tests/test_quiz_time_limits.py"
-      - "backend/app/data/lessons/**"
-      - "backend/tests/test_company_lesson_placement_loop.py"
-      - "backend/tests/test_company_topic_progression.py"
-      - "backend/tests/test_lesson_content_quality.py"
-      - "backend/tests/test_sql_learning_runner.py"
-      - "backend/tests/test_srs_schedule_integrity.py"
-      - "backend/tests/test_adaptive_learning_score_impact.py"
-      - "backend/app/services/sql_engine.py"
-      - "backend/compiler-service/main.py"
-      - "backend/app/config.py"
-      - "backend/tests/test_compiler_sandbox_environment.py"
-      - "frontend/src/app/AppRoutes.tsx"
-      - "frontend/src/pages/LessonPlayer.tsx"
-      - "frontend/src/pages/PlacementAcademy.tsx"
-      - "frontend/src/pages/QuizPractice.tsx"
-      - "frontend/src/components/academy/**"
-      - "frontend/src/services/api/academy.ts"
-      - "frontend/src/hooks/useBrowserRuntime.ts"
-      - "frontend/src/pages/Compiler.tsx"
-      - "frontend/src/services/api/companyLessons.ts"
-      - ".github/workflows/learning-experience.yml"
+  workflow_call:
 
 jobs:
   backend-learning:
     runs-on: ubuntu-latest
+    env:
+      SUPABASE_DB_URL: postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bountycode_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d bountycode_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
     defaults:
       run:
         working-directory: backend
