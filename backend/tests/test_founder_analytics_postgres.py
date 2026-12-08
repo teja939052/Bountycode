@@ -64,7 +64,7 @@ async def test_real_analytics_and_admin_boundary(legacy):
                     async with factory() as db:
                         await record_page(db,path="/dashboard",user_id=uid,device="desktop",source="internal",country="IN")
                         await db.commit()
-                    async def admin(): return {"id":str(uid),"is_admin":True}
+                    async def admin(): return {"id":str(uid),"is_admin":True,"role":"admin"}
                     app.dependency_overrides[get_current_user]=admin
                     response=await client.get(base+"/overview?days=7")
                     assert response.status_code==200,response.text
