@@ -1,22 +1,21 @@
 version: '3.8'
 
 services:
-  mongodb:
-    image: mongo:7
-    container_name: BountyCode-mongodb
+  postgres:
+    image: postgres:16-alpine
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "127.0.0.1:5432:5432"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: admin
-      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-securepassword}
-      MONGO_INITDB_DATABASE: BountyCode
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: bountycode
     volumes:
-      - mongodb_data:/data/db
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - BountyCode-network
     healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bountycode"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -46,8 +45,8 @@ services:
     ports:
       - "8000:8000"
     environment:
-      MONGODB_URL: mongodb://admin:${MONGO_ROOT_PASSWORD:-securepassword}@mongodb:27017
-      DATABASE_NAME: BountyCode
+      SUPABASE_DB_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/bountycode
+      APP_ENVIRONMENT: development
       REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
@@ -57,14 +56,14 @@ services:
       PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-}
       PAYPAL_MODE: ${PAYPAL_MODE:-sandbox}
     depends_on:
-      mongodb:
+      postgres:
         condition: service_healthy
       redis:
         condition: service_healthy
     networks:
       - BountyCode-network
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live', timeout=5)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/ready', timeout=5)"]
       interval: 30s
       timeout: 10s
       start_period: 40s
@@ -88,14 +87,14 @@ services:
     networks:
       - BountyCode-network
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/", ">", "/dev/null", "2>&1"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
       interval: 30s
       timeout: 5s
       start_period: 10s
       retries: 3
 
 volumes:
-  mongodb_data:
+  postgres_data:
     driver: local
   redis_data:
     driver: local
