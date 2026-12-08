@@ -71,7 +71,7 @@ async def test_callback_verified_identity_and_cookies(monkeypatch, verified, exi
                               set_refresh_jti=AsyncMock())
     monkeypatch.setattr(auth, "PostgresAuthService", lambda session: service)
     monkeypatch.setattr(auth, "hash_password", lambda raw: "hashed-random-password")
-    monkeypatch.setattr(auth, "create_access_token", lambda uid: "access-jwt")
+    monkeypatch.setattr(auth, "create_access_token", lambda uid, session_id: "access-jwt")
     monkeypatch.setattr(auth, "create_refresh_token", lambda uid: ("refresh-jwt","jti"))
     session = AsyncMock()
     response = await auth.google_callback(request("code=c&state=state", "bc_google_oauth=state.verifier"),session)
