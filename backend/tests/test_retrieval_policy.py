@@ -42,3 +42,10 @@ def test_targeted_repair_requires_consistent_reviewed_candidate():
     assert not targeted_retest_eligible(Q,[failure("off-by-one"),failure("other")],[prior()])
     assert not targeted_retest_eligible(Q,[],[prior()])
     assert not targeted_retest_eligible({"id":"new","family":"new-family"},[failure("off-by-one")],[prior()])
+
+
+def test_unknown_timestamp_never_crashes_or_proves_retention():
+    for timestamp in (None, NOW.replace(tzinfo=None), "2026-12-01"):
+        assert not delayed_eligible(Q, [prior(created_at=timestamp)], NOW, NOW)
+        assert not delayed_eligible(Q, [prior()], timestamp, NOW)
+        assert not delayed_eligible(Q, [prior()], NOW, timestamp)
