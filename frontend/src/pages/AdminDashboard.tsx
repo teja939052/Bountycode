@@ -1,573 +1,90 @@
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import {
-  BarChart3, Users, Eye, Activity, Clock, Globe,
-  TrendingUp, RefreshCw, Zap, MapPin, UserCheck,
-  Database, Server, Shield, CheckCircle2, XCircle,
-  Target, ArrowUpRight, Crown, Mail, ShieldCheck, ListTree
-} from "lucide-react";
-import api from "../services/api";
-import Spinner from "../components/ui/Spinner";
+import { useEffect, useState } from "react";
+import { Link, Navigate } from "react-router-dom";
+import { Activity, ArrowUpRight, BookOpen, Eye, RefreshCw, ShieldCheck, Users, UserPlus, Layers, Clock } from "lucide-react";
+import { requestWithRetry } from "../services/api/request";
 import useAuthStore from "../store/authStore";
+import "./AdminDashboard.css";
 
-function StatCard({ icon: Icon, label, value, sub, color = "text-brand-sky", delay = 0 }: any) {
-  return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-      transition={{ delay }}
-      className="glass rounded-xl p-4">
-      <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-lg bg-white border-border shadow-card flex items-center justify-center shrink-0">
-          <Icon size={18} className={color} />
-        </div>
-        <div className="min-w-0">
-          <p className="text-[10px] font-mono text-gray-500 uppercase tracking-wider">{label}</p>
-          <p className={`text-xl font-display font-black ${color}`}>{value}</p>
-          {sub && <p className="text-[10px] font-mono text-gray-600 truncate">{sub}</p>}
-        </div>
-      </div>
-    </motion.div>
-  );
+type Count = {label:string;count:number};
+type Slice = {label:string;views:number};
+type Day = {date:string;views:number;active:number;signups:number};
+type Overview = {
+  as_of:string;days:number;timezone:string;coverage:string;
+  metrics:{registered_users:number;today_signups:number;period_signups:number;verified_accounts:number;
+    page_views:number;today_views:number;active_registered:number;recent_registered:number;
+    recent_views:number;anonymous_views:number;learning_attempts:number;active_learners:number;first_view:string|null};
+  daily:Day[];pages:Slice[];countries:Slice[];devices:Slice[];sources:Slice[];
+  hourly:{hour:number;views:number}[];plans:Count[];activities:Count[];
+};
+const nf = new Intl.NumberFormat("en-IN");
+const n = (value:number) => nf.format(value);
+const fmtDate = (date:string) => new Date(date).toLocaleDateString("en-IN",{day:"numeric",month:"short",timeZone:"UTC"});
+function countryName(code:string) {
+  if(code.length!==2)return code;
+  try{return new Intl.DisplayNames(["en"],{type:"region"}).of(code.toUpperCase()) || code;}catch{return code;}
 }
-
-function MiniBarChart({ data = [], maxVal, color = "sky" }: any) {
-  if (!data || data.length === 0) return null;
-  const max = maxVal || Math.max(...data.map(d => d.views || d.total || d.count || 0), 1);
-  const colorMap: Record<string, string> = {
-    sky: "bg-brand-sky",
-    teal: "bg-brand-teal",
-    amber: "bg-amber-500",
-    emerald: "bg-emerald-500",
-    red: "bg-red-500",
-  };
-  const barColor = colorMap[color] || colorMap.sky;
-  return (
-    <div className="flex items-end gap-1 h-24">
-      {data.slice(-20).map((d, i) => {
-        const val = d.views || d.total || d.count || 0;
-        const h = Math.max((val / max) * 100, 2);
-        return (
-          <div key={i} className="flex-1 flex flex-col items-center gap-1 group relative">
-            <div className="w-full bg-white border-border shadow-card rounded-t" style={{ height: `${h}%` }}>
-              <div className={`w-full ${barColor} rounded-t opacity-70 group-hover:opacity-100 transition-opacity`} style={{ height: "100%" }} />
-            </div>
-            <span className="absolute -top-5 text-[8px] font-mono text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">{val}</span>
-          </div>
-        );
-      })}
-    </div>
-  );
+function Breakdown({title,subtitle,items,format=(v:string)=>v}:{title:string;subtitle:string;items:Slice[];format?:(v:string)=>string}){
+  const max=Math.max(1,...items.map(x=>x.views));
+  return <section className="fc-panel"><h2>{title}</h2><p className="fc-muted">{subtitle}</p>
+    {items.length===0?<p className="fc-empty">No recorded activity for this period.</p>:
+    <div className="fc-breakdown">{items.map(x=><div key={x.label}><div className="fc-row"><span>{format(x.label)}</span><strong>{n(x.views)}</strong></div>
+      <div className="fc-track"><span style={{width:(100*x.views/max)+"%"}}/></div></div>)}</div>}</section>;
 }
-
-type Tab = "overview" | "users" | "pages" | "features" | "geo";
-const TABS: { key: Tab; label: string; icon: any }[] = [
-  { key: "overview", label: "Overview", icon: BarChart3 },
-  { key: "users", label: "Users", icon: Users },
-  { key: "pages", label: "Pages", icon: Globe },
-  { key: "features", label: "Features", icon: Zap },
-  { key: "geo", label: "Geo / Retention", icon: MapPin },
-];
-
-export default function AdminDashboard() {
-  const { user } = useAuthStore();
-  const navigate = useNavigate();
-  const isAdmin = user?.is_admin || user?.role === "admin";
-
-  useEffect(() => {
-    if (!isAdmin) {
-      navigate("/dashboard", { replace: true });
-    }
-  }, [isAdmin, navigate]);
-
-  const [tab, setTab] = useState<Tab>("overview");
-  const [realtime, setRealtime] = useState<any>(null);
-  const [visitors, setVisitors] = useState<any[]>([]);
-  const [pages, setPages] = useState<any[]>([]);
-  const [features, setFeatures] = useState<any[]>([]);
-  const [hourly, setHourly] = useState<any[]>([]);
-  const [geo, setGeo] = useState<any[]>([]);
-  const [retention, setRetention] = useState<any>(null);
-  const [users, setUsers] = useState<any[]>([]);
-  const [userSummary, setUserSummary] = useState<any>(null);
-  const [health, setHealth] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [refreshing, setRefreshing] = useState(false);
-
-  const load = async () => {
-    try {
-      const results = await Promise.allSettled([
-        api.get("/api/v1/analytics/admin/realtime"),
-        api.get("/api/v1/analytics/admin/visitors?days=30"),
-        api.get("/api/v1/analytics/admin/pages?days=7"),
-        api.get("/api/v1/analytics/admin/features?days=30"),
-        api.get("/api/v1/analytics/admin/hourly?days=7"),
-        api.get("/api/v1/analytics/admin/geo?days=30"),
-        api.get("/api/v1/analytics/admin/retention?days=30"),
-        api.get("/api/v1/analytics/admin/users?days=30&limit=50"),
-        api.get("/api/v1/analytics/admin/summary"),
-        api.getHealthStatus().catch(() => null),
-      ]);
-      const pick = (r: PromiseSettledResult<any>) => r.status === "fulfilled" ? r.value : null;
-      setRealtime(pick(results[0]));
-      setVisitors(pick(results[1]) || []);
-      setPages(pick(results[2]) || []);
-      setFeatures(pick(results[3]) || []);
-      setHourly(pick(results[4]) || []);
-      setGeo(pick(results[5]) || []);
-      setRetention(pick(results[6]));
-      setUsers(pick(results[7]) || []);
-      setUserSummary(pick(results[8]));
-      setHealth(pick(results[9]));
-    } catch (err) {
-      console.error("Admin analytics error:", err);
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-    }
-  };
-
-  useEffect(() => { load(); }, []);
-
-  const handleRefresh = () => { setRefreshing(true); load(); };
-
-  if (loading) return <div className="min-h-screen flex items-center justify-center"><Spinner /></div>;
-
-  const visitorMax = Math.max(...visitors.map((v: any) => v.total_views || v.views || v.total || 0), 1);
-  const hourlyMax = Math.max(...hourly.map((h: any) => h.views || 0), 1);
-
-  return (
-    <div className="min-h-screen px-4 py-8 max-w-7xl mx-auto">
-      {/* Header */}
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-500/10 border border-red-500/20 mb-3">
-              <Shield size={14} className="text-red-600" />
-              <span className="text-xs font-mono text-red-600 tracking-wider">ADMIN ONLY</span>
-            </div>
-            <h1 className="text-3xl font-display font-black text-text-primary">Analytics Console</h1>
-            <p className="text-sm text-gray-500 font-mono mt-1">Real-time platform intelligence</p>
-          </div>
-          <button onClick={handleRefresh} disabled={refreshing}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border-border shadow-card border border-slate-200 text-gray-500 text-sm font-mono hover:text-text-primary transition-all">
-            <RefreshCw size={14} className={refreshing ? "animate-spin" : ""} />
-            Refresh
-          </button>
-        </div>
-      </motion.div>
-
-      {/* Content-trust admin tools */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-        <button onClick={() => navigate("/admin/exam-review")}
-          className="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all text-left">
-          <ShieldCheck size={18} className="text-emerald-600 shrink-0" />
-          <span>
-            <span className="block text-sm font-mono text-text-primary">Exam Memory Review</span>
-            <span className="block text-[11px] font-mono text-gray-500">Promote crowdsourced recollections into the live bank</span>
-          </span>
-          <ArrowUpRight size={15} className="ml-auto text-gray-500 shrink-0" />
-        </button>
-        <button onClick={() => navigate("/admin/content-corpus")}
-          className="flex items-center gap-3 px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all text-left">
-          <ListTree size={18} className="text-brand-sky shrink-0" />
-          <span>
-            <span className="block text-sm font-mono text-text-primary">Content Corpus</span>
-            <span className="block text-[11px] font-mono text-gray-500">Concept library, generation queue & validation</span>
-          </span>
-          <ArrowUpRight size={15} className="ml-auto text-gray-500 shrink-0" />
-        </button>
-      </div>
-
-      {/* Top Stats Row */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
-        <StatCard icon={Eye} label="Today Views" value={realtime?.today_views || 0} color="text-brand-sky" delay={0} />
-        <StatCard icon={Users} label="Today Unique" value={realtime?.today_unique || 0} color="text-brand-teal" delay={0.05} />
-        <StatCard icon={Activity} label="Active (1hr)" value={realtime?.active_last_hour || 0} color="text-orange-600" delay={0.1} />
-        <StatCard icon={Crown} label="Total Users" value={realtime?.total_users || 0} color="text-brand-lavender" delay={0.15} />
-        <StatCard icon={UserCheck} label="Active Today" value={userSummary?.active_today || realtime?.today_unique || 0} color="text-emerald-600" delay={0.2} />
-      </div>
-
-      {/* Tabs */}
-      <div className="flex gap-1 mb-6 p-1 bg-slate-50 rounded-xl border border-slate-200 overflow-x-auto">
-        {TABS.map(t => (
-          <button key={t.key} onClick={() => setTab(t.key)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-mono transition-all whitespace-nowrap ${
-              tab === t.key
-                ? "bg-white border-border/10 text-text-primary border border-slate-200"
-                : "text-gray-500 hover:text-gray-600"
-            }`}>
-            <t.icon size={14} />
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Tab: Overview */}
-      {tab === "overview" && (
-        <div className="space-y-6">
-          {/* System Health */}
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-            className="glass rounded-xl p-6">
-            <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-              <Shield size={18} className={health?.status === "healthy" ? "text-emerald-600" : "text-amber-600"} />
-              System Health
-              <span className={`ml-auto text-[10px] font-mono px-2 py-1 rounded-full border ${
-                health?.status === "healthy"
-                  ? "border-emerald-500/30 text-emerald-600 bg-emerald-500/10"
-                  : "border-amber-500/30 text-amber-600 bg-amber-500/10"
-              }`}>
-                {health?.status || "unknown"}
-              </span>
-            </h3>
-            <div className="grid md:grid-cols-4 gap-3 mb-4">
-              <HealthChip icon={Server} label="API" value={health?.status || "unknown"} tone={health?.status === "healthy" ? "good" : "warn"} />
-              <HealthChip icon={Database} label="Database" value={health?.database || "unknown"} tone={health?.database === "connected" ? "good" : "warn"} />
-              <HealthChip icon={Activity} label="Cache" value={health?.cache?.status || "unknown"} tone="info" />
-              <HealthChip icon={Server} label="Memory" value={health?.memory_mb != null ? `${health.memory_mb} MB` : "n/a"} tone="info" />
-            </div>
-            {health?.metrics?.failures && Object.keys(health.metrics.failures).length > 0 && (
-              <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 mt-3">
-                <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-gray-500 mb-2">Recent failures</div>
-                <div className="flex flex-wrap gap-2">
-                  {Object.entries(health.metrics.failures).slice(0, 6).map(([service, count]: [string, any]) => (
-                    <span key={service} className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] bg-red-500/10 text-red-600 border border-red-500/20">
-                      <XCircle size={10} /> {service}: {count}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </motion.div>
-
-          {/* Charts Row */}
-          <div className="grid md:grid-cols-2 gap-6">
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
-              className="glass rounded-xl p-6">
-              <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-                <TrendingUp size={18} className="text-brand-sky" /> Visitor Trend (30d)
-              </h3>
-              {visitors.length > 0 ? (
-                <>
-                  <MiniBarChart data={visitors.map((v: any) => ({ views: v.total_views || v.views || v.total || 0 }))} maxVal={visitorMax} color="sky" />
-                  <div className="flex justify-between mt-2 text-[10px] font-mono text-gray-600">
-                    <span>{visitors[0]?.date}</span>
-                    <span>{visitors[visitors.length - 1]?.date}</span>
-                  </div>
-                </>
-              ) : <EmptyState text="No visitor data yet" />}
-            </motion.div>
-
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }}
-              className="glass rounded-xl p-6">
-              <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-                <Clock size={18} className="text-yellow-600" /> Traffic by Hour (7d)
-              </h3>
-              {hourly.length > 0 ? (
-                <div className="space-y-1 max-h-64 overflow-y-auto pr-1">
-                  {Array.from({ length: 24 }, (_, i) => {
-                    const entry = hourly.find((h: any) => h.hour === i);
-                    const val = entry?.views || 0;
-                    return (
-                      <div key={i} className="flex items-center gap-2 text-[10px] font-mono">
-                        <span className="w-6 text-gray-600">{String(i).padStart(2, "0")}</span>
-                        <div className="flex-1 h-1.5 bg-white border-border shadow-card rounded-full overflow-hidden">
-                          <div className="h-full bg-yellow-500/40 rounded-full" style={{ width: `${(val / hourlyMax) * 100}%` }} />
-                        </div>
-                        <span className="w-8 text-right text-gray-500">{val}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : <EmptyState text="No hourly data yet" />}
-            </motion.div>
-          </div>
-
-          {/* Retention Quick Stats */}
-          {retention && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
-              className="glass rounded-xl p-6">
-              <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-                <UserCheck size={18} className="text-emerald-600" /> Visitor Retention (30d)
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center p-3 rounded-lg bg-slate-50">
-                  <p className="text-2xl font-display font-black text-brand-sky">{retention.total_visitors || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">Total Visitors</p>
-                </div>
-                <div className="text-center p-3 rounded-lg bg-slate-50">
-                  <p className="text-2xl font-display font-black text-emerald-600">{retention.new_users || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">New Visitors</p>
-                </div>
-                <div className="text-center p-3 rounded-lg bg-slate-50">
-                  <p className="text-2xl font-display font-black text-amber-600">{retention.returning_users || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">Returning Visitors</p>
-                </div>
-                <div className="text-center p-3 rounded-lg bg-slate-50">
-                  <p className="text-2xl font-display font-black text-brand-lavender">{retention.retention_rate || 0}%</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">Retention Rate</p>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {/* User Summary */}
-          {userSummary && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.25 }}
-              className="glass rounded-xl p-6">
-              <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-                <Users size={18} className="text-brand-lavender" /> User Summary
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-                <div className="text-center p-3 rounded-lg bg-slate-50">
-                  <p className="text-xl font-display font-black text-text-primary">{userSummary.total_users || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">Total Users</p>
-                </div>
-                <div className="text-center p-3 rounded-lg bg-emerald-500/5 border border-emerald-500/10">
-                  <p className="text-xl font-display font-black text-emerald-600">{userSummary.plan_counts?.pro || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">Pro Users</p>
-                </div>
-                <div className="text-center p-3 rounded-lg bg-slate-50">
-                  <p className="text-xl font-display font-black text-gray-500">{userSummary.plan_counts?.free || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">Free Users</p>
-                </div>
-                <div className="text-center p-3 rounded-lg bg-slate-50">
-                  <p className="text-xl font-display font-black text-brand-sky">{userSummary.new_today || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">New Today</p>
-                </div>
-                <div className="text-center p-3 rounded-lg bg-slate-50">
-                  <p className="text-xl font-display font-black text-amber-600">{userSummary.new_this_week || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">New This Week</p>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </div>
-      )}
-
-      {/* Tab: Users */}
-      {tab === "users" && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-xl p-6">
-          <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-            <Users size={18} className="text-brand-lavender" /> User Activity (30d)
-          </h3>
-          {users.length === 0 ? (
-            <EmptyState text="No user activity data yet" />
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-slate-200">
-                    <th className="text-left py-2 px-3 text-[10px] font-mono text-gray-500 uppercase tracking-wider">#</th>
-                    <th className="text-left py-2 px-3 text-[10px] font-mono text-gray-500 uppercase tracking-wider">User</th>
-                    <th className="text-left py-2 px-3 text-[10px] font-mono text-gray-500 uppercase tracking-wider">Plan</th>
-                    <th className="text-right py-2 px-3 text-[10px] font-mono text-gray-500 uppercase tracking-wider">Views</th>
-                    <th className="text-right py-2 px-3 text-[10px] font-mono text-gray-500 uppercase tracking-wider">Pages</th>
-                    <th className="text-right py-2 px-3 text-[10px] font-mono text-gray-500 uppercase tracking-wider">Last Active</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {users.map((u: any, i: number) => (
-                    <tr key={i} className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
-                      <td className="py-2.5 px-3 font-mono text-gray-600 text-xs">{i + 1}</td>
-                      <td className="py-2.5 px-3">
-                        <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-full bg-white border-border shadow-card flex items-center justify-center text-[10px] font-mono text-gray-500">
-                            {(u.name || u.email || "?")[0].toUpperCase()}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-sm text-gray-600 truncate">{u.name || "Anonymous"}</p>
-                            <p className="text-[10px] text-gray-600 font-mono truncate">{u.email || u.user_id?.slice(0, 12) + "..."}</p>
-                          </div>
-                        </div>
-                      </td>
-                      <td className="py-2.5 px-3">
-                        <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
-                          u.plan === "pro" ? "border-emerald-500/30 text-emerald-600 bg-emerald-500/10"
-                          : u.plan === "lifetime" ? "border-amber-500/30 text-amber-600 bg-amber-500/10"
-                          : "border-slate-200 text-gray-500 bg-slate-50"
-                        }`}>
-                          {u.plan || "free"}
-                        </span>
-                      </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-sm text-brand-sky">{u.total_views}</td>
-                      <td className="py-2.5 px-3 text-right font-mono text-sm text-gray-500">{u.pages_count}</td>
-                      <td className="py-2.5 px-3 text-right font-mono text-[10px] text-gray-600">
-                        {u.last_active ? new Date(u.last_active).toLocaleDateString() : "—"}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </motion.div>
-      )}
-
-      {/* Tab: Pages */}
-      {tab === "pages" && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-xl p-6">
-          <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-            <Globe size={18} className="text-brand-teal" /> Top Pages (7d)
-          </h3>
-          {pages.length === 0 ? (
-            <EmptyState text="No page data yet" />
-          ) : (
-            <div className="space-y-2">
-              {pages.map((p: any, i: number) => {
-                const maxViews = pages[0]?.views || 1;
-                const pct = Math.round((p.views / maxViews) * 100);
-                return (
-                  <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-slate-50 transition-colors">
-                    <span className="w-7 h-7 rounded-full bg-white border-border shadow-card flex items-center justify-center text-[10px] font-mono text-gray-500 shrink-0">
-                      {i + 1}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-mono text-gray-600 truncate">{p.path || p._id}</span>
-                        <span className="text-xs font-mono text-brand-sky shrink-0 ml-2">{p.views} views</span>
-                      </div>
-                      <div className="h-1 bg-white border-border shadow-card rounded-full overflow-hidden">
-                        <div className="h-full bg-brand-sky/40 rounded-full" style={{ width: `${pct}%` }} />
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono text-gray-600 shrink-0">{p.unique_users || 0} users</span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </motion.div>
-      )}
-
-      {/* Tab: Features */}
-      {tab === "features" && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-xl p-6">
-          <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-            <Zap size={18} className="text-amber-600" /> Feature Usage (30d)
-          </h3>
-          {features.length === 0 ? (
-            <EmptyState text="No feature usage data yet" />
-          ) : (
-            <div className="space-y-2">
-              {features.map((f: any, i: number) => {
-                const maxUses = features[0]?.uses || 1;
-                const pct = Math.round((f.uses / maxUses) * 100);
-                const colors = ["text-brand-sky", "text-brand-teal", "text-amber-600", "text-emerald-600", "text-brand-lavender"];
-                return (
-                  <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 hover:bg-slate-50 transition-colors">
-                    <span className={`w-7 h-7 rounded-full bg-white border-border shadow-card flex items-center justify-center text-[10px] font-mono shrink-0 ${colors[i % colors.length]}`}>
-                      {i + 1}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-mono text-gray-600 truncate">{f.feature || f._id}</span>
-                        <span className="text-xs font-mono text-amber-600 shrink-0 ml-2">{f.uses} uses</span>
-                      </div>
-                      <div className="h-1 bg-white border-border shadow-card rounded-full overflow-hidden">
-                        <div className="h-full bg-amber-500/40 rounded-full" style={{ width: `${pct}%` }} />
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono text-gray-600 shrink-0">{f.unique_users || 0} users</span>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </motion.div>
-      )}
-
-      {/* Tab: Geo / Retention */}
-      {tab === "geo" && (
-        <div className="space-y-6">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="glass rounded-xl p-6">
-            <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-              <MapPin size={18} className="text-brand-teal" /> Geo Breakdown by IP (30d)
-            </h3>
-            {geo.length === 0 ? (
-              <EmptyState text="No geo data yet — IP addresses are captured on page views" />
-            ) : (
-              <div className="space-y-2">
-                {geo.map((g: any, i: number) => {
-                  const maxVisits = geo[0]?.visits || 1;
-                  const pct = Math.round((g.visits / maxVisits) * 100);
-                  return (
-                    <div key={i} className="flex items-center gap-3 p-3 rounded-lg bg-slate-50">
-                      <span className="w-7 h-7 rounded-full bg-white border-border shadow-card flex items-center justify-center text-[10px] font-mono text-gray-500 shrink-0">
-                        {i + 1}
-                      </span>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-sm font-mono text-gray-600">{g.ip || g._id || "unknown"}</span>
-                          <span className="text-xs font-mono text-brand-teal shrink-0 ml-2">{g.visits} visits</span>
-                        </div>
-                        <div className="h-1 bg-white border-border shadow-card rounded-full overflow-hidden">
-                          <div className="h-full bg-brand-teal/40 rounded-full" style={{ width: `${pct}%` }} />
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </motion.div>
-
-          {retention && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }}
-              className="glass rounded-xl p-6">
-              <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-                <UserCheck size={18} className="text-emerald-600" /> Retention (30d)
-              </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center p-4 rounded-lg bg-slate-50">
-                  <p className="text-3xl font-display font-black text-brand-sky">{retention.total_visitors || 0}</p>
-                  <p className="text-xs font-mono text-gray-500 mt-2">Total Visitors</p>
-                </div>
-                <div className="text-center p-4 rounded-lg bg-emerald-500/5 border border-emerald-500/10">
-                  <p className="text-3xl font-display font-black text-emerald-600">{retention.new_users || 0}</p>
-                  <p className="text-xs font-mono text-gray-500 mt-2">New</p>
-                </div>
-                <div className="text-center p-4 rounded-lg bg-amber-500/5 border border-amber-500/10">
-                  <p className="text-3xl font-display font-black text-amber-600">{retention.returning_users || 0}</p>
-                  <p className="text-xs font-mono text-gray-500 mt-2">Returning</p>
-                </div>
-                <div className="text-center p-4 rounded-lg bg-brand-lavender/5 border border-brand-lavender/10">
-                  <p className="text-3xl font-display font-black text-brand-lavender">{retention.retention_rate || 0}%</p>
-                  <p className="text-xs font-mono text-gray-500 mt-2">Retention Rate</p>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </div>
-      )}
-    </div>
-  );
+function Trend({data}:{data:Day[]}){
+  const [series,setSeries]=useState<"views"|"active"|"signups">("views");
+  const max=Math.max(1,...data.map(x=>x[series]));
+  const points=data.map((d,i)=>[12+i*576/Math.max(1,data.length-1),180-d[series]/max*154]);
+  const line=points.map(([x,y],i)=>(i?"L":"M")+x+","+y).join(" ");
+  return <section className="fc-panel fc-trend"><div className="fc-row fc-wrap"><div><h2>Platform activity</h2><p className="fc-muted">Daily events · UTC</p></div>
+    <div className="fc-segments" aria-label="Chart metric">{(["views","active","signups"] as const).map(k=><button key={k} aria-pressed={series===k} onClick={()=>setSeries(k)}>{k==="active"?"Active accounts":k==="views"?"Page views":"Signups"}</button>)}</div></div>
+    <svg viewBox="0 0 600 200" role="img" aria-label={"Daily "+series+" trend; highest "+n(max)} className="fc-graph">
+      <defs><linearGradient id="fc-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#138054" stopOpacity=".22"/><stop offset="100%" stopColor="#138054" stopOpacity="0"/></linearGradient></defs>
+      {[26,77,128,180].map(y=><line key={y} x1="12" x2="588" y1={y} y2={y} stroke="#e4ebe6" strokeDasharray="4 5"/>)}
+      {points.length>0&&<><path d={line+" L"+points[points.length-1][0]+",180 L12,180 Z"} fill="url(#fc-fill)"/><path d={line} fill="none" stroke="#138054" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/></>}
+      {points.map(([x,y],i)=><circle key={data[i].date} cx={x} cy={y} r="3" fill="#138054"><title>{data[i].date+": "+n(data[i][series])}</title></circle>)}
+    </svg>
+    <div className="fc-row fc-muted"><span>{data[0]?fmtDate(data[0].date):"—"}</span><span>{data.length?fmtDate(data[data.length-1].date):"—"}</span></div>
+    <details className="fc-details"><summary>View daily data</summary><div className="fc-table"><table><thead><tr><th>Date</th><th>Page views</th><th>Active accounts</th><th>Signups</th></tr></thead><tbody>{data.map(d=><tr key={d.date}><td>{fmtDate(d.date)}</td><td>{n(d.views)}</td><td>{n(d.active)}</td><td>{n(d.signups)}</td></tr>)}</tbody></table></div></details>
+  </section>;
 }
-
-function EmptyState({ text }: { text: string }) {
-  return (
-    <div className="flex flex-col items-center justify-center py-12 text-center">
-      <div className="w-16 h-16 rounded-2xl bg-white border-border shadow-card flex items-center justify-center mb-4">
-        <BarChart3 size={24} className="text-gray-600" />
-      </div>
-      <p className="text-sm text-gray-500 font-mono">{text}</p>
-      <p className="text-[10px] text-gray-600 font-mono mt-1">Data appears after users visit pages</p>
-    </div>
-  );
-}
-
-function HealthChip({ icon: Icon, label, value, tone = "info" }: any) {
-  const toneClasses: Record<string, string> = {
-    good: "border-emerald-500/20 bg-emerald-500/10 text-emerald-600",
-    warn: "border-amber-500/20 bg-amber-500/10 text-amber-600",
-    info: "border-slate-200 bg-slate-50 text-gray-600",
-  };
-  return (
-    <div className={`rounded-xl border p-3 ${toneClasses[tone] || toneClasses.info}`}>
-      <div className="flex items-center gap-2 mb-1">
-        <Icon size={12} />
-        <span className="text-[10px] font-mono uppercase tracking-[0.2em] opacity-80">{label}</span>
-      </div>
-      <div className="text-sm font-semibold">{value}</div>
-    </div>
-  );
+export default function AdminDashboard(){
+  const {user,loading}=useAuthStore();
+  const allowed=!!(user?.is_admin||user?.role==="admin");
+  const [days,setDays]=useState(30);
+  const [revision,setRevision]=useState(0);
+  const [data,setData]=useState<Overview|null>(null);
+  const [busy,setBusy]=useState(true);
+  const [error,setError]=useState("");
+  useEffect(()=>{
+    if(!allowed){setData(null);return;}
+    const controller=new AbortController();
+    setBusy(true);setError("");setData(null);
+    requestWithRetry<Overview>("/api/v1/analytics/admin/overview?days="+days,{signal:controller.signal},0)
+      .then(result=>{if(!controller.signal.aborted)setData(result);})
+      .catch(e=>{if(!controller.signal.aborted)setError(e?.message||"Analytics unavailable");})
+      .finally(()=>{if(!controller.signal.aborted)setBusy(false);});
+    return()=>controller.abort();
+  },[allowed,days,revision]);
+  if(loading)return <p className="fc-empty">Checking admin access…</p>;
+  if(!allowed)return <Navigate to="/dashboard" replace/>;
+  const m=data?.metrics;
+  const stats=[
+    {label:"Registered accounts",value:m?.registered_users,sub:"All time · includes test/admin accounts",Icon:Users},
+    {label:"New registrations today",value:m?.today_signups,sub:"Since midnight UTC",Icon:UserPlus},
+    {label:"Recorded page views",value:m?.page_views,sub:"Selected period · not unique visitors",Icon:Eye},
+    {label:"Active registered users",value:m?.active_registered,sub:"Accounts with tracked page views",Icon:Activity},
+    {label:"Learning attempts",value:m?.learning_attempts,sub:"Durable student activity",Icon:BookOpen},
+    {label:"Active learners",value:m?.active_learners,sub:"Distinct accounts with attempts",Icon:Layers},
+  ];
+  return <main className="fc-shell">
+    <header className="fc-header"><div><span className="fc-eyebrow"><ShieldCheck size={16}/> BOUNTYCODE / FOUNDER CONSOLE</span><h1>Platform intelligence<span>.</span></h1><p>Understand adoption, traffic and learning activity from one place.</p></div><div className="fc-actions"><Link to="/dashboard">Student dashboard <ArrowUpRight size={16}/></Link><button onClick={()=>setRevision(v=>v+1)} disabled={busy}><RefreshCw size={16} className={busy?"fc-spin":""}/> Refresh</button></div></header>
+    <div className="fc-toolbar"><span><span className="fc-dot"/> {data?"PostgreSQL snapshot":busy?"Loading analytics":"Analytics unavailable"}</span><div className="fc-segments">{[7,30,90].map(d=><button key={d} onClick={()=>setDays(d)} aria-pressed={days===d}>{d} days</button>)}</div></div>
+    {error&&<div role="alert" className="fc-error"><strong>Unable to load analytics.</strong> {error} <button onClick={()=>setRevision(v=>v+1)}>Retry</button></div>}
+    <div className="fc-grid fc-kpis">{stats.map(({label,value,sub,Icon})=><section key={label} className="fc-panel fc-kpi"><div className="fc-row"><span>{label}</span><Icon size={19}/></div><strong>{value===undefined?"—":n(value)}</strong><p>{sub}</p></section>)}</div>
+    {data&&<><div className="fc-grid fc-wide"><Trend data={data.daily}/><section className="fc-panel fc-pulse"><div className="fc-row"><h2>Activity pulse</h2><Activity size={20}/></div><p className="fc-muted">Last five minutes of recorded page views</p><strong>{n(data.metrics.recent_views)}</strong><p>Page views</p><hr/><strong>{n(data.metrics.recent_registered)}</strong><p>Distinct signed-in accounts</p><hr/><div className="fc-row"><span>Anonymous page views</span><b>{n(data.metrics.anonymous_views)}</b></div><div className="fc-row"><span>Signups this period</span><b>{n(data.metrics.period_signups)}</b></div><div className="fc-row"><span>Verified accounts</span><b>{n(data.metrics.verified_accounts)}</b></div></section></div>
+    <div className="fc-grid fc-pair"><Breakdown title="Most visited pages" subtitle="Route and preparation area" items={data.pages}/><Breakdown title="Visitor countries" subtitle="Approximate edge location · unknown if unavailable" items={data.countries} format={countryName}/><Breakdown title="Devices" subtitle="Browser-reported device categories" items={data.devices}/><Breakdown title="Traffic sources" subtitle="Referrer categories, not personal URLs" items={data.sources}/><Breakdown title="Account plans" subtitle="Current account plan, not verified payment revenue" items={data.plans.map(x=>({label:x.label,views:x.count}))}/><Breakdown title="Learning activity" subtitle="Attempt types in the selected period" items={data.activities.map(x=>({label:x.label,views:x.count}))}/></div>
+    <section className="fc-panel"><h2>Hourly traffic</h2><p className="fc-muted">Time of day in UTC, summed over selected period</p><div className="fc-hours">{Array.from({length:24},(_,h)=>{const views=data.hourly.find(x=>x.hour===h)?.views||0;const max=Math.max(1,...data.hourly.map(x=>x.views));return <div key={h} title={h+":00 UTC · "+n(views)+" views"}><div className="fc-hour-track"><span style={{height:100*views/max+"%"}}/></div><small>{h%3===0?String(h).padStart(2,"0"):""}</small></div>;})}</div></section>
+    <footer className="fc-note"><Clock size={16}/><div>Snapshot: {new Date(data.as_of).toLocaleString("en-IN")} · {data.coverage} Historical activity before tracking was connected may be absent. Revenue is not shown until verified payment records are available.</div></footer></>}
+    {busy&&<p role="status" className="fc-empty">Loading real analytics from the database…</p>}
+  </main>;
 }
