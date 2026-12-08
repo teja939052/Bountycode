@@ -29,7 +29,7 @@ async def clean_db(monkeypatch):
         async with engine.connect() as conn:
             async with conn.begin() as outer:
                 await conn.execute(text("CREATE SCHEMA " + schema))
-                await conn.execute(text("SET LOCAL search_path TO " + schema + ",public"))
+                await conn.execute(text("SET LOCAL search_path TO " + schema))
                 await conn.run_sync(Base.metadata.create_all)
                 factory = async_sessionmaker(bind=conn, expire_on_commit=False, join_transaction_mode="create_savepoint")
                 monkeypatch.setattr(database, "get_session_factory", lambda: factory)
@@ -73,6 +73,8 @@ async def test_register(client, clean_db):
     assert "token" in data
     assert data["user"]["email"] == "test@example.com"
     assert data["user"]["plan"] == "free"
+    assert data["user"]["is_admin"] is False
+    assert "password_hash" not in data["user"]
 
 
 @pytest.mark.asyncio
