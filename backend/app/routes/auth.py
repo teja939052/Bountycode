@@ -510,15 +510,42 @@ async def onboarding_complete(
     return {"status": "ok", "onboarding": onboarding}
 
 
+@router.post("/resend-verification")
+async def resend_verification(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    auth_service = PostgresAuthService(session)
+    account = await auth_service.get_user_for_update(UUID(user["id"]))
+    if not account:
+        raise HTTPException(status_code=404, detail="Account not found")
+    if account.email_verified:
+        return {"message": "Email already verified"}
+    now = datetime.now(timezone.utc)
+    expiry = account.email_verification_expires
+    if expiry and expiry > now + timedelta(minutes=14):
+        # New requests expire after 15 minutes; legacy 24-hour tokens are replaced.
+        if expiry <= now + timedelta(minutes=15):
+            raise HTTPException(status_code=429, detail="Please wait before requesting another email")
+    token = secrets.token_urlsafe(32)
+    await auth_service.set_email_verification_token(account.id, hashlib.sha256(token.encode()).hexdigest(), now + timedelta(minutes=15))
+    from html import escape
+    delivered = await send_email(account.email, "Verify your BountyCode email",
+        "<p>Enter this one-time verification code in your signed-in BountyCode account.</p><p>" + escape(token) + "</p><p>Expires in 15 minutes.</p>")
+    if not delivered:
+        raise HTTPException(status_code=503, detail="Email delivery is unavailable")
+    return {"message": "Verification code sent to your registered email"}
+
+
 @router.post("/verify-email")
 async def verify_email(
     req: VerifyEmailRequest,
+    current=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
     auth_service = PostgresAuthService(session)
 
-    user = await auth_service.verify_email_token(req.token)
-    if not user:
+    user = await auth_service.get_user_for_update(UUID(current["id"]))
+    if (not user or not user.email_verification_token or not user.email_verification_expires
+        or user.email_verification_expires <= datetime.now(timezone.utc)
+        or not secrets.compare_digest(user.email_verification_token, hashlib.sha256(req.token.encode()).hexdigest())):
         raise HTTPException(status_code=400, detail="Invalid or expired verification token")
 
     await auth_service.mark_email_verified(user.id)
