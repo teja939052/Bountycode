@@ -36,6 +36,8 @@ const CelebrationOverlay = lazy(
   () => import("./components/CelebrationOverlay"),
 );
 const BottomNav = lazy(() => import("./components/BottomNav"));
+const LessonPage = lazy(() => import("./pages/LessonPage"));
+const LessonPreview = lazy(() => import("./pages/LessonPreview"));
 
 import {
   Login,
@@ -170,6 +172,7 @@ function AnimatedRoutes() {
 <Route path="/loops" element={<LoopsVertical />} />
 <Route path="/gamification" element={<GamificationDashboard />} />
 <Route path="/content" element={<ContentBundles />} />
+      <Route path="/lesson-preview" element={<LessonPreview />} />
       <Route
         path="/onboarding"
         element={
@@ -204,7 +207,7 @@ function AnimatedRoutes() {
         <Route path="/compete" element={<Compete />} />
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
-        <Route path="/lessons/:lessonId" element={<LessonPlayer />} />
+        <Route path="/lessons/:lessonId" element={<LessonPage />} />
         <Route path="/skills" element={<SkillMap />} />
         <Route
           path="/repair/:skillId"
@@ -686,6 +689,7 @@ function PageSuspense({ children }) {
 }
 
 function AppContent() {
+  const currentLocation = useLocation();
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({
@@ -776,7 +780,9 @@ function AppContent() {
     return () => window.removeEventListener("keydown", handleKeydown);
   }, [searchOpen]);
 
-  return (
+  return currentLocation.pathname === "/lesson-preview" ? (
+    <PageSuspense><LessonPreview /></PageSuspense>
+  ) : (
     <>
       <div className="min-h-screen flex flex-col relative">
         <CustomCursor />
@@ -789,7 +795,7 @@ function AppContent() {
               </RouteErrorBoundary>
             </PageSuspense>
           </main>
-          <Footer />
+          {location.pathname !== "/" && <Footer />}
           <CookieBanner />
           <Suspense fallback={null}>
             <Onboarding />

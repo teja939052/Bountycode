@@ -1,0 +1,37 @@
+import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
+import LessonPreview from "./LessonPreview";
+
+afterEach(cleanup);
+it("plays the lesson, diagnoses wrong choices, repairs a rule, and transfers to minimum", () => {
+  render(<LessonPreview />);
+  const click = (name:string) => fireEvent.click(screen.getByRole("button",{name,exact:true}));
+  const run = (n:number) => { for(let i=0;i<n;i++){click("Read next number");click("Compare values");click("Apply this step");} };
+  expect(screen.getByRole("button",{name:"Continue"})).toBeDisabled();
+  run(3);
+  expect(screen.getByRole("status")).toHaveTextContent("You kept 97");
+  click("Continue");
+  click("Keep 42");
+  expect(screen.getByRole("status")).toHaveTextContent("Save the incoming number");
+  click("Save 42");click("Save 97");click("Save 61");
+  expect(screen.getByRole("status")).toHaveTextContent("Keep the saved number");
+  click("Keep 97");click("Continue");
+  click("158");
+  expect(screen.getByRole("button",{name:"Continue"})).toBeDisabled();
+  click("97");click("Continue");
+  click("value");click(">");click("best");run(3);click("Continue");
+  run(3);
+  expect(screen.getByRole("status")).toHaveTextContent("We ended with 61");
+  click("Continue");click("value < best");run(3);
+  expect(screen.getByRole("status")).toHaveTextContent("Your rule kept 42");
+  expect(screen.getByRole("button",{name:"Continue"})).toBeDisabled();
+  click("value > best");run(3);click("Continue");
+  run(5);
+  expect(screen.getByRole("status")).toHaveTextContent("Your rule kept 21");
+  click("value < best");run(5);
+  expect(screen.getByRole("status")).toHaveTextContent("You kept 7");
+  click("Continue");
+  expect(screen.getByRole("heading",{name:"What you tried"})).toBeInTheDocument();
+  expect(screen.getByText("✓ Prediction")).toBeInTheDocument();
+  expect(screen.getByText(/not a saved mastery assessment/)).toBeInTheDocument();
+});
