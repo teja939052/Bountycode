@@ -108,6 +108,8 @@ class PasswordValidator:
         Returns:
             tuple[bool, str]: (is_valid, message) where message describes the result.
         """
+        if len(password.encode("utf-8")) > 72:
+            return False, "Password exceeds the supported maximum length"
         if len(password) < settings.PASSWORD_MIN_LENGTH:
             return False, f"Password must be at least {settings.PASSWORD_MIN_LENGTH} characters long"
         
@@ -126,12 +128,14 @@ def hash_password(password: str) -> str:
     """Hash a password using bcrypt.
 
     Args:
-        password: Plain-text password (truncated to 72 bytes for bcrypt).
+        password: Plain-text password (maximum 72 UTF-8 bytes).
 
     Returns:
         str: Bcrypt-hashed password string.
     """
-    pwd_bytes = password.encode('utf-8')[:72]
+    pwd_bytes = password.encode('utf-8')
+    if len(pwd_bytes) > 72:
+        raise ValueError("Password exceeds the supported maximum length")
     salt = bcrypt.gensalt()
     return bcrypt.hashpw(pwd_bytes, salt).decode('utf-8')
 
@@ -146,7 +150,9 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     Returns:
         bool: True if the password matches the hash, False otherwise.
     """
-    pwd_bytes = plain_password.encode('utf-8')[:72]
+    pwd_bytes = plain_password.encode('utf-8')
+    if len(pwd_bytes) > 72:
+        return False
     hash_bytes = hashed_password.encode('utf-8')
     try:
         return bcrypt.checkpw(pwd_bytes, hash_bytes)
