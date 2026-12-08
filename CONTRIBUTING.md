@@ -39,7 +39,7 @@ BountyCode/
 │   ├── app/
 │   │   ├── main.py           # FastAPI app, routers, middleware
 │   │   ├── config.py         # Pydantic settings (env vars)
-│   │   ├── database.py       # Motor client, collections, indexes
+│   │   ├── database.py       # SQLAlchemy async PostgreSQL engine and sessions
 │   │   ├── models/           # Pydantic request/response models
 │   │   ├── routes/           # One route file per feature domain
 │   │   ├── services/         # Business logic, AI, execution engines
@@ -60,7 +60,6 @@ BountyCode/
 │   ├── package.json
 │   ├── vite.config.js
 │   └── tailwind.config.js
-├── docker-compose.yml        # MongoDB, Redis, backend, frontend
 ├── .pre-commit-config.yaml   # Linting, formatting hooks
 └── AGENTS.md                 # Project overview and conventions
 ```
@@ -71,7 +70,7 @@ BountyCode/
 
 - Python 3.11+
 - Node.js 18+
-- MongoDB 7+ (or Docker)
+- Dedicated development Supabase/PostgreSQL database
 - Redis 7+ (optional, falls back to in-memory)
 
 ### Backend
@@ -93,11 +92,7 @@ npm install
 npm run dev
 ```
 
-### Docker (Recommended)
-
-```bash
-docker-compose up --build
-```
+Configure a development `SUPABASE_DB_URL` in `backend/.env`. Never use the production database for tests.
 
 ## Code Conventions
 
@@ -108,7 +103,7 @@ docker-compose up --build
 - **Docstrings**: Required for all public functions/classes
 - **Error handling**: Raise `HTTPException(status_code=..., detail=...)` for API errors
 - **Auth**: Use `Depends(get_current_user)` for protected routes
-- **Database**: Use `motor` async driver, never `pymongo` sync
+- **Database**: Use SQLAlchemy async sessions and canonical PostgreSQL repositories
 - **AI calls**: Use `chat_completion()` from `app.services.ai`, with retry/circuit breaker
 - **Config**: Use `get_settings()` from `app.config`, never hardcode secrets
 - **Logging**: Use `logger` from `app.services.structured_logging`, include correlation IDs
@@ -138,7 +133,7 @@ docker-compose up --build
 | TypeScript files | `PascalCase` for components, `camelCase` for utils | `AuthLayout.tsx`, `featureFlags.ts` |
 | React components | `PascalCase` | `Dashboard.tsx` |
 | API routes | `kebab-case` URL, `snake_case` function | `/api/v1/company-prep` |
-| MongoDB collections | `snake_case` plural | `users_collection`, `gamification_collection` |
+| PostgreSQL tables | `snake_case` | `users`, `gamification_profiles` |
 
 ## Testing
 
@@ -229,8 +224,7 @@ if (isFeatureEnabled("dsaVisualizer", user.plan)) {
 
 ## Architecture Decisions
 
-- **MongoDB**: Chosen for flexible schema with 50+ collections
-- **Motor**: Async MongoDB driver for FastAPI compatibility
+- **Supabase PostgreSQL**: Authoritative persistent database; accessed through SQLAlchemy and asyncpg
 - **Redis**: Optional cache layer with in-memory fallback
 - **OpenRouter**: AI provider with 4-model fallback chain
 - **Piston API**: Code execution with Docker sandbox fallback
