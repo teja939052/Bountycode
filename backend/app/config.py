@@ -48,7 +48,8 @@ class Settings(BaseSettings):
     # JWT
     JWT_SECRET: str = os.getenv("JWT_SECRET", "")
     JWT_ALGORITHM: str = "HS256"
-    JWT_EXPIRY_DAYS: int = 7
+    JWT_EXPIRY_DAYS: int = 7  # legacy compatibility only
+    JWT_ACCESS_MINUTES: int = 15
     JWT_REFRESH_EXPIRY_DAYS: int = 30
     
     # OpenRouter AI
