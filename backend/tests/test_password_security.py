@@ -129,16 +129,13 @@ class TestDecodeToken:
             decode_token("not_a_valid_token")
         assert "Invalid or expired" in str(exc_info.value)
 
-    def test_decode_wrong_secret_raises(self, mocker):
-        from app.config import get_settings
-        original_secret = get_settings().JWT_SECRET
+    def test_decode_wrong_secret_raises(self, monkeypatch):
+        from fastapi import HTTPException
         token = create_access_token("user123")
-        try:
-            mocker.patch.object(get_settings(), "JWT_SECRET", "different_secret")
-            with pytest.raises(Exception):
-                decode_token(token)
-        finally:
-            mocker.patch.object(get_settings(), "JWT_SECRET", original_secret)
+        monkeypatch.setattr(get_settings(), "JWT_SECRET", "different_secret")
+        with pytest.raises(HTTPException) as exc:
+            decode_token(token)
+        assert exc.value.status_code == 401
 
 
 class TestFinalizeUser:
