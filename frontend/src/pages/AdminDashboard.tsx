@@ -70,6 +70,15 @@ function UserDirectory(){
 function VerifyAccount(){
   const [code,setCode]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
   const loadUser=useAuthStore(s=>s.loadUser);
+  async function verifyGoogle(){
+    setBusy(true);setMessage("");
+    try {
+      const r=await requestWithRetry<{authorization_url:string}>("/api/v1/auth/google/verify-owner",{method:"POST"},0);
+      const destination=new URL(r.authorization_url);
+      if(destination.origin!=="https://accounts.google.com")throw new Error("Invalid verification destination");
+      window.location.assign(destination.href);
+    } catch(e) { setMessage((e as Error).message);setBusy(false); }
+  }
   async function action(verify:boolean){
     setBusy(true);setMessage("");
     try{
@@ -78,11 +87,11 @@ function VerifyAccount(){
     }catch(e){setMessage((e as Error).message);}
     finally{setBusy(false);}
   }
-  return <section className="fc-panel"><h2>Verify your registered email</h2><p className="fc-muted">Email verification does not grant admin rights by itself.</p><div className="fc-actions"><button disabled={busy} onClick={()=>action(false)}>Send verification code</button></div><form className="fc-verify" onSubmit={e=>{e.preventDefault();action(true);}}><label htmlFor="owner-code">Verification code</label><input id="owner-code" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)} required maxLength={128}/><button disabled={busy||!code.trim()}>Verify email</button></form><p role="status">{message}</p></section>;
+  return <section className="fc-panel"><h2>Verify your registered email</h2><p className="fc-muted">Email verification does not grant admin rights by itself.</p><div className="fc-actions"><button disabled={busy} onClick={verifyGoogle}>Verify owner with Google</button><button disabled={busy} onClick={()=>action(false)}>Send verification code</button></div><form className="fc-verify" onSubmit={e=>{e.preventDefault();action(true);}}><label htmlFor="owner-code">Verification code</label><input id="owner-code" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)} required maxLength={128}/><button disabled={busy||!code.trim()}>Verify email</button></form><p role="status">{message}</p></section>;
 }
 export default function AdminDashboard(){
   const {user,loading}=useAuthStore();
-  const allowed=user?.is_admin===true&&user?.role==="admin";
+  const allowed=!loading&&user?.is_admin===true&&user?.role==="admin";
   const [days,setDays]=useState(30);
   const [revision,setRevision]=useState(0);
   const [data,setData]=useState<Overview|null>(null);
@@ -97,7 +106,7 @@ export default function AdminDashboard(){
       .catch(e=>{if(!controller.signal.aborted)setError(e?.message||"Analytics unavailable");})
       .finally(()=>{if(!controller.signal.aborted)setBusy(false);});
     return()=>controller.abort();
-  },[allowed,days,revision]);
+  },[allowed,user?.id,days,revision]);
   if(loading)return <p className="fc-empty">Checking admin access…</p>;
   if(!allowed)return <main className="fc-shell"><header className="fc-header"><div><span className="fc-eyebrow"><ShieldCheck size={16}/> RESTRICTED ACCESS</span><h1>Owner access required.</h1><p>Your account does not currently have administrator privileges.</p></div><Link to="/dashboard">Return to student dashboard</Link></header>{user&&!user.email_verified&&<VerifyAccount/>}</main>;
   const m=data?.metrics;
@@ -118,7 +127,7 @@ export default function AdminDashboard(){
     <div className="fc-grid fc-pair"><Breakdown title="Most visited pages" subtitle="Route and preparation area" items={data.pages}/><Breakdown title="Visitor countries" subtitle="Approximate edge location · unknown if unavailable" items={data.countries} format={countryName}/><Breakdown title="Devices" subtitle="Browser-reported device categories" items={data.devices}/><Breakdown title="Traffic sources" subtitle="Referrer categories, not personal URLs" items={data.sources}/><Breakdown title="Account plans" subtitle="Current account plan, not verified payment revenue" items={data.plans.map(x=>({label:x.label,views:x.count}))}/><Breakdown title="Learning activity" subtitle="Attempt types in the selected period" items={data.activities.map(x=>({label:x.label,views:x.count}))}/></div>
     <section className="fc-panel"><h2>Hourly traffic</h2><p className="fc-muted">Time of day in UTC, summed over selected period</p><div className="fc-hours">{Array.from({length:24},(_,h)=>{const views=data.hourly.find(x=>x.hour===h)?.views||0;const max=Math.max(1,...data.hourly.map(x=>x.views));return <div key={h} title={h+":00 UTC · "+n(views)+" views"}><div className="fc-hour-track"><span style={{height:100*views/max+"%"}}/></div><small>{h%3===0?String(h).padStart(2,"0"):""}</small></div>;})}</div></section>
     <footer className="fc-note"><Clock size={16}/><div>Snapshot: {new Date(data.as_of).toLocaleString("en-IN")} · {data.coverage} Historical activity before tracking was connected may be absent. Revenue is not shown until verified payment records are available.</div></footer></>}
-    {data&&<UserDirectory/>}
+    {data&&<UserDirectory key={user?.id}/> }
     {busy&&<p role="status" className="fc-empty">Loading real analytics from the database…</p>}
   </main>;
 }

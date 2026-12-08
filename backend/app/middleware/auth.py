@@ -51,15 +51,18 @@ def _admin_emails() -> set:
     return {e.strip().lower() for e in emails.split(",") if e.strip()}
 
 
-def _is_owner(user: User) -> bool:
-    """Require an explicitly pinned account and verified email; fail closed."""
+def _matches_owner_identity(user_id: str, email: str) -> bool:
+    """Match the configured account, but do not by itself authorize admin access."""
     try:
-        owner_id = UUID(settings.ADMIN_USER_ID.strip())
-        return (UUID(str(user.id)) == owner_id
-                and bool(user.email_verified)
-                and user.email.strip().lower() in _admin_emails())
+        return (UUID(str(user_id)) == UUID(settings.ADMIN_USER_ID.strip())
+                and email.strip().lower() in _admin_emails())
     except (ValueError, AttributeError, TypeError):
         return False
+
+
+def _is_owner(user: User) -> bool:
+    """Require pinned identity and independently verified email."""
+    return bool(user.email_verified) and _matches_owner_identity(str(user.id), user.email)
 
 
 def _finalize_user(user: User) -> Dict[str, Any]:
