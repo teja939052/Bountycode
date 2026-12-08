@@ -1,4 +1,4 @@
-# DEPLOY CHECKLIST — Atlas / Render / Cloudflare Pages / GCP compiler
+# DEPLOY CHECKLIST — Supabase / Render / Cloudflare Pages / GCP compiler
 (prepared, not executed)
 
 Nothing here has been run. Work top to bottom when accounts exist; each
@@ -9,14 +9,13 @@ step states exactly what to click/set. Prepped 2026-09-18 against
 `frontend/src/services/api/request.ts`, `backend/compiler-service/`.
 
 Hosting map (locked): frontend → Cloudflare Pages, API → Render,
-compiler microservice → Google Cloud Run free tier, database → Atlas.
+compiler microservice → Google Cloud Run free tier, database → Supabase PostgreSQL.
 
 ## 0. Preconditions (already true in tree)
 
 - [ ] `render.yaml`: plan `starter` (not free — free sleep = OA cold-start
       timeouts), Python 3.12 (matches CI + Dockerfile), health check
-      `/api/v1/health/live`, `MONGODB_URL` (the app ignores `MONGODB_URI`),
-      `DATABASE_NAME=placementpro`, `USE_LOCAL_SANDBOX=true`.
+      `/api/v1/health/live`, `SUPABASE_DB_URL`, `USE_LOCAL_SANDBOX=false`.
 - [ ] `frontend/vercel.json` rewrite still points at
       `REPLACE-WITH-YOUR-RENDER-URL` — dead file for this hosting map
       (Cloudflare uses `public/_redirects` + Functions instead); update or
@@ -26,19 +25,12 @@ compiler microservice → Google Cloud Run free tier, database → Atlas.
       same-origin Pages Function proxy — preferred. No other base-URL
       wiring to hunt for.
 
-## 1. Atlas (MongoDB)
+## 1. Supabase PostgreSQL
 
-1. Create cluster (M0 is fine for first deploy; M10+ when 72 users grow).
-2. Database Access → user with readWrite on `placementpro` (NOT atlasAdmin).
-3. Network Access → allow Render egress (0.0.0.0/0 if no static IPs).
-4. Connect → Drivers → Python → copy SRV string. It must land in
-   Render as `MONGODB_URL`, with `DATABASE_NAME=placementpro` alongside it.
-5. Verify the live data is under `placementpro` (72 users), not the phantom
-   `BountyCode` database the old config pointed at. Do NOT rename anything —
-   config was matched to reality, not the reverse.
-6. Confirm the startup migration creates the sparse `users.uid` index on
-   `placementpro` (it previously targeted the phantom DB — fixed in
-   `app/services/migrations.py`).
+1. Use the existing reconciled production project and a separate development/test project.
+2. Configure server-only SUPABASE_DB_URL with the session pooler connection string and TLS.
+3. Review docs/LAUNCH_DATABASE_RECONCILIATION.md before applying any migrations. Never reset the production database or replay unverified schema changes.
+4. Verify database readiness, user identity, and persisted learning records before deployment.
 
 ## 2. Render (API)
 
@@ -46,14 +38,11 @@ compiler microservice → Google Cloud Run free tier, database → Atlas.
 2. Plan: **starter or higher** (the paid-tier call — free spin-down breaks
    timed OA sections on cold start; no code fix substitutes).
 3. Set secret env vars (Dashboard → Environment, all `sync: false`):
-   `MONGODB_URL`, `JWT_SECRET` (64-char random, new — never reuse dev),
+   `SUPABASE_DB_URL`, `JWT_SECRET` (64-char random, new — never reuse dev),
    `OPENROUTER_API_KEY`, `PAYPAL_CLIENT_ID/SECRET/WEBHOOK_ID` (sandbox ok
    for first deploy), `STRIPE_*` only if billing goes live day one.
-4. Set `CORS_ORIGINS=https://<your-vercel-app>.vercel.app` (exact origin,
-   no trailing slash) and keep `COOKIE_SAMESITE=none` (cross-origin auth
-   cookies will not send without it).
-5. Optional but recommended: `GOOGLE_*` (OAuth callback must be the Render
-   URL: `https://<api>.onrender.com/api/v1/auth/google/callback`),
+4. Set `CORS_ORIGINS=https://<your-pages-origin>` (exact origin, no trailing slash); use same-origin Pages proxy and `COOKIE_SAMESITE=lax` for the web app.
+5. Optional but recommended: `GOOGLE_*` (OAuth callback must match the Pages origin plus `/api/v1/auth/google/callback` as documented in the launch reconciliation runbook),
    `USE_REMOTE_FALLBACKS=true` (+ `JUDGE0_URL/KEY` if available) for
    compiler resilience beyond the local sandbox.
 6. Safe to skip on first deploy (all degrade gracefully, verified in
