@@ -4,7 +4,7 @@ No AI inference of a misconception; unknown or ambiguous content stays unknown.
 A delayed check needs a due card and reviewed family metadata. All policies are
 advisory until the canonical evidence writer accepts the bound graded attempt.
 """
-from datetime import timedelta
+from datetime import datetime, timedelta
 import re
 
 _KEY = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,149}$")
@@ -28,12 +28,17 @@ def distractor_diagnosis(question, option_id, correct):
     return key(mapping.get(str(option_id)))
 
 
+def _aware_timestamp(value):
+    return isinstance(value, datetime) and value.tzinfo is not None and value.utcoffset() is not None
+
+
 def delayed_eligible(question, prior, due_at, now):
     """Require a novel reviewed family and at least one successful prior
     independent observation >=24 hours earlier. Missing family metadata
     cannot demonstrate novelty. Never equate a due card with retention."""
     candidate_family = family(question)
-    if not candidate_family or due_at is None or due_at > now or not prior:
+    if (not candidate_family or not _aware_timestamp(due_at) or not _aware_timestamp(now)
+            or due_at > now or not prior):
         return False
     earlier_pass = False
     for row in prior:
@@ -42,6 +47,8 @@ def delayed_eligible(question, prior, due_at, now):
                 or not key(meta.get("question_family")) or meta["question_family"] == candidate_family
                 or row.question_id == question.get("id")):
             return False
+        if not _aware_timestamp(row.created_at):
+            return False  # Unknown timing cannot establish independent retention.
         if row.passed is True and row.created_at <= now - timedelta(hours=24):
             earlier_pass = True
     return earlier_pass
