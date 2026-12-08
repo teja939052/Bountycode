@@ -13,6 +13,17 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  runner-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify GitHub runner starts without dependencies
+        run: |
+          echo 'Runner started successfully'
+          uname -s
+          python3 --version
+          node --version
+
   planner-kernel:
     runs-on: ubuntu-latest
     defaults:
@@ -305,11 +316,12 @@ jobs:
 
   release-gate:
     runs-on: ubuntu-latest
-    needs: [planner-kernel, backend, backend-all, frontend, learning-experience, browser-smoke]
+    needs: [runner-smoke, planner-kernel, backend, backend-all, frontend, learning-experience, browser-smoke]
     if: ${{ always() }}
     steps:
       - name: Require all mandatory CI jobs
         env:
+          RUNNER: ${{ needs.runner-smoke.result }}
           PLANNER: ${{ needs.planner-kernel.result }}
           BACKEND: ${{ needs.backend.result }}
           BACKEND_ALL: ${{ needs.backend-all.result }}
@@ -317,7 +329,7 @@ jobs:
           LEARNING: ${{ needs.learning-experience.result }}
           BROWSER: ${{ needs.browser-smoke.result }}
         run: |
-          test "$PLANNER" = success && test "$BACKEND" = success && test "$BACKEND_ALL" = success && test "$FRONTEND" = success && test "$LEARNING" = success && test "$BROWSER" = success
+          test "$RUNNER" = success && test "$PLANNER" = success && test "$BACKEND" = success && test "$BACKEND_ALL" = success && test "$FRONTEND" = success && test "$LEARNING" = success && test "$BROWSER" = success
 
   curate-questions:
     runs-on: ubuntu-latest
