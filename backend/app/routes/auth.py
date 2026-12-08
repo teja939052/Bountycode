@@ -26,6 +26,7 @@ from app.middleware.auth import (
     get_current_user,
     optional_get_current_user,
     PasswordValidator,
+    _finalize_user,
     set_auth_cookie,
     clear_auth_cookie,
 )
@@ -128,7 +129,7 @@ async def register(
 
     return {
         "token": token,
-        "user": {"id": user_id, "email": req.email, "name": req.name, "plan": "free"},
+        "user": {k: v for k, v in _finalize_user(user).items() if k != "password_hash"},
     }
 
 
@@ -163,12 +164,7 @@ async def login(
 
     return {
         "token": token,
-        "user": {
-            "id": user_id,
-            "email": user.email or "",
-            "name": user.name or "",
-            "plan": user.plan,
-        },
+        "user": {k: v for k, v in _finalize_user(user).items() if k != "password_hash"},
     }
 
 
