@@ -17,8 +17,8 @@ AI-powered placement preparation platform with comprehensive features for job se
 ## 🏗️ Technology Stack
 
 ### Backend
-- **Framework**: FastAPI (Python 3.11)
-- **Database**: MongoDB with Motor async driver
+- **Framework**: FastAPI (Python 3.12)
+- **Database**: Supabase PostgreSQL via SQLAlchemy async and asyncpg
 - **Cache**: Redis (optional, falls back to in-memory)
 - **AI**: OpenRouter API with multiple model fallbacks
 - **Auth**: JWT with HTTP-only cookies
@@ -34,11 +34,31 @@ AI-powered placement preparation platform with comprehensive features for job se
 
 - Python 3.11+
 - Node.js 18+
-- MongoDB (local or Atlas)
+- A dedicated development Supabase/PostgreSQL database
 - Redis (optional)
-- Docker & Docker Compose (optional)
 
 ## 🚀 Quick Start
 
-### Option 1: Docker (Recommended)
+### Backend
 
+```bash
+cd backend
+python -m venv .venv
+# Activate the virtual environment for your OS.
+pip install -r requirements.txt -r requirements-dev.txt
+# Copy .env.example to .env; configure a development SUPABASE_DB_URL and JWT_SECRET.
+uvicorn app.main:app --reload --port 8000
+```
+
+Use a separate development database. Never reset or run unreviewed migrations against production. See docs/LAUNCH_DATABASE_RECONCILIATION.md for deployment schema history.
+
+### Frontend
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the Vite URL and verify the backend at /api/v1/health/ready.
+Production uses Cloudflare Pages, Render and Supabase PostgreSQL; the compiler is a separate service. Docker Compose is not required.
