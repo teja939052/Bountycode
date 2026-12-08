@@ -43,6 +43,7 @@ const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import ReleasedPracticePage from "./pages/ReleasedPracticePage";
 import JourneyTeaching from "./components/learning/experience/JourneyTeaching";
+import DailyChallengeLaunch from "./pages/DailyChallengeLaunch";
 import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
@@ -466,7 +467,7 @@ function AnimatedRoutes() {
           path="/daily-challenge"
           element={
             <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
+              <DailyChallengeLaunch />
             </FeatureErrorBoundary>
           }
         />
@@ -474,7 +475,7 @@ function AnimatedRoutes() {
           path="/daily-challenge/leaderboard"
           element={
             <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
+              <DailyChallengeLaunch />
             </FeatureErrorBoundary>
           }
         />

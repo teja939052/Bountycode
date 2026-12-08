@@ -63,34 +63,6 @@ async def create_study_session(
     raise HTTPException(503, "Durable study session creation is not connected")
 
 
-from datetime import date as CalendarDate
-
-class DailyBudgetUpdate(BaseModel):
-    date: CalendarDate
-    revision: StrictInt = Field(ge=0)
-    minutes: StrictInt = Field(ge=0, le=720)
-
-@router.put("/today/budget")
-async def save_daily_budget(req: DailyBudgetUpdate, user=Depends(get_current_user)):
-    from app.services.daily_budget import budget_update
-    day = datetime.now(ZoneInfo("Asia/Kolkata")).date()
-    if req.date != day:
-        raise HTTPException(409, "Study day changed; reload")
-    uid = UUID(str(user["id"]))
-    async with get_session_factory()() as session:
-        account = (await session.execute(select(User).where(User.id == uid).with_for_update())).scalar_one_or_none()
-        if account is None:
-            raise HTTPException(404, "User not found")
-        try:
-            updated = budget_update(account.onboarding, day, req.minutes, req.revision)
-        except ValueError as exc:
-            raise HTTPException(409, str(exc))
-        if updated is not None:
-            account.onboarding = updated
-        await session.commit()
-    # Re-read the canonical plan after commit; no nested session or competing writer.
-    return await get_daily_plan(str(uid), target_date=day)
-
 @router.get("/today")
 async def get_study_today(user=Depends(get_current_user), budget_minutes: Optional[int] = Query(None, ge=0, le=720)):
     """Get today's personalized study plan.
@@ -233,6 +205,7 @@ async def get_study_evidence(user=Depends(get_current_user)):
     from app.services.skill_taxonomy import is_canonical
     from app.services.evidence_aggregate import independent_rows, independent_summary
     from app.repositories.learning import ReviewCardRepository
+    from app.models.learning import RepairMission, Skill
     uid = UUID(str(user["id"]))
     skills = await get_user_skills(str(uid))
     skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".",1)[0]}
@@ -240,7 +213,9 @@ async def get_study_evidence(user=Depends(get_current_user)):
     async with get_session_factory()() as session:
         independent = independent_summary(await independent_rows(session, uid))["distinct_questions"]
         due = await ReviewCardRepository(session).count_due(uid)
-    return {"skills": skills, "reviews_due": due,
+        repair_rows = (await session.execute(select(RepairMission, Skill.name).join(Skill, Skill.id == RepairMission.skill_id).where(RepairMission.user_id == uid, RepairMission.status.in_(["open", "in_progress"])).order_by(RepairMission.created_at, RepairMission.id))).all()
+        repairs = [{"mission_id": str(m.id), "skill_id": name, "title": m.title, "status": m.status, "estimated_minutes": m.estimated_minutes} for m, name in repair_rows if is_canonical(name)]
+    return {"skills": skills, "reviews_due": due, "repairs": repairs,
             "completed_missions": None, "independent_attempts": independent,
             "as_of": datetime.now(timezone.utc).isoformat()}
 
@@ -276,3 +251,116 @@ async def get_activity_summary(user=Depends(get_current_user)):
             "calendar": [{"date": (today-timedelta(days=i)).isoformat(),
                           "attempts": counts.get(today-timedelta(days=i), 0)} for i in range(83,-1,-1)],
             "milestones": [label for threshold,label in [(1,"First active day"),(7,"Seven active days"),(30,"Thirty active days")] if len(counts)>=threshold]}
+
+
+@router.get("/reviews")
+async def list_due_reviews(user=Depends(get_current_user)):
+    """Due canonical skill cards with actual released independent check availability."""
+    from sqlalchemy import cast, String
+    from datetime import timezone
+    from app.models.learning import ReviewCard, Skill
+    from app.services.released_assessment import catalog
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        rows = (await session.execute(select(ReviewCard, Skill.name).join(
+            Skill, ReviewCard.problem_id == cast(Skill.id, String)
+        ).where(ReviewCard.user_id == uid, ReviewCard.next_review <= datetime.now(timezone.utc),
+                Skill.is_active.is_(True)).order_by(ReviewCard.next_review, ReviewCard.id).limit(50))).all()
+        available = {r["skill_id"]: r["available"] for r in await catalog(session, uid)}
+        return {"reviews": [{"card_id": str(card.id), "skill_id": name,
+                            "due_at": card.next_review.isoformat(), "available": available.get(name, 0)}
+                            for card, name in rows]}
+
+
+@router.post("/reviews/{card_id}/start")
+async def start_due_review(card_id: UUID, user=Depends(get_current_user)):
+    """Open the existing assessment runtime; never advance the SRS from a click."""
+    from sqlalchemy import cast, String
+    from app.models.learning import ReviewCard, Skill
+    from app.services.released_assessment import start
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        name = (await session.execute(select(Skill.name).join(
+            ReviewCard, ReviewCard.problem_id == cast(Skill.id, String)
+        ).where(ReviewCard.id == card_id, ReviewCard.user_id == uid,
+                Skill.is_active.is_(True)))).scalar_one_or_none()
+        if name is None:
+            raise HTTPException(404, "Review card not found")
+        result = await start(session, uid, name, review_card_id=card_id)
+        await session.commit()
+        return result
+
+
+class ReservationStart(BaseModel):
+    action_id: str = Field(min_length=1,max_length=300)
+    version: str = Field(min_length=1,max_length=100)
+    budget_minutes: StrictInt = Field(ge=0,le=720)
+
+class ReservationBookmark(BaseModel):
+    revision: StrictInt = Field(ge=0)
+    step_index: StrictInt = Field(ge=0)
+    phase: str = Field(pattern=r"^(learn|assessment)$")
+
+@router.post("/missions/start")
+async def start_reservation(req: ReservationStart,user=Depends(get_current_user)):
+    from app.services import daily_reservations as reservations
+    async with get_session_factory()() as session:
+        result=await reservations.start(session,UUID(str(user["id"])),req.action_id,req.version,req.budget_minutes)
+        await session.commit()
+        return result
+
+@router.get("/missions/{mission_id}")
+async def get_reservation(mission_id: UUID,user=Depends(get_current_user)):
+    from app.services import daily_reservations as reservations
+    async with get_session_factory()() as session:
+        row=await reservations.owned(session,UUID(str(user["id"])),mission_id)
+        if (row.simulation_states or {}).get("date")!=reservations.today().isoformat() or (row.simulation_states or {}).get("status")!="in_progress":
+            raise HTTPException(409,"Mission is no longer active today")
+        reservations.steps(row)
+        return reservations.view(row)
+
+@router.put("/missions/{mission_id}/bookmark")
+async def bookmark_reservation(mission_id: UUID,req: ReservationBookmark,user=Depends(get_current_user)):
+    from app.services import daily_reservations as reservations
+    async with get_session_factory()() as session:
+        result=await reservations.bookmark(session,UUID(str(user["id"])),mission_id,req.revision,req.step_index,req.phase)
+        await session.commit()
+        return result
+
+@router.post("/missions/{mission_id}/cancel")
+async def cancel_reservation(mission_id: UUID,user=Depends(get_current_user)):
+    from app.services import daily_reservations as reservations
+    async with get_session_factory()() as session:
+        result=await reservations.cancel(session,UUID(str(user["id"])),mission_id)
+        await session.commit()
+        return result
+
+
+from datetime import date as CalendarDate
+
+class DailyBudgetUpdate(BaseModel):
+    date: CalendarDate
+    revision: StrictInt = Field(ge=0)
+    minutes: StrictInt = Field(ge=0, le=720)
+
+@router.put("/today/budget")
+async def save_daily_budget(req: DailyBudgetUpdate, user=Depends(get_current_user)):
+    from app.services.daily_budget import budget_update
+    day = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    if req.date != day:
+        raise HTTPException(409, "Study day changed; reload")
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        account = (await session.execute(select(User).where(User.id == uid).with_for_update())).scalar_one_or_none()
+        if account is None:
+            raise HTTPException(404, "User not found")
+        try:
+            updated = budget_update(account.onboarding, day, req.minutes, req.revision)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc))
+        if updated is not None:
+            account.onboarding = updated
+        await session.commit()
+    # Re-read the canonical plan after commit; no nested session or competing writer.
+    return await get_daily_plan(str(uid), target_date=day)
+
