@@ -21,7 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.database import get_engine, get_session_factory
 from app.scripts.migration.checkpoint import clear as clear_checkpoint
 from app.scripts.migration.domains import DOMAIN_COLLECTIONS, DOMAIN_ORDER, import_domain, import_identity
-from app.scripts.migration.reader import MongoReader
+from app.scripts.migration.reader import ExportReader
 from app.scripts.migration.reconciliation import run_reconciliation
 from app.scripts.migration.types import ImportResult, ImportStatus
 
@@ -63,7 +63,7 @@ def _writer_cls_for_domain(domain: str) -> type:
 
 async def _import_all(
     session: AsyncSession,
-    reader: MongoReader,
+    reader: ExportReader,
     dry_run: bool,
     batch_size: int,
     domains: list[str],
@@ -114,13 +114,18 @@ async def run_migration(
     domain: Optional[str] = None,
     batch_size: int = 100,
     checkpoint_clear: Optional[str] = None,
+    source_dir: Optional[str] = None,
 ) -> dict:
     if checkpoint_clear:
         clear_checkpoint(checkpoint_clear)
         logger.info("Cleared checkpoint for domain: %s", checkpoint_clear)
         return {"checkpoint_cleared": checkpoint_clear}
 
-    reader = MongoReader(synthetic=True)  # Synthetic mode — MongoDB not running locally
+    if not source_dir:
+        raise ValueError("Explicit historical export directory required")
+    if not dry_run:
+        raise RuntimeError("Historical import writes are disabled until reconciliation is verified")
+    reader = ExportReader(source_dir)
     await reader.connect()
 
     try:
@@ -183,6 +188,7 @@ def main() -> None:
         help="Clear checkpoint for a domain and exit",
     )
 
+    run_parser.add_argument("--source-dir", help="Local directory of explicit JSON or JSONL exports")
     args = parser.parse_args()
 
     if args.command == "run":
@@ -195,6 +201,7 @@ def main() -> None:
                 dry_run=args.dry_run,
                 domain=args.domain,
                 batch_size=args.batch_size,
+                source_dir=args.source_dir,
             )
         )
         print(json.dumps(result, indent=2, default=str))
