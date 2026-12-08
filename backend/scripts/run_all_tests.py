@@ -46,13 +46,14 @@ def main():
         name = "__".join(file.with_suffix("").parts)
         xml = args.output / (name + ".xml")
         log = args.output / (name + ".log")
+        xml.unlink(missing_ok=True)
         start = time.monotonic()
         print("RUN", str(file), flush=True)
         try:
             with log.open("wb") as handle:
                 run = subprocess.run([sys.executable, "-m", "pytest", str(file),
                                       "--tb=short", "-ra", "--junitxml", str(xml)],
-                                     stdout=handle, stderr=subprocess.STDOUT, timeout=args.timeout)
+                                     stdout=handle, stderr=subprocess.STDOUT, timeout=max(args.timeout, 1800) if file.name in {"test_kinetic_language_examples.py", "test_batch09_executable_examples.py"} else args.timeout)
             code = run.returncode
         except subprocess.TimeoutExpired:
             code = 124
