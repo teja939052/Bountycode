@@ -1,7 +1,7 @@
 from datetime import datetime, timezone, timedelta
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status as http_status
 from fastapi.responses import RedirectResponse
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from typing import Optional
 from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -15,7 +15,7 @@ import logging
 import asyncio
 import re
 import httpx
-from app.services.email import send_email, welcome_email, password_reset_email
+from app.services.email import send_email, welcome_email, password_reset_email, recovery_mail_configured
 from app.models.user import UserCreate, UserLogin, UpdateProfileRequest, ChangePasswordRequest
 from app.database import get_session, get_session_no_commit
 from app.middleware.auth import (
@@ -56,8 +56,8 @@ class ForgotPasswordRequest(BaseModel):
 
 class ResetPasswordRequest(BaseModel):
     email: EmailStr
-    token: str
-    new_password: str
+    token: str = Field(default="", max_length=256)
+    new_password: str = Field(max_length=128)
 
 
 class VerifyEmailRequest(BaseModel):
@@ -387,70 +387,88 @@ async def change_password(
     return {"message": "Password changed successfully", "relogin_required": True}
 
 
+_RESET_COOKIE = "bc_owner_recovery"
+_RESET_PATH = "/api/v1/auth/reset-password"
+_RESET_MESSAGE = "If an eligible account exists and delivery succeeds, you will receive a reset link."
+
+
+def _reset_digest(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def _reset_expiry_valid(expiry, now):
+    return bool(expiry and expiry.tzinfo is not None and expiry.utcoffset() is not None and expiry > now)
+
+
 @router.post("/forgot-password")
-async def forgot_password(
-    req: ForgotPasswordRequest,
-    session: AsyncSession = Depends(get_session),
-):
-    auth_service = PostgresAuthService(session)
-
-    user = await auth_service.get_user_by_email(req.email)
+async def forgot_password(req: ForgotPasswordRequest, response: Response,
+                          session: AsyncSession = Depends(get_session)):
+    response.headers["Cache-Control"] = "no-store"
+    if not recovery_mail_configured():
+        raise HTTPException(status_code=503, detail="Email recovery is not configured. Try again later.")
+    service = PostgresAuthService(session)
+    user = await service.get_user_by_email_for_update(str(req.email))
+    now = datetime.now(timezone.utc)
     if not user:
-        return {"message": "If an account exists with this email, a reset link has been sent."}
-
+        return {"message": _RESET_MESSAGE}
+    # At most one delivery per account per minute; do not overwrite a pending
+    # Google owner proof with an unauthenticated email request.
+    expiry = user.reset_token_expires
+    if _reset_expiry_valid(expiry, now) and (expiry > now + timedelta(minutes=14)
+            or (user.reset_token or "").startswith("owner:")):
+        return {"message": _RESET_MESSAGE}
     token = secrets.token_urlsafe(32)
-    expires_at = datetime.now(timezone.utc) + timedelta(minutes=15)
-
-    await auth_service.set_reset_token(user.id, hashlib.sha256(token.encode()).hexdigest(), expires_at)
-
     frontend_origin = settings.CORS_ORIGINS.split(",")[0].strip().rstrip("/")
-    reset_link = f"{frontend_origin}/reset-password?{urlencode({'token': token, 'email': str(req.email)})}"
-
-    subject, html = password_reset_email(user.name, reset_link)
-    await send_email(req.email, subject, html)
-
-    return {"message": "If an account exists with this email, a reset link has been sent."}
+    if settings.APP_ENVIRONMENT == "production" and urlsplit(frontend_origin).scheme != "https":
+        raise HTTPException(status_code=503, detail="Recovery URL is not configured")
+    # Fragments are never transmitted as HTTP request URLs.
+    link = frontend_origin + "/reset-password#" + urlencode({"token": token, "email": str(req.email)})
+    subject, html = password_reset_email(user.name, link)
+    if await send_email(str(req.email), subject, html):
+        await service.set_reset_token(user.id, _reset_digest(token), now + timedelta(minutes=15))
+    return {"message": _RESET_MESSAGE}
 
 
 @router.post("/reset-password")
-async def reset_password(
-    req: ResetPasswordRequest,
-    session: AsyncSession = Depends(get_session),
-):
-    auth_service = PostgresAuthService(session)
-
-    user = await auth_service.get_user_by_email_for_update(req.email)
-    if not user:
-        raise HTTPException(status_code=400, detail="Invalid request")
-
-    stored_token = user.reset_token
-    expires_at = user.reset_token_expires
-
-    if not stored_token or not secrets.compare_digest(stored_token, hashlib.sha256(req.token.encode()).hexdigest()):
-        raise HTTPException(status_code=400, detail="Invalid or expired reset token")
-
-    if not expires_at or datetime.now(timezone.utc) > expires_at.replace(tzinfo=timezone.utc):
-        raise HTTPException(status_code=400, detail="Reset token has expired")
-
-    if len(req.new_password) < 8:
-        raise HTTPException(status_code=400, detail="Password must be at least 8 characters")
-
+async def reset_password(req: ResetPasswordRequest, request: Request, response: Response,
+                         session: AsyncSession = Depends(get_session)):
+    response.headers["Cache-Control"] = "no-store"
+    service = PostgresAuthService(session)
+    user = await service.get_user_by_email_for_update(str(req.email))
+    cookie_mode = not req.token
+    token = request.cookies.get(_RESET_COOKIE, "") if cookie_mode else req.token
+    invalid = HTTPException(status_code=400, detail="Invalid or expired reset request")
+    if not user or not token or len(token) > 256:
+        raise invalid
+    if cookie_mode:
+        origin = request.headers.get("origin", "")
+        allowed = {o.strip().rstrip("/") for o in settings.CORS_ORIGINS.split(",") if o.strip()}
+        if origin not in allowed or not _matches_owner_identity(str(user.id), user.email):
+            raise invalid
+    expected = ("owner:" if cookie_mode else "") + _reset_digest(token)
+    if not user.reset_token or not secrets.compare_digest(user.reset_token, expected):
+        raise invalid
+    if not _reset_expiry_valid(user.reset_token_expires, datetime.now(timezone.utc)):
+        raise invalid
     valid, msg = PasswordValidator.validate(req.new_password)
     if not valid:
         raise HTTPException(status_code=400, detail=msg)
-
-    await auth_service.update_user(
-        user.id,
-        {
-            "password_hash": hash_password(req.new_password),
-            "reset_token": None,
-            "reset_token_expires": None,
-            "refresh_jti": None,
-        },
-    )
-    await log_audit(str(user.id), "auth.reset_password", "user")
-
-    return {"message": "Password reset successful. You can now log in."}
+    await service.update_user(user.id, {
+        "password_hash": hash_password(req.new_password),
+        "reset_token": None, "reset_token_expires": None,
+        "refresh_jti": None, "email_verified": True,
+        "email_verification_token": None, "email_verification_expires": None,
+    })
+    await session.commit()
+    clear_auth_cookie(response)
+    response.delete_cookie("pp_refresh_token", path="/")
+    response.delete_cookie(_RESET_COOKIE, path=_RESET_PATH, httponly=True,
+                           secure=settings.APP_ENVIRONMENT == "production", samesite="strict")
+    try:
+        await log_audit(str(user.id), "auth.reset_password", "user")
+    except Exception:
+        logger.warning("Password recovery audit write failed")
+    return {"message": "Password reset successful. Sign in with your new password."}
 
 
 class OnboardingData(BaseModel):
@@ -635,6 +653,25 @@ async def google_verify_owner(request: Request, response: Response, session: Asy
     return {"authorization_url": _google_authorization_url(callback, state, verifier)}
 
 
+@router.get("/google/recover-owner")
+async def google_recover_owner():
+    """Begin password recovery; no authorization until exact Google identity proof."""
+    origin, callback = _google_config()
+    state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
+    expiry = str(int(datetime.now(timezone.utc).timestamp()) + 600)
+    value = ".".join((state, verifier, "recovery", expiry))
+    redirect = RedirectResponse(_google_authorization_url(callback, state, verifier), status_code=303)
+    _write_google_cookie(redirect, callback, value + "." + _owner_oauth_signature(value))
+    return redirect
+
+
+def _recovery_transaction(parts, now):
+    return (len(parts) == 5 and parts[2] == "recovery"
+            and parts[3].isascii() and parts[3].isdigit() and len(parts[3]) <= 12
+            and int(parts[3]) > now
+            and hmac.compare_digest(parts[4], _owner_oauth_signature(".".join(parts[:4]))))
+
+
 @router.get("/google/callback")
 async def google_callback(
     request: Request,
@@ -651,14 +688,17 @@ async def google_callback(
 
     cookie = request.cookies.get(_OAUTH_COOKIE, "")
     parts = cookie.split(".")
-    owner_intent = len(parts) != 2
-    error_page = "/admin?verify=" if owner_intent else "/login?oauth="
-    if len(parts) not in (2, 7):
+    recovery_intent = len(parts) == 5
+    owner_intent = len(parts) == 7
+    error_page = "/forgot-password?recovery=" if recovery_intent else ("/admin?verify=" if owner_intent else "/login?oauth=")
+    if len(parts) not in (2, 5, 7):
         return finish(error_page + "invalid_state")
     saved_state, verifier = parts[:2]
     state = request.query_params.get("state", "")
     code = request.query_params.get("code")
     if not saved_state or not verifier or not state or not secrets.compare_digest(saved_state, state):
+        return finish(error_page + "invalid_state")
+    if recovery_intent and not _recovery_transaction(parts, int(datetime.now(timezone.utc).timestamp())):
         return finish(error_page + "invalid_state")
     owner = None
     owner_sid = None
@@ -709,6 +749,25 @@ async def google_callback(
     auth_service = PostgresAuthService(session)
     try:
         user = await auth_service.get_user_by_google_id(subject)
+        if recovery_intent:
+            # Only the preconfigured immutable owner account can use this flow.
+            # Google is authoritative for its own Gmail addresses. No linking,
+            # session issuance or privilege elevation before password replacement.
+            if not email.endswith("@gmail.com"):
+                return finish(error_page + "wrong_google_account")
+            account = await auth_service.get_user_by_email_for_update(email)
+            if (account is None or not _matches_owner_identity(str(account.id), account.email)
+                    or (account.google_id and account.google_id != subject)
+                    or (user is not None and user.id != account.id)):
+                return finish(error_page + "wrong_google_account")
+            token = secrets.token_urlsafe(32)
+            await auth_service.set_reset_token(account.id, "owner:" + _reset_digest(token),
+                                               datetime.now(timezone.utc) + timedelta(minutes=10))
+            await session.commit()
+            redirect = finish("/reset-password?mode=owner")
+            redirect.set_cookie(_RESET_COOKIE, token, max_age=600, path=_RESET_PATH,
+                                httponly=True, secure=callback.startswith("https://"), samesite="strict")
+            return redirect
         if owner is not None:
             # Both the existing local session and the exact verified Gmail identity
             # must agree; ordinary Google sign-in still never links by email alone.

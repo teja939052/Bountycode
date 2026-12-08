@@ -17,6 +17,7 @@ import asyncio
 import smtplib
 import ssl
 import logging
+import httpx
 from html import escape
 from email.message import EmailMessage
 from datetime import datetime, timezone
@@ -125,12 +126,25 @@ def password_reset_email(name: str, reset_link: str):
     return subject, _wrap(inner)
 
 
+def recovery_mail_configured() -> bool:
+    return bool((settings.RESEND_API_KEY and settings.RECOVERY_EMAIL_FROM) or settings.SMTP_HOST)
+
+
 async def send_email(to: str, subject: str, html: str, text: str | None = None) -> bool:
     if not to:
         return False
 
     # Do not persist message bodies, email addresses, or credential links.
     # Development and production share this rule.
+    if settings.RESEND_API_KEY and settings.RECOVERY_EMAIL_FROM:
+        try:
+            async with httpx.AsyncClient(timeout=10) as client:
+                result = await client.post("https://api.resend.com/emails", headers={"Authorization": "Bearer " + settings.RESEND_API_KEY}, json={"from": settings.RECOVERY_EMAIL_FROM, "to": [to], "subject": subject, "html": html, **({"text": text} if text else {})})
+                result.raise_for_status()
+                return True
+        except Exception:
+            logging.getLogger(__name__).warning("Email API delivery failed")
+            return False
     if not settings.SMTP_HOST:
         logging.getLogger(__name__).warning("Email delivery unavailable: SMTP not configured")
         return False

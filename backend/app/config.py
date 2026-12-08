@@ -208,6 +208,8 @@ class Settings(BaseSettings):
     WS_MAX_CONNECTIONS: int = 50000  # increased for scale; Redis-backed in production
 
 # Email (optional)
+    RESEND_API_KEY: str = ""
+    RECOVERY_EMAIL_FROM: str = ""
     SMTP_HOST: str = os.getenv("SMTP_HOST", "")
     SMTP_PORT: int = int(os.getenv("SMTP_PORT", 587))
     SMTP_USER: str = os.getenv("SMTP_USER", "")
