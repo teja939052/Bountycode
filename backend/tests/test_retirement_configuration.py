@@ -9,14 +9,13 @@ def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
 
 
-def test_local_compose_uses_postgres_and_readiness():
-    compose = read("docker-compose.yml")
-    assert re.search(r"(?m)^  postgres:\s*$", compose)
-    assert "image: postgres:16-alpine" in compose
-    assert "SUPABASE_DB_URL: postgresql+asyncpg://" in compose
-    assert "@postgres:5432/bountycode" in compose
-    assert "/api/v1/health/ready" in compose
-    assert not re.search(r"(?im)^\s*(mongodb|mongodb_data|MONGODB_URL|DATABASE_NAME):", compose)
+def test_no_local_compose_or_mongo_startup():
+    for path in ("docker-compose.yml", "docker-compose.yaml", "compose.yml", "compose.yaml",
+                 "scripts/dev-stack.cmd"):
+        assert not (ROOT / path).exists(), path
+    render = read("backend/render.yaml")
+    assert "key: SUPABASE_DB_URL" in render
+    assert "key: MONGODB_URL" not in render
     for path in (".env.example", "backend/.env.example"):
         config = read(path)
         assert re.search(r"(?m)^SUPABASE_DB_URL=postgresql\+asyncpg://", config)
