@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends
+from app.routes.analytics_admin import track
 from app.middleware.auth import get_current_user
 from app.services.analytics import (
     get_overview,
@@ -9,6 +10,7 @@ from app.services.analytics import (
 )
 
 router = APIRouter(prefix="/api/v1/analytics", tags=["analytics"])
+router.add_api_route("/track", track, methods=["POST"])
 
 
 @router.get("/overview")

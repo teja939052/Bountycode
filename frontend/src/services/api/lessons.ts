@@ -102,10 +102,10 @@ export const lessonsApi = {
       body: JSON.stringify(body),
     }),
 
-  formativeCheck: (body: { lesson_id: string; answers: Record<string, number> }) =>
+  formativeCheck: (body: { lesson_id: string; answers: Record<string, number>; mission_id?:string; mission_version?:string }) =>
     requestWithRetry<{ score: number; passed: boolean; mastery_threshold: number;
       results: { index: number; correct: boolean; explanation: string }[];
-      verified_completion: false; mode: "formative" }>("/api/v1/lessons/formative-check", {
+      formative_progress_saved?:boolean; verified_completion: false; mode: "formative" }>("/api/v1/lessons/formative-check", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

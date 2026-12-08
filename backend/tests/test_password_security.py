@@ -94,7 +94,7 @@ class TestCreateAccessToken:
         payload = decode_token(token)
         exp = datetime.fromtimestamp(payload["exp"], tz=timezone.utc)
         assert exp > before
-        assert exp < before + timedelta(days=8)
+        assert exp < before + timedelta(minutes=16)
 
 
 class TestCreateRefreshToken:
@@ -129,75 +129,36 @@ class TestDecodeToken:
             decode_token("not_a_valid_token")
         assert "Invalid or expired" in str(exc_info.value)
 
-    def test_decode_wrong_secret_raises(self, mocker):
-        from app.config import get_settings
-        original_secret = get_settings().JWT_SECRET
+    def test_decode_wrong_secret_raises(self, monkeypatch):
+        from fastapi import HTTPException
         token = create_access_token("user123")
-        try:
-            mocker.patch.object(get_settings(), "JWT_SECRET", "different_secret")
-            with pytest.raises(Exception):
-                decode_token(token)
-        finally:
-            mocker.patch.object(get_settings(), "JWT_SECRET", original_secret)
+        monkeypatch.setattr(get_settings(), "JWT_SECRET", "different_secret")
+        with pytest.raises(HTTPException) as exc:
+            decode_token(token)
+        assert exc.value.status_code == 401
 
 
 class TestFinalizeUser:
-    """Tests for user payload sanitization and admin role computation."""
+    def test_owner_identity_and_verification(self, monkeypatch):
+        from types import SimpleNamespace
+        from uuid import uuid4
+        owner = uuid4()
+        monkeypatch.setattr(get_settings(), "ADMIN_USER_ID", str(owner))
+        monkeypatch.setattr(get_settings(), "ADMIN_EMAILS", "owner@example.com")
+        user = SimpleNamespace(id=owner, email="OWNER@example.com", name="Owner",
+            plan="free", uid=None, honor=0, created_at=None, email_verified=True,
+            password_hash="private")
+        assert _finalize_user(user)["is_admin"] is True
+        assert _finalize_user(user).get("password_hash") is None
+        user.email_verified = False
+        assert _finalize_user(user)["is_admin"] is False
+        user.email_verified = True
+        user.id = uuid4()
+        user.plan = "lifetime"
+        assert _finalize_user(user)["is_admin"] is False
 
-    def test_strips_password_hash(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "test@example.com",
-            "password_hash": "hashed_password",
-        }
-        result = _finalize_user(user)
-        assert result.get("password_hash") is None
-
-    def test_sets_id_from_object_id(self):
-        from bson import ObjectId
-        user = {
-            "_id": ObjectId("507f1f77bcf86cd799439011"),
-            "email": "test@example.com",
-        }
-        result = _finalize_user(user)
-        assert result["id"] == "507f1f77bcf86cd799439011"
-
-    def test_sets_admin_for_admin_email(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "sridevi72901@gmail.com",
-        }
-        result = _finalize_user(user)
-        assert result["is_admin"] is True
-        assert result["role"] == "admin"
-
-    def test_no_admin_for_non_admin_email(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "regular@example.com",
-        }
-        result = _finalize_user(user)
-        assert result.get("is_admin") is False
-        assert result.get("role") is None
-
-    def test_admin_email_case_insensitive(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "SRIDEVI72901@GMAIL.COM",
-        }
-        result = _finalize_user(user)
-        assert result["is_admin"] is True
-        assert result["role"] == "admin"
-
-    def test_preserves_other_fields(self):
-        user = {
-            "_id": "507f1f77bcf86cd799439011",
-            "email": "test@example.com",
-            "name": "Test User",
-            "plan": "pro",
-            "diamonds": 100,
-        }
-        result = _finalize_user(user)
-        assert result["name"] == "Test User"
-        assert result["plan"] == "pro"
-        assert result["diamonds"] == 100
+    def test_token_bound_to_session(self):
+        import hashlib
+        payload = decode_token(create_access_token("user123", "session-value"))
+        assert payload["sid"] == hashlib.sha256(b"session-value").hexdigest()
+        assert "session-value" not in str(payload)

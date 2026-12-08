@@ -43,6 +43,7 @@ const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import ReleasedPracticePage from "./pages/ReleasedPracticePage";
 import JourneyTeaching from "./components/learning/experience/JourneyTeaching";
+import DailyChallengeLaunch from "./pages/DailyChallengeLaunch";
 import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
@@ -161,22 +162,33 @@ function AnimatedRoutes() {
   const requestedArea = params.get("area") as Area | null;
   const prepareArea: Area = requestedArea && areas.includes(requestedArea) ? requestedArea : "today";
   const prepareId = params.get("id") || undefined;
-  const lastTrackedPath = useRef(null);
+  const lastTrackedPath = useRef<string | null>(null);
 
-  // Track page views for analytics (throttled: once per path, StrictMode-safe)
+  // Coarse route analytics only. No query strings, identifiers or referrer URLs.
   useEffect(() => {
-    if (lastTrackedPath.current === location.pathname) return;
-    lastTrackedPath.current = location.pathname;
-
-    if (window.gtag) {
-      window.gtag("event", "page_view", { page_path: location.pathname });
-    }
+    const root = location.pathname.split("/")[1] || "";
+    if (["admin", "admin-content", "reset-password", "forgot-password"].includes(root)) return;
+    if (navigator.doNotTrack === "1" || (navigator as Navigator & {globalPrivacyControl?: boolean}).globalPrivacyControl) return;
+    const area = root === "prepare" ? prepareArea : "";
+    const key = location.pathname + "|" + area;
+    if (lastTrackedPath.current === key) return;
+    lastTrackedPath.current = key;
+    let source = "direct";
+    try {
+      if (document.referrer) {
+        const ref = new URL(document.referrer);
+        source = ref.origin === window.location.origin ? "internal" :
+          /(^|\.)(google|bing|duckduckgo)\./i.test(ref.hostname) ? "search" :
+          /(^|\.)(instagram|facebook|linkedin|reddit|youtube|x|twitter)\.com$/i.test(ref.hostname) ? "social" : "referral";
+      }
+    } catch { source = "unknown"; }
+    const device = /iPad|Tablet/i.test(navigator.userAgent) ? "tablet" : /Mobi|Android/i.test(navigator.userAgent) ? "mobile" : "desktop";
     fetch("/api/v1/analytics/track", {
-      method: "POST",
+      method: "POST", credentials: "include",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ event: "page_view", path: location.pathname }),
+      body: JSON.stringify({event:"page_view", path:"/" + root, area, device, source}),
     }).catch(() => {});
-  }, [location.pathname]);
+  }, [location.pathname, prepareArea]);
 
   return (
     <Routes location={location} key={location.pathname}>
@@ -455,7 +467,7 @@ function AnimatedRoutes() {
           path="/daily-challenge"
           element={
             <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
+              <DailyChallengeLaunch />
             </FeatureErrorBoundary>
           }
         />
@@ -463,7 +475,7 @@ function AnimatedRoutes() {
           path="/daily-challenge/leaderboard"
           element={
             <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
+              <DailyChallengeLaunch />
             </FeatureErrorBoundary>
           }
         />

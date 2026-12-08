@@ -3,6 +3,7 @@
 import asyncio
 import time
 import pytest
+from unittest.mock import Mock
 from app.services.cache import InMemoryCache, RedisCache
 
 
@@ -112,9 +113,8 @@ class TestRedisCacheFallback:
     """Tests for Redis cache fallback behavior."""
 
     @pytest.mark.asyncio
-    async def test_redis_connection_failure(self, mocker):
-        mock_redis_module = mocker.patch("redis.asyncio")
-        mock_redis_module.from_url.side_effect = Exception("Connection refused")
+    async def test_redis_connection_failure(self, monkeypatch):
+        monkeypatch.setattr("redis.asyncio.from_url", Mock(side_effect=ConnectionError("Connection refused")))
 
         cache = RedisCache(redis_url="redis://localhost:6379/0")
         await cache.connect()
@@ -122,9 +122,8 @@ class TestRedisCacheFallback:
         assert cache.connected is False
 
     @pytest.mark.asyncio
-    async def test_redis_get_when_disconnected(self, mocker):
-        mock_redis_module = mocker.patch("redis.asyncio")
-        mock_redis_module.from_url.side_effect = Exception("Connection refused")
+    async def test_redis_get_when_disconnected(self, monkeypatch):
+        monkeypatch.setattr("redis.asyncio.from_url", Mock(side_effect=ConnectionError("Connection refused")))
 
         cache = RedisCache(redis_url="redis://localhost:6379/0")
         await cache.connect()
@@ -133,9 +132,8 @@ class TestRedisCacheFallback:
         assert result is None
 
     @pytest.mark.asyncio
-    async def test_redis_set_when_disconnected(self, mocker):
-        mock_redis_module = mocker.patch("redis.asyncio")
-        mock_redis_module.from_url.side_effect = Exception("Connection refused")
+    async def test_redis_set_when_disconnected(self, monkeypatch):
+        monkeypatch.setattr("redis.asyncio.from_url", Mock(side_effect=ConnectionError("Connection refused")))
 
         cache = RedisCache(redis_url="redis://localhost:6379/0")
         await cache.connect()

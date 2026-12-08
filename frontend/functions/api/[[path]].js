@@ -21,6 +21,9 @@ export async function onRequest({request, env}) {
   for (const key of ["host","connection","content-length","x-forwarded-host","x-forwarded-proto","x-forwarded-for","forwarded"]) headers.delete(key);
   headers.set("X-Forwarded-Host",incoming.host);
   headers.set("X-Forwarded-Proto","https");
+  headers.delete("X-Bounty-Country");
+  const country = request.cf?.country;
+  if (typeof country === "string" && /^[A-Z]{2}$/.test(country)) headers.set("X-Bounty-Country", country);
   const init = {method:request.method,headers,redirect:"manual"};
   if (!["GET","HEAD"].includes(request.method)) {
     init.body = request.body;

@@ -50,6 +50,7 @@ from app.services.feature_flags import init_feature_flags
 from app.services.idempotency import init_idempotency_manager
 from app.services.indexing_strategy import create_all_indexes
 from app.middleware.rate_limiter import RateLimiterMiddleware
+from app.middleware.csrf import CookieOriginMiddleware
 from app.middleware.duplicate_guard import DuplicateRequestGuard
 from app.middleware.route_safety import RouteErrorHandlingMiddleware
 from app.middleware.auth import get_current_user_ws
@@ -94,8 +95,7 @@ def _register_routers(app: FastAPI) -> None:
     dup_errors = validate_no_duplicate_paths()
     if dup_errors:
         details = "; ".join(dup_errors)
-        logger.warning(f"Duplicate route paths detected (known issues): {details}")
-        # TODO: Make fatal after consolidating duplicate routers (interview/mock_interview, etc.)
+        raise RuntimeError(f"Duplicate route paths detected: {details}")
 
     if failures:
         details = "; ".join(f"{name} ({err})" for name, err in failures)
@@ -290,8 +290,9 @@ app = FastAPI(
     version="1.2.0",
     description="AI-powered placement preparation platform with 53+ company prep, gamified learning, and system design practice",
     lifespan=lifespan,
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url=None if settings.APP_ENVIRONMENT.lower() == "production" else "/docs",
+    redoc_url=None if settings.APP_ENVIRONMENT.lower() == "production" else "/redoc",
+    openapi_url=None if settings.APP_ENVIRONMENT.lower() == "production" else "/openapi.json",
     openapi_tags=[
         {"name": "Auth", "description": "Registration, login, logout"},
         {"name": "Onboarding", "description": "Onboarding quest and first-run experience"},
@@ -376,7 +377,7 @@ async def general_exception_handler(request: Request, exc: Exception):
     # browser console without requiring a server-terminal read. Guarded so it
     # never leaks secrets: only the class name + repr-length-capped message.
     import traceback as _tb
-    debug = "PLACEEMEN_DEBUG" in os.environ
+    debug = settings.APP_ENVIRONMENT.lower() == "development" and os.environ.get("PLACEEMEN_DEBUG") == "1"
     payload = _error_payload(request, 500, "An internal server error occurred")
     if debug:
         payload["error_type"] = exc.__class__.__name__
@@ -423,7 +424,9 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "private, no-store"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; "
@@ -531,9 +534,10 @@ class AuditLogMiddleware(BaseHTTPMiddleware):
 
 
 app.add_middleware(AuditLogMiddleware)
+app.add_middleware(CookieOriginMiddleware)
 
 # CORS middleware
-origins = [origin.strip() for origin in settings.CORS_ORIGINS.split(",") if origin.strip()]
+origins = [origin.strip().rstrip("/") for origin in settings.CORS_ORIGINS.split(",") if origin.strip() and origin.strip() != "*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
@@ -568,14 +572,17 @@ ws_handler = WebSocketHandler(ws_manager)
 
 
 @app.websocket("/ws")
-async def websocket_endpoint(websocket: WebSocket, token: str | None = Query(None)):
+async def websocket_endpoint(websocket: WebSocket):
     """WebSocket endpoint for real-time updates.
 
-    Connect with: ws://localhost:8000/ws?token=<JWT_TOKEN>
+    Authenticate with the first-party HTTP-only session cookie.
     (token also accepted from the `pp_token` cookie — httpOnly, sent automatically)
     """
     try:
-        user = await get_current_user_ws(websocket, token)
+        origin = websocket.headers.get("origin")
+        if not origin or origin not in origins:
+            raise HTTPException(status_code=403, detail="Origin not permitted")
+        user = await get_current_user_ws(websocket)
     except HTTPException:
         await websocket.close(code=4001, reason="Authentication required")
         return

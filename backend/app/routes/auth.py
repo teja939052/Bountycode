@@ -7,6 +7,7 @@ from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 import secrets
 import hashlib
+import hmac
 import base64
 from urllib.parse import urlencode, urlsplit
 from sqlalchemy.exc import IntegrityError
@@ -26,6 +27,10 @@ from app.middleware.auth import (
     get_current_user,
     optional_get_current_user,
     PasswordValidator,
+    _finalize_user,
+    _matches_owner_identity,
+    _user_from_payload,
+    COOKIE_NAME,
     set_auth_cookie,
     clear_auth_cookie,
 )
@@ -107,8 +112,8 @@ async def register(
     except Exception:
         pass
 
-    token = create_access_token(user_id)
     refresh_token, refresh_jti = create_refresh_token(user_id)
+    token = create_access_token(user_id, refresh_jti)
     set_auth_cookie(response, token)
     set_auth_cookie(response, refresh_token, cookie_name="pp_refresh_token", max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
 
@@ -121,14 +126,14 @@ async def register(
             event="beta_signup_complete",
             path="/api/v1/auth/register",
             user_id=user_id,
-            meta={"email": req.email, "name": req.name},
+            meta={},
         ))
     except Exception:
         pass
 
     return {
         "token": token,
-        "user": {"id": user_id, "email": req.email, "name": req.name, "plan": "free"},
+        "user": {k: v for k, v in _finalize_user(user).items() if k != "password_hash"},
     }
 
 
@@ -151,8 +156,8 @@ async def login(
     try:
         clear_login_attempts(req.email)
         user_id = str(user.id)
-        token = create_access_token(user_id)
         refresh_token, refresh_jti = create_refresh_token(user_id)
+        token = create_access_token(user_id, refresh_jti)
         set_auth_cookie(response, token)
         set_auth_cookie(response, refresh_token, cookie_name="pp_refresh_token", max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
         await auth_service.set_refresh_jti(user.id, refresh_jti)
@@ -163,12 +168,7 @@ async def login(
 
     return {
         "token": token,
-        "user": {
-            "id": user_id,
-            "email": user.email or "",
-            "name": user.name or "",
-            "plan": user.plan,
-        },
+        "user": {k: v for k, v in _finalize_user(user).items() if k != "password_hash"},
     }
 
 
@@ -197,13 +197,13 @@ async def refresh_token(
         # The issued jti must match the server-tracked current refresh jti.
         # This makes stolen refresh tokens unusable once the user rotates them
         # (logout / password change / next refresh).
-        user = await auth_service.get_user_by_id(UUID(user_id))
+        user = await auth_service.get_user_for_update(UUID(user_id))
         if not user or not user.refresh_jti or user.refresh_jti != jti:
             raise HTTPException(status_code=401, detail="Invalid or revoked refresh token")
 
         # Rotate: mint a new jti and invalidate the old one.
-        new_access_token = create_access_token(user_id)
         new_refresh_token, new_jti = create_refresh_token(user_id)
+        new_access_token = create_access_token(user_id, new_jti)
         await auth_service.set_refresh_jti(user.id, new_jti)
         set_auth_cookie(response, new_access_token)
         set_auth_cookie(response, new_refresh_token, cookie_name="pp_refresh_token", max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
@@ -252,6 +252,7 @@ async def get_me(user=Depends(get_current_user)):
         "plan": plan,
         "usage": usage,
         "is_admin": user.get("is_admin", False),
+        "email_verified": user.get("email_verified", False),
         "role": user.get("role"),
     }
 
@@ -347,11 +348,8 @@ async def update_profile(
     updates = {}
     if req.name:
         updates["name"] = req.name
-    if req.email:
-        existing = await auth_service.get_user_by_email(req.email)
-        if existing and str(existing.id) != user["id"]:
-            raise HTTPException(status_code=400, detail="Email already in use")
-        updates["email"] = req.email
+    if req.email and req.email.strip().lower() != user["email"].strip().lower():
+        raise HTTPException(status_code=403, detail="Email changes require a verified ownership flow")
 
     if not updates:
         raise HTTPException(status_code=400, detail="No fields to update")
@@ -403,10 +401,10 @@ async def forgot_password(
     token = secrets.token_urlsafe(32)
     expires_at = datetime.now(timezone.utc) + timedelta(minutes=15)
 
-    await auth_service.set_reset_token(user.id, token, expires_at)
+    await auth_service.set_reset_token(user.id, hashlib.sha256(token.encode()).hexdigest(), expires_at)
 
     frontend_origin = settings.CORS_ORIGINS.split(",")[0].strip().rstrip("/")
-    reset_link = f"{frontend_origin}/reset-password?token={token}&email={req.email}"
+    reset_link = f"{frontend_origin}/reset-password?{urlencode({'token': token, 'email': str(req.email)})}"
 
     subject, html = password_reset_email(user.name, reset_link)
     await send_email(req.email, subject, html)
@@ -421,17 +419,17 @@ async def reset_password(
 ):
     auth_service = PostgresAuthService(session)
 
-    user = await auth_service.get_user_by_email(req.email)
+    user = await auth_service.get_user_by_email_for_update(req.email)
     if not user:
         raise HTTPException(status_code=400, detail="Invalid request")
 
     stored_token = user.reset_token
     expires_at = user.reset_token_expires
 
-    if not stored_token or stored_token != req.token:
+    if not stored_token or not secrets.compare_digest(stored_token, hashlib.sha256(req.token.encode()).hexdigest()):
         raise HTTPException(status_code=400, detail="Invalid or expired reset token")
 
-    if expires_at and datetime.now(timezone.utc) > expires_at.replace(tzinfo=timezone.utc):
+    if not expires_at or datetime.now(timezone.utc) > expires_at.replace(tzinfo=timezone.utc):
         raise HTTPException(status_code=400, detail="Reset token has expired")
 
     if len(req.new_password) < 8:
@@ -512,15 +510,42 @@ async def onboarding_complete(
     return {"status": "ok", "onboarding": onboarding}
 
 
+@router.post("/resend-verification")
+async def resend_verification(user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+    auth_service = PostgresAuthService(session)
+    account = await auth_service.get_user_for_update(UUID(user["id"]))
+    if not account:
+        raise HTTPException(status_code=404, detail="Account not found")
+    if account.email_verified:
+        return {"message": "Email already verified"}
+    now = datetime.now(timezone.utc)
+    expiry = account.email_verification_expires
+    if expiry and expiry > now + timedelta(minutes=14):
+        # New requests expire after 15 minutes; legacy 24-hour tokens are replaced.
+        if expiry <= now + timedelta(minutes=15):
+            raise HTTPException(status_code=429, detail="Please wait before requesting another email")
+    token = secrets.token_urlsafe(32)
+    await auth_service.set_email_verification_token(account.id, hashlib.sha256(token.encode()).hexdigest(), now + timedelta(minutes=15))
+    from html import escape
+    delivered = await send_email(account.email, "Verify your BountyCode email",
+        "<p>Enter this one-time verification code in your signed-in BountyCode account.</p><p>" + escape(token) + "</p><p>Expires in 15 minutes.</p>")
+    if not delivered:
+        raise HTTPException(status_code=503, detail="Email delivery is unavailable")
+    return {"message": "Verification code sent to your registered email"}
+
+
 @router.post("/verify-email")
 async def verify_email(
     req: VerifyEmailRequest,
+    current=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
     auth_service = PostgresAuthService(session)
 
-    user = await auth_service.verify_email_token(req.token)
-    if not user:
+    user = await auth_service.get_user_for_update(UUID(current["id"]))
+    if (not user or not user.email_verification_token or not user.email_verification_expires
+        or user.email_verification_expires <= datetime.now(timezone.utc)
+        or not secrets.compare_digest(user.email_verification_token, hashlib.sha256(req.token.encode()).hexdigest())):
         raise HTTPException(status_code=400, detail="Invalid or expired verification token")
 
     await auth_service.mark_email_verified(user.id)
@@ -544,10 +569,7 @@ def _google_config():
     return origin, callback
 
 
-@router.get("/google")
-async def google_login():
-    origin, callback = _google_config()
-    state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
+def _google_authorization_url(callback, state, verifier):
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
     params = urlencode({
         "client_id": settings.GOOGLE_CLIENT_ID,
@@ -559,12 +581,58 @@ async def google_login():
         "code_challenge_method": "S256",
         "prompt": "select_account",
     })
-    redirect = RedirectResponse("https://accounts.google.com/o/oauth2/v2/auth?" + params, status_code=303)
-    redirect.set_cookie(_OAUTH_COOKIE, state + "." + verifier, max_age=600,
+    return "https://accounts.google.com/o/oauth2/v2/auth?" + params
+
+
+def _owner_oauth_signature(value: str) -> str:
+    return hmac.new(settings.JWT_SECRET.encode(), ("owner-google-verification:" + value).encode(), hashlib.sha256).hexdigest()
+
+
+def _owner_transaction(cookie: str, now: int):
+    """Validate owner verification intent, expiry and signed session binding."""
+    parts = cookie.split(".")
+    if len(parts) != 7 or parts[2] != "owner":
+        return None
+    state, verifier, mode, uid, sid, expiry, signature = parts
+    if (not state or not verifier or not sid or not expiry.isascii() or not expiry.isdigit()
+            or len(expiry) > 12 or int(expiry) <= now
+            or not hmac.compare_digest(signature, _owner_oauth_signature(".".join(parts[:-1])))):
+        return None
+    return uid, sid
+
+
+def _write_google_cookie(response, callback, value):
+    response.set_cookie(_OAUTH_COOKIE, value, max_age=600,
                         httponly=True, secure=callback.startswith("https://"),
                         samesite="lax", path=_OAUTH_PATH)
-    redirect.headers["Cache-Control"] = "no-store"
+    response.headers["Cache-Control"] = "no-store"
+
+
+@router.get("/google")
+async def google_login():
+    origin, callback = _google_config()
+    state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
+    redirect = RedirectResponse(_google_authorization_url(callback, state, verifier), status_code=303)
+    _write_google_cookie(redirect, callback, state + "." + verifier)
     return redirect
+
+
+@router.post("/google/verify-owner")
+async def google_verify_owner(request: Request, response: Response, session: AsyncSession = Depends(get_session)):
+    """Explicitly verify the pinned existing owner using both login and Google proof."""
+    raw = request.cookies.get(COOKIE_NAME, "")
+    payload = decode_token(raw)
+    current = await _user_from_payload(payload, session)
+    if not _matches_owner_identity(current["id"], current["email"]):
+        raise HTTPException(status_code=403, detail="Owner verification is restricted")
+    if not current["email"].lower().endswith("@gmail.com"):
+        raise HTTPException(status_code=403, detail="This verification path requires a Gmail account")
+    origin, callback = _google_config()
+    state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
+    expiry = str(int(datetime.now(timezone.utc).timestamp()) + 600)
+    transaction = ".".join((state, verifier, "owner", current["id"], payload["sid"], expiry))
+    _write_google_cookie(response, callback, transaction + "." + _owner_oauth_signature(transaction))
+    return {"authorization_url": _google_authorization_url(callback, state, verifier)}
 
 
 @router.get("/google/callback")
@@ -582,13 +650,33 @@ async def google_callback(
         return redirect
 
     cookie = request.cookies.get(_OAUTH_COOKIE, "")
-    saved_state, separator, verifier = cookie.partition(".")
+    parts = cookie.split(".")
+    owner_intent = len(parts) != 2
+    error_page = "/admin?verify=" if owner_intent else "/login?oauth="
+    if len(parts) not in (2, 7):
+        return finish(error_page + "invalid_state")
+    saved_state, verifier = parts[:2]
     state = request.query_params.get("state", "")
     code = request.query_params.get("code")
-    if not separator or not saved_state or not verifier or not state or not secrets.compare_digest(saved_state, state):
-        return finish("/login?oauth=invalid_state")
+    if not saved_state or not verifier or not state or not secrets.compare_digest(saved_state, state):
+        return finish(error_page + "invalid_state")
+    owner = None
+    owner_sid = None
+    if owner_intent:
+        transaction = _owner_transaction(cookie, int(datetime.now(timezone.utc).timestamp()))
+        if transaction is None:
+            return finish(error_page + "invalid_state")
+        uid, owner_sid = transaction
+        try:
+            payload = decode_token(request.cookies.get(COOKIE_NAME, ""))
+            owner = await _user_from_payload(payload, session)
+            if (owner["id"] != uid or payload.get("sid") != owner_sid
+                    or not _matches_owner_identity(owner["id"], owner["email"])):
+                return finish(error_page + "wrong_session")
+        except HTTPException:
+            return finish(error_page + "sign_in_again")
     if not code or request.query_params.get("error"):
-        return finish("/login?oauth=cancelled")
+        return finish(error_page + "cancelled")
 
     try:
         async with httpx.AsyncClient(timeout=15) as client:
@@ -603,31 +691,49 @@ async def google_callback(
             token_resp.raise_for_status()
             access_token = token_resp.json().get("access_token")
             if not isinstance(access_token, str) or not access_token:
-                return finish("/login?oauth=provider_error")
+                return finish(error_page + "provider_error")
             user_resp = await client.get("https://openidconnect.googleapis.com/v1/userinfo",
                                          headers={"Authorization": "Bearer " + access_token})
             user_resp.raise_for_status()
             claims = user_resp.json()
     except (httpx.HTTPError, ValueError, AttributeError):
-        return finish("/login?oauth=provider_error")
+        return finish(error_page + "provider_error")
 
     subject = claims.get("sub")
     email = claims.get("email")
     if not isinstance(subject, str) or not subject or len(subject) > 255 or not isinstance(email, str) or claims.get("email_verified") is not True:
-        return finish("/login?oauth=unverified_email")
+        return finish(error_page + "unverified_email")
     email = email.strip().lower()
     if not email or "@" not in email or len(email) > 255:
-        return finish("/login?oauth=unverified_email")
+        return finish(error_page + "unverified_email")
     auth_service = PostgresAuthService(session)
     try:
         user = await auth_service.get_user_by_google_id(subject)
-        if user is None:
+        if owner is not None:
+            # Both the existing local session and the exact verified Gmail identity
+            # must agree; ordinary Google sign-in still never links by email alone.
+            if email != owner["email"].strip().lower() or not email.endswith("@gmail.com"):
+                return finish(error_page + "wrong_google_account")
+            account = await auth_service.get_user_for_update(UUID(owner["id"]))
+            if (account is None or not _matches_owner_identity(str(account.id), account.email)
+                    or account.email.strip().lower() != email or not account.refresh_jti
+                    or not hmac.compare_digest(hashlib.sha256(account.refresh_jti.encode()).hexdigest(), owner_sid)
+                    or (account.google_id and account.google_id != subject)
+                    or (user is not None and user.id != account.id)):
+                return finish(error_page + "wrong_session")
+            user = await auth_service.update_user(account.id, {
+                "google_id": subject, "email_verified": True,
+                "email_verification_token": None, "email_verification_expires": None,
+            })
+            if user is None:
+                return finish(error_page + "wrong_session")
+        elif user is None:
             # Existing password accounts must authenticate normally; do not silently link.
             if await auth_service.get_user_by_email(email):
-                return finish("/login?oauth=existing_account")
+                return finish(error_page + "existing_account")
             # Google is not authoritative for arbitrary third-party email addresses.
             if not email.endswith("@gmail.com") and not claims.get("hd"):
-                return finish("/login?oauth=unverified_email")
+                return finish(error_page + "unverified_email")
             name = str(claims.get("name") or email.split("@")[0])[:255]
             # The existing schema requires a password hash. Use an unknowable random password.
             user, created = await auth_service.create_user(
@@ -635,17 +741,17 @@ async def google_callback(
                 name=name, google_id=subject, country="unknown", ip=None,
             )
             if not created:
-                return finish("/login?oauth=existing_account")
+                return finish(error_page + "existing_account")
         user_id = str(user.id)
-        access_jwt = create_access_token(user_id)
         refresh_jwt, refresh_jti = create_refresh_token(user_id)
+        access_jwt = create_access_token(user_id, refresh_jti)
         await auth_service.set_refresh_jti(user.id, refresh_jti)
         await session.commit()
     except IntegrityError:
         await session.rollback()
-        return finish("/login?oauth=existing_account")
+        return finish(error_page + "existing_account")
 
-    redirect = finish("/dashboard")
+    redirect = finish("/admin" if owner is not None else "/dashboard")
     set_auth_cookie(redirect, access_jwt)
     set_auth_cookie(redirect, refresh_jwt, cookie_name="pp_refresh_token",
                     max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)

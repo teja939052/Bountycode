@@ -55,7 +55,7 @@ class RouteErrorHandlingMiddleware(BaseHTTPMiddleware):
                     "error": {
                         "code": 500,
                         "message": "An unexpected error occurred",
-                        "details": str(e) if __debug__ else "Internal server error",
+                        "details": "Internal server error",
                         "retriable": False,
                     }
                 }
@@ -95,7 +95,7 @@ def safe_route(timeout: int = 30):
                 logger.warning(f"Validation error in {func.__name__}: {e}")
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail=str(e)
+                    detail="Invalid input"
                 )
             
             except KeyError as e:

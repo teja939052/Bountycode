@@ -10,6 +10,8 @@ UserIdentityMap for backward-compatible auth resolution during transition.
 import logging
 import re
 import secrets
+import hashlib
+import hmac
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any
 from uuid import UUID
@@ -49,6 +51,20 @@ def _admin_emails() -> set:
     return {e.strip().lower() for e in emails.split(",") if e.strip()}
 
 
+def _matches_owner_identity(user_id: str, email: str) -> bool:
+    """Match the configured account, but do not by itself authorize admin access."""
+    try:
+        return (UUID(str(user_id)) == UUID(settings.ADMIN_USER_ID.strip())
+                and email.strip().lower() in _admin_emails())
+    except (ValueError, AttributeError, TypeError):
+        return False
+
+
+def _is_owner(user: User) -> bool:
+    """Require pinned identity and independently verified email."""
+    return bool(user.email_verified) and _matches_owner_identity(str(user.id), user.email)
+
+
 def _finalize_user(user: User) -> Dict[str, Any]:
     """Strip sensitive fields and compute server-authoritative role/is_admin.
 
@@ -70,9 +86,10 @@ def _finalize_user(user: User) -> Dict[str, Any]:
         "uid": user.uid,
         "honor": user.honor,
         "created_at": user.created_at.isoformat() if user.created_at else None,
+        "email_verified": bool(user.email_verified),
         "password_hash": None,  # Never expose password hash
     }
-    is_admin = user.email.lower() in _admin_emails()
+    is_admin = _is_owner(user)
     user_dict["is_admin"] = is_admin
     user_dict["role"] = "admin" if is_admin else None
     return user_dict
@@ -94,6 +111,8 @@ class PasswordValidator:
         Returns:
             tuple[bool, str]: (is_valid, message) where message describes the result.
         """
+        if len(password.encode("utf-8")) > 72:
+            return False, "Password exceeds the supported maximum length"
         if len(password) < settings.PASSWORD_MIN_LENGTH:
             return False, f"Password must be at least {settings.PASSWORD_MIN_LENGTH} characters long"
         
@@ -112,12 +131,14 @@ def hash_password(password: str) -> str:
     """Hash a password using bcrypt.
 
     Args:
-        password: Plain-text password (truncated to 72 bytes for bcrypt).
+        password: Plain-text password (maximum 72 UTF-8 bytes).
 
     Returns:
         str: Bcrypt-hashed password string.
     """
-    pwd_bytes = password.encode('utf-8')[:72]
+    pwd_bytes = password.encode('utf-8')
+    if len(pwd_bytes) > 72:
+        raise ValueError("Password exceeds the supported maximum length")
     salt = bcrypt.gensalt()
     return bcrypt.hashpw(pwd_bytes, salt).decode('utf-8')
 
@@ -132,7 +153,9 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     Returns:
         bool: True if the password matches the hash, False otherwise.
     """
-    pwd_bytes = plain_password.encode('utf-8')[:72]
+    pwd_bytes = plain_password.encode('utf-8')
+    if len(pwd_bytes) > 72:
+        return False
     hash_bytes = hashed_password.encode('utf-8')
     try:
         return bcrypt.checkpw(pwd_bytes, hash_bytes)
@@ -140,7 +163,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         return False
 
 
-def create_access_token(user_id: str) -> str:
+def create_access_token(user_id: str, refresh_jti: str | None = None) -> str:
     """Create a short-lived JWT access token.
 
     Args:
@@ -149,12 +172,13 @@ def create_access_token(user_id: str) -> str:
     Returns:
         str: Encoded JWT access token string.
     """
-    expire = datetime.now(timezone.utc) + timedelta(days=settings.JWT_EXPIRY_DAYS)
+    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.JWT_ACCESS_MINUTES)
     payload = {
         "user_id": user_id,
         "exp": expire,
         "iat": datetime.now(timezone.utc),
-        "type": "access"
+        "type": "access",
+        "sid": hashlib.sha256(refresh_jti.encode()).hexdigest() if refresh_jti else None,
     }
     return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
 
@@ -196,7 +220,7 @@ def decode_token(token: str) -> Dict[str, Any]:
         HTTPException: 401 if the token is invalid or expired.
     """
     try:
-        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])
+        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM], options={"require_exp": True, "require_iat": True})
         return payload
     except JWTError as e:
         logger.warning(f"JWT decode error: {e}")
@@ -248,6 +272,10 @@ async def _user_from_payload(
 
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
+    # Bind the access token to the current server-tracked refresh session.
+    sid = payload.get("sid")
+    if not isinstance(sid, str) or not user.refresh_jti or not hmac.compare_digest(sid, hashlib.sha256(user.refresh_jti.encode()).hexdigest()):
+        raise HTTPException(status_code=401, detail="Session expired or revoked")
     return _finalize_user(user)
 
 
@@ -284,14 +312,14 @@ def set_auth_cookie(response: Response, token: str, max_age: int = None, cookie_
         cookie_name: Name of the cookie (default: 'pp_token').
     """
     samesite = settings.COOKIE_SAMESITE.lower()
-    secure = samesite == "none" or settings.CORS_ORIGINS.split(",")[0].strip().startswith("https")
+    secure = settings.APP_ENVIRONMENT.lower() == "production" or samesite == "none" or settings.CORS_ORIGINS.split(",")[0].strip().startswith("https")
     response.set_cookie(
         key=cookie_name,
         value=token,
         httponly=True,
         secure=secure,
         samesite=samesite,
-        max_age=max_age or (settings.JWT_EXPIRY_DAYS * 86400),
+        max_age=max_age if max_age is not None else settings.JWT_ACCESS_MINUTES * 60,
         path="/",
     )
 
@@ -360,18 +388,9 @@ async def get_current_user(
         if not user_id:
             raise HTTPException(status_code=401, detail="Invalid token payload")
 
-        # Check cache first (sanitized user dict only — no derived privileges cached)
-        cache_key = f"user:{user_id}"
-        cached_user = await cache.get("auth", cache_key)
-        if cached_user:
-            return cached_user
-
-        # Fetch from database via repository
-        user_dict = await _user_from_payload(payload, session)
-
-        # Cache the sanitized user dict
-        await cache.set("auth", cache_key, user_dict, ttl=USER_CACHE_TTL)
-        return user_dict
+        # Re-read the authoritative account on every request. Cached roles must
+        # never survive revocation or a changed owner configuration.
+        return await _user_from_payload(payload, session)
 
     except HTTPException:
         raise
@@ -454,6 +473,6 @@ async def require_admin(user=Depends(get_current_user)):
     Raises:
         HTTPException: 403 if the user is not an admin.
     """
-    if user.get("role") == "admin" or user.get("is_admin") is True:
+    if user.get("role") == "admin" and user.get("is_admin") is True:
         return user
     raise HTTPException(status_code=403, detail="Admin access required")

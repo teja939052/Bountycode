@@ -22,15 +22,15 @@ async def list_repair_missions(user=Depends(get_current_user), session=Depends(g
          "description": m.description, "status": m.status, "tier": m.tier,
          "estimated_minutes": m.estimated_minutes}
         for m, name in rows
-    ], "verified_retest_enabled": False}
+    ], "verified_retest_enabled": True}
 
 
 @router.post("/missions/{mission_id}/follow-up")
 async def start_repair_followup(mission_id: UUID, user=Depends(get_current_user), session=Depends(get_session)):
     """Start or resume a fresh independent check linked to an owned repair obligation.
 
-    This is evidence of a follow-up, not a repair-specific misconception retest
-    or authorization to close the mission.
+    Only the canonical evidence writer may verify a targeted retest or close
+    the mission. A generic follow-up remains independent evidence only.
     """
     from app.services import released_assessment
     uid = UUID(str(user["id"]))

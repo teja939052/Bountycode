@@ -48,7 +48,8 @@ class Settings(BaseSettings):
     # JWT
     JWT_SECRET: str = os.getenv("JWT_SECRET", "")
     JWT_ALGORITHM: str = "HS256"
-    JWT_EXPIRY_DAYS: int = 7
+    JWT_EXPIRY_DAYS: int = 7  # legacy compatibility only
+    JWT_ACCESS_MINUTES: int = 15
     JWT_REFRESH_EXPIRY_DAYS: int = 30
     
     # OpenRouter AI
@@ -95,7 +96,9 @@ class Settings(BaseSettings):
     # Free can only mock/predict these companies
     FREE_TIER_COMPANIES: str = "tcs,infosys,wipro"
     # Admin emails allowed to reset usage
-    ADMIN_EMAILS: str = "sridevi72901@gmail.com"
+    ADMIN_EMAILS: str = ""
+    # Explicit immutable PostgreSQL owner UUID; both settings are required.
+    ADMIN_USER_ID: str = ""
     
     # CORS
     CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
