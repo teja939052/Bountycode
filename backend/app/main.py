@@ -290,8 +290,9 @@ app = FastAPI(
     version="1.2.0",
     description="AI-powered placement preparation platform with 53+ company prep, gamified learning, and system design practice",
     lifespan=lifespan,
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url=None if settings.APP_ENVIRONMENT.lower() == "production" else "/docs",
+    redoc_url=None if settings.APP_ENVIRONMENT.lower() == "production" else "/redoc",
+    openapi_url=None if settings.APP_ENVIRONMENT.lower() == "production" else "/openapi.json",
     openapi_tags=[
         {"name": "Auth", "description": "Registration, login, logout"},
         {"name": "Onboarding", "description": "Onboarding quest and first-run experience"},
@@ -376,7 +377,7 @@ async def general_exception_handler(request: Request, exc: Exception):
     # browser console without requiring a server-terminal read. Guarded so it
     # never leaks secrets: only the class name + repr-length-capped message.
     import traceback as _tb
-    debug = "PLACEEMEN_DEBUG" in os.environ
+    debug = settings.APP_ENVIRONMENT.lower() == "development" and os.environ.get("PLACEEMEN_DEBUG") == "1"
     payload = _error_payload(request, 500, "An internal server error occurred")
     if debug:
         payload["error_type"] = exc.__class__.__name__
@@ -423,7 +424,9 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["X-XSS-Protection"] = "1; mode=block"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "private, no-store"
         response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; "
