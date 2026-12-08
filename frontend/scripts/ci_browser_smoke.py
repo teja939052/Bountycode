@@ -52,6 +52,7 @@ def main():
                 # Catch delayed dynamic-import errors as well as immediate crashes.
                 page.wait_for_timeout(700)
                 text = page.locator("#root").inner_text(timeout=5000)
+                assert not page.url.startswith(ORIGIN + "/crash/"), "Unexpected recovery arcade redirect"
                 assert not CRASH.search(text), "Rendered crash boundary"
                 assert not errors, "Uncaught JS: " + "; ".join(errors)[:500]
                 if mode=="anonymous" and path in {"/dashboard","/admin","/prepare"}:
@@ -61,6 +62,13 @@ def main():
                 record(path,mode,str(e)[:1000])
         for path in PUBLIC + ["/dashboard","/admin","/prepare"]:
             visit(path,"anonymous")
+        try:
+            page.goto(ORIGIN + "/crash/", wait_until="domcontentloaded")
+            page.locator("#play").click(timeout=10000)
+            assert page.locator("canvas").count() == 1
+            record("/crash/","standalone")
+        except Exception as e:
+            record("/crash/","standalone",str(e)[:1000])
         email="ci-"+uuid4().hex[:12]+"@example.com"
         try:
             response=context.request.post(ORIGIN+"/api/v1/auth/register",data={"email":email,"name":"CI Learner","password":"CiSmoke@12345"},timeout=20000)

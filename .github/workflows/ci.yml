@@ -213,6 +213,9 @@ jobs:
       - name: Cloudflare Pages API proxy regressions
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: node --test scripts/pages-proxy.test.mjs
+      - name: Standalone recovery arcade regressions
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: npm run test:crash
       - name: Run complete frontend test inventory
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: npm test -- --reporter=junit --outputFile=frontend-test-results.xml
