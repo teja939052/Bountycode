@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, Navigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Activity, ArrowUpRight, BookOpen, Eye, RefreshCw, ShieldCheck, Users, UserPlus, Layers, Clock } from "lucide-react";
 import { requestWithRetry } from "../services/api/request";
 import useAuthStore from "../store/authStore";
@@ -47,9 +47,42 @@ function Trend({data}:{data:Day[]}){
     <details className="fc-details"><summary>View daily data</summary><div className="fc-table"><table><thead><tr><th>Date</th><th>Page views</th><th>Active accounts</th><th>Signups</th></tr></thead><tbody>{data.map(d=><tr key={d.date}><td>{fmtDate(d.date)}</td><td>{n(d.views)}</td><td>{n(d.active)}</td><td>{n(d.signups)}</td></tr>)}</tbody></table></div></details>
   </section>;
 }
+type DirectoryUser = {id:string;name:string;email:string;email_verified:boolean;plan:string;login_method:string;created_at:string|null;last_active:string|null};
+type Directory = {total:number;page:number;limit:number;users:DirectoryUser[]};
+function UserDirectory(){
+  const [page,setPage]=useState(1),[data,setData]=useState<Directory|null>(null),[error,setError]=useState("");
+  useEffect(()=>{
+    const controller=new AbortController();
+    setData(null);setError("");
+    requestWithRetry<Directory>("/api/v1/analytics/admin/users?page="+page+"&limit=25",{signal:controller.signal},0)
+      .then(d=>{if(!controller.signal.aborted)setData(d);})
+      .catch(e=>{if(!controller.signal.aborted)setError(e.message||"Unable to load accounts");});
+    return()=>controller.abort();
+  },[page]);
+  const date=(v:string|null)=>v?new Date(v).toLocaleString("en-IN"):"Unknown";
+  return <section className="fc-panel"><div className="fc-row"><div><h2>Student directory</h2><p className="fc-muted">Private owner-only account records · never contains credentials</p></div><ShieldCheck size={20}/></div>
+    {error&&<p className="fc-error" role="alert">{error}</p>}
+    {!data&&!error&&<p role="status" className="fc-empty">Loading accounts…</p>}
+    {data&&<><div className="fc-table fc-directory"><table><thead><tr><th>Name / email</th><th>Login method</th><th>Verified</th><th>Plan</th><th>Registered</th><th>Last account activity</th></tr></thead><tbody>{data.users.map(u=><tr key={u.id}><td><strong>{u.name}</strong><br/>{u.email}</td><td>{u.login_method}</td><td>{u.email_verified?"Yes":"No"}</td><td>{u.plan}</td><td>{date(u.created_at)}</td><td>{date(u.last_active)}</td></tr>)}</tbody></table></div>
+    <div className="fc-toolbar"><span>{data.total} accounts · Page {page} of {Math.max(1,Math.ceil(data.total/data.limit))}</span><div className="fc-segments"><button disabled={page===1} onClick={()=>setPage(p=>p-1)}>Previous</button><button disabled={page*data.limit>=data.total} onClick={()=>setPage(p=>p+1)}>Next</button></div></div></>}
+  </section>;
+}
+function VerifyAccount(){
+  const [code,setCode]=useState(""),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
+  const loadUser=useAuthStore(s=>s.loadUser);
+  async function action(verify:boolean){
+    setBusy(true);setMessage("");
+    try{
+      const r=await requestWithRetry<{message:string}>(verify?"/api/v1/auth/verify-email":"/api/v1/auth/resend-verification",{method:"POST",...(verify?{body:JSON.stringify({token:code.trim()})}:{})},0);
+      setMessage(r.message);if(verify){setCode("");await loadUser();}
+    }catch(e){setMessage((e as Error).message);}
+    finally{setBusy(false);}
+  }
+  return <section className="fc-panel"><h2>Verify your registered email</h2><p className="fc-muted">Email verification does not grant admin rights by itself.</p><div className="fc-actions"><button disabled={busy} onClick={()=>action(false)}>Send verification code</button></div><form className="fc-verify" onSubmit={e=>{e.preventDefault();action(true);}}><label htmlFor="owner-code">Verification code</label><input id="owner-code" autoComplete="one-time-code" value={code} onChange={e=>setCode(e.target.value)} required maxLength={128}/><button disabled={busy||!code.trim()}>Verify email</button></form><p role="status">{message}</p></section>;
+}
 export default function AdminDashboard(){
   const {user,loading}=useAuthStore();
-  const allowed=!!(user?.is_admin||user?.role==="admin");
+  const allowed=user?.is_admin===true&&user?.role==="admin";
   const [days,setDays]=useState(30);
   const [revision,setRevision]=useState(0);
   const [data,setData]=useState<Overview|null>(null);
@@ -66,7 +99,7 @@ export default function AdminDashboard(){
     return()=>controller.abort();
   },[allowed,days,revision]);
   if(loading)return <p className="fc-empty">Checking admin access…</p>;
-  if(!allowed)return <Navigate to="/dashboard" replace/>;
+  if(!allowed)return <main className="fc-shell"><header className="fc-header"><div><span className="fc-eyebrow"><ShieldCheck size={16}/> RESTRICTED ACCESS</span><h1>Owner access required.</h1><p>Your account does not currently have administrator privileges.</p></div><Link to="/dashboard">Return to student dashboard</Link></header>{user&&!user.email_verified&&<VerifyAccount/>}</main>;
   const m=data?.metrics;
   const stats=[
     {label:"Registered accounts",value:m?.registered_users,sub:"All time · includes test/admin accounts",Icon:Users},
@@ -85,6 +118,7 @@ export default function AdminDashboard(){
     <div className="fc-grid fc-pair"><Breakdown title="Most visited pages" subtitle="Route and preparation area" items={data.pages}/><Breakdown title="Visitor countries" subtitle="Approximate edge location · unknown if unavailable" items={data.countries} format={countryName}/><Breakdown title="Devices" subtitle="Browser-reported device categories" items={data.devices}/><Breakdown title="Traffic sources" subtitle="Referrer categories, not personal URLs" items={data.sources}/><Breakdown title="Account plans" subtitle="Current account plan, not verified payment revenue" items={data.plans.map(x=>({label:x.label,views:x.count}))}/><Breakdown title="Learning activity" subtitle="Attempt types in the selected period" items={data.activities.map(x=>({label:x.label,views:x.count}))}/></div>
     <section className="fc-panel"><h2>Hourly traffic</h2><p className="fc-muted">Time of day in UTC, summed over selected period</p><div className="fc-hours">{Array.from({length:24},(_,h)=>{const views=data.hourly.find(x=>x.hour===h)?.views||0;const max=Math.max(1,...data.hourly.map(x=>x.views));return <div key={h} title={h+":00 UTC · "+n(views)+" views"}><div className="fc-hour-track"><span style={{height:100*views/max+"%"}}/></div><small>{h%3===0?String(h).padStart(2,"0"):""}</small></div>;})}</div></section>
     <footer className="fc-note"><Clock size={16}/><div>Snapshot: {new Date(data.as_of).toLocaleString("en-IN")} · {data.coverage} Historical activity before tracking was connected may be absent. Revenue is not shown until verified payment records are available.</div></footer></>}
+    {data&&<UserDirectory/>}
     {busy&&<p role="status" className="fc-empty">Loading real analytics from the database…</p>}
   </main>;
 }
