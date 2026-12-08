@@ -503,27 +503,8 @@ class DailyPlanner:
         return levels
 
     def _difficulty_fit(self, difficulty: str, preferences: Optional[dict] = None, domain: str = "") -> float:
-        """Map lesson difficulty to a 0–1 fit score."""
-        prefs = preferences or {}
-        level = prefs.get("experience_level")
-        difficulty = {"easy": "beginner", "medium": "intermediate", "hard": "advanced"}.get(difficulty, difficulty)
-        if level == "beginner":
-            fit = {"beginner": 1., "intermediate": .65, "advanced": .45, "expert": .35}
-        elif level == "intermediate":
-            fit = {"beginner": .9, "intermediate": 1., "advanced": .75, "expert": .6}
-        else:
-            fit = {"beginner": .9, "intermediate": .8, "advanced": .7, "expert": .6}
-        base = fit.get(difficulty, .8)
-        year = prefs.get("academic_year")
-        foundations = {"coding", "computational_thinking", "pseudocode", "c", "cpp", "python", "java"}
-        applications = {"dsa", "sql", "dbms", "cs_fundamentals", "os", "networking"}
-        placement = {"aptitude", "reasoning", "verbal", "interview", "communication"}
-        if type(year) is int and 1 <= year <= 4:
-            favored = foundations if year == 1 else applications if year == 2 else applications | placement
-            # A bounded year preference must never substitute for prerequisite evidence.
-            if domain in favored:
-                base = min(1., base + .05)
-        return base
+        from app.services.learning_preference_fit import preference_fit
+        return preference_fit(difficulty, domain, preferences)
 
 
 
