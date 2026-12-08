@@ -1,7 +1,7 @@
 """Configuration management using Pydantic Settings.
 
 Loads environment variables from .env with fallback defaults for all
-BountyCode services: MongoDB, JWT, OpenRouter AI, PayPal, Stripe,
+BountyCode services: PostgreSQL, JWT, OpenRouter AI, PayPal, Stripe,
 Redis, RabbitMQ, Docker sandbox, WebSocket, CORS, and more.
 """
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     """Application settings loaded from environment variables and .env file.
 
     Attributes are organized by domain:
-        - MongoDB / Database connection
+        - PostgreSQL / Database connection
         - JWT authentication
         - OpenRouter AI configuration
         - PayPal / Stripe billing
@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     # API Versioning
     API_VERSION: str = "v1"
 
-    # Supabase PostgreSQL (new primary database during migration)
+    # Supabase PostgreSQL (authoritative runtime database)
     SUPABASE_DB_URL: str = os.getenv("SUPABASE_DB_URL", "")
     REDIS_URL: str = os.getenv("REDIS_URL", "")
 
