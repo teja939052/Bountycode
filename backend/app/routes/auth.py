@@ -107,8 +107,8 @@ async def register(
     except Exception:
         pass
 
-    token = create_access_token(user_id)
     refresh_token, refresh_jti = create_refresh_token(user_id)
+    token = create_access_token(user_id, refresh_jti)
     set_auth_cookie(response, token)
     set_auth_cookie(response, refresh_token, cookie_name="pp_refresh_token", max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
 
@@ -121,7 +121,7 @@ async def register(
             event="beta_signup_complete",
             path="/api/v1/auth/register",
             user_id=user_id,
-            meta={"email": req.email, "name": req.name},
+            meta={},
         ))
     except Exception:
         pass
@@ -151,8 +151,8 @@ async def login(
     try:
         clear_login_attempts(req.email)
         user_id = str(user.id)
-        token = create_access_token(user_id)
         refresh_token, refresh_jti = create_refresh_token(user_id)
+        token = create_access_token(user_id, refresh_jti)
         set_auth_cookie(response, token)
         set_auth_cookie(response, refresh_token, cookie_name="pp_refresh_token", max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
         await auth_service.set_refresh_jti(user.id, refresh_jti)
@@ -197,13 +197,13 @@ async def refresh_token(
         # The issued jti must match the server-tracked current refresh jti.
         # This makes stolen refresh tokens unusable once the user rotates them
         # (logout / password change / next refresh).
-        user = await auth_service.get_user_by_id(UUID(user_id))
+        user = await auth_service.get_user_for_update(UUID(user_id))
         if not user or not user.refresh_jti or user.refresh_jti != jti:
             raise HTTPException(status_code=401, detail="Invalid or revoked refresh token")
 
         # Rotate: mint a new jti and invalidate the old one.
-        new_access_token = create_access_token(user_id)
         new_refresh_token, new_jti = create_refresh_token(user_id)
+        new_access_token = create_access_token(user_id, new_jti)
         await auth_service.set_refresh_jti(user.id, new_jti)
         set_auth_cookie(response, new_access_token)
         set_auth_cookie(response, new_refresh_token, cookie_name="pp_refresh_token", max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
@@ -252,6 +252,7 @@ async def get_me(user=Depends(get_current_user)):
         "plan": plan,
         "usage": usage,
         "is_admin": user.get("is_admin", False),
+        "email_verified": user.get("email_verified", False),
         "role": user.get("role"),
     }
 
@@ -347,11 +348,8 @@ async def update_profile(
     updates = {}
     if req.name:
         updates["name"] = req.name
-    if req.email:
-        existing = await auth_service.get_user_by_email(req.email)
-        if existing and str(existing.id) != user["id"]:
-            raise HTTPException(status_code=400, detail="Email already in use")
-        updates["email"] = req.email
+    if req.email and req.email.strip().lower() != user["email"].strip().lower():
+        raise HTTPException(status_code=403, detail="Email changes require a verified ownership flow")
 
     if not updates:
         raise HTTPException(status_code=400, detail="No fields to update")
@@ -403,10 +401,10 @@ async def forgot_password(
     token = secrets.token_urlsafe(32)
     expires_at = datetime.now(timezone.utc) + timedelta(minutes=15)
 
-    await auth_service.set_reset_token(user.id, token, expires_at)
+    await auth_service.set_reset_token(user.id, hashlib.sha256(token.encode()).hexdigest(), expires_at)
 
     frontend_origin = settings.CORS_ORIGINS.split(",")[0].strip().rstrip("/")
-    reset_link = f"{frontend_origin}/reset-password?token={token}&email={req.email}"
+    reset_link = f"{frontend_origin}/reset-password?{urlencode({'token': token, 'email': str(req.email)})}"
 
     subject, html = password_reset_email(user.name, reset_link)
     await send_email(req.email, subject, html)
@@ -421,17 +419,17 @@ async def reset_password(
 ):
     auth_service = PostgresAuthService(session)
 
-    user = await auth_service.get_user_by_email(req.email)
+    user = await auth_service.get_user_by_email_for_update(req.email)
     if not user:
         raise HTTPException(status_code=400, detail="Invalid request")
 
     stored_token = user.reset_token
     expires_at = user.reset_token_expires
 
-    if not stored_token or stored_token != req.token:
+    if not stored_token or not secrets.compare_digest(stored_token, hashlib.sha256(req.token.encode()).hexdigest()):
         raise HTTPException(status_code=400, detail="Invalid or expired reset token")
 
-    if expires_at and datetime.now(timezone.utc) > expires_at.replace(tzinfo=timezone.utc):
+    if not expires_at or datetime.now(timezone.utc) > expires_at.replace(tzinfo=timezone.utc):
         raise HTTPException(status_code=400, detail="Reset token has expired")
 
     if len(req.new_password) < 8:
@@ -637,8 +635,8 @@ async def google_callback(
             if not created:
                 return finish("/login?oauth=existing_account")
         user_id = str(user.id)
-        access_jwt = create_access_token(user_id)
         refresh_jwt, refresh_jti = create_refresh_token(user_id)
+        access_jwt = create_access_token(user_id, refresh_jti)
         await auth_service.set_refresh_jti(user.id, refresh_jti)
         await session.commit()
     except IntegrityError:
