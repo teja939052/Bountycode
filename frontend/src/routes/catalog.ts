@@ -29,7 +29,7 @@ import RouteErrorBoundary from "../components/RouteErrorBoundary";
 /**
  * Lazy page imports (all from pages/lazy.ts)
  */
-const Landing = lazy(() => import("../pages/Landing"));
+const Landing = lazy(() => import("../pages/LaunchLanding"));
 const Login = lazy(() => import("../pages/Login"));
 const Register = lazy(() => import("../pages/Register"));
 const ForgotPassword = lazy(() => import("../pages/ForgotPassword"));
