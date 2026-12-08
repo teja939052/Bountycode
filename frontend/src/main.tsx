@@ -25,10 +25,13 @@ function renderFatalBootError(rootEl: HTMLElement, error: unknown) {
       <div style="max-width:36rem;border:1px solid rgba(239,68,68,0.25);background:#FFFFFF;padding:24px;border-radius:20px;box-shadow:0 20px 50px rgba(17,33,27,0.12);">
         <h1 style="margin:0 0 8px;font-size:1.5rem;line-height:2rem;color:#B91C1C;">The app could not start</h1>
         <p style="margin:0 0 16px;color:#4B5563;">A boot-time error happened before React finished loading. The app is still alive, but this screen needs attention.</p>
-        <pre style="margin:0;white-space:pre-wrap;word-break:break-word;padding:16px;border-radius:12px;background:#FEF2F2;color:#B91C1C;font-size:12px;line-height:1.5;">${message}</pre>
+        <pre style="margin:0;white-space:pre-wrap;word-break:break-word;padding:16px;border-radius:12px;background:#FEF2F2;color:#B91C1C;font-size:12px;line-height:1.5;"></pre>
       </div>
     </div>
   `;
+  const detail = rootEl.querySelector("pre");
+  if (detail) detail.textContent = message;
+
 }
 
 async function bootstrap() {
