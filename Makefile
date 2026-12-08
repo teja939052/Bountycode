@@ -17,18 +17,20 @@ NPM ?= npm
 BACKEND_DIR := backend
 FRONTEND_DIR := frontend
 
-# Isolated test database for the core-loop E2E suite.
-TEST_DB_NAME := placementpro_test_core_loop
-export DATABASE_NAME := $(TEST_DB_NAME)
-export MONGODB_URL := mongodb://127.0.0.1:27017
+# Force the local isolated test database; never inherit a production URL.
+TEST_DB_URL := postgresql+asyncpg://postgres:postgres@127.0.0.1:5432/bountycode_test
+export SUPABASE_DB_URL := $(TEST_DB_URL)
 
-.PHONY: test test-backend-unit test-backend-integration test-e2e test-frontend test-content test-backend clean
+.PHONY: test test-retirement test-backend-unit test-backend-integration test-e2e test-frontend test-content test-backend clean
 
-test: test-backend-unit test-backend-integration test-e2e test-content
+test: test-retirement test-backend-unit test-backend-integration test-e2e test-content
 	@echo "=== All backend stages passed ==="
 
+test-retirement:
+	cd $(BACKEND_DIR) && $(PYTEST) tests/test_retirement_configuration.py tests/test_mongodb_absence.py -q --tb=short
+
 # ── Unit stage ──────────────────────────────────────────────────────────
-# Fast, deterministic tests that run against mongomock / in-memory state.
+# Legacy tests are included for visibility; remaining old fixtures must be ported.
 test-backend-unit:
 	cd $(BACKEND_DIR) && $(PYTEST) tests/ -q --tb=short \
 		--ignore=tests/test_e2e_learner_journey.py \
@@ -38,12 +40,12 @@ test-backend-unit:
 		--ignore=tests/test_world_complete_xp.py
 
 # ── Integration stage ───────────────────────────────────────────────────
-# Integration tests requiring a real MongoDB (compiler, OA, world progression).
+# PostgreSQL integration tests; legacy compiler/OA/world tests remain to be ported.
 test-backend-integration:
-	cd $(BACKEND_DIR) && $(PYTEST) tests/test_compiler_service.py tests/test_oa_repair_loop_evidence.py tests/test_world_complete_xp.py -q --tb=short
+	cd $(BACKEND_DIR) && $(PYTEST) tests/test_independent_assessment_postgres.py tests/test_foundation_planner_postgres.py tests/test_compiler_service.py tests/test_oa_repair_loop_evidence.py tests/test_world_complete_xp.py -q --tb=short
 
 # ── E2E stage ───────────────────────────────────────────────────────────
-# The definitive learner lifecycle test. Runs in its own pytest process
+# Learner lifecycle tests (legacy fixtures still need migration). Runs in its own pytest process
 # against an isolated test database (production data is never touched).
 test-e2e:
 	cd $(BACKEND_DIR) && $(PYTEST) tests/test_e2e_core_loop.py tests/test_e2e_learner_journey.py -q --tb=short
