@@ -95,7 +95,9 @@ class Settings(BaseSettings):
     # Free can only mock/predict these companies
     FREE_TIER_COMPANIES: str = "tcs,infosys,wipro"
     # Admin emails allowed to reset usage
-    ADMIN_EMAILS: str = "sridevi72901@gmail.com"
+    ADMIN_EMAILS: str = ""
+    # Explicit immutable PostgreSQL owner UUID; both settings are required.
+    ADMIN_USER_ID: str = ""
     
     # CORS
     CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
