@@ -10,6 +10,8 @@ UserIdentityMap for backward-compatible auth resolution during transition.
 import logging
 import re
 import secrets
+import hashlib
+import hmac
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any
 from uuid import UUID
@@ -81,6 +83,7 @@ def _finalize_user(user: User) -> Dict[str, Any]:
         "uid": user.uid,
         "honor": user.honor,
         "created_at": user.created_at.isoformat() if user.created_at else None,
+        "email_verified": bool(user.email_verified),
         "password_hash": None,  # Never expose password hash
     }
     is_admin = _is_owner(user)
@@ -151,7 +154,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         return False
 
 
-def create_access_token(user_id: str) -> str:
+def create_access_token(user_id: str, refresh_jti: str | None = None) -> str:
     """Create a short-lived JWT access token.
 
     Args:
@@ -160,12 +163,13 @@ def create_access_token(user_id: str) -> str:
     Returns:
         str: Encoded JWT access token string.
     """
-    expire = datetime.now(timezone.utc) + timedelta(days=settings.JWT_EXPIRY_DAYS)
+    expire = datetime.now(timezone.utc) + timedelta(minutes=settings.JWT_ACCESS_MINUTES)
     payload = {
         "user_id": user_id,
         "exp": expire,
         "iat": datetime.now(timezone.utc),
-        "type": "access"
+        "type": "access",
+        "sid": hashlib.sha256(refresh_jti.encode()).hexdigest() if refresh_jti else None,
     }
     return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
 
@@ -207,7 +211,7 @@ def decode_token(token: str) -> Dict[str, Any]:
         HTTPException: 401 if the token is invalid or expired.
     """
     try:
-        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM])
+        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM], options={"require_exp": True, "require_iat": True})
         return payload
     except JWTError as e:
         logger.warning(f"JWT decode error: {e}")
@@ -259,6 +263,10 @@ async def _user_from_payload(
 
     if not user:
         raise HTTPException(status_code=401, detail="User not found")
+    # Bind the access token to the current server-tracked refresh session.
+    sid = payload.get("sid")
+    if not isinstance(sid, str) or not user.refresh_jti or not hmac.compare_digest(sid, hashlib.sha256(user.refresh_jti.encode()).hexdigest()):
+        raise HTTPException(status_code=401, detail="Session expired or revoked")
     return _finalize_user(user)
 
 
@@ -295,14 +303,14 @@ def set_auth_cookie(response: Response, token: str, max_age: int = None, cookie_
         cookie_name: Name of the cookie (default: 'pp_token').
     """
     samesite = settings.COOKIE_SAMESITE.lower()
-    secure = samesite == "none" or settings.CORS_ORIGINS.split(",")[0].strip().startswith("https")
+    secure = settings.APP_ENVIRONMENT.lower() == "production" or samesite == "none" or settings.CORS_ORIGINS.split(",")[0].strip().startswith("https")
     response.set_cookie(
         key=cookie_name,
         value=token,
         httponly=True,
         secure=secure,
         samesite=samesite,
-        max_age=max_age or (settings.JWT_EXPIRY_DAYS * 86400),
+        max_age=max_age if max_age is not None else settings.JWT_ACCESS_MINUTES * 60,
         path="/",
     )
 
