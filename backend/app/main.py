@@ -50,6 +50,7 @@ from app.services.feature_flags import init_feature_flags
 from app.services.idempotency import init_idempotency_manager
 from app.services.indexing_strategy import create_all_indexes
 from app.middleware.rate_limiter import RateLimiterMiddleware
+from app.middleware.csrf import CookieOriginMiddleware
 from app.middleware.duplicate_guard import DuplicateRequestGuard
 from app.middleware.route_safety import RouteErrorHandlingMiddleware
 from app.middleware.auth import get_current_user_ws
@@ -534,9 +535,10 @@ class AuditLogMiddleware(BaseHTTPMiddleware):
 
 
 app.add_middleware(AuditLogMiddleware)
+app.add_middleware(CookieOriginMiddleware)
 
 # CORS middleware
-origins = [origin.strip() for origin in settings.CORS_ORIGINS.split(",") if origin.strip()]
+origins = [origin.strip().rstrip("/") for origin in settings.CORS_ORIGINS.split(",") if origin.strip() and origin.strip() != "*"]
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
