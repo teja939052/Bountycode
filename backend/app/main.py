@@ -573,14 +573,17 @@ ws_handler = WebSocketHandler(ws_manager)
 
 
 @app.websocket("/ws")
-async def websocket_endpoint(websocket: WebSocket, token: str | None = Query(None)):
+async def websocket_endpoint(websocket: WebSocket):
     """WebSocket endpoint for real-time updates.
 
-    Connect with: ws://localhost:8000/ws?token=<JWT_TOKEN>
+    Authenticate with the first-party HTTP-only session cookie.
     (token also accepted from the `pp_token` cookie — httpOnly, sent automatically)
     """
     try:
-        user = await get_current_user_ws(websocket, token)
+        origin = websocket.headers.get("origin")
+        if not origin or origin not in origins:
+            raise HTTPException(status_code=403, detail="Origin not permitted")
+        user = await get_current_user_ws(websocket)
     except HTTPException:
         await websocket.close(code=4001, reason="Authentication required")
         return
