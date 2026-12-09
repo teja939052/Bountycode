@@ -76,3 +76,78 @@ async def test_existing_app_user_email_mismatch_rejected(monkeypatch):
         await auth.current_app_user(session, "valid-token")
     assert exc.value.status_code == 409
     assert exc.value.detail == "ACCOUNT_EMAIL_SYNC_REQUIRED"
+
+
+@pytest.mark.asyncio
+async def test_verified_google_owner_links_existing_pinned_account(monkeypatch):
+    from types import SimpleNamespace
+    from app.middleware import auth as legacy_auth
+    owner = SimpleNamespace(
+        id=uuid4(), email="sridevi72901@gmail.com", google_id=None,
+        supabase_auth_user_id=None, email_verified=False,
+        email_verification_token="unused", email_verification_expires=None,
+    )
+    subject = uuid4()
+    monkeypatch.setattr(legacy_auth.settings, "ADMIN_USER_ID", str(owner.id))
+    monkeypatch.setattr(auth, "verified_claims", AsyncMock(return_value={"sub": str(subject)}))
+    monkeypatch.setattr(auth, "_fetch_identity", AsyncMock(return_value={
+        "id": str(subject), "email": owner.email,
+        "email_confirmed_at": "2026-12-09T00:00:00Z",
+        "identities": [{
+            "id": "google-subject", "provider": "google",
+            "identity_data": {
+                "email": owner.email,
+                "email_verified": True,
+                "sub": "google-subject",
+            }
+        }],
+    }))
+    result = type("Result", (), {"scalar_one_or_none": lambda self: owner})()
+    session = type("Session", (), {
+        "execute": AsyncMock(side_effect=[
+            type("Result", (), {"scalar_one_or_none": lambda self: None})(), result
+        ]),
+        "flush": AsyncMock(),
+    })()
+    found = await auth.establish_app_user(session, "verified-google-token")
+    assert found is owner
+    assert owner.supabase_auth_user_id == subject
+    assert owner.google_id == "google-subject"
+    assert owner.email_verified is True
+    session.flush.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("verified_email,owner_pin", [(False, True), (True, False)])
+async def test_non_verified_or_non_pinned_google_cannot_claim_legacy_progress(
+    monkeypatch, verified_email, owner_pin
+):
+    from types import SimpleNamespace
+    from app.middleware import auth as legacy_auth
+    owner = SimpleNamespace(id=uuid4(), email="student@gmail.com",
+                            google_id=None, supabase_auth_user_id=None)
+    subject = uuid4()
+    monkeypatch.setattr(legacy_auth.settings, "ADMIN_USER_ID",
+                        str(owner.id if owner_pin else uuid4()))
+    monkeypatch.setattr(auth, "verified_claims", AsyncMock(return_value={"sub": str(subject)}))
+    monkeypatch.setattr(auth, "_fetch_identity", AsyncMock(return_value={
+        "id": str(subject), "email": owner.email,
+        "email_confirmed_at": "2026-12-09T00:00:00Z",
+        "identities": [{
+            "id": "provider-sub", "provider": "google",
+            "identity_data": {"email": owner.email, "email_verified": verified_email},
+        }],
+    }))
+    results = [
+        type("Result", (), {"scalar_one_or_none": lambda self: None})(),
+        type("Result", (), {"scalar_one_or_none": lambda self: owner})(),
+    ]
+    session = type("Session", (), {
+        "execute": AsyncMock(side_effect=results), "flush": AsyncMock(),
+    })()
+    with pytest.raises(HTTPException) as exc:
+        await auth.establish_app_user(session, "verified-google-token")
+    assert exc.value.status_code == 409
+    assert exc.value.detail == "LEGACY_CLAIM_REQUIRED"
+    assert owner.supabase_auth_user_id is None
+    session.flush.assert_not_awaited()
