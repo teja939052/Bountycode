@@ -26,9 +26,9 @@ def _days(days: int) -> int:
 async def realtime(session: AsyncSession) -> dict:
     counts = await _one(session, """
         select
-          count(*) filter (where timestamp >= date_trunc('day', now()))::int as today_views,
+          count(*) filter (where event = 'page_view' and timestamp >= date_trunc('day', now()))::int as today_views,
           count(distinct user_id) filter (
-            where timestamp >= date_trunc('day', now()))::int as today_unique,
+            where event = 'page_view' and timestamp >= date_trunc('day', now()))::int as today_unique,
           count(distinct user_id) filter (
             where timestamp >= now() - interval '1 hour')::int as active_last_hour
         from public.analytics_events
