@@ -225,6 +225,8 @@ class DailyPlanner:
             language = "python"
 
         # ── Catalog records: real versioned content ────────────────────
+        raw_deadline = preferences.get("preparation_deadline")
+        general_deadline = date.fromisoformat(raw_deadline) if raw_deadline else None
         forecast_excluded = snapshot.get("forecast_excluded", frozenset())
         records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded]
 
@@ -245,6 +247,7 @@ class DailyPlanner:
             taught_skills=history["taught_skills"],
             practiced_skills=history["practiced_skills"],
             completed_content=history["completed_content"],
+            general_deadline=general_deadline,
         )
 
         # ── Convert Schedule → DailyPlan (backward-compatible format) ──
