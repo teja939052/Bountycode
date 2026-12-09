@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import type { AuthState } from "../store/authStore";
 import useAuthStore from "../store/authStore";
+import { isOwnerUser } from "../utils/ownerRouting";
 import { GamificationWidget } from "../components/gamification";
 import {
   LogOut,
@@ -45,7 +46,7 @@ export default function Navbar() {
   const [toolsOpen, setToolsOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
 
-  const isAdmin = user?.is_admin || user?.role === "admin" || user?.plan === "pro" || user?.plan === "lifetime";
+  const isAdmin = isOwnerUser(user);
 
   const MORE_GROUPS: NavGroup[] = [
     {
@@ -170,7 +171,9 @@ export default function Navbar() {
                         <div className="fixed inset-0 z-10" onClick={() => setToolsOpen(false)} aria-hidden="true" />
                         <div className="absolute right-0 mt-8 w-[420px] rounded-2xl border border-gray-200 bg-white border-border/95 p-4 shadow-xl z-20 backdrop-blur" role="menu" aria-label="More menu">
                         <div className="grid grid-cols-1 gap-6">
-                          {MORE_GROUPS.map((group) => (
+                          {isAdmin && <MobileLink to="/admin" onClick={() => setMobileOpen(false)} icon={LayoutDashboard}>Founder console</MobileLink>}
+
+                  {MORE_GROUPS.map((group) => (
                             <div key={group.label}>
                               <div className="px-2 pb-1 text-[10px] font-mono uppercase tracking-[0.22em] text-text-muted border-b border-gray-100 pb-2">{group.label}</div>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -192,6 +195,7 @@ export default function Navbar() {
                   Quick Practice
                 </Link>
 
+                {isAdmin && <Link to="/admin" className="ml-2 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-100" aria-label="Founder dashboard"><LayoutDashboard size={16}/> Founder console</Link>}
                 <UserMenu user={user} onLogout={handleLogout} />
               </>
              ) : (
@@ -407,7 +411,8 @@ function UserMenu({ user, onLogout }: { user: NonNullable<AuthState["user"]>; on
           <div className="border-t border-border/60 pt-2">
             <GamificationWidget xp={user.xp ?? 0} level={user.level ?? 1} streak={user.streak ?? 0} league={(user as any).leagueRank ?? 5} badges={(user as any).badgesCount ?? 0} />
           </div>
-          <div className="mt-2 grid gap-1 border-t border-border/60 pt-2">
+          <div className="mt-2 grid gap-1 border-t border/60 pt-2">
+            {isOwnerUser(user) && <Link to="/admin" onClick={() => setOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"><LayoutDashboard size={15}/> Founder console</Link>}
             <Link to="/settings" onClick={() => setOpen(false)} role="menuitem" className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-text-secondary transition-colors hover:bg-brand-primary/10 hover:text-brand-primary">
               <Settings size={15} aria-hidden="true" /> Settings
             </Link>
