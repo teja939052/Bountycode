@@ -75,10 +75,8 @@ class Settings(BaseSettings):
     RAZORPAY_WEBHOOK_SECRET: str = os.getenv("RAZORPAY_WEBHOOK_SECRET", "")
     RAZORPAY_MODE: str = os.getenv("RAZORPAY_MODE", "test")
 
-    # Google OAuth
-    GOOGLE_CLIENT_ID: str = os.getenv("GOOGLE_CLIENT_ID", "")
-    GOOGLE_CLIENT_SECRET: str = os.getenv("GOOGLE_CLIENT_SECRET", "")
-    GOOGLE_REDIRECT_URI: str = os.getenv("GOOGLE_REDIRECT_URI", "http://localhost:8000/api/v1/auth/google/callback")
+    # Google authentication now runs directly through Supabase Auth, not FastAPI.
+    # No Google OAuth client secret or callback belongs in this backend.
     
     # Free tier limits
     FREE_TIER_INTERVIEW_LIMIT: int = 3
