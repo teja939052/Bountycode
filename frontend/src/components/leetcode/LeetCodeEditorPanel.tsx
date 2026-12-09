@@ -3,6 +3,7 @@ import Editor from "@monaco-editor/react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Copy, Play, RotateCcw, Send, Terminal, Timer, XCircle, Bot, Sparkles } from "lucide-react";
 import api from "../../services/api";
+import { browserCompilerEnabled, runBrowserCode, runBrowserTests, isStandaloneProgram } from "../../services/browserCompiler";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { Mentor } from "../../design-system/Mentor";
 
@@ -137,8 +138,9 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
     setRunning(true);
     setError("");
     try {
+      const local = browserCompilerEnabled(language) && isStandaloneProgram(language, code);
       if (samples.length > 0) {
-        const data = await api.executeCompilerTestCases({
+        const data: any = local ? await runBrowserTests(language, code, samples.map(s => ({input:s.input, expected:s.expected}))) : await api.executeCompilerTestCases({
           code,
           language,
           test_cases: samples.map((s) => ({ input: s.input, expected: s.expected })),
@@ -147,7 +149,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
         setResult({ kind: "samples", ...data });
         setMode("result");
       } else {
-        const data = await api.executeCompilerCode({ code, language, stdin: "", timeout: 10 });
+        const data: any = local ? await runBrowserCode(language, code) : await api.executeCompilerCode({ code, language, stdin: "", timeout: 10 });
         setResult({ kind: "run", ...data });
         setMode("result");
       }

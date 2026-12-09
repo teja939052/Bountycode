@@ -19,6 +19,13 @@ export function compilerOrigin(raw: string | undefined, appOrigin: string): stri
 export function browserCompilerEnabled(language: string) {
   return supportsBrowserLanguage(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
 }
+// Conservative entrypoint check for LeetCode-style function-only templates.
+export function isStandaloneProgram(language: string, code: string): boolean {
+  if (language === "c" || language === "cpp") return /\bmain\s*\(/.test(code);
+  if (language === "java") return /\bclass\s+Main\b/.test(code) && /\bstatic\s+void\s+main\s*\(/.test(code);
+  if (language === "python") return /^if\s+__name__\s*==|^(?:print|input)\s*\(/m.test(code);
+  return false;
+}
 const MAX_OUTPUT = 65536;
 export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!value || typeof value !== "object") throw new Error("Invalid compiler response");

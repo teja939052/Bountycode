@@ -188,7 +188,7 @@ export default function CodeSandbox({
             try {
               if (!browserCompilerEnabled(language)) throw new Error("Local practice runtime is not enabled. Submit to grade on the server.");
               const run = await runBrowserCode(language, code);
-              setPracticeOutput((run.stdout + "\\n" + (run.compile_error || run.stderr)).trim() || (run.success ? "Program finished (no output)" : "Execution failed"));
+              setPracticeOutput((run.stdout + "\n" + (run.compile_error || run.stderr)).trim() || (run.success ? "Program finished (no output)" : "Execution failed"));
             } catch (error) { setPracticeOutput(error instanceof Error ? error.message : "Practice unavailable"); }
             finally { setPracticeRunning(false); }
           }}>

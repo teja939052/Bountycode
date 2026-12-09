@@ -48,6 +48,7 @@ try {
   cpSync(join(root,"java/index.html"),join(entry,"index.html"));
   writeFileSync(join(entry,"main.ts"),readFileSync(join(root,"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)));
   replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
+  replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell",','"include": ["shared", "playground", "jshell", "bountyforge",');
   run("npm",["ci"],web);
   run("npm",["run","install:jdks"],web);
   run("npm",["run","build:runtime"],web);

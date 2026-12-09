@@ -16,6 +16,7 @@ import {
 import { useLesson, type Lesson } from "../hooks/useLesson";
 import { gamificationApi } from "../services/api/gamification";
 import { compilerApi } from "../services/api/coding";
+import { browserCompilerEnabled, runBrowserCode } from "../services/browserCompiler";
 import Spinner from "../components/ui/Spinner";
 import Markdown from "../components/learning/Markdown";
 import type { ExecutionResult } from "../services/api/types";
@@ -213,6 +214,12 @@ export default function LearnLesson() {
     setRunning(true);
     setRunOutput(null);
     try {
+      if (browserCompilerEnabled(exerciseLanguage)) {
+        const local = await runBrowserCode(exerciseLanguage, code, exercise?.stdin || "");
+        setRunOutput({ ok: local.success, text: local.stdout || "No output", stderr: local.stderr,
+          compileError: local.compile_error, language: exerciseLanguage });
+        return;
+      }
       const res: ExecutionResult = await compilerApi.executeCode({
         code,
         language: exerciseLanguage,

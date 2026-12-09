@@ -229,6 +229,8 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   const [testCases, setTestCases] = useState([{ id: 1, input: "", expected: "", isHidden: false }]);
   const [results, setResults] = useState<ExecutionData | null>(null);
   const [loading, setLoading] = useState(false);
+  const localRunRef = useRef<AbortController | null>(null);
+  useEffect(() => () => localRunRef.current?.abort(), []);
   const [error, setError] = useState<ErrorInfo | null>(null);
   const [executionTime, setExecutionTime] = useState<number | null>(null);
   const [memoryUsage, setMemoryUsage] = useState<number | null>(null);
@@ -378,6 +380,9 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   }, [handleSplitDrag]);
 
   const handleRun = async () => {
+    if (loading || localRunRef.current) return;
+    const controller = browserCompilerEnabled(language) ? new AbortController() : null;
+    localRunRef.current = controller;
     setLoading(true);
     setError(null);
     setResults(null);
@@ -385,7 +390,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
     setMemoryUsage(null);
     try {
       const data: any = browserCompilerEnabled(language)
-        ? await runBrowserCode(language, code, stdin)
+        ? await runBrowserCode(language, code, stdin, controller?.signal)
         : await executeCompilerJob({
         run: () => api.executeCompilerCode({ code, language, stdin, timeout: 10 }),
         submitAsync: () => api.executeCompilerCode({ code, language, stdin, timeout: 10, async_mode: true }),
@@ -421,11 +426,13 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       });
       setActiveTab("console");
     } finally {
+      localRunRef.current = null;
       setLoading(false);
     }
   };
 
   const handleRunTestCases = async () => {
+    if (loading || localRunRef.current) return;
     const valid = testCases.filter((tc) => !tc.isHidden && (tc.input || tc.expected));
     if (!valid.length) {
       setActiveTab("testcases");
@@ -434,6 +441,8 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       setStatusNote("Add a visible test case to run against");
       return;
     }
+    const controller = browserCompilerEnabled(language) ? new AbortController() : null;
+    localRunRef.current = controller;
     setLoading(true);
     setError(null);
     setResults(null);
@@ -441,7 +450,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
     setMemoryUsage(null);
     try {
       const data: any = browserCompilerEnabled(language)
-        ? await runBrowserTests(language, code, valid)
+        ? await runBrowserTests(language, code, valid, controller?.signal)
         : await executeCompilerJob({
         run: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10 }),
         submitAsync: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10, async_mode: true }),
@@ -462,6 +471,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       });
       setActiveTab("console");
     } finally {
+      localRunRef.current = null;
       setLoading(false);
     }
   };
@@ -562,6 +572,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   };
 
   const handleSubmit = async () => {
+    if (loading || localRunRef.current) return;
     if (!problemId) { setError({ message: "No problem selected. Open a problem to submit.", type: "validation" }); return; }
     setLoading(true);
     setError(null);
@@ -739,13 +750,14 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
             </button>
           </div>
 
-          <select value={language} onChange={(e) => setLanguage(e.target.value)} className="max-w-[100px] rounded border border-black/5 bg-white px-2 py-1 text-xs text-brand-secondary focus:outline-none sm:max-w-none">
+          <select value={language} disabled={loading} onChange={(e) => setLanguage(e.target.value)} className="max-w-[100px] rounded border border-black/5 bg-white px-2 py-1 text-xs text-brand-secondary focus:outline-none sm:max-w-none">
             {langs.map((l) => <option key={l.id} value={l.id}>{l.icon} {l.name}</option>)}
           </select>
           <button onClick={handleRun} disabled={loading} className="flex items-center gap-1 px-2 sm:px-2.5 py-1 bg-brand-emerald hover:bg-brand-emerald-dark disabled:opacity-50 text-text-primary text-xs font-medium rounded transition-colors">
             {loading ? <Loader size={11} className="animate-spin" /> : <><Play size={11} /> <span className="hidden sm:inline">Run</span></>}
           </button>
-          <button onClick={handleTraceCode} disabled={traceLoading} className="flex items-center gap-1 px-2 sm:px-2.5 py-1 bg-brand-lavender hover:bg-brand-lavender-dark disabled:opacity-50 text-text-primary text-xs font-medium rounded transition-colors shadow-brand-lavender/30">
+          {loading && localRunRef.current && <button type="button" onClick={() => localRunRef.current?.abort()} className="px-2 py-1 text-xs text-brand-secondary border rounded">Stop</button>}
+           <button onClick={handleTraceCode} disabled={traceLoading} className="flex items-center gap-1 px-2 sm:px-2.5 py-1 bg-brand-lavender hover:bg-brand-lavender-dark disabled:opacity-50 text-text-primary text-xs font-medium rounded transition-colors shadow-brand-lavender/30">
             {traceLoading ? <Loader size={11} className="animate-spin" /> : <><Sparkles size={11} /> <span className="hidden sm:inline">Visualize</span></>}
           </button>
           <button onClick={handleCreativeMind} disabled={creativeLoading} className="flex items-center gap-1 px-2 sm:px-2.5 py-1 bg-brand-rose hover:bg-brand-rose-dark disabled:opacity-50 text-text-primary text-xs font-medium rounded transition-colors shadow-brand-rose/30">

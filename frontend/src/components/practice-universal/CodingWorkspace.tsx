@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
+import { browserCompilerEnabled, runBrowserTests } from "@/services/browserCompiler";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
 import CaptainBytePanel from "@/components/captain-byte/CaptainBytePanel";
@@ -236,7 +237,9 @@ export default function CodingWorkspace({
     if (!timeStarted.current) timeStarted.current = Date.now();
     setRunning(true);
     try {
-      const data = await api.executeCompilerTestCases({
+      const data: any = browserCompilerEnabled(currentLanguage) && !functionName
+        ? await runBrowserTests(currentLanguage, code, testCases)
+        : await api.executeCompilerTestCases({
         code,
         language: currentLanguage,
         test_cases: testCases.map((tc) => ({ input: tc.input, expected: tc.expected })),
@@ -248,7 +251,7 @@ export default function CodingWorkspace({
     } finally {
       setRunning(false);
     }
-  }, [code, currentLanguage, testCases]);
+  }, [code, currentLanguage, testCases, functionName]);
 
   const handleSubmit = useCallback(async () => {
     setRunning(true);
