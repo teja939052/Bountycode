@@ -25,6 +25,7 @@ from app.middleware.auth import (
     decode_token,
     get_current_user,
     optional_get_current_user,
+    _finalize_user,
     PasswordValidator,
     set_auth_cookie,
     clear_auth_cookie,
@@ -165,15 +166,9 @@ async def login(
         logger.exception("login error: %s", repr(e))
         raise HTTPException(status_code=500, detail="Login session error. Contact support.")
 
-    return {
-        "token": token,
-        "user": {
-            "id": user_id,
-            "email": user.email or "",
-            "name": user.name or "",
-            "plan": user.plan,
-        },
-    }
+    # Send the same server-computed role on initial login as /auth/me.
+    # Otherwise React treats a legitimate owner as a student until a reload.
+    return {"token": token, "user": _finalize_user(user)}
 
 
 @router.post("/refresh")
@@ -665,7 +660,9 @@ async def google_callback(
         await session.rollback()
         return finish("/login?oauth=existing_account")
 
-    redirect = finish("/dashboard")
+    # Google sign-in must land owners on the founder console too.
+    owner = _finalize_user(user)
+    redirect = finish("/admin" if owner["is_admin"] else "/dashboard")
     set_auth_cookie(redirect, access_jwt)
     set_auth_cookie(redirect, refresh_jwt, cookie_name="pp_refresh_token",
                     max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
