@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { authApi } from "../services/api/auth.ts";
 import { API_BASE, setAuthToken } from "../services/api/request.ts";
+import { isSupabaseAuth, getSupabaseAccessToken, syncAppProfile } from "../services/auth/supabaseClient";
 import type { AuthUser } from "../services/api/types.ts";
 
 export interface AuthState {
@@ -34,6 +35,17 @@ const useAuthStore = create<AuthState>((set) => ({
   },
 
   loadUser: async () => {
+    if (isSupabaseAuth) {
+      try {
+        const { user, token } = await syncAppProfile();
+        setAuthToken(token);
+        set({ user, loading: false });
+      } catch {
+        setAuthToken(null);
+        set({ user: null, loading: false });
+      }
+      return;
+    }
     try {
       const user = await authApi.getMe();
       set({ user: user as AuthUser, loading: false });
@@ -53,6 +65,12 @@ const useAuthStore = create<AuthState>((set) => ({
   },
 
   refreshToken: async () => {
+    if (isSupabaseAuth) {
+      const token = await getSupabaseAccessToken(true);
+      if (!token) throw new Error("Session expired");
+      setAuthToken(token);
+      return;
+    }
     try {
       const res = await fetch(`${API_BASE}/api/v1/auth/refresh`, {
         method: "POST",
