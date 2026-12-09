@@ -162,6 +162,7 @@ class StudyPreferencesUpdate(BaseModel):
     targets: list[StudyTarget] = Field(max_length=20)
     weekday_minutes: list[StrictInt] = Field(min_length=7, max_length=7)
     preparation_deadline: Optional[date] = None
+    preparation_goal: Optional[str] = Field(default=None, pattern=r"^(foundations|internships|placements)$")
     academic_year: Optional[StrictInt] = Field(default=None, ge=1, le=4)
     experience_level: Optional[str] = Field(default=None, pattern=r"^(beginner|intermediate)$")
 
@@ -178,6 +179,7 @@ def _preferences_view(account, legacy_profile=None):
             "language": saved.get("language", "python"),
             "academic_year": saved.get("academic_year"),
             "preparation_deadline": saved.get("preparation_deadline"),
+            "preparation_goal": saved.get("preparation_goal", "placements"),
             "experience_level": saved.get("experience_level"),
             "languages": list(STUDY_LANGUAGES), "targets": targets,
             "options": options,
