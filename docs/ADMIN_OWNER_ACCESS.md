@@ -57,29 +57,15 @@ users, recovery delivery, account linking and end-to-end tests are ready.
 Existing `public.users` IDs and student progress are not modified by the
 owner-routing fix.
 
-## Google sign-in on the CURRENT legacy production mode
+## Google sign-in: Supabase Auth only
 
-The existing React Google button points to `/api/v1/auth/google`, which is
-handled by FastAPI on Render via the Cloudflare Pages `/api/*` proxy. This
-route sends Google the **exact** redirect URI:
-`https://bountycode.pages.dev/api/v1/auth/google/callback`.
+The Google button no longer calls FastAPI `/api/v1/auth/google` or its
+callback. The frontend starts Supabase PKCE OAuth, Google redirects to the
+fixed Supabase `/auth/v1/callback`, then Supabase returns to the SPA
+`/auth/callback`. FastAPI only verifies Supabase-issued JWTs, enforces
+permissions and maps the existing app user identity.
 
-Google Cloud Console > the **Web application** OAuth client configured via
-Render's `GOOGLE_CLIENT_ID` > Authorized redirect URIs must include this
-exact URL. The distinct Supabase callback
-`https://sybbglsolcaczclwtrao.supabase.co/auth/v1/callback` remains
-necessary for the FUTURE Supabase Auth cutover, not for the active legacy flow.
-Do not substitute either callback for the other; add both if using one OAuth
-client for both systems.
-
-The legacy callback normally refuses to auto-link existing email/password
-accounts by email. To recover the explicitly configured founder only, it may
-link a previously unlinked account **only** when the account ID equals the
-server-configured, valid `ADMIN_USER_ID`, the account's normalized email
-exactly matches a **Google-verified Gmail inbox**, and that account does not
-already have a Google provider identity. The Google OAuth state + PKCE flow
-must complete as usual. It never makes other students admins and never
-creates a duplicate founder account. The old password hash and learning
-history remain intact. On successful proof, the owner account's email is
-marked verified and its Google subject is linked. This limited recovery
-route must be retired/re-reviewed when `AUTH_PROVIDER=supabase` is activated.
+During the migration, Render `AUTH_PROVIDER=hybrid` accepts both validated
+Supabase Google JWTs and existing legacy password sessions. Google-verified
+founder identity is linked only to the exact server-pinned `ADMIN_USER_ID`
+account; arbitrary student progress is never auto-claimed by email.
