@@ -49,10 +49,25 @@ def _admin_emails() -> set:
     return {e.strip().lower() for e in emails.split(",") if e.strip()}
 
 
+def _owner_user_id() -> UUID | None:
+    """Return a trusted owner identity only if ADMIN_USER_ID is a valid UUID.
+
+    Never interpret an invalid or partial ID as an email, wildcard, or role.
+    """
+    configured = (settings.ADMIN_USER_ID or "").strip()
+    if not configured:
+        return None
+    try:
+        return UUID(configured)
+    except (ValueError, AttributeError):
+        logger.warning("ADMIN_USER_ID is set but not a valid UUID; owner pin ignored")
+        return None
+
+
 def _finalize_user(user: User) -> Dict[str, Any]:
     """Strip sensitive fields and compute server-authoritative role/is_admin.
 
-    Admin status is derived ONLY from ADMIN_EMAILS (the owner). Subscription
+    Admin status is derived only from server-configured ADMIN_EMAILS or\n    a strictly validated ADMIN_USER_ID. Subscription
     plan never grants admin rights — so Pro/Lifetime customers cannot escalate
     to admin. Role/is_admin is recomputed on every request (never cached).
 
@@ -72,7 +87,11 @@ def _finalize_user(user: User) -> Dict[str, Any]:
         "created_at": user.created_at.isoformat() if user.created_at else None,
         "password_hash": None,  # Never expose password hash
     }
-    is_admin = user.email.lower() in _admin_emails()
+    owner_id = _owner_user_id()
+    is_admin = (
+        (owner_id is not None and user.id == owner_id)
+        or user.email.strip().lower() in _admin_emails()
+    )
     user_dict["is_admin"] = is_admin
     user_dict["role"] = "admin" if is_admin else None
     return user_dict
@@ -459,7 +478,7 @@ def require_plan(required_plan: str):
 async def require_admin(user=Depends(get_current_user)):
     """Dependency that enforces admin-only access.
 
-    Admin status is derived ONLY from ADMIN_EMAILS in config.
+    Admin status is derived only from the server-owned owner ID or email allowlist.
     Subscription plan never grants admin rights.
 
     Args:
