@@ -1,6 +1,6 @@
 """Read-only planning horizon over the canonical scheduler inventory."""
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import timedelta
 
 LANGUAGES = {"c", "cpp", "python", "java"}
 
@@ -56,6 +56,20 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
     active, capacity = capacity_between(today, deadline, weekly) if deadline else (None, None)
     # Include today in capacity; actual daily override and already-spent time are separate.
     gap = max(0, totals["remaining_minutes"] - capacity) if capacity is not None else None
+    # A pacing estimate allocates available capacity across the remaining released inventory.
+    # It is deliberately not a future assignment or an assumption that mastery will increase.
+    work = totals["remaining_minutes"]
+    usable = min(capacity, work) if capacity is not None else None
+    if usable is not None and work:
+        shares = [(domain, usable * g["remaining_minutes"] // work, usable * g["remaining_minutes"] % work)
+                  for domain, g in sorted(groups.items())]
+        extra = usable - sum(n for _, n, _ in shares)
+        bonus = {d for d, _, _ in sorted(shares, key=lambda row: (-row[2], row[0]))[:extra]}
+        for d, n, _ in shares:
+            groups[d]["allocated_minutes"] = n + int(d in bonus)
+    else:
+        for g in groups.values():
+            g["allocated_minutes"] = 0 if usable is not None else None
     return {"deadline": deadline.isoformat() if deadline else None,
             "days_remaining": max(0, (deadline-today).days+1) if deadline else None,
             "study_days": active, "capacity_minutes": capacity,
