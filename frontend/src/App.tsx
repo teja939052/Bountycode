@@ -213,6 +213,13 @@ function AnimatedRoutes() {
         }
       />
 
+      {/* Admin access should not be blocked by a student's onboarding gate. */}
+      <Route path="/admin" element={
+        <ProtectedRoute>
+          <AdminGuard><AdminDashboard /></AdminGuard>
+        </ProtectedRoute>
+      } />
+
       <Route
         element={
           <ProtectedRoute>
@@ -750,11 +757,7 @@ function AnimatedRoutes() {
         />
 
         {/* Admin */}
-        <Route path="/admin" element={
-          <ProtectedRoute>
-            <AdminGuard><AdminDashboard /></AdminGuard>
-          </ProtectedRoute>
-        } />
+
         <Route
           path="/admin-content"
           element={<Navigate to="/admin" replace />}
