@@ -181,8 +181,8 @@ export default function AdminDashboard() {
       {/* Top Stats Row */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-6">
         <StatCard icon={Eye} label="Today Views" value={realtime?.today_views || 0} color="text-brand-sky" delay={0} />
-        <StatCard icon={Users} label="Today Unique" value={realtime?.today_unique || 0} color="text-brand-teal" delay={0.05} />
-        <StatCard icon={Activity} label="Active (1hr)" value={realtime?.active_last_hour || 0} color="text-orange-600" delay={0.1} />
+        <StatCard icon={Users} label="Signed-in Today" value={realtime?.today_unique || 0} color="text-brand-teal" delay={0.05} />
+        <StatCard icon={Activity} label="Users (1hr)" value={realtime?.active_last_hour || 0} color="text-orange-600" delay={0.1} />
         <StatCard icon={Crown} label="Total Users" value={realtime?.total_users || 0} color="text-brand-lavender" delay={0.15} />
         <StatCard icon={UserCheck} label="Active Today" value={userSummary?.active_today || realtime?.today_unique || 0} color="text-emerald-600" delay={0.2} />
       </div>
@@ -287,7 +287,7 @@ export default function AdminDashboard() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
               className="glass rounded-xl p-6">
               <h3 className="font-display font-bold text-text-primary mb-4 flex items-center gap-2">
-                <UserCheck size={18} className="text-emerald-600" /> Visitor Retention (30d)
+                <UserCheck size={18} className="text-emerald-600" /> Multi-day Engagement (30d)
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="text-center p-3 rounded-lg bg-slate-50">
@@ -296,11 +296,11 @@ export default function AdminDashboard() {
                 </div>
                 <div className="text-center p-3 rounded-lg bg-slate-50">
                   <p className="text-2xl font-display font-black text-emerald-600">{retention.new_users || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">New Visitors</p>
+                  <p className="text-[10px] font-mono text-gray-500 mt-1">One-day Users</p>
                 </div>
                 <div className="text-center p-3 rounded-lg bg-slate-50">
                   <p className="text-2xl font-display font-black text-amber-600">{retention.returning_users || 0}</p>
-                  <p className="text-[10px] font-mono text-gray-500 mt-1">Returning Visitors</p>
+                  <p className="text-[10px] font-mono text-gray-500 mt-1">Multi-day Users</p>
                 </div>
                 <div className="text-center p-3 rounded-lg bg-slate-50">
                   <p className="text-2xl font-display font-black text-brand-lavender">{retention.retention_rate || 0}%</p>
