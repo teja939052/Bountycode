@@ -35,6 +35,42 @@ describe("Supabase Auth REST client", () => {
     expect(url.searchParams.get("redirect_to")).not.toContain("/auth/v1/callback");
   });
 
+  it("supports Supabase Google while legacy passwords remain available", async () => {
+    vi.stubEnv("VITE_AUTH_PROVIDER", "legacy");
+    vi.stubEnv("VITE_GOOGLE_AUTH_PROVIDER", "supabase");
+    vi.resetModules();
+    const client = await import("./supabaseClient");
+    expect(client.isSupabaseAuth).toBe(false);
+    expect(client.isSupabaseGoogle).toBe(true);
+    const oauth = new URL(client.buildGoogleAuthorizeUrl(
+      "pkce-test-challenge", "https://bountycode.pages.dev"
+    ));
+    expect(oauth.origin).toBe("https://test.supabase.co");
+    expect(oauth.searchParams.get("redirect_to")).toBe("https://bountycode.pages.dev/auth/callback");
+    expect(await client.getSupabaseAccessToken()).toBe(null);
+    expect(client.hasSupabaseSession()).toBe(false);
+  });
+
+  it("exchanges Google PKCE code in hybrid mode without a Render OAuth callback", async () => {
+    vi.stubEnv("VITE_AUTH_PROVIDER", "legacy");
+    vi.stubEnv("VITE_GOOGLE_AUTH_PROVIDER", "supabase");
+    vi.resetModules();
+    sessionStorage.setItem("bc:supabase-pkce", "test-verifier");
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true, json: async () => session(),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    const result = await client.finishAuthRedirect("?code=test-code", "");
+    expect(result.recovery).toBe(false);
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "https://test.supabase.co/auth/v1/token?grant_type=pkce"
+    );
+    expect(fetchMock.mock.calls[0][1].body).toContain("test-verifier");
+    expect(client.hasSupabaseSession()).toBe(true);
+    expect(await client.getSupabaseAccessToken()).toBe("test-access");
+  });
+
   it("signs in directly with Supabase, without requesting Render login", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true, json: async () => session(),
