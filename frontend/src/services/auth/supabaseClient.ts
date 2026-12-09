@@ -244,8 +244,10 @@ export async function claimLegacyProfile(password: string): Promise<{ user: impo
   return { user: body.user, token };
 }
 
-window.addEventListener("storage", event => {
-  if (event.key !== storageKey) return;
-  cached = null;
-  window.dispatchEvent(new CustomEvent("bounty-auth-session"));
-});
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", event => {
+    if (event.key !== storageKey) return;
+    cached = null;
+    window.dispatchEvent(new CustomEvent("bounty-auth-session"));
+  });
+}
