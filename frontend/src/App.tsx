@@ -25,7 +25,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AdminGuard from "./components/AdminGuard";
 import SupabaseAuthCallback from "./pages/SupabaseAuthCallback";
 import LinkLegacyAccount from "./pages/LinkLegacyAccount";
-import { isSupabaseAuth } from "./services/auth/supabaseClient";
+import { isSupabaseAuth, getSupabaseAccessToken } from "./services/auth/supabaseClient";
+import { API_BASE } from "./services/api/request";
 import OnboardingGuard from "./components/OnboardingGuard";
 import CustomCursor from "./components/CustomCursor";
 import { DashboardSkeleton } from "./components/ui/Skeleton";
@@ -165,7 +166,7 @@ function AnimatedRoutes() {
   const requestedArea = params.get("area") as Area | null;
   const prepareArea: Area = requestedArea && areas.includes(requestedArea) ? requestedArea : "today";
   const prepareId = params.get("id") || undefined;
-  const lastTrackedPath = useRef(null);
+  const lastTrackedPath = useRef<string | null>(null);
 
   // Track page views for analytics (throttled: once per path, StrictMode-safe)
   useEffect(() => {
@@ -175,11 +176,21 @@ function AnimatedRoutes() {
     if (window.gtag) {
       window.gtag("event", "page_view", { page_path: location.pathname });
     }
-    fetch("/api/v1/analytics/track", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ event: "page_view", path: location.pathname }),
-    }).catch(() => {});
+    // Send only the normalized route; no search parameters, emails or user IDs.
+    // In Supabase mode the verified bearer allows owner analytics to count
+    // registered activity, without trusting a client-provided user_id.
+    void (async () => {
+      const token = isSupabaseAuth ? await getSupabaseAccessToken().catch(() => null) : null;
+      await fetch(`${API_BASE}/api/v1/analytics/track`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({ event: "page_view", path: location.pathname }),
+      }).catch(() => {});
+    })();
   }, [location.pathname]);
 
   return (
