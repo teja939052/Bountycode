@@ -78,7 +78,7 @@ export const experienceApi: ExperiencePort = {
         const saved = await request<StudyProfile>("/api/v1/study/preferences", {
           method: "PUT", cache: "no-store",
           body: JSON.stringify({ revision: command.revision, language: command.language,
-            targets: command.targets, weekday_minutes: command.weekday_minutes, preparation_deadline:command.preparation_deadline }),
+            targets: command.targets, weekday_minutes: command.weekday_minutes, preparation_deadline:command.preparation_deadline, preparation_goal:command.preparation_goal }),
         });
         return { kind: "profile", profile: saved };
       }
