@@ -140,6 +140,8 @@ async def establish_app_user(session, token: str):
     found = await session.execute(select(User).where(User.supabase_auth_user_id == subject))
     user = found.scalar_one_or_none()
     if user:
+        if user.email.strip().lower() != email:
+            raise HTTPException(409, "ACCOUNT_EMAIL_SYNC_REQUIRED")
         return user
 
     found = await session.execute(select(User).where(func.lower(User.email) == email).with_for_update())
