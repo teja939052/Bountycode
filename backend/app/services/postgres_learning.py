@@ -643,7 +643,9 @@ class PostgresLearningService:
                     existing_mission = await self.repair_repo.get_open_by_user_and_skill(
                         user_id, skill_uuid
                     )
-                    if not existing_mission:
+                    if existing_mission:
+                        repair_id = existing_mission.id
+                    else:
                         mission = await self.repair_repo.create({
                             "user_id": user_id,
                             "skill_id": skill_uuid,
