@@ -12,6 +12,7 @@ No MongoDB fallback — this is the only XP writer after cutover.
 """
 
 import logging
+import math
 from datetime import datetime, timezone, date, timedelta
 from typing import Optional
 from uuid import UUID
@@ -20,9 +21,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update, func, and_
 
 from app.models.gamification import GamificationProfile, XPEventLedger
+from app.models.identity import User
 from app.repositories.gamification import (
     GamificationProfileRepository,
     XPEventLedgerRepository,
+    BadgeRepository,
+    UserBadgeRepository,
+    StreakRecordRepository,
 )
 
 logger = logging.getLogger(__name__)
@@ -115,234 +120,85 @@ class PostgresGamificationService:
     # ══════════════════════════════════════════════════════════════════════════
 
     async def get_or_create_profile(self, user_id: UUID) -> GamificationProfile:
-        """Get existing profile or create a new one with defaults."""
-        profile = await self.profile_repo.get_by_user_id(user_id)
-        if profile:
-            return profile
-
-        now = datetime.now(timezone.utc)
-        profile = GamificationProfile(
-            user_id=user_id,
-            xp=0,
-            level=1,
-            streak=0,
-            combo=0,
-            coins=0,
-            stars=0,
-            badges=[],
-            bosses_defeated=[],
-            weekly_xp=0,
-            monthly_xp=0,
-            last_practice_date=now,
-            created_at=now,
-            updated_at=now,
-        )
-        self.session.add(profile)
-        await self.session.flush()
-        return profile
-
-    # ══════════════════════════════════════════════════════════════════════════
-    # RECORD PRACTICE — THE SINGLE AUTHORITATIVE XP WRITER
-    # ═══════════════════════════════════════════════════════════════════════════
+        return await self.profile_repo.get_or_create(user_id)
 
     async def record_practice(
-        self,
-        user_id: UUID,
-        activity_type: str,
-        score: float = 0.0,
-        metadata: Optional[dict] = None,
-        role: str = "sde",
+        self, user_id: UUID, activity_type: str, score: float = 0.0,
+        metadata: Optional[dict] = None, role: str = "sde",
         idempotency_key: Optional[str] = None,
     ) -> dict:
-        """Record a practice activity and update gamification state.
+        """Apply the existing XP policy to mapped PostgreSQL fields only.
 
-        This replaces the MongoDB-based record_practice(). All writes go to
-        PostgreSQL tables: gamification_profiles and xp_event_ledger.
-
-        Database-enforced idempotency: if idempotency_key is provided and a
-        matching entry already exists in xp_event_ledger, the XP award is
-        skipped and the previous result is returned.
-
-        Args:
-            user_id: PostgreSQL UUID of the user.
-            activity_type: Activity category (coding, aptitude, interview, etc.).
-            score: Pedagogical score 0-10.
-            metadata: Optional context dict (role, lesson_id, etc.).
-            role: Caller context (carried in metadata).
-            idempotency_key: Optional idempotency key to prevent duplicate awards.
-
-        Returns:
-            dict with xp_gained, coins_earned, stars_earned, new_streak,
-            new_level, level_up, old_level, streak info, etc.
+        The caller owns the transaction; the user row serializes concurrent
+        reward writes. No reward state is accepted from a student client.
         """
+        if isinstance(score, bool) or not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 10:
+            raise ValueError("Reward score must be between 0 and 10")
+        user_id = UUID(str(user_id))
+        await self.session.execute(select(User.id).where(User.id == user_id).with_for_update())
         metadata = dict(metadata or {})
         if role:
             metadata.setdefault("role", role)
-
-        now = datetime.now(timezone.utc)
-        today = now.date()
-
-        # Idempotency check: if this award was already recorded, skip it.
         if idempotency_key:
             existing = await self.xp_ledger_repo.get_by_idempotency_key(user_id, idempotency_key)
             if existing:
-                logger.info(
-                    "Gamification idempotent replay: user=%s activity=%s key=%s",
-                    user_id, activity_type, idempotency_key,
-                )
-                return {
-                    "xp_gained": 0,
-                    "coins_earned": 0,
-                    "stars_earned": 0,
-                    "new_streak": existing.streak if existing else 0,
-                    "new_level": existing.level if existing else 1,
-                    "level_up": False,
-                    "old_level": existing.level if existing else 1,
-                    "is_first_today": False,
-                    "deduplicated": True,
-                }
+                profile = await self.profile_repo.get_by_user_id(user_id)
+                return {"xp_gained": 0, "coins_earned": 0, "stars_earned": 0,
+                        "new_streak": profile.streak if profile else 0,
+                        "new_level": profile.level if profile else 1,
+                        "level_up": False, "new_badges": [], "deduplicated": True}
 
-        # Get or create profile
         profile = await self.get_or_create_profile(user_id)
+        streak_repo = StreakRecordRepository(self.session)
+        streak_record = await streak_repo.get_by_user_id(user_id)
+        today = datetime.now(timezone.utc).date()
+        last = date.fromisoformat(streak_record.last_practice_date) if streak_record and streak_record.last_practice_date else None
+        first_today = last != today
+        previous = streak_record.current_streak if streak_record else 0
+        streak = previous if last == today else previous + 1 if last == today - timedelta(days=1) else 1
+        longest = max(streak, streak_record.longest_streak if streak_record else 0, profile.streak or 0)
         old_level = profile.level
-        old_streak = profile.streak
+        xp = get_xp_with_multiplier(_calculate_xp(activity_type, score), streak, first_today)
+        stars = calculate_stars(score)
+        coins = 10 + stars * 5
+        profile.xp = (profile.xp or 0) + xp
+        profile.diamonds = (profile.diamonds or 0) + xp
+        profile.stars = (profile.stars or 0) + stars
+        profile.coins = (profile.coins or 0) + coins
+        profile.level = _calculate_level(profile.xp)
+        profile.streak = streak
+        profile.updated_at = datetime.now(timezone.utc)
+        await streak_repo.create_or_update(user_id, streak, longest, today.isoformat())
 
-        # Update streak
-        last_date = profile.last_practice_date
-        streak_freezes = profile.streak_freezes or 0
-        streak_frozen_today = False
-
-        if last_date:
-            last_date_val = last_date.date() if isinstance(last_date, datetime) else last_date
-            days_diff = (today - last_date_val).days
-            if days_diff == 1:
-                new_streak = profile.streak + 1
-            elif days_diff == 0:
-                new_streak = profile.streak
-            elif days_diff == 2 and streak_freezes > 0:
-                new_streak = profile.streak + 1
-                streak_freezes -= 1
-                streak_frozen_today = True
-            else:
-                new_streak = 1
-        else:
-            new_streak = 1
-
-        longest_streak = max(profile.longest_streak or 0, new_streak)
-
-        # First solve of day?
-        first_solve = profile.first_solve_today
-        is_first_today = False
-        if first_solve:
-            first_date = first_solve.date() if isinstance(first_solve, datetime) else first_solve
-            is_first_today = first_date != today
-        else:
-            is_first_today = True
-
-        # Daily goal
-        daily_goal_date = profile.daily_goal_date
-        if daily_goal_date:
-            dg_date = daily_goal_date.date() if isinstance(daily_goal_date, datetime) else daily_goal_date
-            if dg_date != today:
-                daily_goal_count = 1
-            else:
-                daily_goal_count = (profile.daily_goal_count or 0) + 1
-        else:
-            daily_goal_count = 1
-
-        # Calculate XP
-        base_xp = _calculate_xp(activity_type, score)
-        xp_gained = get_xp_with_multiplier(base_xp, new_streak, is_first_today)
-
-        # Calculate stars
-        time_taken = metadata.get("time_taken") if metadata else None
-        stars = calculate_stars(score, time_taken)
-
-        # Coins earned
-        coins_earned = 10 + (stars * 5)
-
-        # Apply Double XP power-up
-        dxp_expires = profile.double_xp_expires
-        if dxp_expires:
-            try:
-                exp_dt = datetime.fromisoformat(str(dxp_expires))
-                if exp_dt > now:
-                    xp_gained = int(xp_gained * 2)
-                    coins_earned = int(coins_earned * 2)
-            except (ValueError, TypeError):
-                pass
-
-        # Counter field
-        counter_field = f"total_{activity_type}s"
-
-        # Update profile
-        new_xp = (profile.xp or 0) + xp_gained
-        new_level = _calculate_level(new_xp)
-        level_up = new_level != old_level
-
-        update_data = {
-            "xp": new_xp,
-            "level": new_level,
-            "streak": new_streak,
-            "longest_streak": longest_streak,
-            "coins": (profile.coins or 0) + coins_earned,
-            "stars_total": (profile.stars_total or 0) + stars,
-            "diamonds": (profile.diamonds or 0) + xp_gained,
-            "last_practice_date": now,
-            "daily_goal_count": daily_goal_count,
-            "daily_goal_date": today,
-            counter_field: (getattr(profile, counter_field, 0) or 0) + 1,
-            "updated_at": now,
-        }
-
-        if is_first_today:
-            update_data["first_solve_today"] = now
-        if streak_frozen_today:
-            update_data["streak_freezes"] = streak_freezes
-
-        await self.session.execute(
-            update(GamificationProfile)
-            .where(GamificationProfile.user_id == user_id)
-            .values(**update_data)
-        )
-
-        # Emit XP event with idempotency (database-enforced)
-        event_metadata = dict(metadata or {})
+        # Badge criteria are curated server data. Unknown criteria never award.
+        badge_repo = BadgeRepository(self.session)
+        user_badges = UserBadgeRepository(self.session)
+        earned = set(profile.badges or [])
+        new_badges = []
+        for badge in await badge_repo.get_active():
+            if badge.badge_id in earned:
+                continue
+            criteria = badge.criteria or {}
+            threshold = criteria.get("min_days")
+            qualifies = criteria.get("type") == "first_attempt" or (
+                criteria.get("type") == "streak" and type(threshold) is int
+                and threshold > 0 and streak >= threshold
+            )
+            if qualifies:
+                await user_badges.award(user_id, badge.badge_id)
+                earned.add(badge.badge_id)
+                new_badges.append(badge.badge_id)
+        profile.badges = sorted(earned)
         if idempotency_key:
-            event_metadata["idempotency_key"] = idempotency_key
-
-        await self.xp_ledger_repo.create(
-            user_id=user_id,
-            activity_type=activity_type,
-            score=round(score, 2),
-            xp_awarded=xp_gained,
-            diamonds_awarded=xp_gained,
-            event_metadata=event_metadata,
-            reward_policy_version="2026.1",
-        )
-
-        # Re-read profile for consistent result
-        profile = await self.profile_repo.get_by_user_id(user_id)
-
-        # Build result (compatible with MongoDB record_practice return shape)
-        result = {
-            "xp_gained": xp_gained,
-            "coins_earned": coins_earned,
-            "stars_earned": stars,
-            "new_streak": new_streak,
-            "new_level": new_level,
-            "level_up": level_up,
-            "old_level": old_level,
-            "is_first_today": is_first_today,
-            "streak_multiplier": 1.0,  # Simplified — calculate_streak_multiplier not ported
-            "streak_frozen": streak_frozen_today,
-            "streak_freezes_remaining": streak_freezes,
-            "daily_goal_count": daily_goal_count,
-            "daily_goal_target": profile.daily_goal_target or 5,
-            "deduplicated": False,
-        }
-
-        return result
+            metadata["idempotency_key"] = idempotency_key
+        await self.xp_ledger_repo.create(user_id=user_id, activity_type=activity_type,
+            score=score, xp_awarded=xp, diamonds_awarded=xp, event_metadata=metadata,
+            idempotency_key=idempotency_key, reward_policy_version="2026.2")
+        await self.session.flush()
+        return {"xp_gained": xp, "coins_earned": coins, "stars_earned": stars,
+                "new_streak": streak, "new_level": profile.level, "old_level": old_level,
+                "level_up": profile.level != old_level, "is_first_today": first_today,
+                "new_badges": new_badges, "deduplicated": False}
 
     # ══════════════════════════════════════════════════════════════════════════
     # PROFILE RETRIEVAL
@@ -358,18 +214,9 @@ class PostgresGamificationService:
         if not profile:
             return None
         return {
-            "user_id": str(profile.user_id),
-            "xp": profile.xp,
-            "level": profile.level,
-            "streak": profile.streak,
-            "combo": profile.combo,
-            "coins": profile.coins,
-            "stars": profile.stars_total,
-            "badges": profile.badges,
-            "bosses_defeated": profile.bosses_defeated,
-            "weekly_xp": profile.weekly_xp,
-            "monthly_xp": profile.monthly_xp,
-            "last_practice_date": profile.last_practice_date.isoformat() if profile.last_practice_date else None,
+            "user_id": str(profile.user_id), "xp": profile.xp, "level": profile.level,
+            "streak": profile.streak, "coins": profile.coins, "stars": profile.stars,
+            "diamonds": profile.diamonds, "badges": profile.badges or [],
             "created_at": profile.created_at.isoformat() if profile.created_at else None,
             "updated_at": profile.updated_at.isoformat() if profile.updated_at else None,
         }
