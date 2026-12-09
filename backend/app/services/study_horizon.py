@@ -119,7 +119,7 @@ def scope_skills(preferences):
     language = preferences.get("language", "python")
     selected = set()
     goal = preferences.get("preparation_goal", "placements")
-    for target in (preferences.get("targets", []) if goal == "placements" else []):
+    for target in ((preferences.get("targets") or []) if goal == "placements" else []):
         bp = get_blueprint(target["company_id"])
         if bp:
             selected.update(s for s, weight in role_weights(bp, target["role_id"], target["company_id"]).items() if weight > 0)
