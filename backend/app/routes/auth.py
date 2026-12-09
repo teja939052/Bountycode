@@ -538,164 +538,10 @@ async def verify_email(
     return {"message": "Email verified successfully"}
 
 
-# Browser-bound, short-lived OAuth transaction. Never link an arbitrary existing
-# student account solely by email. The explicitly pinned founder identity is a
-# narrow exception when Google has independently verified the exact Gmail inbox.
-def _can_link_pinned_google_owner(existing_user, verified_google_email: str) -> bool:
-    from app.middleware.auth import _owner_user_id
-
-    owner_id = _owner_user_id()
-    return bool(
-        owner_id is not None
-        and existing_user is not None
-        and existing_user.id == owner_id
-        and not existing_user.google_id
-        and isinstance(existing_user.email, str)
-        and existing_user.email.strip().lower() == verified_google_email
-        and verified_google_email.endswith("@gmail.com")
-    )
-
-
-# Browser-bound, short-lived OAuth transaction. Never link by email alone.
-_OAUTH_COOKIE = "bc_google_oauth"
-_OAUTH_PATH = "/api/v1/auth/google"
-
-
-def _google_config():
-    origin = settings.CORS_ORIGINS.split(",")[0].strip().rstrip("/")
-    callback = settings.GOOGLE_REDIRECT_URI
-    if not settings.GOOGLE_CLIENT_ID or not settings.GOOGLE_CLIENT_SECRET:
-        raise HTTPException(status_code=503, detail="Google sign-in is not configured")
-    # Use the frontend's same-origin Pages proxy in production.
-    if settings.APP_ENVIRONMENT == "production":
-        if urlsplit(origin).scheme != "https" or callback != origin + _OAUTH_PATH + "/callback":
-            raise HTTPException(status_code=503, detail="Google sign-in callback configuration is invalid")
-    return origin, callback
-
-
-@router.get("/google")
-async def google_login():
-    if settings.AUTH_PROVIDER == "supabase":
-        raise HTTPException(410, "Use Supabase Google OAuth")
-    origin, callback = _google_config()
-    state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
-    challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
-    params = urlencode({
-        "client_id": settings.GOOGLE_CLIENT_ID,
-        "redirect_uri": callback,
-        "response_type": "code",
-        "scope": "openid email profile",
-        "state": state,
-        "code_challenge": challenge,
-        "code_challenge_method": "S256",
-        "prompt": "select_account",
-    })
-    redirect = RedirectResponse("https://accounts.google.com/o/oauth2/v2/auth?" + params, status_code=303)
-    redirect.set_cookie(_OAUTH_COOKIE, state + "." + verifier, max_age=600,
-                        httponly=True, secure=callback.startswith("https://"),
-                        samesite="lax", path=_OAUTH_PATH)
-    redirect.headers["Cache-Control"] = "no-store"
-    return redirect
-
-
-@router.get("/google/callback")
-async def google_callback(
-    request: Request,
-    session: AsyncSession = Depends(get_session),
-):
-    if settings.AUTH_PROVIDER == "supabase":
-        raise HTTPException(410, "Use Supabase Google OAuth")
-    origin, callback = _google_config()
-
-    def finish(destination):
-        redirect = RedirectResponse(origin + destination, status_code=303)
-        redirect.delete_cookie(_OAUTH_COOKIE, path=_OAUTH_PATH,
-                               secure=callback.startswith("https://"), httponly=True, samesite="lax")
-        redirect.headers["Cache-Control"] = "no-store"
-        return redirect
-
-    cookie = request.cookies.get(_OAUTH_COOKIE, "")
-    saved_state, separator, verifier = cookie.partition(".")
-    state = request.query_params.get("state", "")
-    code = request.query_params.get("code")
-    if not separator or not saved_state or not verifier or not state or not secrets.compare_digest(saved_state, state):
-        return finish("/login?oauth=invalid_state")
-    if not code or request.query_params.get("error"):
-        return finish("/login?oauth=cancelled")
-
-    try:
-        async with httpx.AsyncClient(timeout=15) as client:
-            token_resp = await client.post("https://oauth2.googleapis.com/token", data={
-                "client_id": settings.GOOGLE_CLIENT_ID,
-                "client_secret": settings.GOOGLE_CLIENT_SECRET,
-                "code": code,
-                "code_verifier": verifier,
-                "grant_type": "authorization_code",
-                "redirect_uri": callback,
-            })
-            token_resp.raise_for_status()
-            access_token = token_resp.json().get("access_token")
-            if not isinstance(access_token, str) or not access_token:
-                return finish("/login?oauth=provider_error")
-            user_resp = await client.get("https://openidconnect.googleapis.com/v1/userinfo",
-                                         headers={"Authorization": "Bearer " + access_token})
-            user_resp.raise_for_status()
-            claims = user_resp.json()
-    except (httpx.HTTPError, ValueError, AttributeError):
-        return finish("/login?oauth=provider_error")
-
-    subject = claims.get("sub")
-    email = claims.get("email")
-    if not isinstance(subject, str) or not subject or len(subject) > 255 or not isinstance(email, str) or claims.get("email_verified") is not True:
-        return finish("/login?oauth=unverified_email")
-    email = email.strip().lower()
-    if not email or "@" not in email or len(email) > 255:
-        return finish("/login?oauth=unverified_email")
-    auth_service = PostgresAuthService(session)
-    try:
-        user = await auth_service.get_user_by_google_id(subject)
-        if user is None:
-            existing = await auth_service.get_user_by_email(email)
-            if existing:
-                # Only the immutable ADMIN_USER_ID account can be linked by
-                # verified Google email without an existing password session.
-                # This is founder recovery, NOT a generic student email-link.
-                if not _can_link_pinned_google_owner(existing, email):
-                    return finish("/login?oauth=existing_account")
-                existing.google_id = subject
-                existing.email_verified = True
-                existing.email_verification_token = None
-                existing.email_verification_expires = None
-                user = existing
-            else:
-                # Google is not authoritative for arbitrary third-party emails.
-                if not email.endswith("@gmail.com") and not claims.get("hd"):
-                    return finish("/login?oauth=unverified_email")
-                name = str(claims.get("name") or email.split("@")[0])[:255]
-                # The existing schema requires a password hash. Use an unknowable random password.
-                user, created = await auth_service.create_user(
-                    email=email, password_hash=hash_password(secrets.token_urlsafe(32)),
-                    name=name, google_id=subject, country="unknown", ip=None,
-                )
-                if not created:
-                    return finish("/login?oauth=existing_account")
-        user_id = str(user.id)
-        access_jwt = create_access_token(user_id)
-        refresh_jwt, refresh_jti = create_refresh_token(user_id)
-        await auth_service.set_refresh_jti(user.id, refresh_jti)
-        await session.commit()
-    except IntegrityError:
-        await session.rollback()
-        return finish("/login?oauth=existing_account")
-
-    # Google sign-in must land owners on the founder console too.
-    owner = _finalize_user(user)
-    redirect = finish("/admin" if owner["is_admin"] else "/dashboard")
-    set_auth_cookie(redirect, access_jwt)
-    set_auth_cookie(redirect, refresh_jwt, cookie_name="pp_refresh_token",
-                    max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
-    return redirect
-
+# Google login has moved entirely to Supabase Auth (browser PKCE OAuth).
+# This API module has no Google authorize, callback, token-exchange or
+# Google client secret handling. Existing password accounts are supported
+# temporarily during the staged migration.
 
 # --- Supabase Auth cutover. Existing app user UUIDs remain authoritative. ---
 class ClaimLegacyAccountRequest(BaseModel):
@@ -706,7 +552,7 @@ def _supabase_bearer(request: Request) -> str:
     auth_header = request.headers.get("Authorization", "")
     if not auth_header.startswith("Bearer ") or not auth_header[7:].strip():
         raise HTTPException(401, "Supabase bearer token required")
-    if settings.AUTH_PROVIDER != "supabase":
+    if settings.AUTH_PROVIDER not in ("supabase", "hybrid"):
         raise HTTPException(503, "Supabase auth cutover is not enabled")
     return auth_header[7:].strip()
 
