@@ -172,7 +172,7 @@ export async function finishAuthRedirect(search: string, hash: string): Promise<
     });
     sessionStorage.removeItem(verifierKey);
     saveSession(data);
-    return { recovery: query.get("next") === "reset-password" };
+    return { recovery: query.get("next") === "reset-password" || query.get("type") === "invite" };
   }
   if (fragment.get("access_token") && fragment.get("refresh_token")) {
     saveSession({
@@ -180,16 +180,16 @@ export async function finishAuthRedirect(search: string, hash: string): Promise<
       refresh_token: fragment.get("refresh_token"),
       expires_in: Number(fragment.get("expires_in") || 3600),
     });
-    return { recovery: fragment.get("type") === "recovery" || query.get("next") === "reset-password" };
+    return { recovery: fragment.get("type") === "recovery" || fragment.get("type") === "invite" || query.get("next") === "reset-password" };
   }
   const tokenHash = query.get("token_hash");
   const type = query.get("type");
-  if (tokenHash && (type === "recovery" || type === "signup" || type === "email")) {
+  if (tokenHash && (type === "recovery" || type === "signup" || type === "email" || type === "invite")) {
     const data = await authRequest("/verify", {
       method: "POST", body: JSON.stringify({ token_hash: tokenHash, type }),
     });
     saveSession(data);
-    return { recovery: type === "recovery" };
+    return { recovery: type === "recovery" || type === "invite" };
   }
   throw new Error("The sign-in link is incomplete or has expired.");
 }
