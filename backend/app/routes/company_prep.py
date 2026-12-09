@@ -68,6 +68,10 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
     practice_ready={r.skill_id for r in records if r.kind=="practice" and (r.content_id,r.version) not in history["completed_content"] and all(levels.get(p,0)>=3 for p in r.prerequisites)}
     sections={}
     activities=[]
+    def section(domain_key):
+        return sections.setdefault(domain_key, {"domain":domain_key,"skills":set(),
+            "released_lessons":0,"released_practice":0,"available_checks":0,
+            "eligible_activities":0,"completed_lessons":0,"completed_practice":0})
     public={q["id"]:q for q in snapshot["questions"]}
     for r in records:
         sid=r.skill_id
@@ -76,6 +80,8 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
         entry["skills"].add(sid)
         entry[{"lesson":"released_lessons","practice":"released_practice","assessment":"available_checks"}[r.kind]]+=1
         complete=(r.content_id,r.version) in history["completed_content"]
+        if complete and r.kind in {"lesson","practice"}:
+            entry["completed_lessons" if r.kind=="lesson" else "completed_practice"]+=1
         ready=all(levels.get(p,0)>=3 for p in r.prerequisites)
         if r.kind in {"practice","assessment"} and not (sid in known or sid in history["taught_skills"]):
             ready=False
@@ -103,11 +109,17 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
             "reason":"Already completed" if complete else "Learn required foundations first" if not ready else
                      "Source company tag (not verified past-exam attribution)" if relation=="source_company_tag" else
                      "Shared skill preparation"})
-    # Show missing coverage too, even when no items have been released.
-    for domain_key in {sid.split(".",1)[0] for sid in weights}:
-        sections.setdefault(domain_key,{"domain":domain_key,"skills":set(),"released_lessons":0,
-            "released_practice":0,"available_checks":0,"eligible_activities":0})
-    summaries=[{**v,"skills":len(v["skills"])} for _,v in sorted(sections.items())]
+    # Keep uncovered role skills visible. Count independent mastery separately
+    # from formative lesson completion; neither is a hiring prediction.
+    for sid in weights:
+        section(sid.split(".",1)[0])
+    summaries=[]
+    for domain_key, v in sorted(sections.items()):
+        required={sid for sid in weights if sid.split(".",1)[0]==domain_key} | v["skills"]
+        summaries.append({**v,"skills":len(v["skills"]),
+                          "required_skills":len(required),
+                          "mastered_skills":sum(levels.get(sid,0)==5 for sid in required),
+                          "measured_skills":sum(sid in known for sid in required)})
     filtered=[a for a in activities if (not domain or a["domain"]==domain) and (not skill or a["skill_id"]==skill)]
     filtered.sort(key=lambda a:(not a["launchable"],levels.get(a["skill_id"],0),
                                a["relevance"]!="source_company_tag",-weights[a["skill_id"]],a["id"]))
