@@ -17,7 +17,7 @@ def context(monkeypatch):
     session=SimpleNamespace(execute=AsyncMock(return_value=SimpleNamespace(scalar_one_or_none=lambda:row)),flush=AsyncMock())
     monkeypatch.setattr(assessment,"_lock_user",AsyncMock())
     monkeypatch.setattr(assessment,"get_grading_question",AsyncMock(return_value=q))
-    writer=AsyncMock(return_value={"bkt_updated":True,"mastery_after":"level_1","event_id":str(uuid4())})
+    writer=AsyncMock(return_value={"bkt_updated":True,"mastery_after":"level_1","event_id":str(uuid4()),"xp_awarded":15})
     monkeypatch.setattr(assessment,"PostgresLearningService",lambda _:SimpleNamespace(record_activity=writer))
     return uid,row,q,session,writer
 
@@ -36,6 +36,8 @@ async def test_first_answer_and_exact_replay(context):
     assert result["result"]["mastery_level"]=="level_1"
     assert row.completed
     assert writer.call_args.kwargs["score"]==10
+    assert writer.call_args.kwargs["award_reward"] is True
+    assert result["result"]["xp_awarded"]==15
     assert writer.call_args.kwargs["activity_data"]["hints_used"]==0
     assert writer.call_args.kwargs["assessment_session_id"]==row.id
     assert await assessment.answer(session,uid,row.id,op,"1","1")==result
@@ -71,3 +73,12 @@ async def test_unknown_owned_session_rejected(context):
         await assessment.answer(session,uid,row.id,uuid4(),"1","1")
     assert exc.value.status_code==404
     writer.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_incorrect_assessment_does_not_award_reward(context):
+    uid,row,q,session,writer=context
+    writer.return_value={"bkt_updated":True,"mastery_after":"level_1","event_id":str(uuid4()),"xp_awarded":0}
+    result=await assessment.answer(session,uid,row.id,uuid4(),"0","1")
+    assert writer.call_args.kwargs["award_reward"] is False
+    assert result["result"]["xp_awarded"]==0
