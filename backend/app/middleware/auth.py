@@ -253,25 +253,38 @@ async def _user_from_payload(
 
 async def get_current_user_ws(
     websocket: WebSocket,
+    token: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Authenticate a WebSocket connection from the httpOnly `pp_token` cookie.
+    """Authenticate WebSocket identity without accepting Supabase tokens in URLs.
 
-    Args:
-        websocket: The incoming WebSocket connection.
-
-    Returns:
-        Dict[str, Any]: Sanitized user document.
-
-    Raises:
-        HTTPException: 401 if no valid token is provided.
+    Supabase mode takes the access token from a browser WebSocket subprotocol:
+    Sec-WebSocket-Protocol: bountycode-auth.<token>.
+    Legacy mode retains the httpOnly cookie and optional old query token.
     """
-    cookies = websocket.cookies
-    raw = cookies.get(COOKIE_NAME)
+    if settings.AUTH_PROVIDER == "supabase":
+        from app.services.supabase_identity import current_app_user
+
+        protocols = [
+            item.strip() for item in
+            websocket.headers.get("sec-websocket-protocol", "").split(",")
+        ]
+        supplied = next(
+            (p[len("bountycode-auth."):] for p in protocols
+             if p.startswith("bountycode-auth.")), None
+        )
+        if not supplied:
+            raise HTTPException(status_code=401, detail="Missing WebSocket session")
+        async for session in get_session():
+            return _finalize_user(await current_app_user(session, supplied))
+        raise HTTPException(status_code=503, detail="Database unavailable")
+
+    raw = websocket.cookies.get(COOKIE_NAME) or token
     if not raw:
         raise HTTPException(status_code=401, detail="Missing token")
     payload = decode_token(raw)
     async for session in get_session():
         return await _user_from_payload(payload, session)
+    raise HTTPException(status_code=503, detail="Database unavailable")
 
 
 def set_auth_cookie(response: Response, token: str, max_age: int = None, cookie_name: str = COOKIE_NAME):
