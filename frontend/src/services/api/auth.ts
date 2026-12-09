@@ -1,5 +1,5 @@
 import { requestWithRetry as request, clearApiCache } from "./request.ts";
-import { isSupabaseAuth, hasSupabaseSession, signInWithPassword,, signUpWithPassword, syncAppProfile, signOutSupabase, sendPasswordRecovery, changeSupabasePassword } from "../auth/supabaseClient";
+import { isSupabaseAuth, hasSupabaseSession, signInWithPassword, signUpWithPassword, syncAppProfile, signOutSupabase, sendPasswordRecovery, changeSupabasePassword } from "../auth/supabaseClient";
 import type {
   AuthUser,
   LoginResponse,
