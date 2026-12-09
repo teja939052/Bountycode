@@ -148,16 +148,41 @@ async def establish_app_user(session, token: str):
         if existing.supabase_auth_user_id is not None:
             raise HTTPException(409, "ACCOUNT_ALREADY_LINKED")
         google_ids = set()
+        verified_google_subjects = set()
         for identity in auth_user.get("identities") or []:
-            if identity.get("provider") == "google":
-                details = identity.get("identity_data") or {}
-                google_ids.update(str(v) for v in (identity.get("id"), details.get("sub")) if v)
+            if identity.get("provider") != "google":
+                continue
+            details = identity.get("identity_data") or {}
+            ids = {str(v) for v in (identity.get("id"), details.get("sub")) if v}
+            google_ids.update(ids)
+            # For founder recovery require a provider-verified Google identity,
+            # not just a confirmed Supabase email or editable user metadata.
+            if (details.get("email_verified") is True
+                    and str(details.get("email") or "").strip().lower() == email):
+                verified_google_subjects.update(ids)
+
         if existing.google_id and str(existing.google_id) in google_ids:
             existing.supabase_auth_user_id = subject
             existing.email_verified = True
             await session.flush()
             return existing
-        # A matching email is NOT sufficient to claim existing progress.
+
+        # Narrow founder recovery: exact server-pinned existing account,
+        # a Google-verified Gmail identity, and no different provider already
+        # linked to this account. Other students must prove their old password.
+        from app.middleware.auth import _owner_user_id
+        if (existing.id == _owner_user_id() and not existing.google_id
+                and email.endswith("@gmail.com") and verified_google_subjects):
+            existing.google_id = sorted(verified_google_subjects)[0]
+            existing.supabase_auth_user_id = subject
+            existing.email_verified = True
+            existing.email_verification_token = None
+            existing.email_verification_expires = None
+            await session.flush()
+            log.info("Linked pinned founder to verified Supabase Google identity")
+            return existing
+
+        # Never claim arbitrary student progress by email match alone.
         raise HTTPException(409, "LEGACY_CLAIM_REQUIRED")
 
     metadata = auth_user.get("user_metadata") or {}
