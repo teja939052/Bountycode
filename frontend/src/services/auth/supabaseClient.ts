@@ -146,13 +146,26 @@ export async function beginGoogleLogin() {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
   const challenge = base64Url(new Uint8Array(digest));
   sessionStorage.setItem(verifierKey, verifier);
+  window.location.assign(buildGoogleAuthorizeUrl(challenge));
+}
+
+/**
+ * The Google Cloud authorized redirect URI is the *Supabase-owned* callback:
+ * https://sybbglsolcaczclwtrao.supabase.co/auth/v1/callback
+ *
+ * This redirect_to parameter is different: it is the *app's* final return URL
+ * after Supabase exchanges the Google code. Never point it at the Supabase
+ * callback; doing so would bypass our SPA session exchange handler.
+ */
+export function buildGoogleAuthorizeUrl(challenge: string, origin = window.location.origin) {
+  assertConfigured();
   const params = new URLSearchParams({
     provider: "google",
-    redirect_to: `${window.location.origin}/auth/callback`,
+    redirect_to: `${origin}/auth/callback`,
     code_challenge: challenge,
     code_challenge_method: "s256",
   });
-  window.location.assign(`${authBase}/authorize?${params.toString()}`);
+  return `${authBase}/authorize?${params.toString()}`;
 }
 
 export async function finishAuthRedirect(search: string, hash: string): Promise<{ recovery: boolean }> {
