@@ -49,55 +49,55 @@ async def track(request: Request):
     return {"ok": True}
 
 
-@router.get("/admin/realtime")
+@router.get("/realtime")
 async def admin_realtime(admin=Depends(require_admin)):
     """Admin: real-time stats."""
     return await get_realtime_stats()
 
 
-@router.get("/admin/visitors")
+@router.get("/visitors")
 async def admin_visitors(days: int = 30, admin=Depends(require_admin)):
     """Admin: daily visitor stats."""
     return await get_visitor_stats(min(days, 90))
 
 
-@router.get("/admin/pages")
+@router.get("/pages")
 async def admin_pages(days: int = 7, admin=Depends(require_admin)):
     """Admin: top pages by views."""
     return await get_page_stats(min(days, 30))
 
 
-@router.get("/admin/features")
+@router.get("/features")
 async def admin_features(days: int = 7, admin=Depends(require_admin)):
     """Admin: feature usage breakdown."""
     return await get_feature_usage(min(days, 30))
 
 
-@router.get("/admin/hourly")
+@router.get("/hourly")
 async def admin_hourly(days: int = 7, admin=Depends(require_admin)):
     """Admin: hourly traffic distribution."""
     return await get_hourly_distribution(min(days, 30))
 
 
-@router.get("/admin/geo")
+@router.get("/geo")
 async def admin_geo(days: int = 30, admin=Depends(require_admin)):
     """Admin: geo breakdown by IP address."""
     return await get_geo_breakdown(min(days, 90))
 
 
-@router.get("/admin/retention")
+@router.get("/retention")
 async def admin_retention(days: int = 30, admin=Depends(require_admin)):
     """Admin: new vs returning visitor stats."""
     return await get_retention_stats(min(days, 90))
 
 
-@router.get("/admin/users")
+@router.get("/users")
 async def admin_users(days: int = 30, limit: int = 50, admin=Depends(require_admin)):
     """Admin: user list with activity stats."""
     return await get_user_list(min(days, 90), limit)
 
 
-@router.get("/admin/summary")
+@router.get("/summary")
 async def admin_summary(admin=Depends(require_admin)):
     """Admin: aggregate user stats summary."""
     return await get_user_stats_summary()
