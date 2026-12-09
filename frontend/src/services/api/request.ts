@@ -1,4 +1,4 @@
-import { getSupabaseAccessToken, isSupabaseAuth } from "../auth/supabaseClient";
+import { getSupabaseAccessToken, isSupabaseAuth, hasSupabaseSession } from "../auth/supabaseClient";
 export const API_BASE = import.meta.env.VITE_API_URL || "";
 
 let authToken: string | null = null;
@@ -29,7 +29,7 @@ const inFlight = new Map<string, Promise<unknown>>();
 let refreshPromise: Promise<void> | null = null;
 
 async function ensureAuth() {
-  if (isSupabaseAuth) {
+  if (isSupabaseAuth || hasSupabaseSession()) {
     const token = await getSupabaseAccessToken(true);
     setAuthToken(token);
     if (!token) throw new Error("Session expired");
@@ -176,7 +176,7 @@ export async function httpError(response: Response): Promise<ApiError> {
 }
 
 export async function requestBlob(endpoint: string, options: ApiRequestOptions = {}) {
-  if (isSupabaseAuth) setAuthToken(await getSupabaseAccessToken());
+  if (isSupabaseAuth || hasSupabaseSession()) setAuthToken(await getSupabaseAccessToken());
   const headers: Record<string, string> = {
     ...(options.headers || {}),
   };
@@ -238,7 +238,7 @@ export async function requestWithRetry<T = any>(
   maxRetries = 3
 ): Promise<T> {
   // Do not cache or share authenticated learner data across requests or accounts.
-  if (isSupabaseAuth) setAuthToken(await getSupabaseAccessToken());
+  if (isSupabaseAuth || hasSupabaseSession()) setAuthToken(await getSupabaseAccessToken());
   const method = (options.method || "GET").toUpperCase();
   const retrySafe = ["GET", "HEAD", "OPTIONS"].includes(method);
   const headers: Record<string, string> = {
