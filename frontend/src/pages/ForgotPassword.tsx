@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, ArrowLeft, Send } from "lucide-react";
 import { motion } from "framer-motion";
+import { beginGoogleLogin, isSupabaseAuth, sendPasswordRecovery } from "../services/auth/supabaseClient";
+import { authApi } from "../services/api/auth";
 
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -14,12 +16,15 @@ export default function ForgotPassword() {
     setLoading(true);
     setError("");
     setMessage("");
-    setTimeout(() => {
-      setMessage(
-        "If an account exists with this email, a reset token has been generated."
-      );
+    try {
+      if (isSupabaseAuth) await sendPasswordRecovery(email.trim());
+      else await authApi.forgotPassword(email.trim());
+      setMessage("If an account exists with this email, you'll receive a reset link shortly. Check your inbox and spam folder.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not request password reset");
+    } finally {
       setLoading(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -107,8 +112,9 @@ export default function ForgotPassword() {
               </div>
             </div>
 
-            <motion.button
+            {import.meta.env.VITE_GOOGLE_AUTH_ENABLED === "true" && isSupabaseAuth && <motion.button
               type="button"
+              onClick={() => void beginGoogleLogin().catch(e => setError(e instanceof Error ? e.message : "Google sign-in unavailable"))}
               className="w-full flex items-center justify-center gap-3 border-2 border-gray-100 rounded-xl py-3 text-gray-700 hover:bg-gray-50 transition-all"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -134,7 +140,7 @@ export default function ForgotPassword() {
                 />
               </svg>
               Continue with Google
-            </motion.button>
+            </motion.button>}
           </div>
 
           {/* Right Side - Animated Character */}
