@@ -64,3 +64,26 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
             "status": "no_deadline" if deadline is None else "deadline_passed" if deadline < today else
                       "capacity_shortfall" if gap else "coverage_gap" if totals["missing_skills"] else "inventory_fits",
             "note": "Released inventory estimate only. Future learning, retests, review and repair can require additional time. Blocked activities are not yet eligible."}
+
+def scope_skills(preferences):
+    from app.services.skill_taxonomy import all_canonical_ids
+    from app.services.prerequisite_graph import SKILL_PREREQUISITES
+    from app.data.company_blueprints import get_blueprint
+    from app.services.company_lens import role_weights
+    language = preferences.get("language", "python")
+    selected = set()
+    for target in preferences.get("targets", []):
+        bp = get_blueprint(target["company_id"])
+        if bp:
+            selected.update(s for s, weight in role_weights(bp, target["role_id"], target["company_id"]).items() if weight > 0)
+    canonical = set(all_canonical_ids())
+    if not selected:
+        selected = canonical
+    selected = {s for s in selected & canonical if s.split(".", 1)[0] not in LANGUAGES - {language}}
+    pending = list(selected)
+    while pending:
+        for prerequisite in SKILL_PREREQUISITES.get(pending.pop(), {}).get("prerequisites", []):
+            if prerequisite in canonical and prerequisite not in selected and prerequisite.split(".", 1)[0] not in LANGUAGES - {language}:
+                selected.add(prerequisite)
+                pending.append(prerequisite)
+    return selected
