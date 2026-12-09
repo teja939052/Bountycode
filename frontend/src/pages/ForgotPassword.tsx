@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Mail, ArrowLeft, Send } from "lucide-react";
 import { motion } from "framer-motion";
-import { beginGoogleLogin, isSupabaseAuth, sendPasswordRecovery } from "../services/auth/supabaseClient";
+import { beginGoogleLogin, isSupabaseAuth, isSupabaseGoogle, sendPasswordRecovery } from "../services/auth/supabaseClient";
 import { authApi } from "../services/api/auth";
 
 export default function ForgotPassword() {
@@ -112,7 +112,7 @@ export default function ForgotPassword() {
               </div>
             </div>
 
-            {import.meta.env.VITE_GOOGLE_AUTH_ENABLED === "true" && isSupabaseAuth && <motion.button
+            {import.meta.env.VITE_GOOGLE_AUTH_ENABLED === "true" && isSupabaseGoogle && <motion.button
               type="button"
               onClick={() => void beginGoogleLogin().catch(e => setError(e instanceof Error ? e.message : "Google sign-in unavailable"))}
               className="w-full flex items-center justify-center gap-3 border-2 border-gray-100 rounded-xl py-3 text-gray-700 hover:bg-gray-50 transition-all"
