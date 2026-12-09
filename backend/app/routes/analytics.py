@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+from uuid import UUID
 from app.database import get_session
 from app.middleware.auth import optional_get_current_user
 from app.middleware.auth import get_current_user
@@ -63,5 +64,5 @@ async def track_page_view(
             now(), to_char(now() at time zone 'UTC', 'YYYY-MM-DD'),
             extract(hour from now() at time zone 'UTC')::int
         )
-    """), {"path": body.path, "user_id": user["id"] if user else None})
+    """), {"path": body.path, "user_id": UUID(user["id"]) if user else None})
     return {"accepted": True}
