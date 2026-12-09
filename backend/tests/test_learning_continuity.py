@@ -34,3 +34,13 @@ def test_retention_priority_respects_calendar_day_and_bounds():
 def test_repair_priority_does_not_invent_review_dates():
     assert check_priority("dsa.binary_search", {}, {"dsa.binary_search"}, DAY) == (0., 1.)
     assert check_priority("dsa.binary_search", {}, set(), DAY) == (0., 0.)
+
+
+def test_adaptive_difficulty_uses_evidence_not_self_report_alone():
+    from app.services.learning_continuity import adaptive_difficulty
+    beginner = {"distinct_questions": 18, "mastery_probability": .2}
+    advanced = {"distinct_questions": 18, "mastery_probability": .92}
+    assert adaptive_difficulty(.8, "easy", beginner) > adaptive_difficulty(.8, "hard", beginner)
+    assert adaptive_difficulty(.8, "hard", advanced) > adaptive_difficulty(.8, "easy", advanced)
+    assert adaptive_difficulty(.8, "hard", {"distinct_questions": 2, "mastery_probability": 1}) == .8
+    assert adaptive_difficulty(.8, "easy", {"distinct_questions": 18, "mastery_probability": float("nan")}) == .8
