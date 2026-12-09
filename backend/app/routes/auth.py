@@ -349,6 +349,8 @@ async def update_profile(
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase" and req.email:
+        raise HTTPException(410, "Change your email through Supabase Auth, not the legacy profile endpoint")
     auth_service = PostgresAuthService(session)
     updates = {}
     if req.name:
@@ -372,6 +374,8 @@ async def change_password(
     user=Depends(get_current_user),
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "Change password through Supabase Auth")
     auth_service = PostgresAuthService(session)
     valid, msg = PasswordValidator.validate(req.new_password)
     if not valid:
@@ -400,6 +404,8 @@ async def forgot_password(
     req: ForgotPasswordRequest,
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "Password recovery is handled by Supabase Auth")
     auth_service = PostgresAuthService(session)
 
     user = await auth_service.get_user_by_email(req.email)
@@ -425,6 +431,8 @@ async def reset_password(
     req: ResetPasswordRequest,
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "Password recovery is handled by Supabase Auth")
     auth_service = PostgresAuthService(session)
 
     user = await auth_service.get_user_by_email(req.email)
@@ -523,6 +531,8 @@ async def verify_email(
     req: VerifyEmailRequest,
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "Verify email through Supabase Auth")
     auth_service = PostgresAuthService(session)
 
     user = await auth_service.verify_email_token(req.token)
@@ -552,6 +562,8 @@ def _google_config():
 
 @router.get("/google")
 async def google_login():
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "Use Supabase Google OAuth")
     origin, callback = _google_config()
     state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
@@ -578,6 +590,8 @@ async def google_callback(
     request: Request,
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "Use Supabase Google OAuth")
     origin, callback = _google_config()
 
     def finish(destination):
