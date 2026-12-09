@@ -42,7 +42,6 @@ const CelebrationOverlay = lazy(
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import ReleasedPracticePage from "./pages/ReleasedPracticePage";
-import JourneyTeaching from "./components/learning/experience/JourneyTeaching";
 import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
@@ -181,7 +180,7 @@ function AnimatedRoutes() {
   return (
     <Routes location={location} key={location.pathname}>
       <Route path="/" element={<LaunchLanding />} />
-      <Route path="/demo/journey" element={<div className="min-h-screen bg-[#f5f7f4] p-4 sm:p-8"><div className="mx-auto max-w-[1400px]"><JourneyTeaching demoOnly/></div></div>} />
+      <Route path="/demo/journey" element={<Navigate to="/prepare?area=journey" replace />} />
       <Route path="/login" element={<LaunchAuth key="login" mode="login" />} />
       <Route path="/register" element={<LaunchAuth key="register" mode="register" />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -196,7 +195,7 @@ function AnimatedRoutes() {
 <Route path="/coding-academy" element={<CodingAcademy />} />
 <Route path="/target" element={<TargetPage />} />
 <Route path="/loops" element={<LoopsVertical />} />
-<Route path="/gamification" element={<GamificationDashboard />} />
+
 <Route path="/content" element={<ContentBundles />} />
       <Route
         path="/onboarding"
@@ -217,6 +216,7 @@ function AnimatedRoutes() {
         }
       >
         <Route path="/dashboard" element={<LaunchDashboard />} />
+        <Route path="/gamification" element={<GamificationDashboard />} />
         <Route
           path="/student-dashboard"
           element={<Navigate to="/dashboard" replace />}
@@ -797,7 +797,8 @@ function PageSuspense({ children }) {
 
 function AppContent() {
   const launchLocation = useLocation();
-  const focusedLaunch = ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname);
+  const signedIn = useAuthStore(s => Boolean(s.user));
+  const focusedLaunch = signedIn || ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname) || launchLocation.pathname.startsWith("/prepare");
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({
@@ -928,7 +929,7 @@ function AppContent() {
             {!focusedLaunch && <BottomNav />}
           </Suspense>
         </div>
-        <div className="h-16 md:hidden" />
+        {!focusedLaunch && <div className="h-16 md:hidden" />}
       </div>
     </>
   );
