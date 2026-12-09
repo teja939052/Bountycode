@@ -1,3 +1,4 @@
+import RewardHud from '../components/learning/experience/RewardHud';
 import {useCallback,useEffect,useState,useRef,type FormEvent} from "react";
 import {Link,useNavigate} from "react-router-dom";
 import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,Clock,Target,RefreshCw,Layers,LayoutDashboard,Code2,Building2,ClipboardCheck,BarChart3,Settings2,LogOut,ChevronDown,Menu,X,Play,Flame} from "lucide-react";
@@ -19,7 +20,7 @@ function validate(key:keyof Data,value:any){if(!value||typeof value!=="object")t
 const fmt=(n:number|undefined|null)=>n==null?"—":String(n);
 const duration=(n:number)=>n>=60?Math.floor(n/60)+"h"+(n%60?" "+n%60+"m":""):n+"m";
 function Status({result}:{result:Result<unknown>}){return result.status==="loading"?<p role="status" className="db-muted">Loading live data…</p>:result.status==="error"?<p role="alert" className="db-muted">Could not load this section. Refresh to retry.</p>:null}
-const navigation=[{label:"Today",to:"/dashboard",icon:LayoutDashboard},{label:"Learn",to:"/prepare?area=journey",icon:BookOpen},{label:"Practice",to:"/prepare?area=practice",icon:Code2},{label:"Placements",to:"/prepare?area=companies",icon:Building2},{label:"Progress",to:"/prepare?area=progress",icon:BarChart3}];
+const navigation=[{label:"Today",to:"/dashboard",icon:LayoutDashboard},{label:"Journey",to:"/prepare?area=journey",icon:BookOpen},{label:"Practice",to:"/prepare?area=practice",icon:Code2},{label:"Placements",to:"/prepare?area=companies",icon:Building2},{label:"Progress",to:"/prepare?area=progress",icon:BarChart3}];
 function DeskNav({open,onClose}:{open:boolean;onClose:()=>void}){
  const user=useAuthStore(s=>s.user),logout=useAuthStore(s=>s.logout),navigate=useNavigate();
  const [signingOut,setSigningOut]=useState(false);
@@ -55,6 +56,7 @@ export default function DashboardOverview(){
  <main className="db-content" id="dashboard-content"><header className="db-topbar"><div className="db-breadcrumb"><button className="db-menu-toggle" onClick={()=>setMenu(true)} aria-label="Open navigation" aria-expanded={menu}><Menu size={22}/></button><span>Workspace</span><span className="db-slash">/</span><strong>Today</strong></div><div className="db-actions"><button className="db-icon-button" onClick={reload} aria-label="Refresh dashboard" title="Refresh dashboard"><RefreshCw size={17}/></button><Link className="db-top-settings" to="/prepare?area=profile"><Settings2 size={16}/> Preferences</Link></div></header>
  <div className="db-inner">
  <section className="db-welcome"><div><p className="db-kicker">{dateLabel}</p><h1>Welcome, {firstName}<span>.</span></h1><p>Your next activity and the work that matters today.</p></div><span className="db-live"><i className={data.today.status==="ready"?"db-live-on":data.today.status==="error"?"db-live-error":""}/>{data.today.status==="ready"?"Plan loaded":data.today.status==="error"?"Plan unavailable":"Loading plan"}</span></section>
+ <RewardHud/>
  <div className="db-top-grid db-priority-grid"><section className="db-focus" aria-labelledby="db-focus-heading"><div className="db-focus-copy"><div className="db-overline"><span className="db-focus-badge"><Play size={13} fill="currentColor"/> YOUR NEXT MOVE</span><span>{next?next.kind.replaceAll("_"," "):"Daily preparation"}</span></div>
  <h2 id="db-focus-heading">{next?next.title:plan?.status==="rest_day"?"Take a well-earned rest.":plan?.status==="completed_available"?"Today's work is complete.":plan?"Build your foundations.":"Your next session."}</h2>
  <div className="db-focus-description">{next?<p>{next.reason.join(" · ")||"Continue the next eligible activity in your personal plan."}</p>:plan?<p>{planEmptyMessage(plan)}</p>:<Status result={data.today}/>}</div>
