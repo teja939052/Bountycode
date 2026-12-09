@@ -39,3 +39,26 @@ def retention_priority(due_at, day):
 
 def check_priority(skill, due_by_skill, repair_skills, day):
     return retention_priority(due_by_skill.get(skill), day), 1.0 if skill in repair_skills else 0.0
+
+
+def adaptive_difficulty(base_fit, difficulty, evidence):
+    """Blend onboarding fit with measured skill-specific performance.
+
+    This heuristic changes ranking only. It never changes mastery thresholds,
+    unlocks prerequisites or claims a calibrated success probability.
+    """
+    from math import isfinite
+    if not evidence or evidence.get("status") == "insufficient_evidence":
+        return base_fit
+    count = evidence.get("distinct_questions", 0)
+    p = evidence.get("mastery_probability")
+    if type(count) is not int or count < 3 or isinstance(p, bool) or not isinstance(p, (int, float)) or not isfinite(p) or not 0 <= p <= 1:
+        return base_fit
+    difficulty = {"easy":"beginner","medium":"intermediate","hard":"advanced"}.get(difficulty,difficulty)
+    desired = 0 if p < .45 else 1 if p < .8 else 2
+    rank = {"beginner":0,"intermediate":1,"advanced":2,"expert":3}.get(difficulty)
+    if rank is None:
+        return base_fit
+    fit = max(.35, 1.0 - .25 * abs(rank-desired))
+    weight = min(.8, count / (count + 6))
+    return max(0., min(1., (1-weight)*base_fit + weight*fit))
