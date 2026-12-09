@@ -468,7 +468,7 @@ export default function LessonPlayer() {
       });
       setAssessmentResult(result);
       setAssessmentError(result.passed
-        ? "Knowledge check passed. Verified completion and mastery are not recorded by this check."
+        ? ""
         : "Review the explanations and retry the knowledge check.");
     } catch (error: any) {
       setAssessmentError(error?.message || "Unable to check answers.");
@@ -641,7 +641,7 @@ export default function LessonPlayer() {
           })}
         </div>
 
-        {assessmentResult?.passed && <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug}/>}
+        {assessmentResult?.passed && <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug} saved={assessmentResult.formative_progress_saved}/>}
         {assessmentResult && !assessmentResult.passed && (
           <div className="flex flex-col gap-2">
             <button
