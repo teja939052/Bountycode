@@ -280,7 +280,7 @@ async def get_current_user_ws(
     Sec-WebSocket-Protocol: bountycode-auth.<token>.
     Legacy mode retains the httpOnly cookie and optional old query token.
     """
-    if settings.AUTH_PROVIDER == "supabase":
+    if settings.AUTH_PROVIDER in ("supabase", "hybrid"):
         from app.services.supabase_identity import current_app_user
 
         protocols = [
@@ -291,10 +291,11 @@ async def get_current_user_ws(
             (p[len("bountycode-auth."):] for p in protocols
              if p.startswith("bountycode-auth.")), None
         )
-        if not supplied:
+        if supplied:
+            async with get_session_factory()() as session:
+                return _finalize_user(await current_app_user(session, supplied))
+        if settings.AUTH_PROVIDER == "supabase":
             raise HTTPException(status_code=401, detail="Missing WebSocket session")
-        async with get_session_factory()() as session:
-            return _finalize_user(await current_app_user(session, supplied))
 
     raw = websocket.cookies.get(COOKIE_NAME) or token
     if not raw:
@@ -378,11 +379,26 @@ async def get_current_user(
     Raises:
         HTTPException: 401 if the token is missing, invalid, or the user does not exist.
     """
-    if settings.AUTH_PROVIDER == "supabase":
+    if settings.AUTH_PROVIDER in ("supabase", "hybrid"):
+        # In hybrid mode, existing password sessions remain valid while Google
+        # identities use exclusively Supabase Auth. JWT issuer here is a routing
+        # hint, never an authorization decision: current_app_user verifies the
+        # Supabase token's signature/claims before trusting its identity.
         from app.services.supabase_identity import current_app_user
-        token = _extract_token(request, credentials)
-        authenticated_user = await current_app_user(session, token)
-        return _finalize_user(authenticated_user)
+        supplied = _extract_token(request, credentials)
+        use_supabase = settings.AUTH_PROVIDER == "supabase"
+        if not use_supabase:
+            try:
+                unverified = jwt.get_unverified_claims(supplied)
+                use_supabase = (
+                    unverified.get("iss") ==
+                    settings.SUPABASE_AUTH_URL.rstrip("/") + "/auth/v1"
+                )
+            except (JWTError, ValueError, TypeError):
+                pass
+        if use_supabase:
+            authenticated_user = await current_app_user(session, supplied)
+            return _finalize_user(authenticated_user)
 
     try:
         token = _extract_token(request, credentials)
