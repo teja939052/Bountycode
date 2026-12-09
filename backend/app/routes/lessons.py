@@ -54,6 +54,47 @@ async def list_all_lessons(track: Optional[str] = None, user=Depends(get_current
     return {"lessons": [lesson for raw in await list_lessons(track=track) if (lesson := await _catalog_item(raw)) is not None]}
 
 
+@router.get("/journey")
+async def released_journey(user=Depends(get_current_user), session=Depends(get_session)):
+    """Released lessons with the learner's current-version formative passes.
+
+    One owned session query, no answer keys, no client-generated completion.
+    """
+    from sqlalchemy import select
+    from app.models.learning import LearningSession
+    from app.services.formative_progress import PREFIX, STATE
+    from app.content.lesson_access import lesson_skill_id
+
+    rows = (await session.execute(select(
+        LearningSession.lesson_id, LearningSession.content_version,
+        LearningSession.step_results, LearningSession.simulation_states,
+    ).where(
+        LearningSession.user_id == UUID(str(user["id"])),
+        LearningSession.state == STATE,
+        LearningSession.completed.is_(True),
+    ))).all()
+    passed = {
+        (row.lesson_id.removeprefix(PREFIX), row.content_version,
+         (row.simulation_states or {}).get("skill_id"))
+        for row in rows
+        if row.lesson_id.startswith(PREFIX)
+        and (row.step_results or {}).get("formative_pass") is True
+    }
+    lessons = []
+    seen = set()
+    for raw in await list_lessons():
+        item = await _catalog_item(raw)
+        if not item or not item["released"] or item["id"] in seen:
+            continue
+        authored = get_lesson_dict(item["id"])
+        skill = lesson_skill_id(authored)
+        version = str(authored.get("content_version", authored.get("version")))
+        lessons.append({**item, "skill_id": skill,
+                        "formative_passed": (item["id"], version, skill) in passed})
+        seen.add(item["id"])
+    return {"lessons": lessons}
+
+
 @router.get("/search")
 async def search_lessons_route(q: str, track: Optional[str] = None, user=Depends(get_current_user)):
     """Search lessons by title, description, or step content."""
