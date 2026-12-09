@@ -228,7 +228,10 @@ class DailyPlanner:
         raw_deadline = preferences.get("preparation_deadline")
         general_deadline = date.fromisoformat(raw_deadline) if raw_deadline else None
         forecast_excluded = snapshot.get("forecast_excluded", frozenset())
-        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded]
+        from app.services.study_horizon import scope_skills
+        scope = scope_skills(preferences) if general_deadline is not None else None
+        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded
+                   and (scope is None or r.skill_id in scope)]
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
