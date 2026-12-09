@@ -66,6 +66,8 @@ async def register(
     request: Request = None,
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "This authentication route is retired; use Supabase Auth")
     auth_service = PostgresAuthService(session)
 
     existing = await auth_service.get_user_by_email(req.email)
@@ -139,6 +141,8 @@ async def login(
     request: Request,
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "This authentication route is retired; use Supabase Auth")
     auth_service = PostgresAuthService(session)
     check_login_rate_limit(req.email)
 
@@ -178,6 +182,8 @@ async def refresh_token(
     response: Response,
     session: AsyncSession = Depends(get_session),
 ):
+    if settings.AUTH_PROVIDER == "supabase":
+        raise HTTPException(410, "This authentication route is retired; use Supabase Auth")
     auth_service = PostgresAuthService(session)
 
     refresh_token = request.cookies.get("pp_refresh_token")
@@ -650,3 +656,44 @@ async def google_callback(
     set_auth_cookie(redirect, refresh_jwt, cookie_name="pp_refresh_token",
                     max_age=settings.JWT_REFRESH_EXPIRY_DAYS * 86400)
     return redirect
+
+
+# --- Supabase Auth cutover. Existing app user UUIDs remain authoritative. ---
+class ClaimLegacyAccountRequest(BaseModel):
+    password: str
+
+
+def _supabase_bearer(request: Request) -> str:
+    auth_header = request.headers.get("Authorization", "")
+    if not auth_header.startswith("Bearer ") or not auth_header[7:].strip():
+        raise HTTPException(401, "Supabase bearer token required")
+    if settings.AUTH_PROVIDER != "supabase":
+        raise HTTPException(503, "Supabase auth cutover is not enabled")
+    return auth_header[7:].strip()
+
+
+@router.post("/supabase/session")
+async def establish_supabase_session(
+    request: Request,
+    session: AsyncSession = Depends(get_session),
+):
+    """Idempotent app profile bootstrap; verified JWT + confirmed email required."""
+    from app.services.supabase_identity import establish_app_user
+    from app.middleware.auth import _finalize_user
+
+    user = await establish_app_user(session, _supabase_bearer(request))
+    return {"user": _finalize_user(user)}
+
+
+@router.post("/supabase/claim")
+async def claim_supabase_legacy_account(
+    data: ClaimLegacyAccountRequest,
+    request: Request,
+    session: AsyncSession = Depends(get_session),
+):
+    """Bind an existing app account only after proving its old password."""
+    from app.services.supabase_identity import claim_legacy_user
+    from app.middleware.auth import _finalize_user
+
+    user = await claim_legacy_user(session, _supabase_bearer(request), data.password)
+    return {"user": _finalize_user(user)}
