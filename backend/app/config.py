@@ -45,6 +45,11 @@ class Settings(BaseSettings):
     SUPABASE_DB_URL: str = os.getenv("SUPABASE_DB_URL", "")
     REDIS_URL: str = os.getenv("REDIS_URL", "")
 
+    # Auth migration: do not enable on Render until frontend, SMTP and providers are ready.
+    AUTH_PROVIDER: str = os.getenv("AUTH_PROVIDER", "legacy")
+    SUPABASE_AUTH_URL: str = os.getenv("SUPABASE_AUTH_URL", "")
+    SUPABASE_PUBLISHABLE_KEY: str = os.getenv("SUPABASE_PUBLISHABLE_KEY", "")
+
     # JWT
     JWT_SECRET: str = os.getenv("JWT_SECRET", "")
     JWT_ALGORITHM: str = "HS256"
