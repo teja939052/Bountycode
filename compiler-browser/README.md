@@ -38,6 +38,8 @@ python compiler-browser/validate-contracts.py
 
 The extractor uses only explicit function names, reference code and existing test-case shapes. The validator runs Python reference solutions where the candidate shape is unambiguous and records failures plus negative comparator checks. Both reports remain UNVERIFIED sidecar evidence; human review and the normal trust pipeline are still required before a contract can serve students.
 
+The audit report is a versioned sidecar registry (`bountycode-contract-registry/v1`). It classifies every bank entry as `function_contract`, `standard_io_candidate`, or `noncoding_grader`, records the four-language availability evidence present in the source, and keeps contract completeness separate from trust status. Validation runs reference code in short-lived isolated Python subprocesses with a two-second timeout, a 64 KiB output cap, a minimal environment, strict typed comparisons, and no promotion path. This is reference evidence only; it is not four-language browser certification and it does not execute deliberately wrong student programs.
+
 ## Automated deployed-host smoke
 With Playwright and Chromium installed in the execution environment, run `node compiler-browser/smoke.mjs https://bountycode.pages.dev https://your-separate-runner-origin`. It exercises 16 real browser checks: stdin/library use, EOF, compile error, and loop termination in each language. It must be supplemented by the remaining manual security/device matrix. No deployed-host smoke run was completed in the initial authoring environment because networked runtime downloads were unavailable.
 
