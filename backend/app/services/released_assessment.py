@@ -151,11 +151,11 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
             "content_version":version,"grading_version":"reserved-mcq-v1",
             "server_graded":True,"submitted_answer":option_id,"source":"released_assessment",
             "idempotency_key":"assessment:"+str(row.id),"hints_used":0,"attempt_number":1},
-        award_reward=False,assessment_session_id=row.id,encounter_id=UUID(row.simulation_states["encounter_id"]))
+        award_reward=verdict["correct"],assessment_session_id=row.id,encounter_id=UUID(row.simulation_states["encounter_id"]))
     if not result.get("bkt_updated"):
         raise HTTPException(409,"Independent evidence was not accepted")
     outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
-        "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"]}
+        "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],"xp_awarded":int(result.get("xp_awarded",0) or 0)}
     row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
     row.completed = True
     row.completed_at = datetime.now(timezone.utc)
