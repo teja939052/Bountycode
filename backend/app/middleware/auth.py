@@ -348,6 +348,12 @@ async def get_current_user(
     Raises:
         HTTPException: 401 if the token is missing, invalid, or the user does not exist.
     """
+    if settings.AUTH_PROVIDER == "supabase":
+        from app.services.supabase_identity import current_app_user
+        token = _extract_token(request, credentials)
+        authenticated_user = await current_app_user(session, token)
+        return _finalize_user(authenticated_user)
+
     try:
         token = _extract_token(request, credentials)
         payload = decode_token(token)
