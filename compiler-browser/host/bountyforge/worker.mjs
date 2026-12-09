@@ -30,6 +30,11 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       const out = new TextDecoder(), err = new TextDecoder();
       py.setStdout({write(buffer){append("stdout",out.decode(buffer,{stream:true}));return buffer.length;}});
       py.setStderr({write(buffer){append("stderr",err.decode(buffer,{stream:true}));return buffer.length;}});
+      // Guest Python can bridge to JS. No credentials live on this origin; additionally
+      // disable network, persistent storage and nested-worker entry points after initialization.
+      for (const key of ["fetch","XMLHttpRequest","WebSocket","EventSource","WebTransport","Worker","SharedWorker","BroadcastChannel","indexedDB","caches","importScripts","postMessage"]) {
+        try { Object.defineProperty(self,key,{value:undefined,writable:false,configurable:false}); } catch { /* CSP remains the network boundary */ }
+      }
       running = true; send({type:"running"});
       try {
         // Compile explicitly, then execute in fresh Python globals.
@@ -49,7 +54,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
         import("./vendor/browsercc/dist/index.js"), import("./vendor/wasi/dist/index.js")
       ]);
       const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",
-        flags:language==="c"?["-std=c17","-O0"]:["-std=c++17","-O0","-fno-exceptions"]});
+        flags:language==="c"?["-std=c17","-O0","-Wl,--max-memory=67108864"]:["-std=c++17","-O0","-fno-exceptions","-Wl,--max-memory=67108864"]});
       if (!build.module) { result(1,build.compileOutput||"Compilation failed"); return; }
       const out = new TextDecoder(), err = new TextDecoder();
       const fds = [new OpenFile(new File(new TextEncoder().encode(stdin))),

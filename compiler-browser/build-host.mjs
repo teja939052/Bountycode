@@ -1,6 +1,7 @@
 // Run on a networked Linux builder. No credentials or backend are required.
 import {execFileSync} from "node:child_process";
-import {cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync} from "node:fs";
+import {cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync, existsSync, readdirSync, statSync} from "node:fs";
+import {createHash} from "node:crypto";
 import {join, resolve, dirname} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
@@ -12,6 +13,7 @@ const parents=(process.env.BOUNTYFORGE_PARENTS||"").split(",").filter(Boolean).m
   return url.origin;
 });
 if(!parents.length) throw new Error("Set BOUNTYFORGE_PARENTS to allowed application origins.");
+if (existsSync(out) && readdirSync(out).length) throw new Error("Build into a new or empty output directory.");
 mkdirSync(out,{recursive:true});
 cpSync(join(root,"host"),out,{recursive:true});
 const host=join(out,"bountyforge");
@@ -30,6 +32,12 @@ function replaceOnce(path,oldValue,newValue){
 }
 try {
   pack("browsercc@0.1.1","browsercc");
+  // BrowserCC hardcodes the clang++ driver even for .c input. Select driver mode explicitly.
+  const cc=join(host,"vendor/browsercc/dist/index.js");
+  const ccSource=readFileSync(cc,"utf8");
+  const patched=ccSource.replace(/clang\.callMain\(\[inputName,\s*\.\.\.flags,\s*["\']-###["\']\]\)/,'clang.callMain(["-x", inputName.endsWith(".c") ? "c" : "c++", inputName, ...flags, "-###"])');
+  if(patched===ccSource) throw new Error("BrowserCC driver patch anchor changed");
+  writeFileSync(cc,patched);
   pack("@bjorn3/browser_wasi_shim@0.4.2","wasi");
   pack("pyodide@0.27.7","pyodide");
   const upstream=join(tmp,"ristretto");
@@ -55,5 +63,24 @@ try {
   run("npm",["run","build"],web);
   cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
   cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
-  console.log("Built all runtime assets in "+out);
+  const required=["bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/clang.wasm","bountyforge/vendor/browsercc/dist/lld.wasm","bountyforge/vendor/browsercc/dist/sysroot.tar","bountyforge/vendor/wasi/dist/index.js","bountyforge/vendor/pyodide/pyodide.mjs","bountyforge/vendor/pyodide/pyodide.asm.wasm","bountyforge/vendor/pyodide/python_stdlib.zip","ristretto/bountyforge/index.html"];
+  for(const file of required) if(!existsSync(join(out,file))) throw new Error("Missing runtime asset: "+file);
+  // Remove upstream playground entry pages; keep only our allowlisted bridge.
+  rmSync(join(out,"ristretto/playground"),{recursive:true,force:true});
+  rmSync(join(out,"ristretto/jshell"),{recursive:true,force:true});
+  cpSync(join(root,"serve-host.mjs"),join(out,"serve-host.mjs"));
+  const csp="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors "+parents.join(" ")+"; base-uri 'none'; form-action 'none'; object-src 'none'";
+  writeFileSync(join(out,"host-policy.json"),JSON.stringify({parents,csp},null,2));
+  const inventory=[];
+  function scan(dir){
+    for(const name of readdirSync(dir).sort()){
+      const file=join(dir,name);
+      if(statSync(file).isDirectory()) scan(file);
+      else {const bytes=readFileSync(file);inventory.push({path:file.slice(out.length+1),size:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}
+    }
+  }
+  scan(out);
+  writeFileSync(join(out,"runtime-inventory.json"),JSON.stringify(inventory,null,2));
+  console.log("Built "+inventory.length+" runtime assets in "+out+"; "+inventory.filter(f=>f.size>25*1024*1024).length+" exceed Pages' per-file limit.");
+  console.log("Do not deploy until redistribution notices/source obligations are reviewed and smoke tests pass.");
 } finally {rmSync(tmp,{recursive:true,force:true});}
