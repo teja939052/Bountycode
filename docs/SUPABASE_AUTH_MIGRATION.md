@@ -23,6 +23,38 @@ Do not merge or flip flags until the tests and provider configuration pass.
 - Only explicitly allowlisted owner email(s), in Render `ADMIN_EMAILS`, can
   access `/admin`; the backend independently enforces `require_admin`.
 
+## Google OAuth redirect URI — verified 2026-12-09
+
+Supabase displays a **fixed Google OAuth callback** for this project:
+`https://sybbglsolcaczclwtrao.supabase.co/auth/v1/callback`.
+**Do not change it** and do not put the Cloudflare Pages URL in Google Cloud
+**Authorized redirect URIs** instead.
+
+Two callbacks have distinct jobs:
+
+1. Google Cloud Console > APIs & Services > Credentials > the OAuth 2.0
+   **Web application** client used by Supabase > **Authorized redirect URIs**:
+   `https://sybbglsolcaczclwtrao.supabase.co/auth/v1/callback`
+   (exact path, no trailing slash). Save.
+2. Supabase Dashboard > Authentication > URL Configuration > **Site URL**:
+   `https://bountycode.pages.dev`; **Redirect URLs**:
+   `https://bountycode.pages.dev/auth/callback` and the
+   `?next=reset-password` variant.
+3. BountyCode's `beginGoogleLogin` requests `/auth/v1/authorize` with a
+   PKCE challenge and `redirect_to=https://bountycode.pages.dev/auth/callback`.
+   Supabase handles the intermediate callback from Google, then sends users
+   to that SPA route to exchange the session. This is intentional.
+
+**Live smoke test:** Once Google was enabled in Supabase, starting OAuth via
+`/auth/v1/authorize` reached Google's authentication endpoint but landed on
+`redirect_uri_mismatch`: Google's Web OAuth client did not allow the fixed
+Supabase callback. This is a **Google Cloud Credentials setting**, not a
+frontend `redirect_to` bug. Update and save the correct OAuth 2.0 Web
+client's Authorized redirect URI, then retest from the deployed SPA.
+
+A regression test in `frontend/src/services/auth/supabaseClient.test.ts`
+verifies the SPA redirect parameter is distinct from the fixed Google callback.
+
 ## Supabase one-time configuration
 
 1. Supabase Auth > URL Configuration:
