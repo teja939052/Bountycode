@@ -1,5 +1,5 @@
 import { requestWithRetry as request, clearApiCache } from "./request.ts";
-import { isSupabaseAuth, signInWithPassword, signUpWithPassword, syncAppProfile, signOutSupabase, sendPasswordRecovery, changeSupabasePassword } from "../auth/supabaseClient";
+import { isSupabaseAuth, hasSupabaseSession, signInWithPassword,, signUpWithPassword, syncAppProfile, signOutSupabase, sendPasswordRecovery, changeSupabasePassword } from "../auth/supabaseClient";
 import type {
   AuthUser,
   LoginResponse,
@@ -40,11 +40,12 @@ export const authApi = {
 
   logout(): Promise<void> {
     if (isSupabaseAuth) return signOutSupabase();
+    if (hasSupabaseSession()) return signOutSupabase().then(() => request("/api/v1/auth/logout", { method: "POST" })).then(() => undefined);
     return request("/api/v1/auth/logout", { method: "POST" });
   },
 
   getMe(): Promise<AuthUser> {
-    if (isSupabaseAuth) return syncAppProfile().then(({ user }) => user);
+    if (isSupabaseAuth || hasSupabaseSession()) return syncAppProfile().then(({ user }) => user);
     return request("/api/v1/auth/me");
   },
 
@@ -109,7 +110,4 @@ export const authApi = {
     clearApiCache();
   },
 
-  googleLogin(): string {
-    return "/api/v1/auth/google";
-  },
 };
