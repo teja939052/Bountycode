@@ -71,19 +71,22 @@ export function CodeEditor({
         </div>
       </div>
 
-      {/* Editor area */}
-      <div className="flex-1 p-3 font-mono text-sm text-text-primary bg-white overflow-auto" style={{ fontSize }}>
-        {code.split("\n").map((line, i) => (
-          <div key={i} className="flex" style={{ lineHeight: "1.5" }}>
-            {showLineNumbers && (
-              <span className="w-5 text-right pr-2 text-brand-muted select-none">{i + 1}</span>
-            )}
-            <span onChange={handleChange} contentEditable={!readOnly} className="block">
-              {line === "" ? <span className="text-transparent"> </span> : line}
-            </span>
-          </div>
-        ))}
-        {code.split("\n").length === 0 && <div className="text-brand-muted text-xs italic">Start typing your code here...</div>}
+      {/* A controlled textarea is intentional: contentEditable spans do not emit
+          React change events reliably and used to lose student edits on rerender. */}
+      <div className="flex-1 flex min-h-0 bg-white">
+        {showLineNumbers && <pre aria-hidden="true" className="select-none overflow-hidden border-r border-brand-primary/5 px-2 py-3 text-right font-mono text-xs leading-6 text-brand-muted">{code.split("\n").map((_, i) => `${i + 1}\n`)}</pre>}
+        <textarea
+          ref={editorRef}
+          aria-label={`${language} source code`}
+          value={code}
+          onChange={handleChange}
+          readOnly={readOnly}
+          spellCheck={false}
+          wrap={wrapLines ? "soft" : "off"}
+          placeholder="Start typing your code here..."
+          className="min-h-[18rem] flex-1 resize-none overflow-auto bg-white p-3 font-mono text-sm leading-6 text-text-primary outline-none"
+          style={{ fontSize }}
+        />
       </div>
     </div>
   );
@@ -232,6 +235,7 @@ export default function CodingWorkspace({
   const { starterCode, language, testCases, problemTitle, problemStatement, constraints, examples, functionName } = configuration;
   const [code, setCode] = useState(starterCode);
   const [currentLanguage, setCurrentLanguage] = useState(language);
+  const [drafts, setDrafts] = useState<Record<string, string>>(() => ({ [language]: starterCode }));
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
   const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
@@ -292,10 +296,20 @@ export default function CodingWorkspace({
     abortRef.current?.abort();
   }, []);
 
+  const handleLanguageChange = useCallback((nextLanguage: string) => {
+    setDrafts((previous) => ({ ...previous, [currentLanguage]: code }));
+    setCurrentLanguage(nextLanguage);
+    setCode(drafts[nextLanguage] ?? "");
+    setResults([]);
+    setSubmissionResult(null);
+    setCustomOutput(null);
+  }, [code, currentLanguage, drafts]);
+
   const handleSubmit = useCallback(async () => {
     setRunning(true);
     try {
-      const data = await api.questions.submitCode("current-problem", { code, language: currentLanguage });
+      if (!configuration.questionId) throw new Error("This practice item has no canonical question ID.");
+      const data = await api.questions.submitCode(configuration.questionId, { code, language: currentLanguage });
       const result = {
         score: data.score ?? 0,
         passed: data.passed ?? false,
@@ -320,7 +334,7 @@ export default function CodingWorkspace({
     } finally {
       setRunning(false);
     }
-  }, [code, currentLanguage, studentState, onSubmit, onComplete]);
+  }, [code, currentLanguage, configuration.questionId, studentState, onSubmit, onComplete]);
 
   const handleHint = useCallback((level: number) => {
     onHint?.(level);
@@ -379,7 +393,7 @@ export default function CodingWorkspace({
             code={code}
             language={currentLanguage}
             onCodeChange={setCode}
-            onLanguageChange={(next) => { setCurrentLanguage(next); setSubmissionResult(null); setResults([]); }}
+            onLanguageChange={handleLanguageChange}
             fontSize={14}
             wrapLines
             showLineNumbers
