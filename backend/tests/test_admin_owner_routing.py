@@ -90,3 +90,27 @@ async def test_cached_student_role_is_recalculated_for_server_pinned_owner(monke
     result = await auth.get_current_user(request, credentials, object())
     assert result["is_admin"] is True
     assert result["role"] == "admin"
+
+
+def test_only_pinned_owner_can_link_verified_gmail_with_google(monkeypatch):
+    monkeypatch.setattr(auth.settings, "ADMIN_USER_ID", str(uuid4()))
+    owner = user()
+    owner.google_id = None
+
+    # An ordinary student's matching Gmail address is insufficient.
+    assert auth_routes._can_link_pinned_google_owner(owner, owner.email) is False
+
+    monkeypatch.setattr(auth.settings, "ADMIN_USER_ID", str(owner.id))
+    owner.email = "sridevi72901@gmail.com"
+    assert auth_routes._can_link_pinned_google_owner(owner, owner.email) is True
+
+    # Never link a different provider identity, another email or another user.
+    assert auth_routes._can_link_pinned_google_owner(owner, "different@gmail.com") is False
+    assert auth_routes._can_link_pinned_google_owner(owner, "sridevi72901@example.com") is False
+    owner.google_id = "already-linked-google-subject"
+    assert auth_routes._can_link_pinned_google_owner(owner, owner.email) is False
+
+    # An invalid pin fails closed.
+    owner.google_id = None
+    monkeypatch.setattr(auth.settings, "ADMIN_USER_ID", "invalid-uuid")
+    assert auth_routes._can_link_pinned_google_owner(owner, owner.email) is False
