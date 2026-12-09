@@ -5,6 +5,7 @@ from uuid import uuid4
 
 import pytest
 from fastapi import Request, Response
+from fastapi.security import HTTPAuthorizationCredentials
 
 from app.middleware import auth
 from app.routes import auth as auth_routes
@@ -70,3 +71,22 @@ async def test_login_returns_admin_flags_immediately(monkeypatch):
     assert result["user"]["role"] == "admin"
     assert result["user"]["is_admin"] is True
     assert result["user"]["password_hash"] is None
+
+
+@pytest.mark.asyncio
+async def test_cached_student_role_is_recalculated_for_server_pinned_owner(monkeypatch):
+    owner = user()
+    monkeypatch.setattr(auth.settings, "ADMIN_USER_ID", str(owner.id))
+    monkeypatch.setattr(auth.settings, "ADMIN_EMAILS", "")
+    monkeypatch.setattr(auth.settings, "AUTH_PROVIDER", "legacy")
+    monkeypatch.setattr(auth, "decode_token", lambda token: {"type": "access", "user_id": str(owner.id)})
+    monkeypatch.setattr(auth.cache, "get", AsyncMock(return_value={
+        "id": str(owner.id), "email": owner.email, "is_admin": False, "role": None,
+    }))
+    request = Request({"type": "http", "method": "GET", "scheme": "https",
+                       "path": "/api/v1/auth/me", "query_string": b"", "headers": [],
+                       "client": ("127.0.0.1", 4321), "server": ("test", 443)})
+    credentials = HTTPAuthorizationCredentials(scheme="Bearer", credentials="test-access")
+    result = await auth.get_current_user(request, credentials, object())
+    assert result["is_admin"] is True
+    assert result["role"] == "admin"
