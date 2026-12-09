@@ -1,0 +1,167 @@
+# BountyCode — Supabase Auth cutover runbook
+
+Status: **IMPLEMENTED IN ISOLATED BRANCH / NOT APPROVED FOR PRODUCTION**
+
+Repo: `teja939052/Bountycode`, branch `feature/auth-migration`
+Project: `sybbglsolcaczclwtrao`
+Current production remains FastAPI-authenticated (`AUTH_PROVIDER=legacy`).
+Do not merge or flip flags until the tests and provider configuration pass.
+
+## Architecture
+
+- Cloudflare Pages hosts the Vite SPA.
+- Browser calls **Supabase Auth directly** for Google PKCE, email registration,
+  password sign-in, verification, recovery, refresh and logout. There is no
+  Render redirect for Google authentication.
+- FastAPI remains the PostgreSQL-backed application API. In Supabase mode,
+  app API requests require a validated Supabase bearer JWT. The app persists
+  its existing `public.users.id` UUID as the identifier for student progress,
+  plans and payments; `users.supabase_auth_user_id` is an identity link.
+- In HS256 projects, backend validates tokens via the Supabase Auth /user API
+  (a bounded cache avoids calling it for every app request); for asymmetric
+  tokens, validates JWKS, algorithm, issuer and audience.
+- Only explicitly allowlisted owner email(s), in Render `ADMIN_EMAILS`, can
+  access `/admin`; the backend independently enforces `require_admin`.
+
+## Supabase one-time configuration
+
+1. Supabase Auth > URL Configuration:
+   - Site URL: `https://bountycode.pages.dev` (replace with owned domain).
+   - Allowed redirects: `https://bountycode.pages.dev/auth/callback`
+     and `https://bountycode.pages.dev/auth/callback?next=reset-password`.
+     Include the corresponding preview URLs for testing, not unrestricted
+     redirect wildcards.
+2. Supabase Auth > Providers > Google:
+   - Enable Google and provide your Google OAuth client ID/secret.
+   - In Google Cloud OAuth authorized redirect URIs add
+     `https://sybbglsolcaczclwtrao.supabase.co/auth/v1/callback`.
+     **Do not use the Render callback** after cutover.
+   - Configure consent-screen branding, publication status and test users
+     as required by Google. Existing Render Google configuration does not
+     automatically enable the Supabase Google provider.
+3. Supabase Auth > Email: enable email sign-in, confirmation and email
+   verification. Use a real custom SMTP provider for sending outside
+   authorized project-team addresses.
+4. Resend:
+   - Verify a domain/subdomain you control; `pages.dev` alone does not
+     confer permission to send email as `@bountycode.pages.dev`.
+   - Configure SPF, DKIM and ideally DMARC using Resend's DNS instructions.
+   - Use Supabase Auth > SMTP settings with Resend's documented SMTP host
+     `smtp.resend.com`, user `resend`, TLS port `465` or `587`,
+     a scoped credential, and a verified `From` address.
+   - Do not put SMTP credentials or Resend API keys in frontend variables,
+     GitHub commits or conversations. Keep email confirmation and
+     password-recovery redirect templates pointed at `/auth/callback`.
+   - Send real tests to at least two distinct email providers before launch.
+
+## Frontend environment variables — Cloudflare Pages
+
+Set these on the **preview environment first**:
+
+```dotenv
+VITE_AUTH_PROVIDER=supabase
+VITE_SUPABASE_URL=https://sybbglsolcaczclwtrao.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=<Supabase publishable key>
+VITE_GOOGLE_AUTH_ENABLED=true
+VITE_API_URL=<current Render API base URL, or configured app /api proxy>
+```
+
+The publishable key may be bundled in the browser. Never use Supabase
+`service_role` or secret keys in the frontend.
+
+## Backend environment variables — Render
+
+Set these only **after the corresponding backend changes are deployed**:
+
+```dotenv
+AUTH_PROVIDER=supabase
+SUPABASE_AUTH_URL=https://sybbglsolcaczclwtrao.supabase.co
+SUPABASE_PUBLISHABLE_KEY=<same publishable key>
+ADMIN_EMAILS=<verified owner email(s), comma-separated>
+```
+
+Render's current free service is `bountycode-api`, deploying `main`.
+The Auth migration must land backend-first with `AUTH_PROVIDER=legacy`
+(still old auth), followed by provider setup, SPA flags and finally
+backend `AUTH_PROVIDER=supabase` during a coordinated cutover. Otherwise
+new Supabase client sessions cannot access FastAPI.
+
+## Existing 32 users — preserve progress
+
+There were **32 `public.users` rows and zero `auth.users` rows** at
+baseline. The migration added only `supabase_auth_user_id`, a nullable
+unique index; it does not overwrite `id`, password hashes, plans, progress,
+or user rows.
+
+Existing students must create/verify a Supabase account using the same
+email. Then BountyCode asks for their **previous BountyCode password**
+once at `/auth/link-account`; this proves ownership before mapping a
+new Supabase identity to the existing app ID. Google legacy accounts can
+auto-link **only if the Google provider subject matches the old Google ID**.
+Email equality alone never transfers progress. Users unable to prove the
+old password need a support-led identity verification process; standard
+Supabase recovery alone is NOT proof of ownership of the legacy account.
+Do not bulk merge users by matching email.
+
+## Admin console
+
+- `/admin` is separate from student onboarding.
+- Authenticated owner only; owner allowlist is in `ADMIN_EMAILS`.
+- Dashboard backend paths are now `/api/v1/analytics/admin/realtime`,
+  `visitors`, `pages`, `features`, `hourly`, `geo`,
+  `retention`, `users`, `summary`.
+- Metrics read actual `public.users` and the live
+  `public.analytics_events` schema (`event`, `path`, `timestamp`),
+  not the stale ORM mapping. Visitor and feature graphs will be empty
+  until real page-view events accumulate. Financial revenue values are
+  not fabricated; payments must be reconciled before exposing MRR.
+- `/api/v1/admin/dashboard/overview`, owner-only search and plan
+  counts were corrected for the PostgreSQL User model.
+
+## Acceptance tests — MUST pass before cutover
+
+```bash
+# From repository checkout (not executed in this session)
+cd frontend
+npm ci
+npm run check:ts
+npm test
+npm run build
+cd ../backend
+python -m pytest tests/test_supabase_auth_bridge.py -q
+python -m pytest tests/test_launch_oauth.py -q
+```
+
+Additionally perform authenticated browser tests on a preview:
+1. Google login from `/login` (Render must not appear before Google).
+2. Email signup -> confirmation link -> app profile -> onboarding.
+3. Wrong password, disabled provider, invalid or expired token.
+4. Forgot password -> email delivery -> `/auth/callback` ->
+   `/reset-password` -> new password -> fresh login.
+5. Refresh near expiry; reload; cross-tab logout.
+6. Existing legacy account -> verified Supabase identity -> prove old
+   password -> unchanged `public.users.id` and existing progress.
+7. Attempt to claim another student's email with a wrong old password.
+8. Admin login opens `/admin` without onboarding, with real metrics.
+9. Non-admin logged-in student and unauthenticated caller are denied
+   on **every** admin backend endpoint, not just in React.
+10. Protected dashboard, assessment, payment and WebSocket paths.
+11. Network errors, Render cold start, Google cancelled/denied.
+12. Confirm `public.users` count and identity-link count before/after.
+13. Confirm neither API keys nor OAuth secrets appear in frontend output.
+
+## Rollback
+
+Set both `VITE_AUTH_PROVIDER=legacy` and backend
+`AUTH_PROVIDER=legacy`, rebuild the SPA and redeploy; legacy JWT
+authentication and password hashes are deliberately retained.
+Restore previous redirects only if necessary. The additive identity
+column and index can remain without affecting old auth.
+
+### Remaining blockers
+
+- Google OAuth settings in the connected Supabase Auth project.
+- Resend domain verification and private SMTP credentials.
+- Preview/build integration tests, owner role login, and E2E browser tests.
+- A coordinated non-breaking deployment window.
+- Do **not** claim that production auth is migrated yet.
