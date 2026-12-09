@@ -22,6 +22,10 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import FeatureErrorBoundary from "./components/FeatureErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
+import AdminGuard from "./components/AdminGuard";
+import SupabaseAuthCallback from "./pages/SupabaseAuthCallback";
+import LinkLegacyAccount from "./pages/LinkLegacyAccount";
+import { isSupabaseAuth } from "./services/auth/supabaseClient";
 import OnboardingGuard from "./components/OnboardingGuard";
 import CustomCursor from "./components/CustomCursor";
 import { DashboardSkeleton } from "./components/ui/Skeleton";
@@ -184,6 +188,8 @@ function AnimatedRoutes() {
       <Route path="/demo/journey" element={<div className="min-h-screen bg-[#f5f7f4] p-4 sm:p-8"><div className="mx-auto max-w-[1400px]"><JourneyTeaching demoOnly/></div></div>} />
       <Route path="/login" element={<LaunchAuth key="login" mode="login" />} />
       <Route path="/register" element={<LaunchAuth key="register" mode="register" />} />
+      <Route path="/auth/callback" element={<SupabaseAuthCallback />} />
+      <Route path="/auth/link-account" element={<LinkLegacyAccount />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 <Route path="/pricing" element={<Pricing />} />
@@ -746,7 +752,7 @@ function AnimatedRoutes() {
         {/* Admin */}
         <Route path="/admin" element={
           <ProtectedRoute>
-            <AdminDashboard />
+            <AdminGuard><AdminDashboard /></AdminGuard>
           </ProtectedRoute>
         } />
         <Route
@@ -938,7 +944,14 @@ export default function App() {
   const { loadUser } = useAuthStore();
 
   useEffect(() => {
-    loadUser();
+    // The callback must process OAuth/recovery tokens before app hydration.
+    if (window.location.pathname !== "/auth/callback") void loadUser();
+    if (!isSupabaseAuth) return;
+    const handleSession = () => {
+      if (window.location.pathname !== "/auth/callback") void loadUser();
+    };
+    window.addEventListener("bounty-auth-session", handleSession);
+    return () => window.removeEventListener("bounty-auth-session", handleSession);
   }, [loadUser]);
 
   return (
