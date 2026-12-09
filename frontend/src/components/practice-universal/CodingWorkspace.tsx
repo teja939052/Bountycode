@@ -9,6 +9,7 @@ import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
 import { browserCompilerEnabled, runBrowserTests } from "@/services/browserCompiler";
+import { parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
 import CaptainBytePanel from "@/components/captain-byte/CaptainBytePanel";
@@ -204,6 +205,7 @@ interface CodingWorkspaceProps {
     constraints: string[];
     examples: Array<{ input: string; output: string }>;
     functionName?: string;
+    browserFunction?: unknown;
     difficulty?: string;
     canonicalSkillId?: string;
     questionId?: string;
@@ -232,26 +234,33 @@ export default function CodingWorkspace({
   const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
   const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
   const timeStarted = useRef<number | null>(null);
+  const [runError, setRunError] = useState("");
+  const [localPractice, setLocalPractice] = useState(false);
 
   const handleRun = useCallback(async () => {
     if (!timeStarted.current) timeStarted.current = Date.now();
     setRunning(true);
     try {
-      const data: any = browserCompilerEnabled(currentLanguage) && !functionName
-        ? await runBrowserTests(currentLanguage, code, testCases)
+      setRunError("");
+      setResults([]);
+      const contract = parseFunctionContract(configuration.browserFunction);
+      const local = browserCompilerEnabled(currentLanguage) && (!functionName || (contract !== null && contract.name === functionName && supportsFunctionContract(currentLanguage, contract)));
+      setLocalPractice(local);
+      const data: any = local
+        ? await runBrowserTests(currentLanguage, code, testCases, undefined, functionName ? contract! : undefined)
         : await api.executeCompilerTestCases({
         code,
         language: currentLanguage,
         test_cases: testCases.map((tc) => ({ input: tc.input, expected: tc.expected })),
         timeout: 10,
       });
-      setResults(data.results || []);
+      setResults((data.results || []).map((r: any) => ({...r, executionTime:Number(r.executionTime ?? r.execution_time ?? 0)})));
     } catch (err: any) {
-      console.error(err);
+      setRunError(err?.message || "Practice execution failed");
     } finally {
       setRunning(false);
     }
-  }, [code, currentLanguage, testCases, functionName]);
+  }, [code, currentLanguage, testCases, functionName, configuration.browserFunction]);
 
   const handleSubmit = useCallback(async () => {
     setRunning(true);
@@ -291,6 +300,8 @@ export default function CodingWorkspace({
 
   return (
     <div className="flex flex-col h-full gap-3 rounded-2xl border border-brand-primary/10 bg-white shadow-soft-lg overflow-hidden">
+      {runError && <p role="alert" className="text-xs text-brand-coral px-4">{runError}</p>}
+      {localPractice && <p className="text-xs text-text-muted px-4">Local practice only — Submit for verified grading.</p>}
       {/* Problem header */}
       <div className="p-4 border-b border-brand-primary/10 bg-gradient-to-r from-white to-brand-gold-pale">
         <div className="flex items-start justify-between gap-4">

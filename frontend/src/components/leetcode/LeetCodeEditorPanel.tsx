@@ -4,11 +4,13 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Copy, Play, RotateCcw, Send, Terminal, Timer, XCircle, Bot, Sparkles } from "lucide-react";
 import api from "../../services/api";
 import { browserCompilerEnabled, runBrowserCode, runBrowserTests, isStandaloneProgram } from "../../services/browserCompiler";
+import { parseFunctionContract, supportsFunctionContract } from "../../services/browserFunctionHarness";
 import useReducedMotion from "../../hooks/useReducedMotion";
 import { Mentor } from "../../design-system/Mentor";
 
 const LANGUAGES = [
   { id: "python", label: "Python" },
+  { id: "c", label: "C" },
   { id: "cpp", label: "C++" },
   { id: "java", label: "Java" },
   { id: "javascript", label: "JavaScript" },
@@ -18,6 +20,7 @@ const LANGUAGES = [
 ];
 
 const DEFAULT_CODE: Record<string, string> = {
+  c: "#include <stdio.h>\nint main(void) { return 0; }",
   python: `def solution(nums, target):\n    # Write your solution here\n    pass`,
   cpp: `class Solution {\npublic:\n    // Write your solution here\n};`,
   java: `class Solution {\n    // Write your solution here\n}`,
@@ -62,6 +65,7 @@ function formatMemory(bytes: number | null | undefined) {
 
 function summarizeVerdict(result: any) {
   if (!result) return { label: "Ready", tone: "text-brand-muted", detail: "Run samples or submit your solution" };
+  if (result.source === "browser-practice") return {label: result.all_passed ? "Samples passed" : result.success ? "Local run finished" : "Local practice failed", tone: result.success ? "text-emerald-600" : "text-brand-coral", detail:"Practice only — submit for verified grading"};
   if (result.solved || result.all_passed) {
     return { label: "Accepted", tone: "text-emerald-600", detail: result.summary || "All checks passed" };
   }
@@ -138,9 +142,11 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
     setRunning(true);
     setError("");
     try {
-      const local = browserCompilerEnabled(language) && isStandaloneProgram(language, code);
+      const contract = parseFunctionContract(problem?.browser_function?.[language]);
+      const useFunction = contract !== null && supportsFunctionContract(language,contract) && samples.length > 0;
+      const local = browserCompilerEnabled(language) && (isStandaloneProgram(language, code) || useFunction);
       if (samples.length > 0) {
-        const data: any = local ? await runBrowserTests(language, code, samples.map(s => ({input:s.input, expected:s.expected}))) : await api.executeCompilerTestCases({
+        const data: any = local ? await runBrowserTests(language, code, samples.map(s => ({input:s.input, expected:s.expected})), undefined, useFunction && !isStandaloneProgram(language,code) ? contract! : undefined) : await api.executeCompilerTestCases({
           code,
           language,
           test_cases: samples.map((s) => ({ input: s.input, expected: s.expected })),
@@ -159,7 +165,7 @@ export default function LeetCodeEditorPanel({ problemId, problem, className = ""
     } finally {
       setRunning(false);
     }
-  }, [code, language, samples]);
+  }, [code, language, samples, problem]);
 
   const submitSolution = useCallback(async () => {
     setSubmitting(true);
