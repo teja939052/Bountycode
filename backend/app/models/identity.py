@@ -36,6 +36,9 @@ class User(Base):
         server_default=text("gen_random_uuid()"),
     )
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True, nullable=False)
+    supabase_auth_user_id: Mapped[Optional[UUID]] = mapped_column(
+        PG_UUID(as_uuid=True), unique=True, index=True, nullable=True
+    )
     password_hash: Mapped[str] = mapped_column(Text, nullable=False)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     plan: Mapped[str] = mapped_column(String(50), default="free", nullable=False)
