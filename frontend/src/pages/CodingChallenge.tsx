@@ -245,7 +245,7 @@ export default function CodingChallenge() {
             <div className="card">
               <h3 className="font-display font-bold text-text-primary text-sm mb-4">Language</h3>
               <div className="flex gap-3">
-                {["python", "javascript", "java", "cpp"].map((lang) => (
+                {["python", "java", "cpp", "c"].map((lang) => (
                   <button
                     key={lang}
                     onClick={() => setLanguage(lang)}

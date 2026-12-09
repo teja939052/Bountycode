@@ -81,35 +81,23 @@ interface Submission {
 
 const LANGUAGES = [
   { id: "python", name: "Python", version: "3.10.0", icon: "🐍" },
-  { id: "javascript", name: "JavaScript", version: "18.15.0", icon: "🟨" },
-  { id: "typescript", name: "TypeScript", version: "5.0.3", icon: "🔷" },
   { id: "java", name: "Java", version: "15.0.2", icon: "☕" },
   { id: "cpp", name: "C++", version: "10.2.0", icon: "⚡" },
   { id: "c", name: "C", version: "10.2.0", icon: "🔧" },
-  { id: "go", name: "Go", version: "1.16.2", icon: "🐹" },
-  { id: "rust", name: "Rust", version: "1.68.2", icon: "🦀" },
 ];
 
 const PROBLEM_LANGUAGES = [
   { id: "python", name: "Python", version: "3.10.0", icon: "🐍" },
   { id: "java", name: "Java", version: "15.0.2", icon: "☕" },
   { id: "cpp", name: "C++", version: "10.2.0", icon: "⚡" },
-  { id: "javascript", name: "JavaScript", version: "18.15.0", icon: "🟨" },
   { id: "c", name: "C", version: "10.2.0", icon: "🔧" },
-  { id: "go", name: "Go", version: "1.16.2", icon: "🐹" },
-  { id: "rust", name: "Rust", version: "1.68.2", icon: "🦀" },
-  { id: "typescript", name: "TypeScript", version: "5.0.3", icon: "🔷" },
 ];
 
 const DEFAULT_CODE = {
   python: `def solution():\n    # Your code here\n    pass\n\nif __name__ == "__main__":\n    print(solution())`,
-  javascript: `function solution() {\n    // Your code here\n}\n\nconsole.log(solution());`,
   java: `public class Main {\n    public static void main(String[] args) {\n        // Your code here\n    }\n}`,
   cpp: `#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    // Your code here\n    return 0;\n}`,
   c: `#include <stdio.h>\n\nint main() {\n    // Your code here\n    return 0;\n}`,
-  go: `package main\n\nimport "fmt"\n\nfunc main() {\n    // Your code here\n}`,
-  rust: `fn main() {\n    // Your code here\n}`,
-  typescript: `function solution(): any {\n    // Your code here\n}\n\nconsole.log(solution());`,
 };
 
 const DEFAULT_CODE_PROBLEM = {
@@ -660,7 +648,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   };
 
   const downloadCode = () => {
-    const ext = LANGUAGES.find(l => l.id === language)?.icon ? `.${language === "cpp" ? "cpp" : language === "javascript" ? "js" : language === "typescript" ? "ts" : language}` : ".txt";
+    const ext = LANGUAGES.find(l => l.id === language)?.icon ? `.${language === "cpp" ? "cpp" : language}` : ".txt";
     const blob = new Blob([code], { type: "text/plain" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
