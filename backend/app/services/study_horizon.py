@@ -19,6 +19,37 @@ def capacity_between(start, end, weekday_minutes):
     return active, capacity
 
 
+def weekly_pace(start, deadline, weekly, allocation):
+    """Allocate domain time to calendar weeks without assigning unearned prerequisites."""
+    if deadline is None or deadline < start:
+        return []
+    remaining = dict(allocation)
+    weeks = []
+    cursor = start
+    while cursor <= deadline:
+        end = min(deadline, cursor + timedelta(days=6-cursor.weekday()))
+        days, capacity = capacity_between(cursor, end, weekly)
+        total = sum(remaining.values())
+        budget = min(capacity, total)
+        assigned = {}
+        if total and budget:
+            shares = [(domain, budget * minutes // total, budget * minutes % total)
+                      for domain, minutes in sorted(remaining.items())]
+            extra = budget - sum(n for _, n, _ in shares)
+            bonus = {domain for domain, _, _ in sorted(shares, key=lambda row: (-row[2], row[0]))[:extra]}
+            for domain, n, _ in shares:
+                used = n + int(domain in bonus)
+                if used:
+                    assigned[domain] = used
+                    remaining[domain] -= used
+        weeks.append({"start": cursor.isoformat(), "end": end.isoformat(),
+                      "study_days": days, "capacity_minutes": capacity,
+                      "allocated_minutes": budget,
+                      "domains": [{"domain": domain, "minutes": n} for domain, n in sorted(assigned.items())]})
+        cursor = end + timedelta(days=1)
+    return weeks
+
+
 def curriculum_horizon(*, today, deadline, weekly, language, required, records, completed, mastery_levels):
     """Inventory estimate, not a promised completion date or readiness score."""
     groups = defaultdict(lambda: {"required_skills": 0, "mastered_skills": 0,
@@ -75,6 +106,7 @@ def curriculum_horizon(*, today, deadline, weekly, language, required, records, 
             "study_days": active, "capacity_minutes": capacity,
             "inventory_gap_minutes": gap, **totals,
             "domains": [{"domain": domain, **g} for domain, g in sorted(groups.items())],
+            "weeks": weekly_pace(today, deadline, weekly, {d: g["allocated_minutes"] or 0 for d,g in groups.items()}),
             "status": "no_deadline" if deadline is None else "deadline_passed" if deadline < today else
                       "capacity_shortfall" if gap else "coverage_gap" if totals["missing_skills"] else "inventory_fits",
             "note": "Released inventory estimate only. Future learning, retests, review and repair can require additional time. Blocked activities are not yet eligible."}
