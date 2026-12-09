@@ -122,6 +122,8 @@ async def current_app_user(session, token: str):
     user = result.scalar_one_or_none()
     if user is None:
         raise HTTPException(409, "ACCOUNT_SETUP_REQUIRED")
+    if (claims.get("email") or "").lower().strip() != user.email.lower().strip():
+        raise HTTPException(409, "ACCOUNT_EMAIL_SYNC_REQUIRED")
     return user
 
 
