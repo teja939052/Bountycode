@@ -86,13 +86,17 @@ def scope_skills(preferences):
     from app.services.company_lens import role_weights
     language = preferences.get("language", "python")
     selected = set()
-    for target in preferences.get("targets", []):
+    goal = preferences.get("preparation_goal", "placements")
+    for target in (preferences.get("targets", []) if goal == "placements" else []):
         bp = get_blueprint(target["company_id"])
         if bp:
             selected.update(s for s, weight in role_weights(bp, target["role_id"], target["company_id"]).items() if weight > 0)
     canonical = set(all_canonical_ids())
     if not selected:
-        selected = canonical
+        domains = {"computational_thinking", "pseudocode", "coding", "programming", "c", "cpp", "python", "java", "dsa"}
+        if goal == "internships":
+            domains |= {"sql", "dbms", "cs_fundamentals", "os", "networking", "projects", "git", "software_engineering", "interview"}
+        selected = canonical if goal == "placements" else {sid for sid in canonical if sid.split(".", 1)[0] in domains}
     selected = {s for s in selected & canonical if s.split(".", 1)[0] not in LANGUAGES - {language}}
     pending = list(selected)
     while pending:
