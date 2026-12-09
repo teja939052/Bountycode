@@ -1,19 +1,13 @@
 from datetime import datetime, timezone, timedelta
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status as http_status
-from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, EmailStr
 from typing import Optional
 from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 import secrets
-import hashlib
-import base64
-from urllib.parse import urlencode, urlsplit
-from sqlalchemy.exc import IntegrityError
 import logging
 import asyncio
 import re
-import httpx
 from app.services.email import send_email, welcome_email, password_reset_email
 from app.models.user import UserCreate, UserLogin, UpdateProfileRequest, ChangePasswordRequest
 from app.database import get_session, get_session_no_commit
