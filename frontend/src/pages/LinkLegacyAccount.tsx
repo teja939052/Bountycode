@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import useAuthStore from "../store/authStore";
 import { claimLegacyProfile, getSupabaseAccessToken, signOutSupabase } from "../services/auth/supabaseClient";
+import { destinationAfterLogin } from "../utils/ownerRouting";
 
 export default function LinkLegacyAccount() {
   const [password, setPassword] = useState("");
@@ -22,7 +23,7 @@ export default function LinkLegacyAccount() {
     try {
       const { user, token } = await claimLegacyProfile(password);
       setAuth(user, token);
-      navigate("/dashboard", { replace: true });
+      navigate(destinationAfterLogin(user), { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Account linking failed");
     } finally {
