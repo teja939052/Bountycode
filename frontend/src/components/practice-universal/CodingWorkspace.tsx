@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
-import { browserCompilerEnabled, runBrowserTests } from "@/services/browserCompiler";
+import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "@/services/browserCompiler";
 import { parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
@@ -65,7 +65,9 @@ export function CodeEditor({
           <div className="w-2 h-2 rounded-full bg-brand-green/80"></div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[10px] font-mono text-brand-muted uppercase">{language.toUpperCase()}</span>
+          {onLanguageChange ? <select aria-label="Programming language" value={language} onChange={(e) => onLanguageChange(e.target.value)} className="rounded border border-brand-primary/15 bg-white px-2 py-1 text-[10px] font-mono text-brand-muted uppercase">
+            {languages.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select> : <span className="text-[10px] font-mono text-brand-muted uppercase">{language.toUpperCase()}</span>}
         </div>
       </div>
 
@@ -236,10 +238,15 @@ export default function CodingWorkspace({
   const timeStarted = useRef<number | null>(null);
   const [runError, setRunError] = useState("");
   const [localPractice, setLocalPractice] = useState(false);
+  const [customInput, setCustomInput] = useState("");
+  const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
 
   const handleRun = useCallback(async () => {
     if (!timeStarted.current) timeStarted.current = Date.now();
     setRunning(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
       setRunError("");
       setResults([]);
@@ -247,7 +254,7 @@ export default function CodingWorkspace({
       const local = browserCompilerEnabled(currentLanguage) && (!functionName || (contract !== null && contract.name === functionName && supportsFunctionContract(currentLanguage, contract)));
       setLocalPractice(local);
       const data: any = local
-        ? await runBrowserTests(currentLanguage, code, testCases, undefined, functionName ? contract! : undefined)
+        ? await runBrowserTests(currentLanguage, code, testCases, controller.signal, functionName ? contract! : undefined)
         : await api.executeCompilerTestCases({
         code,
         language: currentLanguage,
@@ -258,9 +265,32 @@ export default function CodingWorkspace({
     } catch (err: any) {
       setRunError(err?.message || "Practice execution failed");
     } finally {
+      abortRef.current = null;
       setRunning(false);
     }
   }, [code, currentLanguage, testCases, functionName, configuration.browserFunction]);
+
+  const handleCustomRun = useCallback(async () => {
+    setRunning(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    try {
+      setCustomOutput(null);
+      const result = browserCompilerEnabled(currentLanguage)
+        ? await runBrowserCode(currentLanguage, code, customInput, controller.signal)
+        : await api.compiler.executeCode({ code, language: currentLanguage, stdin: customInput, timeout: 10 });
+      setCustomOutput({ stdout: result.stdout || "", stderr: result.stderr || "", error: result.compile_error });
+    } catch (err: any) {
+      setCustomOutput({ stdout: "", stderr: "", error: err?.message || "Custom run failed" });
+    } finally {
+      abortRef.current = null;
+      setRunning(false);
+    }
+  }, [code, currentLanguage, customInput]);
+
+  const handleCancel = useCallback(() => {
+    abortRef.current?.abort();
+  }, []);
 
   const handleSubmit = useCallback(async () => {
     setRunning(true);
@@ -349,6 +379,7 @@ export default function CodingWorkspace({
             code={code}
             language={currentLanguage}
             onCodeChange={setCode}
+            onLanguageChange={(next) => { setCurrentLanguage(next); setSubmissionResult(null); setResults([]); }}
             fontSize={14}
             wrapLines
             showLineNumbers
@@ -364,6 +395,18 @@ export default function CodingWorkspace({
         />
       </div>
 
+      <div className="mx-4 mb-1 rounded-xl border border-brand-primary/10 bg-brand-bg/40 p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label htmlFor="custom-stdin" className="text-xs font-bold uppercase tracking-wider text-text-muted">Custom stdin</label>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={handleCustomRun} disabled={running}>Run input</Button>
+            {running && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-1" />Cancel</Button>}
+          </div>
+        </div>
+        <textarea id="custom-stdin" value={customInput} onChange={(e) => setCustomInput(e.target.value)} placeholder="Enter stdin for your complete program" className="mt-2 min-h-16 w-full rounded-lg border border-brand-primary/10 bg-white p-2 font-mono text-xs text-text-primary" />
+        {customOutput && <pre className="mt-2 max-h-32 overflow-auto rounded-lg bg-white p-2 font-mono text-xs text-text-primary">{customOutput.error ? `Error: ${customOutput.error}\n` : ""}{customOutput.stdout}{customOutput.stderr ? `\n${customOutput.stderr}` : ""}</pre>}
+      </div>
+
       {/* Action bar */}
       <div className="border-t border-brand-primary/10 bg-white px-4 py-3">
         <div className="flex items-center justify-between gap-3">
@@ -377,6 +420,7 @@ export default function CodingWorkspace({
               <RotateCcw size={14} />
               Reset
             </Button>
+            {running && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-2" />Cancel</Button>}
             <Button variant="primary" size="sm" disabled={running || submissionResult?.passed} onClick={handleSubmit}>
               {submissionResult?.passed ? <CheckCircle2 size={14} className="mr-2" /> : <ArrowRight size={14} className="mr-2" />}
               {submissionResult?.passed ? "Solved!" : "Submit Solution"}
