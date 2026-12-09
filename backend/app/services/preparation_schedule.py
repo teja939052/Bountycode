@@ -12,7 +12,7 @@ from datetime import date
 from math import isfinite
 from typing import Callable, Mapping, Any, Iterable
 
-POLICY_VERSION = "daily-schedule-v3-coherent-blocks"
+POLICY_VERSION = "daily-schedule-v4-retention"
 KINDS = frozenset({"diagnostic", "lesson", "practice", "review", "repair", "retest", "assessment", "mock_oa", "interview", "transfer"})
 LANGUAGES = frozenset({"c", "cpp", "python", "java"})
 
@@ -217,6 +217,10 @@ def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], t
         reasons.append("Open remediation obligation.")
     if c.kind == "review":
         reasons.append("Scheduled retention review.")
+    if c.kind == "assessment" and c.retention_urgency > 0:
+        reasons.append("A recorded retention review is due; retrieve the skill on a fresh question.")
+    if c.kind == "assessment" and c.repair_urgency > 0:
+        reasons.append("An open repair exists for this skill; a fresh check provides evidence, not verified repair closure.")
     return ({"action_id": c.action_id, "skill_id": c.skill_id, "kind": c.kind,
              "available": True, "estimated_minutes": c.estimated_minutes,
              "prerequisites_met": c.prerequisites_met, "expected_mastery_gain": gain,
@@ -280,7 +284,7 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
         if isinstance(base, bool) or not isinstance(base, (int, float)) or not isfinite(base) or base < 0:
             raise ValueError("canonical scorer returned invalid score")
         # Deadline/obligation urgency is explicit policy, not an AI prediction.
-        obligation = c.repair_urgency if c.kind in {"repair", "retest"} else c.retention_urgency if c.kind == "review" else 0.0
+        obligation = max(c.repair_urgency, c.retention_urgency) if c.kind == "assessment" else c.repair_urgency if c.kind in {"repair", "retest"} else c.retention_urgency if c.kind == "review" else 0.0
         # Floor the effective duration for ranking (not budget accounting):
         # a flood of tiny activities must not outrank coherent instruction.
         utility = (base * (1 + urgency) + 0.10 * obligation / c.estimated_minutes) * min(1., c.estimated_minutes / 15)
