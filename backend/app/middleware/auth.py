@@ -400,7 +400,16 @@ async def get_current_user(
         cache_key = f"user:{user_id}"
         cached_user = await cache.get("auth", cache_key)
         if cached_user:
-            return cached_user
+            # Older cache entries lack current owner flags. Never reuse stale
+            # authorization attributes from Redis; recompute from the trusted
+            # server configuration for the authenticated user identity.
+            owner_id = _owner_user_id()
+            allowed = (
+                (owner_id is not None and str(owner_id) == str(cached_user.get("id")))
+                or str(cached_user.get("email") or "").strip().lower() in _admin_emails()
+            )
+            return {**cached_user, "is_admin": allowed,
+                    "role": "admin" if allowed else None}
 
         # Fetch from database via repository
         user_dict = await _user_from_payload(payload, session)
