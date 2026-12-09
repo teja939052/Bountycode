@@ -12,7 +12,7 @@ from datetime import date
 from math import isfinite
 from typing import Callable, Mapping, Any, Iterable
 
-POLICY_VERSION = "daily-schedule-v2-progression"
+POLICY_VERSION = "daily-schedule-v3-coherent-blocks"
 KINDS = frozenset({"diagnostic", "lesson", "practice", "review", "repair", "retest", "assessment", "mock_oa", "interview", "transfer"})
 LANGUAGES = frozenset({"c", "cpp", "python", "java"})
 
@@ -304,6 +304,8 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
 
     missions: list[Mission] = []
     new_teaching_skills = set()
+    focus_skill = context.existing[-1].skill_id if context.existing else None
+    focus_run = 0
     while pool and remaining > 0:
         eligible = []
         for c, utility, reasons, obligation in pool:
@@ -315,8 +317,12 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
             elif c.estimated_minutes > remaining:
                 excluded[c.action_id] = "exceeds_remaining_budget"
             else:
-                # Diminishing returns for repeatedly targeting the same domain/skill.
-                marginal = utility / (1 + 0.18 * domain_counts[c.domain] + 0.55 * skill_counts[c.skill_id])
+                # Favor short coherent application blocks without inventing learning evidence.
+                # Urgent obligations retain priority; repeated drills still have diminishing returns.
+                continuation = c.skill_id == focus_skill and c.kind in {"practice", "assessment", "transfer"} and focus_run < 2
+                marginal = utility * (1.35 if continuation else 1.0) / (1 + 0.18 * domain_counts[c.domain] + 0.55 * skill_counts[c.skill_id])
+                if continuation:
+                    reasons = (*reasons, "Continue the same skill while the context is fresh.")
                 eligible.append((c, utility, reasons, obligation, marginal))
         if not eligible:
             break
@@ -333,6 +339,8 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
         missions.append(Mission(c.action_id, c.skill_id, c.domain, c.kind, c.content_id,
                                 c.content_version, c.estimated_minutes, c.obligation_id, reasons, round(marginal, 10)))
         remaining -= c.estimated_minutes
+        focus_run = focus_run + 1 if c.skill_id == focus_skill else 1
+        focus_skill = c.skill_id
         if c.kind == "lesson":
             new_teaching_skills.add(c.skill_id)
         domain_counts[c.domain] += 1
