@@ -1,11 +1,54 @@
 # BountyCode — Supabase Auth cutover runbook
 
-Status: **IMPLEMENTED IN ISOLATED BRANCH / NOT APPROVED FOR PRODUCTION**
+Status: **Google OAuth cutover staged; full email/password cutover pending**
 
-Repo: `teja939052/Bountycode`, branch `feature/auth-migration`
+Repo: `teja939052/Bountycode`, branch `feature/supabase-google-production-cutover-2026-12-09`
 Project: `sybbglsolcaczclwtrao`
 Current production remains FastAPI-authenticated (`AUTH_PROVIDER=legacy`).
 Do not merge or flip flags until the tests and provider configuration pass.
+
+## 2026-12-09 — Google OAuth switched to Supabase, password migration staged
+
+Google sign-in is now **Supabase Auth only**. FastAPI no longer provides
+`GET /api/v1/auth/google`, the Google callback, the Google OAuth client
+secret exchange, or any other Google-provider login endpoint.
+
+Production is staged in **hybrid** mode to preserve the 32 existing students:
+
+- Cloudflare/Vite: `VITE_AUTH_PROVIDER=legacy` keeps the existing email/password
+  form functioning, while `VITE_GOOGLE_AUTH_PROVIDER=supabase` (plus the
+  configured `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, and
+  `VITE_GOOGLE_AUTH_ENABLED=true`) sends every Google sign-in directly to
+  `https://sybbglsolcaczclwtrao.supabase.co/auth/v1/authorize`.
+- Google Cloud authorized redirect URI is the immutable Supabase callback
+  `https://sybbglsolcaczclwtrao.supabase.co/auth/v1/callback`.
+- Supabase returns to the SPA at `https://bountycode.pages.dev/auth/callback`.
+  React exchanges the authorization code using PKCE, stores the session,
+  and calls `POST /api/v1/auth/supabase/session` through the Pages API proxy.
+- Render backend: `AUTH_PROVIDER=hybrid` and server-only
+  `SUPABASE_AUTH_URL`/`SUPABASE_PUBLISHABLE_KEY` permit both *verified*
+  Supabase JWTs and existing legacy password JWTs. FastAPI's app endpoints,
+  assessment grading, and admin authorization remain server-side.
+- Supabase sessions are restored/refreshed in React for Google users. Logout
+  clears the Supabase session; legacy login and logout remain available to
+  existing students during migration.
+- The founder account can be linked to its existing PostgreSQL record only
+  after a verified Google Gmail identity matches its exact email AND immutable
+  server-configured `ADMIN_USER_ID`. Other existing students must match
+  their prior Google provider subject or prove their old password through
+  `/auth/link-account`. No automatic email-only account takeover.
+- Supabase email/password accounts and migration invitations are **not** turned
+  on for all students yet; Resend custom SMTP and legacy account invitations
+  remain pending. Neither legacy accounts nor progress are deleted.
+- When all accounts and SMTP are verified, use `VITE_AUTH_PROVIDER=supabase`
+  and `AUTH_PROVIDER=supabase` to retire legacy password authentication.
+  Do not flip those two flags until all students are migrated and recovery
+  emails work.
+
+FastAPI does **not** hold the Google OAuth client secret or exchange a Google
+authorization code. Its only Auth responsibility for Google users is
+independently verifying Supabase-issued JWTs and enforcing BountyCode
+authorization permissions.
 
 ## Architecture
 
