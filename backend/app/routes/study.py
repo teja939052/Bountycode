@@ -161,6 +161,7 @@ class StudyPreferencesUpdate(BaseModel):
     language: str
     targets: list[StudyTarget] = Field(max_length=20)
     weekday_minutes: list[StrictInt] = Field(min_length=7, max_length=7)
+    preparation_deadline: Optional[date] = None
     academic_year: Optional[StrictInt] = Field(default=None, ge=1, le=4)
     experience_level: Optional[str] = Field(default=None, pattern=r"^(beginner|intermediate)$")
 
@@ -176,6 +177,7 @@ def _preferences_view(account, legacy_profile=None):
     return {"revision": saved.get("revision", 0),
             "language": saved.get("language", "python"),
             "academic_year": saved.get("academic_year"),
+            "preparation_deadline": saved.get("preparation_deadline"),
             "experience_level": saved.get("experience_level"),
             "languages": list(STUDY_LANGUAGES), "targets": targets,
             "options": options,
@@ -197,6 +199,9 @@ async def get_study_preferences(user=Depends(get_current_user)):
 async def save_study_preferences(req: StudyPreferencesUpdate, user=Depends(get_current_user)):
     if req.language not in STUDY_LANGUAGES or any(not 0 <= m <= 720 for m in req.weekday_minutes):
         raise HTTPException(422, "Invalid language or study minutes")
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    if req.preparation_deadline and not today <= req.preparation_deadline <= today + timedelta(days=3650):
+        raise HTTPException(422, "Choose a preparation deadline within the next ten years")
     valid = {(c["id"], r["id"]) for c in _company_options() for r in c["roles"]}
     pairs = [(t.company_id, t.role_id) for t in req.targets]
     if len(pairs) != len(set(pairs)) or any(pair not in valid for pair in pairs):
@@ -208,6 +213,8 @@ async def save_study_preferences(req: StudyPreferencesUpdate, user=Depends(get_c
             raise HTTPException(404, "User not found")
         current = (account.onboarding or {}).get(PREFERENCE_KEY) or {}
         payload = req.model_dump(mode="json", exclude={"revision"}, exclude_none=True)
+        if "preparation_deadline" in req.model_fields_set:
+            payload["preparation_deadline"] = req.preparation_deadline.isoformat() if req.preparation_deadline else None
         revision = current.get("revision", 0)
         # A replay of the same saved payload is safe even if the response was lost.
         if revision == req.revision + 1 and all(current.get(k) == v for k, v in payload.items()):
@@ -276,3 +283,21 @@ async def get_activity_summary(user=Depends(get_current_user)):
             "calendar": [{"date": (today-timedelta(days=i)).isoformat(),
                           "attempts": counts.get(today-timedelta(days=i), 0)} for i in range(83,-1,-1)],
             "milestones": [label for threshold,label in [(1,"First active day"),(7,"Seven active days"),(30,"Thirty active days")] if len(counts)>=threshold]}
+
+
+@router.get("/horizon")
+async def get_study_horizon(user=Depends(get_current_user)):
+    from app.services.daily_planner import daily_planner
+    from app.services.study_horizon import curriculum_horizon, scope_skills
+    from app.services.formative_progress import project_history
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    snapshot = await daily_planner.load_snapshot(str(user["id"]))
+    prefs = snapshot["preferences"]
+    history = project_history(snapshot.get("history", ()), snapshot["records"], day=today)
+    raw = prefs.get("preparation_deadline")
+    deadline = date.fromisoformat(raw) if raw else None
+    return curriculum_horizon(today=today, deadline=deadline,
+        weekly=prefs.get("weekday_minutes", [30,30,30,30,30,0,0]),
+        language=prefs.get("language", "python"), required=scope_skills(prefs),
+        records=snapshot["records"], completed=history["completed_content"],
+        mastery_levels=daily_planner._mastery_levels(snapshot["skills"]))
