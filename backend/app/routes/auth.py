@@ -538,6 +538,24 @@ async def verify_email(
     return {"message": "Email verified successfully"}
 
 
+# Browser-bound, short-lived OAuth transaction. Never link an arbitrary existing
+# student account solely by email. The explicitly pinned founder identity is a
+# narrow exception when Google has independently verified the exact Gmail inbox.
+def _can_link_pinned_google_owner(existing_user, verified_google_email: str) -> bool:
+    from app.middleware.auth import _owner_user_id
+
+    owner_id = _owner_user_id()
+    return bool(
+        owner_id is not None
+        and existing_user is not None
+        and existing_user.id == owner_id
+        and not existing_user.google_id
+        and isinstance(existing_user.email, str)
+        and existing_user.email.strip().lower() == verified_google_email
+        and verified_google_email.endswith("@gmail.com")
+    )
+
+
 # Browser-bound, short-lived OAuth transaction. Never link by email alone.
 _OAUTH_COOKIE = "bc_google_oauth"
 _OAUTH_PATH = "/api/v1/auth/google"
@@ -637,20 +655,30 @@ async def google_callback(
     try:
         user = await auth_service.get_user_by_google_id(subject)
         if user is None:
-            # Existing password accounts must authenticate normally; do not silently link.
-            if await auth_service.get_user_by_email(email):
-                return finish("/login?oauth=existing_account")
-            # Google is not authoritative for arbitrary third-party email addresses.
-            if not email.endswith("@gmail.com") and not claims.get("hd"):
-                return finish("/login?oauth=unverified_email")
-            name = str(claims.get("name") or email.split("@")[0])[:255]
-            # The existing schema requires a password hash. Use an unknowable random password.
-            user, created = await auth_service.create_user(
-                email=email, password_hash=hash_password(secrets.token_urlsafe(32)),
-                name=name, google_id=subject, country="unknown", ip=None,
-            )
-            if not created:
-                return finish("/login?oauth=existing_account")
+            existing = await auth_service.get_user_by_email(email)
+            if existing:
+                # Only the immutable ADMIN_USER_ID account can be linked by
+                # verified Google email without an existing password session.
+                # This is founder recovery, NOT a generic student email-link.
+                if not _can_link_pinned_google_owner(existing, email):
+                    return finish("/login?oauth=existing_account")
+                existing.google_id = subject
+                existing.email_verified = True
+                existing.email_verification_token = None
+                existing.email_verification_expires = None
+                user = existing
+            else:
+                # Google is not authoritative for arbitrary third-party emails.
+                if not email.endswith("@gmail.com") and not claims.get("hd"):
+                    return finish("/login?oauth=unverified_email")
+                name = str(claims.get("name") or email.split("@")[0])[:255]
+                # The existing schema requires a password hash. Use an unknowable random password.
+                user, created = await auth_service.create_user(
+                    email=email, password_hash=hash_password(secrets.token_urlsafe(32)),
+                    name=name, google_id=subject, country="unknown", ip=None,
+                )
+                if not created:
+                    return finish("/login?oauth=existing_account")
         user_id = str(user.id)
         access_jwt = create_access_token(user_id)
         refresh_jwt, refresh_jti = create_refresh_token(user_id)
