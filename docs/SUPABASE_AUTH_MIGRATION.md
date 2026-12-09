@@ -165,3 +165,47 @@ column and index can remain without affecting old auth.
 - Preview/build integration tests, owner role login, and E2E browser tests.
 - A coordinated non-breaking deployment window.
 - Do **not** claim that production auth is migrated yet.
+
+## 2026-12-09 account migration audit / Resend readiness
+
+Connected Resend account currently reports **0 domains** and **0 API keys**.
+Connected Supabase project currently reports **32 public.users accounts**,
+**0 auth.users accounts**, **0 identity links**. Password-format breakdown:
+24 bcrypt hashes, 8 other credential formats; 2 prior Google IDs, 2 marked
+legacy-email-verified. These are counts only; no addresses or password hashes
+were exported to this document.
+
+### Important: no blind account imports
+
+Do not run a direct INSERT into Supabase-owned `auth.users` tables or copy
+`public.users.password_hash` into a public or browser-accessible path. The
+documented operational path is Auth Admin invitations, which create an
+unconfirmed Supabase identity and send a controlled invitation; the student
+proves email ownership, sets a Supabase password, and then proves the *old*
+BountyCode password before the application progress is linked. Old Google
+subject matches may be linked by the identity bridge. Users without a valid
+legacy password require a separate reviewed ownership-recovery procedure.
+
+### Controlled batch runner
+
+```bash
+# server-side, after SMTP has been verified in the Supabase dashboard:
+cd backend
+python scripts/invite_legacy_users.py                 # read-only dry run
+# set SUPABASE_SECRET_KEY privately, plus SUPABASE_AUTH_URL,
+# SUPABASE_DB_URL, SUPABASE_EMAIL_READY=verified
+python scripts/invite_legacy_users.py --execute --limit 2
+# verify inboxes, reset, sign-in, account linking and metrics first
+python scripts/invite_legacy_users.py --execute
+```
+
+The runner deliberately **does not run** without `SUPABASE_EMAIL_READY=verified`;
+this guard must only be set after the verified Resend sending domain,
+Supabase custom SMTP credentials, allowed redirect URL and real deliverability
+tests are complete. Re-running the runner recognizes already invited emails;
+do not bypass email verification just to hit a numerical migration target.
+
+Password recovery emails, signup verification and invitation emails should be
+delivered by **Supabase Auth configured to use Resend SMTP**. Do not send
+password-reset tokens using raw Resend marketing/broadcast API; Supabase must
+issue, verify and expire its own recovery links.
