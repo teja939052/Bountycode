@@ -1,4 +1,5 @@
 import { requestWithRetry as request, clearApiCache } from "./request.ts";
+import { isSupabaseAuth, signInWithPassword, signUpWithPassword, syncAppProfile, signOutSupabase, sendPasswordRecovery, changeSupabasePassword } from "../auth/supabaseClient";
 import type {
   AuthUser,
   LoginResponse,
@@ -13,6 +14,11 @@ export const authApi = {
     password: string,
     name: string,
   ): Promise<RegisterResponse> {
+    if (isSupabaseAuth) return (async () => {
+      const result = await signUpWithPassword(email, password, name);
+      if (!result.hasSession) throw new Error("Check your email to verify this account before signing in.");
+      return syncAppProfile();
+    })();
     return request("/api/v1/auth/register", {
       method: "POST",
       body: JSON.stringify({ email, password, name }),
@@ -21,6 +27,10 @@ export const authApi = {
   },
 
   login(email: string, password: string): Promise<LoginResponse> {
+    if (isSupabaseAuth) return (async () => {
+      await signInWithPassword(email, password);
+      return syncAppProfile();
+    })();
     return request("/api/v1/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password }),
@@ -29,10 +39,12 @@ export const authApi = {
   },
 
   logout(): Promise<void> {
+    if (isSupabaseAuth) return signOutSupabase();
     return request("/api/v1/auth/logout", { method: "POST" });
   },
 
   getMe(): Promise<AuthUser> {
+    if (isSupabaseAuth) return syncAppProfile().then(({ user }) => user);
     return request("/api/v1/auth/me");
   },
 
@@ -47,6 +59,12 @@ export const authApi = {
     currentPassword: string,
     newPassword: string,
   ): Promise<{ message: string }> {
+    if (isSupabaseAuth) return (async () => {
+      const { user } = await syncAppProfile();
+      await signInWithPassword(user.email, currentPassword);
+      await changeSupabasePassword(newPassword);
+      return { message: "Password changed successfully" };
+    })();
     return request("/api/v1/auth/change-password", {
       method: "POST",
       body: JSON.stringify({
@@ -57,6 +75,7 @@ export const authApi = {
   },
 
   forgotPassword(email: string): Promise<{ message: string }> {
+    if (isSupabaseAuth) return sendPasswordRecovery(email).then(() => ({ message: "If an account exists, a recovery link was sent." }));
     return request("/api/v1/auth/forgot-password", {
       method: "POST",
       body: JSON.stringify({ email }),
@@ -68,6 +87,7 @@ export const authApi = {
     token: string,
     newPassword: string,
   ): Promise<{ message: string }> {
+    if (isSupabaseAuth) return changeSupabasePassword(newPassword).then(() => ({ message: "Password updated" }));
     return request("/api/v1/auth/reset-password", {
       method: "POST",
       body: JSON.stringify({ email, token, new_password: newPassword }),
