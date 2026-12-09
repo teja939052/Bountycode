@@ -1,3 +1,4 @@
+import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
@@ -610,7 +611,7 @@ export default function LessonPlayer() {
                     const isChosen = chosen === optionIndex;
                     const style = result
                       ? isCorrect
-                        ? "border-green-500/50 bg-green-500/10 text-green-200"
+                        ? "border-green-500/50 bg-green-500/10 text-green-800"
                         : isChosen
                           ? "border-red-500/50 bg-red-500/10 text-red-800"
                           : "border-slate-200 bg-slate-100 text-text-secondary"
@@ -641,6 +642,7 @@ export default function LessonPlayer() {
           })}
         </div>
 
+        {assessmentResult?.passed&&assessmentResult.formative_progress_saved===true&&<LessonMilestone title={lesson.title}/>}
         {assessmentResult?.passed && <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug} saved={assessmentResult.formative_progress_saved}/>}
         {assessmentResult && !assessmentResult.passed && (
           <div className="flex flex-col gap-2">
@@ -658,7 +660,7 @@ export default function LessonPlayer() {
             <button
               type="button"
               onClick={() => {setPhase("learn"); setCurrentStep(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
-              className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20"
+              className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-500/20"
             >
               <Rocket size={14} className="mr-2" />
               Review this skill
