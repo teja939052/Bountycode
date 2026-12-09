@@ -19,7 +19,7 @@ from fastapi import Depends, HTTPException, Request, Response, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi import WebSocket
 from app.config import get_settings
-from app.database import get_session, RepositoryBase
+from app.database import get_session, get_session_factory, RepositoryBase
 from app.database import AsyncSession
 from app.services.cache import cache
 from app.repositories.identity import (
@@ -274,17 +274,15 @@ async def get_current_user_ws(
         )
         if not supplied:
             raise HTTPException(status_code=401, detail="Missing WebSocket session")
-        async for session in get_session():
+        async with get_session_factory()() as session:
             return _finalize_user(await current_app_user(session, supplied))
-        raise HTTPException(status_code=503, detail="Database unavailable")
 
     raw = websocket.cookies.get(COOKIE_NAME) or token
     if not raw:
         raise HTTPException(status_code=401, detail="Missing token")
     payload = decode_token(raw)
-    async for session in get_session():
+    async with get_session_factory()() as session:
         return await _user_from_payload(payload, session)
-    raise HTTPException(status_code=503, detail="Database unavailable")
 
 
 def set_auth_cookie(response: Response, token: str, max_age: int = None, cookie_name: str = COOKIE_NAME):
