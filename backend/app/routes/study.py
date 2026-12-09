@@ -263,26 +263,23 @@ async def get_study_week(user=Depends(get_current_user)):
 
 @router.get("/activity-summary")
 async def get_activity_summary(user=Depends(get_current_user)):
-    """Read-only activity calendar from owned server-recorded attempts."""
+    """Calendar-day consistency from authenticated, server-recorded learning."""
     from sqlalchemy import func
-    from app.models.learning import LearningAttempt
+    from app.models.learning import LearningAttempt, LearningSession
+    from app.services.consistency import project_consistency
     uid = UUID(str(user["id"]))
-    tz = ZoneInfo("Asia/Kolkata")
-    today = datetime.now(tz).date()
-    day_expr = func.date(func.timezone("Asia/Kolkata", LearningAttempt.created_at))
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    attempt_day = func.date(func.timezone("Asia/Kolkata", LearningAttempt.created_at))
+    session_day = func.date(func.timezone("Asia/Kolkata", LearningSession.completed_at))
     async with get_session_factory()() as session:
-        rows = (await session.execute(select(day_expr, func.count(LearningAttempt.id))
-            .where(LearningAttempt.user_id == uid).group_by(day_expr))).all()
-    counts = {day: count for day, count in rows if day is not None and day <= today}
-    cursor = today if today in counts else today - timedelta(days=1)
-    streak = 0
-    while cursor in counts:
-        streak += 1
-        cursor -= timedelta(days=1)
-    return {"streak": streak, "active_days": len(counts), "attempts": sum(counts.values()),
-            "calendar": [{"date": (today-timedelta(days=i)).isoformat(),
-                          "attempts": counts.get(today-timedelta(days=i), 0)} for i in range(83,-1,-1)],
-            "milestones": [label for threshold,label in [(1,"First active day"),(7,"Seven active days"),(30,"Thirty active days")] if len(counts)>=threshold]}
+        attempts = (await session.execute(select(attempt_day, func.count(LearningAttempt.id))
+            .where(LearningAttempt.user_id == uid).group_by(attempt_day))).all()
+        formative = (await session.execute(select(session_day, func.count(LearningSession.id))
+            .where(LearningSession.user_id == uid, LearningSession.completed.is_(True),
+                   LearningSession.completed_at.is_not(None),
+                   LearningSession.state.in_(["formative_lesson_check", "formative_practice"]))
+            .group_by(session_day))).all()
+    return project_consistency(today, attempts, formative)
 
 
 @router.get("/horizon")
