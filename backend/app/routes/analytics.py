@@ -1,4 +1,9 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.database import get_session
+from app.middleware.auth import optional_get_current_user
 from app.middleware.auth import get_current_user
 from app.services.analytics import (
     get_overview,
@@ -34,3 +39,29 @@ async def companies(user=Depends(get_current_user)):
 @router.get("/insights")
 async def insights(user=Depends(get_current_user)):
     return await get_insights(user["id"])
+
+
+class PageViewEvent(BaseModel):
+    event: str = "page_view"
+    path: str = Field(min_length=1, max_length=255)
+
+
+@router.post("/track", status_code=202)
+async def track_page_view(
+    body: PageViewEvent,
+    session: AsyncSession = Depends(get_session),
+    user=Depends(optional_get_current_user),
+):
+    """Accept bounded page views; never accept user-supplied ownership or IP."""
+    if body.event != "page_view" or not body.path.startswith("/") or "//" in body.path:
+        raise HTTPException(400, "Invalid page view")
+    await session.execute(text("""
+        insert into public.analytics_events
+            (event, path, user_id, meta, timestamp, date, hour)
+        values (
+            'page_view', :path, :user_id, '{}'::jsonb,
+            now(), to_char(now() at time zone 'UTC', 'YYYY-MM-DD'),
+            extract(hour from now() at time zone 'UTC')::int
+        )
+    """), {"path": body.path, "user_id": user["id"] if user else None})
+    return {"accepted": True}
