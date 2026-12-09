@@ -194,6 +194,15 @@ export async function finishAuthRedirect(search: string, hash: string): Promise<
   throw new Error("The sign-in link is incomplete or has expired.");
 }
 
+/** Resend confirmation for migrated unverified legacy users (GoTrue REST). */
+export async function resendSignupConfirmation(email: string) {
+  const redirect = encodeURIComponent(`${window.location.origin}/auth/callback`);
+  await authRequest(`/resend?redirect_to=${redirect}`, {
+    method: "POST",
+    body: JSON.stringify({ email: email.trim(), type: "signup" }),
+  });
+}
+
 export async function sendPasswordRecovery(email: string) {
   const redirectTo = encodeURIComponent(`${window.location.origin}/auth/callback?next=reset-password`);
   await authRequest(`/recover?redirect_to=${redirectTo}`, {
