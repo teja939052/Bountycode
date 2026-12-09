@@ -2,7 +2,8 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
-const browser=await chromium.launch({headless:true});
+const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
+const browser=await chromium.launch({headless:true,args:process.env.BROWSER_IGNORE_CERT_ERRORS==="true"?["--ignore-certificate-errors"]:[]});
 const page=await browser.newPage();
 const programs=[
   ["c", '#include <stdio.h>\nint main(){int x;scanf("%d",&x);int *p=&x;printf("%d\\n",*p+1);}',"41\n","42"],
@@ -23,8 +24,9 @@ async function run(language,code,stdin) {
   return page.evaluate(({host,language,code,stdin})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const frame=document.createElement("iframe");
+    frame.sandbox.add("allow-scripts","allow-same-origin");
+    frame.hidden=true;
     frame.src=host+(language==="java"?"/ristretto/bountyforge/index.html":"/bountyforge/index.html");
-    frame.sandbox.add("allow-scripts","allow-same-origin");frame.hidden=true;
     let sent=false;
     const cleanup=()=>{clearTimeout(timer);removeEventListener("message",receive);frame.remove();};
     const receive=e=>{
@@ -40,15 +42,22 @@ async function run(language,code,stdin) {
 }
 try {
   await page.goto(app,{waitUntil:"domcontentloaded"});
-  for(const [language,code,stdin,expected] of programs){
+  for(const [language,code,stdin,expected] of programs.filter(([language])=>languages.includes(language))){
     for(const [label,source,input,check] of [
       ["stdin and standard libraries",code,stdin,r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),expected);}],
       ["empty input EOF",empty[language],"",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"1");}],
       ["compile error",errors[language],"",r=>{assert.equal(r.success,false);assert.ok(r.compile_error);}],
       ["infinite loop",loops[language],"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}]
     ]){
-      try{check(await run(language,source,input));console.log("PASS",language,label);}
-      catch(error){failures++;console.error("FAIL",language,label,String(error));}
+      let result;
+      try{
+        result=await run(language,source,input);
+        check(result);
+        console.log("PASS",language,label);
+      } catch(error){
+        failures++;
+        console.error("FAIL",language,label,String(error),result?JSON.stringify(result):"");
+      }
     }
   }
 }finally{await browser.close();}

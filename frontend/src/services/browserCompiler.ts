@@ -51,8 +51,10 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const id = crypto.randomUUID();
   const frame = document.createElement("iframe");
-  frame.src = origin + (language === "java" ? "/ristretto/bountyforge/index.html" : "/bountyforge/index.html");
   frame.sandbox.add("allow-scripts", "allow-same-origin");
+  // Apply the sandbox before navigation. Setting src first can commit an opaque
+  // sandboxed origin, which prevents the verified postMessage handshake.
+  frame.src = origin + (language === "java" ? "/ristretto/bountyforge/index.html" : "/bountyforge/index.html");
   frame.referrerPolicy = "no-referrer";
   frame.title = "Isolated practice compiler";
   frame.hidden = true;

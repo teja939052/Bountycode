@@ -69,6 +69,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
     } else send({type:"unavailable"});
   } catch(error) {
     if (running) { stderr=(stderr+"\n"+String(error)).slice(0,CAP); result(1); }
+    else if (language === "c" || language === "cpp") result(1,String(error));
     else send({type:"unavailable"});
   }
 };

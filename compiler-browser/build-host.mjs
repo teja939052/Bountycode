@@ -7,6 +7,7 @@ import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
+const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
 const parents=(process.env.BOUNTYFORGE_PARENTS||"").split(",").filter(Boolean).map(value=>{
   const url=new URL(value);
   if(url.protocol!=="https:" || url.href!==url.origin+"/") throw new Error("Expected exact HTTPS parent origin");
@@ -40,36 +41,41 @@ try {
   writeFileSync(cc,patched);
   pack("@bjorn3/browser_wasi_shim@0.4.2","wasi");
   pack("pyodide@0.27.7","pyodide");
-  const upstream=join(tmp,"ristretto");
-  run("git",["init",upstream]);
-  run("git",["remote","add","origin","https://github.com/theseus-rs/ristretto.git"],upstream);
-  run("git",["fetch","--depth=1","origin","f60197c3aa5c4ff0c0d3001729c0adcc7f0934d1"],upstream);
-  run("git",["checkout","--detach","FETCH_HEAD"],upstream);
-  const web=join(upstream,"web");
-  const rust=join(web,"runner/src/lib.rs");
-  // Stock playground sets stdin to io::empty(); supply bytes at the actual JVM boundary.
-  replaceOnce(rust,"    source: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,",
-    "    source: String,\n    #[serde(default)]\n    stdin: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,");
-  replaceOnce(rust,"        let config = configuration(&output_id, &written, paths)\n            .main_class(&request.class_name)",
-    "        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)");
-  const entry=join(web,"bountyforge");mkdirSync(entry);
-  cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-  writeFileSync(join(entry,"main.ts"),readFileSync(join(root,"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)));
-  replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
-  replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell",','"include": ["shared", "playground", "jshell", "bountyforge",');
-  run("npm",["ci"],web);
-  run("npm",["run","install:jdks"],web);
-  run("npm",["run","build:runtime"],web);
-  run("npm",["run","build"],web);
-  cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
-  cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
-  const required=["bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/clang.wasm","bountyforge/vendor/browsercc/dist/lld.wasm","bountyforge/vendor/browsercc/dist/sysroot.tar","bountyforge/vendor/wasi/dist/index.js","bountyforge/vendor/pyodide/pyodide.mjs","bountyforge/vendor/pyodide/pyodide.asm.wasm","bountyforge/vendor/pyodide/python_stdlib.zip","ristretto/bountyforge/index.html"];
+  let required=["bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/clang.wasm","bountyforge/vendor/browsercc/dist/lld.wasm","bountyforge/vendor/browsercc/dist/sysroot.tar","bountyforge/vendor/wasi/dist/index.js","bountyforge/vendor/pyodide/pyodide.mjs","bountyforge/vendor/pyodide/pyodide.asm.wasm","bountyforge/vendor/pyodide/python_stdlib.zip"];
+  if(!skipJava){
+    const upstream=join(tmp,"ristretto");
+    run("git",["init",upstream]);
+    run("git",["remote","add","origin","https://github.com/theseus-rs/ristretto.git"],upstream);
+    run("git",["fetch","--depth=1","origin","f60197c3aa5c4ff0c0d3001729c0adcc7f0934d1"],upstream);
+    run("git",["checkout","--detach","FETCH_HEAD"],upstream);
+    const web=join(upstream,"web");
+    const rust=join(web,"runner/src/lib.rs");
+    // Stock playground sets stdin to io::empty(); supply bytes at the actual JVM boundary.
+    replaceOnce(rust,"    source: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,",
+      "    source: String,\n    #[serde(default)]\n    stdin: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,");
+    replaceOnce(rust,"        let config = configuration(&output_id, &written, paths)\n            .main_class(&request.class_name)",
+      "        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)");
+    const entry=join(web,"bountyforge");mkdirSync(entry);
+    cpSync(join(root,"java/index.html"),join(entry,"index.html"));
+    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)));
+    replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
+    replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell",','"include": ["shared", "playground", "jshell", "bountyforge",');
+    run("npm",["ci"],web);
+    run("npm",["run","install:jdks"],web);
+    run("npm",["run","build:runtime"],web);
+    run("npm",["run","build"],web);
+    cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
+    cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
+    required.push("ristretto/bountyforge/index.html");
+  }
   for(const file of required) if(!existsSync(join(out,file))) throw new Error("Missing runtime asset: "+file);
   // Remove upstream playground entry pages; keep only our allowlisted bridge.
-  rmSync(join(out,"ristretto/playground"),{recursive:true,force:true});
-  rmSync(join(out,"ristretto/jshell"),{recursive:true,force:true});
+  if(!skipJava){
+    rmSync(join(out,"ristretto/playground"),{recursive:true,force:true});
+    rmSync(join(out,"ristretto/jshell"),{recursive:true,force:true});
+  }
   cpSync(join(root,"serve-host.mjs"),join(out,"serve-host.mjs"));
-  const csp="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors "+parents.join(" ")+"; base-uri 'none'; form-action 'none'; object-src 'none'";
+  const csp="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; frame-ancestors "+parents.join(" ")+"; base-uri 'none'; form-action 'none'; object-src 'none'";
   writeFileSync(join(out,"host-policy.json"),JSON.stringify({parents,csp},null,2));
   const inventory=[];
   function scan(dir){
