@@ -25,7 +25,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AdminGuard from "./components/AdminGuard";
 import SupabaseAuthCallback from "./pages/SupabaseAuthCallback";
 import LinkLegacyAccount from "./pages/LinkLegacyAccount";
-import { isSupabaseAuth, getSupabaseAccessToken } from "./services/auth/supabaseClient";
+import { isSupabaseAuth, isSupabaseGoogle, hasSupabaseSession, getSupabaseAccessToken } from "./services/auth/supabaseClient";
 import { API_BASE } from "./services/api/request";
 import OnboardingGuard from "./components/OnboardingGuard";
 import CustomCursor from "./components/CustomCursor";
@@ -180,7 +180,7 @@ function AnimatedRoutes() {
     // In Supabase mode the verified bearer allows owner analytics to count
     // registered activity, without trusting a client-provided user_id.
     void (async () => {
-      const token = isSupabaseAuth ? await getSupabaseAccessToken().catch(() => null) : null;
+      const token = (isSupabaseAuth || hasSupabaseSession()) ? await getSupabaseAccessToken().catch(() => null) : null;
       await fetch(`${API_BASE}/api/v1/analytics/track`, {
         method: "POST",
         credentials: "include",
@@ -960,7 +960,7 @@ export default function App() {
   useEffect(() => {
     // The callback must process OAuth/recovery tokens before app hydration.
     if (window.location.pathname !== "/auth/callback") void loadUser();
-    if (!isSupabaseAuth) return;
+    if (!isSupabaseGoogle) return;
     const handleSession = () => {
       if (window.location.pathname !== "/auth/callback") void loadUser();
     };
