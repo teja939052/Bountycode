@@ -23,6 +23,18 @@ describe("Supabase Auth REST client", () => {
     vi.restoreAllMocks();
   });
 
+  it("uses Supabase authorize endpoint but returns to BountyCode (not Google provider callback)", async () => {
+    const client = await import("./supabaseClient");
+    const url = new URL(client.buildGoogleAuthorizeUrl("test-pkce-challenge", "https://bountycode.pages.dev"));
+    expect(url.origin).toBe("https://test.supabase.co");
+    expect(url.pathname).toBe("/auth/v1/authorize");
+    expect(url.searchParams.get("provider")).toBe("google");
+    expect(url.searchParams.get("redirect_to")).toBe("https://bountycode.pages.dev/auth/callback");
+    expect(url.searchParams.get("code_challenge")).toBe("test-pkce-challenge");
+    expect(url.searchParams.get("code_challenge_method")).toBe("s256");
+    expect(url.searchParams.get("redirect_to")).not.toContain("/auth/v1/callback");
+  });
+
   it("signs in directly with Supabase, without requesting Render login", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true, json: async () => session(),
