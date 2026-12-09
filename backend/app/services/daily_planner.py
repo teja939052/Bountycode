@@ -40,7 +40,7 @@ from app.services.skill_taxonomy import is_canonical, all_canonical_ids, graph_s
 from app.services.question_store import find as released_questions
 from app.services.released_assessment import catalog as assessment_catalog
 from app.models.learning import Skill, LearningSession, ReviewCard, RepairMission
-from app.services.learning_continuity import completed_checks, check_priority, CHECK_VERSION
+from app.services.learning_continuity import completed_checks, check_priority, CHECK_VERSION, adaptive_difficulty
 from app.services.formative_progress import project_history, STATE as FORMATIVE_LESSON_STATE
 from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
@@ -475,7 +475,7 @@ class DailyPlanner:
                 action_id=f"lesson_{lesson_id}", content_id=slug, version=str(version),
                 skill_id=skill_id, domain=skill_id.split(".", 1)[0], kind="lesson",
                 minutes=minutes, trust=trust, publication=publication, available=True,
-                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences, skill_id.split(".", 1)[0]),
+                quality=0.9, difficulty_fit=adaptive_difficulty(self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences, skill_id.split(".", 1)[0]), lesson.get("difficulty","beginner"), skill_by_id.get(skill_id)),
                 prerequisites=tuple(sorted(prereqs)), language=language,
             ))
         return records
@@ -486,6 +486,7 @@ class DailyPlanner:
         from the lesson handoff; no compulsory upfront diagnosis.
         """
         records = []
+        skill_by_id = {s["skill_id"]: s for s in skills}
         for q in questions:
             sid = q.get("skill_id")
             if sid not in installed or not is_canonical(sid) or q.get("format") != "single":
@@ -502,7 +503,7 @@ class DailyPlanner:
             records.append(CatalogRecord(action_id="practice_" + q["id"], content_id=q["id"],
                 version=q["version"], skill_id=sid, domain=sid.split(".",1)[0], kind="practice",
                 minutes=mins, trust="TRUSTED", publication="PUBLISHED", available=True,
-                quality=.9, difficulty_fit=self._difficulty_fit(q.get("difficulty","beginner"),preferences,sid.split(".",1)[0]),
+                quality=.9, difficulty_fit=adaptive_difficulty(self._difficulty_fit(q.get("difficulty","beginner"),preferences,sid.split(".",1)[0]), q.get("difficulty","beginner"), skill_by_id.get(sid)),
                 prerequisites=prereqs, language=lang))
         # A skill-level assessment catalog delegates item selection to the
         # owned assessment runtime. It does not expose reserved question IDs.
