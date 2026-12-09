@@ -7,8 +7,12 @@ from typing import Optional
 import logging
 
 from app.middleware.auth import get_current_user, require_admin
-from app.database import get_session
-from app.repositories.identity import UserRepository
+from app.database import get_session_no_commit
+from app.models.identity import User
+from sqlalchemy import select, func
+from sqlalchemy.ext.asyncio import AsyncSession
+from uuid import UUID
+from app.services import admin_analytics
 from app.services.health_checker import get_health_checker
 from app.services.feature_flags import get_feature_manager, FeatureStatus
 
@@ -22,50 +26,29 @@ logger = logging.getLogger(__name__)
 
 
 @router.get("/dashboard/overview")
-async def admin_dashboard_overview(admin=Depends(require_admin)):
-    """Get admin dashboard overview with key metrics."""
-    async with get_session() as session:
-        repo = UserRepository(session)
-
-        # Get all users from PostgreSQL
-        result = await repo.session.execute(select(_get_user_repo(session).model))
-        users = result.scalars().all()
-
-        total_users = len(users)
-        paid_users = sum(1 for u in users if u.plan in ("pro", "lifetime"))
-
-        # Today's signups
-        today_start = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
-        today_signups = sum(
-            1 for u in users
-            if u.created_at and u.created_at.replace(tzinfo=None) >= today_start
-        )
-
-        # Active users (last 7 days)
-        week_ago = utcnow() - timedelta(days=7)
-        active_users = sum(
-            1 for u in users
-            if u.last_login and u.last_login.replace(tzinfo=None) >= week_ago
-        )
-
-        # Revenue metrics - use simple calculation from user data
-        # In production, this would be from a billing repository
-        today_revenue_amount = 0.0
-        month_ago = utcnow() - timedelta(days=30)
-        mrr = 0.0
-
-        return {
-            "timestamp": utcnow().isoformat(),
-            "metrics": {
-                "total_users": total_users,
-                "paid_users": paid_users,
-                "paid_percentage": round((paid_users / total_users * 100) if total_users > 0 else 0, 2),
-                "today_signups": today_signups,
-                "active_users_7d": active_users,
-                "today_revenue": round(today_revenue_amount, 2),
-                "estimated_mrr": round(mrr, 2),
-            },
-        }
+async def admin_dashboard_overview(
+    admin=Depends(require_admin),
+    session: AsyncSession = Depends(get_session_no_commit),
+):
+    """Accurate users and activity metrics; never infer revenue from subscriptions."""
+    stats = await admin_analytics.summary(session)
+    paid = stats["plan_counts"]["pro"] + stats["plan_counts"]["lifetime"]
+    total = stats["total_users"]
+    return {
+        "timestamp": utcnow().isoformat(),
+        "metrics": {
+            "total_users": total,
+            "paid_users": paid,
+            "paid_percentage": round(100 * paid / total, 2) if total else 0,
+            "today_signups": stats["new_today"],
+            "active_users_7d": int((await session.execute(
+                select(func.count(User.id)).where(User.last_active >= utcnow() - timedelta(days=7))
+            )).scalar() or 0),
+            "supabase_linked": stats["supabase_linked"],
+            "today_revenue": None,
+            "estimated_mrr": None,
+        },
+    }
 
 
 @router.get("/system/health")
@@ -169,62 +152,55 @@ async def search_users(
     email: Optional[str] = None,
     user_id: Optional[str] = None,
     admin=Depends(require_admin),
+    session: AsyncSession = Depends(get_session_no_commit),
 ):
-    """Search for users by email or ID."""
-    async with get_session() as session:
-        repo = UserRepository(session)
-
-        query = {}
-        if email:
-            # Search by email using user repository
-            result = await session.execute(
-                select(_get_user_repo(session).model).where(_get_user_repo(session).model.email.ilike(f"%{email}%"))
-            )
-            users = result.scalars().all()
-        elif user_id:
-            if not user_id.isalnum():  # Simple validation
-                raise HTTPException(status_code=400, detail="Invalid user_id format")
-            result = await session.execute(
-                select(_get_user_repo(session).model).where(_get_user_repo(session).model.id == user_id)
-            )
-            users = result.scalars().all()
-        else:
-            raise HTTPException(status_code=400, detail="Provide email or user_id")
-
-        return {
-            "users": [
-                {
-                    "id": str(u.id),
-                    "email": u.email,
-                    "name": u.name,
-                    "plan": u.plan,
-                    "created_at": u.created_at.isoformat() if u.created_at else None,
-                    "last_login": u.last_login.isoformat() if u.last_login else None,
-                }
-                for u in users
-            ],
-            "count": len(users),
-        }
+    """Owner-only bounded search; parameterized queries and UUID validation."""
+    if email:
+        stmt = select(User).where(User.email.ilike(f"%{email[:128]}%")).limit(50)
+    elif user_id:
+        try:
+            parsed = UUID(user_id)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid user ID")
+        stmt = select(User).where(User.id == parsed).limit(1)
+    else:
+        raise HTTPException(status_code=400, detail="Provide email or user ID")
+    users = (await session.execute(stmt)).scalars().all()
+    return {
+        "users": [
+            {
+                "id": str(u.id),
+                "email": u.email,
+                "name": u.name,
+                "plan": u.plan,
+                "created_at": u.created_at.isoformat() if u.created_at else None,
+                "last_active": u.last_active.isoformat() if u.last_active else None,
+                "supabase_linked": u.supabase_auth_user_id is not None,
+            }
+            for u in users
+        ],
+        "count": len(users),
+    }
 
 
 @router.get("/revenue/breakdown")
 async def revenue_breakdown(
     days: int = 30,
     admin=Depends(require_admin),
+    session: AsyncSession = Depends(get_session_no_commit),
 ):
-    """Get revenue breakdown by plan type."""
-    # Return basic metrics - full billing data would come from a billing repository
-    async with get_session() as session:
-        result = await session.execute(select(UserRepository.model).where(
-            UserRepository.model.plan.in_(["pro", "lifetime"])
-        ))
-        users = result.scalars().all()
-
-    total_pro_users = len(users)
+    """Plan counts only; financial metrics require reconciled billing data."""
+    plans = (await session.execute(
+        select(User.plan, func.count(User.id)).where(
+            User.plan.in_(["pro", "lifetime"])
+        ).group_by(User.plan)
+    )).all()
+    counts = dict(plans)
     return {
-        "period_days": days,
+        "period_days": max(1, min(90, days)),
         "breakdown": [
-            {"plan": "pro", "transactions": total_pro_users, "total_revenue": 0.0},
-            {"plan": "lifetime", "transactions": 0, "total_revenue": 0.0},
+            {"plan": plan, "subscriptions": counts.get(plan, 0),
+             "total_revenue": None, "revenue_verified": False}
+            for plan in ("pro", "lifetime")
         ],
     }
