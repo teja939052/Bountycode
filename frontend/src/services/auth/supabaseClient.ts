@@ -7,6 +7,8 @@
  * a browser bundle. All authorization is performed in FastAPI.
  */
 export const isSupabaseAuth = import.meta.env.VITE_AUTH_PROVIDER === "supabase";
+/** Google can use Supabase independently while existing password users migrate. */
+export const isSupabaseGoogle = isSupabaseAuth || import.meta.env.VITE_GOOGLE_AUTH_PROVIDER === "supabase";
 const base = (import.meta.env.VITE_SUPABASE_URL || "").replace(/\/$/, "");
 const apiKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || "";
 const storageKey = "bc:supabase-session:v1";
@@ -24,7 +26,7 @@ let cached: SupabaseSession | null = null;
 let refreshPending: Promise<SupabaseSession | null> | null = null;
 
 function assertConfigured() {
-  if (!isSupabaseAuth || !base.startsWith("https://") && !base.startsWith("http://localhost") || !apiKey) {
+  if (!isSupabaseGoogle || !(base.startsWith("https://") || base.startsWith("http://localhost")) || !apiKey) {
     throw new Error("Supabase authentication configuration is missing");
   }
 }
@@ -58,6 +60,9 @@ function saveSession(value: Record<string, unknown> | null) {
 
 export function clearSupabaseSession() { saveSession(null); }
 
+/** True only when a browser has an active Supabase session (not a legacy cookie). */
+export function hasSupabaseSession() { return isSupabaseGoogle && readSession() !== null; }
+
 function headers(accessToken?: string) {
   return {
     "Content-Type": "application/json",
@@ -86,7 +91,7 @@ async function authRequest(path: string, init: RequestInit = {}, token?: string)
 }
 
 export async function getSupabaseAccessToken(forceRefresh = false): Promise<string | null> {
-  if (!isSupabaseAuth) return null;
+  if (!isSupabaseGoogle) return null;
   const session = readSession();
   if (!session) return null;
   if (!forceRefresh && session.expires_at > Date.now() / 1000 + 60) return session.access_token;
@@ -245,7 +250,10 @@ export async function syncAppProfile(): Promise<{ user: import("../api/types").A
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new Error(typeof body.detail === "string" ? body.detail : "Account setup failed") as Error & { status?: number };
+    const message = typeof body.detail === "string" ? body.detail
+      : typeof body.error?.message === "string" ? body.error.message
+      : typeof body.message === "string" ? body.message : "Account setup failed";
+    const error = new Error(message) as Error & { status?: number };
     error.status = response.status;
     throw error;
   }
@@ -261,7 +269,8 @@ export async function claimLegacyProfile(password: string): Promise<{ user: impo
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(body.detail || "Could not link previous account");
+    throw new Error(typeof body.detail === "string" ? body.detail
+      : body.error?.message || "Could not link previous account");
   }
   return { user: body.user, token };
 }
