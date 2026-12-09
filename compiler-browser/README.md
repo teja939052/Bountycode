@@ -27,6 +27,17 @@ Use real Chromium/Firefox/Android with the actual deployed runner: C scanf/array
 
 The browser path covers compiler Run and visible tests, playground, practice console, lesson exploration and Run, and complete-program practice workspaces. Function-only LeetCode templates and function-call grading retain the existing server path until real local language harnesses are implemented; graded Check/Submit remains server-side. SQL and other languages are outside this four-language migration.
 
+## Contract audit
+
+The canonical question bank can be audited without editing or promoting content:
+
+```sh
+node compiler-browser/contract-audit.mjs backend/app/data/verified_question_bank.json compiler-browser/verification/question-contract-audit.json
+python compiler-browser/validate-contracts.py
+```
+
+The extractor uses only explicit function names, reference code and existing test-case shapes. The validator runs Python reference solutions where the candidate shape is unambiguous and records failures plus negative comparator checks. Both reports remain UNVERIFIED sidecar evidence; human review and the normal trust pipeline are still required before a contract can serve students.
+
 ## Automated deployed-host smoke
 With Playwright and Chromium installed in the execution environment, run `node compiler-browser/smoke.mjs https://bountycode.pages.dev https://your-separate-runner-origin`. It exercises 16 real browser checks: stdin/library use, EOF, compile error, and loop termination in each language. It must be supplemented by the remaining manual security/device matrix. No deployed-host smoke run was completed in the initial authoring environment because networked runtime downloads were unavailable.
 
