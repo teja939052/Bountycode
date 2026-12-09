@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import useAuthStore from "../store/authStore";
 import { finishAuthRedirect, syncAppProfile } from "../services/auth/supabaseClient";
+import { destinationAfterLogin } from "../utils/ownerRouting";
 
 export default function SupabaseAuthCallback() {
   const navigate = useNavigate();
@@ -24,7 +25,7 @@ export default function SupabaseAuthCallback() {
         try {
           const { user, token } = await syncAppProfile();
           setAuth(user, token);
-          navigate("/dashboard", { replace: true });
+          navigate(destinationAfterLogin(user), { replace: true });
         } catch (err) {
           if ((err as Error).message === "LEGACY_CLAIM_REQUIRED") {
             navigate("/auth/link-account", { replace: true });
