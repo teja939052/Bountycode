@@ -655,7 +655,7 @@ function AnimatedRoutes() {
                 navigate={(t) => {
                   const next = new URLSearchParams({ area: t.area });
                   if (t.id) next.set("id", t.id);
-                  navigate("/prepare?" + next.toString());
+                  navigate(t.area === "today" && !t.id ? "/dashboard" : "/prepare?" + next.toString());
                 }}
               />
             </ProtectedRoute>
