@@ -1,4 +1,4 @@
-import { getSupabaseAccessToken, isSupabaseAuth } from "../services/auth/supabaseClient";
+import { getSupabaseAccessToken, isSupabaseAuth, hasSupabaseSession } from "../services/auth/supabaseClient";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 export type WSStatus = "connecting" | "open" | "closed";
@@ -69,9 +69,10 @@ export function useWebSocket({
 
     let ws: WebSocket;
     try {
-      const token = isSupabaseAuth ? await getSupabaseAccessToken() : null;
-      if (isSupabaseAuth && !token) { setStatus("closed"); return; }
-      ws = new WebSocket(buildWsUrl(), isSupabaseAuth && token ? [`bountycode-auth.${token}`] : undefined);
+      const usesSupabase = isSupabaseAuth || hasSupabaseSession();
+      const token = usesSupabase ? await getSupabaseAccessToken() : null;
+      if (usesSupabase && !token) { setStatus("closed"); return; }
+      ws = new WebSocket(buildWsUrl(), usesSupabase && token ? [`bountycode-auth.${token}`] : undefined);
     } catch {
       setStatus("closed");
       return;
