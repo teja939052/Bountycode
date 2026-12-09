@@ -130,6 +130,7 @@ class PlanningContext:
     taught_skills: frozenset[str] = frozenset()
     practiced_skills: frozenset[str] = frozenset()
     completed_content: frozenset[tuple[str, str]] = frozenset()
+    general_deadline: date | None = None
 
     def __post_init__(self):
         minutes(self.budget_minutes, "budget_minutes", allow_zero=True)
@@ -192,6 +193,8 @@ def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], t
     known = ev is not None and ev.mastery_probability is not None
     mastery = ev.mastery_probability if known else None
     relevance, urgency, target = _target_fit(c.skill_id, ctx)
+    if ctx.general_deadline is not None and ctx.general_deadline >= ctx.day:
+        urgency = max(urgency, 1 / (1 + (ctx.general_deadline - ctx.day).days / 14))
     uncertainty = 1 / (1 + ev.independent_observations / 4) if known else 1.0
     gap = 1 - mastery if known else 0.5  # prior for ranking only, never displayed as mastery
     factors = {"diagnostic": 0.05, "lesson": 0.85, "practice": 0.7, "review": 0.35,
@@ -207,7 +210,9 @@ def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], t
     else:
         reasons.append(f"Current mastery estimate: {mastery:.0%} (not placement readiness).")
     if target:
-        reasons.append(f"Relevant to {target}; deadline urgency {urgency:.2f}.")
+        reasons.append(f"Relevant to {target}.")
+    if ctx.general_deadline and ctx.general_deadline >= ctx.day:
+        reasons.append(f"Preparation goal: {ctx.general_deadline.isoformat()}.")
     if c.kind in {"repair", "retest"}:
         reasons.append("Open remediation obligation.")
     if c.kind == "review":
