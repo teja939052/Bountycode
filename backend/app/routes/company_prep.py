@@ -63,7 +63,9 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
                             day=datetime.now(ZoneInfo("Asia/Kolkata")).date())
     # Use the exact same released candidates and prerequisite thresholds as Today.
     # Browsing is not a second scheduler, and never writes evidence or grants mastery.
-    records=[r for r in snapshot["records"] if r.skill_id in weights and r.language in (None,language,"sql")]
+    records=[r for r in snapshot["records"] if r.skill_id in weights and r.language in (None,language,"sql")
+             and r.kind in {"lesson","practice","assessment"} and r.available
+             and r.trust.upper()=="TRUSTED" and r.publication.upper()=="PUBLISHED"]
     known={s.skill_id for s in snapshot["signals"] if s.mastery is not None}
     practice_ready={r.skill_id for r in records if r.kind=="practice" and (r.content_id,r.version) not in history["completed_content"] and all(levels.get(p,0)>=3 for p in r.prerequisites)}
     sections={}
@@ -75,8 +77,7 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
     public={q["id"]:q for q in snapshot["questions"]}
     for r in records:
         sid=r.skill_id
-        entry=sections.setdefault(r.domain,{"domain":r.domain,"skills":set(),"released_lessons":0,
-                    "released_practice":0,"available_checks":0,"eligible_activities":0})
+        entry=section(r.domain)
         entry["skills"].add(sid)
         entry[{"lesson":"released_lessons","practice":"released_practice","assessment":"available_checks"}[r.kind]]+=1
         complete=(r.content_id,r.version) in history["completed_content"]
