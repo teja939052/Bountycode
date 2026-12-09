@@ -471,6 +471,6 @@ async def require_admin(user=Depends(get_current_user)):
     Raises:
         HTTPException: 403 if the user is not an admin.
     """
-    if user.get("role") == "admin" or user.get("is_admin") is True:
+    if user.get("role") == "admin" and user.get("is_admin") is True:
         return user
     raise HTTPException(status_code=403, detail="Admin access required")
