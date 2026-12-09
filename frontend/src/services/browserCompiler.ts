@@ -1,0 +1,106 @@
+// Practice-only execution. Never use this result as assessment evidence.
+export type BrowserLanguage = "c" | "cpp" | "python" | "java";
+export type PracticeResult = {
+  success: boolean; stdout: string; stderr: string; compile_error?: string;
+  exit_code: number; execution_time: number; source: "browser-practice"; verified: false;
+};
+export type VisibleCase = { input: string; expected: string; isHidden?: boolean; is_hidden?: boolean };
+export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
+  ["c", "cpp", "python", "java"].includes(language);
+export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
+  if (!raw) throw new Error("Browser compiler host is not configured.");
+  const url = new URL(raw);
+  if (url.protocol !== "https:" || url.origin === appOrigin || url.username || url.password ||
+      url.pathname !== "/" || url.search || url.hash) {
+    throw new Error("Browser compiler requires a separate HTTPS origin.");
+  }
+  return url.origin;
+}
+export function browserCompilerEnabled(language: string) {
+  return supportsBrowserLanguage(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
+}
+const MAX_OUTPUT = 65536;
+export function normalizePracticeResult(value: unknown): PracticeResult {
+  if (!value || typeof value !== "object") throw new Error("Invalid compiler response");
+  const r = value as Record<string, unknown>;
+  if (typeof r.success !== "boolean" || typeof r.stdout !== "string" ||
+      typeof r.stderr !== "string" || !Number.isInteger(r.exit_code) ||
+      typeof r.execution_time !== "number" || !Number.isFinite(r.execution_time) ||
+      r.execution_time < 0 || (r.compile_error !== undefined && typeof r.compile_error !== "string")) {
+    throw new Error("Invalid compiler response");
+  }
+  return { success: r.success && r.exit_code === 0 && !r.compile_error,
+    stdout: r.stdout.slice(0, MAX_OUTPUT), stderr: r.stderr.slice(0, MAX_OUTPUT),
+    compile_error: typeof r.compile_error === "string" ? r.compile_error.slice(0, MAX_OUTPUT) : undefined,
+    exit_code: r.exit_code as number, execution_time: r.execution_time,
+    source: "browser-practice", verified: false };
+}
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<PracticeResult> {
+  if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
+  if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
+  if (signal?.aborted) throw new Error("Run cancelled.");
+  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const id = crypto.randomUUID();
+  const frame = document.createElement("iframe");
+  frame.src = origin + (language === "java" ? "/ristretto/bountyforge/index.html" : "/bountyforge/index.html");
+  frame.sandbox.add("allow-scripts", "allow-same-origin");
+  frame.referrerPolicy = "no-referrer";
+  frame.title = "Isolated practice compiler";
+  frame.hidden = true;
+  return new Promise((resolve, reject) => {
+    let sent = false;
+    let settled = false;
+    const cleanup = () => {
+      clearTimeout(timer);
+      window.removeEventListener("message", receive);
+      signal?.removeEventListener("abort", cancel);
+      frame.remove();
+    };
+    const finish = (error?: Error, result?: PracticeResult) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      if (error) reject(error); else resolve(result!);
+    };
+    const cancel = () => finish(new Error("Run cancelled."));
+    const receive = (event: MessageEvent) => {
+      if (event.origin !== origin || event.source !== frame.contentWindow) return;
+      const message = event.data;
+      if (!message || message.protocol !== "bountyforge-v1") return;
+      if (message.type === "ready" && !sent) {
+        sent = true;
+        frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin }, origin);
+      } else if (sent && message.id === id && message.type === "result") {
+        try { finish(undefined, normalizePracticeResult(message.result)); }
+        catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
+      } else if (sent && message.id === id && message.type === "unavailable") {
+        finish(new Error("Browser runtime unavailable. Your code is saved; try again or use an external compiler."));
+      }
+    };
+    const timer = window.setTimeout(() => finish(new Error("Browser compiler timed out. Check connectivity or try a smaller program.")), 180000);
+    window.addEventListener("message", receive);
+    signal?.addEventListener("abort", cancel, { once: true });
+    document.body.appendChild(frame);
+    if (signal?.aborted) cancel();
+  });
+}
+export function visiblePracticeCases(cases: VisibleCase[]): VisibleCase[] {
+  if (cases.some(c => c.isHidden || c.is_hidden)) throw new Error("Hidden cases must be executed by the server.");
+  if (!cases.length || cases.length > 20) throw new Error("Select between 1 and 20 visible test cases.");
+  return cases;
+}
+const compare = (s: string) => s.replace(/\r\n/g, "\n").trim();
+export async function runBrowserTests(language: string, code: string, cases: VisibleCase[], signal?: AbortSignal) {
+  const results = [];
+  for (const test of visiblePracticeCases(cases)) {
+    const result = await runBrowserCode(language, code, test.input, signal);
+    results.push({ input: test.input, expected: test.expected, actual: result.stdout,
+      passed: result.success && compare(result.stdout) === compare(test.expected),
+      error: result.compile_error || result.stderr, execution_time: result.execution_time, is_hidden: false });
+    if (result.compile_error) break;
+  }
+  const passed_count = results.filter(r => r.passed).length;
+  const all_passed = passed_count === cases.length;
+  return { success: all_passed, all_passed, passed_count, total_count: cases.length, results,
+    summary: "Local practice only — submit for verified grading", source: "browser-practice", verified: false };
+}

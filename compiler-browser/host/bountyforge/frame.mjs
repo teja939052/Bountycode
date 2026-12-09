@@ -1,0 +1,37 @@
+import { allowedParents } from "./config.mjs";
+const protocol = "bountyforge-v1";
+let started = false;
+function send(origin, message) { parent.postMessage({protocol, ...message}, origin); }
+addEventListener("message", (event) => {
+  const m = event.data;
+  if (started || event.source !== parent || !allowedParents.includes(event.origin) ||
+      m?.protocol !== protocol || m.type !== "run" || !["c","cpp","python"].includes(m.language) ||
+      typeof m.id !== "string" || typeof m.code !== "string" || typeof m.stdin !== "string" ||
+      m.code.length > 120000 || m.stdin.length > 50000) return;
+  started = true;
+  const origin = event.origin;
+  let worker;
+  let timer;
+  let finished = false;
+  function finish(message) {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    worker?.terminate();
+    send(origin, {id:m.id, ...message});
+  }
+  try {
+    worker = new Worker(new URL("./worker.mjs", import.meta.url), {type:"module"});
+    timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: browser runtime exceeded its deadline", exit_code:124, execution_time:150}}), 150000);
+    worker.onmessage = ({data}) => {
+      if (data?.type === "result" || data?.type === "unavailable") finish(data);
+      else if (data?.type === "running") {
+        clearTimeout(timer);
+        timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: execution exceeded 10 seconds", exit_code:124, execution_time:10}}), 10000);
+      }
+    };
+    worker.onerror = () => finish({type:"unavailable"});
+    worker.postMessage({language:m.language, code:m.code, stdin:m.stdin});
+  } catch { finish({type:"unavailable"}); }
+});
+for (const origin of allowedParents) send(origin, {type:"ready"});

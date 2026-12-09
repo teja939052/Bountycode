@@ -6,6 +6,7 @@ import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
 import { playSound } from "../utils/soundEffects";
 import { useCompilerQueue } from "../hooks/useCompilerQueue";
+import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "../services/browserCompiler";
 import {
   Play, RotateCcw, Plus, Trash2, CheckCircle, XCircle,
   AlertTriangle, Terminal, Settings2, Send,
@@ -383,7 +384,9 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
     setExecutionTime(null);
     setMemoryUsage(null);
     try {
-      const data: any = await executeCompilerJob({
+      const data: any = browserCompilerEnabled(language)
+        ? await runBrowserCode(language, code, stdin)
+        : await executeCompilerJob({
         run: () => api.executeCompilerCode({ code, language, stdin, timeout: 10 }),
         submitAsync: () => api.executeCompilerCode({ code, language, stdin, timeout: 10, async_mode: true }),
       });
@@ -392,7 +395,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
         setExecutionTime(data.execution_time);
         setMemoryUsage(data.memory_usage);
         setActiveTab("console");
-        setStatusNote(`Run finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
+        setStatusNote(`${data.source === "browser-practice" ? "Local practice" : "Run"} finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
         playSound.success();
       } else {
         playSound.error();
@@ -423,7 +426,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   };
 
   const handleRunTestCases = async () => {
-    const valid = testCases.filter((tc) => tc.input || tc.expected);
+    const valid = testCases.filter((tc) => !tc.isHidden && (tc.input || tc.expected));
     if (!valid.length) {
       setActiveTab("testcases");
       setActiveTestCase(0);
@@ -437,7 +440,9 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
     setExecutionTime(null);
     setMemoryUsage(null);
     try {
-      const data: any = await executeCompilerJob({
+      const data: any = browserCompilerEnabled(language)
+        ? await runBrowserTests(language, code, valid)
+        : await executeCompilerJob({
         run: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10 }),
         submitAsync: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10, async_mode: true }),
       });
@@ -445,7 +450,7 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
       const totalTime = data.results?.reduce((a, r) => a + (r.execution_time || 0), 0) || 0;
       setExecutionTime(totalTime);
       setActiveTab("console");
-      setStatusNote(data.all_passed ? "All test cases passed" : "Some test cases still fail");
+      setStatusNote((data.source === "browser-practice" ? "Local practice — " : "") + (data.all_passed ? "All test cases passed" : "Some test cases still fail"));
       if (data.all_passed) playSound.success();
       else playSound.error();
     } catch (err) {

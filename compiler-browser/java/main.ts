@@ -1,0 +1,65 @@
+import { loadRuntime } from "../shared/runtime";
+import { loadWorker } from "../shared/worker-client";
+import type { Event, Request } from "../shared/protocol";
+const allowedParents = __BOUNTYFORGE_PARENTS__;
+const protocol = "bountyforge-v1";
+let started = false;
+addEventListener("message", async (event: MessageEvent) => {
+  const m = event.data;
+  if (started || event.source !== parent || !allowedParents.includes(event.origin) ||
+      m?.protocol !== protocol || m.type !== "run" || m.language !== "java" ||
+      typeof m.id !== "string" || typeof m.code !== "string" || typeof m.stdin !== "string" ||
+      m.code.length > 120000 || m.stdin.length > 50000) return;
+  started = true;
+  let worker: Worker | undefined;
+  let finished = false;
+  let timer: ReturnType<typeof setTimeout>;
+  let stdout = "", stderr = "", phase = "loading";
+  const start = performance.now();
+  function finish(type: "result" | "unavailable", exit_code = 1, compile_error?: string) {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timer);
+    worker?.terminate();
+    parent.postMessage({protocol, type, id:m.id, result:{success:exit_code===0 && !compile_error,
+      stdout, stderr, exit_code, compile_error, execution_time:(performance.now()-start)/1000}},event.origin);
+  }
+  function deadline(ms: number) {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      stderr += "Time Limit: Java browser runtime exceeded its deadline";
+      finish("result",124);
+    },ms);
+  }
+  deadline(150000);
+  try {
+    const [url, assets] = await Promise.all([loadWorker(),loadRuntime(21,()=>{},"java")]);
+    if (finished) return;
+    worker = new Worker(url,{type:"module"});
+    worker.onerror = () => finish("unavailable");
+    worker.onmessage = ({data:e}:MessageEvent<Event>) => {
+      if(e.id!==1 || finished) return;
+      if(e.type==="phase") {
+        phase=e.phase;
+        if(phase==="running") deadline(10000);
+      } else if(e.type==="output") {
+        if(stdout.length+stderr.length+e.text.length>65536) {
+          stderr+="\nOutput limit exceeded"; finish("result",1); return;
+        }
+        if(e.stream==="stdout") stdout+=e.text; else stderr+=e.text;
+      } else if(e.type==="done") {
+        finish("result",e.exitCode??0);
+      } else if(e.type==="error") {
+        if(!e.reported) stderr=(stderr+"\n"+e.message).slice(0,65536);
+        if(phase==="compiling") finish("result",1,stderr||"Compilation failed");
+        else if(phase==="loading") finish("unavailable");
+        else finish("result",1);
+      }
+    };
+    // Standard Main.java contract, same as BountyCode's existing Java starter.
+    const request: Request & {stdin:string} = {id:1,action:"run",language:"java",javaVersion:21,
+      className:"Main",source:m.code,stdin:m.stdin,includeBytecode:false};
+    worker.postMessage({request,assets});
+  } catch { finish("unavailable"); }
+});
+for(const origin of allowedParents) parent.postMessage({protocol,type:"ready"},origin);
