@@ -155,7 +155,8 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     if not result.get("bkt_updated"):
         raise HTTPException(409,"Independent evidence was not accepted")
     outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
-        "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],"xp_awarded":int(result.get("xp_awarded",0) or 0)}
+        "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],"xp_awarded":int(result.get("xp_awarded",0) or 0),
+        "new_repair_mission_id":result.get("repair_id") if not verdict["correct"] else None}
     row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
     row.completed = True
     row.completed_at = datetime.now(timezone.utc)
