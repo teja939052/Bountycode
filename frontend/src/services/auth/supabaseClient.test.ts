@@ -1,0 +1,77 @@
+// @vitest-environment jsdom
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
+
+const session = (expires_in = 3600) => ({
+  access_token: "test-access",
+  refresh_token: "test-refresh",
+  expires_in,
+});
+
+describe("Supabase Auth REST client", () => {
+  beforeEach(() => {
+    vi.stubEnv("VITE_AUTH_PROVIDER", "supabase");
+    vi.stubEnv("VITE_SUPABASE_URL", "https://test.supabase.co");
+    vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_test_only");
+    vi.resetModules();
+    localStorage.clear();
+    sessionStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    vi.restoreAllMocks();
+  });
+
+  it("signs in directly with Supabase, without requesting Render login", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true, json: async () => session(),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    const token = await client.signInWithPassword("student@example.edu", "StrongPass123!");
+    expect(token).toBe("test-access");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "https://test.supabase.co/auth/v1/token?grant_type=password"
+    );
+    expect(await client.getSupabaseAccessToken()).toBe("test-access");
+  });
+
+  it("requests a real recovery email through GoTrue", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true, json: async () => ({}),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.sendPasswordRecovery("student@example.edu");
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(url).toContain("/auth/v1/recover?redirect_to=");
+    expect(options.method).toBe("POST");
+    expect(options.body).toContain("student@example.edu");
+  });
+
+  it("refreshes expiring access tokens using Supabase, not legacy FastAPI", async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => session(1) })
+      .mockResolvedValueOnce({
+        ok: true, json: async () => ({
+          access_token: "renewed",
+          refresh_token: "renewed-refresh",
+          expires_in: 3600,
+        }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithPassword("student@example.edu", "password");
+    expect(await client.getSupabaseAccessToken()).toBe("renewed");
+    expect(fetchMock.mock.calls[1][0]).toContain("grant_type=refresh_token");
+  });
+
+  it("requires verified recovery session before changing password", async () => {
+    const client = await import("./supabaseClient");
+    await expect(client.changeSupabasePassword("NewSecret123")).rejects.toThrow(
+      "recovery link has expired"
+    );
+  });
+});
