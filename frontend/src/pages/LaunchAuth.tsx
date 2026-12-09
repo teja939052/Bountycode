@@ -1,6 +1,7 @@
 import {useLayoutEffect,useRef,useState,type FormEvent} from "react";
 import {Link,useNavigate,useLocation} from "react-router-dom";
 import {safeReturnTo} from "../utils/returnTo";
+import { destinationAfterLogin } from "../utils/ownerRouting";
 import {gsap} from "gsap";
 import {ArrowUpRight,ArrowRight,Eye,EyeOff,BookOpen,Code2,Target,CalendarDays} from "lucide-react";
 import {BountyTriquetra} from "../components/brand/BountyTriquetra";
@@ -39,7 +40,7 @@ export default function LaunchAuth({mode}:{mode:"login"|"register"}){const regis
      try{
        const result=await syncAppProfile();
        setAuth(result.user,result.token);
-       nav(register?"/onboarding":returnTo,{replace:true});
+       nav(destinationAfterLogin(result.user, location.state?.returnTo, register), {replace:true});
      }catch(err){
        if((err as Error).message==="LEGACY_CLAIM_REQUIRED"){
          nav("/auth/link-account",{replace:true});
@@ -50,7 +51,7 @@ export default function LaunchAuth({mode}:{mode:"login"|"register"}){const regis
    }else{
      const data=register?await authApi.register(email.trim(),password,name.trim()):await authApi.login(email.trim(),password);
      setAuth(data.user,data.token);
-     nav(register?"/onboarding":returnTo,{replace:true,state:{returnTo}});
+     nav(destinationAfterLogin(data.user, location.state?.returnTo, register), {replace:true});
    }
  }catch(e){
    setError(e instanceof Error?e.message:"Unable to authenticate. Try again.");
