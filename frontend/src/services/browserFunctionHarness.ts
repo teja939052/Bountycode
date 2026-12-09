@@ -16,7 +16,7 @@ export function parseFunctionContract(raw: unknown): FunctionContract | null {
       !Array.isArray(r.parameters) || r.parameters.length > 12 ||
       !r.parameters.every(t => typeof t === "string" && types.has(t)) ||
       typeof r.returns !== "string" || !types.has(r.returns) ||
-      (r.receiver !== undefined && !["free","solution","static"].includes(String(r.receiver)))) return null;
+      (r.receiver !== undefined && (typeof r.receiver !== "string" || !["free","solution","static"].includes(r.receiver)))) return null;
   return {name:r.name, parameters:r.parameters as ValueType[], returns:r.returns as ValueType,
     receiver:r.receiver as FunctionContract["receiver"]};
 }
