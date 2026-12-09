@@ -101,6 +101,8 @@ class Settings(BaseSettings):
     FREE_TIER_COMPANIES: str = "tcs,infosys,wipro"
     # Admin emails allowed to reset usage
     ADMIN_EMAILS: str = os.getenv("ADMIN_EMAILS", "")
+    # Existing Render owner pin; validated as a UUID before granting admin access.
+    ADMIN_USER_ID: str = os.getenv("ADMIN_USER_ID", "")
     
     # CORS
     CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")
