@@ -14,6 +14,28 @@ import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
 import CaptainBytePanel from "@/components/captain-byte/CaptainBytePanel";
 
+const LANGUAGE_STARTERS: Record<string, string> = {
+  python: "import sys\n\ndef main():\n    # Read stdin and print your answer.\n    pass\n\nif __name__ == \"__main__\":\n    main()\n",
+  c: "#include <stdio.h>\n\nint main(void) {\n    /* Read stdin and print your answer. */\n    return 0;\n}\n",
+  cpp: "#include <iostream>\n\nint main() {\n    // Read stdin and print your answer.\n    return 0;\n}\n",
+  java: "import java.io.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        // Read stdin and print your answer.\n    }\n}\n",
+};
+
+function draftKey(questionId?: string) {
+  return questionId ? `bountycode:draft:${questionId}` : null;
+}
+
+function readDrafts(questionId?: string): Record<string, string> {
+  const key = draftKey(questionId);
+  if (!key || typeof window === "undefined") return {};
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(key) || "{}");
+    return parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
 // ─── Code Editor Component ─────────────────────────────────────────────
 
 interface CodeEditorProps {
@@ -235,7 +257,7 @@ export default function CodingWorkspace({
   const { starterCode, language, testCases, problemTitle, problemStatement, constraints, examples, functionName } = configuration;
   const [code, setCode] = useState(starterCode);
   const [currentLanguage, setCurrentLanguage] = useState(language);
-  const [drafts, setDrafts] = useState<Record<string, string>>(() => ({ [language]: starterCode }));
+  const [drafts, setDrafts] = useState<Record<string, string>>(() => ({ ...readDrafts(configuration.questionId), [language]: readDrafts(configuration.questionId)[language] ?? starterCode }));
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
   const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
@@ -245,6 +267,34 @@ export default function CodingWorkspace({
   const [customInput, setCustomInput] = useState("");
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const stored = readDrafts(configuration.questionId);
+    const nextDrafts = { ...stored, [language]: stored[language] ?? starterCode };
+    setDrafts(nextDrafts);
+    setCurrentLanguage(language);
+    setCode(nextDrafts[language]);
+    setResults([]);
+    setSubmissionResult(null);
+    setCustomOutput(null);
+    setRunError("");
+  }, [configuration.questionId]);
+
+  useEffect(() => {
+    const key = draftKey(configuration.questionId);
+    if (!key || typeof window === "undefined") return;
+    try {
+      window.localStorage.setItem(key, JSON.stringify(drafts));
+    } catch {
+      // Draft persistence is best-effort and must never block coding.
+    }
+  }, [configuration.questionId, drafts]);
+
+  useEffect(() => {
+    setDrafts((previous) => previous[currentLanguage] === code
+      ? previous
+      : { ...previous, [currentLanguage]: code });
+  }, [code, currentLanguage]);
 
   const handleRun = useCallback(async () => {
     if (!timeStarted.current) timeStarted.current = Date.now();
@@ -299,7 +349,7 @@ export default function CodingWorkspace({
   const handleLanguageChange = useCallback((nextLanguage: string) => {
     setDrafts((previous) => ({ ...previous, [currentLanguage]: code }));
     setCurrentLanguage(nextLanguage);
-    setCode(drafts[nextLanguage] ?? "");
+    setCode(drafts[nextLanguage] ?? (nextLanguage === language ? starterCode : LANGUAGE_STARTERS[nextLanguage] ?? ""));
     setResults([]);
     setSubmissionResult(null);
     setCustomOutput(null);
