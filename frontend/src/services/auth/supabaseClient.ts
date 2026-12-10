@@ -362,9 +362,18 @@ export async function verifyTotpFactor(factorId: string, code: string): Promise<
   validateFactorId(factorId);
   if (!/^\d{6}$/.test(code.trim())) throw new Error("Enter the six-digit authenticator code.");
   const token = await mfaToken();
-  const challenge = await authRequest(`/factors/${factorId}/challenge`, {
-    method: "POST", body: JSON.stringify({}),
-  }, token);
+  let challenge: Record<string, unknown>;
+  try {
+    challenge = await authRequest(`/factors/${factorId}/challenge`, {
+      method: "POST", body: JSON.stringify({}),
+    }, token);
+  } catch (error) {
+    const detail = error instanceof Error ? error.message : "";
+    if (/authentication failed|unauthoriz|invalid.*(?:session|token|jwt)/i.test(detail)) {
+      throw new Error("Supabase could not start verification for this session. Sign in again with Google, then restart the authenticator setup if needed.");
+    }
+    throw error;
+  }
   if (typeof challenge.id !== "string") throw new Error("MFA challenge could not be created");
   let verified: Record<string, unknown>;
   try {
