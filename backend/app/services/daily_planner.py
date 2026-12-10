@@ -270,10 +270,10 @@ class DailyPlanner:
         by_id = {r.action_id: r for r in snapshot["records"]}
         tasks: List[DailyTask] = [DailyTask(
             id=m.action_id, type=m.kind, title=((get_lesson_dict(m.content_id) or {}).get("title", m.content_id)
-                if m.kind == "lesson" else "Independent check: " + m.skill_id if m.kind == "assessment" else snapshot["question_titles"].get(m.content_id, "Guided practice")),
+                if m.kind == "lesson" else "Independent check: " + m.skill_id if m.kind == "assessment" else "Guided repair: " + m.skill_id if m.kind == "repair" else snapshot["question_titles"].get(m.content_id, "Guided practice")),
             description=m.content_id, reason="Recorded completed activity; estimated minutes only",
             estimated_minutes=m.accounted_minutes, skill_id=m.skill_id, domain=m.domain,
-            content_id=m.content_id, content_version=CHECK_VERSION if m.kind == "assessment" else by_id[m.action_id].version, status="completed")
+            content_id=m.content_id, content_version=CHECK_VERSION if m.kind == "assessment" else "cognitive-repair-v1" if m.kind == "repair" else by_id[m.action_id].version, status="completed")
             for m in existing]
         for mission in schedule.missions:
             tasks.append(DailyTask(
@@ -356,8 +356,7 @@ class DailyPlanner:
                 LearningSession.state.in_([FORMATIVE_LESSON_STATE, "formative_practice"])
             ))).scalars().all()
             assessment_history = (await session.execute(select(LearningSession).where(
-                LearningSession.user_id == UUID(user_id), LearningSession.state == "independent_assessment",
-                LearningSession.completed.is_(True)
+                LearningSession.user_id == UUID(user_id), LearningSession.state.in_(["independent_assessment","cognitive_repair_protocol"])
             ))).scalars().all()
             review_rows = (await session.execute(select(ReviewCard.problem_id, ReviewCard.next_review).where(
                 ReviewCard.user_id == UUID(user_id)
