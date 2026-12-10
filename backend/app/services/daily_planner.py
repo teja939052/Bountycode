@@ -218,9 +218,7 @@ class DailyPlanner:
         override, revision = saved_budget(snapshot.get("onboarding"), target_date)
         budget = (default_budget if override is None else override) if study_budget_minutes is None else study_budget_minutes
 
-        # ── Due reviews and open repairs (async, own sessions) ─────────
-        # These obligations are not scheduled until their launch bindings exist.
-        # Do not run unused database queries seven times per forecast.
+        # Due reviews and repair steps use the current owned snapshot.
 
         # ── Language ───────────────────────────────────────────────────
         language = preferences.get("language", "python")
@@ -235,6 +233,16 @@ class DailyPlanner:
         scope = scope_skills(preferences) if general_deadline is not None or preferences.get("preparation_goal") else None
         records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded
                    and (scope is None or r.skill_id in scope)]
+        # Repairs are live obligations, not speculative future curriculum.
+        if target_date == datetime.now(ZoneInfo("Asia/Kolkata")).date():
+            for step in snapshot.get("repair_steps", ()):
+                aid="repair-step:"+step["mission_id"]
+                if aid in forecast_excluded:
+                    continue
+                records.append(CatalogRecord(action_id=aid,content_id=step["mission_id"],
+                    version=step["version"],skill_id=step["skill_id"],domain=step["skill_id"].split(".",1)[0],
+                    kind="repair",minutes=step["minutes"],trust="TRUSTED",publication="PUBLISHED",
+                    available=True,quality=1.,difficulty_fit=1.,repair_urgency=1.,obligation_id=step["mission_id"]))
         # Due retrieval uses fresh reserved checks, not a repeated known answer.
         # An open repair raises its skill priority; this does not certify repair closure.
         prioritized = []
@@ -279,13 +287,13 @@ class DailyPlanner:
             tasks.append(DailyTask(
                 id=mission.action_id,
                 type=mission.kind,
-                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
+                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else "Kestrel repair: " + mission.skill_id.replace("_"," ").replace("."," · ") if mission.kind == "repair" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
                 description=mission.content_id,
                 reason="; ".join(mission.reason),
                 estimated_minutes=mission.estimated_minutes,
                 skill_id=mission.skill_id,
                 priority="high" if mission.action_id == schedule.next_action_id else "medium",
-                to=(f"/lessons/{mission.content_id}" if mission.kind == "lesson" else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "assessment" else f"/prepare/practice/{mission.content_id}" if mission.kind == "practice" else None),
+                to=(f"/lessons/{mission.content_id}" if mission.kind == "lesson" else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "assessment" else f"/prepare/practice/{mission.content_id}" if mission.kind == "practice" else f"/repair/{mission.skill_id}?mission={mission.content_id}" if mission.kind == "repair" else None),
                 content_id=mission.content_id,
                 content_version=mission.content_version,
                 domain=mission.domain,
@@ -368,8 +376,10 @@ class DailyPlanner:
             ))).scalars().all())
             questions = await released_questions(session=session)
             checks = await assessment_catalog(session, UUID(user_id))
+            from app.services.cognitive_repair_runtime import available_repair_steps
+            repair_steps = await available_repair_steps(session, UUID(user_id))
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
-        return {"onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills}
+        return {"onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
