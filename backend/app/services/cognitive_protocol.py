@@ -82,3 +82,37 @@ def select_item(items, history, seen_ids, seen_families):
                 viable.add(d)
         options=[q for q in options if protocol_item(q)["discriminator"] in viable]
     return min(options,key=lambda q:q["id"],default=None)
+
+
+def validate_history(history):
+    """Validate every recorded transition, not merely the final two successes."""
+    from datetime import datetime
+    used_items,used_families,used_encounters,used_operations=set(),set(),set(),set()
+    prefix=[]
+    previous=None
+    for h in history:
+        role,target=next_stage(prefix)
+        if role not in {"diagnostic","intervention","retest"} or h.get("role")!=role:
+            return False
+        if target is not None and h.get("discriminator")!=target:
+            return False
+        if not all(isinstance(h.get(k),str) and h[k] for k in
+                   ("item","family","encounter","operation_id","version","discriminator","at")) or type(h.get("correct")) is not bool:
+            return False
+        if h.get("signal") is not None and (role!="diagnostic" or h["correct"] or h["signal"]!=h["discriminator"]):
+            return False
+        if (role=="retest")!=bool(h.get("attempt_id")):
+            return False
+        try:
+            timestamp=datetime.fromisoformat(h["at"])
+            if timestamp.utcoffset() is None or (previous is not None and timestamp<previous):
+                return False
+        except (TypeError,ValueError):
+            return False
+        for field,used in (("item",used_items),("family",used_families),("encounter",used_encounters),("operation_id",used_operations)):
+            if h[field] in used:
+                return False
+            used.add(h[field])
+        previous=timestamp
+        prefix.append(h)
+    return True
