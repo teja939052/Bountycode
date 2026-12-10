@@ -1,0 +1,1249 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Authored drafts, not student-facing releases. Review every question, mapped misconception, and semantic family. No company provenance claimed.",
+  "pathways": [
+    {
+      "skill": "coding.variables",
+      "id": "assignment_is_equation",
+      "component": "sequential_assignment",
+      "instruction": "Assignment updates the left-hand storage after evaluating the right-hand expression in the current state. For integer values, x=2; y=x; x=5 leaves y at 2. This is not an algebraic equation that keeps two variables linked. References to mutable objects are a separate concept."
+    },
+    {
+      "skill": "sql.left_join",
+      "id": "outer_join_filter_location",
+      "component": "null_extended_rows",
+      "instruction": "LEFT JOIN keeps every row of the left input, introducing NULLs when there is no match. A right-table predicate in WHERE is applied after the join; NULL comparisons are UNKNOWN and may discard the preserved rows. If the goal is to preserve all left rows and filter which right rows match, place the right-side match predicate in ON. A WHERE predicate that explicitly handles NULL can have different semantics."
+    },
+    {
+      "skill": "aptitude.successive_percentage",
+      "id": "add_percentage_changes",
+      "component": "changing_base",
+      "instruction": "A percentage is relative to a base. Multiply the original value by each change factor in sequence. An increase of 20% followed by a decrease of 20% gives 1.2×0.8=0.96 of the original, a 4% decrease. Adding signed percentage changes is exact only in special cases, not a general rule."
+    },
+    {
+      "skill": "reasoning.syllogisms",
+      "id": "converse_of_all",
+      "component": "direction_of_implication",
+      "instruction": "All A are B means A is contained in B, not that B is contained in A. Draw a small A circle inside a larger B circle. There may be B members outside A. To test a proposed conclusion, construct a counterexample that obeys the premises but violates the conclusion."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cog-assignment_is_equation-copy-state",
+      "type": "mcq",
+      "topic": "variables",
+      "difficulty": "medium",
+      "question": "In sequential pseudocode, x←3; y←x; x←8. What is y?",
+      "options": [
+        "8, because y stays equal to x",
+        "3",
+        "11",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "The assignment copied the integer value 3 before x changed.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-assignment_is_equation-1",
+        "family": "cog-assignment_is_equation-copy-state",
+        "components": [
+          "coding.variables.sequential_assignment"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "assignment_is_equation",
+        "signals": {
+          "0": "assignment_is_equation"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "coding.variables",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-assignment_is_equation-self-update",
+      "type": "mcq",
+      "topic": "variables",
+      "difficulty": "medium",
+      "question": "In sequential pseudocode, x starts at 4; then x←x+1. What does this assignment do?",
+      "options": [
+        "It is impossible because x cannot equal x+1",
+        "It updates x to 5",
+        "It leaves x at 4",
+        "It creates a second x"
+      ],
+      "correct_index": 1,
+      "explanation": "The right side uses the old value; the result is stored in x.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-assignment_is_equation-1",
+        "family": "cog-assignment_is_equation-self-update",
+        "components": [
+          "coding.variables.sequential_assignment"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "assignment_is_equation",
+        "signals": {
+          "0": "assignment_is_equation"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "coding.variables",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-assignment_is_equation-state-table",
+      "type": "mcq",
+      "topic": "variables",
+      "difficulty": "medium",
+      "question": "Before x←x+2, x is 6. What value is evaluated on the right side?",
+      "options": [
+        "6",
+        "8",
+        "2",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "Evaluate 6+2 first, then write 8.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-assignment_is_equation-1",
+        "family": "cog-assignment_is_equation-state-table",
+        "components": [
+          "coding.variables.sequential_assignment"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "assignment_is_equation",
+        "instruction": "Assignment updates the left-hand storage after evaluating the right-hand expression in the current state. For integer values, x=2; y=x; x=5 leaves y at 2. This is not an algebraic equation that keeps two variables linked. References to mutable objects are a separate concept."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "coding.variables",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-assignment_is_equation-old-copy",
+      "type": "mcq",
+      "topic": "variables",
+      "difficulty": "medium",
+      "question": "After a←10; b←a; a←a-3, which pair is correct?",
+      "options": [
+        "a=7,b=7",
+        "a=7,b=10",
+        "a=10,b=7",
+        "a=3,b=10"
+      ],
+      "correct_index": 1,
+      "explanation": "b retained the earlier integer value.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-assignment_is_equation-1",
+        "family": "cog-assignment_is_equation-old-copy",
+        "components": [
+          "coding.variables.sequential_assignment"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "assignment_is_equation",
+        "instruction": "Assignment updates the left-hand storage after evaluating the right-hand expression in the current state. For integer values, x=2; y=x; x=5 leaves y at 2. This is not an algebraic equation that keeps two variables linked. References to mutable objects are a separate concept."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "coding.variables",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-assignment_is_equation-swap-temp",
+      "type": "mcq",
+      "topic": "variables",
+      "difficulty": "medium",
+      "question": "Initially a=2,b=9. Execute t←a; a←b; b←t. What are a,b?",
+      "options": [
+        "2,9",
+        "9,2",
+        "9,9",
+        "2,2"
+      ],
+      "correct_index": 1,
+      "explanation": "The temporary preserves the old a while a is overwritten.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-assignment_is_equation-1",
+        "family": "cog-assignment_is_equation-swap-temp",
+        "components": [
+          "coding.variables.sequential_assignment"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "assignment_is_equation"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "coding.variables",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-assignment_is_equation-accumulate",
+      "type": "mcq",
+      "topic": "variables",
+      "difficulty": "medium",
+      "question": "Initialize sum=0. Sequentially execute sum←sum+2 and sum←sum+5. What is sum?",
+      "options": [
+        "0",
+        "2",
+        "5",
+        "7"
+      ],
+      "correct_index": 3,
+      "explanation": "Each update reads the current stored sum.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-assignment_is_equation-1",
+        "family": "cog-assignment_is_equation-accumulate",
+        "components": [
+          "coding.variables.sequential_assignment"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "assignment_is_equation"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "coding.variables",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-assignment_is_equation-overwrite",
+      "type": "mcq",
+      "topic": "variables",
+      "difficulty": "medium",
+      "question": "Initially p=4,q=7. Execute p←q; q←p. What is the final pair?",
+      "options": [
+        "7,4",
+        "7,7",
+        "4,4",
+        "4,7"
+      ],
+      "correct_index": 1,
+      "explanation": "The first write destroys the old p value; the second reads the updated p.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-assignment_is_equation-1",
+        "family": "cog-assignment_is_equation-overwrite",
+        "components": [
+          "coding.variables.sequential_assignment"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "assignment_is_equation"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "coding.variables",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-assignment_is_equation-expression",
+      "type": "mcq",
+      "topic": "variables",
+      "difficulty": "medium",
+      "question": "Initialize a=5. Execute b←a*2; a←a+1; c←b+a. What is c?",
+      "options": [
+        "10",
+        "12",
+        "16",
+        "18"
+      ],
+      "correct_index": 2,
+      "explanation": "b=10, a=6, hence c=16.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-assignment_is_equation-1",
+        "family": "cog-assignment_is_equation-expression",
+        "components": [
+          "coding.variables.sequential_assignment"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "assignment_is_equation"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "coding.variables",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-outer_join_filter_location-where-null",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "Customers A and B exist. Only A has a paid order. Query: SELECT c.id FROM customers c LEFT JOIN orders o ON c.id=o.customer_id WHERE o.status='paid'. Which customers appear?",
+      "options": [
+        "Both A and B because LEFT JOIN always preserves rows",
+        "Only A",
+        "Only B",
+        "Neither"
+      ],
+      "correct_index": 1,
+      "explanation": "B's extended row has NULL status. WHERE retains only TRUE.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-outer_join_filter_location-1",
+        "family": "cog-outer_join_filter_location-where-null",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "outer_join_filter_location",
+        "signals": {
+          "0": "outer_join_filter_location"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-outer_join_filter_location-predicate-placement",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "List every customer, with paid orders attached where present. Where should o.status='paid' be placed?",
+      "options": [
+        "In WHERE only, because LEFT JOIN keeps every customer anyway",
+        "In the ON match condition",
+        "In ORDER BY",
+        "In SELECT alone"
+      ],
+      "correct_index": 1,
+      "explanation": "Putting the predicate in ON filters matches without eliminating unmatched customers.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-outer_join_filter_location-1",
+        "family": "cog-outer_join_filter_location-predicate-placement",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "outer_join_filter_location",
+        "signals": {
+          "0": "outer_join_filter_location"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-outer_join_filter_location-truth-value",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "What is the truth value of NULL='paid' in standard SQL?",
+      "options": [
+        "TRUE",
+        "FALSE always",
+        "UNKNOWN",
+        "The string 'NULL'"
+      ],
+      "correct_index": 2,
+      "explanation": "Ordinary comparisons with NULL yield UNKNOWN.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-outer_join_filter_location-1",
+        "family": "cog-outer_join_filter_location-truth-value",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "outer_join_filter_location",
+        "instruction": "LEFT JOIN keeps every row of the left input, introducing NULLs when there is no match. A right-table predicate in WHERE is applied after the join; NULL comparisons are UNKNOWN and may discard the preserved rows. If the goal is to preserve all left rows and filter which right rows match, place the right-side match predicate in ON. A WHERE predicate that explicitly handles NULL can have different semantics."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-outer_join_filter_location-preserve-row",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A has an unpaid order, B has none. LEFT JOIN orders ON c.id=o.customer_id AND o.status='paid'. How many customer rows remain if each customer is unique?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "Neither has a qualifying match, so each is retained with NULL right fields.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-outer_join_filter_location-1",
+        "family": "cog-outer_join_filter_location-preserve-row",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "outer_join_filter_location",
+        "instruction": "LEFT JOIN keeps every row of the left input, introducing NULLs when there is no match. A right-table predicate in WHERE is applied after the join; NULL comparisons are UNKNOWN and may discard the preserved rows. If the goal is to preserve all left rows and filter which right rows match, place the right-side match predicate in ON. A WHERE predicate that explicitly handles NULL can have different semantics."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-outer_join_filter_location-department",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "Show all departments and any active employees. Which join condition preserves a department with only inactive employees?",
+      "options": [
+        "LEFT JOIN employees e ON d.id=e.dept_id AND e.active=TRUE",
+        "LEFT JOIN employees e ON d.id=e.dept_id WHERE e.active=TRUE",
+        "INNER JOIN employees e ON d.id=e.dept_id",
+        "CROSS JOIN employees e"
+      ],
+      "correct_index": 0,
+      "explanation": "The ON predicate limits matching right rows; departments remain.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-outer_join_filter_location-1",
+        "family": "cog-outer_join_filter_location-department",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "outer_join_filter_location"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-outer_join_filter_location-missing-match",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A LEFT JOIN produces a right-side NULL because no row matches. A subsequent WHERE right.amount>10 is applied. What happens to this row?",
+      "options": [
+        "It remains because NULL is greater than 10",
+        "It is filtered out",
+        "It becomes two rows",
+        "The left table is deleted"
+      ],
+      "correct_index": 1,
+      "explanation": "NULL>10 is UNKNOWN, not TRUE.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-outer_join_filter_location-1",
+        "family": "cog-outer_join_filter_location-missing-match",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "outer_join_filter_location"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-outer_join_filter_location-anti-join",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "Assume orders.id is NOT NULL. To find customers with no matching order, which WHERE filter is appropriate after a LEFT JOIN on customer ID?",
+      "options": [
+        "o.id IS NULL",
+        "o.id = NULL",
+        "o.id IS NOT NULL",
+        "o.id > 0"
+      ],
+      "correct_index": 0,
+      "explanation": "IS NULL detects null-extended rows.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-outer_join_filter_location-1",
+        "family": "cog-outer_join_filter_location-anti-join",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "outer_join_filter_location"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-outer_join_filter_location-count",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "For each customer, count matching orders; orders.id is non-null for stored rows. For a customer with no match, what does COUNT(o.id) return after LEFT JOIN and GROUP BY customer?",
+      "options": [
+        "1",
+        "0",
+        "NULL",
+        "The customer ID"
+      ],
+      "correct_index": 1,
+      "explanation": "COUNT(column) ignores NULL, unlike COUNT(*).",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-outer_join_filter_location-1",
+        "family": "cog-outer_join_filter_location-count",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "outer_join_filter_location"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-add_percentage_changes-equal-changes",
+      "type": "mcq",
+      "topic": "successive percentage",
+      "difficulty": "medium",
+      "question": "A price increases by 10% then decreases by 10%. Compared with its original price, what is the net change?",
+      "options": [
+        "No change",
+        "1% decrease",
+        "1% increase",
+        "20% decrease"
+      ],
+      "correct_index": 1,
+      "explanation": "1.1×0.9=.99.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-add_percentage_changes-1",
+        "family": "cog-add_percentage_changes-equal-changes",
+        "components": [
+          "aptitude.successive_percentage.changing_base"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "add_percentage_changes",
+        "signals": {
+          "0": "add_percentage_changes"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "aptitude.successive_percentage",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-add_percentage_changes-two-rises",
+      "type": "mcq",
+      "topic": "successive percentage",
+      "difficulty": "medium",
+      "question": "A population rises by 20% in each of two consecutive periods. What is the total percentage increase?",
+      "options": [
+        "40%",
+        "44%",
+        "20%",
+        "4%"
+      ],
+      "correct_index": 1,
+      "explanation": "1.2×1.2=1.44.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-add_percentage_changes-1",
+        "family": "cog-add_percentage_changes-two-rises",
+        "components": [
+          "aptitude.successive_percentage.changing_base"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "add_percentage_changes",
+        "signals": {
+          "0": "add_percentage_changes"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "aptitude.successive_percentage",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-add_percentage_changes-base-100",
+      "type": "mcq",
+      "topic": "successive percentage",
+      "difficulty": "medium",
+      "question": "Start with ₹100. Increase by 25%, then decrease the new value by 20%. What is the final amount?",
+      "options": [
+        "₹105",
+        "₹100",
+        "₹95",
+        "₹80"
+      ],
+      "correct_index": 1,
+      "explanation": "100→125→100. The second change is 20% of 125.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-add_percentage_changes-1",
+        "family": "cog-add_percentage_changes-base-100",
+        "components": [
+          "aptitude.successive_percentage.changing_base"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "add_percentage_changes",
+        "instruction": "A percentage is relative to a base. Multiply the original value by each change factor in sequence. An increase of 20% followed by a decrease of 20% gives 1.2×0.8=0.96 of the original, a 4% decrease. Adding signed percentage changes is exact only in special cases, not a general rule."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "aptitude.successive_percentage",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-add_percentage_changes-factor",
+      "type": "mcq",
+      "topic": "successive percentage",
+      "difficulty": "medium",
+      "question": "Which multiplier represents a 15% decrease?",
+      "options": [
+        "1.15",
+        "0.15",
+        "0.85",
+        "-0.15"
+      ],
+      "correct_index": 2,
+      "explanation": "Retain 100%-15%=85%.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-add_percentage_changes-1",
+        "family": "cog-add_percentage_changes-factor",
+        "components": [
+          "aptitude.successive_percentage.changing_base"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "add_percentage_changes",
+        "instruction": "A percentage is relative to a base. Multiply the original value by each change factor in sequence. An increase of 20% followed by a decrease of 20% gives 1.2×0.8=0.96 of the original, a 4% decrease. Adding signed percentage changes is exact only in special cases, not a general rule."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "aptitude.successive_percentage",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-add_percentage_changes-discounts",
+      "type": "mcq",
+      "topic": "successive percentage",
+      "difficulty": "medium",
+      "question": "A ₹1000 product receives successive discounts of 30% and 10%. What is its final price?",
+      "options": [
+        "₹600",
+        "₹630",
+        "₹700",
+        "₹900"
+      ],
+      "correct_index": 1,
+      "explanation": "1000×.7×.9=630.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-add_percentage_changes-1",
+        "family": "cog-add_percentage_changes-discounts",
+        "components": [
+          "aptitude.successive_percentage.changing_base"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "add_percentage_changes"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "aptitude.successive_percentage",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-add_percentage_changes-reverse-percent",
+      "type": "mcq",
+      "topic": "successive percentage",
+      "difficulty": "medium",
+      "question": "A salary falls from 100 to 80. What percentage increase from the new salary restores 100?",
+      "options": [
+        "20%",
+        "25%",
+        "80%",
+        "10%"
+      ],
+      "correct_index": 1,
+      "explanation": "The required 20 increase is 20/80=25%.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-add_percentage_changes-1",
+        "family": "cog-add_percentage_changes-reverse-percent",
+        "components": [
+          "aptitude.successive_percentage.changing_base"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "add_percentage_changes"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "aptitude.successive_percentage",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-add_percentage_changes-unequal-changes",
+      "type": "mcq",
+      "topic": "successive percentage",
+      "difficulty": "medium",
+      "question": "A value increases by 50%, then decreases by 40%. What is its net change?",
+      "options": [
+        "10% increase",
+        "10% decrease",
+        "No change",
+        "90% increase"
+      ],
+      "correct_index": 1,
+      "explanation": "1.5×.6=.9, a 10% decrease.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-add_percentage_changes-1",
+        "family": "cog-add_percentage_changes-unequal-changes",
+        "components": [
+          "aptitude.successive_percentage.changing_base"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "add_percentage_changes"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "aptitude.successive_percentage",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-add_percentage_changes-unknown-base",
+      "type": "mcq",
+      "topic": "successive percentage",
+      "difficulty": "medium",
+      "question": "A quantity changes by factors 1.1 and 0.8. Without knowing its original positive value, what can we infer?",
+      "options": [
+        "12% decrease",
+        "10% decrease",
+        "8% increase",
+        "Nothing"
+      ],
+      "correct_index": 0,
+      "explanation": "The product .88 is independent of the original value.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-add_percentage_changes-1",
+        "family": "cog-add_percentage_changes-unknown-base",
+        "components": [
+          "aptitude.successive_percentage.changing_base"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "add_percentage_changes"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "aptitude.successive_percentage",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-converse_of_all-converse",
+      "type": "mcq",
+      "topic": "syllogisms",
+      "difficulty": "medium",
+      "question": "All roses are flowers. Which conclusion necessarily follows?",
+      "options": [
+        "All flowers are roses",
+        "Every rose is a flower",
+        "No flower is a rose",
+        "Every flower is red"
+      ],
+      "correct_index": 1,
+      "explanation": "The premise constrains roses, not all flowers.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-converse_of_all-1",
+        "family": "cog-converse_of_all-converse",
+        "components": [
+          "reasoning.syllogisms.direction_of_implication"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "converse_of_all",
+        "signals": {
+          "0": "converse_of_all"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.syllogisms",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-converse_of_all-membership",
+      "type": "mcq",
+      "topic": "syllogisms",
+      "difficulty": "medium",
+      "question": "All squares are rectangles. A shape is a rectangle. Must it be a square?",
+      "options": [
+        "Yes, because all squares are rectangles",
+        "No, a rectangle can have unequal adjacent sides",
+        "Yes, every rectangle has equal sides",
+        "No, squares are not rectangles"
+      ],
+      "correct_index": 1,
+      "explanation": "The converse of the implication is not guaranteed.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-converse_of_all-1",
+        "family": "cog-converse_of_all-membership",
+        "components": [
+          "reasoning.syllogisms.direction_of_implication"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "converse_of_all",
+        "signals": {
+          "0": "converse_of_all"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.syllogisms",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-converse_of_all-counterexample",
+      "type": "mcq",
+      "topic": "syllogisms",
+      "difficulty": "medium",
+      "question": "All doctors are graduates. Which situation disproves the converse without violating the premise?",
+      "options": [
+        "A doctor who is not a graduate",
+        "A graduate who is not a doctor",
+        "A doctor who is a graduate",
+        "A person who is neither"
+      ],
+      "correct_index": 1,
+      "explanation": "A non-doctor graduate shows that graduates need not all be doctors.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-converse_of_all-1",
+        "family": "cog-converse_of_all-counterexample",
+        "components": [
+          "reasoning.syllogisms.direction_of_implication"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "converse_of_all",
+        "instruction": "All A are B means A is contained in B, not that B is contained in A. Draw a small A circle inside a larger B circle. There may be B members outside A. To test a proposed conclusion, construct a counterexample that obeys the premises but violates the conclusion."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.syllogisms",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-converse_of_all-chain",
+      "type": "mcq",
+      "topic": "syllogisms",
+      "difficulty": "medium",
+      "question": "All A are B. All B are C. What follows?",
+      "options": [
+        "All C are A",
+        "All A are C",
+        "No A is C",
+        "All C are B"
+      ],
+      "correct_index": 1,
+      "explanation": "Containment composes in the same direction.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-converse_of_all-1",
+        "family": "cog-converse_of_all-chain",
+        "components": [
+          "reasoning.syllogisms.direction_of_implication"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "converse_of_all",
+        "instruction": "All A are B means A is contained in B, not that B is contained in A. Draw a small A circle inside a larger B circle. There may be B members outside A. To test a proposed conclusion, construct a counterexample that obeys the premises but violates the conclusion."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.syllogisms",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-converse_of_all-set-countermodel",
+      "type": "mcq",
+      "topic": "syllogisms",
+      "difficulty": "medium",
+      "question": "All poets are writers. All writers are readers. Which conclusion is guaranteed?",
+      "options": [
+        "All readers are poets",
+        "All readers are writers",
+        "All poets are readers",
+        "All writers are poets"
+      ],
+      "correct_index": 2,
+      "explanation": "The inclusion chain goes poets→writers→readers.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-converse_of_all-1",
+        "family": "cog-converse_of_all-set-countermodel",
+        "components": [
+          "reasoning.syllogisms.direction_of_implication"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "converse_of_all"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.syllogisms",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-converse_of_all-contrapositive",
+      "type": "mcq",
+      "topic": "syllogisms",
+      "difficulty": "medium",
+      "question": "All mammals are animals. An object is not an animal. What follows?",
+      "options": [
+        "It cannot be a mammal",
+        "It must be a mammal",
+        "It is definitely a plant",
+        "Nothing can be concluded"
+      ],
+      "correct_index": 0,
+      "explanation": "If it were a mammal, the premise would make it an animal.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-converse_of_all-1",
+        "family": "cog-converse_of_all-contrapositive",
+        "components": [
+          "reasoning.syllogisms.direction_of_implication"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "converse_of_all"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.syllogisms",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-converse_of_all-unknown-overlap",
+      "type": "mcq",
+      "topic": "syllogisms",
+      "difficulty": "medium",
+      "question": "All A are B. Some B are C. Must some A be C?",
+      "options": [
+        "Yes, always",
+        "No, the B∩C members may lie outside A",
+        "Yes, A and C are identical",
+        "No, A and C can never overlap"
+      ],
+      "correct_index": 1,
+      "explanation": "The premises permit both overlap and no overlap.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-converse_of_all-1",
+        "family": "cog-converse_of_all-unknown-overlap",
+        "components": [
+          "reasoning.syllogisms.direction_of_implication"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "converse_of_all"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.syllogisms",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-converse_of_all-necessary-v-sufficient",
+      "type": "mcq",
+      "topic": "syllogisms",
+      "difficulty": "medium",
+      "question": "Passing a particular exam is necessary for admission, but not sufficient. Ravi passed it. What follows?",
+      "options": [
+        "He must be admitted",
+        "Admission is not guaranteed",
+        "He cannot be admitted",
+        "Everyone admitted must have failed"
+      ],
+      "correct_index": 1,
+      "explanation": "A necessary condition alone does not ensure the outcome.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-converse_of_all-1",
+        "family": "cog-converse_of_all-necessary-v-sufficient",
+        "components": [
+          "reasoning.syllogisms.direction_of_implication"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "converse_of_all"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.syllogisms",
+        "estimated_minutes": 3
+      }
+    }
+  ]
+}
