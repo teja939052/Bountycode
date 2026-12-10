@@ -1,0 +1,52 @@
+"""Content coverage audit. Does not publish, review, or certify questions."""
+from collections import defaultdict
+from .cognitive_evidence import mapping_snapshot
+from .cognitive_protocol import protocol_item
+
+def audit(items):
+    groups=defaultdict(list)
+    for q in items:
+        if q.get("trust_status")!="TRUSTED" or q.get("serving_status")!="PUBLISHED":
+            continue
+        groups[q["skill_id"]].append(q)
+    report=[]
+    for skill,questions in sorted(groups.items()):
+        mapped=[q for q in questions if mapping_snapshot(q)]
+        protocols=defaultdict(lambda: defaultdict(set))
+        invalid=0
+        for q in questions:
+            if "cognitive_protocol" not in q:
+                continue
+            m=protocol_item(q)
+            if not m:
+                invalid+=1
+                continue
+            protocols[m["discriminator"]][m["role"]].add(m["family"])
+        routes=[]
+        for target,roles in sorted(protocols.items()):
+            d,i,t=(roles[role] for role in ("diagnostic","intervention","retest"))
+            collision=bool((d&i)|(d&t)|(i&t))
+            ready=len(d)>=2 and len(i)>=1 and len(t)>=2 and not collision
+            routes.append({"discriminator":target,"diagnostic_families":len(d),
+                "intervention_families":len(i),"retest_families":len(t),
+                "cross_role_family_collision":collision,"minimum_inventory_present":ready})
+        report.append({"skill_id":skill,"released_items":len(questions),"mapped_items":len(mapped),
+            "unmapped_items":len(questions)-len(mapped),"mapped_families":len({mapping_snapshot(q)["family"] for q in mapped}),
+            "invalid_protocol_metadata":invalid,"repair_routes":routes,
+            "minimum_repair_inventory_present":any(x["minimum_inventory_present"] for x in routes)})
+    return {"status":"structural_inventory_only","released_items":sum(r["released_items"] for r in report),
+        "mapped_items":sum(r["mapped_items"] for r in report),
+        "skills_with_released_items":len(report),
+        "skills_with_minimum_repair_inventory":sum(r["minimum_repair_inventory_present"] for r in report),
+        "skills":report,"limitations":["Counts do not establish semantic family distinctness, diagnostic validity, student-specific availability or learning efficacy.",
+        "Skills without any released question are absent; compare against the canonical taxonomy."]}
+
+async def audit_live(session):
+    from .question_store import _release_query, _resolve
+    from .skill_taxonomy import all_canonical_ids
+    rows=(await session.execute(_release_query())).scalars().all()
+    resolved=[q for row in rows if (q:=_resolve(row)) is not None]
+    report=audit(resolved)
+    report["metadata_rows_not_resolved"]=len(rows)-len(resolved)
+    report["canonical_skills_without_released_questions"]=sorted(set(all_canonical_ids())-{s["skill_id"] for s in report["skills"]})
+    return report
