@@ -103,3 +103,26 @@ def test_committed_catalogue_and_pinned_sources():
     assert report["summary"]["proposed_lessons"]==len(cat["lesson_bindings"])
     assert report["summary"]["proposed_questions"]==len(cat["question_bindings"])
     assert report["published"]==0
+
+
+def test_repair_coverage_requires_valid_distinct_families_and_known_components():
+    from scripts.cognitive_review_preflight import curriculum_coverage
+    cat,_,_=fixture()
+    questions=[]
+    for i,role in enumerate(("diagnostic","diagnostic","intervention","retest","retest")):
+        questions.append({"id":str(i),"cognitive_mapping":{"components":[C],"family":str(i)},
+            "cognitive_protocol":{"role":role,"discriminator":"test"}})
+    banks={"draft":{"questions":questions}}
+    report={"items":[{"bank":"draft","id":q["id"],"hash":"mock"} for q in questions],
+            "summary":{"duplicate_ids":[]}}
+    got=curriculum_coverage(cat,banks,preflight=report)
+    assert got["components_with_lesson_and_minimum_repair_draft"]==1
+    report["summary"]["duplicate_ids"]=["0"]
+    assert curriculum_coverage(cat,banks,preflight=report)["components_with_minimum_repair_draft"]==0
+    report["summary"]["duplicate_ids"]=[]
+    questions[0]["cognitive_mapping"]["family"]="1"
+    assert curriculum_coverage(cat,banks,preflight=report)["components_with_minimum_repair_draft"]==0
+    questions[0]["cognitive_mapping"]["components"]=[SKILL+".unknown"]
+    got=curriculum_coverage(cat,banks,preflight=report)
+    assert got["unknown_draft_components"]==[SKILL+".unknown"]
+    assert got["components_with_minimum_repair_draft"]==0
