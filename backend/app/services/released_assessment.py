@@ -49,7 +49,7 @@ async def catalog(session, uid, skill_id=None):
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
     families = await _seen_families(session, uid, rows)
-    active = {r.simulation_states.get("skill_id"): r.lesson_id.removeprefix(PREFIX)
+    active = {r.simulation_states.get("skill_id"): r
               for r in rows if not r.completed}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
     groups = {}
@@ -60,10 +60,23 @@ async def catalog(session, uid, skill_id=None):
         skill = q["skill_id"]
         if skill not in installed or not is_canonical(skill):
             continue
-        if active.get(skill) == q["id"] or (q["id"] not in seen and family_available(q, families)
-            and ("cognitive_check" not in q or reservation(q, history, families, now) is not None)):
-            entry = groups.setdefault(skill, {"skill_id":skill,"available":0})
-            entry["available"] += 1
+        current = active.get(skill)
+        if current is not None:
+            if current.lesson_id != PREFIX+q["id"] or current.content_version != q["version"]:
+                continue
+            if "cognitive_check" in q and (current.simulation_states.get("cognitive_check_basis") or {}).get("mapping") != check_mapping(q):
+                continue
+        elif q["id"] in seen or not family_available(q, families) or (
+                "cognitive_check" in q and reservation(q, history, families, now) is None):
+            continue
+        rank = priority(q)
+        entry = groups.setdefault(skill, {"skill_id":skill,"available":0,"next_kind":"ordinary","_rank":4})
+        entry["available"] += 1
+        if rank < entry["_rank"]:
+            entry["_rank"] = rank
+            entry["next_kind"] = ("retention","transfer","acquisition","ordinary")[rank]
+    for entry in groups.values():
+        entry.pop("_rank")
     return sorted(groups.values(), key=lambda x:x["skill_id"])
 
 def _valid(q, skill):
