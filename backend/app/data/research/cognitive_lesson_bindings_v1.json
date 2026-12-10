@@ -117,6 +117,13 @@
       "status": "PROPOSED"
     },
     {
+      "id": "aptitude.successive_percentage.changing_base",
+      "skill_id": "aptitude.successive_percentage",
+      "principle": "Each percent change applies to the current value; multiply the change factors.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "aptitude.work_rate.work_rate_inverse",
       "skill_id": "aptitude.work_rate",
       "principle": "For fixed work, rate is reciprocal of completion time; independent rates add.",
@@ -141,6 +148,27 @@
       "id": "coding.types.signed_floor_division",
       "skill_id": "coding.types",
       "principle": "Python integer floor division rounds toward negative infinity; remainder follows n=q*d+r.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.variables.preserve_overwritten_value",
+      "skill_id": "coding.variables",
+      "principle": "Use a temporary to preserve an old value before overwriting its binding.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.variables.running_total",
+      "skill_id": "coding.variables",
+      "principle": "Accumulate the current contribution using the prior total.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.variables.sequential_assignment",
+      "skill_id": "coding.variables",
+      "principle": "Assignment evaluates the current right-hand value and updates only the target binding.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -834,6 +862,20 @@
       "status": "PROPOSED"
     },
     {
+      "id": "reasoning.number_series.successive_ratio_pattern",
+      "skill_id": "reasoning.number_series",
+      "principle": "Check whether adjacent ratios follow a consistent rule; finite sequences admit alternatives.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.exists_clause.correlated_existence",
+      "skill_id": "sql.exists_clause",
+      "principle": "EXISTS tests whether a correlated subquery has a row; NOT EXISTS tests absence.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "sql.full_outer_join.both_side_preservation",
       "skill_id": "sql.full_outer_join",
       "principle": "Full outer join preserves unmatched rows on both sides.",
@@ -851,6 +893,20 @@
       "id": "sql.group_by_aggregation.group_key_grain",
       "skill_id": "sql.group_by_aggregation",
       "principle": "Each group corresponds to one grouping-key tuple.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.having_filter.group_predicate",
+      "skill_id": "sql.having_filter",
+      "principle": "HAVING filters aggregated groups, unlike WHERE which filters input rows.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.inner_join.matching_row_pairs",
+      "skill_id": "sql.inner_join",
+      "principle": "Inner join returns qualifying row pairs only.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -893,6 +949,13 @@
       "id": "sql.where_filtering.true_predicate_only",
       "skill_id": "sql.where_filtering",
       "principle": "WHERE retains only TRUE, not FALSE or UNKNOWN.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.grammar.parallel_verb_forms",
+      "skill_id": "verbal.grammar",
+      "principle": "Coordinate items of the same grammatical role with compatible forms.",
       "prerequisites": [],
       "status": "PROPOSED"
     }
@@ -2457,6 +2520,457 @@
       ],
       "contract": "Distance equals speed times elapsed time under constant speed; compare relative motion with signed velocities.",
       "review_status": "UNVERIFIED"
+    }
+  ],
+  "question_sources": [
+    {
+      "path": "app/data/releases/foundation_review_candidates.json",
+      "git_blob_sha": "1f3fc82d0a4c9ceb088ebc799368688e0128b0a3",
+      "count": 12
+    },
+    {
+      "path": "app/data/releases/company_bank_candidates.json",
+      "git_blob_sha": "9634964b04408a5e50b788d2592a314141b1fb60",
+      "count": 3
+    },
+    {
+      "path": "app/data/sql_practice_bank.json",
+      "git_blob_sha": "79c5dd4a52acd5411983aaaf626eb60af2964cd0",
+      "count": 72
+    }
+  ],
+  "question_bindings": [
+    {
+      "question_id": "bc-launch-vars-practice-reassign",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.sequential_assignment"
+      ],
+      "proposed_family": "assignment-update",
+      "contract": "Evaluate x+4 using old x, then overwrite x.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-practice-copy",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.sequential_assignment"
+      ],
+      "proposed_family": "assignment-copy-rebind",
+      "contract": "Copy an immutable integer binding, then rebind the original.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-literal",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.sequential_assignment"
+      ],
+      "proposed_family": "assignment-expression",
+      "contract": "Read an integer binding in an expression.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-target",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.sequential_assignment"
+      ],
+      "proposed_family": "assignment-copy-rebind",
+      "contract": "Identify which side of assignment changes.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-update",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.sequential_assignment"
+      ],
+      "proposed_family": "assignment-update",
+      "contract": "Trace successive updates of one binding.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-dependent",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.sequential_assignment"
+      ],
+      "proposed_family": "assignment-dependent-expression",
+      "contract": "Evaluate successive expressions using the currently stored values.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-swap",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.preserve_overwritten_value"
+      ],
+      "proposed_family": "assignment-temp-swap",
+      "contract": "Preserve one integer in a temporary while swapping.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-independent",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.sequential_assignment"
+      ],
+      "proposed_family": "assignment-copy-rebind",
+      "contract": "Rebinding one integer variable does not change other bindings.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-lost-value",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.preserve_overwritten_value"
+      ],
+      "proposed_family": "assignment-overwrite",
+      "contract": "The first write destroys the old value unless saved.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-accumulator",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.running_total"
+      ],
+      "proposed_family": "assignment-accumulator",
+      "contract": "Add each current count to the prior total.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-retest",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.preserve_overwritten_value"
+      ],
+      "proposed_family": "assignment-temp-swap",
+      "contract": "Same temporary-swap operation as the earlier check; do not assume a fresh family.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "bc-launch-vars-check-delayed",
+      "source": "app/data/releases/foundation_review_candidates.json",
+      "skill_id": "coding.variables",
+      "components": [
+        "coding.variables.sequential_assignment"
+      ],
+      "proposed_family": "assignment-dependent-expression",
+      "contract": "Trace two dependent integer assignments; the label delayed alone does not establish elapsed time.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "coding.variables"
+    },
+    {
+      "question_id": "QA-451",
+      "source": "app/data/releases/company_bank_candidates.json",
+      "skill_id": "aptitude.successive_percentage",
+      "components": [
+        "aptitude.successive_percentage.changing_base"
+      ],
+      "proposed_family": "successive-percent-inverse",
+      "contract": "Reverse the product of growth and discount factors.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "aptitude.successive_percentage"
+    },
+    {
+      "question_id": "LR-351",
+      "source": "app/data/releases/company_bank_candidates.json",
+      "skill_id": "reasoning.number_series",
+      "components": [
+        "reasoning.number_series.successive_ratio_pattern"
+      ],
+      "proposed_family": "number-series-increasing-multiplier",
+      "contract": "Test increasing integer ratios between terms; review alternative plausible rules.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "reasoning.number_series"
+    },
+    {
+      "question_id": "VA-201",
+      "source": "app/data/releases/company_bank_candidates.json",
+      "skill_id": "verbal.grammar",
+      "components": [
+        "verbal.grammar.parallel_verb_forms"
+      ],
+      "proposed_family": "grammar-parallel-gerunds",
+      "contract": "Complete the coordinated gerund phrase.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": "verbal.grammar"
+    },
+    {
+      "question_id": "sql-001",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.where_filtering",
+      "components": [
+        "sql.where_filtering.true_predicate_only"
+      ],
+      "proposed_family": "sql-conjunction-filter",
+      "contract": "Conjunction of department and salary predicates, then projection.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-002",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.order_by_sorting",
+      "components": [
+        "sql.order_by_sorting.explicit_order"
+      ],
+      "proposed_family": "sql-order-descending",
+      "contract": "Explicit descending order by price.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-003",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.group_by_aggregation",
+      "components": [
+        "sql.group_by_aggregation.aggregate_null_contract"
+      ],
+      "proposed_family": "sql-count-all-rows",
+      "contract": "Count total order rows.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-004",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.group_by_aggregation",
+      "components": [
+        "sql.group_by_aggregation.group_key_grain"
+      ],
+      "proposed_family": "sql-group-row-count",
+      "contract": "Group by department and count employees.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-006",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.inner_join",
+      "components": [
+        "sql.inner_join.matching_row_pairs"
+      ],
+      "proposed_family": "sql-inner-key-join",
+      "contract": "Match employee department IDs to department rows.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-007",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.where_filtering",
+      "components": [
+        "sql.where_filtering.null_three_valued_logic"
+      ],
+      "proposed_family": "sql-is-null",
+      "contract": "Use IS NULL to test missing manager ID.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-009",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.having_filter",
+      "components": [
+        "sql.having_filter.group_predicate"
+      ],
+      "proposed_family": "sql-having-count",
+      "contract": "Count orders per customer and filter groups by count.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-011",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.left_join",
+      "components": [
+        "sql.left_join.null_extended_rows"
+      ],
+      "proposed_family": "sql-left-unmatched",
+      "contract": "Preserve every employee, including absent department match.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-037",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.full_outer_join",
+      "components": [
+        "sql.full_outer_join.both_side_preservation"
+      ],
+      "proposed_family": "sql-full-unmatched",
+      "contract": "Preserve unmatched rows from both inputs.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-055",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.exists_clause",
+      "components": [
+        "sql.exists_clause.correlated_existence"
+      ],
+      "proposed_family": "sql-not-exists",
+      "contract": "Find departments with no correlated employee row.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-01",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.where_filtering",
+      "components": [
+        "sql.where_filtering.true_predicate_only"
+      ],
+      "proposed_family": "sql-single-filter",
+      "contract": "Filter employee rows by department.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-02",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.select_projection",
+      "components": [
+        "sql.select_projection.projection_multiplicity"
+      ],
+      "proposed_family": "sql-project-columns",
+      "contract": "Project names and salaries without implying deduplication.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-03",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.where_filtering",
+      "components": [
+        "sql.where_filtering.true_predicate_only"
+      ],
+      "proposed_family": "sql-single-filter",
+      "contract": "Filter employee rows by salary.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-04",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.group_by_aggregation",
+      "components": [
+        "sql.group_by_aggregation.aggregate_null_contract"
+      ],
+      "proposed_family": "sql-count-all-rows",
+      "contract": "Count all employee rows; same broad family as order row count.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-05",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.group_by_aggregation",
+      "components": [
+        "sql.group_by_aggregation.group_key_grain"
+      ],
+      "proposed_family": "sql-group-aggregate",
+      "contract": "Group by department before average salary aggregation.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-06",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.having_filter",
+      "components": [
+        "sql.having_filter.group_predicate"
+      ],
+      "proposed_family": "sql-having-count",
+      "contract": "Filter departments using aggregate count.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-07",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.inner_join",
+      "components": [
+        "sql.inner_join.matching_row_pairs"
+      ],
+      "proposed_family": "sql-inner-key-join",
+      "contract": "Same join operation as sql-006.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-08",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.left_join",
+      "components": [
+        "sql.left_join.null_extended_rows"
+      ],
+      "proposed_family": "sql-left-unmatched",
+      "contract": "Same unmatched-employee operation as sql-011.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-10",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.exists_clause",
+      "components": [
+        "sql.exists_clause.correlated_existence"
+      ],
+      "proposed_family": "sql-not-exists",
+      "contract": "Same absence query as sql-055.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-11",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.group_by_aggregation",
+      "components": [
+        "sql.group_by_aggregation.group_key_grain"
+      ],
+      "proposed_family": "sql-group-row-count",
+      "contract": "Same grouping and count as sql-004.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
+    },
+    {
+      "question_id": "sql-b2-12",
+      "source": "app/data/sql_practice_bank.json",
+      "skill_id": "sql.where_filtering",
+      "components": [
+        "sql.where_filtering.null_three_valued_logic"
+      ],
+      "proposed_family": "sql-is-null",
+      "contract": "Same null manager query as sql-007.",
+      "review_status": "UNVERIFIED",
+      "original_skill_binding": null
     }
   ]
 }
