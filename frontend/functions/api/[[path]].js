@@ -14,7 +14,7 @@ export async function onRequest({request, env}) {
   const origin = request.headers.get("Origin");
   const stateChanging = !["GET", "HEAD", "OPTIONS"].includes(request.method);
   const fetchSite = request.headers.get("Sec-Fetch-Site");
-  const hasBearer = /^Bearer\\s+\\S+$/i.test(request.headers.get("Authorization") || "");
+  const hasBearer = /^Bearer\s+\S+$/i.test(request.headers.get("Authorization") || "");
 
   // Browser cookie sessions require an explicit same-origin request.
   // Missing Origin is acceptable for signed provider webhooks and bearer-only
