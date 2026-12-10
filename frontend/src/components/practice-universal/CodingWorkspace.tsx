@@ -220,6 +220,7 @@ interface CodingWorkspaceProps {
     maxAttempts?: number;
     hints?: Array<{ level: number; text: string }>;
     lockLanguage?: boolean;
+    allowVerifiedSubmit?: boolean;
   };
   studentState?: {
     attempts: number;
@@ -372,6 +373,7 @@ export default function CodingWorkspace({
   }, [code, currentLanguage, drafts, language, initialStarter, configuration.browserFunction]);
 
   const handleSubmit = useCallback(async () => {
+    if (configuration.allowVerifiedSubmit === false) return;
     if (submissionInFlightRef.current || submissionResult?.passed || (configuration.maxAttempts !== undefined && attemptCount >= configuration.maxAttempts)) return;
     submissionInFlightRef.current = true;
     setRunning(true);
@@ -407,7 +409,7 @@ export default function CodingWorkspace({
       submissionInFlightRef.current = false;
       if (isCurrentExecution(version, executionVersionRef.current)) setRunning(false);
     }
-  }, [code, currentLanguage, configuration.questionId, configuration.maxAttempts, attemptCount, hintLevel, submissionResult?.passed, studentState, onSubmit, onComplete, onVerifiedSubmit]);
+  }, [code, currentLanguage, configuration.allowVerifiedSubmit, configuration.questionId, configuration.maxAttempts, attemptCount, hintLevel, submissionResult?.passed, studentState, onSubmit, onComplete, onVerifiedSubmit]);
 
   const handleHint = useCallback((level: number) => {
     setHintLevel((current) => Math.max(current, level));
@@ -512,9 +514,9 @@ export default function CodingWorkspace({
             <Button variant="outline" size="sm" disabled={running || hintLevel >= (configuration.hints?.length ?? 0)} onClick={() => handleHint(hintLevel + 1)}>
               Hint
             </Button>
-            <Button variant="primary" size="sm" disabled={running || submissionResult?.passed || (configuration.maxAttempts !== undefined && attemptCount >= configuration.maxAttempts)} onClick={handleSubmit}>
+            <Button variant="primary" size="sm" disabled={configuration.allowVerifiedSubmit === false || running || submissionResult?.passed || (configuration.maxAttempts !== undefined && attemptCount >= configuration.maxAttempts)} onClick={handleSubmit}>
               {submissionResult?.passed ? <CheckCircle2 size={14} className="mr-2" /> : <ArrowRight size={14} className="mr-2" />}
-              {submissionResult?.passed ? "Solved!" : "Submit Solution"}
+              {submissionResult?.passed ? "Solved!" : configuration.allowVerifiedSubmit === false ? "Practice Only" : "Submit Solution"}
             </Button>
           </div>
         </div>
