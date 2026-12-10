@@ -275,6 +275,96 @@ export async function claimLegacyProfile(password: string): Promise<{ user: impo
   return { user: body.user, token };
 }
 
+/** TOTP second factor for any Supabase-authenticated BountyCode account.
+ *  This is deliberately a thin GoTrue client; FastAPI independently checks
+ *  signed aal2 claims before granting privileged actions when enabled.
+ */
+export interface MfaFactor {
+  id: string;
+  factor_type?: string;
+  type?: string;
+  status: string;
+  friendly_name?: string;
+}
+
+function validateFactorId(factorId: string) {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(factorId))
+    throw new Error("Invalid security factor");
+}
+
+async function mfaToken(): Promise<string> {
+  const token = await getSupabaseAccessToken();
+  if (!token) throw new Error("Sign in with Supabase or Google to manage MFA.");
+  return token;
+}
+
+export async function listTotpFactors(): Promise<MfaFactor[]> {
+  const token = await mfaToken();
+  const data = await authRequest("/factors", { method: "GET" }, token);
+  const factors: unknown[] = Array.isArray(data) ? data
+    : Array.isArray(data.factors) ? data.factors
+    : Array.isArray(data.all) ? data.all
+    : Array.isArray(data.totp) ? data.totp : [];
+  return factors.filter((item): item is MfaFactor => {
+    if (!item || typeof item !== "object") return false;
+    const factor = item as Partial<MfaFactor>;
+    return typeof factor.id === "string" && (factor.factor_type === "totp" || factor.type === "totp");
+  });
+}
+
+export async function enrollTotpFactor(): Promise<{ id: string; qrCode: string; secret: string }> {
+  const token = await mfaToken();
+  const data = await authRequest("/factors", {
+    method: "POST", body: JSON.stringify({
+      factor_type: "totp", friendly_name: "BountyCode authenticator",
+    }),
+  }, token);
+  if (typeof data.id !== "string" || typeof data.totp?.qr_code !== "string" ||
+      typeof data.totp?.secret !== "string")
+    throw new Error("The authenticator enrollment response was incomplete.");
+  validateFactorId(data.id);
+  return { id: data.id, qrCode: data.totp.qr_code, secret: data.totp.secret };
+}
+
+export async function verifyTotpFactor(factorId: string, code: string): Promise<void> {
+  validateFactorId(factorId);
+  if (!/^\d{6}$/.test(code.trim())) throw new Error("Enter the six-digit authenticator code.");
+  const token = await mfaToken();
+  const challenge = await authRequest(`/factors/${factorId}/challenge`, {
+    method: "POST", body: JSON.stringify({}),
+  }, token);
+  if (typeof challenge.id !== "string") throw new Error("MFA challenge could not be created");
+  const verified = await authRequest(`/factors/${factorId}/verify`, {
+    method: "POST",
+    body: JSON.stringify({ challenge_id: challenge.id, code: code.trim() }),
+  }, token);
+  if (typeof verified.access_token !== "string" ||
+      typeof verified.refresh_token !== "string")
+    throw new Error("MFA succeeded but did not return a complete new session");
+  saveSession(verified);
+}
+
+export async function removeUnverifiedTotpFactor(factorId: string): Promise<void> {
+  validateFactorId(factorId);
+  const factors = await listTotpFactors();
+  const factor = factors.find(item => item.id === factorId);
+  if (!factor || factor.status !== "unverified")
+    throw new Error("Only interrupted, unverified enrollments can be cleared here.");
+  await authRequest(`/factors/${factorId}`, { method: "DELETE" }, await mfaToken());
+}
+
+export function sessionMfaLevelForDisplay(): "aal1" | "aal2" | null {
+  // UI convenience ONLY. Never authorize with an unverified decoded JWT.
+  const token = readSession()?.access_token;
+  if (!token) return null;
+  try {
+    const payload = token.split(".")[1];
+    if (!payload) return null;
+    const json = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
+    return json.aal === "aal2" ? "aal2" : "aal1";
+  } catch { return null; }
+}
+
 if (typeof window !== "undefined") {
   window.addEventListener("storage", event => {
     if (event.key !== storageKey) return;
