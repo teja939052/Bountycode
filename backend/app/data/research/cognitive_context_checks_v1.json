@@ -1,0 +1,989 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Authoring drafts only. Transfer contexts are proposed; independent review must verify genuine transfer and semantic family separation, not merely a changed surface story. Retention intervals are engineering milestones, not calibrated memory predictions.",
+  "questions": [
+    {
+      "id": "cog-context-dsa-arrays-negative-input",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A nonempty integer array [-12,-5,-8] is scanned once. Which initialization and update guarantee its maximum?",
+      "options": [
+        "best=0; best=max(best,x)",
+        "best=first element; best=max(best,x)",
+        "best=array length; best=max(best,x)",
+        "best=first element; best=min(best,x)"
+      ],
+      "correct_index": 1,
+      "explanation": "The first element is a valid prefix maximum; each update extends the prefix without introducing a fictitious candidate.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-negative-input",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "acquisition",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-invariant-proof",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "After processing the first k elements of a nonempty array, what invariant suffices for a running maximum algorithm?",
+      "options": [
+        "best is at least zero",
+        "best is the last scanned value",
+        "best equals the greatest value among those k elements",
+        "best equals the largest index"
+      ],
+      "correct_index": 2,
+      "explanation": "The invariant holds at k=1 and remains true when best is updated with the larger of best and the next element.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-invariant-proof",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "acquisition",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-sentinel-bound",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A nonempty integer array may contain any value in [-100,100]. Which constant can safely seed best when every element will be processed with best=max(best,x)?",
+      "options": [
+        "100",
+        "0",
+        "-100",
+        "1"
+      ],
+      "correct_index": 2,
+      "explanation": "-100 is a lower bound on every allowed element. A sentinel depends on the contract.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-sentinel-bound",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "acquisition",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-prefix-update",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "After scanning [-7,-9,-4], best=-4. The next two values are -6 and -2. Which best states follow?",
+      "options": [
+        "-6,-2",
+        "-4,-2",
+        "0,0",
+        "-9,-9"
+      ],
+      "correct_index": 1,
+      "explanation": "The smaller -6 leaves the invariant unchanged, while -2 becomes the largest value seen.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-prefix-update",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "acquisition",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-stream-empty",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A stream receives its first temperature reading only after initialization. All readings may be negative. The API must return no value until a reading arrives. Which state design meets the contract?",
+      "options": [
+        "Always start best=0",
+        "Store an absent state; initialize best from the first reading, then take max",
+        "Set best to the number of readings",
+        "Return the last reading"
+      ],
+      "correct_index": 1,
+      "explanation": "The source invariant can be extended to a stream by representing the empty prefix explicitly.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-stream-empty",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "streaming_without_initial_sample",
+        "source_context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-negative-score-dp",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A one-step dynamic program chooses exactly one of three actions, with scores -6,-9,-2. Its recurrence takes the maximum over legal actions. Which initial best is safe if zero is not an allowed action score?",
+      "options": [
+        "0",
+        "A valid first action score",
+        "The number of actions",
+        "The absolute value of the lowest score"
+      ],
+      "correct_index": 1,
+      "explanation": "A mandatory choice must originate from a legal candidate. Zero would invent an unavailable action.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-negative-score-dp",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "mandatory_choice_optimization",
+        "source_context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-minimum-transform",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "To find the minimum of nonempty [6,9,4], an algorithm negates each value and returns the negative of their maximum. Which initialization on the transformed values is valid?",
+      "options": [
+        "best=0",
+        "best=6",
+        "best=-6, the first transformed value",
+        "best=9"
+      ],
+      "correct_index": 2,
+      "explanation": "The transformed array is [-6,-9,-4]. Its maximum is -4 and negating yields 4. A zero seed breaks this reduction.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-minimum-transform",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "minimum_via_sign_transform",
+        "source_context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-prefix-objective",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "For A=[-3,-2,-8], a task asks for the largest sum of a nonempty prefix. The first prefix sums are -3,-5,-13. Which result is legal?",
+      "options": [
+        "0 from the empty prefix",
+        "-13",
+        "-5",
+        "-3"
+      ],
+      "correct_index": 3,
+      "explanation": "The maximum must be selected from the nonempty prefix sums, not from an empty candidate excluded by the objective.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-prefix-objective",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "nonempty_prefix_optimization",
+        "source_context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-subarray-objective",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "For A=[-5,-2,-9], return the maximum sum of a nonempty contiguous subarray. A running optimum is incorrectly initialized to 0. What does the objective actually require?",
+      "options": [
+        "0",
+        "-2",
+        "-16",
+        "-9"
+      ],
+      "correct_index": 1,
+      "explanation": "The singleton [-2] is optimal. Empty subarrays are excluded, so zero is not a permissible default.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-subarray-objective",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "nonempty_subarray_optimization",
+        "source_context": "signed_array_maximum"
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-day-seven",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "An algorithm returns the greatest element of a nonempty array. For [-31], what should be the final best?",
+      "options": [
+        "31",
+        "0",
+        "-31",
+        "1"
+      ],
+      "correct_index": 2,
+      "explanation": "A singleton establishes the complete maximum; the sign does not change the contract.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-day-seven",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "retention",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "signed_array_maximum",
+        "source_context": "signed_array_maximum",
+        "delay_days": 7
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-day-twenty-one",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A running maximum is seeded with -10. The valid input range is [-100,100]. Which legal nonempty input demonstrates the seed is unsafe?",
+      "options": [
+        "[12,1]",
+        "[-9,-8]",
+        "[0]",
+        "[-40,-30]"
+      ],
+      "correct_index": 3,
+      "explanation": "Both values are below the seed, so the algorithm returns -10 rather than -30.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-day-twenty-one",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "retention",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "signed_array_maximum",
+        "source_context": "signed_array_maximum",
+        "delay_days": 21
+      }
+    },
+    {
+      "id": "cog-context-dsa-arrays-day-forty-five",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A nonempty array has a valid prefix maximum b. A new element x is appended. Which formula preserves the maximum invariant for every signed integer x?",
+      "options": [
+        "b+x",
+        "max(b,x)",
+        "max(0,x)",
+        "x"
+      ],
+      "correct_index": 1,
+      "explanation": "Only max(b,x) preserves the largest member of the expanded prefix.",
+      "assessment_only": true,
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-accumulator_invariant-1",
+        "family": "cog-context-dsa-arrays-day-forty-five",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "retention",
+        "component": "dsa.arrays.accumulator_invariant",
+        "context": "signed_array_maximum",
+        "source_context": "signed_array_maximum",
+        "delay_days": 45
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-preserved-match",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "Customers A and B exist; only A has a paid order. To keep both customers and attach only paid orders, choose the condition.",
+      "options": [
+        "LEFT JOIN orders o ON c.id=o.customer_id AND o.status='paid'",
+        "LEFT JOIN orders o ON c.id=o.customer_id WHERE o.status='paid'",
+        "INNER JOIN orders o ON c.id=o.customer_id",
+        "LEFT JOIN orders o ON c.id=o.customer_id WHERE o.id IS NOT NULL"
+      ],
+      "correct_index": 0,
+      "explanation": "Filtering qualifying matches in ON preserves unmatched left rows.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-preserved-match",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "acquisition",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-three-valued-filter",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A row from a LEFT JOIN has NULL for o.status. What happens when WHERE o.status='paid' is applied?",
+      "options": [
+        "The row remains because the join was left",
+        "The row is excluded because the predicate is UNKNOWN",
+        "The status becomes paid",
+        "The join gains a second row"
+      ],
+      "correct_index": 1,
+      "explanation": "WHERE retains rows only when its predicate is TRUE.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-three-valued-filter",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "acquisition",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-no-qualifying-match",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A customer has two unpaid orders. A LEFT JOIN uses ON c.id=o.customer_id AND o.status='paid'. What rows for that customer are produced?",
+      "options": [
+        "Two rows containing the unpaid orders",
+        "No rows",
+        "One null-extended row",
+        "Two null-extended rows"
+      ],
+      "correct_index": 2,
+      "explanation": "No right row satisfies the full match condition, so the left row is extended once with NULLs.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-no-qualifying-match",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "acquisition",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-left-filter",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A query should include only active customers and attach paid orders if any. Which predicate placement is correct?",
+      "options": [
+        "Both predicates in WHERE",
+        "c.active=TRUE in WHERE; o.status='paid' in ON",
+        "c.active=TRUE in ON only; o.status='paid' in WHERE",
+        "Both predicates in ORDER BY"
+      ],
+      "correct_index": 1,
+      "explanation": "The left predicate restricts customers; the right predicate restricts matches without discarding active customers.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-left-filter",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "acquisition",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-count-zero",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "List every department, including those without active employees, and count active employee IDs. Assume e.id is NOT NULL for actual employees. Which design returns zero for a department with no active employees?",
+      "options": [
+        "INNER JOIN active employees and COUNT(*)",
+        "LEFT JOIN with e.active=TRUE in ON and COUNT(e.id)",
+        "LEFT JOIN with e.active=TRUE in WHERE and COUNT(e.id)",
+        "LEFT JOIN with e.active=TRUE in ON and COUNT(*)"
+      ],
+      "correct_index": 1,
+      "explanation": "Null extension preserves the department, and COUNT(e.id) ignores its null-extended right value.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-count-zero",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "aggregation_after_outer_join",
+        "source_context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-anti-join",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "Find customers with no paid order, including customers who have only unpaid orders. Assume stored order IDs are NOT NULL. Which approach works?",
+      "options": [
+        "LEFT JOIN all orders then WHERE o.id IS NULL",
+        "LEFT JOIN paid orders in ON then WHERE o.id IS NULL",
+        "INNER JOIN paid orders",
+        "LEFT JOIN all orders then WHERE o.status<>'paid'"
+      ],
+      "correct_index": 1,
+      "explanation": "Match only paid orders, then select the null-extended rows representing absence of a qualifying match.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-anti-join",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "absence_of_qualifying_rows",
+        "source_context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-or-null-trap",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A customer has one unpaid order and no paid orders. A LEFT JOIN matches all orders, then WHERE o.status='paid' OR o.id IS NULL runs. Assume o.id is NOT NULL for stored orders. Will the customer remain?",
+      "options": [
+        "Yes; OR IS NULL always restores left rows",
+        "No; the existing unpaid matched row satisfies neither condition",
+        "Yes; SQL produces an additional null row automatically",
+        "Only when the customer has two unpaid orders"
+      ],
+      "correct_index": 1,
+      "explanation": "The join found a right match, so it did not produce a null-extended row. The WHERE condition eliminates the unpaid match.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-or-null-trap",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "matched_but_disqualified_rows",
+        "source_context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-date-range",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A report needs every product and sales from December only. A product has only November sales. Where must the December predicate be applied to keep this product?",
+      "options": [
+        "WHERE sale_date is in December",
+        "ON alongside the product ID match",
+        "HAVING COUNT(*)>0",
+        "ORDER BY sale_date"
+      ],
+      "correct_index": 1,
+      "explanation": "Restrict the match to December before null extension, so a product without December sales survives.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-date-range",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "time_window_optional_matches",
+        "source_context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-pre-filter",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "Which construction is equivalent to LEFT JOIN orders o ON c.id=o.customer_id AND o.status='paid', assuming the selected right columns are unchanged?",
+      "options": [
+        "LEFT JOIN (SELECT * FROM orders WHERE status='paid') o ON c.id=o.customer_id",
+        "INNER JOIN (SELECT * FROM orders WHERE status='paid') o ON c.id=o.customer_id",
+        "LEFT JOIN all orders then WHERE o.status='paid'",
+        "CROSS JOIN paid orders"
+      ],
+      "correct_index": 0,
+      "explanation": "Pre-filtering the right input to qualifying matches gives the same outer-join behavior.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-pre-filter",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "transfer",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "derived_relation_equivalence",
+        "source_context": "preserve_left_rows"
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-day-seven",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A LEFT JOIN on customer ID finds no matching order for B. There is no WHERE filter. What row for B exists?",
+      "options": [
+        "No row",
+        "One row with B and NULL right fields",
+        "One row for every existing order",
+        "Only a row with NULL customer ID"
+      ],
+      "correct_index": 1,
+      "explanation": "The outer join preserves the unmatched customer and fills the right-side fields with NULL.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-day-seven",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "retention",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "preserve_left_rows",
+        "source_context": "preserve_left_rows",
+        "delay_days": 7
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-day-twenty-one",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "To keep every left row but attach right rows only where r.enabled=TRUE, which clause should include r.enabled=TRUE?",
+      "options": [
+        "WHERE after the join",
+        "ON as part of the match condition",
+        "LIMIT",
+        "GROUP BY"
+      ],
+      "correct_index": 1,
+      "explanation": "The predicate belongs in matching, before the outer join supplies null-extended rows.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-day-twenty-one",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "retention",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "preserve_left_rows",
+        "source_context": "preserve_left_rows",
+        "delay_days": 21
+      }
+    },
+    {
+      "id": "cog-context-sql-left_join-day-forty-five",
+      "type": "mcq",
+      "topic": "left join",
+      "difficulty": "medium",
+      "question": "A LEFT JOIN produces an unmatched row. WHERE r.amount>=0 is applied. Why can the unmatched row disappear?",
+      "options": [
+        "NULL is a negative integer",
+        "The comparison evaluates to UNKNOWN",
+        "LEFT JOIN becomes CROSS JOIN in every database",
+        "WHERE never filters any row"
+      ],
+      "correct_index": 1,
+      "explanation": "Ordinary comparison with NULL is UNKNOWN, and WHERE rejects it.",
+      "assessment_only": true,
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 5,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.left_join",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "context-null_extended_rows-1",
+        "family": "cog-context-sql-left_join-day-forty-five",
+        "components": [
+          "sql.left_join.null_extended_rows"
+        ]
+      },
+      "cognitive_check": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-check-v1",
+        "kind": "retention",
+        "component": "sql.left_join.null_extended_rows",
+        "context": "preserve_left_rows",
+        "source_context": "preserve_left_rows",
+        "delay_days": 45
+      }
+    }
+  ]
+}
