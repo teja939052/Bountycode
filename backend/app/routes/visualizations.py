@@ -8,7 +8,6 @@ from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from app.middleware.auth import get_current_user
 from app.services.ai_core import chat_completion, parse_json
-from app.services.code_tracer import detect_algorithm_type
 
 router = APIRouter(prefix="/api/v1/visualizations", tags=["visualizations"])
 
