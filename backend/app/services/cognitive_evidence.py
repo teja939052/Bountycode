@@ -1,6 +1,6 @@
 """Projection of owned accepted assessment sessions, not a second evidence ledger."""
 from collections import defaultdict
-from datetime import timedelta
+from datetime import datetime, timedelta
 from .cognitive_models import Observation, chronological
 
 
@@ -28,6 +28,11 @@ def from_sessions(rows, learner):
     """Only accepted reserved assessments. Ignore ungraded/formative observations."""
     result=[]
     for row in rows:
+        if str(row.user_id)==str(learner) and row.state=="cognitive_repair_protocol":
+            for step in repair_events(row):
+                if step['role']=='retest' and step.get('attempt_id'):
+                    result.append(Observation(str(learner),step['skill'],step['item'],step['version'],step['attempt_id'],step['timestamp'],step['correct'],step['family'],0))
+            continue
         if (str(row.user_id)!=str(learner) or row.state!="independent_assessment"
             or row.completed is not True or row.completed_at is None
             or not row.lesson_id.startswith("released-assessment:")):
@@ -108,3 +113,32 @@ def observed_families(states):
 def family_available(question, seen):
     mapping=mapping_snapshot(question)
     return mapping is None or mapping["family"] not in seen
+
+
+def repair_events(row):
+    """Read server-owned protocol events, even before the whole mission completes."""
+    if row.state!="cognitive_repair_protocol" or not row.lesson_id.startswith("cognitive-repair:"):
+        return []
+    skill=(row.simulation_states or {}).get("skill_id")
+    if not isinstance(skill,str) or not skill:
+        return []
+    result=[]
+    seen=set()
+    for step in (row.step_results or {}).get("history",[]):
+        if not isinstance(step,dict) or step.get("role") not in {"diagnostic","intervention","retest"} or type(step.get("correct")) is not bool:
+            continue
+        if not all(isinstance(step.get(k),str) and step[k] for k in ("item","version","family","encounter","at")):
+            continue
+        if step["encounter"] in seen or (step["role"]=="retest" and not isinstance(step.get("attempt_id"),str)):
+            continue
+        try:
+            stamp=datetime.fromisoformat(step["at"])
+            if stamp.utcoffset() is None:
+                continue
+        except (ValueError,TypeError):
+            continue
+        seen.add(step["encounter"])
+        estimate=step.get("estimated_minutes",5)
+        result.append({**step,"skill":skill,"timestamp":stamp,
+            "estimated_minutes":estimate if type(estimate) is int and 1<=estimate<=120 else 5})
+    return result
