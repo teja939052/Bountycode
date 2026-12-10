@@ -61,12 +61,51 @@ def new_request_id() -> str:
     return rid
 
 
-async def init_sentry() -> None:
-    """Initialize Sentry error tracking."""
+def init_sentry() -> None:
+    """Optional PII-minimized error reporting with an explicitly configured DSN.
+
+    Synchronous initialization avoids an unawaited coroutine on import.
+    Disabled by default: no DSN is set on the production Render service.
+    """
+    import os
+
+    dsn = os.environ.get("SENTRY_DSN", "").strip()
+    if not dsn:
+        return
+
     import sentry_sdk
+
+    def sanitize(event, hint):
+        # App errors may include code submissions, passwords, OAuth responses
+        # and student data; scrub browser request and rich exception details.
+        event.pop("user", None)
+        event.pop("extra", None)
+        event.pop("contexts", None)
+        event.pop("breadcrumbs", None)
+        event.pop("message", None)
+        request = event.get("request")
+        if isinstance(request, dict):
+            for key in ("headers", "cookies", "data", "query_string", "url", "env"):
+                request.pop(key, None)
+        exception = event.get("exception")
+        if isinstance(exception, dict):
+            for item in exception.get("values") or []:
+                if isinstance(item, dict):
+                    item.pop("value", None)
+                    trace = item.get("stacktrace")
+                    if isinstance(trace, dict):
+                        for frame in trace.get("frames") or []:
+                            if isinstance(frame, dict):
+                                frame.pop("vars", None)
+                                frame.pop("pre_context", None)
+                                frame.pop("post_context", None)
+        return event
+
     sentry_sdk.init(
-        dsn=None,  # Set SENTRY_DSN environment variable to enable
-        traces_sample_rate=1.0,
+        dsn=dsn,
+        send_default_pii=False,
+        traces_sample_rate=0.0,
+        before_send=sanitize,
     )
 
 
