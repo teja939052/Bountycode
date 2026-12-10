@@ -96,8 +96,15 @@ def curriculum_coverage(catalogue, banks, *, preflight=None):
                 continue
             mapping = q.get("cognitive_mapping") or {}
             contract = q.get("cognitive_protocol") or q.get("cognitive_check") or {}
+            if not isinstance(mapping,dict) or not isinstance(contract,dict):
+                continue
+            components = mapping.get("components")
+            if not isinstance(components,list):
+                continue
             role = contract.get("role") or contract.get("kind")
-            for c in mapping.get("components", []):
+            for c in components:
+                if not isinstance(c,str):
+                    continue
                 if c not in nodes:
                     unknown.add(c)
                     continue
