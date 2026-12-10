@@ -1,0 +1,2129 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Manually proposed micro-component bindings to exact authored lesson identities, not release or mastery authority. Source Git blob SHA pins each reviewed input file; any drift requires renewed review. Empty prerequisite lists mean no prerequisite assertion, not proof of independence. Inclusive binary search repair conventions remain distinct from half-open lower-bound instruction.",
+  "sources": [
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "git_blob_sha": "866b75d1b4058e731202a6a2c52177ac7f5d691a",
+      "count": 13
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "git_blob_sha": "2168914f100aab3f407d3b6f8ada3ca65a5ef362",
+      "count": 12
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "git_blob_sha": "57932d9d9a4869abbe8352571d0dc1cd58032f70",
+      "count": 12
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "git_blob_sha": "eb64e56d507f76812902b8a8caa48a672865df18",
+      "count": 12
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "git_blob_sha": "ab3282c87cef4ffffee1becb5e8e737b64e41058",
+      "count": 19
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "git_blob_sha": "28523c06eaa385dd6337338054d6c5528d04e0bc",
+      "count": 12
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "git_blob_sha": "9bf3803dbab07ca453bcbfc8b3192fa575ea84f6",
+      "count": 11
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "git_blob_sha": "602118474e1253c58fbeda433f11ab812872cc3d",
+      "count": 12
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "git_blob_sha": "4dae5e4de46de758a931375a4486c5ea32101bc2",
+      "count": 10
+    }
+  ],
+  "components": [
+    {
+      "id": "dsa.bfs.discovery_invariant",
+      "skill_id": "dsa.bfs",
+      "principle": "Mark discovery when enqueuing to prevent duplicate insertions; dequeue marking with dedup can still preserve reachability.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.bfs.unweighted_layer_distance",
+      "skill_id": "dsa.bfs",
+      "principle": "FIFO first discovery gives shortest edge distance in an unweighted graph.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.half_open_lower_bound_invariant",
+      "skill_id": "dsa.binary_search",
+      "principle": "In [l,r), indices below l are infeasible and indices at or above r are feasible; shrink until l=r.",
+      "prerequisites": [
+        "dsa.binary_search.sortedness"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.lower_bound",
+      "skill_id": "dsa.binary_search",
+      "principle": "First equal position is lower bound plus equality verification.",
+      "prerequisites": [
+        "dsa.binary_search.half_open_lower_bound_invariant"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.maximum_feasible",
+      "skill_id": "dsa.binary_search",
+      "principle": "Find last feasible answer with an upper midpoint that ensures progress.",
+      "prerequisites": [
+        "dsa.binary_search.predicate_boundary"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.midpoint",
+      "skill_id": "dsa.binary_search",
+      "principle": "For nonnegative representable bounds use l+(r-l)/2; arbitrary signed endpoints need separate overflow analysis.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.minimum_feasible",
+      "skill_id": "dsa.binary_search",
+      "principle": "Find first feasible answer in a bounded false-then-true search space.",
+      "prerequisites": [
+        "dsa.binary_search.predicate_boundary"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.monotone_slope",
+      "skill_id": "dsa.binary_search",
+      "principle": "Under the mountain contract, adjacent comparison determines which side contains a peak.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.predicate_boundary",
+      "skill_id": "dsa.binary_search",
+      "principle": "Prove a single monotone transition before searching its boundary.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.rotated_sorted_half",
+      "skill_id": "dsa.binary_search",
+      "principle": "With distinct values, identify a sorted half and test target membership before discarding.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.sortedness",
+      "skill_id": "dsa.binary_search",
+      "principle": "Ordering or a proven monotone predicate permits safe elimination.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.upper_bound",
+      "skill_id": "dsa.binary_search",
+      "principle": "Last equal position is upper bound minus one plus equality verification.",
+      "prerequisites": [
+        "dsa.binary_search.half_open_lower_bound_invariant"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dfs.active_stack_back_edge",
+      "skill_id": "dsa.dfs",
+      "principle": "An edge to an active DFS frame proves a cycle; a finished vertex alone does not.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dfs.discovery_invariant",
+      "skill_id": "dsa.dfs",
+      "principle": "Mark before exploring unseen neighbors; traversal order depends on adjacency order.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dfs.parent_edge_exception",
+      "skill_id": "dsa.dfs",
+      "principle": "In a simple undirected graph ignore the incoming parent edge; another visited neighbor proves a cycle.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.blocked_state",
+      "skill_id": "dsa.dp",
+      "principle": "Blocked states contribute zero paths; the open source contributes one.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.dependency_order",
+      "skill_id": "dsa.dp",
+      "principle": "Evaluate each state after its required predecessors.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.dependency_transition",
+      "skill_id": "dsa.dp",
+      "principle": "Combine already solved predecessor states according to the recurrence.",
+      "prerequisites": [
+        "dsa.dp.sufficient_state"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.edit_prefix_cost",
+      "skill_id": "dsa.dp",
+      "principle": "Empty-prefix costs and insert/delete/substitute transitions follow the stated edit model.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.increasing_end_state",
+      "skill_id": "dsa.dp",
+      "principle": "LIS ending at i extends only smaller earlier values.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.item_layer_order",
+      "skill_id": "dsa.dp",
+      "principle": "Descending capacity preserves the previous item layer in 0/1 knapsack.",
+      "prerequisites": [
+        "dsa.dp.dependency_transition",
+        "dsa.dp.dependency_order"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.live_dependency",
+      "skill_id": "dsa.dp",
+      "principle": "Retain every still-needed predecessor before overwriting state.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.objective_base_case",
+      "skill_id": "dsa.dp",
+      "principle": "Initialize base cases according to the objective, including the empty construction.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.optimal_transition_reconstruction",
+      "skill_id": "dsa.dp",
+      "principle": "Reconstruct by following a transition that actually attains the stored optimum.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.reachable_state_initialization",
+      "skill_id": "dsa.dp",
+      "principle": "Unreachable minimum-cost state is not zero; counting and minimization have different bases.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.state_reuse",
+      "skill_id": "dsa.dp",
+      "principle": "Cache by complete state, not arbitrary call history.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.state_transition_complexity",
+      "skill_id": "dsa.dp",
+      "principle": "Count evaluated states and transition cost separately.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.subsequence_prefix_state",
+      "skill_id": "dsa.dp",
+      "principle": "Subsequence preserves relative order but need not be contiguous.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.subset_state",
+      "skill_id": "dsa.dp",
+      "principle": "A mask encodes exactly the chosen subset; extend by an unused item.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.sufficient_state",
+      "skill_id": "dsa.dp",
+      "principle": "State contains exactly the information needed by future transitions.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.take_skip",
+      "skill_id": "dsa.dp",
+      "principle": "Take and skip alternatives encode the nonadjacency constraint.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.tree_take_skip",
+      "skill_id": "dsa.dp",
+      "principle": "Selecting a parent excludes selecting a child; return both alternatives.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.dp.unbounded_layer_order",
+      "skill_id": "dsa.dp",
+      "principle": "Ascending capacity permits reuse of the current positive-weight item.",
+      "prerequisites": [
+        "dsa.dp.dependency_transition",
+        "dsa.dp.dependency_order"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.graph.adjacency_matrix_contract",
+      "skill_id": "dsa.graph",
+      "principle": "Boolean matrix records edge presence, not parallel-edge counts.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.graph.adjacency_representation",
+      "skill_id": "dsa.graph",
+      "principle": "Represent every vertex, including isolated vertices, with its neighbor list.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.graph.all_component_coverage",
+      "skill_id": "dsa.graph",
+      "principle": "Start a traversal at every unseen vertex, including isolated ones.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.graph.edge_direction",
+      "skill_id": "dsa.graph",
+      "principle": "Directed edges do not imply a reverse edge.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.graph.implicit_graph_neighbors",
+      "skill_id": "dsa.graph",
+      "principle": "Only legal neighbors with the source predicate belong to the fill.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.graph.opposite_color_constraint",
+      "skill_id": "dsa.graph",
+      "principle": "Every edge joins opposite colors; check every component.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.bounded_key_domain",
+      "skill_id": "dsa.hashing",
+      "principle": "A direct address table requires a known bounded key domain.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.collision_resolution",
+      "skill_id": "dsa.hashing",
+      "principle": "Equal bucket indices do not imply equal keys; compare original keys.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.derived_key_grouping",
+      "skill_id": "dsa.hashing",
+      "principle": "Derive the bucket key from the grouping contract; distinguish count from members.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.lookup_build_tradeoff",
+      "skill_id": "dsa.hashing",
+      "principle": "Account for build cost, key universe, collisions and memory when choosing representation.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.membership",
+      "skill_id": "dsa.hashing",
+      "principle": "A membership set answers presence, not exact counts.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.multiplicity",
+      "skill_id": "dsa.hashing",
+      "principle": "A frequency map preserves occurrences; a set preserves membership.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.prior_complement",
+      "skill_id": "dsa.hashing",
+      "principle": "Look for complement among prior indices before inserting current value.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.prior_membership",
+      "skill_id": "dsa.hashing",
+      "principle": "Check current value against prior membership before inserting.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.prior_pair_count",
+      "skill_id": "dsa.hashing",
+      "principle": "Each later index contributes the number of earlier equal indices.",
+      "prerequisites": [
+        "dsa.hashing.multiplicity"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.prior_prefix_count",
+      "skill_id": "dsa.hashing",
+      "principle": "Seed empty prefix and count previous equal prefix sums before insertion.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.hashing.stable_key_identity",
+      "skill_id": "dsa.hashing",
+      "principle": "Equality-relevant key state must remain stable; key encoding must be injective on its stated domain.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.accumulator_width",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "Bound accumulated sums and widen operands before addition.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.difference_boundary",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "Inclusive addition begins at l and ends at r+1.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.difference_reconstruction",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "Prefix sum of difference markers equals active accumulated update.",
+      "prerequisites": [
+        "dsa.prefix_sum.difference_boundary"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.exclusive_prefix_state",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "P[i] is the sum of a[0:i], with P[0]=0.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.inclusive_range_boundary",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "For zero-based inclusive [l,r], subtract P[l] from P[r+1].",
+      "prerequisites": [
+        "dsa.prefix_sum.exclusive_prefix_state"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.prefix_predicate_count",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "Accumulate indicator values and subtract boundaries for a range count.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.prior_prefix_frequency",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "Count earlier prefixes equal to current prefix minus target before inserting current.",
+      "prerequisites": [
+        "dsa.prefix_sum.exclusive_prefix_state",
+        "dsa.hashing.multiplicity"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.query_workload",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "Choose precomputed prefix for arbitrary static queries or rolling sum for consecutive windows.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.rectangle_inclusion_exclusion",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "Subtract overlapping prefixes once when building and querying rectangles.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.prefix_sum.xor_cancellation",
+      "skill_id": "dsa.prefix_sum",
+      "principle": "Common XOR prefixes cancel because x XOR x=0.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.base_case_contract",
+      "skill_id": "dsa.recursion",
+      "principle": "A smallest valid problem returns directly with the correct identity or boundary result.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.call_count_vs_depth",
+      "skill_id": "dsa.recursion",
+      "principle": "Total calls across branches differ from simultaneously active frames.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.first_match_suffix",
+      "skill_id": "dsa.recursion",
+      "principle": "Check current position before searching the suffix; preserve absence sentinel.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.frame_local_state",
+      "skill_id": "dsa.recursion",
+      "principle": "Each active call has its own argument and local state.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.overlapping_subproblems",
+      "skill_id": "dsa.recursion",
+      "principle": "Repeated state evaluations can dominate recursion cost.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.progress_to_base_case",
+      "skill_id": "dsa.recursion",
+      "principle": "Every recursive branch decreases a well-founded measure toward a reachable base case.",
+      "prerequisites": [
+        "dsa.recursion.base_case_contract"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.return_composition",
+      "skill_id": "dsa.recursion",
+      "principle": "A caller combines the returned subproblem value with its own contribution.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.split_combine_contract",
+      "skill_id": "dsa.recursion",
+      "principle": "Solve both valid smaller subranges and combine their results.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.recursion.tail_call_contract",
+      "skill_id": "dsa.recursion",
+      "principle": "Tail position permits loop conversion, but optimization is not guaranteed in all languages.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.active_multiplicity",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Counts represent the current range; distinctness changes only when count crosses zero.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.exactly_via_at_most",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Exactly k equals atMost(k) minus atMost(k-1).",
+      "prerequisites": [
+        "dsa.sliding_window.restore_window_invariant"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.fixed_window_count",
+      "skill_id": "dsa.sliding_window",
+      "principle": "A legal length-k window has n-k+1 start positions for 1<=k<=n.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.monotone_deque",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Expire old indices and remove dominated candidates while preserving future maxima.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.monotonic_feasibility",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Endpoint elimination requires a monotonic feasibility argument.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.nondecreasing_left",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Move left past a repeated symbol only when its previous position lies inside the window.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.replacement_cost",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Uniformity replacements equal window length minus maximum symbol frequency.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.restore_window_invariant",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Shrink repeatedly until the active window satisfies its constraint.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.rolling_sum_invariant",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Remove outgoing and add incoming values to maintain exact active-window sum.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sliding_window.shortest_feasible_shrink",
+      "skill_id": "dsa.sliding_window",
+      "principle": "Measure while feasible before removing left values under the positive-input contract.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.frequency_preservation",
+      "skill_id": "dsa.sorting",
+      "principle": "Emit each key exactly its multiplicity within the bounded domain.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.heap_active_boundary",
+      "skill_id": "dsa.sorting",
+      "principle": "Move root to the end, shrink active heap, restore heap order.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.merge_invariant",
+      "skill_id": "dsa.sorting",
+      "principle": "Merge sorted runs by selecting the smallest unmerged front.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.ordering_relation",
+      "skill_id": "dsa.sorting",
+      "principle": "Swap adjacent inversions for the requested ascending order.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.partition_balance",
+      "skill_id": "dsa.sorting",
+      "principle": "Pivot choice affects recursive balance and worst-case cost.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.partition_not_sort",
+      "skill_id": "dsa.sorting",
+      "principle": "Partition places values relative to pivot without sorting either side.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.sort_contract_tradeoffs",
+      "skill_id": "dsa.sorting",
+      "principle": "Choose sort by stability, memory, range, input distribution and worst-case guarantee.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.sorted_prefix_insertion",
+      "skill_id": "dsa.sorting",
+      "principle": "Shift larger prefix values and insert the next key in the gap.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.sorted_prefix_selection",
+      "skill_id": "dsa.sorting",
+      "principle": "Place the smallest unselected value at the next prefix position.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.sorting.stable_equal_keys",
+      "skill_id": "dsa.sorting",
+      "principle": "Equal-key records retain original relative order.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.full_outer_join.both_side_preservation",
+      "skill_id": "sql.full_outer_join",
+      "principle": "Full outer join preserves unmatched rows on both sides.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.group_by_aggregation.aggregate_null_contract",
+      "skill_id": "sql.group_by_aggregation",
+      "principle": "COUNT(*) counts rows; COUNT(column) ignores NULL; other aggregates follow their defined null rules.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.group_by_aggregation.group_key_grain",
+      "skill_id": "sql.group_by_aggregation",
+      "principle": "Each group corresponds to one grouping-key tuple.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.left_join.null_extended_rows",
+      "skill_id": "sql.left_join",
+      "principle": "Left join preserves unmatched left rows; match filters in ON differ from post-join WHERE.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.order_by_sorting.explicit_order",
+      "skill_id": "sql.order_by_sorting",
+      "principle": "Without ORDER BY result order is not guaranteed.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.right_join.right_preservation",
+      "skill_id": "sql.right_join",
+      "principle": "Right join preserves unmatched right rows.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.select_projection.projection_multiplicity",
+      "skill_id": "sql.select_projection",
+      "principle": "Projection preserves input row multiplicity unless DISTINCT is requested.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.where_filtering.null_three_valued_logic",
+      "skill_id": "sql.where_filtering",
+      "principle": "Ordinary NULL comparisons produce UNKNOWN; use IS NULL for null tests.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.where_filtering.true_predicate_only",
+      "skill_id": "sql.where_filtering",
+      "principle": "WHERE retains only TRUE, not FALSE or UNKNOWN.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    }
+  ],
+  "lesson_bindings": [
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Sorted search",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.sortedness"
+      ],
+      "contract": "Ordering or a proven monotone predicate permits safe elimination.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Interval invariant",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.half_open_lower_bound_invariant"
+      ],
+      "contract": "In [l,r), indices below l are infeasible and indices at or above r are feasible; shrink until l=r.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "First occurrence",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.lower_bound"
+      ],
+      "contract": "First equal position is lower bound plus equality verification.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Last occurrence",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.upper_bound"
+      ],
+      "contract": "Last equal position is upper bound minus one plus equality verification.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Lower bound",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.lower_bound"
+      ],
+      "contract": "First index with value at least target, or n; equality is separate.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Upper bound",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.upper_bound"
+      ],
+      "contract": "First index with value strictly greater than target, or n.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Insertion position",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.lower_bound"
+      ],
+      "contract": "Lower-bound insertion is valid at either endpoint including n.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Rotated array",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.rotated_sorted_half"
+      ],
+      "contract": "With distinct values, identify a sorted half and test target membership before discarding.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Peak search",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.monotone_slope"
+      ],
+      "contract": "Under the mountain contract, adjacent comparison determines which side contains a peak.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Monotonic predicate",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.predicate_boundary"
+      ],
+      "contract": "Prove a single monotone transition before searching its boundary.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Minimum feasible answer",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.minimum_feasible"
+      ],
+      "contract": "Find first feasible answer in a bounded false-then-true search space.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Maximum feasible answer",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.maximum_feasible"
+      ],
+      "contract": "Find last feasible answer with an upper midpoint that ensures progress.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.binary-search.13.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.binary_search",
+      "title": "Overflow-safe midpoint",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
+      "components": [
+        "dsa.binary_search.midpoint"
+      ],
+      "contract": "For nonnegative representable bounds use l+(r-l)/2; arbitrary signed endpoints need separate overflow analysis.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Exclusive prefix",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.exclusive_prefix_state"
+      ],
+      "contract": "P[i] is the sum of a[0:i], with P[0]=0.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Inclusive range query",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.inclusive_range_boundary"
+      ],
+      "contract": "For zero-based inclusive [l,r], subtract P[l] from P[r+1].",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Prefix count",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.prefix_predicate_count"
+      ],
+      "contract": "Accumulate indicator values and subtract boundaries for a range count.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Prefix XOR",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.xor_cancellation"
+      ],
+      "contract": "Common XOR prefixes cancel because x XOR x=0.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Subarray sum with hash map",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.prior_prefix_frequency"
+      ],
+      "contract": "Count earlier prefixes equal to current prefix minus target before inserting current.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "2D prefix",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.rectangle_inclusion_exclusion"
+      ],
+      "contract": "Subtract overlapping prefixes once when building and querying rectangles.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Range update markers",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.difference_boundary"
+      ],
+      "contract": "Inclusive addition begins at l and ends at r+1.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Reconstruct values",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.difference_reconstruction"
+      ],
+      "contract": "Prefix sum of difference markers equals active accumulated update.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Boundary cancellation",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.difference_boundary"
+      ],
+      "contract": "Opposite markers at one boundary cancel.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Multiple updates",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.difference_reconstruction"
+      ],
+      "contract": "Overlapping additions combine linearly before reconstruction.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Prefix versus window",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.query_workload"
+      ],
+      "contract": "Choose precomputed prefix for arbitrary static queries or rolling sum for consecutive windows.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.prefix.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.prefix_sum",
+      "title": "Integer overflow",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_prefix.json",
+      "components": [
+        "dsa.prefix_sum.accumulator_width"
+      ],
+      "contract": "Bound accumulated sums and widen operands before addition.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Direct addressing",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.bounded_key_domain"
+      ],
+      "contract": "A direct address table requires a known bounded key domain.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Hash map keys",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.stable_key_identity"
+      ],
+      "contract": "Equality-relevant key state must remain stable; key encoding must be injective on its stated domain.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Collision intuition",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.collision_resolution"
+      ],
+      "contract": "Equal bucket indices do not imply equal keys; compare original keys.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Frequency table",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.multiplicity"
+      ],
+      "contract": "A frequency map preserves occurrences; a set preserves membership.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Set membership",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.membership"
+      ],
+      "contract": "A membership set answers presence, not exact counts.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Duplicate detection",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.prior_membership"
+      ],
+      "contract": "Check current value against prior membership before inserting.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Complement lookup",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.prior_complement"
+      ],
+      "contract": "Look for complement among prior indices before inserting current value.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Anagram signatures",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.multiplicity"
+      ],
+      "contract": "Compare symbol multiplicities, not just distinct symbol sets.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Group by key",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.derived_key_grouping"
+      ],
+      "contract": "Derive the bucket key from the grouping contract; distinguish count from members.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Prefix frequency map",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.prior_prefix_count"
+      ],
+      "contract": "Seed empty prefix and count previous equal prefix sums before insertion.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Counting pairs",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.prior_pair_count"
+      ],
+      "contract": "Each later index contributes the number of earlier equal indices.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.hashing.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.hashing",
+      "title": "Hash map trade-offs",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_hashing.json",
+      "components": [
+        "dsa.hashing.lookup_build_tradeoff"
+      ],
+      "contract": "Account for build cost, key universe, collisions and memory when choosing representation.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Fixed length",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.fixed_window_count"
+      ],
+      "contract": "A legal length-k window has n-k+1 start positions for 1<=k<=n.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Rolling sum",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.rolling_sum_invariant"
+      ],
+      "contract": "Remove outgoing and add incoming values to maintain exact active-window sum.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Fixed-window extrema",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.monotone_deque"
+      ],
+      "contract": "Expire old indices and remove dominated candidates while preserving future maxima.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Frequency window",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.active_multiplicity"
+      ],
+      "contract": "Counts represent the current range; distinctness changes only when count crosses zero.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "At most k distinct",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.restore_window_invariant"
+      ],
+      "contract": "Shrink repeatedly until the active window satisfies its constraint.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Exactly k via difference",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.exactly_via_at_most"
+      ],
+      "contract": "Exactly k equals atMost(k) minus atMost(k-1).",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Longest valid window",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.restore_window_invariant"
+      ],
+      "contract": "Restore the window invariant before measuring a valid longest window.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Shortest feasible positive-sum window",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.shortest_feasible_shrink"
+      ],
+      "contract": "Measure while feasible before removing left values under the positive-input contract.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "No-repeat substring",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.nondecreasing_left"
+      ],
+      "contract": "Move left past a repeated symbol only when its previous position lies inside the window.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Replacement budget",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.replacement_cost"
+      ],
+      "contract": "Uniformity replacements equal window length minus maximum symbol frequency.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Monotonic feasibility",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.monotonic_feasibility"
+      ],
+      "contract": "Endpoint elimination requires a monotonic feasibility argument.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sliding-window.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sliding_window",
+      "title": "Negative-number counterexamples",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sliding_window.json",
+      "components": [
+        "dsa.sliding_window.monotonic_feasibility"
+      ],
+      "contract": "Negative input can invalidate the nonnegative-sum window proof.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "State definition",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.sufficient_state"
+      ],
+      "contract": "State contains exactly the information needed by future transitions.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Transition",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.dependency_transition"
+      ],
+      "contract": "Combine already solved predecessor states according to the recurrence.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Base case",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.objective_base_case"
+      ],
+      "contract": "Initialize base cases according to the objective, including the empty construction.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Memoization",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.state_reuse"
+      ],
+      "contract": "Cache by complete state, not arbitrary call history.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Tabulation",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.dependency_order"
+      ],
+      "contract": "Evaluate each state after its required predecessors.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Evaluation order",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.item_layer_order"
+      ],
+      "contract": "Descending capacity preserves the previous item layer in 0/1 knapsack.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Space optimization",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.live_dependency"
+      ],
+      "contract": "Retain every still-needed predecessor before overwriting state.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "One-dimensional DP",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.take_skip"
+      ],
+      "contract": "Take and skip alternatives encode the nonadjacency constraint.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Grid DP",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.blocked_state"
+      ],
+      "contract": "Blocked states contribute zero paths; the open source contributes one.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "0/1 knapsack",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.item_layer_order"
+      ],
+      "contract": "Descending capacity prevents reusing one item within its layer.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Unbounded knapsack",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.unbounded_layer_order"
+      ],
+      "contract": "Ascending capacity permits reuse of the current positive-weight item.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Coin change counts versus minimum",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.reachable_state_initialization"
+      ],
+      "contract": "Unreachable minimum-cost state is not zero; counting and minimization have different bases.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.13.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "LCS",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.subsequence_prefix_state"
+      ],
+      "contract": "Subsequence preserves relative order but need not be contiguous.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.14.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "LIS",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.increasing_end_state"
+      ],
+      "contract": "LIS ending at i extends only smaller earlier values.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.15.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Edit distance",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.edit_prefix_cost"
+      ],
+      "contract": "Empty-prefix costs and insert/delete/substitute transitions follow the stated edit model.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.16.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Tree DP",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.tree_take_skip"
+      ],
+      "contract": "Selecting a parent excludes selecting a child; return both alternatives.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.17.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Bitmask DP",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.subset_state"
+      ],
+      "contract": "A mask encodes exactly the chosen subset; extend by an unused item.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.18.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Reconstruct solution",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.optimal_transition_reconstruction"
+      ],
+      "contract": "Reconstruct by following a transition that actually attains the stored optimum.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.dp.19.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dp",
+      "title": "Complexity by state count",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_dp.json",
+      "components": [
+        "dsa.dp.state_transition_complexity"
+      ],
+      "contract": "Count evaluated states and transition cost separately.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.graph",
+      "title": "Adjacency list",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.graph.adjacency_representation"
+      ],
+      "contract": "Represent every vertex, including isolated vertices, with its neighbor list.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.graph",
+      "title": "Adjacency matrix",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.graph.adjacency_matrix_contract"
+      ],
+      "contract": "Boolean matrix records edge presence, not parallel-edge counts.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.graph",
+      "title": "Directed versus undirected",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.graph.edge_direction"
+      ],
+      "contract": "Directed edges do not imply a reverse edge.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.bfs",
+      "title": "Visited marking",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.bfs.discovery_invariant"
+      ],
+      "contract": "Mark discovery when enqueuing to prevent duplicate insertions; dequeue marking with dedup can still preserve reachability.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.bfs",
+      "title": "BFS layers",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.bfs.unweighted_layer_distance"
+      ],
+      "contract": "FIFO first discovery gives shortest edge distance in an unweighted graph.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dfs",
+      "title": "DFS discovery",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.dfs.discovery_invariant"
+      ],
+      "contract": "Mark before exploring unseen neighbors; traversal order depends on adjacency order.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.graph",
+      "title": "Connected components",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.graph.all_component_coverage"
+      ],
+      "contract": "Start a traversal at every unseen vertex, including isolated ones.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.graph",
+      "title": "Grid flood fill",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.graph.implicit_graph_neighbors"
+      ],
+      "contract": "Only legal neighbors with the source predicate belong to the fill.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dfs",
+      "title": "Undirected cycles",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.dfs.parent_edge_exception"
+      ],
+      "contract": "In a simple undirected graph ignore the incoming parent edge; another visited neighbor proves a cycle.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.dfs",
+      "title": "Directed cycles",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.dfs.active_stack_back_edge"
+      ],
+      "contract": "An edge to an active DFS frame proves a cycle; a finished vertex alone does not.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.graph",
+      "title": "Bipartite coloring",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.graph.opposite_color_constraint"
+      ],
+      "contract": "Every edge joins opposite colors; check every component.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.graph.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.bfs",
+      "title": "Multi-source BFS",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_graph.json",
+      "components": [
+        "dsa.bfs.unweighted_layer_distance"
+      ],
+      "contract": "Enqueue all sources at distance zero before processing, yielding the nearest-source edge distance.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Base case",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.base_case_contract"
+      ],
+      "contract": "A smallest valid problem returns directly with the correct identity or boundary result.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Recursive progress",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.progress_to_base_case"
+      ],
+      "contract": "Every recursive branch decreases a well-founded measure toward a reachable base case.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Call stack",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.frame_local_state"
+      ],
+      "contract": "Each active call has its own argument and local state.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Return propagation",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.return_composition"
+      ],
+      "contract": "A caller combines the returned subproblem value with its own contribution.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Recursive sum",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.return_composition"
+      ],
+      "contract": "Empty suffix returns the additive identity; prepend current contribution.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Recursive search",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.first_match_suffix"
+      ],
+      "contract": "Check current position before searching the suffix; preserve absence sentinel.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Divide and combine",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.split_combine_contract"
+      ],
+      "contract": "Solve both valid smaller subranges and combine their results.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Recurrence tree",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.call_count_vs_depth"
+      ],
+      "contract": "Total calls across branches differ from simultaneously active frames.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Stack depth",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.call_count_vs_depth"
+      ],
+      "contract": "Stack depth is the longest active path, not total calls.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Exponential repetition",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.overlapping_subproblems"
+      ],
+      "contract": "Repeated state evaluations can dominate recursion cost.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.recursion.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.recursion",
+      "title": "Tail recursion caveat",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v4_recursion.json",
+      "components": [
+        "dsa.recursion.tail_call_contract"
+      ],
+      "contract": "Tail position permits loop conversion, but optimization is not guaranteed in all languages.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Bubble sort",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.ordering_relation"
+      ],
+      "contract": "Swap adjacent inversions for the requested ascending order.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Selection sort",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.sorted_prefix_selection"
+      ],
+      "contract": "Place the smallest unselected value at the next prefix position.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Insertion sort",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.sorted_prefix_insertion"
+      ],
+      "contract": "Shift larger prefix values and insert the next key in the gap.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Stable ties",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.stable_equal_keys"
+      ],
+      "contract": "Equal-key records retain original relative order.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Merge sort",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.merge_invariant"
+      ],
+      "contract": "Merge sorted runs by selecting the smallest unmerged front.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Merge two sequences",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.merge_invariant"
+      ],
+      "contract": "Advance the selected cursor and append leftovers after exhaustion.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Quicksort partition",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.partition_not_sort"
+      ],
+      "contract": "Partition places values relative to pivot without sorting either side.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Pivot selection",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.partition_balance"
+      ],
+      "contract": "Pivot choice affects recursive balance and worst-case cost.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Counting sort",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.frequency_preservation"
+      ],
+      "contract": "Emit each key exactly its multiplicity within the bounded domain.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Heap sort",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.heap_active_boundary"
+      ],
+      "contract": "Move root to the end, shrink active heap, restore heap order.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Comparator consistency",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.ordering_relation"
+      ],
+      "contract": "Comparator must define the requested ordering without overflow or Boolean/sign confusion.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.sorting.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.sorting",
+      "title": "Sorting trade-offs",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_sorting.json",
+      "components": [
+        "dsa.sorting.sort_contract_tradeoffs"
+      ],
+      "contract": "Choose sort by stability, memory, range, input distribution and worst-case guarantee.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.001.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.select_projection",
+      "title": "SELECT",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.select_projection.projection_multiplicity"
+      ],
+      "contract": "Projection preserves input row multiplicity unless DISTINCT is requested.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.where_filtering",
+      "title": "WHERE",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.where_filtering.true_predicate_only"
+      ],
+      "contract": "WHERE retains only TRUE, not FALSE or UNKNOWN.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.where_filtering",
+      "title": "NULL",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.where_filtering.null_three_valued_logic"
+      ],
+      "contract": "Ordinary NULL comparisons produce UNKNOWN; use IS NULL for null tests.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.005.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.order_by_sorting",
+      "title": "ORDER BY",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.order_by_sorting.explicit_order"
+      ],
+      "contract": "Without ORDER BY result order is not guaranteed.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.select_projection",
+      "title": "DISTINCT",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.select_projection.projection_multiplicity"
+      ],
+      "contract": "DISTINCT eliminates duplicate projected tuples, not necessarily duplicate source rows.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.007.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.group_by_aggregation",
+      "title": "GROUP BY",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.group_by_aggregation.group_key_grain"
+      ],
+      "contract": "Each group corresponds to one grouping-key tuple.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.group_by_aggregation",
+      "title": "Aggregate functions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.group_by_aggregation.aggregate_null_contract"
+      ],
+      "contract": "COUNT(*) counts rows; COUNT(column) ignores NULL; other aggregates follow their defined null rules.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.left_join",
+      "title": "LEFT JOIN",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.left_join.null_extended_rows"
+      ],
+      "contract": "Left join preserves unmatched left rows; match filters in ON differ from post-join WHERE.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.012.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.right_join",
+      "title": "RIGHT JOIN",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.right_join.right_preservation"
+      ],
+      "contract": "Right join preserves unmatched right rows.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.sql.013.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.full_outer_join",
+      "title": "FULL JOIN",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
+      "components": [
+        "sql.full_outer_join.both_side_preservation"
+      ],
+      "contract": "Full outer join preserves unmatched rows on both sides.",
+      "review_status": "UNVERIFIED"
+    }
+  ]
+}
