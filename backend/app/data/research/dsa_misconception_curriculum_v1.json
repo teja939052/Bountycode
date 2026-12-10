@@ -296,7 +296,248 @@
         "version": "cognitive-repair-v1",
         "role": "intervention",
         "discriminator": "maximum_zero_seed",
-        "instruction": "Imagine scanning [-8, -3, -5]. Before the scan begins, zero is not a value from the array and may be larger than every element. For a nonempty array, seed the running maximum with the first value. After processing each prefix, the stored maximum must equal the largest value in that prefix. A separate empty-input policy is needed if the problem allows empty arrays."
+        "instruction": "Imagine scanning [-8, -3, -5]. Before the scan begins, zero is not a value from the array and may be larger than every element. For a nonempty array, seed the running maximum with the first value. After processing each prefix, the stored maximum must equal the largest value in that prefix. A separate empty-input policy is needed if the problem allows empty arrays.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "The invisible zero",
+          "goal": "Compare the same signed array under two initial-state choices.",
+          "scenarios": [
+            {
+              "label": "Seed with zero",
+              "setup": "Compare each element with the running maximum. Start with 0.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Read -14. What is best after this comparison?",
+                  "options": [
+                    "0",
+                    "-14"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-14 does not exceed 0, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Read -10. What is best after this comparison?",
+                  "options": [
+                    "0",
+                    "-10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-10 does not exceed 0, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Read -18. What is best after this comparison?",
+                  "options": [
+                    "0",
+                    "-18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-18 does not exceed 0, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Seed with first element",
+              "setup": "Compare each element with the running maximum. Start with -14.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-14"
+                    }
+                  ],
+                  "prompt": "Read -14. What is best after this comparison?",
+                  "options": [
+                    "-14",
+                    "-13"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-14 does not exceed -14, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-14"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-14"
+                    }
+                  ],
+                  "prompt": "Read -10. What is best after this comparison?",
+                  "options": [
+                    "-14",
+                    "-10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "-10 exceeds -14, so update best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-10"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-10"
+                    }
+                  ],
+                  "prompt": "Read -18. What is best after this comparison?",
+                  "options": [
+                    "-10",
+                    "-18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-18 does not exceed -10, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "candidate_binding": {
         "version": "research-1",
@@ -1512,7 +1753,248 @@
         "version": "cognitive-repair-v1",
         "role": "intervention",
         "discriminator": "shrink_once",
-        "instruction": "For longest contiguous subarray with sum≤K and nonnegative inputs, expanding right can violate the sum constraint by more than one element. Remove left elements repeatedly until sum≤K. Only then update the best valid length. This is a property of this nonnegative-input contract; negative values can invalidate the monotone two-pointer argument."
+        "instruction": "For longest contiguous subarray with sum≤K and nonnegative inputs, expanding right can violate the sum constraint by more than one element. Remove left elements repeatedly until sum≤K. Only then update the best valid length. This is a property of this nonnegative-input contract; negative values can invalidate the monotone two-pointer argument.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "Shrink until valid",
+          "goal": "See why a single removal is not always enough.",
+          "scenarios": [
+            {
+              "label": "Several removals",
+              "setup": "An expanded window has exceeded its sum limit. Restore validity before recording length.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "2, 3, 8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "The sum exceeds the limit. Which action preserves the rule?",
+                  "options": [
+                    "Record this window as valid",
+                    "Remove 2 from the left"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Keep shrinking until the sum is within the limit.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "3, 8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "3, 8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "The sum exceeds the limit. Which action preserves the rule?",
+                  "options": [
+                    "Record this window as valid",
+                    "Remove 3 from the left"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Keep shrinking until the sum is within the limit.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "The sum exceeds the limit. Which action preserves the rule?",
+                  "options": [
+                    "Record this window as valid",
+                    "Remove 8 from the left"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Keep shrinking until the sum is within the limit.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "empty"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "empty"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Is the current window valid?",
+                  "options": [
+                    "Yes, sum ≤ limit",
+                    "No, every window must be nonempty"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The sum constraint holds; an empty window is allowed as an intermediate state.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "empty"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "One removal",
+              "setup": "An expanded window has exceeded its sum limit. Restore validity before recording length.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "4, 2, 3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "The sum exceeds the limit. Which action preserves the rule?",
+                  "options": [
+                    "Record this window as valid",
+                    "Remove 4 from the left"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Keep shrinking until the sum is within the limit.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "2, 3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "2, 3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Is the current window valid?",
+                  "options": [
+                    "Yes, sum ≤ limit",
+                    "No, every window must be nonempty"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The sum constraint holds; an empty window is allowed as an intermediate state.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "2, 3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "candidate_binding": {
         "version": "research-1",
