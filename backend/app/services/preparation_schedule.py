@@ -230,13 +230,11 @@ def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], t
              "novelty": c.novelty, "fatigue_penalty": 0.0}, tuple(reasons), urgency)
 
 
-def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
-                 score_action: Callable[..., Mapping[str, Any]]) -> Schedule:
-    """Select concrete missions within remaining budget, reusing canonical scorer.
+def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, score_action):
+    """Shared first-pass canonical eligibility and uncalibrated utility.
 
-    Replan only unstarted missions. No optimistic mastery/prerequisite updates.
-    Greedy marginal utility with diversity penalties; not globally optimal.
-    No fabricated filler if eligible content runs out. No arbitrary task cap.
+    Both serving and research policies consume this pool. Sequence-specific
+    restrictions still apply after selection. No new eligibility authority.
     """
     items = list(candidates)
     if len({c.action_id for c in items}) != len(items):
@@ -305,6 +303,25 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
             continue
         filtered.append((c, utility, reasons, obligation))
     pool = filtered
+
+    return pool, excluded
+
+
+def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
+                 score_action: Callable[..., Mapping[str, Any]]) -> Schedule:
+    """Select concrete missions within remaining budget, reusing canonical scorer.
+
+    Replan only unstarted missions. No optimistic mastery/prerequisite updates.
+    Greedy marginal utility with diversity penalties; not globally optimal.
+    No fabricated filler if eligible content runs out. No arbitrary task cap.
+    """
+    pool, excluded = eligible_pool(context, candidates, score_action=score_action)
+    used_content = {m.content_id for m in context.existing}
+    used_obligations = {m.obligation_id for m in context.existing if m.obligation_id}
+    domain_counts = Counter(m.domain for m in context.existing)
+    skill_counts = Counter(m.skill_id for m in context.existing)
+    accounted = sum(m.accounted_minutes for m in context.existing)
+    remaining = max(0, context.budget_minutes - accounted)
 
     missions: list[Mission] = []
     new_teaching_skills = set()
