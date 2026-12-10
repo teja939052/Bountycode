@@ -82,10 +82,11 @@ def record_exposure(state, question):
     """Store reviewed family exposure when the released item is shown, not only answered."""
     snapshot=mapping_snapshot(question)
     state=dict(state or {})
+    families=observed_families([state])
     if snapshot is None:
         state.pop("cognitive_mapping",None)
+        state["seen_cognitive_families"]=sorted(families)
         return state
-    families={f for f in state.get("seen_cognitive_families",[]) if isinstance(f,str) and f}
     families.add(snapshot["family"])
     return {**state,"cognitive_mapping":snapshot,"seen_cognitive_families":sorted(families)}
 
@@ -98,7 +99,9 @@ def observed_families(states):
         mapping=state.get("cognitive_mapping")
         if isinstance(mapping,dict) and isinstance(mapping.get("family"),str) and mapping["family"]:
             families.add(mapping["family"])
-        families.update(f for f in state.get("seen_cognitive_families",[]) if isinstance(f,str) and f)
+        history=state.get("seen_cognitive_families")
+        if isinstance(history,list):
+            families.update(f for f in history if isinstance(f,str) and f)
     return families
 
 
