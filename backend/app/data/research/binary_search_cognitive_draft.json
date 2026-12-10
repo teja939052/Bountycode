@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "skill_id": "dsa.binary_search",
+  "version": "research-1",
+  "review_status": "UNVERIFIED",
+  "release_status": "UNPUBLISHED",
+  "note": "Operator research draft only. No registry or assessment-bank binding. Validate semantics and families independently before any release. No claimed company provenance.",
+  "components": [
+    {
+      "id": "dsa.binary_search.sortedness",
+      "prerequisites": [],
+      "description": "Searchable order or monotonic predicate"
+    },
+    {
+      "id": "dsa.binary_search.invariant",
+      "prerequisites": [
+        "dsa.binary_search.sortedness"
+      ],
+      "description": "All possible matching indices remain in the inclusive interval"
+    },
+    {
+      "id": "dsa.binary_search.midpoint",
+      "prerequisites": [
+        "dsa.binary_search.invariant"
+      ],
+      "description": "Choose a valid interior index"
+    },
+    {
+      "id": "dsa.binary_search.direction",
+      "prerequisites": [
+        "dsa.binary_search.invariant",
+        "dsa.binary_search.midpoint"
+      ],
+      "description": "Use sortedness to discard the impossible half"
+    },
+    {
+      "id": "dsa.binary_search.termination",
+      "prerequisites": [
+        "dsa.binary_search.direction"
+      ],
+      "description": "Every unsuccessful iteration strictly reduces the interval"
+    },
+    {
+      "id": "dsa.binary_search.absence",
+      "prerequisites": [
+        "dsa.binary_search.termination"
+      ],
+      "description": "Return not found only when the candidate interval is empty"
+    },
+    {
+      "id": "dsa.binary_search.lower_bound",
+      "prerequisites": [
+        "dsa.binary_search.invariant",
+        "dsa.binary_search.termination"
+      ],
+      "description": "Adapt invariant to first position meeting a monotonic predicate"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "boundary_stall",
+      "description": "Reuses midpoint even after proving it is too small",
+      "counterexample": "Different valid half-open conventions must be accepted when their invariant and progress hold."
+    },
+    {
+      "id": "direction_reversal",
+      "description": "Discards the side that can contain the target"
+    },
+    {
+      "id": "premature_absence",
+      "description": "Returns not found before testing the final candidate"
+    },
+    {
+      "id": "unknown",
+      "description": "Other cause, guessing, or insufficient evidence"
+    }
+  ],
+  "sequence": [
+    {
+      "stage": "intuition",
+      "interaction": "Compare finding a name in sorted versus shuffled cards; allow a different arrangement and ask why the elimination rule stops working."
+    },
+    {
+      "stage": "predict",
+      "interaction": "Select which half survives before animating the midpoint comparison."
+    },
+    {
+      "stage": "trace",
+      "interaction": "Display lo, hi, mid, candidate interval, and reason for each elimination; include two-element and empty intervals."
+    },
+    {
+      "stage": "modify",
+      "interaction": "Switch target to an absent value; predict terminal lo and hi, then compare."
+    },
+    {
+      "stage": "construct",
+      "interaction": "Parsons blocks for inclusive invariant, termination and both updates; allow any equivalent code verified by hidden cases."
+    },
+    {
+      "stage": "debug",
+      "interaction": "Show a nonshrinking interval with lo=mid and require correction under explicitly stated inclusive convention."
+    },
+    {
+      "stage": "transfer",
+      "interaction": "Locate first value satisfying a monotone predicate; teach new invariant separately before independent check."
+    },
+    {
+      "stage": "delayed",
+      "interaction": "After at least seven days, present a distinct held-out family without hints; do not claim no intervening study."
+    }
+  ],
+  "items": [
+    {
+      "id": "cog-bs-1",
+      "family": "bs-direction-trace",
+      "components": [
+        "dsa.binary_search.direction"
+      ],
+      "prompt": "Sorted array [2, 5, 9, 14, 21], inclusive interval [0, 4], target 14. mid=2. Which interval must still contain the target if it exists?",
+      "options": [
+        "[0, 1]",
+        "[3, 4]",
+        "[0, 4]",
+        "[2, 4]"
+      ],
+      "correct_index": 1,
+      "explanation": "9 is less than 14; indices 0 through 2 cannot contain 14.",
+      "modality": "diagnostic",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-2",
+      "family": "bs-two-candidate-stall",
+      "components": [
+        "dsa.binary_search.termination"
+      ],
+      "prompt": "Inclusive interval [3, 4]. mid=3 and a[mid] < target. Which update both preserves all possible matches and ensures progress?",
+      "options": [
+        "lo=mid",
+        "hi=mid",
+        "lo=mid+1",
+        "hi=mid-1"
+      ],
+      "correct_index": 2,
+      "explanation": "Index 3 is proven too small. The remaining interval is [4,4]; lo=mid would stall.",
+      "modality": "diagnostic",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-3",
+      "family": "bs-singleton-absence",
+      "components": [
+        "dsa.binary_search.absence"
+      ],
+      "prompt": "A loop uses while lo<=hi. lo=hi=6 and a[6] equals target. What must happen?",
+      "options": [
+        "Return 6",
+        "Return -1 because lo equals hi",
+        "Skip index 6",
+        "Increase hi"
+      ],
+      "correct_index": 0,
+      "explanation": "The singleton is still a valid candidate and matches.",
+      "modality": "diagnostic",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-4",
+      "family": "bs-upper-elimination",
+      "components": [
+        "dsa.binary_search.direction"
+      ],
+      "prompt": "Sorted array [3, 8, 12, 17, 22, 30], interval [0, 5], target 3. mid=2. What are the next bounds?",
+      "options": [
+        "lo=3, hi=5",
+        "lo=0, hi=2",
+        "lo=0, hi=1",
+        "lo=2, hi=5"
+      ],
+      "correct_index": 2,
+      "explanation": "12 exceeds 3. Indices 2 and above cannot match.",
+      "modality": "independent",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-5",
+      "family": "bs-termination-proof",
+      "components": [
+        "dsa.binary_search.termination"
+      ],
+      "prompt": "Under inclusive search, a[mid] > target and mid=lo. What happens when hi=mid-1?",
+      "options": [
+        "The interval becomes empty",
+        "The interval grows",
+        "mid is tested again",
+        "The target is necessarily at lo"
+      ],
+      "correct_index": 0,
+      "explanation": "Because mid equals lo, hi becomes lo-1. The only remaining lower candidate range is empty.",
+      "modality": "independent",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-6",
+      "family": "bs-absent-between",
+      "components": [
+        "dsa.binary_search.absence"
+      ],
+      "prompt": "Sorted array [4, 10], target 7. Inclusive search first checks index 0 then index 1. After both mismatches, which state proves absence?",
+      "options": [
+        "lo=0, hi=1",
+        "lo=1, hi=1",
+        "lo=1, hi=0",
+        "lo=0, hi=0"
+      ],
+      "correct_index": 2,
+      "explanation": "4 is too small, then 10 too large. lo=1 and hi=0 means no candidates remain.",
+      "modality": "independent",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-7",
+      "family": "bs-monotone-predicate",
+      "components": [
+        "dsa.binary_search.lower_bound"
+      ],
+      "prompt": "For predicate [false,false,true,true,true], seek the first true. After testing index 2 and seeing true, which action preserves the possibility that index 2 is the first true?",
+      "options": [
+        "Record 2 as a candidate and search indices 0..1",
+        "Discard indices 0..2 and search right",
+        "Return no result",
+        "Ignore the true result and restart"
+      ],
+      "correct_index": 0,
+      "explanation": "A true midpoint may be the first true; save it and search earlier indices.",
+      "modality": "transfer_candidate",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-8",
+      "family": "bs-descending-invariant",
+      "components": [
+        "dsa.binary_search.sortedness"
+      ],
+      "prompt": "Array [30, 20, 10] is descending. Target 20. If mid points to 10, which side may still contain the target?",
+      "options": [
+        "Higher indices",
+        "Lower indices",
+        "Neither side",
+        "Both sides necessarily"
+      ],
+      "correct_index": 1,
+      "explanation": "In descending order, larger values are to the left. The ascending decision rule must be reversed.",
+      "modality": "transfer_candidate",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-9",
+      "family": "bs-interval-size-proof",
+      "components": [
+        "dsa.binary_search.termination"
+      ],
+      "prompt": "An inclusive interval contains 9 candidates. A midpoint comparison rules out the midpoint and every index on one side. What is the largest possible number remaining?",
+      "options": [
+        "9",
+        "8",
+        "4",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "The middle is index offset 4. Each side has four elements.",
+      "modality": "delayed_candidate",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "id": "cog-bs-10",
+      "family": "bs-empty-invariant",
+      "components": [
+        "dsa.binary_search.absence"
+      ],
+      "prompt": "An inclusive search is initialized lo=0, hi=-1 for an empty array. What should a correct loop do?",
+      "options": [
+        "Access array[0]",
+        "Return not found without accessing the array",
+        "Set hi=0",
+        "Read array[-1]"
+      ],
+      "correct_index": 1,
+      "explanation": "The guard lo<=hi is false, so no access occurs.",
+      "modality": "delayed_candidate",
+      "review_status": "UNVERIFIED"
+    }
+  ]
+}
