@@ -454,6 +454,18 @@ class PostgresLearningService:
                 from app.services.question_store import get_grading_question
                 released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment", allow_protocol=source == "cognitive_repair_retest" and activity_type == "assessment")
                 eligible = bool(released and released.get("skill_id") == skill.name)
+                if released and "cognitive_protocol" in released:
+                    from app.models.learning import LearningSession
+                    from app.services.cognitive_protocol import protocol_item
+                    protocol_row = (await session.execute(select(LearningSession).where(
+                        LearningSession.id == assessment_session_id, LearningSession.user_id == user_id,
+                        LearningSession.state == "cognitive_repair_protocol")).scalar_one_or_none()
+                    current = (protocol_row.simulation_states or {}).get("current", {}) if protocol_row else {}
+                    mapping = protocol_item(released)
+                    eligible = bool(eligible and mapping and mapping["role"] == "retest"
+                        and current.get("item") == question_id and current.get("version") == content_version
+                        and current.get("encounter") == str(encounter_id_obj) and current.get("mapping") == mapping
+                        and (str(submitted_answer) == str(released["correct_index"])) == (score >= 7))
             independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
 
             # 2. Determine diagnosis codes (server-computed on failure)
@@ -758,6 +770,8 @@ class PostgresLearningService:
             m=protocol_item(q) if q else None
             if not m or q["skill_id"]!=skill or (m["role"],m["family"],m["discriminator"])!=(h["role"],h["family"],h["discriminator"]):
                 raise HTTPException(409,"Repair proof release changed")
+            if (h["option"] == str(q["correct_index"])) != h["correct"] or m["signals"].get(h["option"]) != h.get("signal"):
+                raise HTTPException(409,"Repair proof response mismatch")
         proofs=[]
         for h in history[review_index+1:]:
             if h["role"]!="retest" or not h.get("attempt_id"):
