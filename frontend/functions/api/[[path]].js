@@ -12,8 +12,22 @@ export async function onRequest({request, env}) {
   }
   if (!incoming.pathname.startsWith("/api/")) return new Response("Not found",{status:404});
   const origin = request.headers.get("Origin");
-  if (!["GET","HEAD","OPTIONS"].includes(request.method) && origin && origin !== incoming.origin) {
-    return Response.json({detail:"Cross-origin request refused"},{status:403,headers:{"Cache-Control":"no-store"}});
+  const stateChanging = !["GET", "HEAD", "OPTIONS"].includes(request.method);
+  const fetchSite = request.headers.get("Sec-Fetch-Site");
+  const hasBearer = /^Bearer\\s+\\S+$/i.test(request.headers.get("Authorization") || "");
+
+  // Browser cookie sessions require an explicit same-origin request.
+  // Missing Origin is acceptable for signed provider webhooks and bearer-only
+  // API clients, but never for a cookie-authenticated state-changing request.
+  if (stateChanging && (
+      (origin && origin !== incoming.origin) ||
+      fetchSite === "cross-site" ||
+      (!origin && request.headers.has("Cookie") && !hasBearer)
+  )) {
+    return Response.json(
+      {detail:"Cross-origin state-changing request refused"},
+      {status:403,headers:{"Cache-Control":"no-store"}}
+    );
   }
   upstream.pathname = incoming.pathname;
   upstream.search = incoming.search;
