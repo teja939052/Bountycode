@@ -11,6 +11,15 @@ required `data:image/svg+xml` and therefore hid valid raw SVG responses.
 the browser. Never send authenticator setup secrets to a third-party QR
 generation endpoint or render provider SVG using `dangerouslySetInnerHTML`.
 
+## Factor listing endpoint
+
+GoTrue exposes `POST /auth/v1/factors` for enrollment and
+`POST /auth/v1/factors/{id}/challenge` and `/verify`, but **not**
+`GET /auth/v1/factors` (that returned HTTP 405 during the incident).
+The supported, non-privileged method is `GET /auth/v1/user` with the
+current verified access token, then filter `user.factors` for TOTP.
+No Supabase service-role key is used in the browser.
+
 ## Recovering from a disclosed or unfinished enrollment
 
 1. The original, disclosed setup key is **compromised**, regardless of
