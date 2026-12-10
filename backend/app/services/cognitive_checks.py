@@ -66,40 +66,57 @@ def reservation(q, history, seen_families, now):
     """Return a server-owned reservation basis, or None when not eligible.
 
     Acquisition requires a new family. A follow-up needs two correct source-
-    context acquisition families since the last failed acquisition. A retention
-    milestone is measured from the latest acquisition; other study is possible.
+    context acquisition families since the last failed context check. Later
+    retention milestones are separated by actual elapsed time; other study is possible.
     Previously attempted milestone/context is not re-served for the same basis.
     """
     m = check_mapping(q)
     if not m or now.utcoffset() is None or m["family"] in seen_families:
         return None
     basis = {"mapping":m, "reserved_at":now.isoformat(), "anchors":[]}
-    if m["kind"] == "acquisition":
-        return basis
-    relevant = [h for h in history if h["at"] <= now
+    source_context = m["context"] if m["kind"] == "acquisition" else m["source_context"]
+    relevant = sorted((h for h in history if h["at"] <= now
         and h["mapping"]["skill_id"] == m["skill_id"]
-        and h["mapping"]["component"] == m["component"]]
-    source = [h for h in relevant if h["mapping"]["kind"] == "acquisition"
-        and h["mapping"]["context"] == m["source_context"]]
+        and h["mapping"]["component"] == m["component"]
+        and (h["mapping"]["context"] if h["mapping"]["kind"] == "acquisition"
+             else h["mapping"].get("source_context")) == source_context),
+        key=lambda h:(h["at"],h["attempt"]))
     distinct = {}
-    for h in source:
+    for h in relevant:
+        # A failed source or application check makes this basis insufficient.
+        # Require fresh acquisition rather than piling on advanced checks.
         if not h["correct"]:
             distinct.clear()
-        else:
+        elif h["mapping"]["kind"] == "acquisition":
             distinct[h["mapping"]["family"]] = h
+    if m["kind"] == "acquisition":
+        # Keep unused acquisition items in reserve for remediation.
+        return basis if len(distinct) < 2 else None
     if len(distinct) < 2:
         return None
     anchors = sorted(distinct.values(), key=lambda h: (h["at"],h["attempt"]))[-2:]
     if m["family"] in {h["mapping"]["family"] for h in anchors}:
         return None
-    # A seven-day check does not prove a seven-day absence of all study.
-    if m["kind"] == "retention" and now - anchors[-1]["at"] < timedelta(days=m["delay_days"]):
-        return None
     key = [h["attempt"] for h in anchors]
-    for h in relevant:
+    same_basis = [h for h in relevant if h["mapping"].get("anchors") == key]
+    for h in same_basis:
         old = h["mapping"]
         if (old["kind"],old["context"],old.get("source_context"),old.get("delay_days")) == (
-                m["kind"],m["context"],m["source_context"],m["delay_days"]) and old.get("anchors")==key:
+                m["kind"],m["context"],m["source_context"],m["delay_days"]):
+            return None
+    if m["kind"] == "retention":
+        # Milestones are sequential and spaced even if the learner returns late.
+        # Do not award three delayed retrievals during one study session.
+        index = DELAYS.index(m["delay_days"])
+        due = anchors[-1]["at"] + timedelta(days=m["delay_days"])
+        if index:
+            previous = DELAYS[index-1]
+            passed = [h for h in same_basis if h["mapping"]["kind"]=="retention"
+                      and h["mapping"].get("delay_days")==previous and h["correct"]]
+            if not passed:
+                return None
+            due = max(due, passed[-1]["at"] + timedelta(days=m["delay_days"]-previous))
+        if now < due:
             return None
     return {**basis,"anchors":key,"anchor_at":anchors[-1]["at"].isoformat()}
 
