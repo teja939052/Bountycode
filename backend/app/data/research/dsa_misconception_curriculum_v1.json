@@ -421,45 +421,8 @@
             },
             {
               "label": "Seed with first element",
-              "setup": "Compare each element with the running maximum. Start with -14.",
+              "setup": "Initialize best from the first element (-14), which is already processed. Scan the remaining elements.",
               "steps": [
-                {
-                  "state": [
-                    {
-                      "label": "Array",
-                      "value": "-14, -10, -18"
-                    },
-                    {
-                      "label": "Processed",
-                      "value": "0"
-                    },
-                    {
-                      "label": "Best",
-                      "value": "-14"
-                    }
-                  ],
-                  "prompt": "Read -14. What is best after this comparison?",
-                  "options": [
-                    "-14",
-                    "-13"
-                  ],
-                  "correct_index": 0,
-                  "explanation": "-14 does not exceed -14, so keep best.",
-                  "next_state": [
-                    {
-                      "label": "Array",
-                      "value": "-14, -10, -18"
-                    },
-                    {
-                      "label": "Processed",
-                      "value": "1"
-                    },
-                    {
-                      "label": "Best",
-                      "value": "-14"
-                    }
-                  ]
-                },
                 {
                   "state": [
                     {
