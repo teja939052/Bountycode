@@ -25,8 +25,12 @@ class ApplyCouponRequest(BaseModel):
 
 @router.post("/apply")
 async def apply_coupon_endpoint(req: ApplyCouponRequest, user=Depends(get_current_user)):
-    result = await apply_coupon_service(user["id"], req.code, req.plan, req.amount, req.billing_cycle)
-    return result
+    # Never trust an amount or discount submitted by the browser. Coupons may
+    # only affect entitlements during a server-verified processor checkout.
+    raise HTTPException(
+        status_code=503,
+        detail="Coupon redemption requires verified checkout and is not yet enabled",
+    )
 
 
 @router.post("/admin/create")
