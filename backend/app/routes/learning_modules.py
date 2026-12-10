@@ -117,13 +117,7 @@ async def get_module(module_id: str, user=Depends(get_current_user), session: As
     progress_repo = UserLearningProgressRepository(session)
     progress = await progress_repo.get_by_user_and_module(UUID(user["id"]), module_id_uuid)
 
-    await progress_repo.update(
-        module_id_uuid,
-        {
-            "last_accessed_at": datetime.now(timezone.utc),
-            "current_step": progress.current_step if progress else 1,
-        },
-    )
+    # Reading a module is side-effect-free; never touch another learner's row.
 
     if progress:
         return {
@@ -163,16 +157,17 @@ async def start_module(module_id: str, user=Depends(get_current_user), session: 
     now = datetime.now(timezone.utc)
 
     progress_repo = UserLearningProgressRepository(session)
-    await progress_repo.create(
-        user_id=user_id,
-        module_id=module_id,
-        started_at=now,
-        completed_steps=[],
-        current_step=1,
-        xp_earned=0,
-    )
-
-    progress = await progress_repo.get_by_user_and_module(user_id, module_id)
+    progress = await progress_repo.get_by_user_and_module(user_id, module_id_uuid)
+    if not progress:
+        await progress_repo.create({
+            "user_id": user_id,
+            "module_id": module_id_uuid,
+            "started_at": now,
+            "completed_steps": [],
+            "current_step": 1,
+            "xp_earned": 0,
+        })
+        progress = await progress_repo.get_by_user_and_module(user_id, module_id_uuid)
 
     return {
         "success": True,
@@ -188,9 +183,9 @@ async def start_module(module_id: str, user=Depends(get_current_user), session: 
 
 
 @router.post("/{module_id}/steps/{step_number}/complete")
-async def complete_step(module_id: str, step_number: int, user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
+async def complete_step(module_id: UUID, step_number: int, user=Depends(get_current_user), session: AsyncSession = Depends(get_session)):
     repo = LearningModuleRepository(session)
-    module = await repo.get_by_id(UUID(module_id))
+    module = await repo.get_by_id(module_id)
 
     if not module:
         raise HTTPException(status_code=404, detail="Module not found")
@@ -218,20 +213,18 @@ async def complete_step(module_id: str, step_number: int, user=Depends(get_curre
             "badge_unlocked": None,
         }
 
-    xp_per_step = module.xp_reward // max(len(steps), 1)
-    xp_earned = xp_per_step
-
+    # This endpoint records a viewed instructional step, not a graded answer.
+    # Rewards and mastery can only be awarded by the canonical judge/evidence
+    # pipeline after a server-verified assessment.
+    xp_earned = 0
     now = datetime.now(timezone.utc)
     completed.append(step_number)
     completed.sort()
-
-    total_xp = progress.xp_earned + xp_earned
-
+    total_xp = progress.xp_earned
     badge_unlocked = None
-    if len(completed) == len(steps) and module.badge_reward:
-        badge_unlocked = module.badge_reward
 
-    await progress_repo.update(
+    updated = await progress_repo.update(
+        user_id,
         module.id,
         {
             "completed_steps": completed,
@@ -242,12 +235,15 @@ async def complete_step(module_id: str, step_number: int, user=Depends(get_curre
         },
     )
 
+    if updated is None:
+        raise HTTPException(409, "Module progress changed; retry this action")
+
     return {
         "success": True,
-        "message": "Step completed" + (" — Module complete!" if badge_unlocked else ""),
+        "message": "Instructional step marked complete",
         "completed_steps": len(completed),
         "total_steps": len(steps),
-        "progress_pct": _calculate_progress(module, type("M", (), {"steps": module.steps})()),
+        "progress_pct": round(len(completed) / len(steps) * 100, 1) if steps else 0.0,
         "xp_earned": xp_earned,
         "total_xp": total_xp,
         "badge_unlocked": badge_unlocked,
