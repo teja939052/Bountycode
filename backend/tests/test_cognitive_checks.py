@@ -57,11 +57,13 @@ def test_two_distinct_correct_acquisition_families_required():
 
 def test_retention_exact_threshold_and_later_intervals():
     h=basis()
+    acquired=h[-1]["at"]
     for d in (7,21,45):
         q=item("r"+str(d),"retention","source",d)
-        due=h[-1]["at"]+timedelta(days=d)
+        due=acquired+timedelta(days=d)
         assert reservation(q,h,set(),due-timedelta(seconds=1)) is None
-        assert reservation(q,h,set(),due)["anchor_at"]==h[-1]["at"].isoformat()
+        assert reservation(q,h,set(),due)["anchor_at"]==acquired.isoformat()
+        h.append(event("r"+str(d),45-d,True,"retention","source",d,["a","b"]))
 
 
 def test_seen_family_and_repeated_context_blocked():
@@ -71,7 +73,11 @@ def test_seen_family_and_repeated_context_blocked():
     h.append(event("t-old",1,False,"transfer","other",anchors=["a","b"]))
     assert reservation(t,h,set(),NOW) is None
     h.append(event("new-acquisition",0))
-    assert reservation(t,h,set(),NOW)["anchors"]==["b","new-acquisition"]
+    assert reservation(t,h,set(),NOW) is None
+    another=event("new-acquisition-2",0)
+    another["at"]+=timedelta(seconds=1)
+    h.append(another)
+    assert reservation(t,h,set(),NOW+timedelta(seconds=1))["anchors"]==["new-acquisition","new-acquisition-2"]
 
 
 def test_basis_revalidated_and_revoked_or_changed_mapping_rejected():
@@ -111,3 +117,19 @@ def test_canonical_history_rejects_assistance_and_unbound_rows():
 
 def test_priority_is_due_retrieval_then_transfer_then_acquisition():
     assert priority(item("r","retention","source",7)) < priority(item("t","transfer","other")) < priority(item("a")) < priority({})
+
+
+def test_late_return_cannot_complete_all_retention_milestones_at_once():
+    h=basis()
+    assert reservation(item("r21","retention","source",21),h,set(),NOW) is None
+    h.append(event("r7",0,True,"retention","source",7,["a","b"]))
+    q=item("r21","retention","source",21)
+    assert reservation(q,h,set(),NOW+timedelta(days=13)) is None
+    assert reservation(q,h,set(),NOW+timedelta(days=14)) is not None
+    assert reservation(item("r45","retention","source",45),h,set(),NOW+timedelta(days=60)) is None
+
+
+def test_acquisition_reserve_is_not_consumed_while_basis_valid():
+    q=item("reserve")
+    assert reservation(q,basis(),set(),NOW) is None
+    assert reservation(q,basis()+[event("wrong",1,False,"transfer","other",anchors=["a","b"])],set(),NOW) is not None
