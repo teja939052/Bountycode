@@ -5,7 +5,7 @@ import re
 from typing import Dict, Any, List, Optional
 from app.services.request_metrics import metrics as request_metrics
 from app.services.circuit_breaker import compiler_breaker
-from app.services.code_tracer import execute_with_trace, detect_algorithm_type
+from app.services.code_tracer import detect_algorithm_type
 
 
 # ─── Multi-language helper functions ────────────────────────────────
@@ -735,11 +735,15 @@ int main() {
             }
 
         if lang == "python":
-            trace_result = execute_with_trace(code, stdin)
-            shaped = _shape_ast_trace(trace_result)
-            if trace_result.get("error"):
-                shaped["error"] = trace_result["error"]
-            return shaped
+            # Never run submitted Python inside the API process. AST tracing
+            # is not a sandbox, regardless of builtins filtering or timeout.
+            return {
+                "success": False,
+                "source": "disabled",
+                "language": "python",
+                "steps": [],
+                "error": "Python execution traces require an isolated runtime and are temporarily unavailable.",
+            }
 
         prompt = f"""You are a master DSA execution visualizer and compiler judge.
 Analyze the following {language} code and input, and trace its line-by-line execution.
