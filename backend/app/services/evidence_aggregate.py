@@ -23,9 +23,30 @@ def independent_summary(rows):
     correct = sum(r.passed for r in distinct.values())
     weighted = sum(WEIGHTS.get((r.attempt_metadata or {}).get("difficulty"), 1.0)
                    for r in distinct.values() if r.passed)
-    # Only dedicated verified transfer/retention routes may populate these.
-    transfer = sum(r.passed and (r.attempt_metadata or {}).get("transfer_verified") is True for r in distinct.values())
-    delayed = sum(r.passed and (r.attempt_metadata or {}).get("retention_verified") is True for r in distinct.values())
+    # Require structured canonical proof, not legacy/client booleans alone.
+    # Repeated variants of one context or milestone do not multiply mastery credit.
+    transfer_contexts, retention_milestones = set(), set()
+    from app.services.cognitive_checks import VERSION, DELAYS
+    for r in distinct.values():
+        meta = r.attempt_metadata or {}
+        check = meta.get("cognitive_check")
+        if (not r.passed or meta.get("source") != "released_assessment"
+            or not isinstance(check, dict) or check.get("version") != VERSION
+            or not isinstance(check.get("anchors"), list) or len(check["anchors"]) != 2
+            or not all(isinstance(a,str) and a for a in check["anchors"])
+            or check["anchors"][0] == check["anchors"][1]
+            or not all(isinstance(check.get(k),str) and check[k] for k in
+                       ("component","context","source_context","family","anchor_at","reserved_at"))):
+            continue
+        if (check.get("kind") == "transfer" and meta.get("transfer_verified") is True
+            and check["source_context"] != check["context"]):
+            transfer_contexts.add((check["component"],check["context"]))
+        if (check.get("kind") == "retention" and meta.get("retention_verified") is True
+            and check["source_context"] == check["context"] and type(check.get("delay_days")) is int
+            and check["delay_days"] in DELAYS):
+            retention_milestones.add((check["component"],check["context"],check["delay_days"]))
+    transfer = len(transfer_contexts)
+    delayed = len(retention_milestones)
     n = len(distinct)
     return {"distinct_questions": n, "correct": correct, "weighted": weighted,
             "transfer": transfer, "delayed": delayed,
