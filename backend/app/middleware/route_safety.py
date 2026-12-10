@@ -7,7 +7,6 @@ import logging
 from typing import Optional, Callable, Any
 from functools import wraps
 import asyncio
-import traceback
 
 from fastapi import Request, HTTPException, status
 from fastapi.responses import JSONResponse
@@ -17,49 +16,45 @@ logger = logging.getLogger(__name__)
 
 
 class RouteErrorHandlingMiddleware(BaseHTTPMiddleware):
+    """Turn unexpected errors into generic responses without exposing internals.
+
+    Never return Python exception messages, SQL errors, secret-bearing
+    request paths or tracebacks to the browser or production log stream.
     """
-    Middleware to catch all route errors and convert to proper HTTP responses.
-    Prevents 500 crashes from becoming unhandled exceptions.
-    """
-    
+
     async def dispatch(self, request: Request, call_next):
+        route = getattr(request.scope.get("route"), "path", "<unmatched>")
         try:
-            response = await asyncio.wait_for(call_next(request), timeout=60.0)
-            return response
-            
+            return await asyncio.wait_for(call_next(request), timeout=60.0)
         except asyncio.TimeoutError:
-            logger.error(f"Route timeout: {request.method} {request.url.path}")
+            logger.error("route_timeout method=%s route=%s", request.method, route)
             return JSONResponse(
                 status_code=status.HTTP_504_GATEWAY_TIMEOUT,
-                content={
-                    "success": False,
-                    "error": {
-                        "code": 504,
-                        "message": "Request timeout",
-                        "retriable": True,
-                    }
-                }
+                content={"success": False, "error": {
+                    "code": 504, "message": "Request timeout", "retriable": True,
+                }},
             )
-        
         except HTTPException:
-            raise  # Let FastAPI handle HTTPExceptions
-        
-        except Exception as e:
+            raise
+        except Exception as exc:
+            # Do not log traceback or str(exc) by default. An exception could
+            # contain user input, SQL query values, tokens, passwords or PII.
+            request_id = getattr(request.state, "request_id", None)
             logger.error(
-                f"Unhandled route error: {request.method} {request.url.path}\n{traceback.format_exc()}"
+                "unhandled_route_error method=%s route=%s kind=%s request_id=%s",
+                request.method, route, type(exc).__name__, request_id,
             )
             return JSONResponse(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                content={
-                    "success": False,
-                    "error": {
-                        "code": 500,
-                        "message": "An unexpected error occurred",
-                        "details": str(e) if __debug__ else "Internal server error",
-                        "retriable": False,
-                    }
-                }
+                content={"success": False, "error": {
+                    "code": 500,
+                    "message": "An unexpected error occurred",
+                    "details": "Internal server error",
+                    "retriable": False,
+                    "request_id": request_id,
+                }},
             )
+
 
 
 def safe_route(timeout: int = 30):
@@ -92,22 +87,22 @@ def safe_route(timeout: int = 30):
             
             except ValueError as e:
                 # Validation errors
-                logger.warning(f"Validation error in {func.__name__}: {e}")
+                logger.warning("Validation error in %s: %s", func.__name__, type(e).__name__)
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail=str(e)
+                    detail="Invalid request"
                 )
             
             except KeyError as e:
                 # Missing required field
-                logger.warning(f"Missing field in {func.__name__}: {e}")
+                logger.warning("Missing field in %s", func.__name__)
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail=f"Missing required field: {e.args[0]}"
+                    detail="Missing required field"
                 )
             
             except Exception as e:
-                logger.error(f"Error in {func.__name__}: {traceback.format_exc()}")
+                logger.error("Route error in %s: %s", func.__name__, type(e).__name__)
                 # Re-raise if HTTPException, otherwise convert to 500
                 if isinstance(e, HTTPException):
                     raise
@@ -144,7 +139,7 @@ class SafeDatabase:
                 detail="Database is slow, please try again"
             )
         except Exception as e:
-            logger.error(f"Database error on find_one({collection}): {e}")
+            logger.error("Database error on find_one: %s", type(e).__name__)
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="Database error"
@@ -166,7 +161,7 @@ class SafeDatabase:
                 detail="Database is slow, please try again"
             )
         except Exception as e:
-            logger.error(f"Database error on insert_one({collection}): {e}")
+            logger.error("Database error on insert_one: %s", type(e).__name__)
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="Failed to save data"
@@ -188,7 +183,7 @@ class SafeDatabase:
                 detail="Database is slow, please try again"
             )
         except Exception as e:
-            logger.error(f"Database error on update_one({collection}): {e}")
+            logger.error("Database error on update_one: %s", type(e).__name__)
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="Failed to update data"
@@ -214,7 +209,7 @@ class SafeDatabase:
                 detail="Database query timeout"
             )
         except Exception as e:
-            logger.error(f"Database error on find({collection}): {e}")
+            logger.error("Database error on find: %s", type(e).__name__)
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                 detail="Database error"
