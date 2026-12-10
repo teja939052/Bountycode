@@ -11,6 +11,7 @@ from sqlalchemy.dialects.postgresql import insert
 from app.models.learning import LearningSession
 from app.services.question_store import get_grading_question
 from app.services.question_release import public_question
+from app.services.cognitive_evidence import record_exposure
 
 PREFIX = "released-practice:"
 STATE = "formative_practice"
@@ -77,6 +78,7 @@ async def start(session, user_id: UUID, question_id: str):
         row.hints_used = {}
         row.completed = False
         row.completed_at = None
+    row.simulation_states = record_exposure(row.simulation_states, q)
     await session.flush()
     return _view(row, q)
 
