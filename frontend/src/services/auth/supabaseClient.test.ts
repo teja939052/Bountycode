@@ -122,4 +122,37 @@ describe("Supabase Auth REST client", () => {
       "recovery link has expired"
     );
   });
+  it("enrolls TOTP only through Supabase GoTrue, not through FastAPI", async () => {
+    const id = "00000000-0000-4000-8000-000000000001";
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => session() })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({
+        id, type: "totp", totp: {
+          qr_code: "data:image/svg+xml;base64,AAA",
+          secret: "TEST_ONLY_SECRET",
+        },
+      }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ id: "challenge-id" }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => session() });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithPassword("owner@example.edu", "not-a-real-password");
+    const factor = await client.enrollTotpFactor();
+    expect(factor.id).toBe(id);
+    expect(factor.secret).toBe("TEST_ONLY_SECRET");
+    await client.verifyTotpFactor(id, "123456");
+    expect(fetchMock.mock.calls[1][0]).toBe("https://test.supabase.co/auth/v1/factors");
+    expect(fetchMock.mock.calls[2][0]).toContain(`/auth/v1/factors/${id}/challenge`);
+    expect(fetchMock.mock.calls[3][0]).toContain(`/auth/v1/factors/${id}/verify`);
+    expect(fetchMock.mock.calls[3][1].body).toContain('"code":"123456"');
+  });
+
+  it("rejects invalid TOTP codes before contacting a provider", async () => {
+    const client = await import("./supabaseClient");
+    await expect(client.verifyTotpFactor(
+      "00000000-0000-4000-8000-000000000001", "99"
+    )).rejects.toThrow("six-digit");
+  });
+
+
 });
