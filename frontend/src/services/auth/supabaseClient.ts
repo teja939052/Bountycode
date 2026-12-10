@@ -312,6 +312,34 @@ export async function listTotpFactors(): Promise<MfaFactor[]> {
   });
 }
 
+/**
+ * GoTrue returns TOTP QR images as SVG markup, not necessarily a data URL.
+ * An img needs a src URL. Encoding the raw SVG as an image data URL keeps
+ * the secret entirely within the browser (no QR generator / external API).
+ *
+ * Never inject GoTrue's SVG into DOM markup with innerHTML.
+ */
+export function totpQrImageUrl(qr: string): string | null {
+  if (typeof qr !== "string" || qr.length > 200_000) return null;
+  const value = qr.trim();
+  if (/^data:image\/svg\+xml(?:;[^,]*)?,/i.test(value)) return value;
+  if (!/^(?:<\?xml[^>]*>\s*)?<svg(?:\s|>)/i.test(value) ||
+      !/<\/svg\s*>\s*$/i.test(value)) return null;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(value);
+}
+
+/** Generic GoTrue verification messages aren't useful without next steps. */
+function mfaVerificationError(error: unknown): Error {
+  const detail = error instanceof Error ? error.message : "";
+  if (/authentication failed|invalid (?:otp|totp|code)|invalid.*verification code|code.*(?:invalid|expired)/i.test(detail)) {
+    return new Error(
+      "That six-digit code was not accepted. Use the code from the NEW BountyCode entry in your authenticator, " +
+      "check that your phone's date and time are automatic, and try the next code before it expires."
+    );
+  }
+  return error instanceof Error ? error : new Error("Authenticator verification failed. Please try again.");
+}
+
 export async function enrollTotpFactor(): Promise<{ id: string; qrCode: string; secret: string }> {
   const token = await mfaToken();
   const data = await authRequest("/factors", {
@@ -323,7 +351,10 @@ export async function enrollTotpFactor(): Promise<{ id: string; qrCode: string; 
       typeof data.totp?.secret !== "string")
     throw new Error("The authenticator enrollment response was incomplete.");
   validateFactorId(data.id);
-  return { id: data.id, qrCode: data.totp.qr_code, secret: data.totp.secret };
+  return {
+    id: data.id, qrCode: totpQrImageUrl(data.totp.qr_code) || "",
+    secret: data.totp.secret,
+  };
 }
 
 export async function verifyTotpFactor(factorId: string, code: string): Promise<void> {
@@ -334,10 +365,15 @@ export async function verifyTotpFactor(factorId: string, code: string): Promise<
     method: "POST", body: JSON.stringify({}),
   }, token);
   if (typeof challenge.id !== "string") throw new Error("MFA challenge could not be created");
-  const verified = await authRequest(`/factors/${factorId}/verify`, {
-    method: "POST",
-    body: JSON.stringify({ challenge_id: challenge.id, code: code.trim() }),
-  }, token);
+  let verified: Record<string, unknown>;
+  try {
+    verified = await authRequest(`/factors/${factorId}/verify`, {
+      method: "POST",
+      body: JSON.stringify({ challenge_id: challenge.id, code: code.trim() }),
+    }, token);
+  } catch (error) {
+    throw mfaVerificationError(error);
+  }
   if (typeof verified.access_token !== "string" ||
       typeof verified.refresh_token !== "string")
     throw new Error("MFA succeeded but did not return a complete new session");
