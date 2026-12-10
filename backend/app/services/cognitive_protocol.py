@@ -4,6 +4,7 @@ Only hash-bound, live released questions with explicit human-reviewed mappings
 can enter this protocol. Diagnosis is a candidate, not a calibrated probability.
 """
 from .cognitive_evidence import mapping_snapshot
+from .cognitive_lab import validate_lab
 
 PROTOCOL_VERSION="cognitive-repair-v1"
 
@@ -31,9 +32,13 @@ def protocol_item(q):
     instruction=raw.get("instruction")
     if instruction is not None and (role!="intervention" or not isinstance(instruction,str) or not instruction.strip() or len(instruction)>4000):
         return None
+    lab=raw.get("lab")
+    if "lab" in raw and (role!="intervention" or validate_lab(lab) is None):
+        return None
     return {"role":role,"discriminator":target,"family":m["family"],
             "mapping_version":m["mapping_version"],"signals":raw.get("signals",{}) if role=="diagnostic" else {},
-            **({"instruction":instruction} if instruction else {})}
+            **({"instruction":instruction} if instruction else {}),
+            **({"lab":lab} if lab is not None else {})}
 
 MAX_DIAGNOSTIC_PROBES=8
 
