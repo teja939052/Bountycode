@@ -155,4 +155,67 @@ describe("Supabase Auth REST client", () => {
   });
 
 
+  it("converts real Supabase SVG markup to an image data URL without an external request", async () => {
+    const client = await import("./supabaseClient");
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192"><rect width="10" height="10"/></svg>';
+    const dataUrl = client.totpQrImageUrl(svg);
+    expect(dataUrl).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
+    expect(decodeURIComponent(dataUrl!.split(",").slice(1).join(","))).toBe(svg);
+    expect(client.totpQrImageUrl("data:image/svg+xml;base64,TEST")).toBe("data:image/svg+xml;base64,TEST");
+    expect(client.totpQrImageUrl('<script>alert("x")</script>')).toBeNull();
+    expect(client.totpQrImageUrl("not-svg")).toBeNull();
+  });
+
+  it("enrollment converts raw GoTrue SVG so the browser can render the QR", async () => {
+    const id = "00000000-0000-4000-8000-000000000003";
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => session() })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({
+        id, type: "totp", totp: {
+          qr_code: '<svg xmlns="http://www.w3.org/2000/svg"><rect/></svg>',
+          secret: "EXAMPLE_ONLY_DO_NOT_USE",
+        },
+      }) });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithPassword("owner@example.edu", "not-a-real-password");
+    const factor = await client.enrollTotpFactor();
+    expect(factor.id).toBe(id);
+    expect(factor.qrCode).toMatch(/^data:image\/svg\+xml;charset=utf-8,/);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("provides actionable guidance if Supabase rejects the code", async () => {
+    const id = "00000000-0000-4000-8000-000000000001";
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => session() })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ id: "challenge" }) })
+      .mockResolvedValueOnce({
+        ok: false, status: 422,
+        json: async () => ({ msg: "Authentication failed" }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithPassword("owner@example.edu", "not-a-real-password");
+    await expect(client.verifyTotpFactor(id, "123456")).rejects.toThrow("NEW BountyCode entry");
+    expect(fetchMock.mock.calls[2][0]).toContain("/verify");
+  });
+
+  it("can revoke a failed pending enrollment before issuing a fresh setup key", async () => {
+    const id = "00000000-0000-4000-8000-000000000001";
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => session() })
+      .mockResolvedValueOnce({ ok: true, json: async () => ([
+        { id, factor_type: "totp", status: "unverified" },
+      ]) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({}) });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithPassword("owner@example.edu", "not-a-real-password");
+    await client.removeUnverifiedTotpFactor(id);
+    expect(fetchMock.mock.calls[2][0]).toBe("https://test.supabase.co/auth/v1/factors/" + id);
+    expect(fetchMock.mock.calls[2][1].method).toBe("DELETE");
+  });
+
+
 });
