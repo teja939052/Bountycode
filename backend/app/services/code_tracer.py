@@ -4,10 +4,6 @@ Parses user code, injects tracing hooks, executes, and returns step-by-step vari
 Supports Python natively (AST). Other languages fall back to AI-generated traces.
 """
 import ast
-import json
-import sys
-import io
-import textwrap
 from typing import Dict, List, Any, Optional
 
 
