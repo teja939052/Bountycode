@@ -93,6 +93,8 @@ import ProtectedRoute from "../components/ProtectedRoute";
 import OnboardingGuard from "../components/OnboardingGuard";
 import FeatureErrorBoundary from "../components/FeatureErrorBoundary";
 import TwoPointersMission from "../pages/TwoPointersMission";
+import RepairMission from "../pages/RepairMission";
+import IndependentAssessmentPage from "../pages/IndependentAssessmentPage";
 
 const AuthLayout = lazy(() => import("../components/AuthLayout"));
 
@@ -161,6 +163,8 @@ export function AnimatedRoutes() {
         <Route path="/mission/two-pointers/result" element={<TwoPointersMission />} />
         <Route path="/mission/:missionId" element={<Navigate to="/practice" replace />} />
         <Route path="/mission/:missionId/result" element={<Navigate to="/practice" replace />} />
+        <Route path="/prepare/repair/:skillId" element={<RepairMission />} />
+        <Route path="/prepare/assessment/:skillId" element={<IndependentAssessmentPage />} />
         <Route path="/me" element={<Navigate to="/profile" replace />} />
 
         {/* Legacy aliases */}
