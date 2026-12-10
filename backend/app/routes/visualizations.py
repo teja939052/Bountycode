@@ -4,19 +4,19 @@ Visual Dry Runs — Step-by-step algorithm visualization.
 """
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from app.middleware.auth import get_current_user
 from app.services.ai_core import chat_completion, parse_json
-from app.services.code_tracer import execute_with_trace, detect_algorithm_type
+from app.services.code_tracer import detect_algorithm_type
 
 router = APIRouter(prefix="/api/v1/visualizations", tags=["visualizations"])
 
 
 class TraceRequest(BaseModel):
-    code: str
-    language: str = "python"
-    stdin: str = ""
+    code: str = Field(..., min_length=1, max_length=16000)
+    language: str = Field(default="python", min_length=1, max_length=32)
+    stdin: str = Field(default="", max_length=10000)
 
 
 # ─────────────────────────────────────────────
@@ -1103,36 +1103,17 @@ Make the steps clear, educational, and easy to follow. Show variable states at e
 @router.post("/trace")
 async def generate_code_trace(req: TraceRequest, user=Depends(get_current_user)):
     """Generate a step-by-step trace for arbitrary user code.
-    For Python: uses AST-level instrumentation (real execution trace).
+    For Python: temporarily disabled pending isolated sandbox.
     For other languages: uses AI-generated traces.
     """
-    # ── Python: AST-based real execution trace ──
+    # Untrusted Python code must never run with exec() in FastAPI.
+    # Return an explicit error instead of sending it to the AI fallback:
+    # that fallback cannot guarantee an execution-faithful trace either.
     if req.language.lower() == "python":
-        trace_result = execute_with_trace(req.code, req.stdin)
-
-        if trace_result["steps"] and not trace_result["error"]:
-            # Successfully traced via AST
-            algo = detect_algorithm_type(req.code, trace_result["steps"])
-            steps = []
-            for s in trace_result["steps"]:
-                steps.append({
-                    "step": s.get("step", 0),
-                    "line": s.get("line", 0),
-                    "action": f"Line {s.get('line', '?')}",
-                    "variables": s.get("vars", {}),
-                })
-            return {
-                "algorithm": algo,
-                "steps": steps,
-                "output": trace_result.get("output", ""),
-                "time_complexity": "detected",
-                "space_complexity": "detected",
-                "key_insights": [
-                    f"Traced {len(steps)} execution steps via AST instrumentation",
-                    f"Detected algorithm pattern: {algo}",
-                ],
-                "source": "ast_trace",
-            }
+        raise HTTPException(
+            status_code=503,
+            detail="Python execution tracing requires an isolated worker and is temporarily disabled.",
+        )
 
     # ── Fallback: AI-generated trace for any language ──
     prompt = f"""You are an algorithm visualization expert. Trace the execution of this code step by step.
