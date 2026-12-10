@@ -5,7 +5,6 @@ These tests deliberately avoid malicious payloads; raising an error is enough
 to prove whether a code path executed without touching the host environment.
 """
 import inspect
-from unittest.mock import patch
 
 import pytest
 from fastapi import HTTPException
