@@ -223,6 +223,7 @@ interface CodingWorkspaceProps {
     timeSpentSeconds: number;
   };
   onSubmit: (result: { code: string; language: string; score: number; passed: boolean; results: any[] }) => void;
+  onVerifiedSubmit?: (result: { code: string; language: string }) => Promise<{ score: number; passed: boolean; results: any[] }>;
   onHint: (level: number) => void;
   onComplete: (result: { score: number; passed: boolean; evidence: Record<string, any> }) => void;
 }
@@ -231,6 +232,7 @@ export default function CodingWorkspace({
   configuration,
   studentState,
   onSubmit,
+  onVerifiedSubmit,
   onHint,
   onComplete,
 }: CodingWorkspaceProps) {
@@ -360,8 +362,11 @@ export default function CodingWorkspace({
   const handleSubmit = useCallback(async () => {
     setRunning(true);
     try {
-      if (!configuration.questionId) throw new Error("This practice item has no canonical question ID.");
-      const data = await api.questions.submitCode(configuration.questionId, { code, language: currentLanguage });
+      const data = onVerifiedSubmit
+        ? await onVerifiedSubmit({ code, language: currentLanguage })
+        : configuration.questionId
+          ? await api.questions.submitCode(configuration.questionId, { code, language: currentLanguage })
+          : (() => { throw new Error("This practice item has no canonical question ID or verified submit handler."); })();
       const result = {
         score: data.score ?? 0,
         passed: data.passed ?? false,
@@ -386,7 +391,7 @@ export default function CodingWorkspace({
     } finally {
       setRunning(false);
     }
-  }, [code, currentLanguage, configuration.questionId, studentState, onSubmit, onComplete]);
+  }, [code, currentLanguage, configuration.questionId, studentState, onSubmit, onComplete, onVerifiedSubmit]);
 
   const handleHint = useCallback((level: number) => {
     onHint?.(level);
