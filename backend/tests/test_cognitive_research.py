@@ -154,3 +154,13 @@ def test_binary_search_draft_contract():
         assert set(q["components"])<=ids
         assert 0<=q["correct_index"]<len(q["options"])
         assert q["review_status"]=="UNVERIFIED"
+
+
+def test_family_exposure_survives_reversion_and_missing_mapping():
+    from app.services.cognitive_evidence import record_exposure, observed_families, family_available
+    q={"skill_id":SKILL,"cognitive_mapping":{"review_status":"HUMAN_REVIEWED","family":"f","version":"1","components":[SKILL+".termination"]}}
+    state=record_exposure({},q)
+    assert not family_available(q,observed_families([state]))
+    state=record_exposure(state,{"skill_id":SKILL})
+    assert "cognitive_mapping" not in state
+    assert observed_families([state])=={"f"}
