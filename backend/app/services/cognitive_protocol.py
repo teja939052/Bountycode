@@ -28,8 +28,12 @@ def protocol_item(q):
             return None
     if role=="intervention" and (not isinstance(q.get("explanation"),str) or not q["explanation"].strip()):
         return None
+    instruction=raw.get("instruction")
+    if instruction is not None and (role!="intervention" or not isinstance(instruction,str) or not instruction.strip() or len(instruction)>4000):
+        return None
     return {"role":role,"discriminator":target,"family":m["family"],
-            "mapping_version":m["mapping_version"],"signals":raw.get("signals",{}) if role=="diagnostic" else {}}
+            "mapping_version":m["mapping_version"],"signals":raw.get("signals",{}) if role=="diagnostic" else {},
+            **({"instruction":instruction} if instruction else {})}
 
 MAX_DIAGNOSTIC_PROBES=8
 
@@ -137,3 +141,20 @@ def validate_history(history):
         previous=timestamp
         prefix.append(h)
     return True
+
+
+def reviewed_distractor(question, option_id):
+    """A reviewed assessment response can choose a probe, never diagnose."""
+    if (question.get("format")!="single" or question.get("assessment_only") is not True
+        or "cognitive_protocol" in question or question.get("trust_status")!="TRUSTED"
+        or question.get("serving_status")!="PUBLISHED"):
+        return None
+    mapping=mapping_snapshot(question)
+    raw=question.get("cognitive_distractors")
+    if not mapping or not isinstance(raw,dict) or raw.get("review_status")!="HUMAN_REVIEWED" or raw.get("version")!=mapping["mapping_version"]:
+        return None
+    choices=raw.get("signals")
+    valid={str(i) for i in range(len(question["options"]))}-{str(question["correct_index"])}
+    if not isinstance(choices,dict) or any(k not in valid or not isinstance(v,str) or not v.strip() or len(v)>160 for k,v in choices.items()):
+        return None
+    return choices.get(option_id)
