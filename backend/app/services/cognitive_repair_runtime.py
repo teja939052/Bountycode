@@ -127,7 +127,8 @@ async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,vers
     entry={"role":stage,"discriminator":meta["discriminator"],"family":meta["family"],
            "item":q["id"],"version":version,"encounter":str(encounter_id),"operation_id":str(operation_id),
            "option":option_id,"correct":verdict["correct"],"signal":meta["signals"].get(option_id),
-           "attempt_id":attempt_id,"at":datetime.now(timezone.utc).isoformat(),"feedback":feedback}
+           "attempt_id":attempt_id,"at":datetime.now(timezone.utc).isoformat(),"feedback":feedback,
+           "estimated_minutes":q["estimated_minutes"]}
     row.step_results={"history":history+[entry]}
     row.simulation_states={k:v for k,v in row.simulation_states.items() if k!="current"}
     row.current_step_index=len(history)+1
