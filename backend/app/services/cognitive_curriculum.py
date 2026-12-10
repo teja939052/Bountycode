@@ -98,7 +98,27 @@ def validate_catalogue(catalogue):
                 or any(c not in nodes or nodes[c]["skill_id"]!=row["skill_id"] for c in row["components"])):
             raise ValueError(f"invalid lesson binding: {lid}")
         bindings[lid]=row
-    return nodes,sources,bindings
+    question_sources,question_bindings={},{}
+    for src in catalogue.get("question_sources",[]):
+        name,sha=src["path"],src["git_blob_sha"]
+        if (not isinstance(name,str) or not name.startswith("app/") or name in question_sources
+                or not re.fullmatch(r"[0-9a-f]{40}",sha) or type(src["count"]) is not int or src["count"]<1):
+            raise ValueError(f"invalid question source: {name}")
+        question_sources[name]=src
+    for row in catalogue.get("question_bindings",[]):
+        qid=row["question_id"]
+        skill=row["skill_id"]
+        if (not isinstance(qid,str) or not qid or qid in question_bindings
+                or row["source"] not in question_sources or row.get("review_status")!="UNVERIFIED"
+                or not isinstance(skill,str) or not is_canonical(skill)
+                or not isinstance(row.get("proposed_family"),str) or not row["proposed_family"].strip()
+                or not isinstance(row.get("contract"),str) or not row["contract"].strip()
+                or not isinstance(row.get("components"),list) or not row["components"]
+                or len(set(row["components"]))!=len(row["components"])
+                or any(c not in nodes or nodes[c]["skill_id"]!=skill for c in row["components"])):
+            raise ValueError(f"invalid question binding: {qid}")
+        question_bindings[qid]=row
+    return nodes,sources,bindings,question_sources,question_bindings
 
 
 def _questions(row):
@@ -118,7 +138,7 @@ def inventory(catalogue, lesson_sources, question_sources):
     Lesson and question inputs are deliberately separate. Embedded lesson checks
     remain formative; they are never proposed as independent assessments.
     """
-    nodes,sources,bindings=validate_catalogue(catalogue)
+    nodes,sources,bindings,question_pins,question_bindings=validate_catalogue(catalogue)
     lessons,questions=[],[]
     prompt_groups,templates=defaultdict(list),defaultdict(list)
     lesson_ids,question_ids=Counter(),Counter()
@@ -168,7 +188,11 @@ def inventory(catalogue, lesson_sources, question_sources):
                     prompt_groups[p].append(ref)
                     if numeric_template(p)!=p:
                         templates[numeric_template(p)].append(ref)
+    current_question_sources={}
     for name,sha,rows in sorted(question_sources,key=lambda x:x[0]):
+        if name in current_question_sources:
+            raise ValueError('duplicate question source: '+name)
+        current_question_sources[name]=(sha,len(rows))
         for row in rows:
             if not isinstance(row,dict):
                 questions.append({"source":name,"blockers":["invalid_question_record"]})
@@ -181,11 +205,25 @@ def inventory(catalogue, lesson_sources, question_sources):
             # Broad skill match is only a reviewer navigation aid.
             entry={"source":name,"question_id":qid,"skill_id":skill,"source_sha256":digest(row),
                    "candidate_components_in_skill":sorted(proposed),"assigned_components":[],
-                   "family_assigned":False,"publication_authorized":False,"blockers":[]}
+                   "family_assigned":False,"proposed_components":[],"proposed_family":None,
+                   "publication_authorized":False,"blockers":[]}
             if not isinstance(qid,str) or not qid:
                 entry["blockers"].append("missing_question_identity")
             if issue:
                 entry["blockers"].append(issue)
+            binding=question_bindings.get(qid) if isinstance(qid,str) else None
+            if binding:
+                src=question_pins[binding["source"]]
+                if (name!=binding["source"] or sha!=src["git_blob_sha"] or len(rows)!=src["count"]
+                        or row.get("skill_id")!=binding.get("original_skill_binding")
+                        or issue not in (None,"missing_explicit_skill")
+                        or (skill is not None and skill!=binding["skill_id"])):
+                    entry["blockers"].append("binding_source_drift")
+                else:
+                    entry["proposed_skill_id"]=binding["skill_id"]
+                    entry["proposed_components"]=list(binding["components"])
+                    entry["proposed_family"]=binding["proposed_family"]
+                    entry["review_contract"]=binding["contract"]
             entry["blockers"]+=["micro_component_review_required","semantic_family_review_required"]
             questions.append(entry)
             p=prompt_key(row.get("question") or row.get("prompt") or row.get("text"))
@@ -199,9 +237,12 @@ def inventory(catalogue, lesson_sources, question_sources):
             key=e.get(id_key)
             if isinstance(key,str) and counts[key]>1:
                 e["blockers"].append("duplicate_identity")
-                if id_key=="lesson_id":
-                    e["proposed_components"]=[]
-    by_skill=defaultdict(lambda:{"lessons":0,"proposed_lessons":0,"questions":0})
+                e["proposed_components"]=[]
+                if id_key=="question_id":
+                    e["proposed_family"]=None
+                    e.pop("proposed_skill_id",None)
+                    e.pop("review_contract",None)
+    by_skill=defaultdict(lambda:{"lessons":0,"proposed_lessons":0,"questions":0,"proposed_questions":0})
     for e in lessons:
         if e.get("skill_id"):
             by_skill[e["skill_id"]]["lessons"]+=1
@@ -209,20 +250,30 @@ def inventory(catalogue, lesson_sources, question_sources):
     for e in questions:
         if e.get("skill_id"):
             by_skill[e["skill_id"]]["questions"]+=1
+        if e.get("proposed_components"):
+            by_skill[e["proposed_skill_id"]]["proposed_questions"]+=1
+    proposed_families=defaultdict(list)
+    for e in questions:
+        if e.get("proposed_family"):
+            proposed_families[e["proposed_family"]].append({"source":e["source"],"question_id":e["question_id"]})
     drift=[name for name,src in sources.items() if current_sources.get(name)!=(src["git_blob_sha"],src["count"])]
+    drift+= [name for name,src in question_pins.items() if current_question_sources.get(name)!=(src["git_blob_sha"],src["count"])]
     return {"mode":"review_only","schema_version":SCHEMA_VERSION,"published":0,
             "summary":{"lessons":len(lessons),"questions":len(questions),
                        "proposed_lessons":sum(bool(e.get("proposed_components")) for e in lessons),
-                       "unmapped_questions":len(questions),"components":len(nodes),
+                       "proposed_questions":sum(bool(e.get("proposed_components")) for e in questions),
+                       "unmapped_questions":len(questions),
+                       "distinct_proposed_question_families":len(proposed_families),"components":len(nodes),
                        "drifted_or_missing_catalogue_sources":sorted(drift),
                        "lesson_blockers":dict(Counter(b for e in lessons for b in e["blockers"])),
                        "question_blockers":dict(Counter(b for e in questions for b in e["blockers"]))},
             "skills":[{"skill_id":sid,**by_skill[sid]} for sid in sorted(all_canonical_ids())],
             "lessons":lessons,"questions":questions,
+            "proposed_shared_question_families":[{"family":k,"locations":v} for k,v in sorted(proposed_families.items()) if len(v)>1],
             "exact_prompt_review_groups":[{"locations":v} for _,v in sorted(prompt_groups.items()) if len(v)>1],
             "numeric_template_review_groups":[{"locations":v} for _,v in sorted(templates.items()) if len(v)>1],
             "limitations":["Component proposals are not reviewed mappings, prerequisite authority or release approval.",
-                           "Question candidates only share the explicit broad skill; no family or component is automatically assigned.",
+                           "Source-pinned question proposals require semantic review; other candidates only share the explicit broad skill. No authoritative family or component is assigned.",
                            "Prompt similarity flags are triage, not semantic equivalence. Embedded lesson checks remain formative."]}
 
 
