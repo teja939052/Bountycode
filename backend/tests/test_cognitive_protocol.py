@@ -42,7 +42,7 @@ def test_draft_and_invalid_signal_are_rejected():
 
 def test_conflicting_diagnosis_does_not_claim_repair():
     history=[event("diagnostic","d1",signal="stall"),event("diagnostic","d2",correct=True)]
-    assert next_stage(history)==("uncertain",None)
+    assert next_stage(history)==("diagnostic",None)
     assert select_item(pool(),history,set(),set()) is None
 
 def test_no_retest_before_successful_intervention():
@@ -107,3 +107,41 @@ def test_inventory_counts_only_live_reviewed_routes():
     assert audit(items)["skills_with_minimum_repair_inventory"]==1
     items[-1]["serving_status"]="UNPUBLISHED"
     assert audit(items)["skills_with_minimum_repair_inventory"]==0
+
+
+def test_screen_other_hypotheses_after_non_supporting_response():
+    items=pool()+[q("b1","diagnostic","other"),q("b2","diagnostic","other"),
+        q("bi","intervention","other"),q("br1","retest","other"),q("br2","retest","other")]
+    first=event("diagnostic","d1",correct=True)
+    assert select_item(items,[first],set(),set())["id"]=="b1"
+    h=[first,event("diagnostic","b1",signal="other",target="other")]
+    assert next_stage(h)==("diagnostic","other")
+    assert select_item(items,h,set(),set())["id"]=="b2"
+    h.append(event("diagnostic","b2",signal="other",target="other"))
+    assert next_stage(h)==("intervention","other")
+    assert select_item(items,h,set(),set())["id"]=="bi"
+
+def test_preferred_discriminator_requires_entire_route():
+    items=pool()+[q("b1","diagnostic","other"),q("b2","diagnostic","other")]
+    assert select_item(items,[],set(),set(),preferred="other")["id"]=="d1"
+    items += [q("bi","intervention","other"),q("br1","retest","other"),q("br2","retest","other")]
+    assert select_item(items,[],set(),set(),preferred="other")["id"]=="b1"
+
+def test_reviewed_distractor_is_only_a_routing_hint():
+    from app.services.cognitive_protocol import reviewed_distractor
+    item=q("ordinary","diagnostic")
+    del item["cognitive_protocol"]
+    item.update(trust_status="TRUSTED",serving_status="PUBLISHED",
+        cognitive_distractors={"review_status":"HUMAN_REVIEWED","version":"1","signals":{"1":"stall"}})
+    assert reviewed_distractor(item,"1")=="stall"
+    assert reviewed_distractor(item,"0") is None
+    item["cognitive_distractors"]["signals"]["0"]="stall"
+    assert reviewed_distractor(item,"1") is None
+
+def test_instruction_is_intervention_only():
+    item=q("intervention","intervention")
+    item["cognitive_protocol"]["instruction"]="Compare a singleton and an empty interval."
+    assert protocol_item(item)["instruction"]
+    item=q("diagnostic","diagnostic")
+    item["cognitive_protocol"]["instruction"]="Not allowed."
+    assert protocol_item(item) is None
