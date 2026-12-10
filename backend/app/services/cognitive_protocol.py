@@ -31,58 +31,77 @@ def protocol_item(q):
     return {"role":role,"discriminator":target,"family":m["family"],
             "mapping_version":m["mapping_version"],"signals":raw.get("signals",{}) if role=="diagnostic" else {}}
 
-def next_stage(history):
-    """Two separate diagnostic signals, guided intervention, two correct fresh retests.
-    Contradictory diagnostic responses remain uncertain. Failed retest requires
-    a new intervention; prior successes do not carry forward.
+MAX_DIAGNOSTIC_PROBES=8
+
+def diagnostic_state(history):
+    """Exact reviewed signals, not probability estimates or inferred intent.
+
+    A non-supporting response prevents that hypothesis being assigned in this
+    session. We may investigate other hypotheses rather than guess.
     """
     diagnostics=[h for h in history if h["role"]=="diagnostic"]
-    if len(diagnostics)<2:
-        target=diagnostics[0]["discriminator"] if diagnostics else None
-        return "diagnostic",target
-    first,second=diagnostics[:2]
-    if (first["family"]==second["family"] or not first.get("signal") or first["signal"]!=second.get("signal")):
+    support={}
+    screened=set()
+    for h in diagnostics:
+        target=h["discriminator"]
+        if h.get("signal")==target and h.get("correct") is False:
+            support.setdefault(target,set()).add(h["family"])
+        else:
+            screened.add(target)
+    candidates=sorted(k for k,v in support.items() if len(v)>=2 and k not in screened)
+    pending=sorted(k for k,v in support.items() if len(v)==1 and k not in screened)
+    return diagnostics,screened,candidates,pending
+
+def next_stage(history):
+    diagnostics,screened,candidates,pending=diagnostic_state(history)
+    if len(candidates)>1:
         return "uncertain",None
-    target=first["signal"]
-    tail=history[2:]
-    reviews=[i for i,h in enumerate(tail) if h["role"]=="intervention" and h["correct"] is True]
+    if not candidates:
+        if len(diagnostics)>=MAX_DIAGNOSTIC_PROBES:
+            return "uncertain",None
+        return "diagnostic",pending[0] if pending else None
+    target=candidates[0]
+    tail=history[len(diagnostics):]
+    reviews=[i for i,h in enumerate(tail) if h["role"]=="intervention" and h["correct"] is True and h["discriminator"]==target]
     if not reviews:
         return "intervention",target
     checks=tail[reviews[-1]+1:]
     if any(h["role"]=="retest" and h["correct"] is False for h in checks):
         return "intervention",target
-    passed={h["family"] for h in checks if h["role"]=="retest" and h["correct"] is True and h.get("attempt_id")}
+    passed={h["family"] for h in checks if h["role"]=="retest" and h["discriminator"]==target and h["correct"] is True and h.get("attempt_id")}
     return ("complete" if len(passed)>=2 else "retest"),target
 
-def select_item(items, history, seen_ids, seen_families):
+def select_item(items, history, seen_ids, seen_families, *, preferred=None):
     role,target=next_stage(history)
     if role not in {"diagnostic","intervention","retest"}:
         return None
-    options=[]
+    diagnostics,screened,_,pending=diagnostic_state(history)
+    seen_ids=set(seen_ids)|{h["item"] for h in history if h.get("item")}
+    seen_families=set(seen_families)|{h["family"] for h in history}
+    available=[]
     for q in items:
         m=protocol_item(q)
-        if not m or m["role"]!=role or (target is not None and target!=m["discriminator"]):
-            continue
-        if q["id"] in seen_ids or m["family"] in seen_families:
-            continue
-        options.append(q)
-    if role=="diagnostic" and target is None:
-        # Do not start a route unless an entire distinct-family path exists.
+        if m and q["id"] not in seen_ids and m["family"] not in seen_families:
+            available.append((q,m))
+    options=[(q,m) for q,m in available if m["role"]==role and (target is None or target==m["discriminator"])]
+    if role=="diagnostic":
+        # Require a complete remaining pathway. Never consume a diagnostic
+        # when no corresponding reviewed intervention or fresh retest exists.
         viable=set()
-        for q in options:
-            d=protocol_item(q)["discriminator"]
+        for d in {m["discriminator"] for _,m in options}-screened:
             groups={k:set() for k in ("diagnostic","intervention","retest")}
-            for candidate in items:
-                m=protocol_item(candidate)
-                if m and m["discriminator"]==d and candidate["id"] not in seen_ids and m["family"] not in seen_families:
+            for _,m in available:
+                if m["discriminator"]==d:
                     groups[m["role"]].add(m["family"])
-            # Require disjoint family pools; ambiguous mappings fail closed.
-            if (len(groups["diagnostic"])>=2 and len(groups["intervention"])>=1 and len(groups["retest"])>=2
+            required=1 if d in pending else 2
+            if (len(groups["diagnostic"])>=required and len(groups["intervention"])>=1 and len(groups["retest"])>=2
                 and sum(map(len,groups.values()))==len(set.union(*groups.values()))):
                 viable.add(d)
-        options=[q for q in options if protocol_item(q)["discriminator"] in viable]
-    return min(options,key=lambda q:q["id"],default=None)
-
+        options=[(q,m) for q,m in options if m["discriminator"] in viable]
+    # A server-observed distractor may prioritize an initial hypothesis; it is
+    # never sufficient to establish diagnosis or reduce the two-probe gate.
+    return min(options,key=lambda pair:(pair[1]["discriminator"]!=preferred,
+        pair[0].get("estimated_minutes",5),pair[0]["id"]),default=(None,None))[0]
 
 def validate_history(history):
     """Validate every recorded transition, not merely the final two successes."""
@@ -95,6 +114,8 @@ def validate_history(history):
         if role not in {"diagnostic","intervention","retest"} or h.get("role")!=role:
             return False
         if target is not None and h.get("discriminator")!=target:
+            return False
+        if role=="diagnostic" and h.get("discriminator") in diagnostic_state(prefix)[1]:
             return False
         if not all(isinstance(h.get(k),str) and h[k] for k in
                    ("item","family","encounter","operation_id","version","discriminator","at")) or type(h.get("correct")) is not bool:
