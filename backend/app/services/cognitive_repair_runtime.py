@@ -69,7 +69,7 @@ async def _preferred_discriminator(session,uid,mission_id,skill):
             or (row.simulation_states or {}).get("skill_id")!=skill):
             continue
         q=await get_grading_question(row.lesson_id.removeprefix("released-assessment:"),
-            session=session,version=row.content_version,allow_reserved=True)
+            session=session,version=row.content_version,allow_reserved=True,allow_cognitive_check=True)
         if q and q["skill_id"]==skill:
             target=reviewed_distractor(q,submission.get("option_id"))
             if target:
