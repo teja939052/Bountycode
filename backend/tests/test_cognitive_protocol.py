@@ -73,3 +73,37 @@ def test_research_draft_not_servable():
     assert len(raw["questions"])==15
     assert all(x["trust_status"]=="UNVERIFIED" and x["serving_status"]=="UNPUBLISHED"
                and protocol_item(x) is None for x in raw["questions"])
+
+
+def test_history_validation_rejects_skipped_intervention_and_replay():
+    from app.services.cognitive_protocol import validate_history
+    from datetime import datetime,timezone,timedelta
+    rows=diagnosed()+[event("intervention","i1",correct=True),
+        event("retest","r1",correct=True,attempt_id="a"),event("retest","r2",correct=True,attempt_id="b")]
+    for i,row in enumerate(rows):
+        row.update(item=str(i),encounter=str(i),operation_id=str(i),version="1",
+                   at=(datetime(2026,12,10,tzinfo=timezone.utc)+timedelta(seconds=i)).isoformat())
+    assert validate_history(rows)
+    assert not validate_history(rows[:2]+rows[3:])
+    assert not validate_history(rows[:-1]+[dict(rows[-1],family="r1")])
+    assert not validate_history(rows[:-1]+[dict(rows[-1],operation_id="3")])
+    assert not validate_history(rows[:-1]+[dict(rows[-1],discriminator="other")])
+
+def test_protocol_events_count_saved_steps_before_mission_completion():
+    from types import SimpleNamespace
+    from app.services.cognitive_evidence import repair_events
+    row=SimpleNamespace(state="cognitive_repair_protocol",lesson_id="cognitive-repair:m",
+        simulation_states={"skill_id":SKILL},completed=False,
+        step_results={"history":[{"role":"diagnostic","item":"a","family":"f","version":"1","encounter":"e",
+            "at":"2026-12-10T00:00:00+00:00","correct":False,"estimated_minutes":4}]})
+    rows=repair_events(row)
+    assert len(rows)==1 and rows[0]["estimated_minutes"]==4
+    row.step_results["history"].append(dict(row.step_results["history"][0]))
+    assert len(repair_events(row))==1
+
+def test_inventory_counts_only_live_reviewed_routes():
+    from app.services.cognitive_inventory import audit
+    items=[dict(x,trust_status="TRUSTED",serving_status="PUBLISHED") for x in pool()]
+    assert audit(items)["skills_with_minimum_repair_inventory"]==1
+    items[-1]["serving_status"]="UNPUBLISHED"
+    assert audit(items)["skills_with_minimum_repair_inventory"]==0
