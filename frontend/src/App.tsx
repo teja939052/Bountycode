@@ -25,7 +25,6 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AdminGuard from "./components/AdminGuard";
 import SupabaseAuthCallback from "./pages/SupabaseAuthCallback";
 import LinkLegacyAccount from "./pages/LinkLegacyAccount";
-import SecurityMFA from "./pages/SecurityMFA";
 import { isSupabaseAuth, isSupabaseGoogle, hasSupabaseSession, getSupabaseAccessToken } from "./services/auth/supabaseClient";
 import { API_BASE } from "./services/api/request";
 import OnboardingGuard from "./components/OnboardingGuard";
@@ -202,7 +201,7 @@ function AnimatedRoutes() {
       <Route path="/register" element={<LaunchAuth key="register" mode="register" />} />
       <Route path="/auth/callback" element={<SupabaseAuthCallback />} />
       <Route path="/auth/link-account" element={<LinkLegacyAccount />} />
-       <Route path="/security/mfa" element={<ProtectedRoute><SecurityMFA /></ProtectedRoute>} />
+      <Route path="/security/mfa" element={<Navigate to="/admin" replace />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 <Route path="/pricing" element={<Pricing />} />

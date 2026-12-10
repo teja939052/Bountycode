@@ -101,9 +101,6 @@ class Settings(BaseSettings):
     ADMIN_EMAILS: str = os.getenv("ADMIN_EMAILS", "")
     # Existing Render owner pin; validated as a UUID before granting admin access.
     ADMIN_USER_ID: str = os.getenv("ADMIN_USER_ID", "")
-    # Staged: require a valid Supabase aal2 JWT for privileged actions.
-    # Enable only AFTER owner TOTP enrollment/recovery are verified.
-    ADMIN_REQUIRE_MFA: bool = os.getenv("ADMIN_REQUIRE_MFA", "false").lower() == "true"
     
     # CORS
     CORS_ORIGINS: str = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://localhost:3000")

@@ -67,9 +67,8 @@ def _owner_user_id() -> UUID | None:
 def _finalize_user(user: User) -> Dict[str, Any]:
     """Strip sensitive fields and compute server-authoritative role/is_admin.
 
-    Admin status is derived only from server-configured ADMIN_EMAILS or\n    a strictly validated ADMIN_USER_ID. Subscription
-    plan never grants admin rights — so Pro/Lifetime customers cannot escalate
-    to admin. Role/is_admin is recomputed on every request (never cached).
+    This base profile never grants admin privileges. Only a verified Google
+    session for the pinned founder can elevate it.
 
     Args:
         user: SQLAlchemy User model instance.
@@ -87,13 +86,8 @@ def _finalize_user(user: User) -> Dict[str, Any]:
         "created_at": user.created_at.isoformat() if user.created_at else None,
         "password_hash": None,  # Never expose password hash
     }
-    owner_id = _owner_user_id()
-    is_admin = (
-        (owner_id is not None and user.id == owner_id)
-        or user.email.strip().lower() in _admin_emails()
-    )
-    user_dict["is_admin"] = is_admin
-    user_dict["role"] = "admin" if is_admin else None
+    user_dict["is_admin"] = False
+    user_dict["role"] = None
     return user_dict
 
 
@@ -293,7 +287,7 @@ async def get_current_user_ws(
         )
         if supplied:
             async with get_session_factory()() as session:
-                return _finalize_user(await current_app_user(session, supplied))
+                return await _finalize_supabase_user(await current_app_user(session, supplied), supplied)
         if settings.AUTH_PROVIDER == "supabase":
             raise HTTPException(status_code=401, detail="Missing WebSocket session")
 
@@ -398,7 +392,7 @@ async def get_current_user(
                 pass
         if use_supabase:
             authenticated_user = await current_app_user(session, supplied)
-            return _finalize_user(authenticated_user)
+            return await _finalize_supabase_user(authenticated_user, supplied)
 
     try:
         token = _extract_token(request, credentials)
@@ -419,13 +413,7 @@ async def get_current_user(
             # Older cache entries lack current owner flags. Never reuse stale
             # authorization attributes from Redis; recompute from the trusted
             # server configuration for the authenticated user identity.
-            owner_id = _owner_user_id()
-            allowed = (
-                (owner_id is not None and str(owner_id) == str(cached_user.get("id")))
-                or str(cached_user.get("email") or "").strip().lower() in _admin_emails()
-            )
-            return {**cached_user, "is_admin": allowed,
-                    "role": "admin" if allowed else None}
+            return {**cached_user, "is_admin": False, "role": None}
 
         # Fetch from database via repository
         user_dict = await _user_from_payload(payload, session)
@@ -500,12 +488,8 @@ def require_plan(required_plan: str):
     return dependency
 
 
-async def _verified_admin_session_is_live(claims: dict) -> bool:
-    """AAL2 is necessary but insufficient: require an active GoTrue session.
-
-    JWTs are self-contained and can remain valid after session revocation.
-    Rechecking auth.sessions on sensitive admin calls closes that window.
-    """
+async def _verified_founder_google_session(user: User, claims: dict) -> bool:
+    """Require exact founder pin, linked Google identity, and live OAuth session."""
     from sqlalchemy import text
 
     try:
@@ -513,52 +497,69 @@ async def _verified_admin_session_is_live(claims: dict) -> bool:
         subject = UUID(str(claims.get("sub") or ""))
     except (TypeError, ValueError):
         return False
+    if subject != getattr(user, "supabase_auth_user_id", None):
+        return False
+    email = str(user.email or "").strip().lower()
+    if str(claims.get("email") or "").strip().lower() != email:
+        return False
+    # AMR is signed by Supabase; provider metadata alone cannot prove login method.
+    amr = claims.get("amr")
+    if not isinstance(amr, list) or not any(
+        isinstance(item, dict) and item.get("method") == "oauth" for item in amr
+    ):
+        return False
+    if any(isinstance(item, dict) and item.get("method") in
+           {"password", "otp", "recovery", "magiclink", "email/signup", "invite",
+            "anonymous", "sso/saml", "email_change", "oauth_provider/authorization_code"}
+           for item in amr):
+        return False
+    if claims.get("client_id"):
+        return False
     try:
         async with get_session_factory()() as db:
-            result = await db.execute(
-                text(
-                    "SELECT EXISTS(SELECT 1 FROM auth.sessions "
-                    "WHERE id = :session_id AND user_id = :subject "
-                    "AND (not_after IS NULL OR not_after > now()))"
-                ),
-                {"session_id": session_id, "subject": subject},
-            )
+            result = await db.execute(text("""
+                SELECT EXISTS (
+                    SELECT 1 FROM auth.sessions s
+                    JOIN public.users u ON u.supabase_auth_user_id = s.user_id
+                    JOIN auth.identities i ON i.user_id = s.user_id
+                    WHERE s.id = :session_id AND s.user_id = :subject
+                      AND s.oauth_client_id IS NULL
+                      AND (s.not_after IS NULL OR s.not_after > now())
+                      AND u.id = :owner_id AND lower(u.email) = :email
+                      AND i.provider = 'google'
+                      AND (i.provider_id = u.google_id OR i.identity_data->>'sub' = u.google_id)
+                      AND i.identity_data->>'email_verified' = 'true'
+                      AND lower(i.email) = :email
+                      AND EXISTS (SELECT 1 FROM auth.mfa_amr_claims a
+                                  WHERE a.session_id = s.id AND a.authentication_method = 'oauth')
+                      AND NOT EXISTS (SELECT 1 FROM auth.identities other
+                                      WHERE other.user_id = s.user_id
+                                      AND other.provider NOT IN ('google', 'email', 'phone'))
+                )
+                """), {"session_id": session_id, "subject": subject,
+                        "owner_id": user.id, "email": email})
             return result.scalar() is True
     except Exception:
-        logger.exception("Unable to verify active administrator session")
-        # Never grant access on a database or identity-service failure.
+        logger.exception("Unable to verify founder Google session")
         raise HTTPException(503, "Administrator session verification unavailable")
 
 
+async def _finalize_supabase_user(user: User, token: str) -> Dict[str, Any]:
+    profile = _finalize_user(user)
+    # Both settings must match. No fallback to email-only or ID-only access.
+    owner_id = _owner_user_id()
+    if (owner_id is None or user.id != owner_id
+            or str(user.email or "").strip().lower() not in _admin_emails()):
+        return profile
+    from app.services.supabase_identity import verified_claims
+    claims = await verified_claims(token)
+    if await _verified_founder_google_session(user, claims):
+        profile.update(is_admin=True, role="admin")
+    return profile
+
+
 async def require_admin(user=Depends(get_current_user), request: Request = None):
-    """Dependency that enforces admin-only access.
-
-    Admin status is derived only from the server-owned owner ID or email allowlist.
-    Subscription plan never grants admin rights.
-
-    Args:
-        user: Authenticated user dict from get_current_user dependency.
-
-    Returns:
-        Dict[str, Any]: Sanitized user document.
-
-    Raises:
-        HTTPException: 403 if the user is not an admin.
-    """
+    """Require server-derived founder privileges from the current Google session."""
     if user.get("role") != "admin" or user.get("is_admin") is not True:
-        raise HTTPException(status_code=403, detail="Admin access required")
-
-    if settings.ADMIN_REQUIRE_MFA:
-        # A subscription tier, user metadata, or React flag cannot grant
-        # privileged access. Reverify a valid Supabase access token and require
-        # its server-signed authenticator assurance level (aal2).
-        if request is None:
-            raise HTTPException(status_code=403, detail="Administrator MFA required")
-        from app.services.supabase_identity import verified_claims
-        token = _extract_token(request)
-        claims = await verified_claims(token)
-        if claims.get("aal") != "aal2":
-            raise HTTPException(status_code=403, detail="Administrator MFA verification required")
-        if not await _verified_admin_session_is_live(claims):
-            raise HTTPException(status_code=401, detail="Administrator session is no longer active")
+        raise HTTPException(status_code=403, detail="Founder Google sign-in required")
     return user
