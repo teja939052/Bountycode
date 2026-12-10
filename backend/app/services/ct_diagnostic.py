@@ -385,12 +385,16 @@ async def submit_diagnostic_answer(
         question = CT_QUESTION_BY_ID.get(question_id)
         if not question:
             raise ValueError("question_not_found")
+        if question.get("trust_status") != "trusted":
+            raise ValueError("question_not_trusted")
+        if question_id in (diag.answers or {}):
+            raise ValueError("question_already_answered")
 
         # P0-5: Server-owned hint tracking — do not trust client hints_used
         # The server tracks hints through Captain Byte interactions separately.
         # Client-provided hints_used is accepted only as a lower bound;
         # server-recorded assistance takes precedence.
-        hints_used = 0
+        client_hints = max(0, hints_used)
 
         # Server-side grading
         correct = _grade_answer(question, answer)
@@ -402,7 +406,7 @@ async def submit_diagnostic_answer(
         skill = None
         skill_uuid = None
         try:
-            skill = await skill_repo.get_by_name(diag.skill_id)
+            skill = await skill_repo.get_by_id(diag.skill_id)
         except Exception:
             skill = None
         if skill:
@@ -450,7 +454,7 @@ async def submit_diagnostic_answer(
 
         activity_data = {
             "idempotency_key": idempotency_key or f"ct_diag_{str(diag.id)}_{question_id}",
-            "skill_id": diag.skill_id,
+            "skill_id": str(diag.skill_id),
             "question_id": question_id,
             "activity_type": "diagnostic",
             "content_version": "ct_questions_v1",
@@ -463,7 +467,7 @@ async def submit_diagnostic_answer(
             "hints_used": client_hints,
             "attempt_number": len(diag.answers) + 1,
             "time_spent_seconds": time_spent_seconds,
-            "topic": diag.skill_id,
+            "topic": skill.name if skill else str(diag.skill_id),
             "sub_topic": diag.objective_id or "general",
             "question_type": question.get("type", "mcq"),
             "difficulty": question.get("difficulty", "medium"),
@@ -471,13 +475,13 @@ async def submit_diagnostic_answer(
             "trust_status": "trusted",
             "is_transfer": False,
             # P1-2: Actual prerequisite evaluation — from build_prerequisite_plan
-            "prerequisites_met": not unassessed if False else True,
+            "prerequisites_met": False,
             # Will be corrected below with real evaluation
             "existing_stats": None,
         }
 
         # P1-2: Derive prerequisite eligibility from actual learner evidence
-        prereq_plan = build_prerequisite_plan(diag.skill_id)
+        prereq_plan = build_prerequisite_plan(skill.name if skill else str(diag.skill_id))
         prereq_items = prereq_plan.get("prerequisites", [])
         all_prereqs_ready = all(
             p.get("status") == "ready" for p in prereq_items
@@ -571,7 +575,7 @@ async def _complete_diagnostic_session_tx(
     """
     if diag.status == "completed":
         # Already completed — return cached result, no duplicate evidence
-        return _build_completion_result(diag, user_id)
+        return _build_completion_result(diag, user_id, str(diag.skill_id))
 
     diag.status = "completed"
     diag.completed_at = datetime.now(timezone.utc)
@@ -593,7 +597,7 @@ async def _complete_diagnostic_session_tx(
     skill = None
     skill_uuid = None
     try:
-        skill = await skill_repo.get_by_name(diag.skill_id)
+        skill = await skill_repo.get_by_id(diag.skill_id)
     except Exception:
         skill = None
     if skill:
@@ -610,7 +614,7 @@ async def _complete_diagnostic_session_tx(
         )
 
     # Determine next action via prerequisite graph
-    prereq_plan = build_prerequisite_plan(diag.skill_id)
+    prereq_plan = build_prerequisite_plan(skill.name if skill else str(diag.skill_id))
 
     # Build misconception summary
     misconception_summary = []
@@ -619,7 +623,7 @@ async def _complete_diagnostic_session_tx(
             "misconception_id": m.get("misconception_id"),
             "name": m.get("name"),
             "confidence": m.get("confidence"),
-            "targeted_explanation": MISCONCEPTIONS.get(m.get("misconception_id"), type("x", (), {"targeted_explanation": ""}))().targeted_explanation if m.get("misconception_id") in MISCONCEPTIONS else "",
+            "targeted_explanation": MISCONCEPTIONS[m["misconception_id"]].targeted_explanation if m.get("misconception_id") in MISCONCEPTIONS else "",
             "repair_activity": m.get("repair_activity"),
             "unfamiliar_retest": m.get("unfamiliar_retest"),
             "resolution_criteria": m.get("resolution_criteria"),
@@ -782,26 +786,26 @@ async def create_repair_from_diagnostic(
         if not detected:
             raise ValueError("misconception_not_detected_in_session")
 
-        # Select a retest question that differs from diagnostic questions
-        retest_questions = get_ct_retest_questions(diag.skill_id)
+        # Resolve canonical skill name before querying the content bank.
+        skill = await SkillRepository(session).get_by_id(diag.skill_id)
+        if not skill:
+            raise ValueError("unknown_ct_skill")
+        skill_uuid = skill.id
+        # Never fall back to ordinary or previously assigned diagnostic items.
+        candidates = get_ct_retest_questions(skill.name) + get_ct_transfer_questions(skill.name)
+        retest_questions = [
+            q for q in candidates
+            if q.get("trust_status") == "trusted" and q["id"] not in diag.questions
+            and misconception_code in q.get("misconception_signals", [])
+        ]
         if not retest_questions:
-            # Fall back to transfer questions
-            retest_questions = get_ct_transfer_questions(diag.skill_id)
-        if not retest_questions:
-            retest_questions = [q for q in get_ct_questions(skill_id=diag.skill_id)
-                                if q["id"] not in diag.questions]
-
-        retest_q = retest_questions[0] if retest_questions else None
-
-        # Create server-owned retest attempt (status=pending, not yet graded)
+            raise ValueError("no_trusted_misconception_retest")
+        retest_q = retest_questions[0]
         assessment_session_id = uuid4()
         retest_repo = RetestAttemptRepository(session)
-        # Resolve skill UUID before creating retest attempt (P0-4: canonical evidence identities)
-        skill_repo = SkillRepository(session)
-        skill = await skill_repo.get_by_name(diag.skill_id)
-        skill_uuid = skill.id if skill else None
-        if not skill_uuid:
-            raise ValueError(f"unknown_ct_skill: {diag.skill_id}")
+        pending = await retest_repo.get_by_diagnostic_and_misconception(diag.id, misconception_code)
+        if pending:
+            raise ValueError("retest_already_pending")
 
         retest_row = await retest_repo.create({
             "user_id": UUID(user_id),
@@ -821,7 +825,7 @@ async def create_repair_from_diagnostic(
         misconception_dict = {
             "misconception_id": misconception.id,
             "name": misconception.name,
-            "confidence": 1.0,
+            "confidence": next(float(m.get("confidence", 0)) for m in diag.misconceptions if m.get("misconception_id") == misconception_code),
             "repair_activity": misconception.repair_activity,
             "unfamiliar_retest": misconception.unfamiliar_retest,
             "resolution_criteria": misconception.resolution_criteria,
@@ -835,6 +839,7 @@ async def create_repair_from_diagnostic(
         }
 
         steps = build_repair_plan(misconception_dict, student_context)
+        await session.commit()
 
         return {
             "user_id": user_id,
@@ -1018,7 +1023,7 @@ def _grade_answer(question: Dict[str, Any], answer: Any) -> bool:
     correct_index = question.get("correct_index")
 
     if q_type == "mcq":
-        if isinstance(answer, int):
+        if type(answer) is int:
             return answer == correct_index
         if isinstance(answer, str):
             try:
@@ -1041,7 +1046,7 @@ def _grade_answer(question: Dict[str, Any], answer: Any) -> bool:
         return False
 
     if q_type == "boolean_evaluation":
-        if isinstance(answer, int):
+        if type(answer) is int:
             return answer == correct_index
         if isinstance(answer, str):
             try:
