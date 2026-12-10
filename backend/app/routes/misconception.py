@@ -187,7 +187,7 @@ async def create_repair_plan(
     misconception_dict = {
         "misconception_id": misconception.id,
         "name": misconception.name,
-        "confidence": 1.0,
+        "confidence": 0.0,
         "repair_activity": misconception.repair_activity,
         "unfamiliar_retest": misconception.unfamiliar_retest,
         "resolution_criteria": misconception.resolution_criteria,
@@ -235,26 +235,16 @@ async def verify_resolution(
     if not misconception:
         raise HTTPException(status_code=404, detail="Misconception not found")
 
-    repair_evidence = {
-        "unfamiliar_retest_attempted": True,
-        "unfamiliar_retest_correct": retest_passed,
-        "hints_used_on_retest": 0 if retest_unassisted else 1,
-    }
-
-    resolved = is_misconception_resolved(
-        repair_evidence,
-        misconception.resolution_criteria,
-    )
-
+    # Legacy clients supply booleans, not an authoritative retest identity.
+    # Never claim resolution from these assertions. Keep the response shape
+    # compatible while the server-owned retest verification is integrated.
     return {
         "user_id": str(uid),
         "skill_id": skill_id,
         "misconception_code": misconception_code,
-        "resolved": resolved,
-        "reason": "Independent unfamiliar retest passed without hints."
-        if resolved
-        else "Resolution requires independent success on unfamiliar retest without assistance.",
-        "state": "resolved" if resolved else "retest_required",
+        "resolved": False,
+        "reason": "Server-verified independent retest evidence is required.",
+        "state": "retest_required",
     }
 
 
