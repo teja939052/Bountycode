@@ -1,0 +1,140 @@
+"""Owned, resumable repair protocol; no new mastery or reward writer."""
+from datetime import datetime, timezone
+from uuid import UUID
+from fastapi import HTTPException
+from sqlalchemy import select
+from app.models.learning import LearningSession, RepairMission, Skill, QuestionEncounter
+from app.services.released_assessment import _lock_user, _seen
+from app.services.question_store import cognitive_protocol_items, get_grading_question
+from app.services.cognitive_protocol import PROTOCOL_VERSION, protocol_item, select_item, next_stage
+from app.services.cognitive_evidence import observed_families, record_exposure
+from app.services.released_practice import choice_verdict
+from app.services.postgres_learning import PostgresLearningService
+
+STATE="cognitive_repair_protocol"
+PREFIX="cognitive-repair:"
+
+async def _owned(session, uid, mission_id):
+    await _lock_user(session,uid)
+    record=(await session.execute(select(RepairMission,Skill.name).join(
+        Skill,Skill.id==RepairMission.skill_id).where(RepairMission.id==mission_id,
+        RepairMission.user_id==uid,Skill.is_active.is_(True)).with_for_update(of=RepairMission))).one_or_none()
+    if record is None:
+        raise HTTPException(404,"Repair mission not found")
+    mission,skill=record
+    row=(await session.execute(select(LearningSession).where(
+        LearningSession.user_id==uid,LearningSession.lesson_id==PREFIX+str(mission_id),
+        LearningSession.state==STATE).with_for_update())).scalar_one_or_none()
+    return mission,skill,row
+
+def _history(row):
+    return list((row.step_results or {}).get("history",[])) if row else []
+
+def _dto(row,mission,skill,q=None):
+    history=_history(row)
+    stage,_=next_stage(history)
+    current=(row.simulation_states or {}).get("current") if row else None
+    result={"mission_id":str(mission.id),"skill_id":skill,"stage":stage,
+            "verified":mission.status=="completed" and bool(row and row.completed),
+            "history_count":len(history),"feedback":(history[-1].get("feedback") if history else None)}
+    if q and current:
+        result["question"]={"id":q["id"],"version":q["version"],"encounter_id":current["encounter"],
+            "prompt":q["question"],"format":"single",
+            "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]}
+    return result
+
+async def _question(session,row,skill):
+    current=(row.simulation_states or {}).get("current")
+    q=await get_grading_question(current["item"],session=session,version=current["version"],lock=True,
+                                 allow_reserved=True,allow_protocol=True)
+    if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
+        raise HTTPException(409,"The reviewed release changed; this repair remains open.")
+    return q
+
+async def advance(session,uid,mission_id):
+    mission,skill,row=await _owned(session,uid,mission_id)
+    if mission.status not in {"open","in_progress"}:
+        return _dto(row,mission,skill)
+    if row and (row.simulation_states or {}).get("current"):
+        return _dto(row,mission,skill,await _question(session,row,skill))
+    history=_history(row)
+    stage,_=next_stage(history)
+    if stage in {"uncertain","complete"}:
+        return _dto(row,mission,skill)
+    if len(history)>=32:
+        return {**_dto(row,mission,skill),"stage":"unavailable","message":"Repair session limit reached; review with a tutor."}
+    states=(await session.execute(select(LearningSession.simulation_states).where(
+        LearningSession.user_id==uid))).scalars().all()
+    seen=await _seen(session,uid)
+    families=observed_families(states)
+    q=select_item(await cognitive_protocol_items(session,skill),history,seen,families)
+    if not q:
+        return {**_dto(row,mission,skill),"stage":"unavailable","message":"Not enough reviewed, unused repair material. Your mission stays open."}
+    q=await get_grading_question(q["id"],session=session,version=q["version"],lock=True,
+                                 allow_reserved=True,allow_protocol=True)
+    if not q or q["skill_id"]!=skill or not protocol_item(q):
+        raise HTTPException(409,"Repair release unavailable")
+    if row is None:
+        row=LearningSession(user_id=uid,lesson_id=PREFIX+str(mission.id),content_version=PROTOCOL_VERSION,
+            state=STATE,current_step_index=0,step_results={"history":[]},submissions=[],hints_used={},
+            simulation_states={"skill_id":skill},max_retries_per_step=1,completed=False)
+        session.add(row)
+        await session.flush()
+    encounter=QuestionEncounter(user_id=uid,assessment_session_id=row.id,question_id=q["id"])
+    session.add(encounter)
+    await session.flush()
+    row.simulation_states={**record_exposure(row.simulation_states,q),
+        "current":{"item":q["id"],"version":q["version"],"encounter":str(encounter.id),"mapping":protocol_item(q)}}
+    await session.flush()
+    return _dto(row,mission,skill,q)
+
+async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,version):
+    mission,skill,row=await _owned(session,uid,mission_id)
+    if row is None:
+        raise HTTPException(404,"Repair session not found")
+    history=_history(row)
+    for h in history:
+        if h["operation_id"]==str(operation_id):
+            if (h["encounter"],h["option"],h["version"])!=(str(encounter_id),option_id,version):
+                raise HTTPException(409,"Operation already used")
+            # A replay must not submit or expose another question.
+            return _dto(row,mission,skill)
+    current=(row.simulation_states or {}).get("current")
+    if mission.status not in {"open","in_progress"} or not current or current["encounter"]!=str(encounter_id) or current["version"]!=version:
+        raise HTTPException(409,"Reload the current repair step")
+    q=await _question(session,row,skill)
+    meta=current["mapping"]
+    stage,target=next_stage(history)
+    if meta["role"]!=stage or (target and meta["discriminator"]!=target):
+        raise HTTPException(409,"Repair stage changed")
+    verdict=choice_verdict(q,option_id)
+    writer=PostgresLearningService(session)
+    attempt_id=None
+    if stage=="retest":
+        outcome=await writer.record_activity(user_id=uid,activity_type="assessment",
+            score=10 if verdict["correct"] else 0,award_reward=False,
+            assessment_session_id=row.id,encounter_id=encounter_id,activity_data={
+                "skill_id":skill,"question_id":q["id"],"content_version":version,
+                "grading_version":PROTOCOL_VERSION,"source":"cognitive_repair_retest",
+                "server_graded":True,"submitted_answer":option_id,"hints_used":0,"attempt_number":1,
+                "idempotency_key":"cognitive-retest:"+str(encounter_id)})
+        if not outcome.get("bkt_updated"):
+            raise HTTPException(409,"Independent evidence was not accepted")
+        attempt_id=outcome["event_id"]
+    # Diagnostics and interventions are formative. Do not leak discriminator labels.
+    feedback=("Response recorded." if stage=="diagnostic" else
+              q["explanation"] if stage=="intervention" else verdict["feedback"])
+    entry={"role":stage,"discriminator":meta["discriminator"],"family":meta["family"],
+           "item":q["id"],"version":version,"encounter":str(encounter_id),"operation_id":str(operation_id),
+           "option":option_id,"correct":verdict["correct"],"signal":meta["signals"].get(option_id),
+           "attempt_id":attempt_id,"at":datetime.now(timezone.utc).isoformat(),"feedback":feedback}
+    row.step_results={"history":history+[entry]}
+    row.simulation_states={k:v for k,v in row.simulation_states.items() if k!="current"}
+    row.current_step_index=len(history)+1
+    await session.flush()
+    if next_stage(history+[entry])[0]=="complete":
+        await writer.close_cognitive_repair(uid,mission.id,row.id)
+        row.completed=True
+        row.completed_at=datetime.now(timezone.utc)
+        await session.flush()
+    return _dto(row,mission,skill)
