@@ -500,7 +500,7 @@ def require_plan(required_plan: str):
     return dependency
 
 
-async def require_admin(user=Depends(get_current_user)):
+async def require_admin(user=Depends(get_current_user), request: Request = None):
     """Dependency that enforces admin-only access.
 
     Admin status is derived only from the server-owned owner ID or email allowlist.
@@ -515,6 +515,18 @@ async def require_admin(user=Depends(get_current_user)):
     Raises:
         HTTPException: 403 if the user is not an admin.
     """
-    if user.get("role") == "admin" and user.get("is_admin") is True:
-        return user
-    raise HTTPException(status_code=403, detail="Admin access required")
+    if user.get("role") != "admin" or user.get("is_admin") is not True:
+        raise HTTPException(status_code=403, detail="Admin access required")
+
+    if settings.ADMIN_REQUIRE_MFA:
+        # A subscription tier, user metadata, or React flag cannot grant
+        # privileged access. Reverify a valid Supabase access token and require
+        # its server-signed authenticator assurance level (aal2).
+        if request is None:
+            raise HTTPException(status_code=403, detail="Administrator MFA required")
+        from app.services.supabase_identity import verified_claims
+        token = _extract_token(request)
+        claims = await verified_claims(token)
+        if claims.get("aal") != "aal2":
+            raise HTTPException(status_code=403, detail="Administrator MFA verification required")
+    return user
