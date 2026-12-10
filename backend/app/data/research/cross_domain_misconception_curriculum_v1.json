@@ -443,7 +443,115 @@
         "version": "cognitive-repair-v1",
         "role": "intervention",
         "discriminator": "outer_join_filter_location",
-        "instruction": "LEFT JOIN keeps every row of the left input, introducing NULLs when there is no match. A right-table predicate in WHERE is applied after the join; NULL comparisons are UNKNOWN and may discard the preserved rows. If the goal is to preserve all left rows and filter which right rows match, place the right-side match predicate in ON. A WHERE predicate that explicitly handles NULL can have different semantics."
+        "instruction": "LEFT JOIN keeps every row of the left input, introducing NULLs when there is no match. A right-table predicate in WHERE is applied after the join; NULL comparisons are UNKNOWN and may discard the preserved rows. If the goal is to preserve all left rows and filter which right rows match, place the right-side match predicate in ON. A WHERE predicate that explicitly handles NULL can have different semantics.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "Where a filter lives",
+          "goal": "Move a right-side predicate from WHERE to ON and compare preserved rows.",
+          "scenarios": [
+            {
+              "label": "Filter after join",
+              "setup": "Products P and Q exist. P has a returned sale, Q has no sale. LEFT JOIN matches product ID.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rows",
+                      "value": "P: returned; Q: NULL"
+                    },
+                    {
+                      "label": "Predicate",
+                      "value": "sale.status = 'paid'"
+                    }
+                  ],
+                  "prompt": "Apply this predicate in WHERE. How many rows remain?",
+                  "options": [
+                    "0",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Returned is false, and NULL comparison is unknown. WHERE keeps neither.",
+                  "next_state": [
+                    {
+                      "label": "Rows",
+                      "value": "none"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Filter in ON",
+              "setup": "Same products and sales. The ON clause also requires sale.status='paid'.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Products",
+                      "value": "P, Q"
+                    },
+                    {
+                      "label": "Sales",
+                      "value": "P: returned"
+                    }
+                  ],
+                  "prompt": "How many right rows qualify as paid matches?",
+                  "options": [
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Neither product has a paid sale.",
+                  "next_state": [
+                    {
+                      "label": "Products",
+                      "value": "P, Q"
+                    },
+                    {
+                      "label": "Qualifying matches",
+                      "value": "none"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Products",
+                      "value": "P, Q"
+                    },
+                    {
+                      "label": "Qualifying matches",
+                      "value": "none"
+                    }
+                  ],
+                  "prompt": "After LEFT JOIN null extension, how many rows remain?",
+                  "options": [
+                    "0",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Both left rows are preserved with null right fields.",
+                  "next_state": [
+                    {
+                      "label": "Rows",
+                      "value": "P: NULL; Q: NULL"
+                    },
+                    {
+                      "label": "Count",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "candidate_binding": {
         "version": "research-1",
@@ -747,7 +855,142 @@
         "version": "cognitive-repair-v1",
         "role": "intervention",
         "discriminator": "add_percentage_changes",
-        "instruction": "A percentage is relative to a base. Multiply the original value by each change factor in sequence. An increase of 20% followed by a decrease of 20% gives 1.2×0.8=0.96 of the original, a 4% decrease. Adding signed percentage changes is exact only in special cases, not a general rule."
+        "instruction": "A percentage is relative to a base. Multiply the original value by each change factor in sequence. An increase of 20% followed by a decrease of 20% gives 1.2×0.8=0.96 of the original, a 4% decrease. Adding signed percentage changes is exact only in special cases, not a general rule.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "The moving percentage base",
+          "goal": "Compare equal signed changes with unequal changes.",
+          "scenarios": [
+            {
+              "label": "Rise then fall",
+              "setup": "Apply each percentage to the current amount, not the original one.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Step",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "₹200"
+                    }
+                  ],
+                  "prompt": "Increase the current amount by 15%. What is the new amount?",
+                  "options": [
+                    "₹240",
+                    "₹230"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply ₹200 by 1.15 to obtain ₹230.",
+                  "next_state": [
+                    {
+                      "label": "Step",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "₹230"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Step",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "₹230"
+                    }
+                  ],
+                  "prompt": "Decrease the current amount by 15%. What is the new amount?",
+                  "options": [
+                    "₹200",
+                    "₹195.5"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply ₹230 by 0.85 to obtain ₹195.5.",
+                  "next_state": [
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "₹195.5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Two increases",
+              "setup": "Apply each percentage to the current amount, not the original one.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Step",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "₹400"
+                    }
+                  ],
+                  "prompt": "Increase the current amount by 10%. What is the new amount?",
+                  "options": [
+                    "₹450",
+                    "₹440"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply ₹400 by 1.1 to obtain ₹440.",
+                  "next_state": [
+                    {
+                      "label": "Step",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "₹440"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Step",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "₹440"
+                    }
+                  ],
+                  "prompt": "Increase the current amount by 25%. What is the new amount?",
+                  "options": [
+                    "₹540",
+                    "₹550"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply ₹440 by 1.25 to obtain ₹550.",
+                  "next_state": [
+                    {
+                      "label": "Step",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Amount",
+                      "value": "₹550"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "candidate_binding": {
         "version": "research-1",
