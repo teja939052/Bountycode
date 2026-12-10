@@ -239,4 +239,21 @@ describe("Supabase Auth REST client", () => {
   });
 
 
+  it("distinguishes rejected Supabase MFA challenges from incorrect six-digit codes", async () => {
+    const id = "00000000-0000-4000-8000-000000000001";
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => session() })
+      .mockResolvedValueOnce({
+        ok: false, status: 401,
+        json: async () => ({ msg: "Authentication failed" }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithPassword("owner@example.edu", "not-a-real-password");
+    await expect(client.verifyTotpFactor(id, "123456")).rejects.toThrow("Sign in again with Google");
+    expect(fetchMock.mock.calls[1][0]).toContain("/challenge");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+
 });
