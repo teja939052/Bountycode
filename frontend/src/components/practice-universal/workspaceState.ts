@@ -41,3 +41,32 @@ export function functionStarter(language: string, rawContract: unknown): string 
 export function isCurrentExecution(version: number, currentVersion: number) {
   return version === currentVersion;
 }
+
+export type VerifiedSubmissionResult = {
+  score: number;
+  passed: boolean;
+  results: Array<Record<string, unknown>>;
+};
+
+/** Normalize server verdicts without ever forwarding hidden test payloads. */
+export function normalizeVerifiedSubmission(raw: unknown): VerifiedSubmissionResult {
+  const value = raw && typeof raw === "object" ? raw as Record<string, unknown> : {};
+  const rawResults = Array.isArray(value.test_results)
+    ? value.test_results
+    : Array.isArray(value.results) ? value.results : [];
+  const results = rawResults.map((item) => {
+    const result = item && typeof item === "object" ? item as Record<string, unknown> : {};
+    return {
+      passed: Boolean(result.passed ?? result.is_correct ?? false),
+      input: result.input,
+      expected: result.expected,
+      actual: result.actual,
+      execution_time: result.execution_time,
+    };
+  });
+  return {
+    score: typeof value.score === "number" && Number.isFinite(value.score) ? value.score : 0,
+    passed: Boolean(value.passed ?? value.all_passed ?? false),
+    results,
+  };
+}

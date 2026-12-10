@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { draftKey, functionStarter, isCurrentExecution } from "./workspaceState";
+import { draftKey, functionStarter, isCurrentExecution, normalizeVerifiedSubmission } from "./workspaceState";
 
 describe("coding workspace state boundaries", () => {
   it("scopes drafts by user and canonical question", () => {
@@ -20,5 +20,16 @@ describe("coding workspace state boundaries", () => {
   it("rejects results from an older execution generation", () => {
     expect(isCurrentExecution(3, 3)).toBe(true);
     expect(isCurrentExecution(2, 3)).toBe(false);
+  });
+  it("normalizes visible results without forwarding hidden cases", () => {
+    const result = normalizeVerifiedSubmission({
+      score: 80,
+      passed: true,
+      results: [{ passed: true, input: "1", expected: "1", actual: "1" }],
+      hidden_results: [{ passed: false, input: "secret", expected: "secret", actual: "wrong" }],
+    });
+    expect(result.results).toHaveLength(1);
+    expect(result.results[0].input).toBe("1");
+    expect(result.results[0]).not.toHaveProperty("hidden_results");
   });
 });

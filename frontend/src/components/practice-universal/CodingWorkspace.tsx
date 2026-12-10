@@ -14,7 +14,7 @@ import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
 import CaptainBytePanel from "@/components/captain-byte/CaptainBytePanel";
 import useAuthStore from "@/store/authStore";
-import { draftKey, functionStarter, isCurrentExecution, LANGUAGE_STARTERS, readDrafts } from "./workspaceState";
+import { draftKey, functionStarter, isCurrentExecution, LANGUAGE_STARTERS, normalizeVerifiedSubmission, readDrafts } from "./workspaceState";
 
 // ─── Code Editor Component ─────────────────────────────────────────────
 
@@ -216,6 +216,8 @@ interface CodingWorkspaceProps {
     difficulty?: string;
     canonicalSkillId?: string;
     questionId?: string;
+    maxAttempts?: number;
+    hints?: Array<{ level: number; text: string }>;
   };
   studentState?: {
     attempts: number;
@@ -246,6 +248,8 @@ export default function CodingWorkspace({
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
   const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
+  const [attemptCount, setAttemptCount] = useState(studentState?.attempts ?? 0);
+  const [hintLevel, setHintLevel] = useState(studentState?.hintsUsed ?? 0);
   const timeStarted = useRef<number | null>(null);
   const [runError, setRunError] = useState("");
   const [localPractice, setLocalPractice] = useState(false);
@@ -254,6 +258,7 @@ export default function CodingWorkspace({
   const abortRef = useRef<AbortController | null>(null);
   const executionVersionRef = useRef(0);
   const hydratedDraftKeyRef = useRef<string | null>(null);
+  const submissionInFlightRef = useRef(false);
 
   useEffect(() => {
     const key = draftKey(userId, configuration.questionId);
@@ -268,9 +273,12 @@ export default function CodingWorkspace({
     setCode(nextDrafts[language]);
     setResults([]);
     setSubmissionResult(null);
+    setAttemptCount(studentState?.attempts ?? 0);
+    setHintLevel(studentState?.hintsUsed ?? 0);
+    submissionInFlightRef.current = false;
     setCustomOutput(null);
     setRunError("");
-  }, [userId, configuration.questionId, language, starterCode, configuration.browserFunction]);
+  }, [userId, configuration.questionId, language, starterCode, configuration.browserFunction, studentState?.attempts, studentState?.hintsUsed]);
 
   useEffect(() => {
     const key = draftKey(userId, configuration.questionId);
@@ -360,18 +368,19 @@ export default function CodingWorkspace({
   }, [code, currentLanguage, drafts, language, initialStarter, configuration.browserFunction]);
 
   const handleSubmit = useCallback(async () => {
+    if (submissionInFlightRef.current || submissionResult?.passed || (configuration.maxAttempts !== undefined && attemptCount >= configuration.maxAttempts)) return;
+    submissionInFlightRef.current = true;
     setRunning(true);
+    const version = executionVersionRef.current;
     try {
       const data = onVerifiedSubmit
         ? await onVerifiedSubmit({ code, language: currentLanguage })
         : configuration.questionId
           ? await api.questions.submitCode(configuration.questionId, { code, language: currentLanguage })
           : (() => { throw new Error("This practice item has no canonical question ID or verified submit handler."); })();
-      const result = {
-        score: data.score ?? 0,
-        passed: data.passed ?? false,
-        results: data.test_results || [],
-      };
+      if (!isCurrentExecution(version, executionVersionRef.current)) return;
+      const result = normalizeVerifiedSubmission(data);
+      setAttemptCount((count) => count + 1);
       setSubmissionResult(result);
       onSubmit?.({ code, language: currentLanguage, score: result.score, passed: result.passed, results: result.results });
       onComplete?.({
@@ -382,18 +391,22 @@ export default function CodingWorkspace({
           language: currentLanguage,
           testResults: result.results,
           timeSpent: timeStarted.current ? Math.floor((Date.now() - timeStarted.current) / 1000) : 0,
-          attempts: studentState?.attempts ?? 1,
-          hintsUsed: studentState?.hintsUsed ?? 0,
+          attempts: attemptCount + 1,
+          hintsUsed: hintLevel,
         },
       });
     } catch (err: any) {
-      console.error(err);
+      if (isCurrentExecution(version, executionVersionRef.current)) {
+        setRunError(err?.detail || err?.message || "Verified submission failed. Your draft is saved; try again.");
+      }
     } finally {
-      setRunning(false);
+      submissionInFlightRef.current = false;
+      if (isCurrentExecution(version, executionVersionRef.current)) setRunning(false);
     }
-  }, [code, currentLanguage, configuration.questionId, studentState, onSubmit, onComplete, onVerifiedSubmit]);
+  }, [code, currentLanguage, configuration.questionId, configuration.maxAttempts, attemptCount, hintLevel, submissionResult?.passed, studentState, onSubmit, onComplete, onVerifiedSubmit]);
 
   const handleHint = useCallback((level: number) => {
+    setHintLevel((current) => Math.max(current, level));
     onHint?.(level);
   }, [onHint]);
 
@@ -482,8 +495,8 @@ export default function CodingWorkspace({
       <div className="border-t border-brand-primary/10 bg-white px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-4 text-xs text-brand-muted">
-            <span>Attempts: {studentState?.attempts ?? 1}</span>
-            <span>Hints: {studentState?.hintsUsed ?? 0}</span>
+            <span>Attempts: {attemptCount}{configuration.maxAttempts !== undefined ? `/${configuration.maxAttempts}` : ""}</span>
+            <span>Hints: {hintLevel}</span>
             <span>Time: {timeSpent}s</span>
           </div>
           <div className="flex items-center gap-3">
@@ -492,7 +505,10 @@ export default function CodingWorkspace({
               Reset
             </Button>
             {running && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-2" />Cancel</Button>}
-            <Button variant="primary" size="sm" disabled={running || submissionResult?.passed} onClick={handleSubmit}>
+            <Button variant="outline" size="sm" disabled={running || hintLevel >= (configuration.hints?.length ?? 0)} onClick={() => handleHint(hintLevel + 1)}>
+              Hint
+            </Button>
+            <Button variant="primary" size="sm" disabled={running || submissionResult?.passed || (configuration.maxAttempts !== undefined && attemptCount >= configuration.maxAttempts)} onClick={handleSubmit}>
               {submissionResult?.passed ? <CheckCircle2 size={14} className="mr-2" /> : <ArrowRight size={14} className="mr-2" />}
               {submissionResult?.passed ? "Solved!" : "Submit Solution"}
             </Button>
@@ -514,6 +530,12 @@ export default function CodingWorkspace({
             </span>
             <span className="text-[10px] font-mono text-brand-muted ml-auto">Score: {submissionResult.score}%</span>
           </div>
+        </div>
+      )}
+
+      {configuration.hints && hintLevel > 0 && (
+        <div className="mx-4 mb-3 rounded-xl border border-brand-primary/10 bg-brand-bg p-3 text-sm text-text-muted">
+          {configuration.hints.slice(0, hintLevel).map((hint) => <p key={hint.level}>Hint {hint.level}: {hint.text}</p>)}
         </div>
       )}
 

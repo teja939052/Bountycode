@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { CodingWorkspace } from "@/components/practice-universal";
 import api from "@/services/api";
 
@@ -49,22 +50,28 @@ function serializeExpected(output: unknown): string {
  * browser-visible test results as authority.
  */
 export function CodingWorkshopPage({ language, lessonId, exerciseData, onComplete }: CodingWorkshopPageProps) {
+  const [attempts, setAttempts] = useState(0);
+  const [hintsUsed, setHintsUsed] = useState(0);
   const testCases = exerciseData.testCases.map((test) => ({
     input: serializeInput(test.input),
     expected: serializeExpected(test.expected),
   }));
 
   const submitVerified = async ({ code, language: submittedLanguage }: { code: string; language: string }) => {
+    if (!Number.isInteger(exerciseData.stepIndex) && !exerciseData.stepId) {
+      throw new Error("This lesson exercise is missing its canonical step identity. It cannot be graded safely.");
+    }
     const result = await api.lesson.submitBuild(lessonId, {
       code,
       function_name: exerciseData.functionName || "main",
       language: submittedLanguage,
       step_index: exerciseData.stepIndex,
+      step_id: exerciseData.stepId,
     });
     return {
       score: Number(result.score ?? result.hidden_pass_rate ?? 0),
       passed: Boolean(result.passed ?? result.all_passed ?? false),
-      results: result.results ?? result.hidden_results ?? [],
+      results: result.results ?? [],
     };
   };
 
@@ -84,11 +91,13 @@ export function CodingWorkshopPage({ language, lessonId, exerciseData, onComplet
           functionName: exerciseData.functionName,
           browserFunction: exerciseData.browserFunction,
           difficulty: "lesson",
+          maxAttempts: exerciseData.maxAttempts,
+          hints: exerciseData.hints,
         }}
-        studentState={{ attempts: 0, hintsUsed: 0, timeSpentSeconds: 0 }}
-        onSubmit={() => undefined}
+        studentState={{ attempts, hintsUsed, timeSpentSeconds: 0 }}
+        onSubmit={() => setAttempts((current) => current + 1)}
         onVerifiedSubmit={submitVerified}
-        onHint={() => undefined}
+        onHint={(level) => setHintsUsed((current) => Math.max(current, level))}
         onComplete={(result) => onComplete(result.passed)}
       />
     </div>

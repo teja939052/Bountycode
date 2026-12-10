@@ -37,6 +37,7 @@ class BuildSubmitRequest(BaseModel):
     function_name: str = Field(..., min_length=1, max_length=64)
     language: str = Field(default="python", min_length=2, max_length=32)
     step_index: Optional[int] = None
+    step_id: Optional[str] = Field(default=None, min_length=1, max_length=128)
 
 
 class PredictRequest(BaseModel):
@@ -94,10 +95,16 @@ async def submit_build(slug: str, req: BuildSubmitRequest, user=Depends(get_curr
     lesson = svc.get_lesson()
     steps = lesson["guided_build"]["steps"]
 
-    if req.step_index is not None:
+    if req.step_id is not None:
+        step = next((candidate for candidate in steps if str(candidate.get("step_id", candidate.get("id", ""))) == req.step_id), None)
+        if step is None:
+            raise HTTPException(status_code=422, detail="Unknown lesson build step")
+    elif req.step_index is not None:
+        if req.step_index < 0 or req.step_index >= len(steps):
+            raise HTTPException(status_code=422, detail="Invalid lesson build step index")
         step = steps[req.step_index]
     else:
-        step = steps[-1]
+        raise HTTPException(status_code=422, detail="A canonical lesson build step is required")
 
     result = await svc.submit_build_step(
         user_code=req.code,
