@@ -684,12 +684,23 @@ class UserLearningProgressRepository(RepositoryBase):
 
     async def update(
         self,
+        user_id: UUID,
         module_id: UUID,
         updates: dict,
     ) -> Optional[UserLearningProgress]:
+        """Update ONLY the authenticated user's progress for this module.
+
+        A module_id alone is shared by every enrolled student, so omitting
+        user_id permits mass cross-account writes.
+        """
+        if "user_id" in updates or "module_id" in updates or "id" in updates:
+            raise ValueError("Progress identity fields cannot be modified")
         result = await self.session.execute(
             update(UserLearningProgress)
-            .where(UserLearningProgress.module_id == module_id)
+            .where(
+                UserLearningProgress.user_id == user_id,
+                UserLearningProgress.module_id == module_id,
+            )
             .values(**updates)
             .returning(UserLearningProgress)
         )
