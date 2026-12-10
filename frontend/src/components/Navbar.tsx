@@ -14,7 +14,6 @@ import {
   Code2,
   Sparkles,
   LayoutDashboard,
-  Home,
   MessageSquare,
   Calendar,
   Trophy,
@@ -32,10 +31,9 @@ import {
    Resume/ATS/Cover Letter appear ONLY under Career (no duplication). */
 const PRIMARY_LINKS: NavItem[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/hub", label: "Home", icon: Home },
-  { to: "/prepare", label: "Prepare", icon: BookOpen },
-  { to: "/practice", label: "Practice", icon: Code2 },
-  { to: "/compete", label: "Compete", icon: Trophy },
+  { to: "/prepare?area=companies", label: "Placements", icon: Briefcase },
+  { to: "/prepare?area=journey", label: "Journey", icon: BookOpen },
+  { to: "/prepare?area=practice", label: "Practice", icon: Code2 },
 ];
 
 export default function Navbar() {
@@ -65,8 +63,6 @@ export default function Navbar() {
         { to: "/coding", label: "Coding Challenge", icon: Code2 },
         { to: "/compiler", label: "Compiler", icon: Code2 },
         { to: "/daily-drill", label: "Daily Drill", icon: Calendar },
-        { to: "/daily-challenge", label: "Daily Challenge", icon: Trophy },
-        { to: "/challenge-packs", label: "Challenge Packs", icon: List },
         { to: "/dsa-visualizer", label: "DSA Visualizer", icon: Brain },
       ],
     },
@@ -107,8 +103,6 @@ export default function Navbar() {
         { to: "/placement-calendar", label: "Placement Calendar", icon: Calendar },
         { to: "/placement-drives", label: "Placement Drives", icon: Calendar },
         { to: "/alumni-experiences", label: "Alumni Experiences", icon: User },
-        { to: "/leaderboard", label: "Leaderboard", icon: Trophy },
-        { to: "/contests", label: "Contests", icon: Trophy },
       ],
     },
     {
