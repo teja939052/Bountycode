@@ -76,3 +76,32 @@ def evidence_coverage(observations, *, history_truncated=False):
             "A gap between assessments does not prove absence of other study.",
             "Observed families do not certify transfer or mastery.",
             "No experimental model is used to assign student activities."]}
+
+
+def record_exposure(state, question):
+    """Store reviewed family exposure when the released item is shown, not only answered."""
+    snapshot=mapping_snapshot(question)
+    state=dict(state or {})
+    if snapshot is None:
+        state.pop("cognitive_mapping",None)
+        return state
+    families={f for f in state.get("seen_cognitive_families",[]) if isinstance(f,str) and f}
+    families.add(snapshot["family"])
+    return {**state,"cognitive_mapping":snapshot,"seen_cognitive_families":sorted(families)}
+
+
+def observed_families(states):
+    families=set()
+    for state in states:
+        if not isinstance(state,dict):
+            continue
+        mapping=state.get("cognitive_mapping")
+        if isinstance(mapping,dict) and isinstance(mapping.get("family"),str) and mapping["family"]:
+            families.add(mapping["family"])
+        families.update(f for f in state.get("seen_cognitive_families",[]) if isinstance(f,str) and f)
+    return families
+
+
+def family_available(question, seen):
+    mapping=mapping_snapshot(question)
+    return mapping is None or mapping["family"] not in seen
