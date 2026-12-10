@@ -519,6 +519,13 @@
       "status": "PROPOSED"
     },
     {
+      "id": "dsa.arrays.accumulator_invariant",
+      "skill_id": "dsa.arrays",
+      "principle": "For a nonempty signed array, initialize the maximum from a valid candidate or a proven lower bound, then preserve the processed-prefix maximum.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "dsa.bfs.discovery_invariant",
       "skill_id": "dsa.bfs",
       "principle": "Mark discovery when enqueuing to prevent duplicate insertions; dequeue marking with dedup can still preserve reachability.",
@@ -530,6 +537,25 @@
       "skill_id": "dsa.bfs",
       "principle": "FIFO first discovery gives shortest edge distance in an unweighted graph.",
       "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.absence",
+      "skill_id": "dsa.binary_search",
+      "principle": "Exact-search absence follows from exhausting candidates or a final failed equality check, according to the bound convention.",
+      "prerequisites": [
+        "dsa.binary_search.termination",
+        "dsa.binary_search.direction"
+      ],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.direction",
+      "skill_id": "dsa.binary_search",
+      "principle": "Discard only candidates ruled out by the ordering and the stated search contract.",
+      "prerequisites": [
+        "dsa.binary_search.sortedness"
+      ],
       "status": "PROPOSED"
     },
     {
@@ -601,6 +627,15 @@
       "skill_id": "dsa.binary_search",
       "principle": "Ordering or a proven monotone predicate permits safe elimination.",
       "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.binary_search.termination",
+      "skill_id": "dsa.binary_search",
+      "principle": "Every unsuccessful iteration strictly decreases the candidate interval under its specified bounds convention.",
+      "prerequisites": [
+        "dsa.binary_search.sortedness"
+      ],
       "status": "PROPOSED"
     },
     {
@@ -785,6 +820,13 @@
       "id": "dsa.graph.all_component_coverage",
       "skill_id": "dsa.graph",
       "principle": "Start a traversal at every unseen vertex, including isolated ones.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.graph.discovery_invariant",
+      "skill_id": "dsa.graph",
+      "principle": "Under a graph traversal discovery contract, record discovery before scheduling a vertex to prevent duplicate frontier insertions.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -1712,6 +1754,13 @@
       "status": "PROPOSED"
     },
     {
+      "id": "reasoning.syllogisms.direction_of_implication",
+      "skill_id": "reasoning.syllogisms",
+      "principle": "Set inclusion or implication is directional; its converse needs separate evidence.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "resume.content_quality.verifiable_result_claim",
       "skill_id": "resume.content_quality",
       "principle": "Describe actual action and evidence; quantify only measured outcomes.",
@@ -2021,7 +2070,9 @@
       "title": "Sorted search",
       "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
       "components": [
-        "dsa.binary_search.sortedness"
+        "dsa.binary_search.sortedness",
+        "dsa.binary_search.direction",
+        "dsa.binary_search.absence"
       ],
       "contract": "Ordering or a proven monotone predicate permits safe elimination.",
       "review_status": "UNVERIFIED"
@@ -2033,7 +2084,8 @@
       "title": "Interval invariant",
       "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_binary_search.json",
       "components": [
-        "dsa.binary_search.half_open_lower_bound_invariant"
+        "dsa.binary_search.half_open_lower_bound_invariant",
+        "dsa.binary_search.termination"
       ],
       "contract": "In [l,r), indices below l are infeasible and indices at or above r are feasible; shrink until l=r.",
       "review_status": "UNVERIFIED"
