@@ -205,16 +205,37 @@ describe("Supabase Auth REST client", () => {
     const id = "00000000-0000-4000-8000-000000000001";
     const fetchMock = vi.fn()
       .mockResolvedValueOnce({ ok: true, json: async () => session() })
-      .mockResolvedValueOnce({ ok: true, json: async () => ([
-        { id, factor_type: "totp", status: "unverified" },
-      ]) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({
+        id: "00000000-0000-4000-8000-000000000099",
+        factors: [{ id, factor_type: "totp", status: "unverified" }],
+      }) })
       .mockResolvedValueOnce({ ok: true, json: async () => ({}) });
     vi.stubGlobal("fetch", fetchMock);
     const client = await import("./supabaseClient");
     await client.signInWithPassword("owner@example.edu", "not-a-real-password");
     await client.removeUnverifiedTotpFactor(id);
+    expect(fetchMock.mock.calls[1][0]).toBe("https://test.supabase.co/auth/v1/user");
     expect(fetchMock.mock.calls[2][0]).toBe("https://test.supabase.co/auth/v1/factors/" + id);
     expect(fetchMock.mock.calls[2][1].method).toBe("DELETE");
+  });
+
+
+  it("retrieves current user's pending TOTP factors from /user, never GET /factors (405)", async () => {
+    const id = "00000000-0000-4000-8000-000000000002";
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => session() })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({
+        id: "00000000-0000-4000-8000-000000000099",
+        factors: [{ id, factor_type: "totp", status: "unverified" }],
+      }) });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithPassword("owner@example.edu", "not-a-real-password");
+    const factors = await client.listTotpFactors();
+    expect(factors).toHaveLength(1);
+    expect(factors[0].status).toBe("unverified");
+    expect(fetchMock.mock.calls[1][0]).toBe("https://test.supabase.co/auth/v1/user");
+    expect(fetchMock.mock.calls.map(call => call[0])).not.toContain("https://test.supabase.co/auth/v1/factors");
   });
 
 
