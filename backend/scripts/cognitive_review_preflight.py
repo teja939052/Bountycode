@@ -16,7 +16,7 @@ from app.services.cognitive_checks import check_mapping
 ROOT=Path(__file__).resolve().parents[1]/"app/data/research"
 BANKS=("binary_search_repair_candidates.json","dsa_misconception_curriculum_v1.json",
        "cross_domain_misconception_curriculum_v1.json","cognitive_context_checks_v1.json",
-       "cognitive_core_subject_repairs_v1.json")
+       "cognitive_core_subject_repairs_v1.json","cognitive_linked_structures_repairs_v1.json")
 
 
 def inspect(banks):
