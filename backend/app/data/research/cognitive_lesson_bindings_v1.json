@@ -47,9 +47,103 @@
       "path": "app/data/intake/experience_v1/consolidated/kinetic_sql_v2_foundations.json",
       "git_blob_sha": "4dae5e4de46de758a931375a4486c5ea32101bc2",
       "count": 10
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "git_blob_sha": "8ba455a35dd32b6ab425b1cd7152ecab8543b221",
+      "count": 46
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "git_blob_sha": "16fabe0467af5893ebf5ca8485f86537d517b0ec",
+      "count": 20
     }
   ],
   "components": [
+    {
+      "id": "aptitude.compound_interest.changing_principal",
+      "skill_id": "aptitude.compound_interest",
+      "principle": "Compound interest multiplies the balance by the per-period growth factor.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "aptitude.fractions_decimals.common_denominator",
+      "skill_id": "aptitude.fractions_decimals",
+      "principle": "Equivalent fractions preserve value; addition requires a common denominator.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "aptitude.marked_price_discounts.marked_price_base",
+      "skill_id": "aptitude.marked_price_discounts",
+      "principle": "Discount is measured relative to the marked price; net price retains the remaining fraction.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "aptitude.number_systems.place_value",
+      "skill_id": "aptitude.number_systems",
+      "principle": "A digit contributes digit times its place weight.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "aptitude.percentage_fundamentals.percent_base",
+      "skill_id": "aptitude.percentage_fundamentals",
+      "principle": "A percent is a proportion of a specified base.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "aptitude.profit_loss.cost_price_base",
+      "skill_id": "aptitude.profit_loss",
+      "principle": "Profit and loss percentages ordinarily use cost price as the denominator.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "aptitude.relative_speed.speed_time_distance",
+      "skill_id": "aptitude.relative_speed",
+      "principle": "Distance equals speed times elapsed time under constant speed; compare relative motion with signed velocities.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "aptitude.simple_interest.fixed_principal",
+      "skill_id": "aptitude.simple_interest",
+      "principle": "Simple interest accrues on the original principal for each period.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "aptitude.work_rate.work_rate_inverse",
+      "skill_id": "aptitude.work_rate",
+      "principle": "For fixed work, rate is reciprocal of completion time; independent rates add.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.for_loops.exclusive_stop",
+      "skill_id": "coding.for_loops",
+      "principle": "range excludes stop and follows the specified signed step.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.scope.local_binding_resolution",
+      "skill_id": "coding.scope",
+      "principle": "A name's scope determines which binding is read or updated.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.types.signed_floor_division",
+      "skill_id": "coding.types",
+      "principle": "Python integer floor division rounds toward negative infinity; remainder follows n=q*d+r.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
     {
       "id": "dsa.bfs.discovery_invariant",
       "skill_id": "dsa.bfs",
@@ -701,6 +795,41 @@
       "id": "dsa.sorting.stable_equal_keys",
       "skill_id": "dsa.sorting",
       "principle": "Equal-key records retain original relative order.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "python.mutable_immutable.stable_hash_contract",
+      "skill_id": "python.mutable_immutable",
+      "principle": "Hashable keys need stable hash and equality throughout use.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "python.object_references.deep_copy_graph",
+      "skill_id": "python.object_references",
+      "principle": "Deep copy recursively copies supported nested objects and preserves internal sharing via memoization.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "python.object_references.identity_vs_equality",
+      "skill_id": "python.object_references",
+      "principle": "Identity asks whether two references name one object; equality compares values according to the type.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "python.object_references.shallow_nested_alias",
+      "skill_id": "python.object_references",
+      "principle": "A shallow copy creates a new outer container but shares nested references.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "python.object_references.shared_object_identity",
+      "skill_id": "python.object_references",
+      "principle": "Two names may refer to the same mutable object; rebinding differs from mutation.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -2123,6 +2252,210 @@
         "sql.full_outer_join.both_side_preservation"
       ],
       "contract": "Full outer join preserves unmatched rows on both sides.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.python.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.types",
+      "title": "Numbers",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "components": [
+        "coding.types.signed_floor_division"
+      ],
+      "contract": "Python integer floor division rounds toward negative infinity; remainder follows n=q*d+r.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.python.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "python.object_references",
+      "title": "Aliasing",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "components": [
+        "python.object_references.shared_object_identity"
+      ],
+      "contract": "Two names may refer to the same mutable object; rebinding differs from mutation.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.python.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "python.object_references",
+      "title": "Shallow copy",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "components": [
+        "python.object_references.shallow_nested_alias"
+      ],
+      "contract": "A shallow copy creates a new outer container but shares nested references.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.python.012.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "python.object_references",
+      "title": "Deep copy",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "components": [
+        "python.object_references.deep_copy_graph"
+      ],
+      "contract": "Deep copy recursively copies supported nested objects and preserves internal sharing via memoization.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.python.017.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.for_loops",
+      "title": "Range",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "components": [
+        "coding.for_loops.exclusive_stop"
+      ],
+      "contract": "range excludes stop and follows the specified signed step.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.python.022.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.scope",
+      "title": "Scope",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "components": [
+        "coding.scope.local_binding_resolution"
+      ],
+      "contract": "A name's scope determines which binding is read or updated.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.python.041.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "python.object_references",
+      "title": "Equality and identity",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "components": [
+        "python.object_references.identity_vs_equality"
+      ],
+      "contract": "Identity asks whether two references name one object; equality compares values according to the type.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.python.042.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "python.mutable_immutable",
+      "title": "Hashability",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_python_v2_core.json",
+      "components": [
+        "python.mutable_immutable.stable_hash_contract"
+      ],
+      "contract": "Hashable keys need stable hash and equality throughout use.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.001.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.number_systems",
+      "title": "Number systems",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.number_systems.place_value"
+      ],
+      "contract": "A digit contributes digit times its place weight.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.004.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.fractions_decimals",
+      "title": "Fractions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.fractions_decimals.common_denominator"
+      ],
+      "contract": "Equivalent fractions preserve value; addition requires a common denominator.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.percentage_fundamentals",
+      "title": "Percentages",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.percentage_fundamentals.percent_base"
+      ],
+      "contract": "A percent is a proportion of a specified base.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.008.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.profit_loss",
+      "title": "Profit loss",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.profit_loss.cost_price_base"
+      ],
+      "contract": "Profit and loss percentages ordinarily use cost price as the denominator.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.marked_price_discounts",
+      "title": "Discount",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.marked_price_discounts.marked_price_base"
+      ],
+      "contract": "Discount is measured relative to the marked price; net price retains the remaining fraction.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.simple_interest",
+      "title": "Simple interest",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.simple_interest.fixed_principal"
+      ],
+      "contract": "Simple interest accrues on the original principal for each period.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.compound_interest",
+      "title": "Compound interest",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.compound_interest.changing_principal"
+      ],
+      "contract": "Compound interest multiplies the balance by the per-period growth factor.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.019.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.work_rate",
+      "title": "Time work",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.work_rate.work_rate_inverse"
+      ],
+      "contract": "For fixed work, rate is reciprocal of completion time; independent rates add.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.quant.021.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "aptitude.relative_speed",
+      "title": "Speed distance time",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
+      "components": [
+        "aptitude.relative_speed.speed_time_distance"
+      ],
+      "contract": "Distance equals speed times elapsed time under constant speed; compare relative motion with signed velocities.",
       "review_status": "UNVERIFIED"
     }
   ]
