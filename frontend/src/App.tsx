@@ -69,7 +69,6 @@ import {
   CodingChallenge,
   Settings,
   History,
-  Leaderboard,
   DailyDrill,
   StudyGroups,
   Predictor,
@@ -86,14 +85,12 @@ import {
   SolveProblem,
   ForgotPassword,
   ResetPassword,
-  MonthlyContests,
   IndianPlacement,
   TowerDashboard,
   StudyTimer,
   CTDiagnosticPage,
   StudyGoals,
   ProblemOfTheDay,
-  DailyChallenge,
   DSAVisualizer,
   ResumeATS,
   MockOA,
@@ -120,11 +117,9 @@ import {
    AdminContent,
    MyAssignments,
    AIMentor,
-   ChallengePacks,
    Home,
    Prepare,
    Practice,
-   Compete,
    Career,
    Community,
    Concepts,
@@ -232,7 +227,6 @@ function AnimatedRoutes() {
         <Route path="/sql-practice" element={<SQLPracticeStudio />} />
         <Route path="/mistake-notebook" element={<MistakeNotebook />} />
         <Route path="/ct-diagnostic" element={<CTDiagnosticPage />} />
-        <Route path="/compete" element={<Compete />} />
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
         <Route path="/prepare/practice/:questionId" element={<ReleasedPracticePage />} />
@@ -451,22 +445,6 @@ function AnimatedRoutes() {
             </FeatureErrorBoundary>
           }
         />
-        <Route
-          path="/daily-challenge"
-          element={
-            <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
-          path="/daily-challenge/leaderboard"
-          element={
-            <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
-            </FeatureErrorBoundary>
-          }
-        />
         {/* System Design & Company Prep */}
         <Route
           path="/system-design"
@@ -488,8 +466,6 @@ function AnimatedRoutes() {
         <Route path="/settings" element={<Settings />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/history" element={<History />} />
-        <Route path="/leaderboard" element={<Leaderboard />} />
-        <Route path="/contests" element={<MonthlyContests />} />
 
         {/* Question Bank Routes */}
         <Route
@@ -561,14 +537,6 @@ function AnimatedRoutes() {
           element={
             <FeatureErrorBoundary featureName="Compiler">
               <CodePlayground />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
-          path="/challenge-packs"
-          element={
-            <FeatureErrorBoundary featureName="Question Bank">
-              <ChallengePacks />
             </FeatureErrorBoundary>
           }
         />
@@ -763,7 +731,6 @@ function AnimatedRoutes() {
         {/* Removed-page redirects (August 2026 cleanup) — keep old links alive */}
         <Route path="/academy" element={<Navigate to="/prepare?area=journey" replace />} />
         <Route path="/journey" element={<Navigate to="/prepare?area=journey" replace />} />
-        <Route path="/rank" element={<Navigate to="/leaderboard" replace />} />
         <Route path="/company-prep" element={<Navigate to="/prepare?area=companies" replace />} />
         <Route path="/quiz" element={<Navigate to="/question-bank" replace />} />
         <Route path="/levels" element={<Navigate to="/tower" replace />} />
