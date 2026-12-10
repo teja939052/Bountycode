@@ -6,7 +6,7 @@ from sqlalchemy import select
 from app.models.learning import LearningSession, RepairMission, Skill, QuestionEncounter
 from app.services.released_assessment import _lock_user, _seen
 from app.services.question_store import cognitive_protocol_items, get_grading_question
-from app.services.cognitive_protocol import PROTOCOL_VERSION, protocol_item, select_item, next_stage
+from app.services.cognitive_protocol import PROTOCOL_VERSION, protocol_item, select_item, next_stage, diagnostic_state, reviewed_distractor
 from app.services.cognitive_evidence import observed_families, record_exposure
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
@@ -38,6 +38,9 @@ def _dto(row,mission,skill,q=None):
             "verified":mission.status=="completed" and bool(row and row.completed),
             "history_count":len(history),"feedback":(history[-1].get("feedback") if history else None)}
     if q and current:
+        meta=current["mapping"]
+        if stage=="intervention" and meta.get("instruction"):
+            result["instruction"]=meta["instruction"]
         result["question"]={"id":q["id"],"version":q["version"],"encounter_id":current["encounter"],
             "prompt":q["question"],"format":"single",
             "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]}
@@ -50,6 +53,28 @@ async def _question(session,row,skill):
     if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
         raise HTTPException(409,"The reviewed release changed; this repair remains open.")
     return q
+
+async def _preferred_discriminator(session,uid,mission_id,skill):
+    """Find the triggering accepted assessment, and re-read its exact release."""
+    rows=(await session.execute(select(LearningSession).where(
+        LearningSession.user_id==uid,LearningSession.state=="independent_assessment",
+        LearningSession.completed.is_(True),
+        LearningSession.step_results["result"]["new_repair_mission_id"].astext==str(mission_id)
+    ).order_by(LearningSession.completed_at.desc(),LearningSession.id.desc()).limit(8))).scalars().all()
+    for row in rows:
+        result=(row.step_results or {}).get("result") or {}
+        submission=(row.step_results or {}).get("submission") or {}
+        if (result.get("status")!="accepted" or result.get("correct") is not False
+            or not result.get("attempt_id") or not row.lesson_id.startswith("released-assessment:")
+            or (row.simulation_states or {}).get("skill_id")!=skill):
+            continue
+        q=await get_grading_question(row.lesson_id.removeprefix("released-assessment:"),
+            session=session,version=row.content_version,allow_reserved=True)
+        if q and q["skill_id"]==skill:
+            target=reviewed_distractor(q,submission.get("option_id"))
+            if target:
+                return target
+    return None
 
 async def advance(session,uid,mission_id):
     mission,skill,row=await _owned(session,uid,mission_id)
@@ -67,8 +92,11 @@ async def advance(session,uid,mission_id):
         LearningSession.user_id==uid))).scalars().all()
     seen=await _seen(session,uid)
     families=observed_families(states)
-    q=select_item(await cognitive_protocol_items(session,skill),history,seen,families)
+    preferred=await _preferred_discriminator(session,uid,mission_id,skill) if not history else None
+    q=select_item(await cognitive_protocol_items(session,skill),history,seen,families,preferred=preferred)
     if not q:
+        if stage=="diagnostic" and diagnostic_state(history)[1] and not diagnostic_state(history)[3]:
+            return {**_dto(row,mission,skill),"stage":"uncertain","message":"The available probes did not establish a specific gap. Your mission stays open."}
         return {**_dto(row,mission,skill),"stage":"unavailable","message":"Not enough reviewed, unused repair material. Your mission stays open."}
     q=await get_grading_question(q["id"],session=session,version=q["version"],lock=True,
                                  allow_reserved=True,allow_protocol=True)
