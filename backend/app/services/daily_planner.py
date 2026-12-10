@@ -171,7 +171,7 @@ class DailyPlanner:
         user_id: str,
         study_budget_minutes: Optional[int] = None,
         target_date: Optional[date] = None,
-        *, snapshot: Optional[dict] = None,
+        *, snapshot: Optional[dict] = None, shadow_result: Optional[dict] = None,
     ) -> DailyPlan:
         """Generate a personalized daily study plan.
 
@@ -263,6 +263,7 @@ class DailyPlanner:
             practiced_skills=history["practiced_skills"],
             completed_content=history["completed_content"],
             general_deadline=general_deadline,
+            **({"shadow_result": shadow_result} if shadow_result is not None else {}),
         )
 
         # ── Convert Schedule → DailyPlan (backward-compatible format) ──
