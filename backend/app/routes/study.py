@@ -310,7 +310,6 @@ async def get_evidence_coverage(user=Depends(get_current_user)):
     uid = UUID(str(user["id"]))
     async with get_session_factory()() as session:
         rows = (await session.execute(select(LearningSession).where(
-            LearningSession.user_id == uid, LearningSession.state == "independent_assessment",
-            LearningSession.completed.is_(True), LearningSession.completed_at.is_not(None)
-        ).order_by(LearningSession.completed_at.desc(), LearningSession.id.desc()).limit(2001))).scalars().all()
+            LearningSession.user_id == uid, LearningSession.state.in_(["independent_assessment","cognitive_repair_protocol"])
+        ).order_by(LearningSession.updated_at.desc(), LearningSession.id.desc()).limit(2001))).scalars().all()
         return evidence_coverage(from_sessions(rows[:2000], uid), history_truncated=len(rows)>2000)
