@@ -145,3 +145,34 @@ def test_instruction_is_intervention_only():
     item=q("diagnostic","diagnostic")
     item["cognitive_protocol"]["instruction"]="Not allowed."
     assert protocol_item(item) is None
+
+
+def test_expanded_draft_inventory_matches_canonical_skills_and_does_not_serve():
+    from app.services.skill_taxonomy import is_canonical
+    root=Path(__file__).resolve().parents[1]/"app/data/research"
+    seen=set()
+    for name,count in (("dsa_misconception_curriculum_v1.json",64),("cross_domain_misconception_curriculum_v1.json",32)):
+        data=json.loads((root/name).read_text())
+        assert len(data["questions"])==count
+        for p in data["pathways"]:
+            assert is_canonical(p["skill"])
+            qs=[q for q in data["questions"] if q["cognitive_protocol"]["discriminator"]==p["id"]]
+            assert [sum(q["cognitive_protocol"]["role"]==role for q in qs) for role in ("diagnostic","intervention","retest")]==[2,2,4]
+            for raw in qs:
+                assert raw["id"] not in seen
+                seen.add(raw["id"])
+                assert raw["candidate_binding"]["skill_id"]==p["skill"]
+                assert raw["trust_status"]=="UNVERIFIED" and raw["serving_status"]=="UNPUBLISHED"
+                assert raw["cognitive_mapping"]["review_status"]=="UNVERIFIED"
+                assert raw["cognitive_protocol"]["review_status"]=="UNVERIFIED"
+                assert 0<=raw["correct_index"]<len(raw["options"])
+                assert len(raw["options"])==len(set(raw["options"]))
+                assert str(raw["correct_index"]) not in raw["cognitive_protocol"].get("signals",{})
+                # Simulate shape validation only; never promote the stored draft.
+                from copy import deepcopy
+                candidate=deepcopy(raw)
+                candidate.update(skill_id=p["skill"],format="single")
+                candidate["cognitive_mapping"]["review_status"]="HUMAN_REVIEWED"
+                candidate["cognitive_protocol"]["review_status"]="HUMAN_REVIEWED"
+                assert protocol_item(candidate) is not None
+                assert protocol_item(raw) is None
