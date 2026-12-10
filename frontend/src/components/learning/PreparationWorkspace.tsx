@@ -17,7 +17,7 @@ export function missionDestination(mission:Mission):string|null {
   if(mission.kind==="lesson")return "/lessons/"+encodeURIComponent(mission.content_id);
   if(mission.kind==="practice")return "/prepare/practice/"+encodeURIComponent(mission.content_id);
   if(mission.kind==="assessment"&&mission.skill_id)return "/prepare/assessment/"+encodeURIComponent(mission.skill_id);
-  if(mission.kind==="repair"&&mission.skill_id)return "/repair/"+encodeURIComponent(mission.skill_id);
+  if(mission.kind==="repair"&&mission.skill_id)return "/prepare/repair/"+encodeURIComponent(mission.skill_id);
   return null;
 }
 export function PreparationWorkspace({plan,onBudget,onLaunch}:{plan:DailyPlan;onBudget:(minutes:number,revision:number)=>Promise<void>;onLaunch:(mission:Mission,revision:number)=>Promise<void>}) {
