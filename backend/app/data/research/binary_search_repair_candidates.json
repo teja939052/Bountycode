@@ -47,15 +47,15 @@
       "type": "mcq",
       "topic": "Binary search",
       "difficulty": "medium",
-      "question": "An inclusive search has two candidates. Each iteration chooses floor((lo+hi)/2). A mismatch shows the lower candidate is too small. Which rule can repeat exactly the same comparison indefinitely?",
+      "question": "An inclusive binary-search trace repeats [lo=3, hi=4] after comparing index 3 and finding its value too small. Which interpretation is correct?",
       "options": [
-        "hi = mid - 1",
-        "lo = mid + 1",
-        "lo = mid",
-        "Return the matching index only on equality"
+        "The unchanged interval is safe and will eventually advance by itself",
+        "The search has violated its strict progress rule",
+        "The target has necessarily been found",
+        "The array must be unsorted"
       ],
-      "correct_index": 2,
-      "explanation": "When mid=lo, assigning lo=mid changes nothing.",
+      "correct_index": 1,
+      "explanation": "A deterministic midpoint rule repeats the same comparison if the bounds stay unchanged. Exclude index 3 by setting lo=mid+1.",
       "assessment_only": true,
       "trust_status": "UNVERIFIED",
       "serving_status": "UNPUBLISHED",
@@ -73,7 +73,7 @@
         "role": "diagnostic",
         "discriminator": "boundary_stall",
         "signals": {
-          "2": "boundary_stall"
+          "0": "boundary_stall"
         }
       },
       "candidate_binding": {
