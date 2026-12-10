@@ -38,7 +38,7 @@ async def _seen(session, uid):
 
 async def _seen_families(session, uid, assessment_rows):
     practice_states = (await session.execute(select(LearningSession.simulation_states).where(
-        LearningSession.user_id == uid, LearningSession.state == "formative_practice"
+        LearningSession.user_id == uid, LearningSession.state.in_(["formative_practice", "cognitive_repair_protocol"])
     ))).scalars().all()
     return observed_families([r.simulation_states for r in assessment_rows] + list(practice_states))
 
