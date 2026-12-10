@@ -52,7 +52,7 @@ def test_committed_experiments_remain_drafts():
     root=Path(__file__).resolve().parents[1]/"app/data/research"
     count=0
     for name in ("dsa_misconception_curriculum_v1.json","cognitive_core_subject_repairs_v1.json",
-                 "cross_domain_misconception_curriculum_v1.json"):
+                 "cross_domain_misconception_curriculum_v1.json","cognitive_linked_structures_repairs_v1.json"):
         for q in json.loads((root/name).read_text())["questions"]:
             protocol=q.get("cognitive_protocol",{})
             if "lab" not in protocol:
@@ -62,4 +62,4 @@ def test_committed_experiments_remain_drafts():
             assert validate_lab(protocol["lab"]) is not None
             assert q["trust_status"]=="UNVERIFIED" and q["serving_status"]=="UNPUBLISHED"
             assert protocol["review_status"]=="UNVERIFIED"
-    assert count>=6
+    assert count==8
