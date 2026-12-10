@@ -41,6 +41,8 @@ def _dto(row,mission,skill,q=None):
         meta=current["mapping"]
         if stage=="intervention" and meta.get("instruction"):
             result["instruction"]=meta["instruction"]
+        if stage=="intervention" and meta.get("lab"):
+            result["lab"]=meta["lab"]
         result["question"]={"id":q["id"],"version":q["version"],"encounter_id":current["encounter"],
             "prompt":q["question"],"format":"single",
             "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]}
