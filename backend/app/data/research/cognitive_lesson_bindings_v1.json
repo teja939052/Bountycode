@@ -57,6 +57,51 @@
       "path": "app/data/intake/experience_v1/consolidated/kinetic_quant_v2_foundations.json",
       "git_blob_sha": "16fabe0467af5893ebf5ca8485f86537d517b0ec",
       "count": 20
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "git_blob_sha": "2222a1ca3b4d7d550ec5ec3ccc42017ce984ae15",
+      "count": 28
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_cpp_v2_batch01.json",
+      "git_blob_sha": "1d57f87d3c8b962ceea7077f2af1416269f039a1",
+      "count": 4
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "git_blob_sha": "2d529b057dde74a3ada20c69a60617630cd76c21",
+      "count": 45
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "git_blob_sha": "01a6c4a414f1e61d61f677448cc3de7414686ea5",
+      "count": 10
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "git_blob_sha": "f186e83c5a2747782fa10c47d72465db2e85efb3",
+      "count": 10
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "git_blob_sha": "de4ade27248c4d0203c3e9f99e6a38bad9bb188e",
+      "count": 10
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "git_blob_sha": "abdea0b3d241186cc6e5189336213199b176569a",
+      "count": 15
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "git_blob_sha": "9eab30e308ffb58167a3666149b4680d852550b4",
+      "count": 15
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "git_blob_sha": "9300bca966a2302d421e213756dafb77a5f15d77",
+      "count": 12
     }
   ],
   "components": [
@@ -131,9 +176,240 @@
       "status": "PROPOSED"
     },
     {
+      "id": "behavioral_interview.ownership.action_outcome_reflection",
+      "skill_id": "behavioral_interview.ownership",
+      "principle": "Describe actual role, action, outcome and learning, even if the outcome was unfavorable.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "behavioral.communication.constructive_shared_discussion",
+      "skill_id": "behavioral.communication",
+      "principle": "Support a clear contribution, invite others and represent disagreement fairly.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.file_io_c.bounded_line_read",
+      "skill_id": "c.file_io_c",
+      "principle": "Reserve terminator space and check success; a line may be truncated.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.preprocessor.linkage_vs_lifetime",
+      "skill_id": "c.preprocessor",
+      "principle": "File-scope static restricts linkage to a translation unit, not object lifetime.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.preprocessor.translation_vs_linking",
+      "skill_id": "c.preprocessor",
+      "principle": "A declaration permits type checking; the linker needs an actual definition.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.type_casting_c.digit_character_offset",
+      "skill_id": "c.type_casting_c",
+      "principle": "Subtract character zero from a digit; do not assume unrelated character codes.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.type_casting_c.implementation_type_ranges",
+      "skill_id": "c.type_casting_c",
+      "principle": "Use limits and sizeof according to their actual contracts, not assumed machine widths.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.type_casting_c.representation_vs_format",
+      "skill_id": "c.type_casting_c",
+      "principle": "Formatting a floating value changes display, not its stored value.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.type_casting_c.signed_overflow_contract",
+      "skill_id": "c.type_casting_c",
+      "principle": "Unsigned arithmetic is modular; signed overflow is undefined.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.type_casting_c.signed_truncating_division",
+      "skill_id": "c.type_casting_c",
+      "principle": "Representable integer quotient truncates toward zero, with dividend-signed remainder.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.type_casting_c.truncation_toward_zero",
+      "skill_id": "c.type_casting_c",
+      "principle": "Representable floating-to-integer conversion discards the fractional part toward zero.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "c.type_casting_c.widen_before_operation",
+      "skill_id": "c.type_casting_c",
+      "principle": "Promote an operand before arithmetic to avoid narrow intermediate overflow.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.arrays.fixed_array_bounds",
+      "skill_id": "coding.arrays",
+      "principle": "Arrays have fixed length, zero-based indices and type-specific default values.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.booleans.scalar_truth_conversion",
+      "skill_id": "coding.booleans",
+      "principle": "Scalar zero converts to false; nonzero converts to true.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.conditionals.explicit_case_exit",
+      "skill_id": "coding.conditionals",
+      "principle": "A case label does not itself stop fall-through.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.conditions.assignment_vs_comparison",
+      "skill_id": "coding.conditions",
+      "principle": "Distinguish assignment from equality in a condition.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.conditions.exclusive_branch_chain",
+      "skill_id": "coding.conditions",
+      "principle": "An if/else chain selects only its first true branch, unlike independent conditions.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.debugging.warning_evidence",
+      "skill_id": "coding.debugging",
+      "principle": "Warnings identify suspicious constructs but do not establish correctness.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.error_handling.partial_input_failure",
+      "skill_id": "coding.error_handling",
+      "principle": "Partial conversion does not establish that all required input is available.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.error_handling.validated_integer_parse",
+      "skill_id": "coding.error_handling",
+      "principle": "Check consumed digits, suffix, range error and target type bounds.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.expressions.grouping_vs_evaluation_order",
+      "skill_id": "coding.expressions",
+      "principle": "Precedence determines grouping, not general evaluation order.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.expressions.operand_type_arithmetic",
+      "skill_id": "coding.expressions",
+      "principle": "Operand types govern arithmetic; comparison results are zero or one.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.expressions.signed_truncating_division",
+      "skill_id": "coding.expressions",
+      "principle": "Integer division truncates toward zero; convert before division for a fractional result.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.files.file_resource_error_contract",
+      "skill_id": "coding.files",
+      "principle": "File operations require valid paths and handling of checked I/O errors.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "coding.for_loops.exclusive_stop",
       "skill_id": "coding.for_loops",
       "principle": "range excludes stop and follows the specified signed step.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.functions.parameter_overload_resolution",
+      "skill_id": "coding.functions",
+      "principle": "Overload resolution uses viable parameter lists, not return type alone.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.functions.return_vs_side_effect",
+      "skill_id": "coding.functions",
+      "principle": "A return value reaches the caller; printing alone does not supply it.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.input_output.format_argument_contract",
+      "skill_id": "coding.input_output",
+      "principle": "Match conversion specifiers with actual promoted argument types.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.input_output.input_assignment_contract",
+      "skill_id": "coding.input_output",
+      "principle": "Use correctly typed destination addresses and verify successful assignment count.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.loop_control.nearest_control_target",
+      "skill_id": "coding.loop_control",
+      "principle": "Break exits the nearest eligible construct; continue advances the current loop.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.loops.posttest_first_iteration",
+      "skill_id": "coding.loops",
+      "principle": "A do-while executes the body before its first condition test.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.modules.qualified_name_lookup",
+      "skill_id": "coding.modules",
+      "principle": "Packages group names; imports shorten references without changing identity.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.parameters.omitted_trailing_arguments",
+      "skill_id": "coding.parameters",
+      "principle": "Defaults fill omitted trailing arguments at a visible call site.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.return_values.exit_status_vs_output",
+      "skill_id": "coding.return_values",
+      "principle": "Returning from hosted main communicates exit status, not printed output.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -145,9 +421,44 @@
       "status": "PROPOSED"
     },
     {
+      "id": "coding.strings.immutable_string_result",
+      "skill_id": "coding.strings",
+      "principle": "String operations return values rather than mutating the original string.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.strings.mutable_builder_snapshot",
+      "skill_id": "coding.strings",
+      "principle": "Builder mutation is separate from previously created immutable string snapshots.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.testing.assertion_enablement",
+      "skill_id": "coding.testing",
+      "principle": "Java assert needs runtime enablement; framework assertions have their own contract.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.types.narrowing_bit_contract",
+      "skill_id": "coding.types",
+      "principle": "A narrowing integer cast retains low bits interpreted in the destination type.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "coding.types.signed_floor_division",
       "skill_id": "coding.types",
       "principle": "Python integer floor division rounds toward negative infinity; remainder follows n=q*d+r.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.types.widen_before_operation",
+      "skill_id": "coding.types",
+      "principle": "Promote operands before arithmetic when int cannot represent the result.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -169,6 +480,41 @@
       "id": "coding.variables.sequential_assignment",
       "skill_id": "coding.variables",
       "principle": "Assignment evaluates the current right-hand value and updates only the target binding.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "coding.while.pretest_loop_progress",
+      "skill_id": "coding.while",
+      "principle": "Check before entering and ensure each iteration progresses toward termination.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "cpp.encapsulation.const_access_path",
+      "skill_id": "cpp.encapsulation",
+      "principle": "Const access prevents ordinary mutation through that path; it does not imply all aliases are immutable.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "cpp.namespaces.qualified_name_lookup",
+      "skill_id": "cpp.namespaces",
+      "principle": "Qualification identifies a name within its namespace.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "cs_fundamentals.databases.relation_degree_cardinality",
+      "skill_id": "cs_fundamentals.databases",
+      "principle": "Degree counts attributes; cardinality counts tuples; SQL may retain duplicates.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "cs_fundamentals.operating_systems.kernel_service_boundary",
+      "skill_id": "cs_fundamentals.operating_systems",
+      "principle": "A system call crosses into protected kernel services; not every library call does.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -827,6 +1173,398 @@
       "status": "PROPOSED"
     },
     {
+      "id": "interview.communication.evidence_based_introduction",
+      "skill_id": "interview.communication",
+      "principle": "Connect relevant ability to truthful evidence and role motivation.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "interview.communication.point_evidence_conclusion",
+      "skill_id": "interview.communication",
+      "principle": "Use an organized point, evidence and concise conclusion.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "interview.communication.truthful_role_alignment",
+      "skill_id": "interview.communication",
+      "principle": "Explain motivation and constraints honestly rather than reciting universal scripts.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.abstract_classes.abstract_instantiation_contract",
+      "skill_id": "java.abstract_classes",
+      "principle": "Abstract classes cannot be directly instantiated and may provide concrete behavior.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.access_modifiers.encapsulation_boundary",
+      "skill_id": "java.access_modifiers",
+      "principle": "Access modifiers constrain visibility; methods can enforce object invariants.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.classes_objects_java.constructor_initialization",
+      "skill_id": "java.classes_objects_java",
+      "principle": "Constructors initialize instances; Java 17 delegation follows its first-statement rule.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.classes_objects_java.identity_vs_logical_equality",
+      "skill_id": "java.classes_objects_java",
+      "principle": "Reference equality tests identity; equals may define logical equality.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.classes_objects_java.instance_state",
+      "skill_id": "java.classes_objects_java",
+      "principle": "Instance fields belong to the receiver unless explicitly shared.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.classes_objects_java.reference_aliasing",
+      "skill_id": "java.classes_objects_java",
+      "principle": "Copying a reference shares the object; rebinding and mutation differ.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.array_list_shift_cost",
+      "skill_id": "java.collections_framework",
+      "principle": "Middle insertion and removal shift elements; indexed reads and append have different costs.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.comparator_equivalence",
+      "skill_id": "java.collections_framework",
+      "principle": "Comparison zero defines duplicate membership in a sorted set.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.deque_endpoint_contract",
+      "skill_id": "java.collections_framework",
+      "principle": "Choose matching endpoint operations to implement FIFO or LIFO.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.external_composite_order",
+      "skill_id": "java.collections_framework",
+      "principle": "An external comparator can compose keys without modifying the class.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.heap_head_not_sorted_iteration",
+      "skill_id": "java.collections_framework",
+      "principle": "The head obeys comparator priority; iteration is not globally sorted.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.iterator_mutation_contract",
+      "skill_id": "java.collections_framework",
+      "principle": "Use supported iterator mutation rather than invalidating traversal through external modification.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.linked_list_traversal_cost",
+      "skill_id": "java.collections_framework",
+      "principle": "Endpoint operations differ from indexed traversal costs.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.map_replacement_and_order",
+      "skill_id": "java.collections_framework",
+      "principle": "put replaces a key's value; getOrDefault does not insert; order is unspecified.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.natural_order_comparison",
+      "skill_id": "java.collections_framework",
+      "principle": "Natural ordering should avoid subtraction overflow.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.ordered_map_contract",
+      "skill_id": "java.collections_framework",
+      "principle": "Ordered map navigation follows key ordering and logarithmic basic operations.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.parameterized_type_contract",
+      "skill_id": "java.collections_framework",
+      "principle": "Generic type parameters express compile-time reference element types.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.producer_consumer_bounds",
+      "skill_id": "java.collections_framework",
+      "principle": "Extends supports reading bounded values; super supports writing bounded values.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.collections_framework.set_membership_equality",
+      "skill_id": "java.collections_framework",
+      "principle": "Membership uses hash and equality; repeats do not add a new element.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.exception_handling_java.checked_exception_obligation",
+      "skill_id": "java.exception_handling_java",
+      "principle": "Escaping checked exceptions must be caught or declared.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.exception_handling_java.handler_and_cleanup",
+      "skill_id": "java.exception_handling_java",
+      "principle": "Throw selects a matching handler; finally generally runs when leaving try.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.exception_handling_java.reverse_resource_closure",
+      "skill_id": "java.exception_handling_java",
+      "principle": "AutoCloseable resources close in reverse declaration order, including exceptional exit.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.garbage_collection_java.reachability_not_immediate_collection",
+      "skill_id": "java.garbage_collection_java",
+      "principle": "Unreachable objects may be collected; timing is not guaranteed.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.inheritance_java.superclass_initialization",
+      "skill_id": "java.inheritance_java",
+      "principle": "Superclass construction precedes subclass initialization.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.interfaces.interface_behavior_contract",
+      "skill_id": "java.interfaces",
+      "principle": "Implementations satisfy the interface contract; functional interfaces allow lambda implementations.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.method_overloading.compile_time_overload",
+      "skill_id": "java.method_overloading",
+      "principle": "Overload selection uses compile-time parameter signatures, not return type alone.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.method_overriding.runtime_override_dispatch",
+      "skill_id": "java.method_overriding",
+      "principle": "Overridden instance methods dispatch using the runtime receiver type.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.multithreading.shared_monitor_exclusion",
+      "skill_id": "java.multithreading",
+      "principle": "Mutual exclusion requires threads to use the same monitor.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.multithreading.start_join_visibility",
+      "skill_id": "java.multithreading",
+      "principle": "Thread start and successful join establish specified happens-before relationships.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.multithreading.start_vs_run",
+      "skill_id": "java.multithreading",
+      "principle": "start schedules a new thread; direct run executes in the current thread.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.static_keyword.class_vs_instance_state",
+      "skill_id": "java.static_keyword",
+      "principle": "Static members belong to the class; static methods have no implicit receiver.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.streams_lambda.effectively_final_capture",
+      "skill_id": "java.streams_lambda",
+      "principle": "Local capture requires final or effectively final variables.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.streams_lambda.fallback_evaluation",
+      "skill_id": "java.streams_lambda",
+      "principle": "orElse evaluates its argument eagerly; orElseGet invokes its supplier only if empty.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "java.streams_lambda.lazy_terminal_consumption",
+      "skill_id": "java.streams_lambda",
+      "principle": "Intermediate stream operations are lazy; terminal traversal consumes the stream.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.ip_addressing.ipv6_zero_compression",
+      "skill_id": "networking.ip_addressing",
+      "principle": "Omit leading group zeros and compress one consecutive zero-group run using ::.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.ip_addressing.prefix_network_bits",
+      "skill_id": "networking.ip_addressing",
+      "principle": "The prefix determines which IPv4 bits identify the network.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.ip_addressing.resolve_next_hop",
+      "skill_id": "networking.ip_addressing",
+      "principle": "Resolve the local next-hop IPv4 address, not a remote destination's MAC.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.osi_model.layer_model_abstraction",
+      "skill_id": "networking.osi_model",
+      "principle": "Layer models describe functions, not an exact mandatory implementation mapping.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.routing.longest_prefix_match",
+      "skill_id": "networking.routing",
+      "principle": "Select the most specific matching destination prefix.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.subnetting.address_count_vs_usable_hosts",
+      "skill_id": "networking.subnetting",
+      "principle": "Total addresses are 2^(32-p); conventional usable host count excludes two, subject to prefix exceptions.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.switching.learn_source_forward_destination",
+      "skill_id": "networking.switching",
+      "principle": "Learn source MAC-to-port mappings and forward based on destination.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.switching.link_local_identity",
+      "skill_id": "networking.switching",
+      "principle": "MAC addresses identify interfaces in link context, not globally reliable identities.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.switching.local_frame_forwarding",
+      "skill_id": "networking.switching",
+      "principle": "Ethernet frame forwarding within a local domain differs from IP routing.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "networking.tcp_ip_stack.protocol_service_layers",
+      "skill_id": "networking.tcp_ip_stack",
+      "principle": "IP delivers packets; transport provides end-to-end services; HTTP is application-level.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.concurrency_synchronization.read_modify_write_atomicity",
+      "skill_id": "os.concurrency_synchronization",
+      "principle": "A shared read-modify-write can interleave unless protected by an atomic mechanism.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.cpu_scheduling_algorithms.priority_aging",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "principle": "Priority policy is distinct from preemption; aging mitigates starvation.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.cpu_scheduling_algorithms.quantum_requeue",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "principle": "An unfinished ready task returns to the queue after its quantum.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.cpu_scheduling_algorithms.ready_wait_accounting",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "principle": "Waiting time excludes execution and blocked time.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.cpu_scheduling_algorithms.sjf_ready_set",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "principle": "Nonpreemptive SJF chooses the shortest known burst among ready jobs.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.cpu_scheduling_algorithms.turnaround_vs_response",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "principle": "Turnaround ends at completion; response ends at first service.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.process_management.program_vs_process",
+      "skill_id": "os.process_management",
+      "principle": "A process is an executing instance with resources, not the passive program file.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.process_management.shared_address_private_stack",
+      "skill_id": "os.process_management",
+      "principle": "Threads share process resources but retain independent execution state and stacks.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "os.process_scheduling.mode_vs_context_switch",
+      "skill_id": "os.process_scheduling",
+      "principle": "A kernel transition does not necessarily change the scheduled entity.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "python.mutable_immutable.stable_hash_contract",
       "skill_id": "python.mutable_immutable",
       "principle": "Hashable keys need stable hash and equality throughout use.",
@@ -862,9 +1600,142 @@
       "status": "PROPOSED"
     },
     {
+      "id": "reasoning.analogies.relation_direction",
+      "skill_id": "reasoning.analogies",
+      "principle": "Apply the same relationship in the same direction to the second pair.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.analytical_reasoning.necessary_premise",
+      "skill_id": "reasoning.analytical_reasoning",
+      "principle": "Test whether removing an unstated premise undermines the argument.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.blood_relations.explicit_relation_graph",
+      "skill_id": "reasoning.blood_relations",
+      "principle": "Represent stated kinship links without inferring gender from names.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.coding_decoding.consistent_symbol_rule",
+      "skill_id": "reasoning.coding_decoding",
+      "principle": "Apply the stated substitution or positional rule consistently.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.constraint_satisfaction.precedence_vs_adjacency",
+      "skill_id": "reasoning.constraint_satisfaction",
+      "principle": "A prerequisite order need not be adjacent; verify all constraints.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.data_sufficiency.unique_answer_not_relevance",
+      "skill_id": "reasoning.data_sufficiency",
+      "principle": "Check whether each statement alone or combined fixes a unique answer.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.deductive_elimination.countermodel_entailment",
+      "skill_id": "reasoning.deductive_elimination",
+      "principle": "A necessary conclusion must hold in every model satisfying the premises.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.deductive_elimination.union_overlap_correction",
+      "skill_id": "reasoning.deductive_elimination",
+      "principle": "Subtract the shared intersection once from the sum of set sizes.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.logical.explicit_shared_property",
+      "skill_id": "reasoning.logical",
+      "principle": "Use a stated common property; competing valid rules indicate ambiguity.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "reasoning.number_series.successive_ratio_pattern",
       "skill_id": "reasoning.number_series",
       "principle": "Check whether adjacent ratios follow a consistent rule; finite sequences admit alternatives.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.ordering_ranking.double_counted_rank",
+      "skill_id": "reasoning.ordering_ranking",
+      "principle": "Add top and bottom ranks then subtract the shared person once.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.puzzles.strict_vs_adjacent_order",
+      "skill_id": "reasoning.puzzles",
+      "principle": "Above means greater floor number, immediately above means exactly one greater.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.seating_arrangements.adjacency_vs_order",
+      "skill_id": "reasoning.seating_arrangements",
+      "principle": "Immediate adjacency and relative position are different constraints.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.seating_arrangements.rotation_equivalence",
+      "skill_id": "reasoning.seating_arrangements",
+      "principle": "Fix a reference seat and explicit orientation to eliminate rotational ambiguity.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.series.alphabet_position_contract",
+      "skill_id": "reasoning.series",
+      "principle": "Use stated alphabet positions and wrap only when the contract permits it.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "reasoning.series.pattern_underdetermination",
+      "skill_id": "reasoning.series",
+      "principle": "Compare differences, ratios and subsequences; finite terms alone do not determine a unique continuation.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "resume.content_quality.verifiable_result_claim",
+      "skill_id": "resume.content_quality",
+      "principle": "Describe actual action and evidence; quantify only measured outcomes.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "software_engineering.database_design.many_to_many_relation",
+      "skill_id": "software_engineering.database_design",
+      "principle": "Represent many-to-many relationships with an associative relation and appropriate keys.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.acid_transactions.transaction_property_distinction",
+      "skill_id": "sql.acid_transactions",
+      "principle": "Distinguish atomic effects, invariant preservation, isolation and durability.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.constraints.referential_not_unique",
+      "skill_id": "sql.constraints",
+      "principle": "Foreign keys constrain references but need not be unique.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -918,6 +1789,48 @@
       "status": "PROPOSED"
     },
     {
+      "id": "sql.normalization.atomic_attribute_domain",
+      "skill_id": "sql.normalization",
+      "principle": "Represent repeating associations as rows under the chosen attribute domains.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.normalization.enforce_projected_dependencies",
+      "skill_id": "sql.normalization",
+      "principle": "Preserving dependencies and guaranteeing a lossless join are distinct requirements.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.normalization.lossless_join_condition",
+      "skill_id": "sql.normalization",
+      "principle": "A binary split is lossless when shared attributes determine one component under the dependencies.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.normalization.partial_dependency",
+      "skill_id": "sql.normalization",
+      "principle": "Nonprime attributes must not depend on a proper subset of a candidate key.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.normalization.superkey_determinant",
+      "skill_id": "sql.normalization",
+      "principle": "Every nontrivial FD determinant must be a superkey.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "sql.normalization.superkey_or_prime",
+      "skill_id": "sql.normalization",
+      "principle": "Each nontrivial FD must have a superkey determinant or prime dependent attribute.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "sql.order_by_sorting.explicit_order",
       "skill_id": "sql.order_by_sorting",
       "principle": "Without ORDER BY result order is not guaranteed.",
@@ -953,9 +1866,149 @@
       "status": "PROPOSED"
     },
     {
+      "id": "technical_interview.code_walkthrough.architecture_contribution_tradeoff",
+      "skill_id": "technical_interview.code_walkthrough",
+      "principle": "Explain problem, architecture, personal contribution, trade-off and verification.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "technical_interview.communication_during_interview.assumption_method_tradeoff",
+      "skill_id": "technical_interview.communication_during_interview",
+      "principle": "Present assumptions, approach, correctness and trade-offs at suitable detail.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "technical_interview.communication_during_interview.decision_relevant_explanation",
+      "skill_id": "technical_interview.communication_during_interview",
+      "principle": "Communicate contract, invariant, candidate approach and next test rather than filler.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "technical_interview.complexity_explanation.bound_and_cost_basis",
+      "skill_id": "technical_interview.complexity_explanation",
+      "principle": "State input size, dominant operations, storage and the kind of complexity bound.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "technical_interview.debugging_interview.reproduce_hypothesize_regress",
+      "skill_id": "technical_interview.debugging_interview",
+      "principle": "Reproduce and isolate the failure, test a hypothesis, then verify a regression.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "technical_interview.edge_case_handling.contract_boundary_tests",
+      "skill_id": "technical_interview.edge_case_handling",
+      "principle": "Predict normal, minimal, boundary and assumption-targeting cases.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.grammar.antecedent_and_case",
+      "skill_id": "verbal.grammar",
+      "principle": "Choose pronoun case and preserve clear antecedent reference.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.grammar.grammar_context_fit",
+      "skill_id": "verbal.grammar",
+      "principle": "Use missing-word grammatical role and passage meaning together.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "verbal.grammar.parallel_verb_forms",
       "skill_id": "verbal.grammar",
       "principle": "Coordinate items of the same grammatical role with compatible forms.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.grammar.sound_and_identifiability",
+      "skill_id": "verbal.grammar",
+      "principle": "Choose a/an by sound and the definite article by identifiability.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.grammar.time_aspect_contract",
+      "skill_id": "verbal.grammar",
+      "principle": "Choose tense and aspect according to the time reference and completion state.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.grammar.time_preposition_granularity",
+      "skill_id": "verbal.grammar",
+      "principle": "Use conventional time prepositions for clock times, dates and broader intervals.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.reading_comprehension.attitude_vs_topic",
+      "skill_id": "verbal.reading_comprehension",
+      "principle": "Infer attitude from qualifiers and word choice, not subject matter alone.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.reading_comprehension.claim_scope",
+      "skill_id": "verbal.reading_comprehension",
+      "principle": "Choose the central claim at the scope supported by details.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.reading_comprehension.explicit_text_evidence",
+      "skill_id": "verbal.reading_comprehension",
+      "principle": "Separate explicitly stated detail from assumptions.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.reading_comprehension.supported_weakest_inference",
+      "skill_id": "verbal.reading_comprehension",
+      "principle": "Prefer conclusions warranted by passage facts rather than speculation.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.sentence_correction.modifier_subject_attachment",
+      "skill_id": "verbal.sentence_correction",
+      "principle": "An introductory modifier must logically describe the following subject.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.sentence_correction.preserve_meaning_repair",
+      "skill_id": "verbal.sentence_correction",
+      "principle": "Identify the specific grammatical defect without changing intended meaning.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.vocabulary.contextual_substitution",
+      "skill_id": "verbal.vocabulary",
+      "principle": "A synonym must preserve contextual meaning and suitable usage.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.vocabulary.contextual_word_sense",
+      "skill_id": "verbal.vocabulary",
+      "principle": "Infer the intended sense from surrounding language.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "verbal.vocabulary.same_dimension_opposition",
+      "skill_id": "verbal.vocabulary",
+      "principle": "Opposition depends on the relevant sense and semantic dimension.",
       "prerequisites": [],
       "status": "PROPOSED"
     }
@@ -2519,6 +3572,1794 @@
         "aptitude.relative_speed.speed_time_distance"
       ],
       "contract": "Distance equals speed times elapsed time under constant speed; compare relative motion with signed velocities.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.preprocessor",
+      "title": "Compilation and linking",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.preprocessor.translation_vs_linking"
+      ],
+      "contract": "A declaration permits type checking; the linker needs an actual definition.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.return_values",
+      "title": "main",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.return_values.exit_status_vs_output"
+      ],
+      "contract": "Returning from hosted main communicates exit status, not printed output.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.toolchain.01.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.preprocessor",
+      "title": "Separate declaration and definition across files",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.preprocessor.translation_vs_linking"
+      ],
+      "contract": "A shared declaration describes an interface; one external definition supplies the implementation.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.toolchain.02.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.preprocessor",
+      "title": "Internal versus external linkage",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.preprocessor.linkage_vs_lifetime"
+      ],
+      "contract": "File-scope static restricts linkage to a translation unit, not object lifetime.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.toolchain.03.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.debugging",
+      "title": "Use compiler warnings as feedback",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.debugging.warning_evidence"
+      ],
+      "contract": "Warnings identify suspicious constructs but do not establish correctness.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.toolchain.04.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.return_values",
+      "title": "Return an exit status",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.return_values.exit_status_vs_output"
+      ],
+      "contract": "Use an exit status to communicate success or failure independently of stdout.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.004.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.type_casting_c",
+      "title": "Types and ranges",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.type_casting_c.implementation_type_ranges"
+      ],
+      "contract": "Use limits and sizeof according to their actual contracts, not assumed machine widths.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.type_casting_c",
+      "title": "Conversions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.type_casting_c.truncation_toward_zero"
+      ],
+      "contract": "Representable floating-to-integer conversion discards the fractional part toward zero.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.007.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.expressions",
+      "title": "Operators",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.expressions.operand_type_arithmetic"
+      ],
+      "contract": "Operand types govern arithmetic; comparison results are zero or one.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.008.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.expressions",
+      "title": "Precedence",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.expressions.grouping_vs_evaluation_order"
+      ],
+      "contract": "Precedence determines grouping, not general evaluation order.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.types.01.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.type_casting_c",
+      "title": "Unsigned wrap versus signed overflow",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.type_casting_c.signed_overflow_contract"
+      ],
+      "contract": "Unsigned arithmetic is modular; signed overflow is undefined.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.types.02.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.type_casting_c",
+      "title": "Integer division and remainder",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.type_casting_c.signed_truncating_division"
+      ],
+      "contract": "Representable integer quotient truncates toward zero, with dividend-signed remainder.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.types.03.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.type_casting_c",
+      "title": "Widen before multiplying",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.type_casting_c.widen_before_operation"
+      ],
+      "contract": "Promote an operand before arithmetic to avoid narrow intermediate overflow.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.types.04.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.type_casting_c",
+      "title": "Floating point rounding",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.type_casting_c.representation_vs_format"
+      ],
+      "contract": "Formatting a floating value changes display, not its stored value.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.types.05.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.type_casting_c",
+      "title": "Character codes and digit conversion",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.type_casting_c.digit_character_offset"
+      ],
+      "contract": "Subtract character zero from a digit; do not assume unrelated character codes.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.types.06.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.booleans",
+      "title": "Boolean values with stdbool",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.booleans.scalar_truth_conversion"
+      ],
+      "contract": "Scalar zero converts to false; nonzero converts to true.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.input_output",
+      "title": "Formatted input",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.input_output.input_assignment_contract"
+      ],
+      "contract": "Use correctly typed destination addresses and verify successful assignment count.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.input_output",
+      "title": "Formatted output",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.input_output.format_argument_contract"
+      ],
+      "contract": "Match conversion specifiers with actual promoted argument types.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.io.01.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.error_handling",
+      "title": "Check scanf conversion count",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.error_handling.partial_input_failure"
+      ],
+      "contract": "Partial conversion does not establish that all required input is available.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.io.02.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "c.file_io_c",
+      "title": "Read a bounded line with fgets",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "c.file_io_c.bounded_line_read"
+      ],
+      "contract": "Reserve terminator space and check success; a line may be truncated.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.io.03.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.error_handling",
+      "title": "Parse integer text with strtol",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.error_handling.validated_integer_parse"
+      ],
+      "contract": "Check consumed digits, suffix, range error and target type bounds.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.io.04.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.input_output",
+      "title": "Format integer types portably",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.input_output.format_argument_contract"
+      ],
+      "contract": "Use format specifiers appropriate to the actual integer type.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.conditions",
+      "title": "Conditionals",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.conditions.assignment_vs_comparison"
+      ],
+      "contract": "Distinguish assignment from equality in a condition.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.012.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.conditionals",
+      "title": "Switch",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.conditionals.explicit_case_exit"
+      ],
+      "contract": "A case label does not itself stop fall-through.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.013.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.for_loops",
+      "title": "For loops",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.for_loops.exclusive_stop"
+      ],
+      "contract": "A half-open iteration visits exactly n indices from zero to n-1.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.014.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.while",
+      "title": "While loops",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.while.pretest_loop_progress"
+      ],
+      "contract": "Check before entering and ensure each iteration progresses toward termination.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.015.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.loops",
+      "title": "Do while",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.loops.posttest_first_iteration"
+      ],
+      "contract": "A do-while executes the body before its first condition test.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.c.016.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.loop_control",
+      "title": "Break and continue",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_c_v2_core.json",
+      "components": [
+        "coding.loop_control.nearest_control_target"
+      ],
+      "contract": "Break exits the nearest eligible construct; continue advances the current loop.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cpp.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "cpp.encapsulation",
+      "title": "Const correctness",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cpp_v2_batch01.json",
+      "components": [
+        "cpp.encapsulation.const_access_path"
+      ],
+      "contract": "Const access prevents ordinary mutation through that path; it does not imply all aliases are immutable.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cpp.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.functions",
+      "title": "Overloads",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cpp_v2_batch01.json",
+      "components": [
+        "coding.functions.parameter_overload_resolution"
+      ],
+      "contract": "Overload resolution uses viable parameter lists, not return type alone.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cpp.004.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.parameters",
+      "title": "Default arguments",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cpp_v2_batch01.json",
+      "components": [
+        "coding.parameters.omitted_trailing_arguments"
+      ],
+      "contract": "Defaults fill omitted trailing arguments at a visible call site.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cpp.005.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "cpp.namespaces",
+      "title": "Namespaces",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cpp_v2_batch01.json",
+      "components": [
+        "cpp.namespaces.qualified_name_lookup"
+      ],
+      "contract": "Qualification identifies a name within its namespace.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.types",
+      "title": "Primitive types",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.types.widen_before_operation"
+      ],
+      "contract": "Promote operands before arithmetic when int cannot represent the result.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.types",
+      "title": "Conversions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.types.narrowing_bit_contract"
+      ],
+      "contract": "A narrowing integer cast retains low bits interpreted in the destination type.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.004.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.expressions",
+      "title": "Operators",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.expressions.signed_truncating_division"
+      ],
+      "contract": "Integer division truncates toward zero; convert before division for a fractional result.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.005.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.strings",
+      "title": "Strings",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.strings.immutable_string_result"
+      ],
+      "contract": "String operations return values rather than mutating the original string.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.strings",
+      "title": "StringBuilder",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.strings.mutable_builder_snapshot"
+      ],
+      "contract": "Builder mutation is separate from previously created immutable string snapshots.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.007.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.arrays",
+      "title": "Arrays",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.arrays.fixed_array_bounds"
+      ],
+      "contract": "Arrays have fixed length, zero-based indices and type-specific default values.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.008.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.conditions",
+      "title": "Control flow",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.conditions.exclusive_branch_chain"
+      ],
+      "contract": "An if/else chain selects only its first true branch, unlike independent conditions.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.functions",
+      "title": "Methods",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.functions.return_vs_side_effect"
+      ],
+      "contract": "A return value reaches the caller; printing alone does not supply it.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.method_overloading",
+      "title": "Overloading",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.method_overloading.compile_time_overload"
+      ],
+      "contract": "Overload selection uses compile-time parameter signatures, not return type alone.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.012.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.classes_objects_java",
+      "title": "References",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.classes_objects_java.reference_aliasing"
+      ],
+      "contract": "Copying a reference shares the object; rebinding and mutation differ.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.013.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.classes_objects_java",
+      "title": "Classes",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.classes_objects_java.instance_state"
+      ],
+      "contract": "Instance fields belong to the receiver unless explicitly shared.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.014.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.classes_objects_java",
+      "title": "Constructors",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.classes_objects_java.constructor_initialization"
+      ],
+      "contract": "Constructors initialize instances; Java 17 delegation follows its first-statement rule.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.015.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.static_keyword",
+      "title": "Static members",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.static_keyword.class_vs_instance_state"
+      ],
+      "contract": "Static members belong to the class; static methods have no implicit receiver.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.016.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.access_modifiers",
+      "title": "Access modifiers",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.access_modifiers.encapsulation_boundary"
+      ],
+      "contract": "Access modifiers constrain visibility; methods can enforce object invariants.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.017.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.inheritance_java",
+      "title": "Inheritance",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.inheritance_java.superclass_initialization"
+      ],
+      "contract": "Superclass construction precedes subclass initialization.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.019.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.method_overriding",
+      "title": "Dynamic dispatch",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.method_overriding.runtime_override_dispatch"
+      ],
+      "contract": "Overridden instance methods dispatch using the runtime receiver type.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.020.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.abstract_classes",
+      "title": "Abstract classes",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.abstract_classes.abstract_instantiation_contract"
+      ],
+      "contract": "Abstract classes cannot be directly instantiated and may provide concrete behavior.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.021.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.interfaces",
+      "title": "Interfaces",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.interfaces.interface_behavior_contract"
+      ],
+      "contract": "Implementations satisfy the interface contract; functional interfaces allow lambda implementations.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.022.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.classes_objects_java",
+      "title": "Object equality",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.classes_objects_java.identity_vs_logical_equality"
+      ],
+      "contract": "Reference equality tests identity; equals may define logical equality.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.024.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.exception_handling_java",
+      "title": "Exceptions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.exception_handling_java.handler_and_cleanup"
+      ],
+      "contract": "Throw selects a matching handler; finally generally runs when leaving try.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.025.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.exception_handling_java",
+      "title": "Checked exceptions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.exception_handling_java.checked_exception_obligation"
+      ],
+      "contract": "Escaping checked exceptions must be caught or declared.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.026.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "Generics",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.parameterized_type_contract"
+      ],
+      "contract": "Generic type parameters express compile-time reference element types.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.027.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "Wildcards",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.producer_consumer_bounds"
+      ],
+      "contract": "Extends supports reading bounded values; super supports writing bounded values.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.028.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "ArrayList",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.array_list_shift_cost"
+      ],
+      "contract": "Middle insertion and removal shift elements; indexed reads and append have different costs.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.029.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "LinkedList",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.linked_list_traversal_cost"
+      ],
+      "contract": "Endpoint operations differ from indexed traversal costs.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.030.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "HashMap",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.map_replacement_and_order"
+      ],
+      "contract": "put replaces a key's value; getOrDefault does not insert; order is unspecified.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.031.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "TreeMap",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.ordered_map_contract"
+      ],
+      "contract": "Ordered map navigation follows key ordering and logarithmic basic operations.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.032.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "HashSet",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.set_membership_equality"
+      ],
+      "contract": "Membership uses hash and equality; repeats do not add a new element.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.033.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "TreeSet",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.comparator_equivalence"
+      ],
+      "contract": "Comparison zero defines duplicate membership in a sorted set.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.034.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "Deque",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.deque_endpoint_contract"
+      ],
+      "contract": "Choose matching endpoint operations to implement FIFO or LIFO.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.035.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "PriorityQueue",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.heap_head_not_sorted_iteration"
+      ],
+      "contract": "The head obeys comparator priority; iteration is not globally sorted.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.036.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "Comparable",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.natural_order_comparison"
+      ],
+      "contract": "Natural ordering should avoid subtraction overflow.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.037.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "Comparator",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.external_composite_order"
+      ],
+      "contract": "An external comparator can compose keys without modifying the class.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.038.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.collections_framework",
+      "title": "Iterators",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.collections_framework.iterator_mutation_contract"
+      ],
+      "contract": "Use supported iterator mutation rather than invalidating traversal through external modification.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.039.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.streams_lambda",
+      "title": "Streams",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.streams_lambda.lazy_terminal_consumption"
+      ],
+      "contract": "Intermediate stream operations are lazy; terminal traversal consumes the stream.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.040.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.streams_lambda",
+      "title": "Lambda",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.streams_lambda.effectively_final_capture"
+      ],
+      "contract": "Local capture requires final or effectively final variables.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.041.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.streams_lambda",
+      "title": "Optional",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.streams_lambda.fallback_evaluation"
+      ],
+      "contract": "orElse evaluates its argument eagerly; orElseGet invokes its supplier only if empty.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.042.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.files",
+      "title": "File IO",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.files.file_resource_error_contract"
+      ],
+      "contract": "File operations require valid paths and handling of checked I/O errors.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.043.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.exception_handling_java",
+      "title": "Try with resources",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.exception_handling_java.reverse_resource_closure"
+      ],
+      "contract": "AutoCloseable resources close in reverse declaration order, including exceptional exit.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.044.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.modules",
+      "title": "Packages",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.modules.qualified_name_lookup"
+      ],
+      "contract": "Packages group names; imports shorten references without changing identity.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.045.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.multithreading",
+      "title": "Threads",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.multithreading.start_vs_run"
+      ],
+      "contract": "start schedules a new thread; direct run executes in the current thread.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.046.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.multithreading",
+      "title": "Synchronization",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.multithreading.shared_monitor_exclusion"
+      ],
+      "contract": "Mutual exclusion requires threads to use the same monitor.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.047.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.multithreading",
+      "title": "Memory model basics",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.multithreading.start_join_visibility"
+      ],
+      "contract": "Thread start and successful join establish specified happens-before relationships.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.048.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "java.garbage_collection_java",
+      "title": "Garbage collection",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "java.garbage_collection_java.reachability_not_immediate_collection"
+      ],
+      "contract": "Unreachable objects may be collected; timing is not guaranteed.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.java.049.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "coding.testing",
+      "title": "Testing",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_java_v2_core.json",
+      "components": [
+        "coding.testing.assertion_enablement"
+      ],
+      "contract": "Java assert needs runtime enablement; framework assertions have their own contract.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.001.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.process_management",
+      "title": "Processes",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.process_management.program_vs_process"
+      ],
+      "contract": "A process is an executing instance with resources, not the passive program file.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.process_management",
+      "title": "Threads",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.process_management.shared_address_private_stack"
+      ],
+      "contract": "Threads share process resources but retain independent execution state and stacks.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.process_scheduling",
+      "title": "Context switching",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.process_scheduling.mode_vs_context_switch"
+      ],
+      "contract": "A kernel transition does not necessarily change the scheduled entity.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.004.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "cs_fundamentals.operating_systems",
+      "title": "System calls",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "cs_fundamentals.operating_systems.kernel_service_boundary"
+      ],
+      "contract": "A system call crosses into protected kernel services; not every library call does.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "title": "Scheduling SJF",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.cpu_scheduling_algorithms.sjf_ready_set"
+      ],
+      "contract": "Nonpreemptive SJF chooses the shortest known burst among ready jobs.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.007.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "title": "Round robin",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.cpu_scheduling_algorithms.quantum_requeue"
+      ],
+      "contract": "An unfinished ready task returns to the queue after its quantum.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.008.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "title": "Priority scheduling",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.cpu_scheduling_algorithms.priority_aging"
+      ],
+      "contract": "Priority policy is distinct from preemption; aging mitigates starvation.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "title": "Waiting time",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.cpu_scheduling_algorithms.ready_wait_accounting"
+      ],
+      "contract": "Waiting time excludes execution and blocked time.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "title": "Turnaround time",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.cpu_scheduling_algorithms.turnaround_vs_response"
+      ],
+      "contract": "Turnaround ends at completion; response ends at first service.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.os.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "os.concurrency_synchronization",
+      "title": "Synchronization",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_os_v2_foundations.json",
+      "components": [
+        "os.concurrency_synchronization.read_modify_write_atomicity"
+      ],
+      "contract": "A shared read-modify-write can interleave unless protected by an atomic mechanism.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.001.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "cs_fundamentals.databases",
+      "title": "Relational model",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "cs_fundamentals.databases.relation_degree_cardinality"
+      ],
+      "contract": "Degree counts attributes; cardinality counts tuples; SQL may retain duplicates.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.constraints",
+      "title": "Foreign keys",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "sql.constraints.referential_not_unique"
+      ],
+      "contract": "Foreign keys constrain references but need not be unique.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.005.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.normalization",
+      "title": "Normalization 1NF",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "sql.normalization.atomic_attribute_domain"
+      ],
+      "contract": "Represent repeating associations as rows under the chosen attribute domains.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.normalization",
+      "title": "Normalization 2NF",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "sql.normalization.partial_dependency"
+      ],
+      "contract": "Nonprime attributes must not depend on a proper subset of a candidate key.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.007.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.normalization",
+      "title": "Normalization 3NF",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "sql.normalization.superkey_or_prime"
+      ],
+      "contract": "Each nontrivial FD must have a superkey determinant or prime dependent attribute.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.008.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.normalization",
+      "title": "BCNF",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "sql.normalization.superkey_determinant"
+      ],
+      "contract": "Every nontrivial FD determinant must be a superkey.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.normalization",
+      "title": "Lossless decomposition",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "sql.normalization.lossless_join_condition"
+      ],
+      "contract": "A binary split is lossless when shared attributes determine one component under the dependencies.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.normalization",
+      "title": "Dependency preservation",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "sql.normalization.enforce_projected_dependencies"
+      ],
+      "contract": "Preserving dependencies and guaranteeing a lossless join are distinct requirements.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "software_engineering.database_design",
+      "title": "ER modeling",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "software_engineering.database_design.many_to_many_relation"
+      ],
+      "contract": "Represent many-to-many relationships with an associative relation and appropriate keys.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dbms.012.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "sql.acid_transactions",
+      "title": "ACID",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dbms_v2_foundations.json",
+      "components": [
+        "sql.acid_transactions.transaction_property_distinction"
+      ],
+      "contract": "Distinguish atomic effects, invariant preservation, isolation and durability.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.001.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.osi_model",
+      "title": "OSI model",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.osi_model.layer_model_abstraction"
+      ],
+      "contract": "Layer models describe functions, not an exact mandatory implementation mapping.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.tcp_ip_stack",
+      "title": "TCP IP model",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.tcp_ip_stack.protocol_service_layers"
+      ],
+      "contract": "IP delivers packets; transport provides end-to-end services; HTTP is application-level.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.switching",
+      "title": "Ethernet",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.switching.local_frame_forwarding"
+      ],
+      "contract": "Ethernet frame forwarding within a local domain differs from IP routing.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.004.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.switching",
+      "title": "MAC addresses",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.switching.link_local_identity"
+      ],
+      "contract": "MAC addresses identify interfaces in link context, not globally reliable identities.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.005.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.ip_addressing",
+      "title": "ARP",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.ip_addressing.resolve_next_hop"
+      ],
+      "contract": "Resolve the local next-hop IPv4 address, not a remote destination's MAC.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.ip_addressing",
+      "title": "IPv4",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.ip_addressing.prefix_network_bits"
+      ],
+      "contract": "The prefix determines which IPv4 bits identify the network.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.007.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.subnetting",
+      "title": "Subnetting",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.subnetting.address_count_vs_usable_hosts"
+      ],
+      "contract": "Total addresses are 2^(32-p); conventional usable host count excludes two, subject to prefix exceptions.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.ip_addressing",
+      "title": "IPv6",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.ip_addressing.ipv6_zero_compression"
+      ],
+      "contract": "Omit leading group zeros and compress one consecutive zero-group run using ::.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.routing",
+      "title": "Routing",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.routing.longest_prefix_match"
+      ],
+      "contract": "Select the most specific matching destination prefix.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.cn.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "networking.switching",
+      "title": "Switching",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_cn_v2_foundations.json",
+      "components": [
+        "networking.switching.learn_source_forward_destination"
+      ],
+      "contract": "Learn source MAC-to-port mappings and forward based on destination.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.001.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.series",
+      "title": "Number series",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.series.pattern_underdetermination"
+      ],
+      "contract": "Compare differences, ratios and subsequences; finite terms alone do not determine a unique continuation.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.series",
+      "title": "Letter series",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.series.alphabet_position_contract"
+      ],
+      "contract": "Use stated alphabet positions and wrap only when the contract permits it.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.analogies",
+      "title": "Analogies",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.analogies.relation_direction"
+      ],
+      "contract": "Apply the same relationship in the same direction to the second pair.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.004.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.logical",
+      "title": "Classification",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.logical.explicit_shared_property"
+      ],
+      "contract": "Use a stated common property; competing valid rules indicate ambiguity.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.005.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.coding_decoding",
+      "title": "Coding decoding",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.coding_decoding.consistent_symbol_rule"
+      ],
+      "contract": "Apply the stated substitution or positional rule consistently.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.007.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.blood_relations",
+      "title": "Blood relations",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.blood_relations.explicit_relation_graph"
+      ],
+      "contract": "Represent stated kinship links without inferring gender from names.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.008.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.ordering_ranking",
+      "title": "Ranking",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.ordering_ranking.double_counted_rank"
+      ],
+      "contract": "Add top and bottom ranks then subtract the shared person once.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.seating_arrangements",
+      "title": "Linear seating",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.seating_arrangements.adjacency_vs_order"
+      ],
+      "contract": "Immediate adjacency and relative position are different constraints.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.seating_arrangements",
+      "title": "Circular seating",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.seating_arrangements.rotation_equivalence"
+      ],
+      "contract": "Fix a reference seat and explicit orientation to eliminate rotational ambiguity.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.puzzles",
+      "title": "Floor puzzles",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.puzzles.strict_vs_adjacent_order"
+      ],
+      "contract": "Above means greater floor number, immediately above means exactly one greater.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.012.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.constraint_satisfaction",
+      "title": "Scheduling",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.constraint_satisfaction.precedence_vs_adjacency"
+      ],
+      "contract": "A prerequisite order need not be adjacent; verify all constraints.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.014.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.deductive_elimination",
+      "title": "Venn diagrams",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.deductive_elimination.union_overlap_correction"
+      ],
+      "contract": "Subtract the shared intersection once from the sum of set sizes.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.015.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.analytical_reasoning",
+      "title": "Statement assumptions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.analytical_reasoning.necessary_premise"
+      ],
+      "contract": "Test whether removing an unstated premise undermines the argument.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.016.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.deductive_elimination",
+      "title": "Statement conclusions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.deductive_elimination.countermodel_entailment"
+      ],
+      "contract": "A necessary conclusion must hold in every model satisfying the premises.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.reasoning.018.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "reasoning.data_sufficiency",
+      "title": "Data sufficiency",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_reasoning_v2_foundations.json",
+      "components": [
+        "reasoning.data_sufficiency.unique_answer_not_relevance"
+      ],
+      "contract": "Check whether each statement alone or combined fixes a unique answer.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.grammar",
+      "title": "Tenses",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.grammar.time_aspect_contract"
+      ],
+      "contract": "Choose tense and aspect according to the time reference and completion state.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.grammar",
+      "title": "Articles",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.grammar.sound_and_identifiability"
+      ],
+      "contract": "Choose a/an by sound and the definite article by identifiability.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.004.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.grammar",
+      "title": "Prepositions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.grammar.time_preposition_granularity"
+      ],
+      "contract": "Use conventional time prepositions for clock times, dates and broader intervals.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.005.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.grammar",
+      "title": "Pronouns",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.grammar.antecedent_and_case"
+      ],
+      "contract": "Choose pronoun case and preserve clear antecedent reference.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.sentence_correction",
+      "title": "Modifiers",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.sentence_correction.modifier_subject_attachment"
+      ],
+      "contract": "An introductory modifier must logically describe the following subject.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.007.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.grammar",
+      "title": "Parallelism",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.grammar.parallel_verb_forms"
+      ],
+      "contract": "Coordinated items of the same grammatical role should use compatible forms.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.008.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.sentence_correction",
+      "title": "Sentence correction",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.sentence_correction.preserve_meaning_repair"
+      ],
+      "contract": "Identify the specific grammatical defect without changing intended meaning.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.vocabulary",
+      "title": "Vocabulary in context",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.vocabulary.contextual_word_sense"
+      ],
+      "contract": "Infer the intended sense from surrounding language.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.vocabulary",
+      "title": "Synonyms",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.vocabulary.contextual_substitution"
+      ],
+      "contract": "A synonym must preserve contextual meaning and suitable usage.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.vocabulary",
+      "title": "Antonyms",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.vocabulary.same_dimension_opposition"
+      ],
+      "contract": "Opposition depends on the relevant sense and semantic dimension.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.012.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.grammar",
+      "title": "Cloze tests",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.grammar.grammar_context_fit"
+      ],
+      "contract": "Use missing-word grammatical role and passage meaning together.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.013.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.reading_comprehension",
+      "title": "Reading comprehension",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.reading_comprehension.explicit_text_evidence"
+      ],
+      "contract": "Separate explicitly stated detail from assumptions.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.014.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.reading_comprehension",
+      "title": "Main idea",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.reading_comprehension.claim_scope"
+      ],
+      "contract": "Choose the central claim at the scope supported by details.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.015.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.reading_comprehension",
+      "title": "Inference",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.reading_comprehension.supported_weakest_inference"
+      ],
+      "contract": "Prefer conclusions warranted by passage facts rather than speculation.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.verbal.016.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "verbal.reading_comprehension",
+      "title": "Tone",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_verbal_v2_foundations.json",
+      "components": [
+        "verbal.reading_comprehension.attitude_vs_topic"
+      ],
+      "contract": "Infer attitude from qualifiers and word choice, not subject matter alone.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.001.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "interview.communication",
+      "title": "Self introduction",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "interview.communication.evidence_based_introduction"
+      ],
+      "contract": "Connect relevant ability to truthful evidence and role motivation.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.002.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "resume.content_quality",
+      "title": "Resume evidence",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "resume.content_quality.verifiable_result_claim"
+      ],
+      "contract": "Describe actual action and evidence; quantify only measured outcomes.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.003.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "technical_interview.code_walkthrough",
+      "title": "Project explanation",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "technical_interview.code_walkthrough.architecture_contribution_tradeoff"
+      ],
+      "contract": "Explain problem, architecture, personal contribution, trade-off and verification.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.005.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "behavioral_interview.ownership",
+      "title": "Behavioral questions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "behavioral_interview.ownership.action_outcome_reflection"
+      ],
+      "contract": "Describe actual role, action, outcome and learning, even if the outcome was unfavorable.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.006.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "technical_interview.communication_during_interview",
+      "title": "Technical communication",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "technical_interview.communication_during_interview.assumption_method_tradeoff"
+      ],
+      "contract": "Present assumptions, approach, correctness and trade-offs at suitable detail.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.008.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "technical_interview.communication_during_interview",
+      "title": "Think aloud",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "technical_interview.communication_during_interview.decision_relevant_explanation"
+      ],
+      "contract": "Communicate contract, invariant, candidate approach and next test rather than filler.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.009.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "technical_interview.complexity_explanation",
+      "title": "Complexity explanation",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "technical_interview.complexity_explanation.bound_and_cost_basis"
+      ],
+      "contract": "State input size, dominant operations, storage and the kind of complexity bound.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.010.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "technical_interview.edge_case_handling",
+      "title": "Testing aloud",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "technical_interview.edge_case_handling.contract_boundary_tests"
+      ],
+      "contract": "Predict normal, minimal, boundary and assumption-targeting cases.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.011.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "technical_interview.debugging_interview",
+      "title": "Debugging interview",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "technical_interview.debugging_interview.reproduce_hypothesize_regress"
+      ],
+      "contract": "Reproduce and isolate the failure, test a hypothesis, then verify a regression.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.016.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "interview.communication",
+      "title": "HR questions",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "interview.communication.truthful_role_alignment"
+      ],
+      "contract": "Explain motivation and constraints honestly rather than reciting universal scripts.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.018.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "behavioral.communication",
+      "title": "Group discussion",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "behavioral.communication.constructive_shared_discussion"
+      ],
+      "contract": "Support a clear contribution, invite others and represent disagreement fairly.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.interview.019.v2",
+      "lesson_version": "1.0.0",
+      "skill_id": "interview.communication",
+      "title": "Communication practice",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
+      "components": [
+        "interview.communication.point_evidence_conclusion"
+      ],
+      "contract": "Use an organized point, evidence and concise conclusion.",
       "review_status": "UNVERIFIED"
     }
   ],
