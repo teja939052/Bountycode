@@ -45,7 +45,7 @@ export default function SecurityMFA() {
     setRevealManualKey(false);
     setQrFailed(false);
     // Immediately hide the old setup secret, even if revocation fails.
-    const oldFactorId = pending?.id || enrollment?.id;
+    const oldFactorId = enrollment?.id || pending?.id;
     setEnrollment(null);
     try {
       if (active) throw new Error("An authenticator is already verified for this account.");
