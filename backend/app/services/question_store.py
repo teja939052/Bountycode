@@ -102,18 +102,22 @@ def _release_query():
     )
 
 
-async def get_grading_question(question_id: str, *, session=None, version=None, lock=False, allow_reserved=False, allow_protocol=False):
+async def get_grading_question(question_id: str, *, session=None, version=None, lock=False, allow_reserved=False, allow_protocol=False, allow_cognitive_check=False):
     """Server-only private payload; optional lock serializes grading with revocation."""
     if session is None:
         if lock:
             raise ValueError("lock requires caller-owned transaction")
         async with get_session_factory()() as owned:
-            return await get_grading_question(question_id, session=owned, version=version, allow_reserved=allow_reserved, allow_protocol=allow_protocol)
+            return await get_grading_question(question_id, session=owned, version=version, allow_reserved=allow_reserved, allow_protocol=allow_protocol, allow_cognitive_check=allow_cognitive_check)
     stmt = _release_query().where(QuestionMetadata.question_id == question_id)
     if lock:
         stmt = stmt.with_for_update(read=True)
     row = (await session.execute(stmt)).scalar_one_or_none()
     q = _resolve(row) if row is not None else None
+    if q is not None and "cognitive_check" in q:
+        from app.services.cognitive_checks import check_mapping
+        if not allow_cognitive_check or not allow_reserved or not check_mapping(q):
+            return None
     return q if q is not None and (allow_protocol or "cognitive_protocol" not in q) and (allow_reserved or q.get("assessment_only") is not True) and (version is None or q["version"] == version) else None
 
 
@@ -158,7 +162,7 @@ async def find(query=None, *, session=None):
     result = []
     for row in rows:
         q = _resolve(row)
-        if q is not None and "cognitive_protocol" not in q and q.get("assessment_only") is not True and _matches(q, query):
+        if q is not None and "cognitive_protocol" not in q and "cognitive_check" not in q and q.get("assessment_only") is not True and _matches(q, query):
             result.append(public_question(q))
     return result
 
@@ -173,6 +177,10 @@ async def reserved_assessment_items(session, skill_id=None):
     for row in rows:
         q = _resolve(row)
         if q and "cognitive_protocol" not in q and q.get("assessment_only") is True and q.get("format") == "single":
+            if "cognitive_check" in q:
+                from app.services.cognitive_checks import check_mapping
+                if not check_mapping(q):
+                    continue
             items.append(q)
     return items
 
