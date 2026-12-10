@@ -55,6 +55,7 @@ def inspect(banks):
                     raise ValueError("cognitive contract shape rejected")
                 entry.update(hash=digest(raw),skill_id=skill,contract=role_keys[0],
                     family=mapping["family"],role=mapping.get("role",mapping.get("kind")),
+                    interactive_lab=bool(mapping.get("lab")),
                     review_tasks=["independently solve the item","validate distractor signal or transfer context",
                        "compare all semantically equivalent question families","review intervention explanation if applicable",
                        "confirm versioned skill and time binding","explicitly authorize exact final reviewed content hash"])
@@ -70,6 +71,7 @@ def inspect(banks):
     return {"mode":"review_only","published":0,"items":items,
         "summary":{"total":len(items),"structurally_valid":sum("hash" in x for x in items),
             "invalid":sum("error" in x for x in items),
+            "interactive_lab_candidates":sum(x.get("interactive_lab",False) for x in items),
             "duplicate_ids":duplicate_ids,"repeated_normalized_prompts":repeated_prompts,
             "reused_family_labels":repeated_families},
         "limitations":["Structural validity is not semantic validity or review.",
@@ -87,6 +89,7 @@ def curriculum_coverage(catalogue, banks, *, preflight=None):
              if "hash" in e and e["id"] not in duplicate_ids}
     lesson_counts = Counter(c for row in bindings.values() for c in row["components"])
     question_counts = Counter(c for row in question_bindings.values() for c in row["components"])
+    labs = Counter()
     roles = defaultdict(Counter)
     unknown = set()
     pathways = defaultdict(lambda: defaultdict(set))
@@ -112,6 +115,8 @@ def curriculum_coverage(catalogue, banks, *, preflight=None):
                     continue
                 if role:
                     roles[c][role] += 1
+                if role=="intervention" and contract.get("lab"):
+                    labs[c] += 1
                 target = contract.get("discriminator")
                 family = mapping.get("family")
                 if target and family and role in {"diagnostic","intervention","retest"}:
@@ -125,10 +130,12 @@ def curriculum_coverage(catalogue, banks, *, preflight=None):
         "structurally_valid_unique_drafts":len(valid),
         "components_with_lesson_proposal":sum(bool(lesson_counts[c]) for c in nodes),
         "components_with_minimum_repair_draft":len(complete),
+        "components_with_interactive_lab_draft":len(labs),
         "components_with_lesson_and_minimum_repair_draft":sum(bool(lesson_counts[c]) for c in complete),
         "unknown_draft_components":sorted(unknown),
         "rows":[{"component":c,"lesson_proposals":lesson_counts[c],
             "existing_question_proposals":question_counts[c],"draft_roles":dict(roles[c]),
+            "interactive_lab_drafts":labs[c],
             "minimum_repair_draft_present":c in complete,
             "missing_lesson_proposal":not lesson_counts[c]} for c in sorted(nodes)],
         "limitations":["Draft counts do not establish semantic family independence, valid review, or release availability.",
