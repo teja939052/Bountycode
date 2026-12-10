@@ -450,9 +450,10 @@ class PostgresLearningService:
 
             # A caller-provided trust label is not a release authorization.
             eligible = False
+            context_check = None
             if skill_exists and activity_data.get("_bound_encounter") is True and activity_data.get("server_graded") is True:
                 from app.services.question_store import get_grading_question
-                released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment", allow_protocol=source == "cognitive_repair_retest" and activity_type == "assessment")
+                released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment", allow_protocol=source == "cognitive_repair_retest" and activity_type == "assessment", allow_cognitive_check=source == "released_assessment" and activity_type == "assessment")
                 eligible = bool(released and released.get("skill_id") == skill.name)
                 if released and "cognitive_protocol" in released:
                     from app.models.learning import LearningSession
@@ -466,6 +467,11 @@ class PostgresLearningService:
                         and current.get("item") == question_id and current.get("version") == content_version
                         and current.get("encounter") == str(encounter_id_obj) and current.get("mapping") == mapping
                         and (str(submitted_answer) == str(released["correct_index"])) == (score >= 7))
+                if released and "cognitive_check" in released:
+                    from app.services.cognitive_check_runtime import verified_check
+                    context_check = await verified_check(session,user_id,skill_uuid,released,
+                        assessment_session_id,encounter_id_obj,submitted_answer,score) if eligible else None
+                    eligible = bool(eligible and context_check is not None)
             independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
 
             # 2. Determine diagnosis codes (server-computed on failure)
@@ -516,6 +522,10 @@ class PostgresLearningService:
                     "difficulty": released.get("difficulty") if eligible else None,
                     "trust_status": "TRUSTED" if eligible else "UNVERIFIED",
                     "server_graded": eligible,
+                    **({"cognitive_check":context_check,
+                        "transfer_verified":bool(passed and context_check["kind"]=="transfer"),
+                        "retention_verified":bool(passed and context_check["kind"]=="retention")}
+                        if independent and context_check is not None else {}),
                     "verification_version": activity_data.get("verification_version"),
                     "source_bank": activity_data.get("source_bank"),
                     "assessment_session_id": str(assessment_session_id),
