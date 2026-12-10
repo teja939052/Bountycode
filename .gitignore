@@ -135,3 +135,13 @@ backend/test_*.txt
 
 # Inventory output
 backend/inventory_output.txt
+
+# Never place real student PII, credential hashes, or database dumps in source.
+# Existing tracked files require removal from the Git index as a separate action.
+backend/backups/
+backend/app/data/backups/
+**/users_export*.json
+**/user_export*.json
+**/*.pgdump
+**/*.dump
+**/*.sql.gz
