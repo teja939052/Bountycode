@@ -571,32 +571,13 @@ class TestCodeTracer:
         self.instrument = instrument_python_code
         self.detect = detect_algorithm_type
 
-    def test_simple_assignment_trace(self):
-        code = "x = 1\ny = 2\nz = x + y"
-        result = self.execute_with_trace(code)
-        assert result["error"] is None
-        assert len(result["steps"]) >= 3
-        # Last step should have z
-        last = result["steps"][-1]
-        assert "z" in last.get("vars", {})
-
-    def test_loop_trace(self):
-        code = "total = 0\nfor i in range(5):\n    total = total + i"
-        result = self.execute_with_trace(code)
-        assert result["error"] is None
-        assert len(result["steps"]) >= 6  # 1 assignment + 5 loop iterations
-
-    def test_if_else_trace(self):
-        code = "x = 10\nif x > 5:\n    y = 'big'\nelse:\n    y = 'small'"
-        result = self.execute_with_trace(code)
-        assert result["error"] is None
-        assert any("y" in s.get("vars", {}) for s in result["steps"])
-
-    def test_function_trace(self):
-        code = "def add(a, b):\n    return a + b\nresult = add(3, 4)"
-        result = self.execute_with_trace(code)
-        assert result["error"] is None
-        assert any("result" in s.get("vars", {}) for s in result["steps"])
+    def test_runtime_trace_fails_closed_without_evaluating_user_code(self):
+        # The old AST tracer executed arbitrary student code inside FastAPI.
+        # Regression: code must not run, even for valid Python expressions.
+        result = self.execute_with_trace("raise RuntimeError('MUST_NOT_EXECUTE')")
+        assert result["steps"] == []
+        assert result["output"] == ""
+        assert "isolated" in result["error"].lower()
 
     def test_syntax_error_returns_original(self):
         code = "def ===invalid"
@@ -634,27 +615,28 @@ class TestCodeTracer:
 
 
 class TestCompilerExecutionTrace:
-    def test_python_trace_uses_ast_source(self):
+    def test_python_trace_fails_closed(self):
         from app.services.code_executor import CodeExecutionEngine
 
         engine = CodeExecutionEngine()
-        result = asyncio.run(engine.generate_execution_trace("x = 1\nprint(x)", "python"))
+        result = asyncio.run(engine.generate_execution_trace(
+            "raise RuntimeError('MUST_NOT_EXECUTE')", "python"
+        ))
 
-        assert result["success"] is True
-        assert result["source"] == "ast_trace"
-        assert result["steps"]
+        assert result["success"] is False
+        assert result["source"] == "disabled"
+        assert result["steps"] == []
         assert result["language"] == "python"
 
-    def test_python_trace_detects_algorithm_family(self):
+    def test_python_trace_does_not_claim_algorithm_was_executed(self):
         from app.services.code_executor import CodeExecutionEngine
 
         engine = CodeExecutionEngine()
-        code = "low = 0\nhigh = len(nums) - 1\nmid = (low + high) // 2"
+        code = "low = 0\\nhigh = len(nums) - 1\\nmid = (low + high) // 2"
         result = asyncio.run(engine.generate_execution_trace(code, "python"))
 
-        assert result["success"] is True
-        assert result["algorithm"] == "binary_search"
-        assert result["visualization_type"] in {"array", "bars"}
+        assert result["success"] is False
+        assert "isolated" in result["error"].lower()
 
 
 # ── Visualization templates ──────────────────────────────────
