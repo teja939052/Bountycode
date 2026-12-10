@@ -218,6 +218,7 @@ interface CodingWorkspaceProps {
     questionId?: string;
     maxAttempts?: number;
     hints?: Array<{ level: number; text: string }>;
+    lockLanguage?: boolean;
   };
   studentState?: {
     attempts: number;
@@ -463,7 +464,7 @@ export default function CodingWorkspace({
             code={code}
             language={currentLanguage}
             onCodeChange={setCode}
-            onLanguageChange={handleLanguageChange}
+            onLanguageChange={configuration.lockLanguage ? undefined : handleLanguageChange}
             fontSize={14}
             wrapLines
             showLineNumbers

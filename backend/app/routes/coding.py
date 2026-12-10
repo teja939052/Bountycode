@@ -48,6 +48,7 @@ class SubmitCodingAnswer(BaseModel):
     challenge_id: str
     code: str
     time_taken: int = 0
+    language: Optional[str] = None
 
 
 class GetHintRequest(BaseModel):
@@ -163,6 +164,8 @@ async def submit_coding_answer(
 
     if str(submission.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
+    if req.language is not None and req.language != submission.language:
+        raise HTTPException(status_code=409, detail="Challenge language is fixed for this attempt")
 
     # Get test cases from internal execution_result (not returned in API)
     execution_result = submission.execution_result or {}
@@ -267,6 +270,8 @@ async def get_hint(
 
     if str(submission.user_id) != user["id"]:
         raise HTTPException(status_code=403, detail="Not authorized")
+    if req.language != submission.language:
+        raise HTTPException(status_code=409, detail="Challenge language does not match this attempt")
 
     execution_result = submission.execution_result or {}
     challenge_content = execution_result.get("challenge", {})

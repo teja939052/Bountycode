@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import api from "../services/api";
 import Spinner from "../components/ui/Spinner";
+import { CodingWorkspace } from "../components/practice-universal";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import { HyperdriveStatus } from "../components/space";
 import { motion, AnimatePresence } from "framer-motion";
@@ -87,6 +88,7 @@ export default function CodingChallenge() {
       const data = await api.startCodingChallengeV2({difficulty,topic:selectedTopic,language,company,role});
       setChallenge(data.challenge || data);
       setChallengeId(data.challenge_id);
+      setCode(data.code || data.challenge?.starterCode || data.challenge?.starter_code || "");
       setTimer(0);
       setHints([]);
       setHintLevel(0);
@@ -350,29 +352,50 @@ export default function CodingChallenge() {
             </div>
 
             {/* Code Editor */}
-            <div className="card">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-display font-bold text-brand-primary text-sm">Solution Module</h3>
-                <span className="text-[10px] font-mono text-brand-dim uppercase">{language}</span>
-              </div>
-              <textarea
-                className="w-full h-96 font-mono text-xs p-4 border border-brand-primary/10 rounded-lg resize-none focus:ring-2 focus:ring-brand-emerald/50 focus:border-brand-emerald/50 bg-surface-card text-brand-secondary"
-                placeholder={`// ${language} solution...`}
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-              />
-              <div className="flex gap-4 mt-4">
-                <button
-                  onClick={submitCode}
-                  disabled={!code.trim() || loading}
-                  className="flex-1 btn-primary flex items-center justify-center gap-2"
-                >
-                  {loading ? <Spinner size="sm" className="text-space-void" /> : null}
-                  Transmit Solution
-                </button>
-                <Link to="/coding" className="btn-ghost">New Challenge</Link>
-              </div>
-            </div>
+            <CodingWorkspace
+              configuration={{
+                starterCode: code || challenge.starterCode || challenge.starter_code || "",
+                language,
+                lockLanguage: true,
+                testCases: (challenge.examples || [])
+                  .filter((example) => example && typeof example === "object" && example.output !== undefined)
+                  .map((example) => ({ input: String(example.input ?? ""), expected: String(example.output ?? "") })),
+                problemTitle: challenge.title || "Coding Challenge",
+                problemStatement: challenge.description || "Solve the challenge.",
+                constraints: challenge.constraints || [],
+                examples: (challenge.examples || []).map((example) => ({ input: String(example.input ?? example), output: String(example.output ?? "") })),
+                functionName: challenge.function_name,
+                browserFunction: challenge.browser_function,
+                difficulty,
+              }}
+              studentState={{ attempts: 0, hintsUsed: hintLevel, timeSpentSeconds: timer }}
+              onSubmit={({ code: submittedCode, score: submittedScore, passed, results }) => {
+                setCode(submittedCode);
+                setScore(submittedScore);
+                setTestResults({ summary: passed ? "Accepted by the trusted challenge judge." : "The trusted judge found cases to improve.", results });
+                setHyperdriveState(passed ? "success" : submittedScore > 0 ? "partial" : "failed");
+                setStep("review");
+                void api.getCodingSolution(challengeId).then((solution) => {
+                  setChallenge((current) => ({ ...current, ...solution }));
+                }).catch(() => undefined);
+              }}
+              onVerifiedSubmit={async ({ code: submittedCode, language: submittedLanguage }) => {
+                if (submittedLanguage !== language) throw new Error("This challenge is locked to its selected language.");
+                const result = await api.submitCodingAnswer({ challenge_id: challengeId, code: submittedCode, language: submittedLanguage, time_taken: timer });
+                const rawResults = Array.isArray(result.test_results)
+                  ? result.test_results
+                  : Array.isArray(result.test_results?.results)
+                    ? result.test_results.results
+                    : Array.isArray(result.test_results?.test_case_results)
+                      ? result.test_results.test_case_results
+                      : [];
+                const visibleResults = rawResults.filter((testCase) => !testCase?.is_hidden && !testCase?.isHidden);
+                setInterviewerEval(result.interviewer_eval);
+                return { score: Number(result.score ?? 0), passed: Number(result.score ?? 0) >= 80, results: visibleResults };
+              }}
+              onHint={() => undefined}
+              onComplete={() => undefined}
+            />
           </div>
         </div>
       </div>
