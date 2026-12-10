@@ -209,7 +209,14 @@ class TraceCodeRequest(BaseModel):
 
 @router.post("/trace")
 async def trace_code_execution(req: TraceCodeRequest, user=Depends(get_current_user)):
-    """Generate step-by-step execution trace for the algorithm visualizer."""
+    """Generate an execution trace without running code in the API process."""
+    if req.language.lower() == "python":
+        # Both the synchronous AST tracer and queued trace worker previously
+        # reached in-process exec(). Do not route Python to either path.
+        raise HTTPException(
+            status_code=503,
+            detail="Python tracing is temporarily disabled until an isolated execution worker is available.",
+        )
     if settings.DOCKER_SANDBOX_ENABLED:
         job = Job(
             type=JobType.EXECUTION_TRACE,
