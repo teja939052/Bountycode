@@ -61,9 +61,12 @@ export function CodingWorkshopPage({ language, lessonId, exerciseData, onComplet
     if (!Number.isInteger(exerciseData.stepIndex) && !exerciseData.stepId) {
       throw new Error("This lesson exercise is missing its canonical step identity. It cannot be graded safely.");
     }
+    if (!exerciseData.functionName) {
+      throw new Error("This lesson exercise is missing its server-owned function name.");
+    }
     const result = await api.lesson.submitBuild(lessonId, {
       code,
-      function_name: exerciseData.functionName || "main",
+      function_name: exerciseData.functionName,
       language: submittedLanguage,
       step_index: exerciseData.stepIndex,
       step_id: exerciseData.stepId,
@@ -80,6 +83,7 @@ export function CodingWorkshopPage({ language, lessonId, exerciseData, onComplet
       <CodingWorkspace
         configuration={{
           questionId: exerciseData.questionId,
+          draftId: `${lessonId}:${exerciseData.stepId ?? exerciseData.stepIndex}`,
           canonicalSkillId: exerciseData.canonicalSkillId,
           starterCode: exerciseData.starterCode,
           language,

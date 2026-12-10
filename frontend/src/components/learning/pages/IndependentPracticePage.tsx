@@ -23,6 +23,8 @@ export interface IndependentPracticePageProps {
     starterCode?: string;
     hints: string[];
     questionId?: string;
+    executionMode?: "standard_io" | "function";
+    functionName?: string;
     stepId?: string;
     stepIndex?: number;
     browserFunction?: unknown;
@@ -46,9 +48,13 @@ export function IndependentPracticePage({
   const [hintLevel, setHintLevel] = useState(0);
   const [result, setResult] = useState<{ correct: boolean; explanation: string } | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [attempts, setAttempts] = useState(0);
+  const [hintsUsed, setHintsUsed] = useState(0);
 
   const isMCQ = practiceData.options && practiceData.options.length > 0;
-  const isCode = practiceData.starterCode && !isMCQ;
+  const isExecutable = Boolean(practiceData.executionMode || practiceData.questionId || practiceData.stepId || practiceData.browserFunction);
+  const isCode = isExecutable && !isMCQ;
+  const unsupportedCode = Boolean(practiceData.starterCode) && !isMCQ && !isExecutable;
   const isOutput = practiceData.expectedOutput && !isMCQ && !isCode;
 
   if (isCode) {
@@ -63,9 +69,12 @@ export function IndependentPracticePage({
       if (!practiceData.stepId && !Number.isInteger(practiceData.stepIndex)) {
         throw new Error("This independent exercise has no canonical server grading identity.");
       }
+      if (!practiceData.functionName) {
+        throw new Error("This independent exercise has no server-owned function name.");
+      }
       const result = await api.lesson.submitBuild(lessonId, {
         code: submittedCode,
-        function_name: "main",
+        function_name: practiceData.functionName,
         language: submittedLanguage,
         step_id: practiceData.stepId,
         step_index: practiceData.stepIndex,
@@ -77,6 +86,7 @@ export function IndependentPracticePage({
         <CodingWorkspace
           configuration={{
             questionId: practiceData.questionId,
+            draftId: `${lessonId}:${practiceData.stepId ?? practiceData.stepIndex ?? "independent"}`,
             starterCode: practiceData.starterCode || "",
             language,
             testCases,
@@ -85,18 +95,23 @@ export function IndependentPracticePage({
             constraints: practiceData.constraints || [],
             examples: practiceData.examples || [],
             browserFunction: practiceData.browserFunction,
+            functionName: practiceData.functionName,
             difficulty: "independent",
             maxAttempts: practiceData.maxAttempts,
             hints: practiceData.hints.map((text, index) => ({ level: index + 1, text })),
           }}
-          studentState={{ attempts: 0, hintsUsed: 0, timeSpentSeconds: 0 }}
-          onSubmit={() => undefined}
+          studentState={{ attempts, hintsUsed, timeSpentSeconds: 0 }}
+          onSubmit={() => setAttempts((current) => current + 1)}
           onVerifiedSubmit={submitVerified}
-          onHint={() => undefined}
+          onHint={(level) => setHintsUsed((current) => Math.max(current, level))}
           onComplete={(result) => onComplete(result.passed)}
         />
       </div>
     );
+  }
+
+  if (unsupportedCode) {
+    return <p role="alert" className="mx-auto max-w-3xl p-6 text-sm text-brand-coral">This executable activity is missing its canonical execution contract and cannot be graded safely.</p>;
   }
 
   const handleSubmit = async () => {

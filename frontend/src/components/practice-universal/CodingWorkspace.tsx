@@ -216,6 +216,7 @@ interface CodingWorkspaceProps {
     difficulty?: string;
     canonicalSkillId?: string;
     questionId?: string;
+    draftId?: string;
     maxAttempts?: number;
     hints?: Array<{ level: number; text: string }>;
     lockLanguage?: boolean;
@@ -241,11 +242,12 @@ export default function CodingWorkspace({
 }: CodingWorkspaceProps) {
   const { starterCode, language, testCases, problemTitle, problemStatement, constraints, examples, functionName } = configuration;
   const userId = useAuthStore((state) => state.user?.id);
+  const draftIdentity = configuration.questionId ?? configuration.draftId;
   const contractStarter = functionStarter(language, configuration.browserFunction);
   const initialStarter = contractStarter ?? starterCode;
   const [code, setCode] = useState(initialStarter);
   const [currentLanguage, setCurrentLanguage] = useState(language);
-  const [drafts, setDrafts] = useState<Record<string, string>>(() => ({ ...readDrafts(userId, configuration.questionId), [language]: readDrafts(userId, configuration.questionId)[language] ?? initialStarter }));
+  const [drafts, setDrafts] = useState<Record<string, string>>(() => ({ ...readDrafts(userId, draftIdentity), [language]: readDrafts(userId, draftIdentity)[language] ?? initialStarter }));
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
   const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
@@ -262,11 +264,11 @@ export default function CodingWorkspace({
   const submissionInFlightRef = useRef(false);
 
   useEffect(() => {
-    const key = draftKey(userId, configuration.questionId);
+    const key = draftKey(userId, draftIdentity);
     abortRef.current?.abort();
     executionVersionRef.current += 1;
     hydratedDraftKeyRef.current = key;
-    const stored = readDrafts(userId, configuration.questionId);
+    const stored = readDrafts(userId, draftIdentity);
     const nextStarter = functionStarter(language, configuration.browserFunction) ?? starterCode;
     const nextDrafts = { ...stored, [language]: stored[language] ?? nextStarter };
     setDrafts(nextDrafts);
@@ -279,17 +281,17 @@ export default function CodingWorkspace({
     submissionInFlightRef.current = false;
     setCustomOutput(null);
     setRunError("");
-  }, [userId, configuration.questionId, language, starterCode, configuration.browserFunction, studentState?.attempts, studentState?.hintsUsed]);
+  }, [userId, draftIdentity, language, starterCode, configuration.browserFunction, studentState?.attempts, studentState?.hintsUsed]);
 
   useEffect(() => {
-    const key = draftKey(userId, configuration.questionId);
+    const key = draftKey(userId, draftIdentity);
     if (!key || hydratedDraftKeyRef.current !== key || typeof window === "undefined") return;
     try {
       window.localStorage.setItem(key, JSON.stringify(drafts));
     } catch {
       // Draft persistence is best-effort and must never block coding.
     }
-  }, [userId, configuration.questionId, drafts]);
+  }, [userId, draftIdentity, drafts]);
 
   useEffect(() => {
     setDrafts((previous) => previous[currentLanguage] === code
