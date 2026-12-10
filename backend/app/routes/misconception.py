@@ -114,21 +114,22 @@ async def record_misconception_evidence(
     except (ValueError, AttributeError):
         raise HTTPException(status_code=400, detail="Invalid attempt_id")
 
-    # Derive evidence server-side from the referenced attempt outcome.
-    from app.repositories.learning import LearningAttemptRepository
-    async with get_session() as session:
-        repo = LearningAttemptRepository(session)
-        attempt = await repo.get_by_id(UUID(request.attempt_id))
-        if not attempt:
-            raise HTTPException(status_code=404, detail="Attempt not found")
-        if str(attempt.user_id) != str(uid):
-            raise HTTPException(status_code=403, detail="Attempt belongs to another user")
-
-    # Build diagnosis codes from the actual attempt result (server-derived)
-    attempt_data = getattr(attempt, "to_dict", lambda: {})()
-    score = float(attempt_data.get("score", 0) or 0)
-    passed = attempt_data.get("passed", False)
-    error_message = attempt_data.get("error_message", "")
+    # Read immutable server-owned attempt and resolve the actual skill.
+    from app.repositories.learning import LearningAttemptRepository, SkillRepository
+    attempt = await LearningAttemptRepository(session).get_by_id(UUID(request.attempt_id))
+    if not attempt:
+        raise HTTPException(status_code=404, detail="Attempt not found")
+    if str(attempt.user_id) != str(uid):
+        raise HTTPException(status_code=403, detail="Attempt belongs to another user")
+    skill = await SkillRepository(session).get_by_id(attempt.skill_id) if attempt.skill_id else None
+    if not skill or request.skill_id not in (str(skill.id), skill.name):
+        raise HTTPException(status_code=400, detail="Attempt skill mismatch")
+    subject = skill.name.split(".", 1)[0]
+    subject = {"coding": "programming", "quant": "aptitude", "logical_reasoning": "reasoning"}.get(subject, subject)
+    score = float(attempt.score)
+    passed = attempt.passed
+    metadata = attempt.attempt_metadata or {}
+    error_message = str(metadata.get("error_message") or "")
 
     diagnosis_codes: List[str] = []
     if not passed:
@@ -142,15 +143,15 @@ async def record_misconception_evidence(
                 diagnosis_codes.append(IMPLEMENTATION_ERROR)
             else:
                 diagnosis_codes.append(IMPLEMENTATION_ERROR)
-        elif score < 50:
+        elif score < 5:
             diagnosis_codes.append(CONCEPT_GAP)
-        elif score < 70:
+        elif score < 7:
             diagnosis_codes.append(CARELESS_ERROR)
 
     matches = diagnose_misconceptions(
         diagnosis_codes,
         {"error_message": error_message, "score": score, "passed": passed},
-        "programming",
+        subject,
     )
 
     return {
@@ -160,7 +161,9 @@ async def record_misconception_evidence(
         "diagnosis_codes": diagnosis_codes,
         "matches": matches,
         "count": len(matches),
-        "evidence_source": "server_verified",
+        "evidence_source": "server_attempt_read",
+        "persisted": False,
+        "subject": subject,
     }
 
 
