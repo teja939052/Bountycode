@@ -77,23 +77,31 @@ def inspect(banks):
            "Hashes cover draft source; final reviewed content needs a new release hash."]}
 
 
-def curriculum_coverage(catalogue, banks):
+def curriculum_coverage(catalogue, banks, *, preflight=None):
     """Draft authoring coverage, never learner mastery or released availability."""
     from app.services.cognitive_curriculum import validate_catalogue
     nodes, _, bindings, _, question_bindings = validate_catalogue(catalogue)
+    report = inspect(banks) if preflight is None else preflight
+    duplicate_ids = set(report["summary"]["duplicate_ids"])
+    valid = {(e["bank"], e["id"]) for e in report["items"]
+             if "hash" in e and e["id"] not in duplicate_ids}
     lesson_counts = Counter(c for row in bindings.values() for c in row["components"])
     question_counts = Counter(c for row in question_bindings.values() for c in row["components"])
     roles = defaultdict(Counter)
     unknown = set()
     pathways = defaultdict(lambda: defaultdict(set))
-    for bank in banks.values():
+    for name, bank in banks.items():
         for q in bank["questions"]:
+            if not isinstance(q,dict):
+                continue
             mapping = q.get("cognitive_mapping") or {}
             contract = q.get("cognitive_protocol") or q.get("cognitive_check") or {}
             role = contract.get("role") or contract.get("kind")
             for c in mapping.get("components", []):
                 if c not in nodes:
                     unknown.add(c)
+                    continue
+                if (name,q.get("id")) not in valid:
                     continue
                 if role:
                     roles[c][role] += 1
@@ -107,6 +115,7 @@ def curriculum_coverage(catalogue, banks):
     return {
         "mode":"proposed_content_only",
         "components":len(nodes),
+        "structurally_valid_unique_drafts":len(valid),
         "components_with_lesson_proposal":sum(bool(lesson_counts[c]) for c in nodes),
         "components_with_minimum_repair_draft":len(complete),
         "components_with_lesson_and_minimum_repair_draft":sum(bool(lesson_counts[c]) for c in complete),
@@ -126,7 +135,7 @@ def main():
     args=parser.parse_args()
     banks={name:json.loads((ROOT/name).read_text(encoding="utf-8")) for name in BANKS}
     report=inspect(banks)
-    report["curriculum_coverage"]=curriculum_coverage(json.loads((ROOT/"cognitive_lesson_bindings_v1.json").read_text(encoding="utf-8")),banks)
+    report["curriculum_coverage"]=curriculum_coverage(json.loads((ROOT/"cognitive_lesson_bindings_v1.json").read_text(encoding="utf-8")),banks,preflight=report)
     if args.output:
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report["summary"],indent=2))
