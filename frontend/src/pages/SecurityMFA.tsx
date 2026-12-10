@@ -7,26 +7,23 @@ import {
 } from "../services/auth/supabaseClient";
 
 /**
- * User-controlled TOTP enrollment. No factor secret is sent to BountyCode APIs.
- * The backend makes the actual authorization decision from a verified JWT.
+ * Self-service TOTP enrollment using Supabase GoTrue.
+ * Never submit a setup secret or a six-digit OTP to BountyCode's FastAPI.
+ * Only signed AAL2 tokens may authorize privileged actions on the server.
  */
 export default function SecurityMFA() {
   const [factors, setFactors] = useState<MfaFactor[]>([]);
-  const [enrollment, setEnrollment] = useState<{id:string;qrCode:string;secret:string}|null>(null);
+  const [enrollment, setEnrollment] = useState<{ id: string; qrCode: string; secret: string } | null>(null);
+  const [revealManualKey, setRevealManualKey] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
+  const [qrFailed, setQrFailed] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [level, setLevel] = useState(sessionMfaLevelForDisplay());
 
-  const active = useMemo(
-    () => factors.find(item => item.status === "verified"),
-    [factors]
-  );
-  const pending = useMemo(
-    () => factors.find(item => item.status === "unverified"),
-    [factors]
-  );
+  const active = useMemo(() => factors.find(factor => factor.status === "verified"), [factors]);
+  const pending = useMemo(() => factors.find(factor => factor.status === "unverified"), [factors]);
   const supported = isSupabaseGoogle && hasSupabaseSession();
 
   const refresh = useCallback(async () => {
@@ -40,97 +37,160 @@ export default function SecurityMFA() {
     void refresh().catch(err => setError(err instanceof Error ? err.message : "Could not load security factors"));
   }, [refresh]);
 
-  const enroll = async () => {
+  async function restartEnrollment() {
     setBusy(true);
     setError("");
     setMessage("");
+    setCode("");
+    setRevealManualKey(false);
+    setQrFailed(false);
+    // Immediately hide the old setup secret, even if revocation fails.
+    const oldFactorId = pending?.id || enrollment?.id;
+    setEnrollment(null);
     try {
-      // If setup was abandoned, clear only the unverified factor.
-      if (pending) await removeUnverifiedTotpFactor(pending.id);
-      setEnrollment(await enrollTotpFactor());
-      setCode("");
+      if (active) throw new Error("An authenticator is already verified for this account.");
+      // Never reuse a TOTP key that was disclosed or whose QR was inaccessible.
+      if (oldFactorId) await removeUnverifiedTotpFactor(oldFactorId);
+      const fresh = await enrollTotpFactor();
+      setEnrollment(fresh);
+      setMessage("A new setup key has been generated. Add this new entry to your authenticator app.");
       await refresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Authenticator setup failed");
+      setError(err instanceof Error ? err.message : "Could not restart authenticator enrollment");
+      await refresh().catch(() => {});
     } finally {
       setBusy(false);
     }
-  };
+  }
 
-  const verify = async () => {
-    const id = enrollment?.id || active?.id;
-    if (!id) {
-      setError("Enroll an authenticator first.");
+  async function verify() {
+    const factorId = enrollment?.id || active?.id;
+    if (!factorId) {
+      setError("Start a new authenticator setup first.");
       return;
     }
     setBusy(true);
     setError("");
     setMessage("");
     try {
-      await verifyTotpFactor(id, code);
+      await verifyTotpFactor(factorId, code);
       setCode("");
       setEnrollment(null);
+      setRevealManualKey(false);
       setLevel(sessionMfaLevelForDisplay());
-      setMessage("Authenticator verified. This session now has stronger authentication.");
       await refresh();
+      setMessage("Authenticator verified. Your current Supabase session now has two-factor authentication.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Authenticator verification failed");
+      setError(err instanceof Error ? err.message : "Code verification failed");
     } finally {
       setBusy(false);
     }
-  };
+  }
 
   return <main className="min-h-screen bg-[#fafcfb] px-4 py-12 text-slate-900">
     <section className="mx-auto max-w-xl rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm sm:p-9">
       <div className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">Account protection</div>
       <h1 className="mt-3 text-3xl font-semibold">Authenticator verification</h1>
       <p className="mt-3 text-sm leading-relaxed text-slate-600">
-        Protect your BountyCode account with a six-digit code from an authenticator app.
-        For an administrator, this is an additional factor beyond signing in with Google.
+        Add a second factor to your BountyCode account. You will need an authenticator app
+        on your phone, such as Google Authenticator or Microsoft Authenticator.
       </p>
+
       {!supported ? <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-700">
-        This account is currently using a legacy password session. Sign in through
-        Supabase Google authentication to enroll an authenticator.
-        <div className="mt-4"><Link className="font-semibold text-emerald-800 underline" to="/login">Open sign-in</Link></div>
+        Sign in using your Supabase Google account to set up an authenticator.
+        <div className="mt-4"><Link className="font-semibold text-emerald-800 underline" to="/login">Sign in</Link></div>
       </div> : <>
         <div className="mt-6 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">
-          Session security: <strong>{level === "aal2" ? "Second factor verified" : "One factor verified"}</strong>.
+          Session security: <strong>{level === "aal2" ? "Two factors verified" : "One factor verified"}</strong>
         </div>
-        {active && !enrollment ? <p className="mt-5 text-sm text-slate-600">
-          Your authenticator is enrolled. Enter its current six-digit code to verify this session.
+
+        {pending && !enrollment && !active ? <p role="note" className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          An unfinished setup exists. Its old setup key cannot be displayed again.
+          Start over to revoke it and generate a fresh QR code.
         </p> : null}
-        {!active && !enrollment ? <>
-          <p className="mt-5 text-sm text-slate-600">
-            {pending ? "An enrollment was interrupted. Restart to display a new QR code." :
-              "Use Google Authenticator, Microsoft Authenticator, or another TOTP-compatible app."}
+
+        {!active && !enrollment ? <div className="mt-6">
+          <p className="text-sm leading-relaxed text-slate-600">
+            Begin by scanning a newly generated QR code in your authenticator app.
+            If you previously shared a QR code or setup key, do not reuse it.
           </p>
-          <button type="button" onClick={()=>void enroll()} disabled={busy}
-            className="mt-5 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">
-            {busy ? "Preparing…" : pending ? "Restart enrollment" : "Enroll authenticator"}
+          <button type="button" onClick={() => void restartEnrollment()} disabled={busy}
+            className="mt-4 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">
+            {busy ? "Preparing…" : pending ? "Discard old setup and start fresh" : "Generate authenticator QR"}
           </button>
-        </> : null}
-        {enrollment ? <div className="mt-5 space-y-3">
-          <p className="text-sm text-slate-600">Scan this QR code with your authenticator app.</p>
-          {enrollment.qrCode.startsWith("data:image/svg+xml") ?
-            <img src={enrollment.qrCode} alt="Authenticator enrollment QR code" className="h-48 w-48 rounded-xl border border-slate-200 p-2" /> :
-            <p className="text-sm text-amber-700">QR image unavailable. Enter the secret manually.</p>}
-          <p className="text-xs text-slate-500">Manual setup secret (keep private):</p>
-          <code className="block select-all break-all rounded-xl bg-slate-100 p-3 text-sm">{enrollment.secret}</code>
         </div> : null}
-        {(active || enrollment) && level !== "aal2" ? <div className="mt-6">
-          <label htmlFor="totp-code" className="block text-sm font-medium text-slate-800">Six-digit authenticator code</label>
+
+        {enrollment ? <div className="mt-6 space-y-4">
+          <div>
+            <h2 className="text-lg font-semibold">1. Add BountyCode to your authenticator</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Open the authenticator app on your phone, choose <strong>Add account</strong>,
+              and scan this QR. Keep the setup key and QR private.
+            </p>
+          </div>
+          {enrollment.qrCode && !qrFailed ?
+            <img src={enrollment.qrCode} alt="New BountyCode authenticator setup QR code"
+              onError={() => setQrFailed(true)}
+              className="mx-auto h-56 w-56 rounded-xl border border-slate-200 bg-white p-3" /> :
+            <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+              QR display failed. You can enter the new setup key manually or regenerate a QR.
+            </p>}
+          <div className="rounded-xl border border-slate-200 p-4">
+            <button type="button" onClick={() => setRevealManualKey(visible => !visible)}
+              aria-expanded={revealManualKey}
+              className="text-sm font-semibold text-emerald-800 underline">
+              {revealManualKey ? "Hide manual setup key" : "Cannot scan? Show manual setup key"}
+            </button>
+            {revealManualKey ? <>
+              <p className="mt-3 text-xs text-slate-600">
+                In the authenticator app choose <strong>Enter setup key</strong>,
+                account name <strong>BountyCode</strong>, and type <strong>Time based</strong>.
+                This long key is NOT the six-digit code to enter below.
+              </p>
+              <code className="mt-2 block select-all break-all rounded-xl bg-slate-100 p-3 text-sm">
+                {enrollment.secret}
+              </code>
+            </> : null}
+          </div>
+          <button type="button" onClick={() => void restartEnrollment()} disabled={busy}
+            className="rounded-xl border border-amber-300 px-4 py-2.5 text-sm font-semibold text-amber-900 hover:bg-amber-50 disabled:opacity-50">
+            {busy ? "Restarting…" : "Discard this setup and generate another QR"}
+          </button>
+        </div> : null}
+
+        {active && !enrollment ? <p className="mt-5 text-sm text-slate-600">
+          An authenticator is already enrolled. If this session is not yet at two-factor security,
+          enter the <strong>current six-digit code</strong> from your existing BountyCode
+          authenticator entry.
+        </p> : null}
+
+        {(active || enrollment) && level !== "aal2" ? <div className="mt-7">
+          <h2 className="text-lg font-semibold">{enrollment ? "2." : ""} Verify your six-digit code</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Your phone's authenticator app generates a new six-digit number about every 30 seconds.
+            Enter that number here. It is <strong>not</strong> your Google password or setup key.
+          </p>
+          <label htmlFor="totp-code" className="mt-4 block text-sm font-medium text-slate-800">
+            Authenticator's current six-digit code
+          </label>
           <input id="totp-code" type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6}
-            value={code} onChange={e=>setCode(e.target.value.replace(/\D/g,"").slice(0,6))}
-            placeholder="000000" className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-xl tracking-[0.3em] outline-none focus:border-emerald-600" />
-          <button type="button" onClick={()=>void verify()} disabled={busy || code.length!==6}
+            value={code} onChange={e => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+            placeholder="000000"
+            className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-xl tracking-[0.3em] outline-none focus:border-emerald-600" />
+          <button type="button" onClick={() => void verify()} disabled={busy || code.length !== 6}
             className="mt-3 w-full rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white hover:bg-emerald-800 disabled:opacity-50">
-            {busy ? "Verifying…" : "Verify authenticator"}
+            {busy ? "Verifying…" : "Verify six-digit code"}
           </button>
         </div> : null}
-        {error ? <p role="alert" className="mt-4 text-sm text-red-700">{error}</p> : null}
-        {message ? <p role="status" className="mt-4 text-sm font-medium text-emerald-700">{message}</p> : null}
+
+        {level === "aal2" ? <p className="mt-6 rounded-xl border border-emerald-100 p-4 text-sm text-emerald-800">
+          Two-factor authentication is verified for this session.
+        </p> : null}
+
+        {error ? <p role="alert" className="mt-5 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-800">{error}</p> : null}
+        {message ? <p role="status" className="mt-5 rounded-xl bg-emerald-50 p-3 text-sm font-medium text-emerald-700">{message}</p> : null}
       </>}
-      <div className="mt-8 flex gap-5 border-t border-slate-100 pt-5 text-sm">
+      <div className="mt-8 flex flex-wrap gap-5 border-t border-slate-100 pt-5 text-sm">
         <Link to="/admin" className="font-semibold text-emerald-800">Founder console</Link>
         <Link to="/dashboard" className="text-slate-500">Student dashboard</Link>
       </div>
