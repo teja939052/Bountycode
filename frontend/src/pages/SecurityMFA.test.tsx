@@ -58,6 +58,7 @@ describe("BountyCode authenticator enrollment recovery UI", () => {
     const restart = await screen.findByRole("button", { name: /discard this setup and generate another qr/i });
     fireEvent.click(restart);
     await waitFor(() => expect(mfa.revoke).toHaveBeenCalledTimes(2));
+    expect(mfa.revoke).toHaveBeenNthCalledWith(2, freshId);
     await waitFor(() => expect(mfa.enroll).toHaveBeenCalledTimes(2));
   });
 
