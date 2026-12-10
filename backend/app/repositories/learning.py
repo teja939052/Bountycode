@@ -474,7 +474,7 @@ class RepairMissionRepository(RepositoryBase):
             select(RepairMission).where(
                 RepairMission.user_id == user_id,
                 RepairMission.skill_id == skill_id,
-                RepairMission.status == "open",
+                RepairMission.status.in_(["open", "in_progress"]),
             )
         )
         return result.scalar_one_or_none()
