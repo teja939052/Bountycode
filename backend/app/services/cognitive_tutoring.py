@@ -1,7 +1,6 @@
 """Advisory instructional policy, never authoritative grading or writes."""
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Literal
 
 
 @dataclass(frozen=True)
@@ -78,7 +77,7 @@ def evaluate_repair(*, learner, mission, skill, discriminator, reviewed_at,
     """
     if required_families<2 or not learner or not mission or not skill or not discriminator or reviewed_at.utcoffset() is None:
         raise ValueError("invalid repair contract")
-    families, items, events = set(),set(),set()
+    families, items, events, attempted_families = set(),set(),set(),set()
     exposed_items, exposed_families = set(exposed_items),set(exposed_families)
     for p in sorted(proofs,key=lambda row:(row.at,row.event)):
         if (p.learner,p.mission,p.skill,p.discriminator)!=(learner,mission,skill,discriminator):
@@ -87,10 +86,11 @@ def evaluate_repair(*, learner, mission, skill, discriminator, reviewed_at,
                 or p.server_graded is not True or p.released_at_encounter is not True
                 or type(p.assistance) is not int or p.assistance!=0 or type(p.correct) is not bool):
             continue
-        if p.event in events or p.item in items or p.family in families or p.item in exposed_items or p.family in exposed_families:
+        if p.event in events or p.item in items or p.family in attempted_families or p.item in exposed_items or p.family in exposed_families:
             continue
         events.add(p.event)
         items.add(p.item)
+        attempted_families.add(p.family)
         # A new wrong independent answer invalidates the current success run.
         if not p.correct:
             families.clear()
