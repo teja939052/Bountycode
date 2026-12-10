@@ -312,4 +312,16 @@ async def get_evidence_coverage(user=Depends(get_current_user)):
         rows = (await session.execute(select(LearningSession).where(
             LearningSession.user_id == uid, LearningSession.state.in_(["independent_assessment","cognitive_repair_protocol"])
         ).order_by(LearningSession.updated_at.desc(), LearningSession.id.desc()).limit(2001))).scalars().all()
-        return evidence_coverage(from_sessions(rows[:2000], uid), history_truncated=len(rows)>2000)
+        coverage = evidence_coverage(from_sessions(rows[:2000], uid), history_truncated=len(rows)>2000)
+        context = {k: {"recorded":0,"passed":0} for k in ("acquisition","transfer","retention")}
+        for row in rows[:2000]:
+            result = (row.step_results or {}).get("result") or {}
+            kind = result.get("check_kind")
+            if (row.state=="independent_assessment" and row.completed is True
+                and result.get("status")=="accepted" and result.get("context_check_verified") is True
+                and type(result.get("correct")) is bool and result.get("attempt_id") and kind in context):
+                context[kind]["recorded"]+=1
+                context[kind]["passed"]+=int(result["correct"])
+        coverage["context_checks"] = context
+        coverage["limitations"].append("Context-check counts describe specific independent tasks, not total mastery or a guarantee of long-term memory.")
+        return coverage
