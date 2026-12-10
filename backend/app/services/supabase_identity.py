@@ -51,6 +51,22 @@ async def _fetch_identity(token: str) -> dict:
     return user
 
 
+def _assert_unexpired_session(claims: dict) -> None:
+    """Enforce token expiry even on cached GoTrue introspection results.
+
+    Supabase's /auth/v1/user verifies an HS256 token when first received, but
+    a short-lived positive cache must not extend the token's own lifetime.
+    """
+    expires = claims.get("exp")
+    if type(expires) not in (int, float) or expires <= time.time():
+        raise HTTPException(401, "Invalid or expired Supabase token")
+    not_before = claims.get("nbf")
+    if not_before is not None and (
+        type(not_before) not in (int, float) or not_before > time.time()
+    ):
+        raise HTTPException(401, "Supabase session is not yet valid")
+
+
 async def verified_claims(token: str) -> dict:
     """Validate asymmetric JWT offline, or symmetric JWT remotely with GoTrue.
 
@@ -88,7 +104,9 @@ async def verified_claims(token: str) -> dict:
             token_hash = hashlib.sha256(token.encode()).hexdigest()
             hit = _verified_cache.get(token_hash)
             if hit and hit[0] > time.monotonic():
-                return hit[1]
+                cached_claims = hit[1]
+                _assert_unexpired_session(cached_claims)
+                return cached_claims
             user = await _fetch_identity(token)
             unsigned = jwt.get_unverified_claims(token)
             if (unsigned.get("iss") != issuer
@@ -100,7 +118,11 @@ async def verified_claims(token: str) -> dict:
             # Bounded short cache to reduce remote lookups on backend requests.
             if len(_verified_cache) > 1000:
                 _verified_cache.clear()
-            _verified_cache[token_hash] = (time.monotonic() + 45, claims)
+            _verified_cache[token_hash] = (
+                time.monotonic() + min(45, max(0, int(claims.get("exp", 0) - time.time()))),
+                claims,
+            )
+        _assert_unexpired_session(claims)
         if claims.get("role") != "authenticated" or claims.get("is_anonymous"):
             raise HTTPException(401, "Authenticated session required")
         UUID(claims["sub"])
