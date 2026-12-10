@@ -167,3 +167,45 @@ async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,vers
         row.completed_at=datetime.now(timezone.utc)
         await session.flush()
     return _dto(row,mission,skill)
+
+
+async def available_repair_steps(session,uid):
+    """Read-only planning projection. Never reserves an item or writes evidence."""
+    pairs=(await session.execute(select(RepairMission,Skill.name).join(
+        Skill,Skill.id==RepairMission.skill_id).where(
+        RepairMission.user_id==uid,RepairMission.status.in_(["open","in_progress"]),
+        Skill.is_active.is_(True)).order_by(RepairMission.created_at,RepairMission.id))).all()
+    if not pairs:
+        return []
+    rows=(await session.execute(select(LearningSession).where(
+        LearningSession.user_id==uid,LearningSession.state==STATE))).scalars().all()
+    by_mission={row.lesson_id:row for row in rows}
+    states=(await session.execute(select(LearningSession.simulation_states).where(
+        LearningSession.user_id==uid))).scalars().all()
+    seen=await _seen(session,uid)
+    families=observed_families(states)
+    inventory={}
+    result=[]
+    for mission,skill in pairs:
+        row=by_mission.get(PREFIX+str(mission.id))
+        if row and row.completed:
+            continue
+        history=_history(row)
+        stage,_=next_stage(history)
+        if stage not in {"diagnostic","intervention","retest"} or len(history)>=32:
+            continue
+        current=(row.simulation_states or {}).get("current") if row else None
+        if current:
+            q=await get_grading_question(current["item"],session=session,version=current["version"],
+                allow_reserved=True,allow_protocol=True)
+            if not q or q["skill_id"]!=skill or protocol_item(q)!=current["mapping"]:
+                continue
+        else:
+            if skill not in inventory:
+                inventory[skill]=await cognitive_protocol_items(session,skill)
+            preferred=await _preferred_discriminator(session,uid,mission.id,skill) if not history else None
+            q=select_item(inventory[skill],history,seen,families,preferred=preferred)
+        if q and q["skill_id"]==skill:
+            result.append({"mission_id":str(mission.id),"skill_id":skill,"stage":stage,
+                "question_id":q["id"],"version":q["version"],"minutes":q["estimated_minutes"]})
+    return result
