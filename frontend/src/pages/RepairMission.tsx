@@ -1,3 +1,4 @@
+import CognitiveRepair from '../components/learning/CognitiveRepair';
 import {useEffect,useState} from "react";
 import {Link,useParams,useNavigate} from "react-router-dom";
 import {requestWithRetry as request} from "../services/api/request";
@@ -25,14 +26,14 @@ export default function RepairMission(){
    }catch(e){setStartError(e instanceof Error?e.message:"Could not start independent follow-up.")}
    finally{setStarting(null)}
  }
- return <main className="mx-auto max-w-3xl space-y-4 p-4 text-[#20263d]">
+ return <main className="mx-auto max-w-3xl space-y-4 p-4 text-[#17231c]">
  <Link to="/prepare?area=today" className="text-sm underline">Back to preparation</Link>
- <header className="rounded-lg border border-[#aeb8ce] bg-[#fffdf5] p-4"><p className="font-mono text-xs uppercase text-[#2846c7]">Repair / Review</p><h1 className="mt-2 text-2xl font-bold">Rebuild your understanding</h1><p className="mt-2 text-sm">{skillId}</p></header>
+ <header className="rounded-lg border border-[#d7e5dc] bg-[#ffffff] p-4"><p className="font-mono text-xs uppercase text-[#146b43]">Repair / Review</p><h1 className="mt-2 text-2xl font-bold">Rebuild your understanding</h1><p className="mt-2 text-sm">{skillId}</p></header>
  {error?<p role="alert">Could not load your repair records. <button className="underline" onClick={()=>setRetry(x=>x+1)}>Retry</button></p>:missions===null?<p role="status">Loading your recorded obligations…</p>:<>
- {!missions.length?<p>No open repair mission was found for this skill.</p>:missions.map(m=><section key={m.mission_id} className="rounded-lg border border-[#aeb8ce] bg-[#fffdf5] p-4"><h2 className="font-semibold">{m.title}</h2><p className="mt-1 text-sm">{m.description}</p><p className="mt-2 text-xs">Recorded status: {m.status} · {m.estimated_minutes} min estimated</p><button type="button" disabled={starting!==null} onClick={()=>startFollowup(m)} className="mt-3 rounded border border-[#20263d] bg-[#ffc83d] px-4 py-2 text-sm font-semibold disabled:opacity-50">{starting===m.mission_id?"Opening check…":"Start independent follow-up"}</button><p className="mt-2 text-xs">Uses an unused released question or resumes this mission’s check. This does not resolve the repair automatically.</p></section>)}
+ {!missions.length?<p>No open repair mission was found for this skill.</p>:missions.map(m=><section key={m.mission_id} className="rounded-lg border border-[#d7e5dc] bg-[#ffffff] p-4"><h2 className="font-semibold">{m.title}</h2><p className="mt-1 text-sm">{m.description}</p><p className="mt-2 text-xs">Recorded status: {m.status} · {m.estimated_minutes} min estimated</p><CognitiveRepair missionId={m.mission_id}/><button type="button" disabled={starting!==null} onClick={()=>startFollowup(m)} className="mt-3 rounded border border-[#17231c] bg-[#e5f3e8] px-4 py-2 text-sm font-semibold disabled:opacity-50">{starting===m.mission_id?"Opening check…":"Start independent follow-up"}</button><p className="mt-2 text-xs">Uses an unused released question or resumes this mission’s check. This does not resolve the repair automatically.</p></section>)}
  {startError&&<p role="alert" className="text-sm">{startError}</p>}
- <section className="rounded-lg border border-[#aeb8ce] bg-[#fffdf5] p-4"><h2 className="font-semibold">Review available concepts</h2>{lessons.length?lessons.map(l=><Link key={l.slug} className="mt-2 block text-sm underline" to={"/lessons/"+encodeURIComponent(l.slug)}>{l.title}</Link>):<p className="mt-2 text-sm">No lesson is currently available for this skill.</p>}
- <p className="mt-4 text-sm">A verified repair-specific retest is not yet available. Reviewing a lesson does not close a repair mission or award mastery.</p><Link to="/prepare?area=practice" className="mt-3 inline-block rounded border border-[#20263d] bg-[#ffc83d] px-4 py-2 text-sm font-semibold">Browse guided practice</Link></section>
+ <section className="rounded-lg border border-[#d7e5dc] bg-[#ffffff] p-4"><h2 className="font-semibold">Review available concepts</h2>{lessons.length?lessons.map(l=><Link key={l.slug} className="mt-2 block text-sm underline" to={"/lessons/"+encodeURIComponent(l.slug)}>{l.title}</Link>):<p className="mt-2 text-sm">No lesson is currently available for this skill.</p>}
+ <p className="mt-4 text-sm">Guided repair requires reviewed diagnostic and retest material. A general follow-up or lesson review alone never closes a repair mission.</p><Link to="/prepare?area=practice" className="mt-3 inline-block rounded border border-[#17231c] bg-[#e5f3e8] px-4 py-2 text-sm font-semibold">Browse guided practice</Link></section>
  </>}
  </main>;
 }
