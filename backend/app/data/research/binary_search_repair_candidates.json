@@ -1,0 +1,579 @@
+{
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Research authoring draft only. Not in serving bank. Every proposed family, discriminator, explanation and item release requires independent review; overlapping concepts may require family consolidation before publication.",
+  "questions": [
+    {
+      "id": "cog-bs-repair-stall-probe-two",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "Inclusive binary search uses lo=4, hi=5 and mid=4. a[4] is smaller than the target. Which update preserves the invariant and guarantees progress?",
+      "options": [
+        "lo = mid",
+        "lo = mid + 1",
+        "hi = mid - 1",
+        "hi = mid + 1"
+      ],
+      "correct_index": 1,
+      "explanation": "Index 4 cannot match, so discard it. lo=5 makes the interval shrink.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-stall-probe-two",
+        "components": [
+          "dsa.binary_search.termination"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "boundary_stall",
+        "signals": {
+          "0": "boundary_stall"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-stall-probe-counterexample",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "An inclusive search has two candidates. Each iteration chooses floor((lo+hi)/2). A mismatch shows the lower candidate is too small. Which rule can repeat exactly the same comparison indefinitely?",
+      "options": [
+        "hi = mid - 1",
+        "lo = mid + 1",
+        "lo = mid",
+        "Return the matching index only on equality"
+      ],
+      "correct_index": 2,
+      "explanation": "When mid=lo, assigning lo=mid changes nothing.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-stall-probe-counterexample",
+        "components": [
+          "dsa.binary_search.termination"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "boundary_stall",
+        "signals": {
+          "2": "boundary_stall"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-stall-intervention-invariant",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "In an inclusive interval, the midpoint was compared and is too small. Which explanation justifies removing it?",
+      "options": [
+        "The midpoint is always the answer",
+        "It is impossible for any value at or before the midpoint to equal the larger target",
+        "The array is unsorted",
+        "Moving lo by zero is always safe"
+      ],
+      "correct_index": 1,
+      "explanation": "Because the array is ascending, every index at or before mid has a value at most a[mid]. Since a[mid] is too small, the next interval begins at mid+1. This also makes strict progress.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-stall-intervention-invariant",
+        "components": [
+          "dsa.binary_search.termination"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "boundary_stall"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-stall-retest-size",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "The current inclusive range has one candidate, at index 8. Its value is less than the target. Which new range proves that this search is finished?",
+      "options": [
+        "[8,8]",
+        "[8,9]",
+        "[9,8]",
+        "[7,8]"
+      ],
+      "correct_index": 2,
+      "explanation": "Removing the only candidate gives lo=9, hi=8, an empty interval.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-stall-retest-size",
+        "components": [
+          "dsa.binary_search.termination"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "boundary_stall"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-stall-retest-proof",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "An implementation guarantees that each unsuccessful iteration reduces the inclusive interval length. Which condition could break that guarantee?",
+      "options": [
+        "Return on equality",
+        "Set hi=mid-1 when a[mid]>target",
+        "Set lo=mid+1 when a[mid]<target",
+        "Set lo=mid when mid=lo and a[mid]<target"
+      ],
+      "correct_index": 3,
+      "explanation": "The last rule keeps the same lower bound when mid=lo, so termination is no longer guaranteed.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-stall-retest-proof",
+        "components": [
+          "dsa.binary_search.termination"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "boundary_stall"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-direction-probe-order",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "Ascending array [2,7,11,15,22]. The target is 7 and mid points to 11. Which remaining indices can contain the target?",
+      "options": [
+        "0..1",
+        "3..4",
+        "2..4",
+        "None"
+      ],
+      "correct_index": 0,
+      "explanation": "Values at and after 11 are too large. Keep the lower indices.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-direction-probe-order",
+        "components": [
+          "dsa.binary_search.direction"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "direction_reversal",
+        "signals": {
+          "1": "direction_reversal"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-direction-probe-predicate",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "In ascending binary search, a[mid] < target. Which side could still contain the larger target?",
+      "options": [
+        "Only indices below mid",
+        "Only indices above mid",
+        "The midpoint itself",
+        "Neither side"
+      ],
+      "correct_index": 1,
+      "explanation": "All indices at or below mid hold values no greater than a[mid].",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-direction-probe-predicate",
+        "components": [
+          "dsa.binary_search.direction"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "direction_reversal",
+        "signals": {
+          "0": "direction_reversal"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-direction-intervention-eliminate",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "Why can the left half be eliminated when a[mid] is smaller than the target in an ascending array?",
+      "options": [
+        "The left half contains larger values",
+        "The midpoint is a random guess",
+        "Every index in that half has a value no greater than the midpoint",
+        "The left half is always empty"
+      ],
+      "correct_index": 2,
+      "explanation": "Sorted order is the reason the elimination is valid. All values at or left of mid are no greater than a[mid], which is too small.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-direction-intervention-eliminate",
+        "components": [
+          "dsa.binary_search.direction"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "direction_reversal"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-direction-retest-negative",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "Ascending values [-9,-3,0,4,8]. Target -3, mid=2. Which inclusive range is possible next?",
+      "options": [
+        "[3,4]",
+        "[0,1]",
+        "[2,4]",
+        "[2,2]"
+      ],
+      "correct_index": 1,
+      "explanation": "0 is greater than -3, so only indices below mid remain.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-direction-retest-negative",
+        "components": [
+          "dsa.binary_search.direction"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "direction_reversal"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-direction-retest-words",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "A dictionary is sorted alphabetically. The midpoint word is mango and you seek zebra. Which section remains possible?",
+      "options": [
+        "Words before mango",
+        "Only mango",
+        "Words after mango",
+        "No section"
+      ],
+      "correct_index": 2,
+      "explanation": "Zebra comes after mango in sorted order, so eliminate earlier words and mango.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-direction-retest-words",
+        "components": [
+          "dsa.binary_search.direction"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "direction_reversal"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-absence-probe-singleton",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "Inclusive binary search has lo=hi=2 and a[2] equals the target. What should happen?",
+      "options": [
+        "Return not found because the bounds meet",
+        "Return index 2",
+        "Increase lo before checking",
+        "Decrease hi before checking"
+      ],
+      "correct_index": 1,
+      "explanation": "An inclusive singleton is a valid candidate. Compare it.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-absence-probe-singleton",
+        "components": [
+          "dsa.binary_search.absence"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "premature_absence",
+        "signals": {
+          "0": "premature_absence"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-absence-probe-empty",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "Which condition alone establishes that no candidates remain in an inclusive interval?",
+      "options": [
+        "lo == hi",
+        "lo > hi",
+        "hi == 0",
+        "mid == lo"
+      ],
+      "correct_index": 1,
+      "explanation": "The range is empty only when the lower bound exceeds the upper bound.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-absence-probe-empty",
+        "components": [
+          "dsa.binary_search.absence"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "premature_absence",
+        "signals": {
+          "0": "premature_absence"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-absence-intervention-range",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "Which interpretation of [5,5] is correct in an inclusive search?",
+      "options": [
+        "Empty interval",
+        "One remaining candidate",
+        "Two remaining candidates",
+        "Already proved absent"
+      ],
+      "correct_index": 1,
+      "explanation": "Inclusive bounds include both endpoints, so [5,5] contains exactly one index. Test that value before deciding absence.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-absence-intervention-range",
+        "components": [
+          "dsa.binary_search.absence"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "premature_absence"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-absence-retest-final",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "The inclusive range [10,10] holds a value larger than the target. After comparing it, which range proves absence?",
+      "options": [
+        "[10,10]",
+        "[10,11]",
+        "[9,10]",
+        "[10,9]"
+      ],
+      "correct_index": 3,
+      "explanation": "Set hi=mid-1=9. The lower bound exceeds the upper bound.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-absence-retest-final",
+        "components": [
+          "dsa.binary_search.absence"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "premature_absence"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-bs-repair-absence-retest-zero",
+      "type": "mcq",
+      "topic": "Binary search",
+      "difficulty": "medium",
+      "question": "An array contains one value, exactly the target. Initially lo=0 and hi=0. How many successful midpoint comparisons are needed?",
+      "options": [
+        "Zero, because the interval is empty",
+        "One",
+        "Two",
+        "An unbounded number"
+      ],
+      "correct_index": 1,
+      "explanation": "The singleton contains a candidate. Its first comparison succeeds.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "bs-kc-v1",
+        "family": "bs-repair-absence-retest-zero",
+        "components": [
+          "dsa.binary_search.absence"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "premature_absence"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.binary_search",
+        "estimated_minutes": 5
+      }
+    }
+  ]
+}
