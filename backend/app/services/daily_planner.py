@@ -319,7 +319,7 @@ class DailyPlanner:
             accounted_minutes=schedule.accounted_minutes,
             targets=display_targets,
             excluded=dict(schedule.excluded),
-            eligible_catalog_count=len(snapshot["records"]),
+            eligible_catalog_count=len(records),
             revision=revision,
         )
 
