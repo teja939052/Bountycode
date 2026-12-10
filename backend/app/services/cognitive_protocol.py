@@ -10,7 +10,7 @@ PROTOCOL_VERSION="cognitive-repair-v1"
 def protocol_item(q):
     m=mapping_snapshot(q)
     raw=q.get("cognitive_protocol")
-    if not m or not isinstance(raw,dict) or raw.get("review_status")!="HUMAN_REVIEWED" or raw.get("version")!=PROTOCOL_VERSION:
+    if "cognitive_check" in q or not m or not isinstance(raw,dict) or raw.get("review_status")!="HUMAN_REVIEWED" or raw.get("version")!=PROTOCOL_VERSION:
         return None
     role=raw.get("role")
     if role not in {"diagnostic","intervention","retest"} or q.get("format")!="single":
