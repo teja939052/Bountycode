@@ -10,36 +10,24 @@ logger = logging.getLogger(__name__)
 
 
 class LoggingMiddleware(BaseHTTPMiddleware):
-    """Middleware for logging all HTTP requests with timing."""
-    
+    """Minimal timing metadata, no URLs, user identifiers, or exception values."""
+
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
-        """Process request with logging."""
-        start_time = time.time()
-        
-        # Log request
-        logger.info(
-            f"{request.method} {request.url.path}"
-            f" - Client: {request.client.host if request.client else 'unknown'}"
-        )
-        
+        start = time.monotonic()
         try:
             response = await call_next(request)
-            duration = (time.time() - start_time) * 1000
-            
-            # Add response timing header
-            response.headers["X-Response-Time"] = f"{duration:.2f}ms"
-            
-            # Log response
-            logger.info(
-                f"{request.method} {request.url.path} - {response.status_code}"
-                f" - {duration:.2f}ms"
+            response.headers["X-Response-Time"] = (
+                f"{(time.monotonic() - start) * 1000:.2f}ms"
             )
-            
+            template = getattr(request.scope.get("route"), "path", "<unmatched>")
+            logger.info(
+                "request method=%s template=%s status=%s",
+                request.method, template, response.status_code,
+            )
             return response
-            
-        except Exception as e:
-            duration = (time.time() - start_time) * 1000
+        except Exception as exc:
             logger.error(
-                f"{request.method} {request.url.path} - ERROR - {duration:.2f}ms: {str(e)}"
+                "request_error method=%s type=%s",
+                request.method, type(exc).__name__,
             )
             raise
