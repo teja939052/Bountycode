@@ -300,11 +300,12 @@ async function mfaToken(): Promise<string> {
 
 export async function listTotpFactors(): Promise<MfaFactor[]> {
   const token = await mfaToken();
-  const data = await authRequest("/factors", { method: "GET" }, token);
-  const factors: unknown[] = Array.isArray(data) ? data
-    : Array.isArray(data.factors) ? data.factors
-    : Array.isArray(data.all) ? data.all
-    : Array.isArray(data.totp) ? data.totp : [];
+  // GoTrue does NOT expose GET /factors (405). The signed-in user's
+  // /auth/v1/user response contains their factors, including unfinished ones.
+  // Do not use privileged /admin/users/{id}/factors or a service-role key.
+  const user = await authRequest("/user", { method: "GET" }, token);
+  if (typeof user.id !== "string") throw new Error("Could not verify your Supabase account");
+  const factors: unknown[] = Array.isArray(user.factors) ? user.factors : [];
   return factors.filter((item): item is MfaFactor => {
     if (!item || typeof item !== "object") return false;
     const factor = item as Partial<MfaFactor>;
