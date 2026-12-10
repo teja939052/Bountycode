@@ -13,7 +13,7 @@ from app.services.question_store import reserved_assessment_items, get_grading_q
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
-from app.services.cognitive_evidence import mapping_snapshot, record_exposure, observed_families, family_available
+from app.services.cognitive_evidence import record_exposure, observed_families, family_available
 
 PREFIX = "released-assessment:"
 STATE = "independent_assessment"
@@ -98,6 +98,8 @@ async def start(session, uid, skill, *, repair_mission_id=None):
             raise HTTPException(409, "Finish the active independent check before starting a repair follow-up")
         q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True, allow_reserved=True)
         if _valid(q, skill):
+            row.simulation_states = record_exposure(row.simulation_states, q)
+            await session.flush()
             return _view(row,q)
         raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
     seen = await _seen(session,uid)
@@ -168,9 +170,7 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
         "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],"xp_awarded":int(result.get("xp_awarded",0) or 0),
         "new_repair_mission_id":result.get("repair_id") if not verdict["correct"] else None}
-    mapping = mapping_snapshot(q)
-    if mapping is not None:
-        row.simulation_states = {**row.simulation_states, "cognitive_mapping": mapping}
+    row.simulation_states = record_exposure(row.simulation_states, q)
     row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
     row.completed = True
     row.completed_at = datetime.now(timezone.utc)
