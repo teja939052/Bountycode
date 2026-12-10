@@ -500,6 +500,36 @@ def require_plan(required_plan: str):
     return dependency
 
 
+async def _verified_admin_session_is_live(claims: dict) -> bool:
+    """AAL2 is necessary but insufficient: require an active GoTrue session.
+
+    JWTs are self-contained and can remain valid after session revocation.
+    Rechecking auth.sessions on sensitive admin calls closes that window.
+    """
+    from sqlalchemy import text
+
+    try:
+        session_id = UUID(str(claims.get("session_id") or ""))
+        subject = UUID(str(claims.get("sub") or ""))
+    except (TypeError, ValueError):
+        return False
+    try:
+        async with get_session_factory()() as db:
+            result = await db.execute(
+                text(
+                    "SELECT EXISTS(SELECT 1 FROM auth.sessions "
+                    "WHERE id = :session_id AND user_id = :subject "
+                    "AND (not_after IS NULL OR not_after > now()))"
+                ),
+                {"session_id": session_id, "subject": subject},
+            )
+            return result.scalar() is True
+    except Exception:
+        logger.exception("Unable to verify active administrator session")
+        # Never grant access on a database or identity-service failure.
+        raise HTTPException(503, "Administrator session verification unavailable")
+
+
 async def require_admin(user=Depends(get_current_user), request: Request = None):
     """Dependency that enforces admin-only access.
 
@@ -529,4 +559,6 @@ async def require_admin(user=Depends(get_current_user), request: Request = None)
         claims = await verified_claims(token)
         if claims.get("aal") != "aal2":
             raise HTTPException(status_code=403, detail="Administrator MFA verification required")
+        if not await _verified_admin_session_is_live(claims):
+            raise HTTPException(status_code=401, detail="Administrator session is no longer active")
     return user
