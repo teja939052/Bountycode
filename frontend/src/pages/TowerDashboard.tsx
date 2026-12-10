@@ -435,12 +435,12 @@ export default function TowerDashboard() {
                 <h3 className="text-xs font-mono uppercase tracking-widest text-text-muted mb-3">Continue Your Journey</h3>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                   {[
-                    { to: '/daily-challenge', icon: Calendar, label: 'Daily Challenge' },
+                    { to: '/dashboard', icon: Calendar, label: 'Today' },
                     { to: '/question-bank', icon: BookOpen, label: 'Practice' },
                     { to: '/interview', icon: Play, label: 'Mock Interview' },
-                    { to: '/world', icon: Globe, label: 'World Map' },
-                    { to: '/rank', icon: Medal, label: 'Rank' },
-                    { to: '/leaderboard', icon: Trophy, label: 'Leaderboard' },
+                    { to: '/prepare?area=journey', icon: Globe, label: 'Journey' },
+                    { to: '/prepare?area=progress', icon: Medal, label: 'Progress' },
+                    { to: '/gamification', icon: Trophy, label: 'Achievements' },
                   ].map((item) => (
                     <Link key={item.label} to={item.to}
                       className="flex flex-col items-center gap-1.5 rounded-xl border border-border bg-surfaceHover p-3 hover:bg-primary/10 hover:border-primary/50 transition-all">
