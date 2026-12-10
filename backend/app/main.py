@@ -393,25 +393,35 @@ async def general_exception_handler(request: Request, exc: Exception):
 # ============================================================
 
 class LoggingMiddleware(BaseHTTPMiddleware):
-    """Request logging middleware with correlation IDs."""
-    
+    """Request timing with data-minimizing structured event logs."""
+
     async def dispatch(self, request: Request, call_next):
-        start_time = time.time()
+        started = time.time()
         request_id = getattr(request.state, "request_id", None) or new_request_id()
         request.state.request_id = request_id
         request_id_var.set(request_id)
-        logger.info(f"{request.method} {request.url.path}")
-        
+
+        # Avoid request URLs, query strings, bodies and raw exception messages:
+        # those may contain OAuth codes, reset tokens or student information.
+        logger.info("request id=%s method=%s", request_id, request.method)
         try:
             response = await call_next(request)
-            duration = (time.time() - start_time) * 1000
+            duration = (time.time() - started) * 1000
             response.headers["X-Response-Time"] = f"{duration:.2f}ms"
             response.headers["X-Request-ID"] = request_id
-            logger.info(f"{request.method} {request.url.path} - {response.status_code} - {duration:.2f}ms")
+            route_template = getattr(request.scope.get("route"), "path", "<unmatched>")
+            logger.info(
+                "response id=%s method=%s route=%s status=%s duration_ms=%.2f",
+                request_id, request.method, route_template, response.status_code,
+                duration,
+            )
             return response
-        except Exception as e:
-            duration = (time.time() - start_time) * 1000
-            logger.error(f"{request.method} {request.url.path} - ERROR - {duration:.2f}ms: {e}")
+        except Exception as exc:
+            logger.error(
+                "request_error id=%s method=%s kind=%s duration_ms=%.2f",
+                request_id, request.method, type(exc).__name__,
+                (time.time() - started) * 1000,
+            )
             raise
 
 
