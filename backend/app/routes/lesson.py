@@ -54,6 +54,19 @@ class CompleteRequest(BaseModel):
     time_spent_seconds: int = Field(default=0, ge=0)
 
 
+def _public_hidden_verdict(result: dict, hidden_result: dict | None, hidden_count: int) -> dict:
+    """Return visible diagnostics plus aggregate hidden-test evidence only."""
+    public = dict(result)
+    public.pop("hidden_results", None)
+    if hidden_result is not None:
+        public["hidden_test_count"] = hidden_count
+        public["hidden_passed"] = bool(hidden_result.get("all_passed", False))
+        public["hidden_pass_rate"] = float(hidden_result.get("score", 0) or 0)
+        public["all_passed"] = public["hidden_passed"]
+        public["passed"] = public["all_passed"]
+    return public
+
+
 def _service(slug: str) -> LessonService:
     lesson = get_lesson_dict(slug)
     if lesson is None:
@@ -125,10 +138,7 @@ async def submit_build(slug: str, req: BuildSubmitRequest, user=Depends(get_curr
                 test_cases=step.get("hidden_test_cases", []),
                 language=req.language,
             )
-            result["hidden_pass_rate"] = hidden_result.get("score", 0)
-            result["hidden_results"] = hidden_result.get("results", [])
-            result["all_passed"] = hidden_result.get("all_passed", False)
-            result["passed"] = result["all_passed"]
+            result = _public_hidden_verdict(result, hidden_result, hidden_count)
 
     return result
 
@@ -158,10 +168,7 @@ async def submit_transfer(slug: str, req: BuildSubmitRequest, user=Depends(get_c
                 test_cases=transfer.get("hidden_test_cases", []),
                 language=req.language,
             )
-            result["hidden_pass_rate"] = hidden_result.get("score", 0)
-            result["hidden_results"] = hidden_result.get("results", [])
-            result["all_passed"] = hidden_result.get("all_passed", False)
-            result["passed"] = result["all_passed"]
+            result = _public_hidden_verdict(result, hidden_result, hidden_count)
 
     return result
 

@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
+from sqlalchemy.ext.asyncio import AsyncSession
 from typing import Optional, List
 from uuid import UUID
 from app.database import get_session
@@ -13,12 +14,31 @@ from app.services.postgres_assessments import PostgresAssessmentService
 from app.services.postgres_gamification import record_practice as pg_record_practice
 from app.services.question_quality import score_question
 from app.services.mastery_engine import record_solve
+from app.services.usage import check_and_reset_monthly_usage
 from app.config import get_settings
 
 router = APIRouter(prefix="/api/v1/coding", tags=["coding"])
 settings = get_settings()
 code_engine = CodeExecutionEngine()
 coding_engine = CodingEngine()
+
+def _public_challenge_results(raw: object) -> dict | None:
+    """Expose aggregate judge data and explicitly public cases only."""
+    if not isinstance(raw, dict):
+        return None
+    public: dict = {}
+    for key in ("score", "passed", "all_passed", "summary", "passed_count", "total_count"):
+        if key in raw:
+            public[key] = raw[key]
+    cases = raw.get("test_case_results", raw.get("results", []))
+    if isinstance(cases, list):
+        visible = []
+        for case in cases:
+            if not isinstance(case, dict) or not (case.get("is_hidden") is False or case.get("isHidden") is False):
+                continue
+            visible.append({key: case[key] for key in ("test_case_id", "test_case_index", "passed", "input", "expected", "actual", "execution_time_ms") if key in case})
+        public["test_case_results"] = visible
+    return public
 
 TOPICS = {
     "arrays": "Arrays & Strings",
@@ -243,7 +263,7 @@ async def submit_coding_answer(
     return {
         "status": status,
         "challenge_id": req.challenge_id,
-        "test_results": test_results,
+        "test_results": _public_challenge_results(test_results),
         "score": score,
         "interviewer_eval": interviewer_eval,
         "xp_gained": gamification_result.get("xp_gained", 0),

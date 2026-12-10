@@ -102,5 +102,22 @@
     "Question-contract coverage and incorrect-solution rejection",
     "Permanent runtime hosting and cross-browser certification",
     "Successful TypeScript verification"
+  ],
+  "verification_evidence": [
+    {
+      "criterion": "server_hidden_test_sanitization",
+      "status": "verified",
+      "evidence": "Direct backend assertions confirm lesson hidden_results are replaced by aggregate counts/verdicts and coding challenge responses exclude hidden cases."
+    },
+    {
+      "criterion": "challenge_language_binding",
+      "status": "verified_in_source",
+      "evidence": "Coding challenge submissions reject a requested language that differs from the language stored for the authenticated attempt."
+    },
+    {
+      "criterion": "frontend_workspace_regressions",
+      "status": "verified",
+      "evidence": "CodingWorkspace and browser compiler focused suite: 9 tests passed."
+    }
   ]
 }
