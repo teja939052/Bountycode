@@ -300,3 +300,17 @@ async def get_study_horizon(user=Depends(get_current_user)):
         language=prefs.get("language", "python"), required=scope_skills(prefs),
         records=snapshot["records"], completed=history["completed_content"],
         mastery_levels=daily_planner._mastery_levels(snapshot["skills"]))
+
+
+@router.get("/evidence-coverage")
+async def get_evidence_coverage(user=Depends(get_current_user)):
+    """Owned descriptive coverage; no private answers or experimental scores."""
+    from app.models.learning import LearningSession
+    from app.services.cognitive_evidence import from_sessions, evidence_coverage
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        rows = (await session.execute(select(LearningSession).where(
+            LearningSession.user_id == uid, LearningSession.state == "independent_assessment",
+            LearningSession.completed.is_(True), LearningSession.completed_at.is_not(None)
+        ).order_by(LearningSession.completed_at.desc(), LearningSession.id.desc()).limit(2001))).scalars().all()
+        return evidence_coverage(from_sessions(rows[:2000], uid), history_truncated=len(rows)>2000)
