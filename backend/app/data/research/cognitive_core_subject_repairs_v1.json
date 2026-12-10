@@ -776,7 +776,149 @@
         "version": "cognitive-repair-v1",
         "role": "intervention",
         "discriminator": "java_assignment_copies_object",
-        "instruction": "Java reference assignment copies the reference value, not the object. Draw names as arrows to objects. Mutating a shared object changes what both arrows observe; reassigning one name changes only that arrow."
+        "instruction": "Java reference assignment copies the reference value, not the object. Draw names as arrows to objects. Mutating a shared object changes what both arrows observe; reassigning one name changes only that arrow.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "Two names, one object",
+          "goal": "Distinguish object mutation from reference rebinding.",
+          "scenarios": [
+            {
+              "label": "Shared reference",
+              "setup": "Two Java names point to object A.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "A"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Execute b[0] = 11. What will a[0] read?",
+                  "options": [
+                    "4",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The two names point to the same array object.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "A"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "11"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "A"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Execute b = new int[]{6}. What does a[0] read now?",
+                  "options": [
+                    "6",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rebinding b does not modify A.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "B"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B[0]",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Independent copy",
+              "setup": "An integer array was cloned before mutation.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "B"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B[0]",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Execute b[0] = 11. What does a[0] read?",
+                  "options": [
+                    "4",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The primitive array clone is a distinct object.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "B"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B[0]",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -1080,7 +1222,195 @@
         "version": "cognitive-repair-v1",
         "role": "intervention",
         "discriminator": "increment_is_atomic",
-        "instruction": "An ordinary increment may read a value, compute the next value, then write it. Two threads may read the same old value and overwrite each other's updates. Protect the whole read-modify-write operation, not just individual reads or writes."
+        "instruction": "An ordinary increment may read a value, compute the next value, then write it. Two threads may read the same old value and overwrite each other's updates. Protect the whole read-modify-write operation, not just individual reads or writes.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "Where did the increment go?",
+          "goal": "Explore two legal interleavings of a simplified shared-counter model.",
+          "scenarios": [
+            {
+              "label": "Unprotected updates",
+              "setup": "Each worker performs a separate read and write.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "10"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "not read"
+                    }
+                  ],
+                  "prompt": "B now reads the counter. Which value does B get?",
+                  "options": [
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A has not written anything yet.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "10"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "10"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A stores its local value plus one. What is the counter?",
+                  "options": [
+                    "11",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A writes 11.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "B stores its local value plus one. What is the final counter?",
+                  "options": [
+                    "11",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B also writes 11, losing an increment.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "One shared lock",
+              "setup": "The lock covers the complete update.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Lock",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "A finishes its increment and releases the lock. What is the counter?",
+                  "options": [
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A has completed its whole operation.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Lock",
+                      "value": "free"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Lock",
+                      "value": "free"
+                    }
+                  ],
+                  "prompt": "B obtains the lock and performs its entire increment. What is the result?",
+                  "options": [
+                    "11",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B reads the updated value before writing.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Lock",
+                      "value": "free"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
