@@ -195,54 +195,22 @@ def instrument_python_code(code: str) -> str:
 
 
 def execute_with_trace(code: str, stdin: str = "", timeout: int = 5) -> Dict[str, Any]:
-    """
-    Execute instrumented Python code and return trace data.
-    Returns: { steps: [...], output: str, error: str|None }
-    """
-    instrumented = instrument_python_code(code)
+    """Fail closed: untrusted code must never execute in the FastAPI process.
 
-    # Capture stdout
-    old_stdout = sys.stdout
-    old_stderr = sys.stderr
-    stdout_capture = io.StringIO()
-    stderr_capture = io.StringIO()
+    The previous implementation used exec() with unrestricted __builtins__,
+    modified process-global sys.stdout/builtins.input, and ignored timeout.
+    Callers must switch to a separate, non-privileged, network-isolated
+    execution service before runtime traces can be enabled again.
 
-    result = {
+    AST instrumentation (instrument_python_code) remains available offline,
+    but is NOT a secure Python sandbox and must never be used to execute code.
+    """
+    return {
         "steps": [],
         "output": "",
-        "error": None,
-        "instrumented_code": instrumented,
+        "error": "Execution traces are unavailable until an isolated runtime is configured.",
+        "instrumented_code": "",
     }
-
-    try:
-        sys.stdout = stdout_capture
-        sys.stderr = stderr_capture
-
-        # Provide stdin if needed
-        if stdin:
-            import builtins
-            original_input = builtins.input
-            stdin_lines = stdin.strip().split('\n')
-            stdin_iter = iter(stdin_lines)
-            builtins.input = lambda *a: next(stdin_iter)
-
-        namespace = {"__builtins__": __builtins__, "__name__": "__main__"}
-        exec(compile(instrumented, "<trace>", "exec"), namespace)
-
-        trace_result = namespace.get("__trace__", [])
-        result["steps"] = trace_result
-        result["output"] = stdout_capture.getvalue()
-
-    except Exception as e:
-        result["error"] = f"{type(e).__name__}: {str(e)}"
-        result["output"] = stdout_capture.getvalue()
-    finally:
-        sys.stdout = old_stdout
-        sys.stderr = old_stderr
-        if stdin:
-            builtins.input = original_input
-
-    return result
 
 
 def detect_algorithm_type(code: str, steps: list) -> str:
