@@ -13,7 +13,7 @@ from app.services.question_store import reserved_assessment_items, get_grading_q
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
-from app.services.cognitive_evidence import mapping_snapshot
+from app.services.cognitive_evidence import mapping_snapshot, record_exposure, observed_families, family_available
 
 PREFIX = "released-assessment:"
 STATE = "independent_assessment"
@@ -36,9 +36,17 @@ async def _seen(session, uid):
     ))).scalars().all()
     return set(encounters) | {p.removeprefix("released-practice:") for p in practice}
 
+async def _seen_families(session, uid, assessment_rows):
+    practice_states = (await session.execute(select(LearningSession.simulation_states).where(
+        LearningSession.user_id == uid, LearningSession.state == "formative_practice"
+    ))).scalars().all()
+    return observed_families([r.simulation_states for r in assessment_rows] + list(practice_states))
+
+
 async def catalog(session, uid, skill_id=None):
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
+    families = await _seen_families(session, uid, rows)
     active = {r.simulation_states.get("skill_id"): r.lesson_id.removeprefix(PREFIX)
               for r in rows if not r.completed}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
@@ -47,7 +55,7 @@ async def catalog(session, uid, skill_id=None):
         skill = q["skill_id"]
         if skill not in installed or not is_canonical(skill):
             continue
-        if q["id"] not in seen or active.get(skill) == q["id"]:
+        if active.get(skill) == q["id"] or (q["id"] not in seen and family_available(q, families)):
             entry = groups.setdefault(skill, {"skill_id":skill,"available":0})
             entry["available"] += 1
     return sorted(groups.values(), key=lambda x:x["skill_id"])
@@ -93,13 +101,14 @@ async def start(session, uid, skill, *, repair_mission_id=None):
             return _view(row,q)
         raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
     seen = await _seen(session,uid)
+    families = await _seen_families(session, uid, rows)
     reserved = await reserved_assessment_items(session, skill)
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
     for candidate in reserved:
-        if candidate["id"] in seen or candidate["id"] in used:
+        if candidate["id"] in seen or candidate["id"] in used or not family_available(candidate, families):
             continue
         q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True, allow_reserved=True)
-        if not _valid(q,skill):
+        if not _valid(q,skill) or not family_available(q, families):
             continue
         row = LearningSession(user_id=uid,lesson_id=PREFIX+q["id"],content_version=q["version"],
             state=STATE,current_step_index=0,step_results={},submissions=[],hints_used={},
@@ -111,6 +120,7 @@ async def start(session, uid, skill, *, repair_mission_id=None):
         await session.flush()
         row.simulation_states = {"skill_id":skill,"encounter_id":str(encounter.id),
                                  **({"repair_mission_id":str(repair_mission_id)} if repair_mission_id is not None else {})}
+        row.simulation_states = record_exposure(row.simulation_states, q)
         await session.flush()
         return _view(row,q)
     raise HTTPException(409, "No unused released assessment question for this skill")
