@@ -6,17 +6,12 @@ from app.database import get_session
 
 
 async def start_trial(user_id: str, plan: str = "free") -> dict:
-    """Start a trial for a user."""
-    async with get_session() as session:
-        from app.models.identity import User
-        from sqlalchemy import select
-        result = await session.execute(select(User).where(User.id == user_id))
-        user = result.scalar_one_or_none()
-        if user:
-            user.plan = plan
-            user.trial_start = datetime.now(timezone.utc)
-            await session.commit()
-        return {"user_id": user_id, "plan": plan, "status": "started"}
+    """Never write premium entitlements without an authorized checkout.
+
+    Legacy callers cannot convert untrusted plan names into paid access.
+    """
+    from fastapi import HTTPException
+    raise HTTPException(503, "Trials require verified billing and are not enabled")
 
 
 async def check_trial_status(user_id: str) -> dict:
@@ -30,16 +25,10 @@ async def check_trial_status(user_id: str) -> dict:
 
 
 async def cancel_trial(user_id: str) -> dict:
-    """Cancel a user's trial."""
-    async with get_session() as session:
-        from app.models.identity import User
-        from sqlalchemy import select
-        result = await session.execute(select(User).where(User.id == user_id))
-        user = result.scalar_one_or_none()
-        if user:
-            user.plan = "free"
-            await session.commit()
-        return {"user_id": user_id, "status": "cancelled"}
+    """Subscription changes require the entitlement owner's verified action."""
+    from fastapi import HTTPException
+    raise HTTPException(503, "Trial changes are disabled until entitlements are verified")
+
 
 async def get_trial_status(user_id: str) -> dict:
     """Stub for get_trial_status."""
