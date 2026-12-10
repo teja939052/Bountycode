@@ -13,6 +13,7 @@ from app.services.question_store import reserved_assessment_items, get_grading_q
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
+from app.services.cognitive_evidence import mapping_snapshot
 
 PREFIX = "released-assessment:"
 STATE = "independent_assessment"
@@ -157,6 +158,9 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
         "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],"xp_awarded":int(result.get("xp_awarded",0) or 0),
         "new_repair_mission_id":result.get("repair_id") if not verdict["correct"] else None}
+    mapping = mapping_snapshot(q)
+    if mapping is not None:
+        row.simulation_states = {**row.simulation_states, "cognitive_mapping": mapping}
     row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
     row.completed = True
     row.completed_at = datetime.now(timezone.utc)
