@@ -77,15 +77,60 @@ def inspect(banks):
            "Hashes cover draft source; final reviewed content needs a new release hash."]}
 
 
+def curriculum_coverage(catalogue, banks):
+    """Draft authoring coverage, never learner mastery or released availability."""
+    from app.services.cognitive_curriculum import validate_catalogue
+    nodes, _, bindings, _, question_bindings = validate_catalogue(catalogue)
+    lesson_counts = Counter(c for row in bindings.values() for c in row["components"])
+    question_counts = Counter(c for row in question_bindings.values() for c in row["components"])
+    roles = defaultdict(Counter)
+    unknown = set()
+    pathways = defaultdict(lambda: defaultdict(set))
+    for bank in banks.values():
+        for q in bank["questions"]:
+            mapping = q.get("cognitive_mapping") or {}
+            contract = q.get("cognitive_protocol") or q.get("cognitive_check") or {}
+            role = contract.get("role") or contract.get("kind")
+            for c in mapping.get("components", []):
+                if c not in nodes:
+                    unknown.add(c)
+                    continue
+                if role:
+                    roles[c][role] += 1
+                target = contract.get("discriminator")
+                family = mapping.get("family")
+                if target and family and role in {"diagnostic","intervention","retest"}:
+                    pathways[(c,target)][role].add(family)
+    complete = {c for (c,_),g in pathways.items() if
+        len(g["diagnostic"]) >= 2 and len(g["intervention"]) >= 1 and len(g["retest"]) >= 2
+        and sum(map(len,g.values())) == len(set().union(*g.values()))}
+    return {
+        "mode":"proposed_content_only",
+        "components":len(nodes),
+        "components_with_lesson_proposal":sum(bool(lesson_counts[c]) for c in nodes),
+        "components_with_minimum_repair_draft":len(complete),
+        "components_with_lesson_and_minimum_repair_draft":sum(bool(lesson_counts[c]) for c in complete),
+        "unknown_draft_components":sorted(unknown),
+        "rows":[{"component":c,"lesson_proposals":lesson_counts[c],
+            "existing_question_proposals":question_counts[c],"draft_roles":dict(roles[c]),
+            "minimum_repair_draft_present":c in complete,
+            "missing_lesson_proposal":not lesson_counts[c]} for c in sorted(nodes)],
+        "limitations":["Draft counts do not establish semantic family independence, valid review, or release availability.",
+            "A skill with several components may have only partial repair coverage."]
+    }
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path)
     args=parser.parse_args()
-    report=inspect({name:json.loads((ROOT/name).read_text(encoding="utf-8")) for name in BANKS})
+    banks={name:json.loads((ROOT/name).read_text(encoding="utf-8")) for name in BANKS}
+    report=inspect(banks)
+    report["curriculum_coverage"]=curriculum_coverage(json.loads((ROOT/"cognitive_lesson_bindings_v1.json").read_text(encoding="utf-8")),banks)
     if args.output:
         args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps(report["summary"],indent=2))
-    if report["summary"]["invalid"] or report["summary"]["duplicate_ids"]:
+    if report["summary"]["invalid"] or report["summary"]["duplicate_ids"] or report["curriculum_coverage"]["unknown_draft_components"]:
         raise SystemExit(1)
 
 
