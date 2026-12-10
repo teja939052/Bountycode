@@ -124,7 +124,7 @@ def _error_payload(request: Request, code: int, message: str, details=None):
             "code": code,
             "message": message,
             "details": details,
-            "path": request.url.path,
+            "path": getattr(request.scope.get("route"), "path", "<unmatched>"),
             "method": request.method,
             "request_id": getattr(request.state, "request_id", None),
         },
@@ -321,7 +321,7 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
         "http_exception",
         extra=log_context(
             status_code=exc.status_code,
-            path=request.url.path,
+            path=getattr(request.scope.get("route"), "path", "<unmatched>"),
             method=request.method,
             request_id=request_id,
         ),
@@ -347,7 +347,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     logger.warning(
         "validation_error",
         extra=log_context(
-            path=request.url.path,
+            path=getattr(request.scope.get("route"), "path", "<unmatched>"),
             method=request.method,
             request_id=request_id,
             errors=errors,
@@ -363,25 +363,19 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 async def general_exception_handler(request: Request, exc: Exception):
     """Handle unhandled exceptions gracefully."""
     request_id = getattr(request.state, "request_id", None)
+    # Never expose repr(exc) or traceback to the caller, even when a
+    # debug environment variable is accidentally set in production.
+    # Exception messages/stack locals may contain credentials or student PII.
     logger.error(
-        "unhandled_error",
-        exc_info=True,
+        "unhandled_error kind=%s",
+        type(exc).__name__,
         extra=log_context(
-            path=request.url.path,
+            path=getattr(request.scope.get("route"), "path", "<unmatched>"),
             method=request.method,
             request_id=request_id,
         ),
     )
-    # Surface the exception type + message so errors are diagnosable in the
-    # browser console without requiring a server-terminal read. Guarded so it
-    # never leaks secrets: only the class name + repr-length-capped message.
-    import traceback as _tb
-    debug = "PLACEEMEN_DEBUG" in os.environ
     payload = _error_payload(request, 500, "An internal server error occurred")
-    if debug:
-        payload["error_type"] = exc.__class__.__name__
-        payload["error_detail"] = repr(exc)[:500]
-        payload["traceback"] = _tb.format_exc()[:2000]
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content=payload,
