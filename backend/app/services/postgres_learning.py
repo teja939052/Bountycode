@@ -741,7 +741,7 @@ class PostgresLearningService:
     async def close_cognitive_repair(self, user_id, mission_id, session_id):
         """Canonical repair closure. Re-read owned durable evidence in the same transaction."""
         from app.models.learning import LearningSession, Skill
-        from app.services.cognitive_protocol import next_stage, PROTOCOL_VERSION
+        from app.services.cognitive_protocol import next_stage, validate_history, PROTOCOL_VERSION
         from app.services.cognitive_tutoring import RetestProof, evaluate_repair
         from app.services.question_store import get_grading_question
         from app.services.cognitive_protocol import protocol_item
@@ -759,6 +759,8 @@ class PostgresLearningService:
         if row is None:
             raise HTTPException(409,"Owned protocol required")
         history=(row.step_results or {}).get("history",[])
+        if not validate_history(history):
+            raise HTTPException(409,"Repair history failed validation")
         stage,target=next_stage(history)
         if stage!="complete":
             raise HTTPException(409,"Repair proof incomplete")
