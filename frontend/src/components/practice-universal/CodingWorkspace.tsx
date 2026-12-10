@@ -344,7 +344,8 @@ export default function CodingWorkspace({
         ? await runBrowserCode(currentLanguage, code, customInput, controller.signal)
         : await api.compiler.executeCode({ code, language: currentLanguage, stdin: customInput, timeout: 10 });
       if (!isCurrentExecution(version, executionVersionRef.current)) return;
-      setCustomOutput({ stdout: result.stdout || "", stderr: result.stderr || "", error: result.compile_error });
+      const output = result as any;
+      setCustomOutput({ stdout: output.stdout || "", stderr: output.stderr || "", error: output.compile_error });
     } catch (err: any) {
       if (isCurrentExecution(version, executionVersionRef.current)) {
         setCustomOutput({ stdout: "", stderr: "", error: err?.message || "Custom run failed" });

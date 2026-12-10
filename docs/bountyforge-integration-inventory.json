@@ -48,9 +48,11 @@
       "id": "mock-oa",
       "route": "/mock-oa",
       "component": "frontend/src/pages/MockOA.tsx",
-      "execution_path": "assessment-specific API flow; coding integration requires audit",
-      "grading_authority": "intended server",
-      "status": "audit-required"
+      "execution_path": "CodingWorkspace for visible practice plus company-mock server submission for hidden grading",
+      "grading_authority": "server company-mock judge",
+      "status": "integrated_in_source",
+      "evidence": ["frontend/src/pages/MockOA.tsx", "frontend/src/services/api/companyPrep.ts", "backend/app/routes/company_mocks.py"],
+      "blocker": "Requires authenticated runtime evidence for start, visible run, hidden submission, resume and completion."
     },
     {
       "id": "assessment-workspace",
