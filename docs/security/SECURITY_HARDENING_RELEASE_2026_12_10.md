@@ -60,7 +60,7 @@ python -m pytest -q tests/test_security_billing_and_cohorts.py \
 cd ../frontend
 npm ci
 npm run build
-npx vitest run src/services/auth/supabaseClient.test.ts functions/api/proxy.test.js
+npx vitest run src/services/auth/supabaseClient.test.ts src/tests/pagesProxy.test.js
 npx tsc --noEmit
 ```
 
