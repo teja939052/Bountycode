@@ -102,6 +102,26 @@
       "path": "app/data/intake/experience_v1/consolidated/kinetic_interview_v2_foundations.json",
       "git_blob_sha": "9300bca966a2302d421e213756dafb77a5f15d77",
       "count": 12
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "git_blob_sha": "acc92b039140d086148be264a1addeb089074627",
+      "count": 10
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "git_blob_sha": "3ae250c9e54eef79501eff22b2a29e5a096d65a1",
+      "count": 13
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "git_blob_sha": "7a6e35cf12b83ebe252e2d7d4c9aae4a1cedf1bf",
+      "count": 12
+    },
+    {
+      "path": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "git_blob_sha": "f0ba7085ae9a8ecd37f3efccc62785c8d15fd1ae",
+      "count": 10
     }
   ],
   "components": [
@@ -526,6 +546,41 @@
       "status": "PROPOSED"
     },
     {
+      "id": "dsa.arrays.circular_index_and_size",
+      "skill_id": "dsa.arrays",
+      "principle": "Wrap indices modulo capacity and distinguish full from empty with size.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.arrays.deque_endpoint_contract",
+      "skill_id": "dsa.arrays",
+      "principle": "Front and back removal have distinct endpoint semantics.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.arrays.fifo_contract",
+      "skill_id": "dsa.arrays",
+      "principle": "Serve earliest surviving enqueue first.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.arrays.rotation_lifo",
+      "skill_id": "dsa.arrays",
+      "principle": "Rotate previous queue contents behind new push to expose newest at front.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.arrays.transfer_only_when_empty",
+      "skill_id": "dsa.arrays",
+      "principle": "Reverse input into output only when output is empty to preserve FIFO.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "dsa.bfs.discovery_invariant",
       "skill_id": "dsa.bfs",
       "principle": "Mark discovery when enqueuing to prevent duplicate insertions; dequeue marking with dedup can still preserve reachability.",
@@ -803,6 +858,41 @@
       "status": "PROPOSED"
     },
     {
+      "id": "dsa.fixed_sliding_window.deque_aggregate_bound",
+      "skill_id": "dsa.fixed_sliding_window",
+      "principle": "Every index enters once and leaves at most once from either end.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.fixed_sliding_window.deque_candidate_order",
+      "skill_id": "dsa.fixed_sliding_window",
+      "principle": "Remove dominated tails and expired heads while preserving eligible candidates.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.fixed_sliding_window.deque_equal_value_ties",
+      "skill_id": "dsa.fixed_sliding_window",
+      "principle": "Keeping older or newer equal values changes index tie behavior, not maximum value.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.fixed_sliding_window.deque_max_front",
+      "skill_id": "dsa.fixed_sliding_window",
+      "principle": "After expiration and dominance removal, front indexes the current maximum.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.fixed_sliding_window.window_index_expiration",
+      "skill_id": "dsa.fixed_sliding_window",
+      "principle": "Expire by index outside current range regardless of candidate value.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "dsa.graph.adjacency_matrix_contract",
       "skill_id": "dsa.graph",
       "principle": "Boolean matrix records edge presence, not parallel-edge counts.",
@@ -927,6 +1017,97 @@
       "id": "dsa.hashing.stable_key_identity",
       "skill_id": "dsa.hashing",
       "principle": "Equality-relevant key state must remain stable; key encoding must be injective on its stated domain.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.bypass_removed_node",
+      "skill_id": "dsa.linked_list",
+      "principle": "Redirect the predecessor or head to preserve the surviving suffix.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.cycle_entry_alignment",
+      "skill_id": "dsa.linked_list",
+      "principle": "After meeting, align one cursor at head and advance both by one to entry.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.cycle_identity_meeting",
+      "skill_id": "dsa.linked_list",
+      "principle": "Inside a cycle relative distance changes modulo cycle length; test node identity.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.middle_tie_convention",
+      "skill_id": "dsa.linked_list",
+      "principle": "The stated fast/slow initialization returns the second middle on even lengths.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.node_identity",
+      "skill_id": "dsa.linked_list",
+      "principle": "Equal payloads do not imply identical nodes; next links define reachability.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.preserve_successor",
+      "skill_id": "dsa.linked_list",
+      "principle": "Save the old successor by linking new.next before overwriting known.next.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.reachable_chain_cursor",
+      "skill_id": "dsa.linked_list",
+      "principle": "Follow next until null under an acyclic chain contract.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.recursive_reverse_unwind",
+      "skill_id": "dsa.linked_list",
+      "principle": "Reverse the suffix, point successor back to current, then clear current.next.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.relative_cursor_speed",
+      "skill_id": "dsa.linked_list",
+      "principle": "Advance by links at specified relative speeds with null checks.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.reverse_prefix_invariant",
+      "skill_id": "dsa.linked_list",
+      "principle": "Save next before redirecting current.next; maintain reversed prefix and untouched suffix.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.sentinel_predecessor",
+      "skill_id": "dsa.linked_list",
+      "principle": "A dummy predecessor simplifies head deletion; return its successor, not the dummy.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.shared_node_identity",
+      "skill_id": "dsa.linked_list",
+      "principle": "Pointer switching equalizes path lengths; intersection requires node identity.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.linked_list.sorted_merge_tail",
+      "skill_id": "dsa.linked_list",
+      "principle": "Append the smaller current node and attach the remaining disjoint suffix.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -1073,6 +1254,76 @@
       "status": "PROPOSED"
     },
     {
+      "id": "dsa.searching.accumulator_invariant",
+      "skill_id": "dsa.searching",
+      "principle": "Seed extrema from an actual element of nonempty input or a proven safe bound.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.decisive_witness",
+      "skill_id": "dsa.searching",
+      "principle": "Terminate early only when an observed witness settles the requested property.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.distinct_runner_up",
+      "skill_id": "dsa.searching",
+      "principle": "Equal maxima do not constitute a second distinct value; track presence explicitly.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.first_match_invariant",
+      "skill_id": "dsa.searching",
+      "principle": "All earlier indices are ruled out before returning the first matching index.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.last_match_invariant",
+      "skill_id": "dsa.searching",
+      "principle": "A forward scan overwrites on every match; reverse scan can return its first match.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.predicate_occurrence_count",
+      "skill_id": "dsa.searching",
+      "principle": "Every matching occurrence contributes one, including duplicate values.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.processed_prefix_state",
+      "skill_id": "dsa.searching",
+      "principle": "Retain only the state needed to summarize the processed prefix.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.tie_index_policy",
+      "skill_id": "dsa.searching",
+      "principle": "Strict replacement keeps earliest maximum; replacing on equality keeps latest.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.unordered_pair_enumeration",
+      "skill_id": "dsa.searching",
+      "principle": "For unordered distinct-index pairs, enumerate j>i exactly once.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.searching.unread_candidate_lower_bound",
+      "skill_id": "dsa.searching",
+      "principle": "Without additional structure, an unread position may still contain the target.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
       "id": "dsa.sliding_window.active_multiplicity",
       "skill_id": "dsa.sliding_window",
       "principle": "Counts represent the current range; distinctness changes only when count crosses zero.",
@@ -1211,6 +1462,90 @@
       "id": "dsa.sorting.stable_equal_keys",
       "skill_id": "dsa.sorting",
       "principle": "Equal-key records retain original relative order.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.candidate_stack_order",
+      "skill_id": "dsa.stack",
+      "principle": "The stack orders retained candidate indices by value; it does not sort the entire input.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.greater_blocker_distance",
+      "skill_id": "dsa.stack",
+      "principle": "Use the previous strictly greater price as exclusive blocking index.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.history_reverse_order",
+      "skill_id": "dsa.stack",
+      "principle": "Undo the most recent surviving action under the stated empty-history policy.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.lifo_contract",
+      "skill_id": "dsa.stack",
+      "principle": "Push adds top; pop removes newest; peek does not remove.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.matching_top_opener",
+      "skill_id": "dsa.stack",
+      "principle": "Match each closer with the most recent unmatched opener and require empty final stack.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.nearest_smaller_boundaries",
+      "skill_id": "dsa.stack",
+      "principle": "When popping a bar, use surviving boundary and current index to determine width.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.postfix_operand_order",
+      "skill_id": "dsa.stack",
+      "principle": "For a binary postfix operator pop right then left and evaluate left op right.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.push_pop_aggregate_bound",
+      "skill_id": "dsa.stack",
+      "principle": "Each index is pushed once and popped at most once, bounding aggregate modifications.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.strict_next_greater",
+      "skill_id": "dsa.stack",
+      "principle": "Scan from right and remove candidates not strictly greater than current.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.strict_next_smaller",
+      "skill_id": "dsa.stack",
+      "principle": "Scan from right and remove candidates not strictly smaller than current.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.strict_previous_greater",
+      "skill_id": "dsa.stack",
+      "principle": "Scan from left and remove candidates not strictly greater than current.",
+      "prerequisites": [],
+      "status": "PROPOSED"
+    },
+    {
+      "id": "dsa.stack.strict_vs_nonstrict",
+      "skill_id": "dsa.stack",
+      "principle": "Equality changes which candidate is valid; distinguish greater from greater-or-equal.",
       "prerequisites": [],
       "status": "PROPOSED"
     },
@@ -5412,6 +5747,546 @@
         "interview.communication.point_evidence_conclusion"
       ],
       "contract": "Use an organized point, evidence and concise conclusion.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "First occurrence",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.first_match_invariant"
+      ],
+      "contract": "All earlier indices are ruled out before returning the first matching index.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Last occurrence",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.last_match_invariant"
+      ],
+      "contract": "A forward scan overwrites on every match; reverse scan can return its first match.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Count matches",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.predicate_occurrence_count"
+      ],
+      "contract": "Every matching occurrence contributes one, including duplicate values.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Extrema",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.accumulator_invariant"
+      ],
+      "contract": "Seed extrema from an actual element of nonempty input or a proven safe bound.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Second distinct maximum",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.distinct_runner_up"
+      ],
+      "contract": "Equal maxima do not constitute a second distinct value; track presence explicitly.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Running state",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.processed_prefix_state"
+      ],
+      "contract": "Retain only the state needed to summarize the processed prefix.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Stable tie handling",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.tie_index_policy"
+      ],
+      "contract": "Strict replacement keeps earliest maximum; replacing on equality keeps latest.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Nested brute force",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.unordered_pair_enumeration"
+      ],
+      "contract": "For unordered distinct-index pairs, enumerate j>i exactly once.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Early termination",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.decisive_witness"
+      ],
+      "contract": "Terminate early only when an observed witness settles the requested property.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.scan.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.searching",
+      "title": "Unsorted search lower bound",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_scan.json",
+      "components": [
+        "dsa.searching.unread_candidate_lower_bound"
+      ],
+      "contract": "Without additional structure, an unread position may still contain the target.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Nodes and links",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.node_identity"
+      ],
+      "contract": "Equal payloads do not imply identical nodes; next links define reachability.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Traversal",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.reachable_chain_cursor"
+      ],
+      "contract": "Follow next until null under an acyclic chain contract.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Insertion",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.preserve_successor"
+      ],
+      "contract": "Save the old successor by linking new.next before overwriting known.next.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Deletion",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.bypass_removed_node"
+      ],
+      "contract": "Redirect the predecessor or head to preserve the surviving suffix.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Iterative reversal",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.reverse_prefix_invariant"
+      ],
+      "contract": "Save next before redirecting current.next; maintain reversed prefix and untouched suffix.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Recursive reversal",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.recursive_reverse_unwind"
+      ],
+      "contract": "Reverse the suffix, point successor back to current, then clear current.next.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Fast slow pointers",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.relative_cursor_speed"
+      ],
+      "contract": "Advance by links at specified relative speeds with null checks.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Cycle detection",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.cycle_identity_meeting"
+      ],
+      "contract": "Inside a cycle relative distance changes modulo cycle length; test node identity.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Cycle entry",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.cycle_entry_alignment"
+      ],
+      "contract": "After meeting, align one cursor at head and advance both by one to entry.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Middle node",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.middle_tie_convention"
+      ],
+      "contract": "The stated fast/slow initialization returns the second middle on even lengths.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Merge sorted lists",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.sorted_merge_tail"
+      ],
+      "contract": "Append the smaller current node and attach the remaining disjoint suffix.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Dummy node",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.sentinel_predecessor"
+      ],
+      "contract": "A dummy predecessor simplifies head deletion; return its successor, not the dummy.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.linked-list.13.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.linked_list",
+      "title": "Intersection",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_linked_list.json",
+      "components": [
+        "dsa.linked_list.shared_node_identity"
+      ],
+      "contract": "Pointer switching equalizes path lengths; intersection requires node identity.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "LIFO",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.lifo_contract"
+      ],
+      "contract": "Push adds top; pop removes newest; peek does not remove.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Balanced delimiters",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.matching_top_opener"
+      ],
+      "contract": "Match each closer with the most recent unmatched opener and require empty final stack.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Expression evaluation",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.postfix_operand_order"
+      ],
+      "contract": "For a binary postfix operator pop right then left and evaluate left op right.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Undo",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.history_reverse_order"
+      ],
+      "contract": "Undo the most recent surviving action under the stated empty-history policy.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Next greater",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.strict_next_greater"
+      ],
+      "contract": "Scan from right and remove candidates not strictly greater than current.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Next smaller",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.strict_next_smaller"
+      ],
+      "contract": "Scan from right and remove candidates not strictly smaller than current.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Previous greater",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.strict_previous_greater"
+      ],
+      "contract": "Scan from left and remove candidates not strictly greater than current.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Duplicate tie policy",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.strict_vs_nonstrict"
+      ],
+      "contract": "Equality changes which candidate is valid; distinguish greater from greater-or-equal.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Stock span",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.greater_blocker_distance"
+      ],
+      "contract": "Use the previous strictly greater price as exclusive blocking index.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Histogram area",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.nearest_smaller_boundaries"
+      ],
+      "contract": "When popping a bar, use surviving boundary and current index to determine width.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.11.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Monotonic invariant",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.candidate_stack_order"
+      ],
+      "contract": "The stack orders retained candidate indices by value; it does not sort the entire input.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.stack.12.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.stack",
+      "title": "Amortized analysis",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_stack.json",
+      "components": [
+        "dsa.stack.push_pop_aggregate_bound"
+      ],
+      "contract": "Each index is pushed once and popped at most once, bounding aggregate modifications.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.01.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.arrays",
+      "title": "FIFO",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.arrays.fifo_contract"
+      ],
+      "contract": "Serve earliest surviving enqueue first.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.02.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.arrays",
+      "title": "Circular buffer",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.arrays.circular_index_and_size"
+      ],
+      "contract": "Wrap indices modulo capacity and distinguish full from empty with size.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.03.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.arrays",
+      "title": "Deque endpoints",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.arrays.deque_endpoint_contract"
+      ],
+      "contract": "Front and back removal have distinct endpoint semantics.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.04.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.arrays",
+      "title": "Queue using stacks",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.arrays.transfer_only_when_empty"
+      ],
+      "contract": "Reverse input into output only when output is empty to preserve FIFO.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.05.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.arrays",
+      "title": "Stack using queues",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.arrays.rotation_lifo"
+      ],
+      "contract": "Rotate previous queue contents behind new push to expose newest at front.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.06.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.fixed_sliding_window",
+      "title": "Monotonic deque",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.fixed_sliding_window.deque_candidate_order"
+      ],
+      "contract": "Remove dominated tails and expired heads while preserving eligible candidates.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.07.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.fixed_sliding_window",
+      "title": "Window maximum",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.fixed_sliding_window.deque_max_front"
+      ],
+      "contract": "After expiration and dominance removal, front indexes the current maximum.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.08.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.fixed_sliding_window",
+      "title": "Expired indices",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.fixed_sliding_window.window_index_expiration"
+      ],
+      "contract": "Expire by index outside current range regardless of candidate value.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.09.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.fixed_sliding_window",
+      "title": "Tie policy",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.fixed_sliding_window.deque_equal_value_ties"
+      ],
+      "contract": "Keeping older or newer equal values changes index tie behavior, not maximum value.",
+      "review_status": "UNVERIFIED"
+    },
+    {
+      "lesson_id": "kinetic.dsa.pattern.queue.10.v3",
+      "lesson_version": "1.0.0",
+      "skill_id": "dsa.fixed_sliding_window",
+      "title": "Amortized operations",
+      "source": "app/data/intake/experience_v1/consolidated/kinetic_dsa_v3_queue.json",
+      "components": [
+        "dsa.fixed_sliding_window.deque_aggregate_bound"
+      ],
+      "contract": "Every index enters once and leaves at most once from either end.",
       "review_status": "UNVERIFIED"
     }
   ],
