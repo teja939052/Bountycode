@@ -249,7 +249,7 @@ class DailyPlanner:
         for r in records:
             if r.kind == "assessment":
                 due, repair = check_priority(r.skill_id, snapshot.get("due_by_skill", {}), snapshot.get("repair_skills", set()), target_date)
-                r = replace(r, retention_urgency=due, repair_urgency=repair)
+                r = replace(r, retention_urgency=max(due,r.retention_urgency), repair_urgency=repair)
             prioritized.append(r)
         records = prioritized
 
@@ -525,6 +525,7 @@ class DailyPlanner:
                 version="assessment-session-v1", skill_id=sid, domain=sid.split(".",1)[0], kind="assessment",
                 minutes=5, trust="TRUSTED", publication="PUBLISHED", available=True,
                 quality=.9, difficulty_fit=.8,
+                retention_urgency=.8 if check.get("next_kind")=="retention" else 0.,
                 prerequisites=tuple(SKILL_PREREQUISITES.get(sid, {}).get("prerequisites", []))))
         return records
 
