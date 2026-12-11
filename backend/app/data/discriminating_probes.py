@@ -1,0 +1,69 @@
+"""Draft cross-domain diagnostic probes. Never auto-promote.
+
+Suggested skill IDs are provisional mappings, not publication approval.
+Transfer items are candidates requiring independent novelty review.
+"""
+from dataclasses import dataclass
+from typing import Optional
+
+
+@dataclass(frozen=True)
+class Probe:
+    id: str
+    prompt: str
+    correct: str
+    misconception: str
+    other: str
+    purpose: str
+    version: str = "1"
+    trust_status: str = "draft"
+    publication_status: str = "unpublished"
+
+    def grade(self, answer: str) -> str:
+        if answer not in (self.correct, self.misconception, self.other):
+            raise ValueError("invalid_option")
+        if answer == self.correct:
+            return "correct"
+        return "supporting" if answer == self.misconception else "other"
+
+
+@dataclass(frozen=True)
+class Model:
+    subject: str
+    id: str
+    suggested_skill_id: Optional[str]
+    explanation: str
+    repair: str
+    probes: tuple[Probe, ...]
+
+
+ROWS = [
+    ["programming", "prog.scalar_copy", "coding.variables", "Scalar assignment copies the current numeric value.", "Trace the two scalar variables.", "x=4; y=x; x=9. What is y?", "4", "9", "0", "a=2; b=a; a=7. What is b?", "2", "7", "0", "A numeric snapshot copies 8 before the score rises to 12. Snapshot?", "8", "12", "20"],
+    ["c", "c.pointer_value_probe", "c.pointers", "Dereferencing a valid pointer accesses its object.", "Draw address and value boxes.", "int x=4; int *p=&x; *p=9; What is x?", "9", "4", "An address", "int a=3; int *q=&a; a=8; What is *q?", "8", "3", "An address", "int n=1; int *r=&n; *r+=4; What is n?", "5", "1", "4"],
+    ["cpp", "cpp.reference_alias_probe", "cpp.object_lifetime", "An lvalue reference aliases its object.", "Trace an int and its reference.", "int a=2; int& b=a; b=5; What is a?", "5", "2", "0", "int x=7; int& y=x; x=3; What is y?", "3", "7", "0", "int count=6; int& alias=count; alias--; What is count?", "5", "6", "7"],
+    ["python", "python.list_alias_probe", "python.object_references", "List assignment binds names to the same object.", "Compare assignment with list.copy().", "a=[1]; b=a; b.append(2); What is a?", "[1, 2]", "[1]", "[2]", "x=[4,5]; y=x; y[0]=8; What is x?", "[8, 5]", "[4, 5]", "[8]", "scores=[3]; backup=scores; scores.clear(); What is backup?", "[]", "[3]", "None"],
+    ["java", "java.array_alias_probe", "java.arrays", "Array assignment copies a reference, not elements.", "Draw two references to one array.", "int[] a={1}; int[] b=a; b[0]=7; What is a[0]?", "7", "1", "0", "int[] x={2}; int[] y=x; x[0]=4; What is y[0]?", "4", "2", "0", "int[] marks={8}; int[] snapshot=marks; marks[0]++; What is snapshot[0]?", "9", "8", "0"],
+    ["dsa", "dsa.closed_binary_search_probe", "dsa.binary_search", "With inclusive bounds, exclude a ruled-out midpoint.", "Trace a shrinking closed interval.", "Inclusive ascending binary search: a[mid]<target. New low?", "mid+1", "mid", "mid-1", "Inclusive bounds: low=3, high=4, mid=3 and a[3]<target. New low?", "4", "3", "2", "Search [2,5,8,11] for 9 with inclusive bounds. At mid=2, value=8. New low?", "3", "2", "1"],
+    ["computational_thinking", "ct.accumulator_probe", "computational_thinking.counters_accumulators", "An accumulator retains prior contributions.", "Trace a running total.", "s=0; for v in [2,3]: s=s+v. Final s?", "5", "3", "2", "t=0; for v in [4,1,2]: t=t+v. Final t?", "7", "2", "4", "A bill starts at zero and adds 6 then 9. Total?", "15", "9", "6"],
+    ["pseudocode", "pseudocode.exclusive_bound_probe", "pseudocode.iteration", "Starting at zero, incrementing by one while i<n visits n indices.", "List indices before tracing.", "i=0; while i<4 increment by 1. Iterations?", "4", "5", "3", "i=0; while i<7 increment by 1. Iterations?", "7", "8", "6", "Array has 3 cells; i starts at 0, repeats while i<3, increments by 1. Visits?", "3", "4", "2"],
+    ["aptitude", "aptitude.weighted_average_probe", "aptitude.averages", "Overall mean is total sum divided by total count.", "Convert group means to totals.", "2 people average 10, 6 average 30. Overall mean?", "25", "20", "40", "3 people average 20, 1 averages 40. Overall mean?", "25", "30", "60", "10 students average 60, 30 average 80. Overall mean?", "75", "70", "140"],
+    ["reasoning", "reasoning.converse_probe", "reasoning.syllogisms", "All A are B does not imply all B are A.", "Draw A inside B.", "All cats are mammals. Must all mammals be cats?", "No", "Yes", "Only if cats exist", "All squares are rectangles. Must all rectangles be squares?", "No", "Yes", "Only if squares exist", "All team A members have badges. Jo has a badge. Must Jo be in team A?", "No", "Yes", "Only if team A exists"],
+    ["verbal", "verbal.agreement_probe", None, "The head noun governs agreement in these sentences.", "Underline the head noun.", "The box of pencils ___ on the desk. Present tense.", "is", "are", "were", "The list of names ___ ready. Present tense.", "is", "are", "were", "The key to the cabinets ___ missing. Present tense.", "is", "are", "were"],
+    ["sql", "sql.null_predicate_probe", None, "Use IS NULL to test for SQL nullness.", "Compare equality and null predicates.", "Which predicate selects NULL values in col?", "col IS NULL", "col = NULL", "col <> NULL", "Select rows with NULL manager_id.", "manager_id IS NULL", "manager_id = NULL", "manager_id <> NULL", "Select orders with NULL shipped_at.", "shipped_at IS NULL", "shipped_at = NULL", "shipped_at <> NULL"],
+    ["dbms", "dbms.primary_key_probe", None, "Primary keys enforce uniqueness.", "Mark duplicate keys in a sample table.", "Can two rows share a single-column primary key?", "No", "Yes", "Only in small tables", "Can duplicate values occur in a single-column primary key if other columns differ?", "No", "Yes", "Only in small tables", "Two students have the same name. Can that name column alone be the primary key?", "No", "Yes", "Only if ages differ"],
+    ["os", "os.fragmentation_probe", None, "Waste inside allocated memory is internal fragmentation.", "Shade unused space inside allocated blocks.", "4 KiB block holds 3 KiB. Name the waste inside it.", "Internal fragmentation", "External fragmentation", "Page fault", "16-byte allocation holds 13 bytes. Name the waste inside it.", "Internal fragmentation", "External fragmentation", "Deadlock", "A 4 KiB allocated page holds only 1000 bytes. Name the unused space inside it.", "Internal fragmentation", "External fragmentation", "Context switch"],
+    ["cn", "cn.tcp_boundary_probe", None, "TCP preserves ordered bytes, not application send boundaries.", "Draw writes arriving in a single read.", "Can two TCP writes arrive in one application read?", "Yes", "No", "Only with UDP", "Can one TCP write require multiple reads?", "Yes", "No", "Only with UDP", "Can one TCP read return only part of an application message?", "Yes", "No", "Only with UDP"],
+    ["oop", "oop.dispatch_probe", None, "Java overridden instance methods use runtime receiver type.", "Trace declared and actual types.", "Java: Animal a=new Dog(); Dog overrides speak(). Which speak runs?", "Dog", "Animal", "Neither", "Java: Shape s=new Circle(); Circle overrides draw(). Which draw runs?", "Circle", "Shape", "Neither", "Java: Vehicle v=new Car(); Car overrides start(). Which start runs?", "Car", "Vehicle", "Neither"],
+    ["interview", "interview.nested_count_probe", None, "Two full independent n-iteration loops multiply counts.", "Count iterations for n=2 and n=3.", "Two nested loops each run n times. Body count?", "n squared", "2n", "n", "For n=5, two full nested n-loops. Body count?", "25", "10", "5", "Compare every ordered pair from n elements, constant work per pair. Complexity?", "O(n^2)", "O(n)", "O(log n)"],
+]
+
+MODELS = {}
+for subject, code, skill, explanation, repair, *items in ROWS:
+    probes = tuple(
+        Probe(f"{code}.v1.{i+1}", *items[i*4:i*4+4],
+              "diagnostic" if i < 2 else "transfer")
+        for i in range(3)
+    )
+    MODELS[code] = Model(subject, code, skill, explanation, repair, probes)
+
+PROBES = {p.id: p for m in MODELS.values() for p in m.probes}
