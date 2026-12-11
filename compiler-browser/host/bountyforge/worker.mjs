@@ -1,9 +1,12 @@
 const CAP = 65536;
 const send = self.postMessage.bind(self);
-let started = false;
+let active = false;
 let originalFetch;
 let chunkRuntimePromise;
 let runtimeCachePromise;
+let pyodidePromise;
+let browserCcPromise;
+let wasiPromise;
 const CACHE_BUDGET_MS = 1000;
 function withinCacheBudget(promise, fallback = null) {
   return Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(fallback), CACHE_BUDGET_MS))]);
@@ -101,8 +104,8 @@ async function installChunkedRuntimeFetch() {
   return chunkRuntimePromise;
 }
 self.onmessage = async ({data:{language,code,stdin}}) => {
-  if (started) return;
-  started = true;
+  if (active) return;
+  active = true;
   const start = performance.now();
   let stdout = "", stderr = "", size = 0;
   const append = (stream, value) => {
@@ -110,18 +113,22 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
     if (size > CAP) throw new Error("Output limit exceeded");
     if (stream === "stdout") stdout += value; else stderr += value;
   };
-  const result = (exit_code, compile_error) => send({type:"result", result:{
+  const result = (exit_code, compile_error) => {
+    active = false;
+    send({type:"result", result:{
     success: exit_code === 0 && !compile_error, stdout, stderr, exit_code,
     ...(compile_error ? {compile_error:compile_error.slice(0,CAP)} : {}),
     execution_time:(performance.now()-start)/1000
-  }});
+    }});
+  };
   let running = false;
   try {
     send({type:"phase", phase:"initializing"});
     if (language === "python") {
       send({type:"phase", phase:"initializing"});
-      const {loadPyodide} = await import("./vendor/pyodide/pyodide.mjs");
-      const py = await loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href});
+      pyodidePromise ||= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
+        loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
+      const py = await pyodidePromise;
       const bytes = new TextEncoder().encode(stdin);
       let offset = 0;
       py.setStdin({read(buffer) {
@@ -154,9 +161,9 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       send({type:"phase", phase:"downloading"});
       await installChunkedRuntimeFetch();
       send({type:"phase", phase:"compiling"});
-      const [{compile},{WASI,File,OpenFile,ConsoleStdout}] = await Promise.all([
-        import("./vendor/browsercc/dist/index.js"), import("./vendor/wasi/dist/index.js")
-      ]);
+      browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
+      wasiPromise ||= import("./vendor/wasi/dist/index.js");
+      const [{compile},{WASI,File,OpenFile,ConsoleStdout}] = await Promise.all([browserCcPromise, wasiPromise]);
       const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",
         flags:language==="c"?["-std=c17","-O0","-Wl,--max-memory=67108864"]:["-std=c++17","-O0","-fno-exceptions","-Wl,--max-memory=67108864"]});
       if (!build.module) { result(1,build.compileOutput||"Compilation failed"); return; }
@@ -170,10 +177,10 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       const status = wasi.start(instance);
       append("stdout",out.decode()); append("stderr",err.decode());
       result(typeof status==="number"?status:0);
-    } else send({type:"unavailable"});
+    } else { active = false; send({type:"unavailable"}); }
   } catch(error) {
     if (running) { stderr=(stderr+"\n"+String(error)).slice(0,CAP); result(1); }
     else if (language === "c" || language === "cpp") result(1,String(error));
-    else send({type:"unavailable"});
+    else { active = false; send({type:"unavailable"}); }
   }
 };

@@ -31,6 +31,7 @@ export function isStandaloneProgram(language: string, code: string): boolean {
   return false;
 }
 const MAX_OUTPUT = 65536;
+const framePool = new Map<string, HTMLIFrameElement>();
 export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!value || typeof value !== "object") throw new Error("Invalid compiler response");
   const r = value as Record<string, unknown>;
@@ -52,14 +53,21 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   if (signal?.aborted) throw new Error("Run cancelled.");
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const id = crypto.randomUUID();
-  const frame = document.createElement("iframe");
-  frame.sandbox.add("allow-scripts", "allow-same-origin");
-  // Apply the sandbox before navigation. Setting src first can commit an opaque
-  // sandboxed origin, which prevents the verified postMessage handshake.
-  frame.src = origin + (language === "java" ? "/ristretto/bountyforge/index.html" : "/bountyforge/index.html");
-  frame.referrerPolicy = "no-referrer";
-  frame.title = "Isolated practice compiler";
-  frame.hidden = true;
+  const poolKey = `${origin}:${language}`;
+  let frame = framePool.get(poolKey);
+  let freshFrame = false;
+  if (!frame || !frame.isConnected) {
+    frame = document.createElement("iframe");
+    framePool.set(poolKey, frame);
+    freshFrame = true;
+    frame.sandbox.add("allow-scripts", "allow-same-origin");
+    // Apply the sandbox before navigation. Setting src first can commit an opaque
+    // sandboxed origin, which prevents the verified postMessage handshake.
+    frame.src = origin + (language === "java" ? "/ristretto/bountyforge/index.html" : "/bountyforge/index.html");
+    frame.referrerPolicy = "no-referrer";
+    frame.title = "Isolated practice compiler";
+    frame.hidden = true;
+  }
   return new Promise((resolve, reject) => {
     let sent = false;
     let settled = false;
@@ -67,18 +75,21 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let lifecycleTimer: number | undefined;
     let executionTimer: number | undefined;
     let executionPhaseStarted = false;
-    const cleanup = () => {
+    const cleanup = (removeFrame = false) => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
       if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
       if (executionTimer !== undefined) clearTimeout(executionTimer);
       window.removeEventListener("message", receive);
       signal?.removeEventListener("abort", cancel);
-      frame.remove();
+      if (removeFrame && frame.isConnected) {
+        frame.remove();
+        if (framePool.get(poolKey) === frame) framePool.delete(poolKey);
+      }
     };
     const finish = (error?: Error, result?: PracticeResult) => {
       if (settled) return;
       settled = true;
-      cleanup();
+      cleanup(Boolean(error));
       if (error) reject(error); else resolve(result!);
     };
     const cancel = () => finish(new Error("Run cancelled."));
@@ -92,9 +103,10 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin }, origin);
       } else if (sent && message.id === id && message.type === "result") {
-        try { finish(undefined, normalizePracticeResult(message.result)); }
+        try { onPhase?.("completed"); finish(undefined, normalizePracticeResult(message.result)); }
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
       } else if (sent && message.id === id && message.type === "unavailable") {
+        onPhase?.("failed");
         finish(new Error("Browser runtime unavailable. Your code is saved; try again or use an external compiler."));
       } else if (sent && message.id === id && message.type === "phase") {
         onPhase?.(message.phase as RuntimePhase);
@@ -112,10 +124,12 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 60000);
     window.addEventListener("message", receive);
     signal?.addEventListener("abort", cancel, { once: true });
-    frame.addEventListener("load", () => {
+    if (freshFrame) frame.addEventListener("load", () => {
       frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "hello" }, origin);
     }, { once: true });
-    document.body.appendChild(frame);
+    if (!frame.isConnected) document.body.appendChild(frame);
+    // Re-handshake on every run so pooled frames work with dynamic preview origins.
+    frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "hello" }, origin);
     if (signal?.aborted) cancel();
   });
 }
