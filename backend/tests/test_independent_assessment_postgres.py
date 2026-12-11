@@ -97,7 +97,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                         assert initial.status_code == 200
                         assert initial.json() == {
                             "skill_id": skill.name, "status": "available", "assessment_available": 3,
-                            "mastery": None, "open_repair_count": 0,
+                            "concept_assessment_available": 0, "mastery": None, "open_repair_count": 0,
                         }
                         # Every future authored batch inherits this real API contract.
                         drafts = load_kinetic_intake()
@@ -115,6 +115,12 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                             assert public.status_code == 200, slug
                             dto = public.json()
                             assert dto["skill_id"] == lesson_skill_id(raw)
+                            assert dto["version"] == raw["version"]
+                            if isinstance(raw.get("transfer_task"), dict) and raw["transfer_task"].get("problem"):
+                                transfer_steps = [s for s in dto["steps"] if s.get("step_id") == slug + ":transfer"]
+                                assert len(transfer_steps) == 1, slug
+                                assert transfer_steps[0]["step_type"] == "explain"
+                                assert transfer_steps[0].get("content"), slug
                             assert dto["teaching_mode"] == raw["teaching_mode"]
                             assert dto["mode"] == "formative"
                             cases = raw.get("worked_example", {}).get("teaching_cases")
@@ -139,6 +145,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                             assert context.status_code == 200, slug
                             assert context.json()["status"] == "preview_only"
                             assert context.json()["assessment_available"] == 0
+                            assert context.json()["concept_assessment_available"] == 0
                             assert context.json()["mastery"] is None
                             for practice in raw["interactive_practice"]:
                                 result = await client.post("/api/v1/lessons/step", json={
