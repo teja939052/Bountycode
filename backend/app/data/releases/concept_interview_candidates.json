@@ -10406,6 +10406,3406 @@
       ],
       "correct_index": 1,
       "explanation": "A local commit records a snapshot; push is separate."
+    },
+    {
+      "id": "concept.interview.plan.cpp.006.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Classes",
+      "difficulty": "medium",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.006",
+        "skill_id": "cpp.classes_objects"
+      },
+      "question": "Two instances of struct Point{int x;}; have x initialized to 2 and 5. Changing the first x affects which instance?",
+      "options": [
+        "Both",
+        "Only the second",
+        "Only the first",
+        "The type itself"
+      ],
+      "correct_index": 2,
+      "explanation": "Nonstatic members belong to each instance."
+    },
+    {
+      "id": "concept.interview.plan.cpp.007.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Access control",
+      "difficulty": "medium",
+      "skill_id": "cpp.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.007.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.007",
+        "skill_id": "cpp.encapsulation"
+      },
+      "question": "A C++ class field is private. Which ordinary external access is valid?",
+      "options": [
+        "Directly assign the private field",
+        "Access it by namespace qualification",
+        "Access it because the object is nonconst",
+        "Call an appropriate public member function"
+      ],
+      "correct_index": 3,
+      "explanation": "Public operations mediate access to private members."
+    },
+    {
+      "id": "concept.interview.plan.cpp.008.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Constructors",
+      "difficulty": "medium",
+      "skill_id": "cpp.constructors_destructors",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.constructors_destructors",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.008.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.008",
+        "skill_id": "cpp.constructors_destructors"
+      },
+      "question": "Which constructor initializes const int id directly from parameter n?",
+      "options": [
+        "Item(int n):id(n){}",
+        "Item(int n){id=n;}",
+        "void Item(int n){id=n;}",
+        "Item(int n):id() {id=n;}"
+      ],
+      "correct_index": 0,
+      "explanation": "A const member must be initialized rather than assigned later."
+    },
+    {
+      "id": "concept.interview.plan.cpp.009.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Destructors",
+      "difficulty": "medium",
+      "skill_id": "cpp.constructors_destructors",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.constructors_destructors",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.009",
+        "skill_id": "cpp.constructors_destructors"
+      },
+      "question": "A local RAII object owns a file handle. When is its destructor normally called?",
+      "options": [
+        "Only on explicit delete",
+        "At scope exit, including normal exception unwinding",
+        "Before its constructor",
+        "Only when the OS reboots"
+      ],
+      "correct_index": 1,
+      "explanation": "Automatic objects are destroyed when their lifetime ends."
+    },
+    {
+      "id": "concept.interview.plan.cpp.010.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Initialization order",
+      "difficulty": "medium",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.010",
+        "skill_id": "cpp.object_lifetime"
+      },
+      "question": "Class C declares int a; int b; and constructor C():b(2),a(1){}. Which member is initialized first?",
+      "options": [
+        "b",
+        "Both simultaneously",
+        "a",
+        "The order is always random"
+      ],
+      "correct_index": 2,
+      "explanation": "Member declaration order determines initialization order."
+    },
+    {
+      "id": "concept.interview.plan.cpp.011.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Copy constructor",
+      "difficulty": "medium",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.011",
+        "skill_id": "cpp.object_lifetime"
+      },
+      "question": "Given class X with a copy constructor, X a; X b(a); Which operation initializes b?",
+      "options": [
+        "Copy assignment",
+        "Move assignment",
+        "Default construction only",
+        "Copy construction"
+      ],
+      "correct_index": 3,
+      "explanation": "b is a new object initialized from an existing lvalue."
+    },
+    {
+      "id": "concept.interview.plan.cpp.012.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Copy assignment",
+      "difficulty": "medium",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.012.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.012",
+        "skill_id": "cpp.object_lifetime"
+      },
+      "question": "Given two existing objects a and b, what does b=a normally invoke?",
+      "options": [
+        "Copy assignment",
+        "Copy construction",
+        "Destructor of a",
+        "Default constructor of b"
+      ],
+      "correct_index": 0,
+      "explanation": "Assignment changes an existing object rather than constructing a new one."
+    },
+    {
+      "id": "concept.interview.plan.cpp.013.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Move constructor",
+      "difficulty": "medium",
+      "skill_id": "cpp.move_semantics",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.move_semantics",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.013.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.013",
+        "skill_id": "cpp.move_semantics"
+      },
+      "question": "Given X a; X b(std::move(a)); and a usable move constructor, which operation is selected?",
+      "options": [
+        "Copy assignment",
+        "Move construction",
+        "Move assignment",
+        "Destruction only"
+      ],
+      "correct_index": 1,
+      "explanation": "std::move enables selection of the rvalue-reference constructor."
+    },
+    {
+      "id": "concept.interview.plan.cpp.014.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Move assignment",
+      "difficulty": "medium",
+      "skill_id": "cpp.move_semantics",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.move_semantics",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.014.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.014",
+        "skill_id": "cpp.move_semantics"
+      },
+      "question": "Given existing objects a,b with move assignment, what does b=std::move(a) select?",
+      "options": [
+        "Move construction",
+        "Copy construction",
+        "Move assignment",
+        "Default construction"
+      ],
+      "correct_index": 2,
+      "explanation": "The left-hand object already exists."
+    },
+    {
+      "id": "concept.interview.plan.cpp.016.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Rule of five",
+      "difficulty": "medium",
+      "skill_id": "cpp.object_lifetime",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.object_lifetime",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.016.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.016",
+        "skill_id": "cpp.object_lifetime"
+      },
+      "question": "A raw owning pointer class defines a custom destructor and copy operations. Which additional operations merit explicit review under the rule of five?",
+      "options": [
+        "Only operator<<",
+        "Only default arguments",
+        "Only virtual dispatch",
+        "Move constructor and move assignment"
+      ],
+      "correct_index": 3,
+      "explanation": "All five special ownership operations must be coherent."
+    },
+    {
+      "id": "concept.interview.plan.cpp.018.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Unique ownership",
+      "difficulty": "medium",
+      "skill_id": "cpp.smart_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.smart_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.018.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.018",
+        "skill_id": "cpp.smart_pointers"
+      },
+      "question": "Which operation transfers ownership from std::unique_ptr<int> p to q?",
+      "options": [
+        "auto q=std::move(p);",
+        "auto q=p;",
+        "auto q=p.get();",
+        "auto q=*p;"
+      ],
+      "correct_index": 0,
+      "explanation": "unique_ptr is move-only; get returns a non-owning pointer."
+    },
+    {
+      "id": "concept.interview.plan.cpp.019.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Shared ownership",
+      "difficulty": "medium",
+      "skill_id": "cpp.smart_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.smart_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.019.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.019",
+        "skill_id": "cpp.smart_pointers"
+      },
+      "question": "Two shared_ptr objects own the same allocation. Destroy one. When is the allocation destroyed?",
+      "options": [
+        "Immediately on destroying either pointer",
+        "When the final owning shared_ptr is gone",
+        "Only if all weak_ptr objects are gone",
+        "Never"
+      ],
+      "correct_index": 1,
+      "explanation": "The shared control block tracks owning references."
+    },
+    {
+      "id": "concept.interview.plan.cpp.020.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Weak pointers",
+      "difficulty": "medium",
+      "skill_id": "cpp.smart_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.smart_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.020.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.020",
+        "skill_id": "cpp.smart_pointers"
+      },
+      "question": "A weak_ptr references an object whose last shared owner is destroyed. What can lock() return?",
+      "options": [
+        "A guaranteed valid owning pointer",
+        "A raw owning pointer",
+        "An empty shared_ptr",
+        "An object resurrected automatically"
+      ],
+      "correct_index": 2,
+      "explanation": "lock only acquires ownership if the object is still alive."
+    },
+    {
+      "id": "concept.interview.plan.cpp.021.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Inheritance",
+      "difficulty": "medium",
+      "skill_id": "cpp.inheritance",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.inheritance",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.021.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.021",
+        "skill_id": "cpp.inheritance"
+      },
+      "question": "class Derived:public Base{};. Which conversion is normally implicit?",
+      "options": [
+        "Base* to Derived*",
+        "Base* to int",
+        "Derived* to double*",
+        "Derived* to Base*"
+      ],
+      "correct_index": 3,
+      "explanation": "Public unambiguous inheritance permits upcasting."
+    },
+    {
+      "id": "concept.interview.plan.cpp.022.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Virtual functions",
+      "difficulty": "medium",
+      "skill_id": "cpp.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.022.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.022",
+        "skill_id": "cpp.polymorphism"
+      },
+      "question": "Base has virtual f(), Derived overrides it. Base& r refers to a Derived object. Which f executes?",
+      "options": [
+        "Derived::f",
+        "Base::f always",
+        "Both functions",
+        "Neither"
+      ],
+      "correct_index": 0,
+      "explanation": "Virtual dispatch uses the dynamic type."
+    },
+    {
+      "id": "concept.interview.plan.cpp.023.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Virtual destructors",
+      "difficulty": "medium",
+      "skill_id": "cpp.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.023.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.023",
+        "skill_id": "cpp.polymorphism"
+      },
+      "question": "A Derived is deleted through a Base* with a conventional nonvirtual Base destructor. What is the concern?",
+      "options": [
+        "Guaranteed correct derived cleanup",
+        "Undefined behavior for this polymorphic deletion",
+        "Only a harmless warning",
+        "The pointer automatically becomes shared_ptr"
+      ],
+      "correct_index": 1,
+      "explanation": "A base used for polymorphic deletion should have a virtual destructor."
+    },
+    {
+      "id": "concept.interview.plan.cpp.024.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Object slicing",
+      "difficulty": "medium",
+      "skill_id": "cpp.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.024.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.024",
+        "skill_id": "cpp.polymorphism"
+      },
+      "question": "void consume(Base b) receives a Derived value. What may happen to its derived-specific state?",
+      "options": [
+        "All derived fields remain accessible through b",
+        "b automatically becomes Derived&",
+        "Object slicing removes derived-specific state in the Base copy",
+        "The original object is always destroyed"
+      ],
+      "correct_index": 2,
+      "explanation": "Passing a polymorphic object by base value copies the base subobject."
+    },
+    {
+      "id": "concept.interview.plan.cpp.025.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Abstract classes",
+      "difficulty": "medium",
+      "skill_id": "cpp.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.025.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.025",
+        "skill_id": "cpp.polymorphism"
+      },
+      "question": "Class Shape has an unimplemented pure virtual area(). Which is legal?",
+      "options": [
+        "Shape s;",
+        "new Shape directly",
+        "An array of Shape objects",
+        "A Shape* referring to a concrete derived object"
+      ],
+      "correct_index": 3,
+      "explanation": "Abstract classes cannot be instantiated directly."
+    },
+    {
+      "id": "concept.interview.plan.cpp.026.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Multiple inheritance",
+      "difficulty": "medium",
+      "skill_id": "cpp.inheritance",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.inheritance",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.026.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.026",
+        "skill_id": "cpp.inheritance"
+      },
+      "question": "Class D inherits A and B, both with an ordinary f(). No override exists. How can code explicitly call A's f on d?",
+      "options": [
+        "d.A::f()",
+        "d.f() always chooses A",
+        "A.f(d)",
+        "d->B::f() for object d"
+      ],
+      "correct_index": 0,
+      "explanation": "Qualification disambiguates the inherited member."
+    },
+    {
+      "id": "concept.interview.plan.cpp.027.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Templates",
+      "difficulty": "medium",
+      "skill_id": "cpp.templates",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.templates",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.027.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.027",
+        "skill_id": "cpp.templates"
+      },
+      "question": "template<class T> T twice(T x){return x+x;} What does twice(4) return?",
+      "options": [
+        "4",
+        "8",
+        "16",
+        "A template compilation error"
+      ],
+      "correct_index": 1,
+      "explanation": "T is int and x+x is integer addition."
+    },
+    {
+      "id": "concept.interview.plan.cpp.028.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Template deduction",
+      "difficulty": "medium",
+      "skill_id": "cpp.templates",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.templates",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.028.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.028",
+        "skill_id": "cpp.templates"
+      },
+      "question": "template<class T> void f(T,T); What happens for f(1,2.5) without explicit template arguments?",
+      "options": [
+        "T is always double",
+        "T is always int",
+        "Deduction conflicts between int and double",
+        "Two overloads run"
+      ],
+      "correct_index": 2,
+      "explanation": "A single deduced T must satisfy both arguments."
+    },
+    {
+      "id": "concept.interview.plan.cpp.029.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Concepts",
+      "difficulty": "medium",
+      "skill_id": "cpp.templates",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.templates",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.029.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.029",
+        "skill_id": "cpp.templates"
+      },
+      "question": "A C++20 template requires std::integral<T>. Which T satisfies it?",
+      "options": [
+        "double",
+        "std::string",
+        "std::vector<int>",
+        "int"
+      ],
+      "correct_index": 3,
+      "explanation": "The integral concept accepts integral types."
+    },
+    {
+      "id": "concept.interview.plan.cpp.030.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Exceptions",
+      "difficulty": "medium",
+      "skill_id": "cpp.exception_handling_cpp",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.exception_handling_cpp",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.030.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.030",
+        "skill_id": "cpp.exception_handling_cpp"
+      },
+      "question": "throw std::runtime_error(\"x\"); is caught by catch(const std::exception& e). Why?",
+      "options": [
+        "runtime_error derives from exception",
+        "All objects are exceptions by inheritance",
+        "Catch matches any string automatically",
+        "The compiler ignores thrown types"
+      ],
+      "correct_index": 0,
+      "explanation": "The base reference can bind to the derived exception."
+    },
+    {
+      "id": "concept.interview.plan.cpp.031.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Exception safety",
+      "difficulty": "medium",
+      "skill_id": "cpp.exception_handling_cpp",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.exception_handling_cpp",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.031.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.031",
+        "skill_id": "cpp.exception_handling_cpp"
+      },
+      "question": "An operation offers the strong exception guarantee. If it throws, what is promised?",
+      "options": [
+        "The program always exits",
+        "No observable state change from the failed operation",
+        "All operations are noexcept",
+        "Memory allocation cannot fail"
+      ],
+      "correct_index": 1,
+      "explanation": "Strong guarantee means commit-or-rollback observable state."
+    },
+    {
+      "id": "concept.interview.plan.cpp.032.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Lambdas",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.032.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.032",
+        "skill_id": "cpp.stl_algorithms"
+      },
+      "question": "auto f=[](int x){return x+3;}; What is f(5)?",
+      "options": [
+        "5",
+        "3",
+        "8",
+        "15"
+      ],
+      "correct_index": 2,
+      "explanation": "A lambda is a callable closure."
+    },
+    {
+      "id": "concept.interview.plan.cpp.033.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Captures",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.033.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.033",
+        "skill_id": "cpp.stl_algorithms"
+      },
+      "question": "int x=4; auto f=[x]{return x;}; x=9; What is f()?",
+      "options": [
+        "9",
+        "0",
+        "Undefined",
+        "4"
+      ],
+      "correct_index": 3,
+      "explanation": "Value capture stores a copy at creation."
+    },
+    {
+      "id": "concept.interview.plan.cpp.034.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Vector",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.034.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.034",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "std::vector<int> v={1,2}; v.push_back(3); What is v.size()?",
+      "options": [
+        "3",
+        "2",
+        "The capacity necessarily 3",
+        "1"
+      ],
+      "correct_index": 0,
+      "explanation": "Size counts elements, not reserved capacity."
+    },
+    {
+      "id": "concept.interview.plan.cpp.035.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Deque",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.035.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.035",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "std::deque<int> d; d.push_front(2); d.push_back(5); What is d.front()?",
+      "options": [
+        "5",
+        "2",
+        "0",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "Front insertion places 2 at the first end."
+    },
+    {
+      "id": "concept.interview.plan.cpp.036.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "List",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.036.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.036",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "Which standard C++ container offers bidirectional iterators and constant-time insertion at a known position without shifting other elements?",
+      "options": [
+        "std::array",
+        "std::vector",
+        "std::list",
+        "std::string"
+      ],
+      "correct_index": 2,
+      "explanation": "Linked list insertion at a known iterator relinks nodes."
+    },
+    {
+      "id": "concept.interview.plan.cpp.037.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Array",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.037.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.037",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "std::array<int,4> a{}; What is a.size()?",
+      "options": [
+        "0",
+        "The first element",
+        "The number of nonzero elements",
+        "4"
+      ],
+      "correct_index": 3,
+      "explanation": "std::array has compile-time fixed extent."
+    },
+    {
+      "id": "concept.interview.plan.cpp.038.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "String",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.038.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.038",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "std::string s=\"cat\"; s[0]='b'; What is s?",
+      "options": [
+        "bat",
+        "cat",
+        "bcat",
+        "Compilation error"
+      ],
+      "correct_index": 0,
+      "explanation": "std::string permits character mutation at valid positions."
+    },
+    {
+      "id": "concept.interview.plan.cpp.039.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Map",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.039.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.039",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "std::map<int,int> m contains keys 8,2,5. What is m.begin()->first with default ordering?",
+      "options": [
+        "8",
+        "2",
+        "5",
+        "Insertion dependent"
+      ],
+      "correct_index": 1,
+      "explanation": "std::map orders keys by comparator."
+    },
+    {
+      "id": "concept.interview.plan.cpp.040.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Unordered map",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.040.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.040",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "For std::unordered_map, which lookup complexity is typical average case under good hashing?",
+      "options": [
+        "O(log n) always",
+        "O(n²)",
+        "O(1)",
+        "O(2^n)"
+      ],
+      "correct_index": 2,
+      "explanation": "Hash tables offer average constant-time lookup, not a worst-case guarantee."
+    },
+    {
+      "id": "concept.interview.plan.cpp.041.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Set",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.041.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.041",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "std::set<int> s; insert 5,5,2. What is s.size()?",
+      "options": [
+        "3",
+        "1",
+        "5",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation": "set stores distinct keys."
+    },
+    {
+      "id": "concept.interview.plan.cpp.042.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Unordered set",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.042.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.042",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "Can std::unordered_set iteration be assumed ascending?",
+      "options": [
+        "No, iteration order is not sorted by key",
+        "Yes, always",
+        "Yes if the keys are integers",
+        "Yes if duplicates are absent"
+      ],
+      "correct_index": 0,
+      "explanation": "Unordered containers do not provide sorted iteration."
+    },
+    {
+      "id": "concept.interview.plan.cpp.043.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Stack",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.043.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.043",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "std::stack<int> s; push 2 then 9. What is top()?",
+      "options": [
+        "2",
+        "9",
+        "11",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "Stack is last-in first-out."
+    },
+    {
+      "id": "concept.interview.plan.cpp.044.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Queue",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.044.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.044",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "std::queue<int> q; push 4 then 8. What is front()?",
+      "options": [
+        "8",
+        "12",
+        "4",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "Queue is first-in first-out."
+    },
+    {
+      "id": "concept.interview.plan.cpp.045.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Priority queue",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.045.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.045",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "Default std::priority_queue<int> receives 3,9,5. What is top()?",
+      "options": [
+        "3",
+        "5",
+        "Insertion dependent",
+        "9"
+      ],
+      "correct_index": 3,
+      "explanation": "The default queue selects the largest value."
+    },
+    {
+      "id": "concept.interview.plan.cpp.046.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Iterators",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_containers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_containers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.046.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.046",
+        "skill_id": "cpp.stl_containers"
+      },
+      "question": "A vector iterator equals v.end(). What does this mean?",
+      "options": [
+        "It is a past-the-end sentinel, not dereferenceable",
+        "It points to the last element",
+        "It points to the first element",
+        "It points to a valid zero value"
+      ],
+      "correct_index": 0,
+      "explanation": "end marks one past the sequence."
+    },
+    {
+      "id": "concept.interview.plan.cpp.048.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Algorithms",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.048.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.048",
+        "skill_id": "cpp.stl_algorithms"
+      },
+      "question": "Which standard algorithm counts occurrences of 7 in [first,last)?",
+      "options": [
+        "std::sort(first,last,7)",
+        "std::count(first,last,7)",
+        "std::reverse(first,last)",
+        "std::find(first,last,7) returns count"
+      ],
+      "correct_index": 1,
+      "explanation": "count returns the number of matching elements."
+    },
+    {
+      "id": "concept.interview.plan.cpp.049.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Sort comparator",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.049.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.049",
+        "skill_id": "cpp.stl_algorithms"
+      },
+      "question": "Which comparator is appropriate for descending std::sort of ints?",
+      "options": [
+        "[](int a,int b){return a>=b;}",
+        "[](int a,int b){return true;}",
+        "[](int a,int b){return a>b;}",
+        "[](int a,int b){return a==b;}"
+      ],
+      "correct_index": 2,
+      "explanation": "A strict ordering must be irreflexive and consistent."
+    },
+    {
+      "id": "concept.interview.plan.cpp.050.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Lower bound",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.050.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.050",
+        "skill_id": "cpp.stl_algorithms"
+      },
+      "question": "For sorted vector [1,3,3,8], lower_bound(3) points to which zero-based index?",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ],
+      "correct_index": 3,
+      "explanation": "It finds the first element not less than the target."
+    },
+    {
+      "id": "concept.interview.plan.cpp.051.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Upper bound",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.051.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.051",
+        "skill_id": "cpp.stl_algorithms"
+      },
+      "question": "For sorted vector [2,4,4,9], upper_bound(4) points to which index?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "It finds the first element strictly greater."
+    },
+    {
+      "id": "concept.interview.plan.cpp.052.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Erase remove",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.052.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.052",
+        "skill_id": "cpp.stl_algorithms"
+      },
+      "question": "To remove all 2s from vector v using std::remove, what must follow?",
+      "options": [
+        "Nothing; remove changes size directly",
+        "v.erase(new_end,v.end())",
+        "v.clear() always",
+        "std::sort(v.begin(),v.end())"
+      ],
+      "correct_index": 1,
+      "explanation": "remove compacts survivors; erase shrinks the vector."
+    },
+    {
+      "id": "concept.interview.plan.cpp.053.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Optional",
+      "difficulty": "medium",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.053.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.053",
+        "skill_id": "cpp.classes_objects"
+      },
+      "question": "An empty std::optional<int> o; what does o.value_or(7) return?",
+      "options": [
+        "0",
+        "An exception",
+        "7",
+        "A null pointer"
+      ],
+      "correct_index": 2,
+      "explanation": "value_or supplies a fallback when disengaged."
+    },
+    {
+      "id": "concept.interview.plan.cpp.054.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Variant",
+      "difficulty": "medium",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.054.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.054",
+        "skill_id": "cpp.classes_objects"
+      },
+      "question": "std::variant<int,std::string> v=std::string(\"hi\"); Which holds_alternative is true?",
+      "options": [
+        "std::holds_alternative<int>(v)",
+        "Both",
+        "Neither",
+        "std::holds_alternative<std::string>(v)"
+      ],
+      "correct_index": 3,
+      "explanation": "A variant holds one active alternative."
+    },
+    {
+      "id": "concept.interview.plan.cpp.055.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Streams",
+      "difficulty": "medium",
+      "skill_id": "cpp.classes_objects",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.classes_objects",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.055.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.055",
+        "skill_id": "cpp.classes_objects"
+      },
+      "question": "std::istringstream s(\"12 34\"); int a,b; s>>a>>b; What is b?",
+      "options": [
+        "34",
+        "12",
+        "46",
+        "0"
+      ],
+      "correct_index": 0,
+      "explanation": "Formatted extraction consumes successive integer tokens."
+    },
+    {
+      "id": "concept.interview.plan.cpp.056.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Move semantics",
+      "difficulty": "medium",
+      "skill_id": "cpp.move_semantics",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.move_semantics",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.056.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.056",
+        "skill_id": "cpp.move_semantics"
+      },
+      "question": "What does std::move(x) itself do?",
+      "options": [
+        "Guarantees x's memory is freed",
+        "Casts x to an rvalue reference enabling move selection",
+        "Copies all bytes to another object",
+        "Sets x to zero"
+      ],
+      "correct_index": 1,
+      "explanation": "Actual moving occurs in the selected operation, not the cast."
+    },
+    {
+      "id": "concept.interview.plan.cpp.057.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Value categories",
+      "difficulty": "medium",
+      "skill_id": "cpp.move_semantics",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.move_semantics",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.057.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.057",
+        "skill_id": "cpp.move_semantics"
+      },
+      "question": "For int n=5, which expression is an lvalue?",
+      "options": [
+        "42",
+        "n+1",
+        "n",
+        "std::move(n)"
+      ],
+      "correct_index": 2,
+      "explanation": "A named variable expression denotes an object with identity."
+    },
+    {
+      "id": "concept.interview.plan.cpp.058.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Complexity",
+      "difficulty": "medium",
+      "skill_id": "cpp.stl_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.stl_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.058.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.058",
+        "skill_id": "cpp.stl_algorithms"
+      },
+      "question": "A vector is traversed once, then a second time, each visiting n elements. What is time complexity?",
+      "options": [
+        "O(n²)",
+        "O(log n)",
+        "O(1)",
+        "O(n)"
+      ],
+      "correct_index": 3,
+      "explanation": "Sequential linear passes add, rather than multiply."
+    },
+    {
+      "id": "concept.interview.plan.cpp.059.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Testing",
+      "difficulty": "medium",
+      "skill_id": "coding.testing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.testing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.059.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.059",
+        "skill_id": "coding.testing"
+      },
+      "question": "A function should return zero for an empty vector. Which test targets that contract?",
+      "options": [
+        "Pass an empty vector and assert zero",
+        "Only test a million values",
+        "Only compile the header",
+        "Check source formatting"
+      ],
+      "correct_index": 0,
+      "explanation": "The boundary input directly tests the specified behavior."
+    },
+    {
+      "id": "concept.interview.plan.python.014.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Operators",
+      "difficulty": "medium",
+      "skill_id": "coding.expressions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.expressions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.014.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.014",
+        "skill_id": "coding.expressions"
+      },
+      "question": "In Python 3, what is 17//5?",
+      "options": [
+        "3.4",
+        "3",
+        "2",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Floor division of positive operands returns integer quotient 3."
+    },
+    {
+      "id": "concept.interview.plan.python.015.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Branching",
+      "difficulty": "medium",
+      "skill_id": "coding.conditions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.conditions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.015.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.015",
+        "skill_id": "coding.conditions"
+      },
+      "question": "x=9; if x>5: y=1; elif x>8: y=2; else: y=3. What is y?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "9"
+      ],
+      "correct_index": 2,
+      "explanation": "The first true condition wins."
+    },
+    {
+      "id": "concept.interview.plan.python.016.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Loops",
+      "difficulty": "medium",
+      "skill_id": "coding.loops",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.loops",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.016.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.016",
+        "skill_id": "coding.loops"
+      },
+      "question": "What is the total of values visited by for x in [2,5,1] when all are added?",
+      "options": [
+        "7",
+        "3",
+        "10",
+        "8"
+      ],
+      "correct_index": 3,
+      "explanation": "Iteration visits each element once."
+    },
+    {
+      "id": "concept.interview.plan.python.017.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Range",
+      "difficulty": "medium",
+      "skill_id": "coding.for_loops",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.for_loops",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.017.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.017",
+        "skill_id": "coding.for_loops"
+      },
+      "question": "What is list(range(2,9,3))?",
+      "options": [
+        "[2,5,8]",
+        "[2,5,8,9]",
+        "[2,3,4,5,6,7,8]",
+        "[3,6,9]"
+      ],
+      "correct_index": 0,
+      "explanation": "range excludes stop and increments by the given step."
+    },
+    {
+      "id": "concept.interview.plan.python.019.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Functions",
+      "difficulty": "medium",
+      "skill_id": "coding.functions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.functions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.019.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.019",
+        "skill_id": "coding.functions"
+      },
+      "question": "def f(x): return x-2. What is f(9)*2?",
+      "options": [
+        "7",
+        "14",
+        "16",
+        "18"
+      ],
+      "correct_index": 1,
+      "explanation": "The return value 7 is multiplied by 2."
+    },
+    {
+      "id": "concept.interview.plan.python.020.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Arguments",
+      "difficulty": "medium",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.020.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.020",
+        "skill_id": "coding.parameters"
+      },
+      "question": "def f(a,b=4): return a*b. What is f(3)?",
+      "options": [
+        "7",
+        "3",
+        "12",
+        "TypeError"
+      ],
+      "correct_index": 2,
+      "explanation": "The omitted argument takes its default value."
+    },
+    {
+      "id": "concept.interview.plan.python.022.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Scope",
+      "difficulty": "medium",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.022.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.022",
+        "skill_id": "coding.scope"
+      },
+      "question": "x=7; def f(): x=2; f(). What is global x afterward?",
+      "options": [
+        "2",
+        "9",
+        "Undefined",
+        "7"
+      ],
+      "correct_index": 3,
+      "explanation": "Assignment inside f creates a local binding absent a global declaration."
+    },
+    {
+      "id": "concept.interview.plan.python.023.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Closures",
+      "difficulty": "medium",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.023.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.023",
+        "skill_id": "coding.scope"
+      },
+      "question": "def make(n): return lambda x:x+n. What is make(4)(6)?",
+      "options": [
+        "10",
+        "6",
+        "4",
+        "24"
+      ],
+      "correct_index": 0,
+      "explanation": "The closure retains access to its enclosing n."
+    },
+    {
+      "id": "concept.interview.plan.python.024.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Lambda",
+      "difficulty": "medium",
+      "skill_id": "coding.functions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.functions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.024.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.024",
+        "skill_id": "coding.functions"
+      },
+      "question": "Which lambda returns the square of one argument?",
+      "options": [
+        "lambda: x*x",
+        "lambda x: x*x",
+        "lambda x,y: x*x",
+        "lambda x: return x*x"
+      ],
+      "correct_index": 1,
+      "explanation": "lambda defines a single expression with the declared parameter."
+    },
+    {
+      "id": "concept.interview.plan.python.025.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Decorators",
+      "difficulty": "medium",
+      "skill_id": "python.decorators",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.decorators",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.025.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.025",
+        "skill_id": "python.decorators"
+      },
+      "question": "A decorator wraps a function and returns a replacement callable. What does @decorator above def f mean?",
+      "options": [
+        "decorator never executes",
+        "f automatically becomes a class",
+        "f is rebound to decorator(f)",
+        "f's arguments are ignored by Python"
+      ],
+      "correct_index": 2,
+      "explanation": "Decorator syntax applies the decorator to the defined function."
+    },
+    {
+      "id": "concept.interview.plan.python.026.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Iterators",
+      "difficulty": "medium",
+      "skill_id": "python.generators",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.generators",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.026.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.026",
+        "skill_id": "python.generators"
+      },
+      "question": "it=iter([4,9]); next(it); next(it). What happens on a third next(it)?",
+      "options": [
+        "Returns 9 again",
+        "Returns 0",
+        "Restarts automatically",
+        "StopIteration"
+      ],
+      "correct_index": 3,
+      "explanation": "An exhausted iterator raises StopIteration."
+    },
+    {
+      "id": "concept.interview.plan.python.028.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Exceptions",
+      "difficulty": "medium",
+      "skill_id": "coding.exceptions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.exceptions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.028.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.028",
+        "skill_id": "coding.exceptions"
+      },
+      "question": "A try block computes int(\"bad\"). Which handler matches the expected exception?",
+      "options": [
+        "except ValueError",
+        "except ZeroDivisionError",
+        "except KeyError",
+        "except IndexError"
+      ],
+      "correct_index": 0,
+      "explanation": "Invalid numeric text raises ValueError."
+    },
+    {
+      "id": "concept.interview.plan.python.029.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Context managers",
+      "difficulty": "medium",
+      "skill_id": "python.context_managers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.context_managers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.029.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.029",
+        "skill_id": "python.context_managers"
+      },
+      "question": "with open(\"data.txt\") as f: ... . What does the context manager arrange at normal block exit?",
+      "options": [
+        "The file is deleted",
+        "The file is closed",
+        "The file remains open forever",
+        "The filename changes"
+      ],
+      "correct_index": 1,
+      "explanation": "The file context manager invokes cleanup."
+    },
+    {
+      "id": "concept.interview.plan.python.030.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Files",
+      "difficulty": "medium",
+      "skill_id": "coding.files",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.files",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.030.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.030",
+        "skill_id": "coding.files"
+      },
+      "question": "A text file contains exactly \"hi\" and is opened in append mode \"a\". Writing \"!\" then closing yields what content?",
+      "options": [
+        "\"!\"",
+        "\"!hi\"",
+        "\"hi!\"",
+        "An empty file"
+      ],
+      "correct_index": 2,
+      "explanation": "Append mode writes at the end rather than truncating."
+    },
+    {
+      "id": "concept.interview.plan.python.031.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Modules",
+      "difficulty": "medium",
+      "skill_id": "coding.modules",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.modules",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.031.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.031",
+        "skill_id": "coding.modules"
+      },
+      "question": "After import math, which expression accesses the square-root function?",
+      "options": [
+        "sqrt(9) without another import",
+        "math->sqrt(9)",
+        "math::sqrt(9)",
+        "math.sqrt(9)"
+      ],
+      "correct_index": 3,
+      "explanation": "The imported module provides attributes accessed with dot notation."
+    },
+    {
+      "id": "concept.interview.plan.python.032.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Packages",
+      "difficulty": "medium",
+      "skill_id": "python.pip_modules",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.pip_modules",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.032.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.032",
+        "skill_id": "python.pip_modules"
+      },
+      "question": "A package contains a submodule tools. Which import references it explicitly?",
+      "options": [
+        "import package.tools",
+        "include package/tools",
+        "import package::tools",
+        "using namespace package"
+      ],
+      "correct_index": 0,
+      "explanation": "Dotted imports identify a submodule under a package."
+    },
+    {
+      "id": "concept.interview.plan.python.033.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Classes",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.033.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.033",
+        "skill_id": "coding.classes"
+      },
+      "question": "class Box: pass; b=Box(). What is b?",
+      "options": [
+        "The Box class itself",
+        "An instance of Box",
+        "A module",
+        "A string"
+      ],
+      "correct_index": 1,
+      "explanation": "Calling the class normally constructs an instance."
+    },
+    {
+      "id": "concept.interview.plan.python.034.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Instance attributes",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.034.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.034",
+        "skill_id": "coding.classes"
+      },
+      "question": "class Box: pass; a=Box(); b=Box(); a.x=3. Does b automatically have x?",
+      "options": [
+        "Yes, because all instance attributes are shared",
+        "Yes, value is always zero",
+        "No",
+        "Yes, value is 3"
+      ],
+      "correct_index": 2,
+      "explanation": "An assignment on a creates an instance-specific attribute."
+    },
+    {
+      "id": "concept.interview.plan.python.035.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Class attributes",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.035.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.035",
+        "skill_id": "coding.classes"
+      },
+      "question": "class C: count=0; a=C(); b=C(); C.count=5. Neither instance shadows count. What is a.count?",
+      "options": [
+        "0",
+        "None",
+        "AttributeError",
+        "5"
+      ],
+      "correct_index": 3,
+      "explanation": "Attribute lookup falls back to the shared class attribute."
+    },
+    {
+      "id": "concept.interview.plan.python.036.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Inheritance",
+      "difficulty": "medium",
+      "skill_id": "coding.inheritance",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.inheritance",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.036.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.036",
+        "skill_id": "coding.inheritance"
+      },
+      "question": "class Dog(Animal): pass. Which is true for a Dog instance d?",
+      "options": [
+        "isinstance(d,Animal)",
+        "type(d) is Animal always",
+        "d cannot inherit methods",
+        "Dog must duplicate every Animal method"
+      ],
+      "correct_index": 0,
+      "explanation": "A subclass instance satisfies isinstance for its superclass."
+    },
+    {
+      "id": "concept.interview.plan.python.037.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "MRO",
+      "difficulty": "medium",
+      "skill_id": "python.multiple_inheritance",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.multiple_inheritance",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.037.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.037",
+        "skill_id": "python.multiple_inheritance"
+      },
+      "question": "class A: pass; class B(A): pass; class C(A): pass; class D(B,C): pass. Which class appears first after D in D.__mro__?",
+      "options": [
+        "C",
+        "B",
+        "A",
+        "object"
+      ],
+      "correct_index": 1,
+      "explanation": "C3 MRO respects the declared local precedence B before C."
+    },
+    {
+      "id": "concept.interview.plan.python.038.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Properties",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.038.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.038",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "A class exposes @property def area(self). How is the property ordinarily read?",
+      "options": [
+        "obj.area() always",
+        "obj->area",
+        "obj.area",
+        "area::obj"
+      ],
+      "correct_index": 2,
+      "explanation": "A property invokes its getter via attribute access."
+    },
+    {
+      "id": "concept.interview.plan.python.039.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Dataclasses",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.039.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.039",
+        "skill_id": "coding.classes"
+      },
+      "question": "@dataclass class P: x:int; y:int. Which constructor invocation ordinarily works?",
+      "options": [
+        "P() without defaults",
+        "P(\"x\") with y omitted",
+        "P(2,3,4)",
+        "P(2,3)"
+      ],
+      "correct_index": 3,
+      "explanation": "The generated init expects both required fields."
+    },
+    {
+      "id": "concept.interview.plan.python.040.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Type hints",
+      "difficulty": "medium",
+      "skill_id": "coding.type_checking",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.type_checking",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.040.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.040",
+        "skill_id": "coding.type_checking"
+      },
+      "question": "def f(x:int)->int: return x. What does the annotation alone enforce at ordinary Python runtime?",
+      "options": [
+        "No automatic argument-type validation",
+        "Every non-int argument raises TypeError",
+        "The interpreter converts every argument to int",
+        "The function cannot be called dynamically"
+      ],
+      "correct_index": 0,
+      "explanation": "Type hints are metadata used by tooling, not automatic runtime checks."
+    },
+    {
+      "id": "concept.interview.plan.python.041.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Equality and identity",
+      "difficulty": "medium",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.041.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.041",
+        "skill_id": "python.object_references"
+      },
+      "question": "a=[1]; b=[1]. Which comparison is true?",
+      "options": [
+        "a is b",
+        "a==b",
+        "id(a)==id(b)",
+        "a!=b"
+      ],
+      "correct_index": 1,
+      "explanation": "Separate equal lists compare by value but have distinct identities."
+    },
+    {
+      "id": "concept.interview.plan.python.042.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Hashability",
+      "difficulty": "medium",
+      "skill_id": "python.mutable_immutable",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.mutable_immutable",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.042.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.042",
+        "skill_id": "python.mutable_immutable"
+      },
+      "question": "Which ordinary object can be used as a dictionary key?",
+      "options": [
+        "List [2,3]",
+        "Set {2,3}",
+        "Tuple (2,3)",
+        "Dictionary {\"x\":2}"
+      ],
+      "correct_index": 2,
+      "explanation": "A tuple of hashable values is hashable; mutable built-ins listed are not."
+    },
+    {
+      "id": "concept.interview.plan.python.043.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Sorting",
+      "difficulty": "medium",
+      "skill_id": "coding.collections",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.collections",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.043.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.043",
+        "skill_id": "coding.collections"
+      },
+      "question": "What does sorted([7,2,5], reverse=True) return?",
+      "options": [
+        "[2,5,7]",
+        "[7,2,5]",
+        "None",
+        "[7,5,2]"
+      ],
+      "correct_index": 3,
+      "explanation": "sorted returns a new list ordered according to reverse."
+    },
+    {
+      "id": "concept.interview.plan.python.044.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Collections",
+      "difficulty": "medium",
+      "skill_id": "coding.collections",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.collections",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.044.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.044",
+        "skill_id": "coding.collections"
+      },
+      "question": "collections.Counter(\"aba\") has what count for \"a\"?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correct_index": 0,
+      "explanation": "Counter tracks occurrences of each element."
+    },
+    {
+      "id": "concept.interview.plan.python.045.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Heapq",
+      "difficulty": "medium",
+      "skill_id": "coding.data_structures",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.data_structures",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.045.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.045",
+        "skill_id": "coding.data_structures"
+      },
+      "question": "heapq.heapify([8,3,5]) is applied to list h. What does heapq.heappop(h) return?",
+      "options": [
+        "8",
+        "3",
+        "5",
+        "An arbitrary element"
+      ],
+      "correct_index": 1,
+      "explanation": "heapq implements a min-heap."
+    },
+    {
+      "id": "concept.interview.plan.python.046.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Bisect",
+      "difficulty": "medium",
+      "skill_id": "coding.collections",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.collections",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.046.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.046",
+        "skill_id": "coding.collections"
+      },
+      "question": "bisect.bisect_left([1,4,4,9],4) returns what?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "bisect_left identifies the left insertion boundary."
+    },
+    {
+      "id": "concept.interview.plan.python.047.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Recursion",
+      "difficulty": "medium",
+      "skill_id": "coding.recursion",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.recursion",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.047.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.047",
+        "skill_id": "coding.recursion"
+      },
+      "question": "def f(n): return 0 if n==0 else n+f(n-1). What is f(5)?",
+      "options": [
+        "5",
+        "25",
+        "0",
+        "15"
+      ],
+      "correct_index": 3,
+      "explanation": "The recursive sum is 5+4+3+2+1."
+    },
+    {
+      "id": "concept.interview.plan.python.048.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Testing",
+      "difficulty": "medium",
+      "skill_id": "coding.testing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.testing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.048.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.048",
+        "skill_id": "coding.testing"
+      },
+      "question": "A function counts positive numbers. Which test specifically checks that zero is excluded?",
+      "options": [
+        "count_positive([0])==0",
+        "count_positive([1])==1",
+        "count_positive([])==0",
+        "count_positive([2,3])==2"
+      ],
+      "correct_index": 0,
+      "explanation": "Zero is the boundary between positive and nonpositive."
+    },
+    {
+      "id": "concept.interview.plan.python.049.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Virtual environments",
+      "difficulty": "medium",
+      "skill_id": "python.virtual_environments",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.virtual_environments",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.049.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.049",
+        "skill_id": "python.virtual_environments"
+      },
+      "question": "Why create a Python virtual environment for a project?",
+      "options": [
+        "Create a new physical CPU",
+        "Isolate its installed dependencies from other projects",
+        "Guarantee packages have no vulnerabilities",
+        "Replace source control"
+      ],
+      "correct_index": 1,
+      "explanation": "A virtual environment gives project-local package installation and interpreter context."
+    },
+    {
+      "id": "concept.interview.plan.python.050.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Async basics",
+      "difficulty": "medium",
+      "skill_id": "coding.functions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.functions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.050.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.050",
+        "skill_id": "coding.functions"
+      },
+      "question": "An async Python function awaits a pending nonblocking network operation. What can the event loop do meanwhile?",
+      "options": [
+        "Guarantee all CPU tasks run in parallel",
+        "Stop every other coroutine forever",
+        "Run another ready coroutine",
+        "Automatically create an OS process for each await"
+      ],
+      "correct_index": 2,
+      "explanation": "Await can suspend the current coroutine and let the loop schedule other work."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.01.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Direct addressing",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.01.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.01",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "Keys are guaranteed integers from 0 to 999. Which structure can index counts directly without hashing?",
+      "options": [
+        "A linked list with 999 links per key",
+        "A sorted string",
+        "A binary heap of arbitrary keys",
+        "Array of 1000 counters"
+      ],
+      "correct_index": 3,
+      "explanation": "A bounded dense key range permits direct addressing."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.02.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Hash map keys",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.02.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.02",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "A frequency map uses lowercase words as keys. What should happen when the same word arrives again?",
+      "options": [
+        "Update its existing count",
+        "Create a separate key for every equal word",
+        "Delete the previous word",
+        "Change the hash function each time"
+      ],
+      "correct_index": 0,
+      "explanation": "Equal keys identify the same map entry."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.03.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Collision intuition",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.03.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.03",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "Two unequal keys produce the same hash value. What is this called?",
+      "options": [
+        "A guarantee of key equality",
+        "Collision",
+        "Sorting",
+        "An arithmetic overflow in every case"
+      ],
+      "correct_index": 1,
+      "explanation": "A collision is permitted; equality checks distinguish keys."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.04.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Frequency table",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.04.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.04",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "For [4,2,4,4,9], what is frequency[4]?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "The value 4 occurs at indices 0,2,3."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.05.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Set membership",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.05.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.05",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "A lookup only asks whether a user ID is present, not its count. Which structure is directly appropriate?",
+      "options": [
+        "Queue requiring full scan",
+        "Stack of all historical duplicates",
+        "A sorted matrix",
+        "Hash set"
+      ],
+      "correct_index": 3,
+      "explanation": "A set represents membership efficiently on average."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.06.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Duplicate detection",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.06.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.06",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "Scan [8,3,6,3] with an initially empty set. At which zero-based index is a duplicate first detected?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 0,
+      "explanation": "The second 3 repeats the key encountered at index 1."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.07.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Complement lookup",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.07.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.07",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "To find a pair summing to 15, the current value is 6. Which complement should be looked up among earlier elements?",
+      "options": [
+        "21",
+        "9",
+        "6",
+        "15"
+      ],
+      "correct_index": 1,
+      "explanation": "The complement equals target minus current value."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.08.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Anagram signatures",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.08.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.08",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "Which pair shares a sorted-character anagram signature?",
+      "options": [
+        "stone and notesx",
+        "abc and abd",
+        "listen and silent",
+        "east and ease"
+      ],
+      "correct_index": 2,
+      "explanation": "Both listen and silent have the same character multiset."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.09.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Group by key",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.09.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.09",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "Records have city keys A,B,A,C. A grouping map collects lists by city. How many groups exist?",
+      "options": [
+        "4",
+        "2",
+        "1",
+        "3"
+      ],
+      "correct_index": 3,
+      "explanation": "A occurs twice in one group, alongside B and C."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.10.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Prefix frequency map",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.10.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.10",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "While counting subarrays summing to 5, the current prefix is 12. Which earlier prefix value contributes matches?",
+      "options": [
+        "7",
+        "17",
+        "5",
+        "12"
+      ],
+      "correct_index": 0,
+      "explanation": "P[j]-P[i]=5 requires P[i]=12-5."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.11.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Counting pairs",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.11.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.11",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "An array has four occurrences of value 7. How many unordered equal-value index pairs involve only those occurrences?",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "16"
+      ],
+      "correct_index": 1,
+      "explanation": "Choose any two distinct occurrences: 4*3/2=6."
+    },
+    {
+      "id": "concept.interview.expand.pattern.hashing.12.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Hash map trade-offs",
+      "difficulty": "medium",
+      "skill_id": "dsa.hashing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.hashing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.hashing.12.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.hashing.12",
+        "skill_id": "dsa.hashing"
+      },
+      "question": "For frequent lookups plus sorted traversal by key, which trade-off favors a balanced ordered map over a hash map?",
+      "options": [
+        "Guaranteed constant-time lookup with no memory",
+        "No need to compare keys ever",
+        "Maintained ordering at logarithmic lookup cost",
+        "Hash maps always iterate in sorted order"
+      ],
+      "correct_index": 2,
+      "explanation": "Ordered maps maintain key order; hash maps typically optimize average lookup."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.01.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Fixed length",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.01.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.01",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "For [4,1,7,2,5], how many contiguous windows of length 3 exist?",
+      "options": [
+        "2",
+        "5",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "explanation": "There are n-k+1=5-3+1 windows."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.02.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Rolling sum",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.02.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.02",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "Window [3,5,2] has sum 10. Slide one step, removing 3 and adding 8. What is the new sum?",
+      "options": [
+        "15",
+        "18",
+        "13",
+        "7"
+      ],
+      "correct_index": 0,
+      "explanation": "Update by subtracting the outgoing and adding the incoming element."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.03.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Fixed-window extrema",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.03.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.03",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "A fixed-window maximum uses a monotone deque of indices. Which indices must be removed from its front when the window advances?",
+      "options": [
+        "Every index with a positive value",
+        "Indices outside the current window",
+        "All indices in increasing numerical order",
+        "The newest index always"
+      ],
+      "correct_index": 1,
+      "explanation": "Expired indices cannot represent the current maximum."
     }
   ]
 }
