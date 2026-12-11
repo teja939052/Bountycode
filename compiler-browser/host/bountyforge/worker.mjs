@@ -1,6 +1,42 @@
 const CAP = 65536;
 const send = self.postMessage.bind(self);
 let started = false;
+let originalFetch;
+let chunkRuntimePromise;
+function digest(bytes) {
+  return crypto.subtle.digest("SHA-256", bytes).then(hash => Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join(""));
+}
+async function installChunkedRuntimeFetch() {
+  if (chunkRuntimePromise) return chunkRuntimePromise;
+  originalFetch = globalThis.fetch.bind(globalThis);
+  chunkRuntimePromise = (async () => {
+    const response = await originalFetch("./runtime-chunks.json", {cache: "no-store"});
+    if (!response.ok) throw new Error("Runtime chunk manifest unavailable");
+    const manifest = await response.json();
+    const assets = new Map(manifest.assets.map(asset => [asset.asset, asset]));
+    globalThis.fetch = async (input, init) => {
+      const requestUrl = new URL(typeof input === "string" ? input : input.url, self.location.href);
+      const assetPath = requestUrl.pathname.replace(/^\/bountyforge\//, "");
+      const asset = assets.get(assetPath);
+      if (!asset) return originalFetch(input, init);
+      const target = new Uint8Array(asset.size);
+      let offset = 0;
+      for (const [index, chunk] of asset.chunks.entries()) {
+        if (init?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
+        const chunkResponse = await originalFetch(new URL("./" + chunk.path, self.location.href), {cache: "force-cache", signal: init?.signal});
+        if (!chunkResponse.ok) throw new Error(`Runtime chunk ${index + 1} unavailable`);
+        const bytes = new Uint8Array(await chunkResponse.arrayBuffer());
+        if (bytes.byteLength !== chunk.size || await digest(bytes) !== chunk.sha256) throw new Error(`Runtime chunk ${index + 1} failed integrity verification`);
+        target.set(bytes, offset); offset += bytes.byteLength;
+        send({type: "runtime-progress", loaded: offset, total: asset.size});
+      }
+      if (await digest(target) !== asset.sha256) throw new Error("Reconstructed runtime failed integrity verification");
+      const contentType = asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream";
+      return new Response(target, {status: 200, headers: {"Content-Type": contentType}});
+    };
+  })();
+  return chunkRuntimePromise;
+}
 self.onmessage = async ({data:{language,code,stdin}}) => {
   if (started) return;
   started = true;
@@ -50,6 +86,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
         else { stderr = (stderr+"\n"+message).slice(0,CAP); result(1); }
       }
     } else if (language === "c" || language === "cpp") {
+      await installChunkedRuntimeFetch();
       const [{compile},{WASI,File,OpenFile,ConsoleStdout}] = await Promise.all([
         import("./vendor/browsercc/dist/index.js"), import("./vendor/wasi/dist/index.js")
       ]);

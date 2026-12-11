@@ -25,6 +25,7 @@ addEventListener("message", (event) => {
     timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: browser runtime exceeded its deadline", exit_code:124, execution_time:150}}), 150000);
     worker.onmessage = ({data}) => {
       if (data?.type === "result" || data?.type === "unavailable") finish(data);
+      else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
       else if (data?.type === "running") {
         clearTimeout(timer);
         timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: execution exceeded 10 seconds", exit_code:124, execution_time:10}}), 10000);

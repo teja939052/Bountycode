@@ -10,6 +10,7 @@ const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
 const npmCommand=process.platform==="win32"?(process.env.ComSpec||"cmd.exe"):"npm";
 const npmPrefix=process.platform==="win32"?["/d","/s","/c","npm.cmd"]:[];
+const MAX_CHUNK_BYTES=16*1024*1024;
 const parents=(process.env.BOUNTYFORGE_PARENTS||"").split(",").filter(Boolean).map(value=>{
   const url=new URL(value);
   if(url.protocol!=="https:" || url.href!==url.origin+"/") throw new Error("Expected exact HTTPS parent origin");
@@ -43,7 +44,7 @@ try {
   writeFileSync(cc,patched);
   pack("@bjorn3/browser_wasi_shim@0.4.2","wasi");
   pack("pyodide@0.27.7","pyodide");
-  let required=["bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/clang.wasm","bountyforge/vendor/browsercc/dist/lld.wasm","bountyforge/vendor/browsercc/dist/sysroot.tar","bountyforge/vendor/wasi/dist/index.js","bountyforge/vendor/pyodide/pyodide.mjs","bountyforge/vendor/pyodide/pyodide.asm.wasm","bountyforge/vendor/pyodide/python_stdlib.zip"];
+  let required=["bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/wasi/dist/index.js","bountyforge/vendor/pyodide/pyodide.mjs","bountyforge/vendor/pyodide/pyodide.asm.wasm","bountyforge/vendor/pyodide/python_stdlib.zip"];
   if(!skipJava){
     const upstream=join(tmp,"ristretto");
     run("git",["init",upstream]);
@@ -70,6 +71,35 @@ try {
     cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
     required.push("ristretto/bountyforge/index.html");
   }
+  const chunkManifest=[];
+  function filesUnder(dir){
+    const files=[];
+    for(const name of readdirSync(dir).sort()){
+      const file=join(dir,name);
+      if(statSync(file).isDirectory()) files.push(...filesUnder(file));
+      else files.push(file);
+    }
+    return files;
+  }
+  for(const file of filesUnder(host)){
+    const size=statSync(file).size;
+    if(size<=MAX_CHUNK_BYTES) continue;
+    const relative=file.slice(host.length+1).replaceAll("\\", "/");
+    const bytes=readFileSync(file);
+    const chunkDir=join(dirname(file),"chunks");
+    mkdirSync(chunkDir,{recursive:true});
+    const chunks=[];
+    for(let offset=0,index=0;offset<bytes.length;offset+=MAX_CHUNK_BYTES,index++){
+      const part=bytes.subarray(offset,Math.min(offset+MAX_CHUNK_BYTES,bytes.length));
+      const name=relative.split("/").pop()+`.part-${String(index).padStart(3,"0")}`;
+      const chunkPath=join(chunkDir,name);
+      writeFileSync(chunkPath,part);
+      chunks.push({path:chunkPath.slice(host.length+1).replaceAll("\\", "/"),size:part.length,sha256:createHash("sha256").update(part).digest("hex")});
+    }
+    rmSync(file);
+    chunkManifest.push({asset:relative,size,sha256:createHash("sha256").update(bytes).digest("hex"),chunks});
+  }
+  writeFileSync(join(host,"runtime-chunks.json"),JSON.stringify({version:1,max_chunk_bytes:MAX_CHUNK_BYTES,assets:chunkManifest},null,2)+"\n");
   for(const file of required) if(!existsSync(join(out,file))) throw new Error("Missing runtime asset: "+file);
   // Remove upstream playground entry pages; keep only our allowlisted bridge.
   if(!skipJava){
@@ -120,6 +150,8 @@ try {
   }
   scan(out);
   writeFileSync(join(out,"runtime-inventory.json"),JSON.stringify(inventory,null,2));
-  console.log("Built "+inventory.length+" runtime assets in "+out+"; "+inventory.filter(f=>f.size>25*1024*1024).length+" exceed Pages' per-file limit.");
+  const oversized=inventory.filter(f=>f.size>25*1024*1024);
+  if(oversized.length) throw new Error("Pages-incompatible assets remain: "+oversized.map(f=>f.path).join(", "));
+  console.log("Built "+inventory.length+" runtime assets in "+out+"; chunked "+chunkManifest.length+" oversized assets; all deployment files are below Pages' per-file limit.");
   console.log("Do not deploy until redistribution notices/source obligations are reviewed and smoke tests pass.");
 } finally {rmSync(tmp,{recursive:true,force:true});}

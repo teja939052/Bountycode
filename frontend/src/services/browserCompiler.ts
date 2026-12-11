@@ -7,6 +7,7 @@ export type PracticeResult = {
   exit_code: number; execution_time: number; source: "browser-practice"; verified: false;
 };
 export type VisibleCase = { input: string; expected: string; isHidden?: boolean; is_hidden?: boolean };
+export type RuntimeProgress = { loaded: number; total: number };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
@@ -44,7 +45,7 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
     exit_code: r.exit_code as number, execution_time: r.execution_time,
     source: "browser-practice", verified: false };
 }
-export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal): Promise<PracticeResult> {
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
@@ -86,6 +87,9 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
       } else if (sent && message.id === id && message.type === "unavailable") {
         finish(new Error("Browser runtime unavailable. Your code is saved; try again or use an external compiler."));
+      } else if (sent && message.id === id && message.type === "runtime-progress" &&
+          Number.isInteger(message.loaded) && Number.isInteger(message.total) && message.loaded >= 0 && message.loaded <= message.total) {
+        onProgress?.({ loaded: message.loaded, total: message.total });
       }
     };
     const timer = window.setTimeout(() => finish(new Error("Browser compiler timed out. Check connectivity or try a smaller program.")), 180000);
