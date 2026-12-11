@@ -77,6 +77,37 @@ try {
   cpSync(join(root,"serve-host.mjs"),join(out,"serve-host.mjs"));
   const csp="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; frame-ancestors "+parents.join(" ")+"; base-uri 'none'; form-action 'none'; object-src 'none'";
   writeFileSync(join(out,"host-policy.json"),JSON.stringify({parents,csp},null,2));
+  // Pages reads _headers from the deployment root. Keep the runner's policy
+  // explicit and reproducible when this output is deployed as its own Pages
+  // project; the portable Node host applies the same values from host-policy.
+  writeFileSync(join(out,"_headers"),[
+    "/*",
+    "  Content-Security-Policy: "+csp,
+    "  X-Content-Type-Options: nosniff",
+    "  Referrer-Policy: no-referrer",
+    "  Cross-Origin-Resource-Policy: same-origin",
+    "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()",
+    "  X-Robots-Tag: noindex",
+    "",
+    "/vendor/*",
+    "  Cache-Control: public, max-age=31536000, immutable",
+    "",
+    "/runtime/*",
+    "  Cache-Control: public, max-age=31536000, immutable",
+    "",
+    "/bountyforge/*.html",
+    "  Cache-Control: no-store",
+    "",
+    "/bountyforge/*.mjs",
+    "  Cache-Control: no-store",
+    "",
+    "/ristretto/*.html",
+    "  Cache-Control: no-store",
+    "",
+    "/ristretto/*.js",
+    "  Cache-Control: no-store",
+    ""
+  ].join("\n"));
   const inventory=[];
   function scan(dir){
     for(const name of readdirSync(dir).sort()){
