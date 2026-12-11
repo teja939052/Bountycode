@@ -91,3 +91,27 @@ _REPAIR_ROWS = [
 REPAIR_PROBES = {code: Probe(f"{code}.v1.repair", prompt, correct, wrong, other, "repair")
                  for code, prompt, correct, wrong, other in _REPAIR_ROWS}
 ALL_PROBES = {**PROBES, **{p.id: p for p in REPAIR_PROBES.values()}}
+
+# Delayed retrieval items are separate from diagnostic, guided and transfer items.
+_RETENTION_ROWS = [
+    ["prog.scalar_copy","An integer variable holds 15. You assign its value to saved, then set the original to 21. What is saved?","15","21","36"],
+    ["c.pointer_value_probe","int a=2; int *p=&a; *p=*p+3; What is a?","5","2","3"],
+    ["cpp.reference_alias_probe","int x=11; int& ref=x; x=6; What is ref?","6","11","0"],
+    ["python.list_alias_probe","first=[1,2]; second=first; second.pop(); What is first?","[1]","[1, 2]","[2]"],
+    ["java.array_alias_probe","int[] a={4,5}; int[] b=a; a[1]=9; What is b[1]?","9","5","4"],
+    ["dsa.closed_binary_search_probe","In inclusive binary search, low=8, high=9, mid=8, a[8]<target. Which new low guarantees progress?","9","8","7"],
+    ["ct.accumulator_probe","A counter of points starts at 2, then adds 4 and 7. What total should it hold?","13","7","2"],
+    ["pseudocode.exclusive_bound_probe","A loop starts with i=0 and increments by one while i<9. How many times is its body run?","9","10","8"],
+    ["aptitude.weighted_average_probe","A group of 4 has average 15, a group of 6 has average 25. Combined average?","21","20","40"],
+    ["reasoning.converse_probe","All violinists are musicians. Sam is a musician. Must Sam be a violinist?","No","Yes","Only if violinists exist"],
+    ["verbal.agreement_probe","The cover of these books ___ blue. Present tense.","is","are","were"],
+    ["sql.null_predicate_probe","Find rows where the optional phone field is NULL. Which predicate?","phone IS NULL","phone = NULL","phone <> NULL"],
+    ["dbms.primary_key_probe","The primary key of a product table is product_id. Two rows have product_id 12 but different prices. Is this allowed?","No","Yes","Only if prices differ"],
+    ["os.fragmentation_probe","A fixed 8 KiB block contains 6 KiB of data. Name the wasted space inside the block.","Internal fragmentation","External fragmentation","Page fault"],
+    ["cn.tcp_boundary_probe","TCP sends a continuous stream. Does each socket read necessarily correspond to exactly one send?","No","Yes","Only for small messages"],
+    ["oop.dispatch_probe","Java: Account a=new SavingsAccount(); SavingsAccount overrides fee(). Which fee runs?","SavingsAccount","Account","Neither"],
+    ["interview.nested_count_probe","For an array of n elements, an algorithm performs a constant operation for every pair of indices i,j independently. Complexity?","O(n^2)","O(n)","O(log n)"],
+]
+RETENTION_PROBES = {code: Probe(f"{code}.v1.retention", prompt, correct, wrong, other, "retention")
+                    for code, prompt, correct, wrong, other in _RETENTION_ROWS}
+ALL_PROBES.update({p.id: p for p in RETENTION_PROBES.values()})
