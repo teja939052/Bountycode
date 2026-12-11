@@ -41,3 +41,7 @@ Added 62 original, unpublished DBMS candidates; cumulative 757/2050. Checked loc
 ## Batch 5E — OOP
 
 Added 40 original, unpublished OOP assessment candidates; cumulative 797/2050. Checked locked identity, authored skill and version, distinct options, unique prompts and IDs, and exact teaching-prompt non-reuse. Java semantics are identified where applicable. Independent review, executable regression tests and publication remain pending.
+
+## Batch 5F — Git/software engineering and interview preparation
+
+Added 59 original unpublished candidates: Git/SE 43 and interview preparation 16. Batch 5 total: 350; cumulative 856/2050 locked units. Checked exact locked identities, authored version and skill, unique lesson scopes, IDs and normalized prompts, four distinct options, and no exact reuse of mapped teaching prompts. No employer attribution. Independent semantic review, executable regression tests, additional retention variants, and publication remain pending.

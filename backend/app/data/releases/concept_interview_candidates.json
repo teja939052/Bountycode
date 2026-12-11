@@ -27100,6 +27100,2012 @@
       ],
       "correct_index": 0,
       "explanation": "A facade offers a simplified interface to a complex subsystem."
+    },
+    {
+      "id": "concept.interview.expand.git_se.013.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Inspect uncommitted changes",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.013.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.013",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "You edited A.java after staging its earlier version. Which command displays only the new unstaged edits?",
+      "options": [
+        "git log --oneline",
+        "git show HEAD",
+        "git diff",
+        "git diff --cached"
+      ],
+      "correct_index": 2,
+      "explanation": "With no arguments, git diff compares the working tree against the index, excluding changes already staged."
+    },
+    {
+      "id": "concept.interview.expand.git_se.014.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Inspect staged changes",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.014.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.014",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "A reviewer wants to inspect precisely what the next ordinary git commit will record, ignoring unstaged changes. Which command helps?",
+      "options": [
+        "git diff",
+        "git status --short",
+        "git log -p",
+        "git diff --cached"
+      ],
+      "correct_index": 3,
+      "explanation": "The cached diff compares the index against HEAD, showing staged changes."
+    },
+    {
+      "id": "concept.interview.expand.git_se.015.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Inspect history of commits",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.015.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.015",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "You need the sequence of commits reachable from release-v2, with one abbreviated line per commit. Which command?",
+      "options": [
+        "git log --oneline release-v2",
+        "git show release-v2",
+        "git diff release-v2",
+        "git blame release-v2"
+      ],
+      "correct_index": 0,
+      "explanation": "git log traverses reachable commit history; --oneline formats each commit compactly."
+    },
+    {
+      "id": "concept.interview.expand.git_se.016.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Inspect one historical object",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.016.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.016",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "A teammate supplies commit 81abcde and you want its commit message and patch, not all ancestor commits. Which command?",
+      "options": [
+        "git show 81abcde",
+        "git log --all",
+        "git diff --cached",
+        "git status"
+      ],
+      "correct_index": 0,
+      "explanation": "git show on a commit displays that object's metadata and patch by default."
+    },
+    {
+      "id": "concept.interview.expand.git_se.017.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Find changes by commit attribution",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.017.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.017",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "An unfamiliar conditional is present on line 42 of a tracked file. Which tool identifies the commit currently attributed to that line?",
+      "options": [
+        "git status",
+        "git blame -L 42,42 parser.py",
+        "git log --oneline",
+        "git diff --stat"
+      ],
+      "correct_index": 1,
+      "explanation": "Blame attributes lines to commits; that does not establish who is responsible for a defect."
+    },
+    {
+      "id": "concept.interview.expand.git_se.018.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Locate regression via binary search",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.018.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.018",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "A deterministic test passed at commit G and fails at B; 128 ordered commits separate them and the regression persists. Which tool minimizes manual search?",
+      "options": [
+        "git tag",
+        "git cherry-pick",
+        "git bisect",
+        "git stash"
+      ],
+      "correct_index": 2,
+      "explanation": "Bisect selects intermediate commits to narrow a good/bad interval; a reliable predicate enables logarithmic search."
+    },
+    {
+      "id": "concept.interview.expand.git_se.019.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Save uncommitted changes temporarily",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.019.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.019",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "You must switch tasks but have edited tracked files and created an untracked notes.txt. Which command stashes both categories?",
+      "options": [
+        "git stash push",
+        "git tag temp",
+        "git diff --cached",
+        "git stash push -u"
+      ],
+      "correct_index": 3,
+      "explanation": "The -u option includes untracked files; ordinary stash excludes them."
+    },
+    {
+      "id": "concept.interview.expand.git_se.020.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Label a release commit",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.020.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.020",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "A published build corresponds to commit abc123. Which command makes an annotated v2.4 release marker pointing at it?",
+      "options": [
+        "git branch v2.4 abc123",
+        "git stash push -m v2.4",
+        "git reset --soft abc123",
+        "git tag -a v2.4 abc123 -m 'Release 2.4'"
+      ],
+      "correct_index": 3,
+      "explanation": "An annotated tag names a Git object and includes tag metadata, unlike a branch that normally moves."
+    },
+    {
+      "id": "concept.interview.expand.git_se.021.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Short-lived feature branches",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.branching_strategies",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.branching_strategies",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.021.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.021",
+        "skill_id": "software_engineering.branching_strategies"
+      },
+      "question": "A two-file validation change should be isolated for review but integrated tomorrow. Which branch strategy minimizes divergence?",
+      "options": [
+        "Create a focused branch and merge promptly after checks",
+        "Maintain a permanent branch per developer",
+        "Copy the repository for each file",
+        "Delay integration until all quarterly work is finished"
+      ],
+      "correct_index": 0,
+      "explanation": "A short-lived focused branch limits divergence while retaining review and checks."
+    },
+    {
+      "id": "concept.interview.expand.git_se.022.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Maintenance branch for releases",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.branching_strategies",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.branching_strategies",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.022.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.022",
+        "skill_id": "software_engineering.branching_strategies"
+      },
+      "question": "Version 3 needs a critical fix while version 4 features continue on main. Which workflow supports separate stabilization?",
+      "options": [
+        "Use a tag as a writable branch",
+        "Maintain a version 3 release branch and integrate appropriate fixes",
+        "Reset main to version 3 and discard newer changes",
+        "Rename the newest feature branch to version 3"
+      ],
+      "correct_index": 1,
+      "explanation": "A release branch allows patches and validation for an existing release independently of mainline feature development."
+    },
+    {
+      "id": "concept.interview.expand.git_se.023.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Trunk-based integration",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.branching_strategies",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.branching_strategies",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.023.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.023",
+        "skill_id": "software_engineering.branching_strategies"
+      },
+      "question": "Six developers frequently conflict after working independently for a month. Which practice best aligns with trunk-based development?",
+      "options": [
+        "Disable CI on main",
+        "Merge only at major releases",
+        "Integrate small checked changes frequently, hiding incomplete behavior behind flags",
+        "Extend branch lifetimes to two months"
+      ],
+      "correct_index": 2,
+      "explanation": "Frequent small integration reduces divergence; feature controls decouple unfinished behavior from integration."
+    },
+    {
+      "id": "concept.interview.expand.git_se.024.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Decouple rollout from deployment",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.branching_strategies",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.branching_strategies",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.024.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.024",
+        "skill_id": "software_engineering.branching_strategies"
+      },
+      "question": "A new report is deployed but should appear only for internal testers. Which control separates deployment from availability?",
+      "options": [
+        "A longer build timeout",
+        "A new database backup",
+        "A server-enforced feature flag",
+        "A Git commit message"
+      ],
+      "correct_index": 2,
+      "explanation": "A runtime flag can selectively enable behavior without requiring a separate code deployment."
+    },
+    {
+      "id": "concept.interview.expand.git_se.025.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Fast-forward integration",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.merge_rebase",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.merge_rebase",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.025.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.025",
+        "skill_id": "software_engineering.merge_rebase"
+      },
+      "question": "Branch main points to A and topic points to C, with history A-B-C and no other main commits. What does a successful git merge --ff-only topic do on main?",
+      "options": [
+        "Create a commit with two parents",
+        "Rewrite B and C",
+        "Leave main pointing to A",
+        "Move main to C without a merge commit"
+      ],
+      "correct_index": 3,
+      "explanation": "A is an ancestor of C, so the reference can advance directly."
+    },
+    {
+      "id": "concept.interview.expand.git_se.026.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Explicit merge commit history",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.merge_rebase",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.merge_rebase",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.026.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.026",
+        "skill_id": "software_engineering.merge_rebase"
+      },
+      "question": "Two branches diverged after a shared commit. A normal successful merge without rebasing records both histories how?",
+      "options": [
+        "A new commit with both branch tips as parents",
+        "A commit with no parents",
+        "A tag with two names",
+        "A new root commit that drops prior history"
+      ],
+      "correct_index": 0,
+      "explanation": "A non-fast-forward merge normally creates a merge commit with both tips as parents."
+    },
+    {
+      "id": "concept.interview.expand.git_se.027.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Apply selected commit changes",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.merge_rebase",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.merge_rebase",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.027.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.027",
+        "skill_id": "software_engineering.merge_rebase"
+      },
+      "question": "A maintenance branch needs exactly one bug fix from main, without integrating unrelated commits. Which operation is appropriate?",
+      "options": [
+        "Tag the fix on maintenance without applying it",
+        "Cherry-pick the fix commit",
+        "Merge all of main",
+        "Reset maintenance to main"
+      ],
+      "correct_index": 1,
+      "explanation": "Cherry-pick applies the selected commit's changes onto the current branch, normally as a new commit."
+    },
+    {
+      "id": "concept.interview.expand.git_se.028.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Abort an in-progress merge",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.merge_rebase",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.merge_rebase",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.028.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.028",
+        "skill_id": "software_engineering.merge_rebase"
+      },
+      "question": "A merge is in progress with conflicts and the working tree was clean beforehand. Which command attempts to return to the pre-merge state?",
+      "options": [
+        "git checkout --theirs .",
+        "git merge --abort",
+        "git merge --continue",
+        "git commit --amend"
+      ],
+      "correct_index": 1,
+      "explanation": "Merge abort attempts to reconstruct the pre-merge state; a clean starting tree makes restoration simpler."
+    },
+    {
+      "id": "concept.interview.expand.git_se.029.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Boundary-value unit tests",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_unit",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_unit",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.029.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.029",
+        "skill_id": "software_engineering.testing_unit"
+      },
+      "question": "An integer age validator accepts 18 through 65 inclusive. Which set most directly exercises both boundaries and their neighbors?",
+      "options": [
+        "18,30,65",
+        "0,100,200",
+        "17,18,19,64,65,66",
+        "25,30,35,40"
+      ],
+      "correct_index": 2,
+      "explanation": "Boundary tests include immediately below, on and above both limits."
+    },
+    {
+      "id": "concept.interview.expand.git_se.030.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Partition input cases",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_unit",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_unit",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.030.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.030",
+        "skill_id": "software_engineering.testing_unit"
+      },
+      "question": "A ticket system accepts integer counts 1–5 and rejects counts outside that interval. Which represents all three contiguous equivalence classes?",
+      "options": [
+        "1,2,3",
+        "2,4,5",
+        "-1,0,6",
+        "0,3,6"
+      ],
+      "correct_index": 3,
+      "explanation": "The classes are below minimum, accepted range, and above maximum; each needs a representative."
+    },
+    {
+      "id": "concept.interview.expand.git_se.031.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Test doubles supplying known responses",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_unit",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_unit",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.031.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.031",
+        "skill_id": "software_engineering.testing_unit"
+      },
+      "question": "A unit test requires a weather client to return 21 degrees without checking whether its methods were called. What is the simplest suitable double?",
+      "options": [
+        "A stub returning 21",
+        "A production weather client",
+        "A mock requiring a particular call count",
+        "A full browser test"
+      ],
+      "correct_index": 0,
+      "explanation": "A stub supplies predetermined responses without needing interaction assertions."
+    },
+    {
+      "id": "concept.interview.expand.git_se.032.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Stateful lightweight dependency replacement",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_unit",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_unit",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.032.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.032",
+        "skill_id": "software_engineering.testing_unit"
+      },
+      "question": "A repository test needs save and find to behave consistently across several operations without a real database. Which double fits?",
+      "options": [
+        "An in-memory fake repository",
+        "A stub always returning null",
+        "A mock that rejects every call",
+        "A static source-code linter"
+      ],
+      "correct_index": 0,
+      "explanation": "A fake maintains simplified functional state and supports meaningful save/find behavior."
+    },
+    {
+      "id": "concept.interview.expand.git_se.033.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Real component interaction check",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_integration",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_integration",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.033.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.033",
+        "skill_id": "software_engineering.testing_integration"
+      },
+      "question": "JSON dates are serialized by an API and parsed by a real client. Which test catches disagreement at their actual interface?",
+      "options": [
+        "A spelling check",
+        "An integration test exercising both components",
+        "An isolated date formatter test only",
+        "A test of a mocked client that always passes"
+      ],
+      "correct_index": 1,
+      "explanation": "An integration test exercises communication and serialization between real collaborating components."
+    },
+    {
+      "id": "concept.interview.expand.git_se.034.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Consumer provider interface agreement",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_integration",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_integration",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.034.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.034",
+        "skill_id": "software_engineering.testing_integration"
+      },
+      "question": "A mobile client requires a numeric total field; a service update changes it to a string. Which test best checks the shared interface expectation?",
+      "options": [
+        "A database backup test",
+        "A visual screenshot comparison",
+        "A consumer-provider contract test",
+        "A CPU benchmark"
+      ],
+      "correct_index": 2,
+      "explanation": "A contract test checks agreed request and response semantics so incompatible interface changes are caught."
+    },
+    {
+      "id": "concept.interview.expand.git_se.035.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Backward-compatible database change",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_integration",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_integration",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.035.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.035",
+        "skill_id": "software_engineering.testing_integration"
+      },
+      "question": "A migration adds a nullable column to a populated table. Which predeployment check most directly protects existing data?",
+      "options": [
+        "Run only on a fresh empty database",
+        "Inspect the migration filename",
+        "Delete all old rows before running it",
+        "Apply the migration to representative old-schema data and verify old rows and compatible queries"
+      ],
+      "correct_index": 3,
+      "explanation": "Testing against prior state checks upgrade behavior and data preservation rather than only fresh installation."
+    },
+    {
+      "id": "concept.interview.expand.git_se.036.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Transaction rollback verification",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_integration",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_integration",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.036.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.036",
+        "skill_id": "software_engineering.testing_integration"
+      },
+      "question": "A transfer debits account A, then the credit to B fails inside the same database transaction. What should the rollback integration test assert?",
+      "options": [
+        "Only A's balance decreased",
+        "Both balances became zero",
+        "The debit remains but an error was logged",
+        "Neither balance changed"
+      ],
+      "correct_index": 3,
+      "explanation": "Atomic rollback should undo the debit when the credit fails, preserving the original balances."
+    },
+    {
+      "id": "concept.interview.expand.git_se.037.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Full user journey check",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_e2e",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_e2e",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.037.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.037",
+        "skill_id": "software_engineering.testing_e2e"
+      },
+      "question": "A release must verify a learner can sign in, open an exercise and see the recorded result. Which test covers that whole journey?",
+      "options": [
+        "An end-to-end test via the realistic user interface",
+        "A unit test of password hashing",
+        "A single isolated database query",
+        "A static type check alone"
+      ],
+      "correct_index": 0,
+      "explanation": "An end-to-end test traverses the user interface and relevant integrated components."
+    },
+    {
+      "id": "concept.interview.expand.git_se.038.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Minimal critical-path verification",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_e2e",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_e2e",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.038.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.038",
+        "skill_id": "software_engineering.testing_e2e"
+      },
+      "question": "After staging deploys, you have one minute to detect a broken startup or unavailable core API. What is appropriate?",
+      "options": [
+        "Skip execution if the build succeeded",
+        "Run a small critical-path smoke suite",
+        "Run every load scenario for six hours",
+        "Check only source formatting"
+      ],
+      "correct_index": 1,
+      "explanation": "Smoke tests quickly verify essential deployed behavior, not exhaustive correctness."
+    },
+    {
+      "id": "concept.interview.expand.git_se.039.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Previously fixed bug guard",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_e2e",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_e2e",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.039.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.039",
+        "skill_id": "software_engineering.testing_e2e"
+      },
+      "question": "A fixed bug previously caused an empty search to crash. Which action helps prevent its return?",
+      "options": [
+        "Only document that the bug existed",
+        "Benchmark long nonempty searches",
+        "Add a regression test reproducing the empty-search failure",
+        "Remove tests for empty inputs"
+      ],
+      "correct_index": 2,
+      "explanation": "A regression test encodes the formerly broken behavior and detects recurrence."
+    },
+    {
+      "id": "concept.interview.expand.git_se.040.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Unreliable test diagnosis",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.testing_e2e",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.testing_e2e",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.040.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.040",
+        "skill_id": "software_engineering.testing_e2e"
+      },
+      "question": "An unchanged asynchronous test alternates between passing and failing because it assumes a callback finishes after 10 ms. What is the best response?",
+      "options": [
+        "Ignore every failing run",
+        "Delete the assertion",
+        "Wait for the actual completion condition and isolate shared state",
+        "Increase the sleep to an arbitrary hour"
+      ],
+      "correct_index": 2,
+      "explanation": "Replace timing assumptions with observable synchronization and investigate nondeterministic state."
+    },
+    {
+      "id": "concept.interview.expand.git_se.041.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Red phase",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.test_driven_development",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.test_driven_development",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.041.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.041",
+        "skill_id": "software_engineering.test_driven_development"
+      },
+      "question": "Before implementing an overdue-invoice filter in TDD, what demonstrates the red phase correctly?",
+      "options": [
+        "A test fails because a required package cannot import",
+        "All existing tests pass without a new test",
+        "A production deploy fails unrelated health checks",
+        "A focused test fails because overdue filtering is missing"
+      ],
+      "correct_index": 3,
+      "explanation": "The red phase verifies that the new test detects the intended missing behavior."
+    },
+    {
+      "id": "concept.interview.expand.git_se.042.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Green phase",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.test_driven_development",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.test_driven_development",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.042.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.042",
+        "skill_id": "software_engineering.test_driven_development"
+      },
+      "question": "A new focused test requires a function to reject negative quantities. What is the next TDD green step?",
+      "options": [
+        "Implement the required rejection and rerun the tests",
+        "Redesign the entire billing system first",
+        "Delete the new test",
+        "Mark the test permanently skipped"
+      ],
+      "correct_index": 0,
+      "explanation": "Green adds sufficient correct behavior to satisfy the focused test, without unrelated expansion."
+    },
+    {
+      "id": "concept.interview.expand.git_se.043.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Refactor phase",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.test_driven_development",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.test_driven_development",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.043.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.043",
+        "skill_id": "software_engineering.test_driven_development"
+      },
+      "question": "All discount tests pass but two functions duplicate calculation logic. Which TDD action is appropriate?",
+      "options": [
+        "Add unrelated features to the same change",
+        "Extract shared logic and rerun tests without changing behavior",
+        "Change the discount percentage during cleanup",
+        "Delete old tests after extraction"
+      ],
+      "correct_index": 1,
+      "explanation": "Refactoring improves structure while preserving observable behavior; tests protect that contract."
+    },
+    {
+      "id": "concept.interview.expand.git_se.044.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Arrange act assert structure",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.test_driven_development",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.test_driven_development",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.044.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.044",
+        "skill_id": "software_engineering.test_driven_development"
+      },
+      "question": "A test initializes a cart, invokes add_item once, and checks the quantity. Which ordering follows Arrange-Act-Assert?",
+      "options": [
+        "Assert quantity; create cart; call add_item",
+        "Set up cart; call add_item; assert quantity",
+        "Assert quantity; call add_item; create cart",
+        "Call add_item; create cart; assert quantity"
+      ],
+      "correct_index": 1,
+      "explanation": "Arrange establishes fixtures, act executes behavior, assert verifies the result."
+    },
+    {
+      "id": "concept.interview.expand.git_se.045.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Automated build checks on integration",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.ci_cd_pipelines",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.ci_cd_pipelines",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.045.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.045",
+        "skill_id": "software_engineering.ci_cd_pipelines"
+      },
+      "question": "A team wants every integrated change checked for compilation and automated test failures before deployment. Which mechanism fits?",
+      "options": [
+        "A production feature flag alone",
+        "A release tag alone",
+        "Continuous integration with required checks",
+        "Manual monthly code copies"
+      ],
+      "correct_index": 2,
+      "explanation": "CI automatically checks integrated changes with the defined build and test gates."
+    },
+    {
+      "id": "concept.interview.expand.git_se.046.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Deployable state with approval",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.ci_cd_pipelines",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.ci_cd_pipelines",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.046.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.046",
+        "skill_id": "software_engineering.ci_cd_pipelines"
+      },
+      "question": "Every passing build is ready for production, but a human must approve each production release. What is this practice?",
+      "options": [
+        "Continuous deployment",
+        "Manual integration without automation",
+        "Blue-green routing alone",
+        "Continuous delivery"
+      ],
+      "correct_index": 3,
+      "explanation": "Continuous delivery keeps verified software deployable; production promotion may remain manual."
+    },
+    {
+      "id": "concept.interview.expand.git_se.047.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Automatic production rollout",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.ci_cd_pipelines",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.ci_cd_pipelines",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.047.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.047",
+        "skill_id": "software_engineering.ci_cd_pipelines"
+      },
+      "question": "A pipeline automatically promotes every change that passes all defined production gates, with no manual approval. Which practice is this?",
+      "options": [
+        "Continuous deployment",
+        "Continuous delivery with manual promotion",
+        "Manual testing only",
+        "Source control without CI"
+      ],
+      "correct_index": 0,
+      "explanation": "Continuous deployment automatically releases changes satisfying the configured policy."
+    },
+    {
+      "id": "concept.interview.expand.git_se.048.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Build output reuse",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.ci_cd_pipelines",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.ci_cd_pipelines",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.048.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.048",
+        "skill_id": "software_engineering.ci_cd_pipelines"
+      },
+      "question": "Staging validated image digest sha256:X. How can production ensure it runs the exact tested build?",
+      "options": [
+        "Promote the same immutable digest X",
+        "Rebuild from a mutable latest tag",
+        "Recompile dependencies without a lockfile",
+        "Copy only the source branch name"
+      ],
+      "correct_index": 0,
+      "explanation": "Promoting the identical immutable artifact avoids differences introduced by a second build."
+    },
+    {
+      "id": "concept.interview.expand.git_se.049.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Container image versus instance",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.docker_basics",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.docker_basics",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.049.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.049",
+        "skill_id": "software_engineering.docker_basics"
+      },
+      "question": "An image is used to start three isolated service instances. Which statement is correct?",
+      "options": [
+        "Stopping one container deletes the original image",
+        "One image can create three separate containers",
+        "Each container must have a unique source image",
+        "An image is the running process itself"
+      ],
+      "correct_index": 1,
+      "explanation": "An image is a template; containers are separate instances created from it."
+    },
+    {
+      "id": "concept.interview.expand.git_se.050.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Preserve data beyond container lifetime",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.docker_basics",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.docker_basics",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.050.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.050",
+        "skill_id": "software_engineering.docker_basics"
+      },
+      "question": "A containerized local database must keep records after its container is removed and replaced. Which storage is appropriate?",
+      "options": [
+        "A process-local variable",
+        "A temporary image build layer",
+        "A named persistent volume mounted at the data directory",
+        "Only the container writable layer"
+      ],
+      "correct_index": 2,
+      "explanation": "A volume persists independently of a disposable container, provided it is retained and remounted."
+    },
+    {
+      "id": "concept.interview.expand.git_se.051.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Container build stages",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.docker_basics",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.docker_basics",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.051.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.051",
+        "skill_id": "software_engineering.docker_basics"
+      },
+      "question": "A compiled service needs a compiler during build but not at runtime. How can the final container image avoid including the compiler?",
+      "options": [
+        "Install the compiler into every runtime instance",
+        "Keep source and compiler in every final image",
+        "Disable the compilation step",
+        "Use a build stage and copy the compiled artifact into a runtime stage"
+      ],
+      "correct_index": 3,
+      "explanation": "Multi-stage builds separate build tools from the final runtime dependencies and artifacts."
+    },
+    {
+      "id": "concept.interview.expand.git_se.052.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Runtime configuration injection",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.docker_basics",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.docker_basics",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.052.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.052",
+        "skill_id": "software_engineering.docker_basics"
+      },
+      "question": "The same container image must connect to different database hosts in staging and production. How should the host be supplied?",
+      "options": [
+        "Hardcode the production host in the image",
+        "Commit credentials in the Dockerfile",
+        "Rebuild the source for each request",
+        "Inject environment-specific runtime configuration"
+      ],
+      "correct_index": 3,
+      "explanation": "Runtime configuration separates environment settings from immutable application code; secrets need secure handling."
+    },
+    {
+      "id": "concept.interview.expand.git_se.053.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Two parallel environments switch",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.deployment_strategies",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.deployment_strategies",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.053.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.053",
+        "skill_id": "software_engineering.deployment_strategies"
+      },
+      "question": "A service has two complete environments. The inactive one is upgraded and verified before traffic switches to it. Which rollout is this?",
+      "options": [
+        "Blue-green deployment",
+        "Random instance deletion",
+        "A single in-place upgrade",
+        "Continuous integration alone"
+      ],
+      "correct_index": 0,
+      "explanation": "Blue-green uses parallel environments and switches traffic after validation, with rollback depending on compatibility."
+    },
+    {
+      "id": "concept.interview.expand.git_se.054.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Gradual traffic exposure",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.deployment_strategies",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.deployment_strategies",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.054.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.054",
+        "skill_id": "software_engineering.deployment_strategies"
+      },
+      "question": "A new release should initially serve 2% of traffic, with expansion only after error rates remain acceptable. Which method fits?",
+      "options": [
+        "A permanent release freeze",
+        "Canary rollout",
+        "All-at-once replacement",
+        "A local unit test"
+      ],
+      "correct_index": 1,
+      "explanation": "Canaries limit early exposure and use observed health to guide expansion or rollback."
+    },
+    {
+      "id": "concept.interview.expand.git_se.055.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Replace instances progressively",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.deployment_strategies",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.deployment_strategies",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.extension.055.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.git_se.055",
+        "skill_id": "software_engineering.deployment_strategies"
+      },
+      "question": "A service has ten replicas and must retain capacity while upgrading. The controller replaces two replicas at a time after readiness checks. What is this?",
+      "options": [
+        "A Git rebase",
+        "A database schema rollback",
+        "Rolling deployment",
+        "A single bulk stop and restart"
+      ],
+      "correct_index": 2,
+      "explanation": "Rolling updates progressively replace instances while preserving sufficient healthy capacity."
+    },
+    {
+      "id": "concept.interview.expand.interview.020.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Relevant context",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.star_method",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.star_method",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.020.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.020",
+        "skill_id": "behavioral_interview.star_method"
+      },
+      "question": "Asked about a project delay, a candidate has 30 seconds to set the scene. Which opening supplies useful context?",
+      "options": [
+        "I have used computers since childhood",
+        "Our office had three floors",
+        "My teammates liked many programming languages",
+        "Our payment migration had a fixed release deadline and an unstable sandbox"
+      ],
+      "correct_index": 3,
+      "explanation": "Relevant context explains the challenge and constraints without unrelated biography."
+    },
+    {
+      "id": "concept.interview.expand.interview.021.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Personal responsibility",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.star_method",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.star_method",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.021.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.021",
+        "skill_id": "behavioral_interview.star_method"
+      },
+      "question": "A team of four shipped a dashboard. Asked what your task was, which response is most precise?",
+      "options": [
+        "I was responsible for implementing and testing the export endpoint",
+        "We all did everything",
+        "The whole dashboard was entirely my work",
+        "I was there when it launched"
+      ],
+      "correct_index": 0,
+      "explanation": "Specific responsibility separates your assigned work from the team's overall project."
+    },
+    {
+      "id": "concept.interview.expand.interview.022.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Individual decisions",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.star_method",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.star_method",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.022.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.022",
+        "skill_id": "behavioral_interview.star_method"
+      },
+      "question": "Asked what action you took to fix an outage, which answer identifies your own actual decisions?",
+      "options": [
+        "We were very motivated",
+        "I reproduced the timeout, traced the query, and proposed a bounded index change",
+        "The team fixed the outage somehow",
+        "I personally did every task everyone performed"
+      ],
+      "correct_index": 1,
+      "explanation": "Concrete personally performed steps make the candidate's contribution assessable."
+    },
+    {
+      "id": "concept.interview.expand.interview.023.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Observed outcome",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.star_method",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.star_method",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.023.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.023",
+        "skill_id": "behavioral_interview.star_method"
+      },
+      "question": "After changing a page, you observed fewer support tickets but did not measure conversion. Which result statement is appropriate?",
+      "options": [
+        "Every customer was satisfied",
+        "Revenue certainly increased by 50%",
+        "Support tickets decreased in the observed period; conversion impact was not measured",
+        "Conversion doubled because tickets fell"
+      ],
+      "correct_index": 2,
+      "explanation": "Report observed evidence and its limits; support trends alone do not establish conversion or revenue effects."
+    },
+    {
+      "id": "concept.interview.expand.interview.024.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Distinguish personal contribution",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.teamwork_stories",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.teamwork_stories",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.024.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.024",
+        "skill_id": "behavioral_interview.teamwork_stories"
+      },
+      "question": "You wrote API tests and a teammate implemented the endpoint. How should you describe the joint release?",
+      "options": [
+        "The team did everything, with no specific roles",
+        "I take sole credit because I wrote tests",
+        "I authored the API tests; my teammate implemented the endpoint; together we shipped it",
+        "I implemented the entire endpoint and tests"
+      ],
+      "correct_index": 2,
+      "explanation": "Accurate attribution distinguishes personal work and recognizes the collaborative result."
+    },
+    {
+      "id": "concept.interview.expand.interview.025.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Help a blocked teammate",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.teamwork_stories",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.teamwork_stories",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.025.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.025",
+        "skill_id": "behavioral_interview.teamwork_stories"
+      },
+      "question": "A colleague cannot reproduce an intermittent failure in their own feature. What is a constructive first response?",
+      "options": [
+        "Silently rewrite their entire feature",
+        "Report incompetence before asking about the problem",
+        "Tell them to ignore the failure",
+        "Pair on reproduction and evidence, then help them choose next debugging steps"
+      ],
+      "correct_index": 3,
+      "explanation": "Collaborative isolation helps remove the blocker while respecting the colleague's ownership."
+    },
+    {
+      "id": "concept.interview.expand.interview.026.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Coordinate dependent tasks",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.teamwork_stories",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.teamwork_stories",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.026.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.026",
+        "skill_id": "behavioral_interview.teamwork_stories"
+      },
+      "question": "Frontend work depends on a backend response that will be ready next week. What action reduces integration risk now?",
+      "options": [
+        "Agree the response contract, sample payload and delivery checkpoint",
+        "Wait until the final day to discuss fields",
+        "Implement unrelated screens and hope the API matches",
+        "Assume an undocumented response shape without checking"
+      ],
+      "correct_index": 0,
+      "explanation": "Shared interfaces, timing and checkpoints make dependent work explicit and independently testable."
+    },
+    {
+      "id": "concept.interview.expand.interview.027.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Handle uneven workload",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.teamwork_stories",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.teamwork_stories",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.027.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.027",
+        "skill_id": "behavioral_interview.teamwork_stories"
+      },
+      "question": "A teammate appears to have fewer assigned tasks, but you do not know their other commitments. What should you do?",
+      "options": [
+        "Ignore the imbalance until the deadline passes",
+        "Discuss actual capacity and task complexity before redistributing work",
+        "Accuse them publicly of avoiding work",
+        "Assign all difficult tasks to them without discussion"
+      ],
+      "correct_index": 1,
+      "explanation": "Capacity-based discussion avoids unsupported judgments and supports a workable allocation."
+    },
+    {
+      "id": "concept.interview.expand.interview.028.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Disagree on a technical design",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.conflict_resolution",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.conflict_resolution",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.028.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.028",
+        "skill_id": "behavioral_interview.conflict_resolution"
+      },
+      "question": "Two engineers favor different caching designs. Which approach best resolves the disagreement?",
+      "options": [
+        "Refuse to consider the other proposal",
+        "Agree latency, correctness and maintenance criteria, then compare evidence",
+        "Choose the design of the loudest engineer",
+        "Pick whichever tool is newer"
+      ],
+      "correct_index": 1,
+      "explanation": "Shared criteria and evidence enable a reasoned tradeoff rather than a personal dispute."
+    },
+    {
+      "id": "concept.interview.expand.interview.029.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Receive critical feedback",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.conflict_resolution",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.conflict_resolution",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.029.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.029",
+        "skill_id": "behavioral_interview.conflict_resolution"
+      },
+      "question": "A reviewer says your module is hard to maintain but offers no example. What is the most useful response?",
+      "options": [
+        "Rewrite unrelated code immediately",
+        "Agree to every change without understanding it",
+        "Ask which code paths cause difficulty and investigate actionable improvements",
+        "Reject all feedback as personal criticism"
+      ],
+      "correct_index": 2,
+      "explanation": "Specific examples make feedback actionable and help distinguish justified concerns from vague criticism."
+    },
+    {
+      "id": "concept.interview.expand.interview.030.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Escalate unresolved risk",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.conflict_resolution",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.conflict_resolution",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.030.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.030",
+        "skill_id": "behavioral_interview.conflict_resolution"
+      },
+      "question": "A data-loss risk remains unresolved after discussion with the responsible engineer and a release is imminent. What is appropriate?",
+      "options": [
+        "Keep silent to avoid conflict",
+        "Post confidential logs publicly",
+        "Claim the release is safe without evidence",
+        "Escalate through the agreed channel with evidence, impact, attempted mitigation and needed decision"
+      ],
+      "correct_index": 3,
+      "explanation": "Material unresolved risks need timely, evidence-based escalation to someone authorized to decide."
+    },
+    {
+      "id": "concept.interview.expand.interview.031.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Resolve misunderstood scope",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.conflict_resolution",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.conflict_resolution",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.031.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.031",
+        "skill_id": "behavioral_interview.conflict_resolution"
+      },
+      "question": "Two team members implemented different meanings of 'active user'. What is the best next action?",
+      "options": [
+        "Compare interpretations, agree the exact definition and record it in acceptance criteria",
+        "Choose one implementation silently",
+        "Assume both are equivalent",
+        "Ask both to work faster without defining the term"
+      ],
+      "correct_index": 0,
+      "explanation": "Explicit clarification resolves scope differences and establishes a shared contract."
+    },
+    {
+      "id": "concept.interview.expand.interview.032.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Own an implementation mistake",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.failure_stories",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.failure_stories",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.032.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.032",
+        "skill_id": "behavioral_interview.failure_stories"
+      },
+      "question": "Your migration removed an important field and caused a service failure. Which interview response demonstrates ownership?",
+      "options": [
+        "Explain the mistaken assumption, actual impact, restoration and a new migration safeguard",
+        "Blame the deployment tool entirely",
+        "Conceal the incident",
+        "Claim the migration was flawless"
+      ],
+      "correct_index": 0,
+      "explanation": "Ownership describes the real mistake and impact as well as correction and prevention."
+    },
+    {
+      "id": "concept.interview.expand.interview.033.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Communicate a missed deadline risk",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.failure_stories",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.failure_stories",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.033.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.033",
+        "skill_id": "behavioral_interview.failure_stories"
+      },
+      "question": "You discover a required dependency will arrive three days late, threatening a delivery date. What should you communicate?",
+      "options": [
+        "Invent completed work to maintain confidence",
+        "Notify stakeholders now, explain dependency impact and propose a revised plan",
+        "Wait until after the missed deadline",
+        "Promise the old date despite contrary evidence"
+      ],
+      "correct_index": 1,
+      "explanation": "Early credible notice enables stakeholders to adjust priorities, scope or timing."
+    },
+    {
+      "id": "concept.interview.expand.interview.034.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Learn from failed attempt",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.failure_stories",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.failure_stories",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.034.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.034",
+        "skill_id": "behavioral_interview.failure_stories"
+      },
+      "question": "A prototype assumed users preferred automatic sorting, but usability tests showed they needed manual order. What is a useful lesson?",
+      "options": [
+        "Discard the feedback because it contradicts the plan",
+        "Invent a larger sample supporting the original design",
+        "Describe the evidence and how it led to testing a manual-order design",
+        "Claim the prototype succeeded regardless of findings"
+      ],
+      "correct_index": 2,
+      "explanation": "Learning from failure requires identifying contradicted assumptions and updating the approach using evidence."
+    },
+    {
+      "id": "concept.interview.expand.interview.035.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Avoid fabricated achievements",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.failure_stories",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.failure_stories",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.extension.035.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.interview.035",
+        "skill_id": "behavioral_interview.failure_stories"
+      },
+      "question": "An interviewer asks by how much your tool increased productivity. You measured no time savings. Which answer is defensible?",
+      "options": [
+        "It increased productivity by exactly 80%",
+        "It saved every user one hour daily",
+        "My estimate is a verified fact",
+        "I did not measure time savings; I can describe the workflow and observed usage"
+      ],
+      "correct_index": 3,
+      "explanation": "Unmeasured impact should not be fabricated; state available evidence and acknowledge what remains unknown."
     }
   ]
 }
