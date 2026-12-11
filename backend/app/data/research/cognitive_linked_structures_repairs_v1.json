@@ -1,0 +1,963 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Draft questions and guided experiments. Independent semantic review and family exposure review required.",
+  "pathways": [
+    {
+      "skill": "dsa.linked_list",
+      "component": "preserve_successor",
+      "id": "overwrite_successor_before_saving",
+      "instruction": "In a singly linked list, save the old successor before overwriting the link that reaches it. To insert N after A, first set N.next=A.next, then A.next=N. If a temporary already stores the old successor, other equivalent orders can also be valid. The invariant is that the surviving suffix remains reachable."
+    },
+    {
+      "skill": "dsa.stack",
+      "component": "postfix_operand_order",
+      "id": "reverse_postfix_operands",
+      "instruction": "For a binary postfix operation, the top operand is the right operand. Pop it first, then pop the left operand, compute left op right, and push the result. Addition may hide a reversed order because it is commutative; subtraction and division reveal it."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cog-overwrite_successor_before_saving-insert_order",
+      "type": "mcq",
+      "topic": "linked list",
+      "difficulty": "medium",
+      "question": "A.next=B, and N is a new node. No other reference to B is saved. Which two assignments insert N after A without losing B?",
+      "options": [
+        "A.next=N; N.next=A.next",
+        "N.next=A.next; A.next=N",
+        "A.next=N; N.next=null",
+        "N.next=N; A.next=N"
+      ],
+      "correct_index": 1,
+      "explanation": "The first assignment preserves B via N before A.next is overwritten.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.linked_list",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-overwrite_successor_before_saving-1",
+        "family": "cog-overwrite_successor_before_saving-insert_order",
+        "components": [
+          "dsa.linked_list.preserve_successor"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "overwrite_successor_before_saving",
+        "signals": {
+          "0": "overwrite_successor_before_saving"
+        }
+      }
+    },
+    {
+      "id": "cog-overwrite_successor_before_saving-self_loop",
+      "type": "mcq",
+      "topic": "linked list",
+      "difficulty": "medium",
+      "question": "Initially A.next=B and N.next=null. Execute A.next=N, then N.next=A.next. What is N.next?",
+      "options": [
+        "N",
+        "null",
+        "A",
+        "B, because A.next remembers its old value"
+      ],
+      "correct_index": 0,
+      "explanation": "The second read sees the updated A.next, which is N.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.linked_list",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-overwrite_successor_before_saving-1",
+        "family": "cog-overwrite_successor_before_saving-self_loop",
+        "components": [
+          "dsa.linked_list.preserve_successor"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "overwrite_successor_before_saving",
+        "signals": {
+          "3": "overwrite_successor_before_saving"
+        }
+      }
+    },
+    {
+      "id": "cog-overwrite_successor_before_saving-saved_link",
+      "type": "mcq",
+      "topic": "linked list",
+      "difficulty": "medium",
+      "question": "Suppose tmp=A.next is saved before A.next=N. What must N.next become to retain the old suffix?",
+      "options": [
+        "tmp",
+        "null",
+        "A",
+        "N"
+      ],
+      "correct_index": 0,
+      "explanation": "tmp still holds the old successor even after A.next changes.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.linked_list",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-overwrite_successor_before_saving-1",
+        "family": "cog-overwrite_successor_before_saving-saved_link",
+        "components": [
+          "dsa.linked_list.preserve_successor"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "overwrite_successor_before_saving",
+        "instruction": "In a singly linked list, save the old successor before overwriting the link that reaches it. To insert N after A, first set N.next=A.next, then A.next=N. If a temporary already stores the old successor, other equivalent orders can also be valid. The invariant is that the surviving suffix remains reachable.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "Keep the suffix alive",
+          "goal": "Compare two insertion orders with the same starting links.",
+          "scenarios": [
+            {
+              "label": "Save first",
+              "setup": "A reaches B, B reaches C. N is new.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.next",
+                      "value": "B"
+                    },
+                    {
+                      "label": "N.next",
+                      "value": "null"
+                    },
+                    {
+                      "label": "B.next",
+                      "value": "C"
+                    }
+                  ],
+                  "prompt": "Set N.next=A.next. What does N.next become?",
+                  "options": [
+                    "B",
+                    "N"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The old successor is still available.",
+                  "next_state": [
+                    {
+                      "label": "A.next",
+                      "value": "B"
+                    },
+                    {
+                      "label": "N.next",
+                      "value": "B"
+                    },
+                    {
+                      "label": "B.next",
+                      "value": "C"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "A.next",
+                      "value": "B"
+                    },
+                    {
+                      "label": "N.next",
+                      "value": "B"
+                    },
+                    {
+                      "label": "B.next",
+                      "value": "C"
+                    }
+                  ],
+                  "prompt": "Set A.next=N. Which chain is reachable from A?",
+                  "options": [
+                    "A→N→B→C",
+                    "A→N→N"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The new node already links to the old suffix.",
+                  "next_state": [
+                    {
+                      "label": "A.next",
+                      "value": "N"
+                    },
+                    {
+                      "label": "N.next",
+                      "value": "B"
+                    },
+                    {
+                      "label": "B.next",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Overwrite first",
+              "setup": "There is no saved reference to the old successor.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "A.next",
+                      "value": "B"
+                    },
+                    {
+                      "label": "N.next",
+                      "value": "null"
+                    },
+                    {
+                      "label": "B.next",
+                      "value": "C"
+                    }
+                  ],
+                  "prompt": "Set A.next=N. Which chain is reachable from A?",
+                  "options": [
+                    "A→N",
+                    "A→B→C"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A now reaches the new node, whose next link is null.",
+                  "next_state": [
+                    {
+                      "label": "A.next",
+                      "value": "N"
+                    },
+                    {
+                      "label": "N.next",
+                      "value": "null"
+                    },
+                    {
+                      "label": "B.next",
+                      "value": "C"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "A.next",
+                      "value": "N"
+                    },
+                    {
+                      "label": "N.next",
+                      "value": "null"
+                    },
+                    {
+                      "label": "B.next",
+                      "value": "C"
+                    }
+                  ],
+                  "prompt": "Now set N.next=A.next. What happens?",
+                  "options": [
+                    "N points to B",
+                    "N points to itself"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The read sees N, not the original B. The chain from A cycles.",
+                  "next_state": [
+                    {
+                      "label": "A.next",
+                      "value": "N"
+                    },
+                    {
+                      "label": "N.next",
+                      "value": "N"
+                    },
+                    {
+                      "label": "B.next",
+                      "value": "C"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cog-overwrite_successor_before_saving-tail_insert",
+      "type": "mcq",
+      "topic": "linked list",
+      "difficulty": "medium",
+      "question": "If A.next is null, what should N.next be when inserting N after A?",
+      "options": [
+        "The head regardless of position",
+        "A",
+        "N",
+        "null"
+      ],
+      "correct_index": 3,
+      "explanation": "The inserted node becomes the tail and preserves the null terminator.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.linked_list",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-overwrite_successor_before_saving-1",
+        "family": "cog-overwrite_successor_before_saving-tail_insert",
+        "components": [
+          "dsa.linked_list.preserve_successor"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "overwrite_successor_before_saving",
+        "instruction": "In a singly linked list, save the old successor before overwriting the link that reaches it. To insert N after A, first set N.next=A.next, then A.next=N. If a temporary already stores the old successor, other equivalent orders can also be valid. The invariant is that the surviving suffix remains reachable."
+      }
+    },
+    {
+      "id": "cog-overwrite_successor_before_saving-reversal_step",
+      "type": "mcq",
+      "topic": "linked list",
+      "difficulty": "medium",
+      "question": "During iterative reversal, current.next points to an untouched suffix. Which operation must happen before redirecting current.next to prev?",
+      "options": [
+        "Save current.next in a temporary",
+        "Set prev=null unconditionally",
+        "Discard current",
+        "Set head=null"
+      ],
+      "correct_index": 0,
+      "explanation": "Otherwise the next unreversed node may become unreachable.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.linked_list",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-overwrite_successor_before_saving-1",
+        "family": "cog-overwrite_successor_before_saving-reversal_step",
+        "components": [
+          "dsa.linked_list.preserve_successor"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "overwrite_successor_before_saving"
+      }
+    },
+    {
+      "id": "cog-overwrite_successor_before_saving-identity_trace",
+      "type": "mcq",
+      "topic": "linked list",
+      "difficulty": "medium",
+      "question": "A→B→C. A temporary stores B. A.next is changed to C. Can the temporary still be used to access B, assuming B is alive?",
+      "options": [
+        "Yes, it stores B's reference",
+        "Only if B and C have equal values",
+        "Only when A is null",
+        "No, changing a link changes every alias"
+      ],
+      "correct_index": 0,
+      "explanation": "Link assignment does not rewrite a separately stored reference.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.linked_list",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-overwrite_successor_before_saving-1",
+        "family": "cog-overwrite_successor_before_saving-identity_trace",
+        "components": [
+          "dsa.linked_list.preserve_successor"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "overwrite_successor_before_saving"
+      }
+    },
+    {
+      "id": "cog-overwrite_successor_before_saving-splice_chain",
+      "type": "mcq",
+      "topic": "linked list",
+      "difficulty": "medium",
+      "question": "Insert an existing disjoint chain X→Y after A, whose successor is B. Which assignments preserve both chains?",
+      "options": [
+        "A.next=X; X.next=null",
+        "Y.next=Y; A.next=X",
+        "Y.next=B; A.next=X",
+        "A.next=Y; X.next=B"
+      ],
+      "correct_index": 2,
+      "explanation": "Link the end of the inserted chain to the old successor before attaching its start.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.linked_list",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-overwrite_successor_before_saving-1",
+        "family": "cog-overwrite_successor_before_saving-splice_chain",
+        "components": [
+          "dsa.linked_list.preserve_successor"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "overwrite_successor_before_saving"
+      }
+    },
+    {
+      "id": "cog-overwrite_successor_before_saving-alternative_order",
+      "type": "mcq",
+      "topic": "linked list",
+      "difficulty": "medium",
+      "question": "When inserting N after A, tmp already stores A's original successor. Is A.next=N followed by N.next=tmp necessarily wrong?",
+      "options": [
+        "No, because N must be the original successor",
+        "Yes, this order is always wrong",
+        "No, the saved reference preserves the suffix",
+        "Yes, a list cannot have temporary references"
+      ],
+      "correct_index": 2,
+      "explanation": "The invariant, rather than an inflexible assignment order, is what matters.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.linked_list",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-overwrite_successor_before_saving-1",
+        "family": "cog-overwrite_successor_before_saving-alternative_order",
+        "components": [
+          "dsa.linked_list.preserve_successor"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "overwrite_successor_before_saving"
+      }
+    },
+    {
+      "id": "cog-reverse_postfix_operands-subtraction_order",
+      "type": "mcq",
+      "topic": "stack",
+      "difficulty": "medium",
+      "question": "The postfix tokens are 9 4 -. Which result is correct?",
+      "options": [
+        "-5",
+        "5",
+        "13",
+        "36"
+      ],
+      "correct_index": 1,
+      "explanation": "Pop right=4, then left=9; compute 9-4.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.stack",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-reverse_postfix_operands-1",
+        "family": "cog-reverse_postfix_operands-subtraction_order",
+        "components": [
+          "dsa.stack.postfix_operand_order"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "reverse_postfix_operands",
+        "signals": {
+          "0": "reverse_postfix_operands"
+        }
+      }
+    },
+    {
+      "id": "cog-reverse_postfix_operands-division_order",
+      "type": "mcq",
+      "topic": "stack",
+      "difficulty": "medium",
+      "question": "The postfix tokens are 12 3 /. Under exact arithmetic, what is the result?",
+      "options": [
+        "4",
+        "9",
+        "36",
+        "0.25"
+      ],
+      "correct_index": 0,
+      "explanation": "The first popped value is the denominator, not the numerator.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.stack",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-reverse_postfix_operands-1",
+        "family": "cog-reverse_postfix_operands-division_order",
+        "components": [
+          "dsa.stack.postfix_operand_order"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "reverse_postfix_operands",
+        "signals": {
+          "3": "reverse_postfix_operands"
+        }
+      }
+    },
+    {
+      "id": "cog-reverse_postfix_operands-name_pops",
+      "type": "mcq",
+      "topic": "stack",
+      "difficulty": "medium",
+      "question": "Stack bottom to top is [8,2]. A binary subtraction arrives. Which variables should be assigned?",
+      "options": [
+        "left=peek(); right=peek()",
+        "right=8; left=2",
+        "left=pop(); right=pop()",
+        "right=pop(); left=pop()"
+      ],
+      "correct_index": 3,
+      "explanation": "The top is the most recently read operand, which is on the right.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.stack",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-reverse_postfix_operands-1",
+        "family": "cog-reverse_postfix_operands-name_pops",
+        "components": [
+          "dsa.stack.postfix_operand_order"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "reverse_postfix_operands",
+        "instruction": "For a binary postfix operation, the top operand is the right operand. Pop it first, then pop the left operand, compute left op right, and push the result. Addition may hide a reversed order because it is commutative; subtraction and division reveal it.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "The order hidden in the stack",
+          "goal": "Compare a commutative operator with a noncommutative operator.",
+          "scenarios": [
+            {
+              "label": "Addition",
+              "setup": "Read tokens 14 6 +. Stack is shown bottom to top.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Stack",
+                      "value": "[14, 6]"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "unset"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "unset"
+                    }
+                  ],
+                  "prompt": "Pop once. Which operand is on top?",
+                  "options": [
+                    "14",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The latest token is the right operand.",
+                  "next_state": [
+                    {
+                      "label": "Stack",
+                      "value": "[14]"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "unset"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Stack",
+                      "value": "[14]"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "unset"
+                    }
+                  ],
+                  "prompt": "Pop 14 and add. What is pushed?",
+                  "options": [
+                    "20",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Addition is commutative, so it can hide a reversed-operand bug.",
+                  "next_state": [
+                    {
+                      "label": "Stack",
+                      "value": "[20]"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Subtraction",
+              "setup": "Read tokens 14 6 -. Stack is shown bottom to top.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Stack",
+                      "value": "[14, 6]"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "unset"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "unset"
+                    }
+                  ],
+                  "prompt": "Pop once. Which operand is on top?",
+                  "options": [
+                    "14",
+                    "6"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The right operand is again the top value.",
+                  "next_state": [
+                    {
+                      "label": "Stack",
+                      "value": "[14]"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "unset"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Stack",
+                      "value": "[14]"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "unset"
+                    }
+                  ],
+                  "prompt": "Pop 14 and subtract. What is pushed?",
+                  "options": [
+                    "-8",
+                    "8"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Compute left minus right: 14-6=8.",
+                  "next_state": [
+                    {
+                      "label": "Stack",
+                      "value": "[8]"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "14"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cog-reverse_postfix_operands-push_result",
+      "type": "mcq",
+      "topic": "stack",
+      "difficulty": "medium",
+      "question": "After popping right=5 and left=20 for division, what value is pushed?",
+      "options": [
+        "100",
+        "0.25",
+        "4",
+        "15"
+      ],
+      "correct_index": 2,
+      "explanation": "Evaluate left/right.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.stack",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-reverse_postfix_operands-1",
+        "family": "cog-reverse_postfix_operands-push_result",
+        "components": [
+          "dsa.stack.postfix_operand_order"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "reverse_postfix_operands",
+        "instruction": "For a binary postfix operation, the top operand is the right operand. Pop it first, then pop the left operand, compute left op right, and push the result. Addition may hide a reversed order because it is commutative; subtraction and division reveal it."
+      }
+    },
+    {
+      "id": "cog-reverse_postfix_operands-nested_expression",
+      "type": "mcq",
+      "topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix 18 6 / 2 -. What is the result?",
+      "options": [
+        "-1",
+        "1",
+        "6",
+        "9"
+      ],
+      "correct_index": 1,
+      "explanation": "18/6=3; then 3-2=1.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.stack",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-reverse_postfix_operands-1",
+        "family": "cog-reverse_postfix_operands-nested_expression",
+        "components": [
+          "dsa.stack.postfix_operand_order"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "reverse_postfix_operands"
+      }
+    },
+    {
+      "id": "cog-reverse_postfix_operands-negative_result",
+      "type": "mcq",
+      "topic": "stack",
+      "difficulty": "medium",
+      "question": "Evaluate postfix 2 7 -. What is the result?",
+      "options": [
+        "-5",
+        "9",
+        "14",
+        "5"
+      ],
+      "correct_index": 0,
+      "explanation": "The earlier operand is 2, so subtract 7 from 2.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.stack",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-reverse_postfix_operands-1",
+        "family": "cog-reverse_postfix_operands-negative_result",
+        "components": [
+          "dsa.stack.postfix_operand_order"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "reverse_postfix_operands"
+      }
+    },
+    {
+      "id": "cog-reverse_postfix_operands-commutative_mask",
+      "type": "mcq",
+      "topic": "stack",
+      "difficulty": "medium",
+      "question": "Why might a reversed-operand implementation pass tests that contain only addition and multiplication?",
+      "options": [
+        "They require no operands",
+        "They are evaluated by a queue",
+        "Those operators are commutative",
+        "They always return zero"
+      ],
+      "correct_index": 2,
+      "explanation": "Swapping two operands leaves those results unchanged.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.stack",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-reverse_postfix_operands-1",
+        "family": "cog-reverse_postfix_operands-commutative_mask",
+        "components": [
+          "dsa.stack.postfix_operand_order"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "reverse_postfix_operands"
+      }
+    },
+    {
+      "id": "cog-reverse_postfix_operands-division_contract",
+      "type": "mcq",
+      "topic": "stack",
+      "difficulty": "medium",
+      "question": "In postfix evaluation with real division, the stack contains [0,8] from bottom to top. A division operator arrives. Is the expression a division by zero?",
+      "options": [
+        "No, it is 8/0",
+        "Yes, because the earlier operand is zero",
+        "No, it is 0/8",
+        "Yes, because every zero is a denominator"
+      ],
+      "correct_index": 2,
+      "explanation": "The top 8 is the denominator.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.stack",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-reverse_postfix_operands-1",
+        "family": "cog-reverse_postfix_operands-division_contract",
+        "components": [
+          "dsa.stack.postfix_operand_order"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "reverse_postfix_operands"
+      }
+    }
+  ]
+}

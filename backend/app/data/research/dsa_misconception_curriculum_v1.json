@@ -1,0 +1,3067 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Original authored curriculum draft. No employer provenance. Proposed question-family distinctions, diagnosis mappings and instructional content require independent semantic review. Compiler contracts are future research descriptors, never executable or authoritative.",
+  "pathways": [
+    {
+      "skill": "dsa.arrays",
+      "id": "maximum_zero_seed",
+      "component": "accumulator_invariant",
+      "title": "An accumulator must represent something real",
+      "instruction": "Imagine scanning [-8, -3, -5]. Before the scan begins, zero is not a value from the array and may be larger than every element. For a nonempty array, seed the running maximum with the first value. After processing each prefix, the stored maximum must equal the largest value in that prefix. A separate empty-input policy is needed if the problem allows empty arrays.",
+      "future_execution": {
+        "contract": "maximum_of_nonempty_signed_integer_array",
+        "positive_controls": [
+          [
+            3,
+            8,
+            2
+          ],
+          [
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "contrast_inputs": [
+          [
+            -8,
+            -3,
+            -5
+          ],
+          [
+            -9
+          ]
+        ],
+        "signature": "returns 0 on two all-negative inputs while passing positive controls",
+        "source_clue": "constant zero assigned to a candidate maximum; only a clue, not proof",
+        "counterexamples": "clamping to zero, incorrect final return, multiple bugs, or a specification that permits empty arrays"
+      }
+    },
+    {
+      "skill": "dsa.hashing",
+      "id": "frequency_vs_membership",
+      "component": "multiplicity",
+      "title": "A set remembers presence, a map can remember multiplicity",
+      "instruction": "A set answers whether a value has appeared. A frequency map answers how many times it appears. Trace [4,4,7]: the set has two keys, while the frequency map contains 4→2 and 7→1. Choose the representation from the question's contract, not because hashing always means a set.",
+      "future_execution": {
+        "contract": "count_all_occurrences_of_target",
+        "positive_controls": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "contrast_inputs": [
+          [
+            4,
+            4,
+            7
+          ],
+          [
+            5,
+            5,
+            5
+          ]
+        ],
+        "signature": "counts presence instead of multiplicity; require explicit target binding"
+      }
+    },
+    {
+      "skill": "dsa.prefix_sum",
+      "id": "prefix_interval_off_by_one",
+      "component": "inclusive_range_boundary",
+      "title": "Prefix sums are boundaries, not array values",
+      "instruction": "Define P[0]=0 and P[k] as the sum of the first k elements. Then a zero-based inclusive range [l,r] corresponds to the prefix boundary r+1 minus the prefix boundary l. Draw the boundaries around the elements, not on the elements. P[r+1]-P[l] includes exactly r-l+1 values.",
+      "future_execution": {
+        "contract": "inclusive_range_sum_zero_based_exclusive_prefix",
+        "contrast_inputs": [
+          [
+            5,
+            2,
+            8
+          ],
+          [
+            9
+          ]
+        ],
+        "signature": "missing rightmost value for ranges ending at r; compare singleton and full-array queries"
+      }
+    },
+    {
+      "skill": "dsa.recursion",
+      "id": "non_decreasing_recursive_state",
+      "component": "progress_to_base_case",
+      "title": "A base case is useless if recursion never approaches it",
+      "instruction": "For recursive countdown(n), define the valid domain n≥0 and stop at n=0. Every recursive call must move closer to that condition. Track a nonnegative measure, here n, that strictly decreases on each call. A base condition alone does not guarantee termination. The same reasoning applies to reducing an interval or traversing unvisited nodes.",
+      "future_execution": {
+        "contract": "nonnegative_recursive_countdown",
+        "contrast_inputs": [
+          0,
+          1,
+          3
+        ],
+        "signature": "base case succeeds but positive input fails to progress; timeout is not proof of recursion bug"
+      }
+    },
+    {
+      "skill": "dsa.sliding_window",
+      "id": "shrink_once",
+      "component": "restore_window_invariant",
+      "title": "Restore the window invariant before measuring it",
+      "instruction": "For longest contiguous subarray with sum≤K and nonnegative inputs, expanding right can violate the sum constraint by more than one element. Remove left elements repeatedly until sum≤K. Only then update the best valid length. This is a property of this nonnegative-input contract; negative values can invalidate the monotone two-pointer argument.",
+      "future_execution": {
+        "contract": "longest_nonnegative_subarray_sum_at_most_k",
+        "contrast_inputs": [
+          [
+            1,
+            1,
+            10,
+            1
+          ],
+          [
+            2,
+            2,
+            9
+          ]
+        ],
+        "signature": "window recorded as valid after one removal despite sum remaining above K"
+      }
+    },
+    {
+      "skill": "dsa.graph",
+      "id": "visited_on_discovery",
+      "component": "discovery_invariant",
+      "title": "Visited means discovered, not merely processed",
+      "instruction": "For ordinary BFS in a finite unweighted graph, mark a node discovered when enqueuing it. Otherwise two parents can enqueue the same node before either copy is processed. This is a queue-management invariant, not a claim that all marking-on-dequeue variants are incorrect: a dequeue-time implementation with an appropriate skip can still be correct.",
+      "future_execution": {
+        "contract": "bfs_each_vertex_enqueued_at_most_once",
+        "contrast_inputs": [
+          "diamond graph",
+          "cycle with converging paths"
+        ],
+        "signature": "repeated enqueue of same vertex, not necessarily incorrect reachability"
+      }
+    },
+    {
+      "skill": "dsa.dp",
+      "id": "unreachable_zero_state",
+      "component": "reachable_state_initialization",
+      "title": "Zero cost is not the same thing as unreachable",
+      "instruction": "For minimum coins with positive denominations, dp[0]=0 and all positive amounts start unreachable (infinity or an explicit absent state). A transition from an unreachable amount cannot create a reachable one. Example: with coin 2, amount 1 remains unreachable; amount 2 is reached from amount 0 with one coin. Do not add one to a finite sentinel if it could overflow.",
+      "future_execution": {
+        "contract": "minimum_coin_count_or_unreachable_positive_denominations",
+        "contrast_inputs": [
+          "coins=[2], amount=3",
+          "coins=[4,6], amount=5"
+        ],
+        "signature": "unreachable amount returned as zero or fabricated reachable cost"
+      }
+    },
+    {
+      "skill": "dsa.sorting",
+      "id": "comparison_direction",
+      "component": "ordering_relation",
+      "title": "A comparator defines the desired order",
+      "instruction": "In an ascending adjacent-swap sort, if left>right, swap the pair. If left≤right, it is already in order. This is a local invariant: an inversion has the larger value before the smaller one. Descending order uses the opposite comparison. Stability for equal keys is a separate contract.",
+      "future_execution": {
+        "contract": "ascending_integer_sort",
+        "contrast_inputs": [
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            5,
+            -1,
+            0
+          ]
+        ],
+        "signature": "outputs descending order exactly for distinct nontrivial arrays"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "cog-maximum_zero_seed-initial-state",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A nonempty array contains [-6,-2,-9]. The task is to return its largest element, which must be a member of the array. Which result is correct?",
+      "options": [
+        "0, since the running maximum cannot be negative",
+        "-2",
+        "-6",
+        "-9"
+      ],
+      "correct_index": 1,
+      "explanation": "-2 is greater than -6 and -9. Zero is not a member of this array and an initialization of zero would give the wrong result.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-maximum_zero_seed-1",
+        "family": "cog-maximum_zero_seed-initial-state",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "maximum_zero_seed",
+        "signals": {
+          "0": "maximum_zero_seed"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-maximum_zero_seed-invariant-choice",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "You must find the largest member of any nonempty signed integer array. Which initial state guarantees that the stored maximum belongs to the scanned input?",
+      "options": [
+        "0, because a maximum cannot be negative",
+        "The first element, considered processed",
+        "The array length",
+        "The last index"
+      ],
+      "correct_index": 1,
+      "explanation": "After treating the first element as processed, the running maximum is the maximum of that one-element prefix.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-maximum_zero_seed-1",
+        "family": "cog-maximum_zero_seed-invariant-choice",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "maximum_zero_seed",
+        "signals": {
+          "0": "maximum_zero_seed"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-maximum_zero_seed-prefix-trace",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "Start at -8 for [-8,-3,-5]. After processing -3, what is the running maximum?",
+      "options": [
+        "0",
+        "-8",
+        "-3",
+        "-5"
+      ],
+      "correct_index": 2,
+      "explanation": "-3 exceeds -8. The prefix maximum is now -3.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-maximum_zero_seed-1",
+        "family": "cog-maximum_zero_seed-prefix-trace",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "maximum_zero_seed",
+        "instruction": "Imagine scanning [-8, -3, -5]. Before the scan begins, zero is not a value from the array and may be larger than every element. For a nonempty array, seed the running maximum with the first value. After processing each prefix, the stored maximum must equal the largest value in that prefix. A separate empty-input policy is needed if the problem allows empty arrays.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "The invisible zero",
+          "goal": "Compare the same signed array under two initial-state choices.",
+          "scenarios": [
+            {
+              "label": "Seed with zero",
+              "setup": "Compare each element with the running maximum. Start with 0.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Read -14. What is best after this comparison?",
+                  "options": [
+                    "0",
+                    "-14"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-14 does not exceed 0, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Read -10. What is best after this comparison?",
+                  "options": [
+                    "0",
+                    "-10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-10 does not exceed 0, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Read -18. What is best after this comparison?",
+                  "options": [
+                    "0",
+                    "-18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-18 does not exceed 0, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Seed with first element",
+              "setup": "Initialize best from the first element (-14), which is already processed. Scan the remaining elements.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-14"
+                    }
+                  ],
+                  "prompt": "Read -10. What is best after this comparison?",
+                  "options": [
+                    "-14",
+                    "-10"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "-10 exceeds -14, so update best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-10"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-10"
+                    }
+                  ],
+                  "prompt": "Read -18. What is best after this comparison?",
+                  "options": [
+                    "-10",
+                    "-18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "-18 does not exceed -10, so keep best.",
+                  "next_state": [
+                    {
+                      "label": "Array",
+                      "value": "-14, -10, -18"
+                    },
+                    {
+                      "label": "Processed",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Best",
+                      "value": "-10"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-maximum_zero_seed-seed-contrast",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "Which initial state works without assuming a finite lower bound on a nonempty input?",
+      "options": [
+        "A fixed -100",
+        "The number of elements",
+        "The first input value",
+        "Zero"
+      ],
+      "correct_index": 2,
+      "explanation": "A fixed sentinel is safe only if the contract supplies a lower bound.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-maximum_zero_seed-1",
+        "family": "cog-maximum_zero_seed-seed-contrast",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "maximum_zero_seed",
+        "instruction": "Imagine scanning [-8, -3, -5]. Before the scan begins, zero is not a value from the array and may be larger than every element. For a nonempty array, seed the running maximum with the first value. After processing each prefix, the stored maximum must equal the largest value in that prefix. A separate empty-input policy is needed if the problem allows empty arrays."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-maximum_zero_seed-singleton-contract",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A function must return the largest member of [-27]. What is the correct result?",
+      "options": [
+        "0",
+        "27",
+        "-27",
+        "1"
+      ],
+      "correct_index": 2,
+      "explanation": "The only member is -27.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-maximum_zero_seed-1",
+        "family": "cog-maximum_zero_seed-singleton-contract",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "maximum_zero_seed"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-maximum_zero_seed-prefix-proof",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "After scanning [-11,-12] from a nonempty array, a variable named best holds -11. The next value is -7. Which update preserves the maximum invariant?",
+      "options": [
+        "best = -7",
+        "best = 0",
+        "best = -12",
+        "best remains -11"
+      ],
+      "correct_index": 0,
+      "explanation": "The extended prefix contains -7, which exceeds -11.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-maximum_zero_seed-1",
+        "family": "cog-maximum_zero_seed-prefix-proof",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "maximum_zero_seed"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-maximum_zero_seed-bounded-sentinel",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "The allowed input values are integers in [-1000,1000]. Which fixed initialization is safe for a running maximum updated by max(best,x) on every element of a nonempty array?",
+      "options": [
+        "0",
+        "1000",
+        "-1000",
+        "1"
+      ],
+      "correct_index": 2,
+      "explanation": "-1000 is a lower bound on every legal input. This argument depends on the stated contract.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-maximum_zero_seed-1",
+        "family": "cog-maximum_zero_seed-bounded-sentinel",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "maximum_zero_seed"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-maximum_zero_seed-empty-contract",
+      "type": "mcq",
+      "topic": "arrays",
+      "difficulty": "medium",
+      "question": "A function's contract allows empty arrays and requires a separate no-value result. What should happen before accessing the first element?",
+      "options": [
+        "Return 0 for every array",
+        "Check whether the array is empty",
+        "Access index 0 unconditionally",
+        "Sort the array"
+      ],
+      "correct_index": 1,
+      "explanation": "The first-element seed is only valid after checking the nonempty precondition.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-maximum_zero_seed-1",
+        "family": "cog-maximum_zero_seed-empty-contract",
+        "components": [
+          "dsa.arrays.accumulator_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "maximum_zero_seed"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.arrays",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-frequency_vs_membership-set-loss",
+      "type": "mcq",
+      "topic": "hashing",
+      "difficulty": "medium",
+      "question": "The array [4,4,7] is converted to a set. How many occurrences of 4 can be recovered from that set alone?",
+      "options": [
+        "2",
+        "1 as exact multiplicity",
+        "The exact count is not recoverable",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "Both [4,7] and [4,4,7] produce the same set.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-frequency_vs_membership-1",
+        "family": "cog-frequency_vs_membership-set-loss",
+        "components": [
+          "dsa.hashing.multiplicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "frequency_vs_membership",
+        "signals": {
+          "1": "frequency_vs_membership"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.hashing",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-frequency_vs_membership-frequency-task",
+      "type": "mcq",
+      "topic": "hashing",
+      "difficulty": "medium",
+      "question": "A task asks for the total occurrences of target 8 in [8,1,8,8]. Which return value meets the contract?",
+      "options": [
+        "1 because 8 is present",
+        "3",
+        "2",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "The target occurs at three positions.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-frequency_vs_membership-1",
+        "family": "cog-frequency_vs_membership-frequency-task",
+        "components": [
+          "dsa.hashing.multiplicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "frequency_vs_membership",
+        "signals": {
+          "0": "frequency_vs_membership"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.hashing",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-frequency_vs_membership-representation",
+      "type": "mcq",
+      "topic": "hashing",
+      "difficulty": "medium",
+      "question": "After reading 6,6,9,6, which structure can answer the exact count of every value?",
+      "options": [
+        "A set of seen values only",
+        "A map storing 6→3, 9→1",
+        "A boolean found flag",
+        "Only the last value"
+      ],
+      "correct_index": 1,
+      "explanation": "The map preserves both membership and counts.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-frequency_vs_membership-1",
+        "family": "cog-frequency_vs_membership-representation",
+        "components": [
+          "dsa.hashing.multiplicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "frequency_vs_membership",
+        "instruction": "A set answers whether a value has appeared. A frequency map answers how many times it appears. Trace [4,4,7]: the set has two keys, while the frequency map contains 4→2 and 7→1. Choose the representation from the question's contract, not because hashing always means a set."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.hashing",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-frequency_vs_membership-update",
+      "type": "mcq",
+      "topic": "hashing",
+      "difficulty": "medium",
+      "question": "A map currently stores 5→2. Another 5 arrives. How should a frequency map change?",
+      "options": [
+        "Delete 5",
+        "Leave it unchanged",
+        "Set 5→3",
+        "Set 5→1"
+      ],
+      "correct_index": 2,
+      "explanation": "An occurrence increases the count rather than replacing it.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-frequency_vs_membership-1",
+        "family": "cog-frequency_vs_membership-update",
+        "components": [
+          "dsa.hashing.multiplicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "frequency_vs_membership",
+        "instruction": "A set answers whether a value has appeared. A frequency map answers how many times it appears. Trace [4,4,7]: the set has two keys, while the frequency map contains 4→2 and 7→1. Choose the representation from the question's contract, not because hashing always means a set."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.hashing",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-frequency_vs_membership-anagram-multiset",
+      "type": "mcq",
+      "topic": "hashing",
+      "difficulty": "medium",
+      "question": "Why are the strings 'aab' and 'abb' not anagrams despite having the same distinct letters?",
+      "options": [
+        "Their frequencies differ",
+        "Their lengths differ",
+        "Their letter sets differ",
+        "They contain invalid letters"
+      ],
+      "correct_index": 0,
+      "explanation": "Anagrams require equal multiplicities for every character.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-frequency_vs_membership-1",
+        "family": "cog-frequency_vs_membership-anagram-multiset",
+        "components": [
+          "dsa.hashing.multiplicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "frequency_vs_membership"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.hashing",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-frequency_vs_membership-inventory-count",
+      "type": "mcq",
+      "topic": "hashing",
+      "difficulty": "medium",
+      "question": "A stock ledger contains three entries for item A and one for B. What information is lost when storing only the two product IDs in a set?",
+      "options": [
+        "Whether A exists",
+        "Whether B exists",
+        "The exact quantity of each product",
+        "The identity of both products"
+      ],
+      "correct_index": 2,
+      "explanation": "The set discards repeated occurrences.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-frequency_vs_membership-1",
+        "family": "cog-frequency_vs_membership-inventory-count",
+        "components": [
+          "dsa.hashing.multiplicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "frequency_vs_membership"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.hashing",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-frequency_vs_membership-stream-delete",
+      "type": "mcq",
+      "topic": "hashing",
+      "difficulty": "medium",
+      "question": "A frequency map stores x→3. One occurrence of x is removed. What should the count be?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "Removing one occurrence decreases multiplicity by one.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-frequency_vs_membership-1",
+        "family": "cog-frequency_vs_membership-stream-delete",
+        "components": [
+          "dsa.hashing.multiplicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "frequency_vs_membership"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.hashing",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-frequency_vs_membership-pair-multiplicity",
+      "type": "mcq",
+      "topic": "hashing",
+      "difficulty": "medium",
+      "question": "Count unordered index pairs with equal values in [2,2,2]. How many pairs exist?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "6"
+      ],
+      "correct_index": 2,
+      "explanation": "Three distinct indices form 3 choose 2 = 3 unordered pairs.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-frequency_vs_membership-1",
+        "family": "cog-frequency_vs_membership-pair-multiplicity",
+        "components": [
+          "dsa.hashing.multiplicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "frequency_vs_membership"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.hashing",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-prefix_interval_off_by_one-right-boundary",
+      "type": "mcq",
+      "topic": "prefix sum",
+      "difficulty": "medium",
+      "question": "For A=[4,7,2], P=[0,4,11,13]. What expression gives the inclusive sum A[1]+A[2]?",
+      "options": [
+        "P[2]-P[1]",
+        "P[3]-P[1]",
+        "P[2]-P[0]",
+        "P[3]-P[2]"
+      ],
+      "correct_index": 1,
+      "explanation": "P[3] includes elements through index 2. P[1] removes index 0.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-prefix_interval_off_by_one-1",
+        "family": "cog-prefix_interval_off_by_one-right-boundary",
+        "components": [
+          "dsa.prefix_sum.inclusive_range_boundary"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "prefix_interval_off_by_one",
+        "signals": {
+          "0": "prefix_interval_off_by_one"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.prefix_sum",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-prefix_interval_off_by_one-singleton",
+      "type": "mcq",
+      "topic": "prefix sum",
+      "difficulty": "medium",
+      "question": "P[k] is the sum of the first k array elements, with P[0]=0. Which expression gives the inclusive singleton range [2,2]?",
+      "options": [
+        "P[2]-P[2]",
+        "P[3]-P[2]",
+        "P[2]-P[1]",
+        "P[3]-P[1]"
+      ],
+      "correct_index": 1,
+      "explanation": "The element at index 2 lies between prefix boundaries 2 and 3.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-prefix_interval_off_by_one-1",
+        "family": "cog-prefix_interval_off_by_one-singleton",
+        "components": [
+          "dsa.prefix_sum.inclusive_range_boundary"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "prefix_interval_off_by_one",
+        "signals": {
+          "0": "prefix_interval_off_by_one"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.prefix_sum",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-prefix_interval_off_by_one-draw-boundaries",
+      "type": "mcq",
+      "topic": "prefix sum",
+      "difficulty": "medium",
+      "question": "A=[6,3,5,1]. P=[0,6,9,14,15]. The inclusive query [1,2] covers 3 and 5. Which two prefix boundaries surround that range?",
+      "options": [
+        "1 and 2",
+        "0 and 2",
+        "1 and 3",
+        "2 and 4"
+      ],
+      "correct_index": 2,
+      "explanation": "The left boundary is before index 1, the right boundary is after index 2.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-prefix_interval_off_by_one-1",
+        "family": "cog-prefix_interval_off_by_one-draw-boundaries",
+        "components": [
+          "dsa.prefix_sum.inclusive_range_boundary"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "prefix_interval_off_by_one",
+        "instruction": "Define P[0]=0 and P[k] as the sum of the first k elements. Then a zero-based inclusive range [l,r] corresponds to the prefix boundary r+1 minus the prefix boundary l. Draw the boundaries around the elements, not on the elements. P[r+1]-P[l] includes exactly r-l+1 values."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.prefix_sum",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-prefix_interval_off_by_one-full-range",
+      "type": "mcq",
+      "topic": "prefix sum",
+      "difficulty": "medium",
+      "question": "For n values and a prefix array of length n+1, which expression covers the entire array?",
+      "options": [
+        "P[n-1]",
+        "P[n]-P[0]",
+        "P[n]-P[1]",
+        "P[0]"
+      ],
+      "correct_index": 1,
+      "explanation": "P[n] contains all n values and P[0]=0.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-prefix_interval_off_by_one-1",
+        "family": "cog-prefix_interval_off_by_one-full-range",
+        "components": [
+          "dsa.prefix_sum.inclusive_range_boundary"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "prefix_interval_off_by_one",
+        "instruction": "Define P[0]=0 and P[k] as the sum of the first k elements. Then a zero-based inclusive range [l,r] corresponds to the prefix boundary r+1 minus the prefix boundary l. Draw the boundaries around the elements, not on the elements. P[r+1]-P[l] includes exactly r-l+1 values."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.prefix_sum",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-prefix_interval_off_by_one-negative-range",
+      "type": "mcq",
+      "topic": "prefix sum",
+      "difficulty": "medium",
+      "question": "A=[3,-5,7,-2], P=[0,3,-2,5,3]. Compute the inclusive sum [1,3].",
+      "options": [
+        "0",
+        "2",
+        "5",
+        "-2"
+      ],
+      "correct_index": 0,
+      "explanation": "-5+7-2=0; P[4]-P[1]=3-3.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-prefix_interval_off_by_one-1",
+        "family": "cog-prefix_interval_off_by_one-negative-range",
+        "components": [
+          "dsa.prefix_sum.inclusive_range_boundary"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "prefix_interval_off_by_one"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.prefix_sum",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-prefix_interval_off_by_one-length-one",
+      "type": "mcq",
+      "topic": "prefix sum",
+      "difficulty": "medium",
+      "question": "For A=[9] with P=[0,9], which expression computes query [0,0]?",
+      "options": [
+        "P[0]-P[0]",
+        "P[1]-P[0]",
+        "P[1]-P[1]",
+        "P[0]-P[1]"
+      ],
+      "correct_index": 1,
+      "explanation": "The single element lies between boundaries 0 and 1.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-prefix_interval_off_by_one-1",
+        "family": "cog-prefix_interval_off_by_one-length-one",
+        "components": [
+          "dsa.prefix_sum.inclusive_range_boundary"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "prefix_interval_off_by_one"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.prefix_sum",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-prefix_interval_off_by_one-half-open-contrast",
+      "type": "mcq",
+      "topic": "prefix sum",
+      "difficulty": "medium",
+      "question": "If a different problem specifies the half-open range [l,r), using the same P, what expression is correct?",
+      "options": [
+        "P[r+1]-P[l]",
+        "P[r]-P[l]",
+        "P[r]-P[l+1]",
+        "P[l]-P[r]"
+      ],
+      "correct_index": 1,
+      "explanation": "Half-open r is already the exclusive boundary; do not add one.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-prefix_interval_off_by_one-1",
+        "family": "cog-prefix_interval_off_by_one-half-open-contrast",
+        "components": [
+          "dsa.prefix_sum.inclusive_range_boundary"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "prefix_interval_off_by_one"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.prefix_sum",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-prefix_interval_off_by_one-reverse-query",
+      "type": "mcq",
+      "topic": "prefix sum",
+      "difficulty": "medium",
+      "question": "P=[0,2,7,10,18]. Which inclusive range [l,r] equals P[4]-P[2]?",
+      "options": [
+        "[2,4]",
+        "[1,3]",
+        "[2,3]",
+        "[3,4]"
+      ],
+      "correct_index": 2,
+      "explanation": "Prefix boundary 4 is after element 3, and boundary 2 is before element 2.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-prefix_interval_off_by_one-1",
+        "family": "cog-prefix_interval_off_by_one-reverse-query",
+        "components": [
+          "dsa.prefix_sum.inclusive_range_boundary"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "prefix_interval_off_by_one"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.prefix_sum",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-non_decreasing_recursive_state-constant-argument",
+      "type": "mcq",
+      "topic": "recursion",
+      "difficulty": "medium",
+      "question": "A function returns immediately at n=0; otherwise it calls itself with n. Starting at n=3, will it reach n=0?",
+      "options": [
+        "Yes, every recursion has a base case",
+        "No, the argument remains 3",
+        "Yes, after three calls",
+        "Only if n is even"
+      ],
+      "correct_index": 1,
+      "explanation": "The argument never changes.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-non_decreasing_recursive_state-1",
+        "family": "cog-non_decreasing_recursive_state-constant-argument",
+        "components": [
+          "dsa.recursion.progress_to_base_case"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "non_decreasing_recursive_state",
+        "signals": {
+          "0": "non_decreasing_recursive_state"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.recursion",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-non_decreasing_recursive_state-distance",
+      "type": "mcq",
+      "topic": "recursion",
+      "difficulty": "medium",
+      "question": "For n≥0, stop at n=0. Which recursive call strictly reduces the distance to the base case whenever n>0?",
+      "options": [
+        "f(n)",
+        "f(n+1)",
+        "f(n-1)",
+        "f(2*n)"
+      ],
+      "correct_index": 2,
+      "explanation": "n-1 decreases the nonnegative measure by one.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-non_decreasing_recursive_state-1",
+        "family": "cog-non_decreasing_recursive_state-distance",
+        "components": [
+          "dsa.recursion.progress_to_base_case"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "non_decreasing_recursive_state",
+        "signals": {
+          "0": "non_decreasing_recursive_state"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.recursion",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-non_decreasing_recursive_state-trace-countdown",
+      "type": "mcq",
+      "topic": "recursion",
+      "difficulty": "medium",
+      "question": "The calls are f(4), f(3), f(2), f(1), f(0). Why does this sequence terminate?",
+      "options": [
+        "The number of calls is always one",
+        "Every call uses a smaller nonnegative argument until zero",
+        "The function is named f",
+        "Recursion automatically detects repeats"
+      ],
+      "correct_index": 1,
+      "explanation": "A decreasing nonnegative integer cannot decrease forever.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-non_decreasing_recursive_state-1",
+        "family": "cog-non_decreasing_recursive_state-trace-countdown",
+        "components": [
+          "dsa.recursion.progress_to_base_case"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "non_decreasing_recursive_state",
+        "instruction": "For recursive countdown(n), define the valid domain n≥0 and stop at n=0. Every recursive call must move closer to that condition. Track a nonnegative measure, here n, that strictly decreases on each call. A base condition alone does not guarantee termination. The same reasoning applies to reducing an interval or traversing unvisited nodes."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.recursion",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-non_decreasing_recursive_state-subproblem",
+      "type": "mcq",
+      "topic": "recursion",
+      "difficulty": "medium",
+      "question": "Which smaller problem can be used to compute a recursive sum of n positive consecutive integers?",
+      "options": [
+        "Sum(n) itself",
+        "Sum(n+1)",
+        "Sum(n-1) plus n",
+        "Sum(2*n)"
+      ],
+      "correct_index": 2,
+      "explanation": "Sum(n-1) reduces n and the added n reconstructs the answer.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-non_decreasing_recursive_state-1",
+        "family": "cog-non_decreasing_recursive_state-subproblem",
+        "components": [
+          "dsa.recursion.progress_to_base_case"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "non_decreasing_recursive_state",
+        "instruction": "For recursive countdown(n), define the valid domain n≥0 and stop at n=0. Every recursive call must move closer to that condition. Track a nonnegative measure, here n, that strictly decreases on each call. A base condition alone does not guarantee termination. The same reasoning applies to reducing an interval or traversing unvisited nodes."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.recursion",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-non_decreasing_recursive_state-interval-size",
+      "type": "mcq",
+      "topic": "recursion",
+      "difficulty": "medium",
+      "question": "A recursive search stops when interval size is zero. Which update guarantees progress for a positive size s?",
+      "options": [
+        "s",
+        "s+1",
+        "s-1",
+        "2*s"
+      ],
+      "correct_index": 2,
+      "explanation": "The size decreases by one, until zero.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-non_decreasing_recursive_state-1",
+        "family": "cog-non_decreasing_recursive_state-interval-size",
+        "components": [
+          "dsa.recursion.progress_to_base_case"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "non_decreasing_recursive_state"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.recursion",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-non_decreasing_recursive_state-bad-step",
+      "type": "mcq",
+      "topic": "recursion",
+      "difficulty": "medium",
+      "question": "A function stops at n=0 and recursively calls f(n-2) for every other integer. Starting at n=3, what is the problem?",
+      "options": [
+        "It reaches 0 after two calls",
+        "It skips zero and keeps decreasing into negative values",
+        "It immediately returns",
+        "There is no recursive call"
+      ],
+      "correct_index": 1,
+      "explanation": "The sequence 3,1,-1,-3 does not reach zero. The base condition must fit the transition and valid domain.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-non_decreasing_recursive_state-1",
+        "family": "cog-non_decreasing_recursive_state-bad-step",
+        "components": [
+          "dsa.recursion.progress_to_base_case"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "non_decreasing_recursive_state"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.recursion",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-non_decreasing_recursive_state-tree-measure",
+      "type": "mcq",
+      "topic": "recursion",
+      "difficulty": "medium",
+      "question": "In a finite acyclic binary tree, a recursive traversal calls itself only on proper child subtrees and stops at null. What decreases?",
+      "options": [
+        "The number of nodes in the current subtree",
+        "The root's integer value",
+        "The total nodes in the original tree",
+        "The number of distinct values"
+      ],
+      "correct_index": 0,
+      "explanation": "A proper child subtree contains fewer nodes than its parent subtree.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-non_decreasing_recursive_state-1",
+        "family": "cog-non_decreasing_recursive_state-tree-measure",
+        "components": [
+          "dsa.recursion.progress_to_base_case"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "non_decreasing_recursive_state"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.recursion",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-non_decreasing_recursive_state-cycle-contrast",
+      "type": "mcq",
+      "topic": "recursion",
+      "difficulty": "medium",
+      "question": "A recursive graph traversal follows neighbors and stops only when a node has no neighbors. A two-node cycle has no such node. What additional mechanism can ensure progress?",
+      "options": [
+        "Always follow the same edge",
+        "Track visited nodes and avoid revisiting them",
+        "Rename the function",
+        "Increase the recursion limit without bound"
+      ],
+      "correct_index": 1,
+      "explanation": "Visited tracking bounds exploration of a finite graph.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-non_decreasing_recursive_state-1",
+        "family": "cog-non_decreasing_recursive_state-cycle-contrast",
+        "components": [
+          "dsa.recursion.progress_to_base_case"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "non_decreasing_recursive_state"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.recursion",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-shrink_once-one-removal",
+      "type": "mcq",
+      "topic": "sliding window",
+      "difficulty": "medium",
+      "question": "A window [1,1,7] has sum 9 with K=3. Remove the leftmost 1 once. Is the remaining window valid?",
+      "options": [
+        "Yes, because the left pointer moved",
+        "No, its sum is 8",
+        "Yes, because it is shorter",
+        "Yes, its sum is 3"
+      ],
+      "correct_index": 1,
+      "explanation": "8 still exceeds 3.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-shrink_once-1",
+        "family": "cog-shrink_once-one-removal",
+        "components": [
+          "dsa.sliding_window.restore_window_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "shrink_once",
+        "signals": {
+          "0": "shrink_once"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sliding_window",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-shrink_once-measure-timing",
+      "type": "mcq",
+      "topic": "sliding window",
+      "difficulty": "medium",
+      "question": "After expanding a window, the sum exceeds K. When is it valid to update the best valid length?",
+      "options": [
+        "Immediately after one removal, even if sum>K",
+        "Only after sum≤K",
+        "Before adding the new element, always",
+        "Whenever the right pointer moves"
+      ],
+      "correct_index": 1,
+      "explanation": "The measured window must meet the constraint.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-shrink_once-1",
+        "family": "cog-shrink_once-measure-timing",
+        "components": [
+          "dsa.sliding_window.restore_window_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "shrink_once",
+        "signals": {
+          "0": "shrink_once"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sliding_window",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-shrink_once-repair-trace",
+      "type": "mcq",
+      "topic": "sliding window",
+      "difficulty": "medium",
+      "question": "Starting with [2,2,5], K=4. Repeatedly remove left values until valid. What window remains?",
+      "options": [
+        "[2,5]",
+        "[5]",
+        "[2,2]",
+        "[]"
+      ],
+      "correct_index": 3,
+      "explanation": "7 and then 5 still exceed 4; removing 5 yields the valid empty window.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-shrink_once-1",
+        "family": "cog-shrink_once-repair-trace",
+        "components": [
+          "dsa.sliding_window.restore_window_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "shrink_once",
+        "instruction": "For longest contiguous subarray with sum≤K and nonnegative inputs, expanding right can violate the sum constraint by more than one element. Remove left elements repeatedly until sum≤K. Only then update the best valid length. This is a property of this nonnegative-input contract; negative values can invalidate the monotone two-pointer argument.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "Shrink until valid",
+          "goal": "See why a single removal is not always enough.",
+          "scenarios": [
+            {
+              "label": "Several removals",
+              "setup": "An expanded window has exceeded its sum limit. Restore validity before recording length.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "2, 3, 8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "The sum exceeds the limit. Which action preserves the rule?",
+                  "options": [
+                    "Record this window as valid",
+                    "Remove 2 from the left"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Keep shrinking until the sum is within the limit.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "3, 8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "3, 8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "The sum exceeds the limit. Which action preserves the rule?",
+                  "options": [
+                    "Record this window as valid",
+                    "Remove 3 from the left"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Keep shrinking until the sum is within the limit.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "The sum exceeds the limit. Which action preserves the rule?",
+                  "options": [
+                    "Record this window as valid",
+                    "Remove 8 from the left"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Keep shrinking until the sum is within the limit.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "empty"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "empty"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "Is the current window valid?",
+                  "options": [
+                    "Yes, sum ≤ limit",
+                    "No, every window must be nonempty"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The sum constraint holds; an empty window is allowed as an intermediate state.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "empty"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "7"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "One removal",
+              "setup": "An expanded window has exceeded its sum limit. Restore validity before recording length.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "4, 2, 3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "The sum exceeds the limit. Which action preserves the rule?",
+                  "options": [
+                    "Record this window as valid",
+                    "Remove 4 from the left"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Keep shrinking until the sum is within the limit.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "2, 3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Window",
+                      "value": "2, 3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "Is the current window valid?",
+                  "options": [
+                    "Yes, sum ≤ limit",
+                    "No, every window must be nonempty"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The sum constraint holds; an empty window is allowed as an intermediate state.",
+                  "next_state": [
+                    {
+                      "label": "Window",
+                      "value": "2, 3"
+                    },
+                    {
+                      "label": "Sum",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Limit",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sliding_window",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-shrink_once-valid-suffix",
+      "type": "mcq",
+      "topic": "sliding window",
+      "difficulty": "medium",
+      "question": "A valid window is [1,2], K=5. Append 4. After removing 1, the sum is 6. What should happen next?",
+      "options": [
+        "Record length 2 as valid",
+        "Remove 2, leaving [4]",
+        "Append another value",
+        "Stop scanning forever"
+      ],
+      "correct_index": 1,
+      "explanation": "Removing 2 restores sum≤5.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-shrink_once-1",
+        "family": "cog-shrink_once-valid-suffix",
+        "components": [
+          "dsa.sliding_window.restore_window_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "shrink_once",
+        "instruction": "For longest contiguous subarray with sum≤K and nonnegative inputs, expanding right can violate the sum constraint by more than one element. Remove left elements repeatedly until sum≤K. Only then update the best valid length. This is a property of this nonnegative-input contract; negative values can invalidate the monotone two-pointer argument."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sliding_window",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-shrink_once-longest-boundary",
+      "type": "mcq",
+      "topic": "sliding window",
+      "difficulty": "medium",
+      "question": "For nonnegative [2,2,6] with K=4, what is the maximum length of a valid contiguous nonempty subarray?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "[2,2] is valid; any subarray containing 6 is invalid.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-shrink_once-1",
+        "family": "cog-shrink_once-longest-boundary",
+        "components": [
+          "dsa.sliding_window.restore_window_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "shrink_once"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sliding_window",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-shrink_once-many-removals",
+      "type": "mcq",
+      "topic": "sliding window",
+      "difficulty": "medium",
+      "question": "For K=6, a window contains [1,1,1,5]. How many leftmost removals are needed to restore validity?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "Sum 8 must decrease by 2, requiring two removals of 1.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-shrink_once-1",
+        "family": "cog-shrink_once-many-removals",
+        "components": [
+          "dsa.sliding_window.restore_window_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "shrink_once"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sliding_window",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-shrink_once-constraint-contract",
+      "type": "mcq",
+      "topic": "sliding window",
+      "difficulty": "medium",
+      "question": "Why can a sum≤K sliding-window shrink rule fail on arrays containing negative values?",
+      "options": [
+        "Removing a negative can increase the sum",
+        "The array length becomes negative",
+        "The pointers cannot move",
+        "Integer addition stops working"
+      ],
+      "correct_index": 0,
+      "explanation": "The monotonicity argument relies on nonnegative inputs.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-shrink_once-1",
+        "family": "cog-shrink_once-constraint-contract",
+        "components": [
+          "dsa.sliding_window.restore_window_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "shrink_once"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sliding_window",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-shrink_once-distinct-window",
+      "type": "mcq",
+      "topic": "sliding window",
+      "difficulty": "medium",
+      "question": "A different task keeps at most two distinct values. After adding C, the window is [A,A,B,C]. What must be removed from the left before the window becomes valid?",
+      "options": [
+        "One A only",
+        "Both A occurrences",
+        "B only",
+        "C only from the left"
+      ],
+      "correct_index": 1,
+      "explanation": "Removing one A still leaves A, B and C. Both A values must be removed.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-shrink_once-1",
+        "family": "cog-shrink_once-distinct-window",
+        "components": [
+          "dsa.sliding_window.restore_window_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "shrink_once"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sliding_window",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-visited_on_discovery-diamond-queue",
+      "type": "mcq",
+      "topic": "graph",
+      "difficulty": "medium",
+      "question": "BFS starts at S; S connects to A and B, both connect to C. A and B are processed before C. If visited is marked only when dequeuing and enqueue checks only visited, how many times can C enter the queue?",
+      "options": [
+        "Once because it is in the queue",
+        "Twice",
+        "Zero times",
+        "Exactly four times"
+      ],
+      "correct_index": 1,
+      "explanation": "Neither parent sees C marked before C is dequeued.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-visited_on_discovery-1",
+        "family": "cog-visited_on_discovery-diamond-queue",
+        "components": [
+          "dsa.graph.discovery_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "visited_on_discovery",
+        "signals": {
+          "0": "visited_on_discovery"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.graph",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-visited_on_discovery-marking-point",
+      "type": "mcq",
+      "topic": "graph",
+      "difficulty": "medium",
+      "question": "To guarantee at most one queue insertion per reachable vertex in ordinary BFS, when should it be marked discovered?",
+      "options": [
+        "Only after its neighbors are processed",
+        "When first enqueued",
+        "After BFS finishes",
+        "Never"
+      ],
+      "correct_index": 1,
+      "explanation": "Marking on insertion prevents subsequent parents from inserting it.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-visited_on_discovery-1",
+        "family": "cog-visited_on_discovery-marking-point",
+        "components": [
+          "dsa.graph.discovery_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "visited_on_discovery",
+        "signals": {
+          "0": "visited_on_discovery"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.graph",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-visited_on_discovery-shared-neighbor",
+      "type": "mcq",
+      "topic": "graph",
+      "difficulty": "medium",
+      "question": "A discovers C and immediately marks it, then B inspects an edge to C. What should B do?",
+      "options": [
+        "Enqueue C again",
+        "Skip the already-discovered C",
+        "Delete C from the graph",
+        "Reset the visited set"
+      ],
+      "correct_index": 1,
+      "explanation": "C is already scheduled for processing.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-visited_on_discovery-1",
+        "family": "cog-visited_on_discovery-shared-neighbor",
+        "components": [
+          "dsa.graph.discovery_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "visited_on_discovery",
+        "instruction": "For ordinary BFS in a finite unweighted graph, mark a node discovered when enqueuing it. Otherwise two parents can enqueue the same node before either copy is processed. This is a queue-management invariant, not a claim that all marking-on-dequeue variants are incorrect: a dequeue-time implementation with an appropriate skip can still be correct."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.graph",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-visited_on_discovery-start-vertex",
+      "type": "mcq",
+      "topic": "graph",
+      "difficulty": "medium",
+      "question": "Before exploring a connected graph using BFS, what should happen to the start vertex?",
+      "options": [
+        "Enqueue and mark discovered",
+        "Enqueue but never mark",
+        "Mark all vertices discovered",
+        "Skip the start"
+      ],
+      "correct_index": 0,
+      "explanation": "Marking the source protects it from being rediscovered through a cycle.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-visited_on_discovery-1",
+        "family": "cog-visited_on_discovery-start-vertex",
+        "components": [
+          "dsa.graph.discovery_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "visited_on_discovery",
+        "instruction": "For ordinary BFS in a finite unweighted graph, mark a node discovered when enqueuing it. Otherwise two parents can enqueue the same node before either copy is processed. This is a queue-management invariant, not a claim that all marking-on-dequeue variants are incorrect: a dequeue-time implementation with an appropriate skip can still be correct."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.graph",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-visited_on_discovery-triangle",
+      "type": "mcq",
+      "topic": "graph",
+      "difficulty": "medium",
+      "question": "In an undirected triangle, BFS starts at A and marks on enqueue. A enqueues B and C. When B processes neighbor C, should it enqueue C?",
+      "options": [
+        "Yes, since C has not necessarily been processed",
+        "No, C is already discovered",
+        "Only if C is larger",
+        "Always enqueue all neighbors"
+      ],
+      "correct_index": 1,
+      "explanation": "Discovered means already queued or processed.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-visited_on_discovery-1",
+        "family": "cog-visited_on_discovery-triangle",
+        "components": [
+          "dsa.graph.discovery_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "visited_on_discovery"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.graph",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-visited_on_discovery-multi-source",
+      "type": "mcq",
+      "topic": "graph",
+      "difficulty": "medium",
+      "question": "Multi-source BFS starts with A and B as sources. Both are enqueued initially. What initial visited state avoids duplicate source insertion?",
+      "options": [
+        "Empty",
+        "Only A",
+        "Both A and B",
+        "Every vertex"
+      ],
+      "correct_index": 2,
+      "explanation": "All initially enqueued sources are already discovered.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-visited_on_discovery-1",
+        "family": "cog-visited_on_discovery-multi-source",
+        "components": [
+          "dsa.graph.discovery_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "visited_on_discovery"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.graph",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-visited_on_discovery-queue-growth",
+      "type": "mcq",
+      "topic": "graph",
+      "difficulty": "medium",
+      "question": "For finite V reachable vertices, ordinary BFS marks when enqueued and only inserts undiscovered neighbors. What upper bound holds for total vertex insertions?",
+      "options": [
+        "V",
+        "2V²",
+        "Unbounded",
+        "Number of edges exactly"
+      ],
+      "correct_index": 0,
+      "explanation": "Each vertex is marked and inserted at most once.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-visited_on_discovery-1",
+        "family": "cog-visited_on_discovery-queue-growth",
+        "components": [
+          "dsa.graph.discovery_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "visited_on_discovery"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.graph",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-visited_on_discovery-alternative-convention",
+      "type": "mcq",
+      "topic": "graph",
+      "difficulty": "medium",
+      "question": "A BFS variant marks on dequeue, discards previously processed duplicate queue entries, and explores each vertex's neighbors once. Is it necessarily wrong for reachability?",
+      "options": [
+        "Yes, all dequeue-time marking is wrong",
+        "No; reachability can still be correct, but queue duplicates may occur",
+        "Yes, it visits no vertices",
+        "It must be DFS"
+      ],
+      "correct_index": 1,
+      "explanation": "A valid alternative convention can preserve reachability while doing additional queue work.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-visited_on_discovery-1",
+        "family": "cog-visited_on_discovery-alternative-convention",
+        "components": [
+          "dsa.graph.discovery_invariant"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "visited_on_discovery"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.graph",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-unreachable_zero_state-impossible-zero",
+      "type": "mcq",
+      "topic": "dp",
+      "difficulty": "medium",
+      "question": "With only coin value 2, the task requires exactly amount 1. What should the DP state represent?",
+      "options": [
+        "0 coins",
+        "Unreachable",
+        "1 coin",
+        "2 coins"
+      ],
+      "correct_index": 1,
+      "explanation": "No number of 2-value coins sums to 1.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-unreachable_zero_state-1",
+        "family": "cog-unreachable_zero_state-impossible-zero",
+        "components": [
+          "dsa.dp.reachable_state_initialization"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "unreachable_zero_state",
+        "signals": {
+          "0": "unreachable_zero_state"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.dp",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-unreachable_zero_state-initial-state",
+      "type": "mcq",
+      "topic": "dp",
+      "difficulty": "medium",
+      "question": "Before processing transitions for minimum exact coin count, which initialization is correct for positive amounts?",
+      "options": [
+        "All zero because no coins used yet",
+        "All unreachable; dp[0]=0",
+        "All one",
+        "All equal to amount"
+      ],
+      "correct_index": 1,
+      "explanation": "Only zero is reachable before using coins.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-unreachable_zero_state-1",
+        "family": "cog-unreachable_zero_state-initial-state",
+        "components": [
+          "dsa.dp.reachable_state_initialization"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "unreachable_zero_state",
+        "signals": {
+          "0": "unreachable_zero_state"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.dp",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-unreachable_zero_state-transition",
+      "type": "mcq",
+      "topic": "dp",
+      "difficulty": "medium",
+      "question": "With coin 3, dp[0]=0 and dp[1] is unreachable. Which transition can establish a valid solution for amount 3?",
+      "options": [
+        "dp[1]+1",
+        "dp[0]+1",
+        "dp[3]+0 from its unreachable state",
+        "Use dp[1]=0"
+      ],
+      "correct_index": 1,
+      "explanation": "Adding a 3-value coin to zero reaches amount 3.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-unreachable_zero_state-1",
+        "family": "cog-unreachable_zero_state-transition",
+        "components": [
+          "dsa.dp.reachable_state_initialization"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "unreachable_zero_state",
+        "instruction": "For minimum coins with positive denominations, dp[0]=0 and all positive amounts start unreachable (infinity or an explicit absent state). A transition from an unreachable amount cannot create a reachable one. Example: with coin 2, amount 1 remains unreachable; amount 2 is reached from amount 0 with one coin. Do not add one to a finite sentinel if it could overflow."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.dp",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-unreachable_zero_state-sentinel",
+      "type": "mcq",
+      "topic": "dp",
+      "difficulty": "medium",
+      "question": "Why should an implementation check that dp[a-c] is reachable before adding one?",
+      "options": [
+        "An unreachable state cannot justify a real solution",
+        "Every dp value is always zero",
+        "Coins can be negative by default",
+        "The array needs sorting"
+      ],
+      "correct_index": 0,
+      "explanation": "The predecessor must represent a real exact amount; a sentinel can also overflow.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-unreachable_zero_state-1",
+        "family": "cog-unreachable_zero_state-sentinel",
+        "components": [
+          "dsa.dp.reachable_state_initialization"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "unreachable_zero_state",
+        "instruction": "For minimum coins with positive denominations, dp[0]=0 and all positive amounts start unreachable (infinity or an explicit absent state). A transition from an unreachable amount cannot create a reachable one. Example: with coin 2, amount 1 remains unreachable; amount 2 is reached from amount 0 with one coin. Do not add one to a finite sentinel if it could overflow."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.dp",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-unreachable_zero_state-odd-amount",
+      "type": "mcq",
+      "topic": "dp",
+      "difficulty": "medium",
+      "question": "Coins are 4 and 6, each reusable. What is the minimum coin count for exact amount 7?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Unreachable"
+      ],
+      "correct_index": 3,
+      "explanation": "Any sum of even denominations is even.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-unreachable_zero_state-1",
+        "family": "cog-unreachable_zero_state-odd-amount",
+        "components": [
+          "dsa.dp.reachable_state_initialization"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "unreachable_zero_state"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.dp",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-unreachable_zero_state-valid-combination",
+      "type": "mcq",
+      "topic": "dp",
+      "difficulty": "medium",
+      "question": "Coins are 3 and 5, reusable. What is the minimum coin count for amount 8?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "Unreachable"
+      ],
+      "correct_index": 2,
+      "explanation": "3+5 reaches 8 with two coins, and neither single coin is 8.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-unreachable_zero_state-1",
+        "family": "cog-unreachable_zero_state-valid-combination",
+        "components": [
+          "dsa.dp.reachable_state_initialization"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "unreachable_zero_state"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.dp",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-unreachable_zero_state-zero-case",
+      "type": "mcq",
+      "topic": "dp",
+      "difficulty": "medium",
+      "question": "For minimum coins to reach amount 0 with any positive denominations, what is the correct value?",
+      "options": [
+        "Unreachable",
+        "0",
+        "1",
+        "The number of denominations"
+      ],
+      "correct_index": 1,
+      "explanation": "The empty selection reaches amount zero.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-unreachable_zero_state-1",
+        "family": "cog-unreachable_zero_state-zero-case",
+        "components": [
+          "dsa.dp.reachable_state_initialization"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "unreachable_zero_state"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.dp",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-unreachable_zero_state-different-objective",
+      "type": "mcq",
+      "topic": "dp",
+      "difficulty": "medium",
+      "question": "A DP counts the number of ways to make an amount rather than minimum cost. Can zero represent an unreachable positive amount in that counting problem?",
+      "options": [
+        "No, zero is never a valid initial value",
+        "Yes, zero ways means unreachable; the base dp[0] is one",
+        "Only if all coins equal one",
+        "The answer must be infinity"
+      ],
+      "correct_index": 1,
+      "explanation": "State representation depends on the recurrence and objective.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-unreachable_zero_state-1",
+        "family": "cog-unreachable_zero_state-different-objective",
+        "components": [
+          "dsa.dp.reachable_state_initialization"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "unreachable_zero_state"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.dp",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-comparison_direction-adjacent-condition",
+      "type": "mcq",
+      "topic": "sorting",
+      "difficulty": "medium",
+      "question": "For ascending bubble sort, when should adjacent elements a[j] and a[j+1] be swapped?",
+      "options": [
+        "When a[j]<a[j+1]",
+        "When a[j]>a[j+1]",
+        "Always",
+        "Never"
+      ],
+      "correct_index": 1,
+      "explanation": "A larger value preceding a smaller one is an inversion.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-comparison_direction-1",
+        "family": "cog-comparison_direction-adjacent-condition",
+        "components": [
+          "dsa.sorting.ordering_relation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "comparison_direction",
+        "signals": {
+          "0": "comparison_direction"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sorting",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-comparison_direction-output-order",
+      "type": "mcq",
+      "topic": "sorting",
+      "difficulty": "medium",
+      "question": "The task asks for ascending order of [4,1,3]. Which output satisfies the request?",
+      "options": [
+        "[4,3,1]",
+        "[1,3,4]",
+        "[3,1,4]",
+        "[4,1,3]"
+      ],
+      "correct_index": 1,
+      "explanation": "Ascending means nondecreasing.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-comparison_direction-1",
+        "family": "cog-comparison_direction-output-order",
+        "components": [
+          "dsa.sorting.ordering_relation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "comparison_direction",
+        "signals": {
+          "0": "comparison_direction"
+        }
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sorting",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-comparison_direction-pair-trace",
+      "type": "mcq",
+      "topic": "sorting",
+      "difficulty": "medium",
+      "question": "For [7,2], an ascending adjacent comparison detects 7>2. What should the pair become?",
+      "options": [
+        "[7,2]",
+        "[2,7]",
+        "[2,2]",
+        "[7,7]"
+      ],
+      "correct_index": 1,
+      "explanation": "Swapping removes the inversion and preserves the elements.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-comparison_direction-1",
+        "family": "cog-comparison_direction-pair-trace",
+        "components": [
+          "dsa.sorting.ordering_relation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "comparison_direction",
+        "instruction": "In an ascending adjacent-swap sort, if left>right, swap the pair. If left≤right, it is already in order. This is a local invariant: an inversion has the larger value before the smaller one. Descending order uses the opposite comparison. Stability for equal keys is a separate contract."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sorting",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-comparison_direction-equal-keys",
+      "type": "mcq",
+      "topic": "sorting",
+      "difficulty": "medium",
+      "question": "In a stable ascending sort, two records have equal keys. What should happen to their relative input order?",
+      "options": [
+        "Reverse it",
+        "Preserve it",
+        "Delete one record",
+        "Randomize it"
+      ],
+      "correct_index": 1,
+      "explanation": "Stability means equal-key records keep their original order.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-comparison_direction-1",
+        "family": "cog-comparison_direction-equal-keys",
+        "components": [
+          "dsa.sorting.ordering_relation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "comparison_direction",
+        "instruction": "In an ascending adjacent-swap sort, if left>right, swap the pair. If left≤right, it is already in order. This is a local invariant: an inversion has the larger value before the smaller one. Descending order uses the opposite comparison. Stability for equal keys is a separate contract."
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sorting",
+        "estimated_minutes": 5
+      }
+    },
+    {
+      "id": "cog-comparison_direction-negative-order",
+      "type": "mcq",
+      "topic": "sorting",
+      "difficulty": "medium",
+      "question": "Which is the ascending order of [0,-3,8,-1]?",
+      "options": [
+        "[8,0,-1,-3]",
+        "[-3,-1,0,8]",
+        "[-1,-3,0,8]",
+        "[0,8,-3,-1]"
+      ],
+      "correct_index": 1,
+      "explanation": "-3 is the smallest, then -1, then 0 and 8.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-comparison_direction-1",
+        "family": "cog-comparison_direction-negative-order",
+        "components": [
+          "dsa.sorting.ordering_relation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "comparison_direction"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sorting",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-comparison_direction-pass-invariant",
+      "type": "mcq",
+      "topic": "sorting",
+      "difficulty": "medium",
+      "question": "In a left-to-right ascending bubble-sort pass across an unsorted interval, larger adjacent elements move right. Which element is guaranteed at the interval's right end after the pass?",
+      "options": [
+        "The minimum",
+        "The maximum",
+        "The first input element always",
+        "An arbitrary value"
+      ],
+      "correct_index": 1,
+      "explanation": "Each swap moves the larger value right; the maximum eventually reaches the end.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-comparison_direction-1",
+        "family": "cog-comparison_direction-pass-invariant",
+        "components": [
+          "dsa.sorting.ordering_relation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "comparison_direction"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sorting",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-comparison_direction-descending-contrast",
+      "type": "mcq",
+      "topic": "sorting",
+      "difficulty": "medium",
+      "question": "For a task explicitly requiring descending order, when is an adjacent pair out of order?",
+      "options": [
+        "left<right",
+        "left>right",
+        "left==right always",
+        "Never"
+      ],
+      "correct_index": 0,
+      "explanation": "Descending order requires left≥right.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-comparison_direction-1",
+        "family": "cog-comparison_direction-descending-contrast",
+        "components": [
+          "dsa.sorting.ordering_relation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "comparison_direction"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sorting",
+        "estimated_minutes": 3
+      }
+    },
+    {
+      "id": "cog-comparison_direction-permutation-check",
+      "type": "mcq",
+      "topic": "sorting",
+      "difficulty": "medium",
+      "question": "An ascending-sort program returns [1,1,3] for input [3,2,1]. Is it correct?",
+      "options": [
+        "Yes, it is ascending",
+        "No, it lost the value 2 and duplicated 1",
+        "Yes, all sorted outputs may change values",
+        "No, because the first value should be 3"
+      ],
+      "correct_index": 1,
+      "explanation": "Sorting must satisfy both order and preservation of the input multiset.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-comparison_direction-1",
+        "family": "cog-comparison_direction-permutation-check",
+        "components": [
+          "dsa.sorting.ordering_relation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "comparison_direction"
+      },
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "dsa.sorting",
+        "estimated_minutes": 3
+      }
+    }
+  ]
+}
