@@ -33,8 +33,10 @@ function pack(spec,folder){
 }
 function replaceOnce(path,oldValue,newValue){
   const source=readFileSync(path,"utf8");
-  if(source.split(oldValue).length!==2) throw new Error("Upstream patch anchor changed: "+path);
-  writeFileSync(path,source.replace(oldValue,newValue));
+  const candidates=[oldValue,oldValue.replace(/\n/g,"\r\n")];
+  const match=candidates.find(candidate=>source.split(candidate).length===2);
+  if(!match) throw new Error("Upstream patch anchor changed: "+path);
+  writeFileSync(path,source.replace(match,newValue));
 }
 try {
   pack("browsercc@0.1.1","browsercc");
@@ -79,7 +81,9 @@ try {
       const jdks=JSON.parse(fullJdks);
       const java21=jdks["21"]||jdks.find?.(entry=>String(entry.major)==="21");
       if(!java21) throw new Error("Java 21 entry missing from Ristretto jdks.json");
-      writeFileSync(jdksPath,JSON.stringify({"21":java21},null,2)+"\n");
+      // Ristretto's installer consumes the manifest as an array; keep only the
+      // Java 21 entry without changing the upstream schema.
+      writeFileSync(jdksPath,JSON.stringify([java21],null,2)+"\n");
       writeFileSync(languagesPath,"{}\n");
       run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
       run(npmCommand,[...npmPrefix,"run","build:runtime"],web);

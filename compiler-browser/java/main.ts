@@ -34,7 +34,9 @@ addEventListener("message", async (event: MessageEvent) => {
   parent.postMessage({protocol, type:"phase", id:m.id, phase:"initializing"},event.origin);
   deadline(240000);
   try {
-    const [url, assets] = await Promise.all([loadWorker(),loadRuntime(21,()=>{},"java")]);
+    const [url, assets] = await Promise.all([loadWorker(),loadRuntime(21,({loaded,total}) => {
+      parent.postMessage({protocol, type:"runtime-progress", id:m.id, loaded, total}, event.origin);
+    },"java")]);
     if (finished) return;
     worker = new Worker(url,{type:"module"});
     worker.onerror = () => finish("unavailable");

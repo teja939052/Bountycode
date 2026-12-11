@@ -7,7 +7,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { runBrowserCode, type RuntimeProgress } from "../services/browserCompiler";
+import { runBrowserCode, type RuntimePhase, type RuntimeProgress } from "../services/browserCompiler";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = { title: string; description: string; code: string; stdin: string };
@@ -61,6 +61,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState<RuntimeProgress | null>(null);
+  const [phase, setPhase] = useState<RuntimePhase>("connecting");
   const [fullscreen, setFullscreen] = useState(false);
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [editor, setEditor] = useState<any>(null);
@@ -105,16 +106,16 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const run = async () => {
     const executionId = ++executionRef.current;
     abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
-    setRunning(true); setOutput(""); setError(""); setProgress(null);
+    setRunning(true); setOutput(""); setError(""); setProgress(null); setPhase("connecting");
     try {
-      const result = await runBrowserCode(language, code, stdin, controller.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); });
+      const result = await runBrowserCode(language, code, stdin, controller.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); });
       if (executionId !== executionRef.current) return;
       setOutput(result.stdout || "(program completed with no output)");
       if (result.stderr || result.compile_error || result.exit_code !== 0) setError(result.compile_error || result.stderr || `Program exited with code ${result.exit_code}.`);
-    } catch (err) { if (!controller.signal.aborted && executionId === executionRef.current) setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); }
+    } catch (err) { if (!controller.signal.aborted && executionId === executionRef.current) { setPhase("failed"); setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); } }
     finally { if (!controller.signal.aborted && executionId === executionRef.current) setRunning(false); }
   };
-  const stop = () => { executionRef.current += 1; abortRef.current?.abort(); setRunning(false); setProgress(null); };
+  const stop = () => { executionRef.current += 1; abortRef.current?.abort(); setRunning(false); setProgress(null); setPhase("cancelled"); };
   const reset = () => { stop(); updateCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };
   const upload = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; event.target.value = ""; if (file.size > 120000) { setError("Source file exceeds the 120 KB upload limit."); return; } const reader = new FileReader(); reader.onerror = () => setError("Could not read the source file."); reader.onload = () => updateCode(String(reader.result || "")); reader.readAsText(file); };
@@ -129,6 +130,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   }, [code, stdin, running, storageKey]);
 
   return <div className="min-h-screen bg-[#f7faf7] text-[#17211b]">
+    <div className="sr-only" aria-live="polite">Runtime phase: {phase}</div>
     <header className="border-b border-[#dfe9e2] bg-white/90 backdrop-blur sticky top-0 z-30"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6"><a href="/" className="flex items-center gap-3" aria-label="BountyCode home"><img src="/assets/logo/bountycode-icon.svg" className="h-9 w-9" alt="" /><span className="font-display text-lg font-extrabold tracking-tight">bounty<span className="text-[#1f7a5c]">code</span><i className="text-[#d6a553]">.</i></span></a><nav className="hidden items-center gap-6 text-sm font-semibold text-[#526158] md:flex"><a href="/#learning" className="hover:text-[#1f7a5c]">Learn</a><a href="/prepare" className="hover:text-[#1f7a5c]">Prepare</a><span className="text-[#1f7a5c]">Online Compiler</span></nav><div className="flex items-center gap-2"><a href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[#526158] hover:bg-[#eef6f0] sm:inline-flex">Sign in</a><a href="/register" className="rounded-full bg-[#1f7a5c] px-4 py-2 text-sm font-bold text-white hover:bg-[#185d46]">Start learning</a></div></div></header>
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
       <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#1f7a5c]">Powered by BountyForge</p><h1 className="max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">{hasLanguage ? meta.name : "Free"} online compiler</h1><p className="mt-3 max-w-2xl text-base leading-7 text-[#5f6e65]">Write, compile and execute {meta.name} directly in your browser. Your draft stays on this device; official assessment grading remains server-verified.</p></div><div className="flex flex-wrap gap-2 text-xs font-semibold text-[#526158]"><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">No installation</span><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">No signup</span><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">Four languages</span></div></div>

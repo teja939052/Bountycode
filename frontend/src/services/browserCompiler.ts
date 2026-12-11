@@ -8,6 +8,7 @@ export type PracticeResult = {
 };
 export type VisibleCase = { input: string; expected: string; isHidden?: boolean; is_hidden?: boolean };
 export type RuntimeProgress = { loaded: number; total: number; cached?: boolean };
+export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
@@ -45,7 +46,7 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
     exit_code: r.exit_code as number, execution_time: r.execution_time,
     source: "browser-practice", verified: false };
 }
-export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<PracticeResult> {
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
@@ -65,6 +66,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let handshakeTimer: number | undefined;
     let lifecycleTimer: number | undefined;
     let executionTimer: number | undefined;
+    let executionPhaseStarted = false;
     const cleanup = () => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
       if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
@@ -95,7 +97,10 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       } else if (sent && message.id === id && message.type === "unavailable") {
         finish(new Error("Browser runtime unavailable. Your code is saved; try again or use an external compiler."));
       } else if (sent && message.id === id && message.type === "phase") {
-        if (message.phase === "executing" || message.phase === "running") {
+        onPhase?.(message.phase as RuntimePhase);
+        if ((message.phase === "executing" || message.phase === "running") && !executionPhaseStarted) {
+          executionPhaseStarted = true;
+          if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
           if (executionTimer !== undefined) clearTimeout(executionTimer);
           executionTimer = window.setTimeout(() => finish(new Error("Program execution timed out. Stop the run and try a smaller program.")), 10000);
         }
