@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Reserved interview-style application questions; independent review and lesson release required.",
+  "questions": [
+    {
+      "id": "concept.interview.plan.pseudocode.010.v1",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "Loop bounds",
+      "difficulty": "medium",
+      "skill_id": "pseudocode.off_by_one_detection",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "pseudocode.off_by_one_detection",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.pseudocode.010.v1",
+        "version": "1.0.0",
+        "planning_id": "plan.pseudocode.010",
+        "skill_id": "pseudocode.off_by_one_detection"
+      },
+      "question": "A log processor must read exactly the last three entries of a zero-indexed array of length 8. FOR ... TO includes both endpoints. Which loop is safe?",
+      "options": [
+        "FOR i FROM 5 TO 8",
+        "FOR i FROM 4 TO 6",
+        "FOR i FROM 5 TO 7",
+        "FOR i FROM 6 TO 7"
+      ],
+      "correct_index": 2,
+      "explanation": "The last three indices are 5, 6 and 7. Index 8 is outside the array; starting at 4 includes an unwanted entry."
+    },
+    {
+      "id": "concept.interview.expand.pattern.binary-search.01.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Sorted search",
+      "difficulty": "medium",
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.binary-search.01.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.binary-search.01",
+        "skill_id": "dsa.binary_search"
+      },
+      "question": "A sorted array contains [2, 4, 7, 11, 18, 25]. An exact search uses lower bound with l=0, r=6, mid=floor((l+r)/2). Target is 12. What must it return?",
+      "options": [
+        "Index 4 because 18 is next larger",
+        "Index 3 because 11 is closest",
+        "Index 6 because 12 is absent",
+        "-1 after checking equality at the lower bound"
+      ],
+      "correct_index": 3,
+      "explanation": "Lower bound ends at index 4 (18). Equality fails, so exact search returns -1."
+    },
+    {
+      "id": "concept.interview.expand.pattern.binary-search.05.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Lower bound",
+      "difficulty": "medium",
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.binary-search.05.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.binary-search.05",
+        "skill_id": "dsa.binary_search"
+      },
+      "question": "Sorted inventory prices are [10, 20, 20, 20, 40]. Insert a new price of 20 before every existing 20. What zero-based insertion index should lower_bound return?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "The first value greater than or equal to 20 is at index 1."
+    },
+    {
+      "id": "concept.interview.expand.pattern.binary-search.06.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Upper bound",
+      "difficulty": "medium",
+      "skill_id": "dsa.binary_search",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.binary_search",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.binary-search.06.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.binary-search.06",
+        "skill_id": "dsa.binary_search"
+      },
+      "question": "A leaderboard stores sorted scores [30, 40, 40, 40, 90]. To count scores strictly above 40 using n - upper_bound(40), what zero-based boundary should be used?",
+      "options": [
+        "1",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "Upper bound skips equal values and points to 90 at index 4. The count is 5 - 4 = 1."
+    },
+    {
+      "id": "concept.interview.plan.sql.011.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "LEFT JOIN",
+      "difficulty": "medium",
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.left_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.011",
+        "skill_id": "sql.left_join"
+      },
+      "question": "A report uses Customers LEFT JOIN Orders ON Customers.id=Orders.customer_id. Unique customer IDs are 10,20,30. Orders contain customer IDs 10,10,30. What is COUNT(*) and COUNT(Orders.id), assuming Orders.id is NOT NULL?",
+      "options": [
+        "3 and 3",
+        "4 and 3",
+        "4 and 4",
+        "3 and 2"
+      ],
+      "correct_index": 1,
+      "explanation": "Customer 10 contributes two rows, 20 one NULL-extended row, 30 one row. COUNT(*) counts four; COUNT(Orders.id) ignores NULL."
+    },
+    {
+      "id": "concept.interview.plan.sql.012.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "RIGHT JOIN",
+      "difficulty": "medium",
+      "skill_id": "sql.right_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.right_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.012.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.012",
+        "skill_id": "sql.right_join"
+      },
+      "question": "Employees has department IDs 1,1,2. Departments has unique IDs 1,2,3. Employees RIGHT JOIN Departments ON Employees.department_id=Departments.id is used to find unstaffed departments. Which result is correct?",
+      "options": [
+        "Three rows; no NULL employee fields",
+        "Four rows; department 3 has NULL employee fields",
+        "Three rows; department 3 omitted",
+        "Four rows; department 1 has NULL employee fields"
+      ],
+      "correct_index": 1,
+      "explanation": "Department 1 matches twice, 2 once, and 3 adds one NULL-extended employee row."
+    },
+    {
+      "id": "concept.interview.plan.sql.013.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "FULL JOIN",
+      "difficulty": "medium",
+      "skill_id": "sql.full_outer_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.full_outer_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.013.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.013",
+        "skill_id": "sql.full_outer_join"
+      },
+      "question": "Two systems have unique nonnull product IDs A={101,102,104}, B={102,103,104}. A FULL OUTER JOIN on product ID reconciles them. How many rows have a missing side?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "102 and 104 match; 101 is A-only and 103 B-only. Two rows have exactly one missing side."
+    },
+    {
+      "id": "concept.interview.plan.quant.006.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Percentages",
+      "difficulty": "medium",
+      "skill_id": "aptitude.percentage_fundamentals",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.percentage_fundamentals",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.006",
+        "skill_id": "aptitude.percentage_fundamentals"
+      },
+      "question": "A recruitment test had 500 applicants last year and 625 this year. Relative to last year, by what percentage did applications increase?",
+      "options": [
+        "20%",
+        "25%",
+        "125%",
+        "12.5%"
+      ],
+      "correct_index": 1,
+      "explanation": "125 / 500 × 100 = 25%. The original count is the base."
+    },
+    {
+      "id": "concept.interview.plan.quant.008.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Profit loss",
+      "difficulty": "medium",
+      "skill_id": "aptitude.profit_loss",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.profit_loss",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.008.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.008",
+        "skill_id": "aptitude.profit_loss"
+      },
+      "question": "A retailer sells an item for ₹960 at a profit of 20% on cost price. What was its cost price?",
+      "options": [
+        "₹768",
+        "₹800",
+        "₹1,152",
+        "₹920"
+      ],
+      "correct_index": 1,
+      "explanation": "Selling price = 1.20 × cost, so cost = 960/1.20 = ₹800."
+    },
+    {
+      "id": "concept.interview.expand.os.040.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Find existing deadlocks",
+      "difficulty": "medium",
+      "skill_id": "os.deadlocks",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.deadlocks",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.040.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.040",
+        "skill_id": "os.deadlocks"
+      },
+      "question": "In a wait-for graph for single-instance resources, P1 waits for P2, P2 waits for P3, and P3 waits for P2. No external release or preemption is possible. Which processes form the deadlock cycle?",
+      "options": [
+        "P1 only",
+        "P1 and P3",
+        "P2 and P3",
+        "All three are on the cycle"
+      ],
+      "correct_index": 2,
+      "explanation": "P2 → P3 → P2 is the cycle. P1 is blocked behind it, not on the cycle."
+    },
+    {
+      "id": "concept.interview.expand.os.041.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Abort a deadlock participant",
+      "difficulty": "medium",
+      "skill_id": "os.deadlocks",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.deadlocks",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.041.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.041",
+        "skill_id": "os.deadlocks"
+      },
+      "question": "Two database transactions form a deadlock. The DBMS chooses T2 as victim, rolls it back and releases its locks. Which statement is correct?",
+      "options": [
+        "T1 must also be rolled back in every case",
+        "T1 may proceed; T2 must be retried if its work is still needed",
+        "T2's uncommitted changes must remain committed",
+        "This prevents every future deadlock"
+      ],
+      "correct_index": 1,
+      "explanation": "Rollback releases T2's locks, breaking this cycle. T1 can proceed if no other blocker remains; retry T2 according to application policy."
+    },
+    {
+      "id": "concept.interview.plan.java.012.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "References",
+      "difficulty": "medium",
+      "skill_id": "java.classes_objects_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.classes_objects_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.012.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.012",
+        "skill_id": "java.classes_objects_java"
+      },
+      "question": "In Java, class Box has int value. After Box a=new Box(); a.value=5; Box b=a; b.value=9; b=new Box(); b.value=12; what is a.value?",
+      "options": [
+        "5",
+        "9",
+        "12",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "Both references initially point to one Box. The write through b changes that object; reassigning b does not change a."
+    },
+    {
+      "id": "concept.interview.plan.java.015.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Static members",
+      "difficulty": "medium",
+      "skill_id": "java.static_keyword",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.static_keyword",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.015.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.015",
+        "skill_id": "java.static_keyword"
+      },
+      "question": "A Java class Counter has static int total=0; int local=0; and a constructor that increments both. After Counter a=new Counter(); Counter b=new Counter(); what are Counter.total and a.local?",
+      "options": [
+        "1,1",
+        "2,2",
+        "2,1",
+        "1,2"
+      ],
+      "correct_index": 2,
+      "explanation": "The static total is shared and incremented twice. Each object has its own local field."
+    },
+    {
+      "id": "concept.interview.expand.c.types.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Integer division and remainder",
+      "difficulty": "medium",
+      "skill_id": "c.type_casting_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.type_casting_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.types.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.types.02",
+        "skill_id": "c.type_casting_c"
+      },
+      "question": "Under C17, int x=-17, y=5; what are x/y and x%y?",
+      "options": [
+        "-4,3",
+        "-3,-2",
+        "-3,2",
+        "-4,-2"
+      ],
+      "correct_index": 1,
+      "explanation": "Quotient truncates toward zero to -3. Remainder = -17 - (-3*5) = -2."
+    },
+    {
+      "id": "concept.interview.plan.dbms.003.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Foreign keys",
+      "difficulty": "medium",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.dbms.003",
+        "skill_id": "sql.constraints"
+      },
+      "question": "Orders.customer_id is a NOT NULL foreign key to Customers.id, with no UNIQUE constraint on Orders.customer_id. Customer 42 exists. What can the database accept?",
+      "options": [
+        "Only one order for customer 42",
+        "Many orders for customer 42, but no order for a nonexistent customer at constraint checking",
+        "Any nonnull customer ID",
+        "Only an order whose primary key equals 42"
+      ],
+      "correct_index": 1,
+      "explanation": "A foreign key enforces a valid parent reference, not uniqueness of the child column."
+    },
+    {
+      "id": "concept.interview.plan.cn.002.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "TCP IP model",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.002",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "A client sends HTTP over TCP over IP. Which protocol provides a reliable ordered byte stream, and which routes packets across networks?",
+      "options": [
+        "HTTP then TCP",
+        "TCP then IP",
+        "IP then HTTP",
+        "Link then TCP"
+      ],
+      "correct_index": 1,
+      "explanation": "TCP provides the reliable ordered byte stream at transport; IP handles addressing and packet delivery at internet layer."
+    },
+    {
+      "id": "concept.interview.plan.quant.012.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Ratio",
+      "difficulty": "medium",
+      "skill_id": "aptitude.quantitative",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.quantitative",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.012.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.012",
+        "skill_id": "aptitude.quantitative"
+      },
+      "question": "A team splits a ₹1,200 bonus in ratio 2:3:5. What is the difference between the largest and smallest shares?",
+      "options": [
+        "₹240",
+        "₹360",
+        "₹600",
+        "₹120"
+      ],
+      "correct_index": 1,
+      "explanation": "Ten ratio units, each ₹120. Largest 600 minus smallest 240 equals 360."
+    }
+  ]
+}
