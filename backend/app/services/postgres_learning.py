@@ -29,7 +29,6 @@ from app.repositories.learning import (
     SkillRepository,
     MasterySnapshotRepository,
 )
-from app.services.mission_lifecycle import MissionState, transition as mission_transition
 from app.repositories.gamification import (
     GamificationProfileRepository,
     XPEventLedgerRepository,
@@ -478,6 +477,30 @@ class PostgresLearningService:
                 except Exception as exc:
                     logger.warning("Auto-diagnosis failed for %s: %s", user_id, exc)
 
+            # Derive review context from the owned assessment session, never client flags.
+            from app.services.retrieval_policy import family, delayed_eligible, distractor_diagnosis, targeted_retest_eligible, linked_failures
+            question_family = family(released) if eligible else None
+            misconception_candidate = distractor_diagnosis(released, submitted_answer, passed) if independent and activity_type == "assessment" else None
+            retention_verified = False
+            verified_repair = None
+            if independent and passed and activity_type == "assessment":
+                from app.models.learning import LearningSession
+                from app.services.evidence_aggregate import independent_rows
+                bound = await session.get(LearningSession, assessment_session_id)
+                review_id = (bound.simulation_states or {}).get("review_card_id") if bound and bound.user_id == user_id and bound.state == "independent_assessment" and bound.lesson_id == "released-assessment:" + question_id and bound.content_version == content_version and (bound.simulation_states or {}).get("encounter_id") == str(encounter_id_obj) and not bound.completed else None
+                repair_context = (bound.simulation_states or {}).get("repair_mission_id") if bound and bound.user_id == user_id and bound.state == "independent_assessment" and bound.lesson_id == "released-assessment:" + question_id and bound.content_version == content_version and (bound.simulation_states or {}).get("encounter_id") == str(encounter_id_obj) and not bound.completed else None
+                if repair_context:
+                    mission = (await session.execute(select(RepairMission).where(
+                        RepairMission.id == UUID(repair_context), RepairMission.user_id == user_id,
+                        RepairMission.skill_id == skill_uuid, RepairMission.status.in_(["open","in_progress"])
+                    ).with_for_update())).scalar_one_or_none()
+                    if mission and targeted_retest_eligible(released, await linked_failures(session, user_id, mission), await independent_rows(session, user_id, skill_uuid)):
+                        verified_repair = mission
+                if review_id:
+                    card = await self.review_card_repo.get_by_user_and_problem(user_id, str(skill_uuid))
+                    if card and str(card.id) == review_id:
+                        retention_verified = delayed_eligible(released, await independent_rows(session, user_id, skill_uuid), card.next_review, datetime.now(timezone.utc))
+
             # 3. Create attempt record
             evidence_type = ("independent" if independent else "assisted") if eligible else "unverified"
             attempt = await self.attempt_repo.create({
@@ -505,6 +528,10 @@ class PostgresLearningService:
                     "difficulty": released.get("difficulty") if eligible else None,
                     "trust_status": "TRUSTED" if eligible else "UNVERIFIED",
                     "server_graded": eligible,
+                    "question_family": question_family,
+                    "retention_verified": retention_verified,
+                    "repair_resolution_verified": verified_repair is not None,
+                    "misconception_candidate": misconception_candidate,
                     "verification_version": activity_data.get("verification_version"),
                     "source_bank": activity_data.get("source_bank"),
                     "assessment_session_id": str(assessment_session_id),
@@ -526,7 +553,10 @@ class PostgresLearningService:
                     "hints_used": hints_used,
                     "attempt_number": attempt_number,
                     "diagnosis_codes": diagnosis_codes,
-                    "repair_id": None,  # set below if repair opens
+                    "misconception_candidate": misconception_candidate,
+                    "retention_verified": retention_verified,
+                    "repair_resolution_verified": verified_repair is not None,
+                    "repair_id": str(verified_repair.id) if verified_repair else None,  # set below if repair opens
                     "question_id": question_id,
                 },
                 "evidence_type": evidence_type,
@@ -653,74 +683,23 @@ class PostgresLearningService:
                             "tier": "repair",
                             "estimated_minutes": 15,
                         })
-                        repair_id = mission.id
-                        # Update evidence with repair_id
-                        await session.execute(
-                            update(LearningEvidence)
-                            .where(LearningEvidence.id == evidence.id)
-                            .values(evidence_data={
-                                **evidence.evidence_data,
-                                "repair_id": str(repair_id),
-                            })
-                        )
+                        existing_mission = mission
+                    repair_id = existing_mission.id
+                    # Link every independent failure, including later failures, to the obligation.
+                    await session.execute(
+                        update(LearningEvidence).where(LearningEvidence.id == evidence.id)
+                        .values(evidence_data={**evidence.evidence_data, "repair_id": str(repair_id)})
+                    )
                 except Exception as exc:
                     logger.exception("Repair write failed for %s", user_id)
                     raise
 
-            # ── Mission lifecycle transitions ──
-            # Completion driven by canonical activity completion, not client click.
-            # Start: first activity for a skill with a planned repair mission → in_progress
-            # Complete: passed activity for a skill with an in-progress repair mission → completed
-            if independent and activity_type == "retest" and passed and activity_data.get("retest_verified") is True:
-                try:
-                    open_mission = await self.repair_repo.get_open_by_user_and_skill(user_id, skill_uuid)
-                    if open_mission:
-                        now = datetime.now(timezone.utc)
-                        mission_state = MissionState(
-                            id=str(open_mission.id),
-                            content_id=str(open_mission.id),
-                            version="v1",
-                            status=open_mission.status or "planned",
-                            revision=getattr(open_mission, "revision", 0),
-                            session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                            started_at=open_mission.started_at,
-                            finished_at=open_mission.finished_at,
-                            evidence_id=str(evidence.id),
-                            actual_seconds=time_spent if time_spent > 0 else None,
-                        )
-                        if passed and mission_state.status == "in_progress":
-                            mission_state = mission_transition(
-                                mission_state,
-                                event="complete",
-                                expected_revision=mission_state.revision,
-                                now=now,
-                                session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                                evidence_id=str(evidence.id),
-                                actual_seconds=time_spent if time_spent > 0 else None,
-                                canonical_completion=True,
-                            )
-                            await self.repair_repo.update(str(open_mission.id), {
-                                "status": mission_state.status,
-                                "revision": mission_state.revision,
-                                "finished_at": mission_state.finished_at,
-                            })
-                        elif not passed and mission_state.status == "planned":
-                            mission_state = mission_transition(
-                                mission_state,
-                                event="start",
-                                expected_revision=mission_state.revision,
-                                now=now,
-                                session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                                eligible=True,
-                            )
-                            await self.repair_repo.update(str(open_mission.id), {
-                                "status": mission_state.status,
-                                "revision": mission_state.revision,
-                                "session_id": str(encounter_id_obj) if encounter_id_obj else None,
-                                "started_at": mission_state.started_at,
-                            })
-                except Exception as exc:
-                    logger.warning("Mission lifecycle transition failed for %s: %s", user_id, exc)
+            # A reviewed, session-bound targeted retest may resolve this exact obligation.
+            # Never close by client flag or a generic correct answer on the same skill.
+            if verified_repair is not None:
+                verified_repair.status = "completed"
+                verified_repair.completed_at = datetime.now(timezone.utc)
+                await session.flush()
 
             # 8. Gamification / XP — shares this session, never commits independently
             diamonds = 0
@@ -766,6 +745,9 @@ class PostgresLearningService:
             "mastery_before": mastery_before,
             "mastery_after": mastery_after,
             "diagnosis_codes": diagnosis_codes,
+            "misconception_candidate": misconception_candidate,
+            "retention_verified": retention_verified,
+            "repair_resolution_verified": verified_repair is not None,
             "repair_id": str(repair_id) if repair_id else None,
             "event_id": str(attempt.id),
             "fingerprint": fingerprint,
