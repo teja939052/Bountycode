@@ -63,9 +63,11 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let sent = false;
     let settled = false;
     let handshakeTimer: number | undefined;
+    let lifecycleTimer: number | undefined;
     let executionTimer: number | undefined;
     const cleanup = () => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
+      if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
       if (executionTimer !== undefined) clearTimeout(executionTimer);
       window.removeEventListener("message", receive);
       signal?.removeEventListener("abort", cancel);
@@ -85,19 +87,24 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (message.type === "ready" && !sent) {
         sent = true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
-        executionTimer = window.setTimeout(() => finish(new Error("Program execution timed out. Stop the run and try a smaller program.")), 120000);
+        lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin }, origin);
       } else if (sent && message.id === id && message.type === "result") {
         try { finish(undefined, normalizePracticeResult(message.result)); }
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
       } else if (sent && message.id === id && message.type === "unavailable") {
         finish(new Error("Browser runtime unavailable. Your code is saved; try again or use an external compiler."));
+      } else if (sent && message.id === id && message.type === "phase") {
+        if (message.phase === "executing" || message.phase === "running") {
+          if (executionTimer !== undefined) clearTimeout(executionTimer);
+          executionTimer = window.setTimeout(() => finish(new Error("Program execution timed out. Stop the run and try a smaller program.")), 10000);
+        }
       } else if (sent && message.id === id && message.type === "runtime-progress" &&
           Number.isInteger(message.loaded) && Number.isInteger(message.total) && message.loaded >= 0 && message.loaded <= message.total) {
         onProgress?.({ loaded: message.loaded, total: message.total });
       }
     };
-    handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 45000);
+    handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 60000);
     window.addEventListener("message", receive);
     signal?.addEventListener("abort", cancel, { once: true });
     document.body.appendChild(frame);

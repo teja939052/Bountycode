@@ -117,7 +117,9 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
   }});
   let running = false;
   try {
+    send({type:"phase", phase:"initializing"});
     if (language === "python") {
+      send({type:"phase", phase:"initializing"});
       const {loadPyodide} = await import("./vendor/pyodide/pyodide.mjs");
       const py = await loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href});
       const bytes = new TextEncoder().encode(stdin);
@@ -134,7 +136,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       for (const key of ["fetch","XMLHttpRequest","WebSocket","EventSource","WebTransport","Worker","SharedWorker","BroadcastChannel","indexedDB","caches","importScripts","postMessage"]) {
         try { Object.defineProperty(self,key,{value:undefined,writable:false,configurable:false}); } catch { /* CSP remains the network boundary */ }
       }
-      running = true; send({type:"running"});
+      running = true; send({type:"phase", phase:"executing"}); send({type:"running"});
       try {
         // Compile explicitly, then execute in fresh Python globals.
         py.globals.set("__bf_source", code);
@@ -149,7 +151,9 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
         else { stderr = (stderr+"\n"+message).slice(0,CAP); result(1); }
       }
     } else if (language === "c" || language === "cpp") {
+      send({type:"phase", phase:"downloading"});
       await installChunkedRuntimeFetch();
+      send({type:"phase", phase:"compiling"});
       const [{compile},{WASI,File,OpenFile,ConsoleStdout}] = await Promise.all([
         import("./vendor/browsercc/dist/index.js"), import("./vendor/wasi/dist/index.js")
       ]);
@@ -162,7 +166,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
         new ConsoleStdout(b=>append("stderr",err.decode(b,{stream:true})))];
       const wasi = new WASI([],[],fds);
       const instance = await WebAssembly.instantiate(build.module,{wasi_snapshot_preview1:wasi.wasiImport});
-      running = true; send({type:"running"});
+      running = true; send({type:"phase", phase:"executing"}); send({type:"running"});
       const status = wasi.start(instance);
       append("stdout",out.decode()); append("stderr",err.decode());
       result(typeof status==="number"?status:0);

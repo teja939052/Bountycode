@@ -31,7 +31,8 @@ addEventListener("message", async (event: MessageEvent) => {
       finish("result",124);
     },ms);
   }
-  deadline(150000);
+  parent.postMessage({protocol, type:"phase", id:m.id, phase:"initializing"},event.origin);
+  deadline(240000);
   try {
     const [url, assets] = await Promise.all([loadWorker(),loadRuntime(21,()=>{},"java")]);
     if (finished) return;
@@ -41,6 +42,7 @@ addEventListener("message", async (event: MessageEvent) => {
       if(e.id!==1 || finished) return;
       if(e.type==="phase") {
         phase=e.phase;
+        parent.postMessage({protocol, type:"phase", id:m.id, phase:e.phase},event.origin);
         if(phase==="running") deadline(10000);
       } else if(e.type==="output") {
         if(stdout.length+stderr.length+e.text.length>65536) {
