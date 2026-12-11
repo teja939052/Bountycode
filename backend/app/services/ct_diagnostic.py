@@ -251,7 +251,9 @@ async def create_diagnostic_session(
             raise ValueError(f"unknown_ct_skill: {skill_id}")
 
         # Select initial questions (diagnostic purpose only)
-        questions = _select_initial_questions(skill_id, user_id, session)
+        questions = _select_initial_questions(skill_id, user_id, session, objective_id=objective_id)
+        if not questions:
+            raise ValueError("no_trusted_diagnostic_questions")
 
         # Create durable session row
         diag_repo = DiagnosticSessionRepository(session)
@@ -577,6 +579,10 @@ async def _complete_diagnostic_session_tx(
         # Already completed — return cached result, no duplicate evidence
         return _build_completion_result(diag, user_id, str(diag.skill_id))
 
+    if diag.status != "in_progress" or not diag.questions:
+        raise ValueError("session_not_eligible_for_completion")
+    if any(qid not in (diag.answers or {}) for qid in diag.questions):
+        raise ValueError("diagnostic_answers_incomplete")
     diag.status = "completed"
     diag.completed_at = datetime.now(timezone.utc)
 
@@ -609,7 +615,7 @@ async def _complete_diagnostic_session_tx(
             skill_id=str(skill_uuid),
             observations=observations,
             parameters=DEFAULT_BKT_PARAMETERS,
-            min_distinct_questions=1,
+            min_distinct_questions=3,
             mastery_threshold=0.80,
         )
 
@@ -954,6 +960,7 @@ def _select_initial_questions(
     skill_id: str,
     user_id: str,
     session: AsyncSession,
+    objective_id: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     """Select the initial diagnostic questions for a skill.
 
@@ -966,6 +973,7 @@ def _select_initial_questions(
     questions = [
         q for q in questions
         if q.get("trust_status") == "trusted"
+        and (objective_id is None or q.get("objective_id") == objective_id)
     ]
     if not questions:
         return []
