@@ -1,3 +1,4 @@
+import {matchesLearningBinding} from "./learningBindingIdentity";
 export const transferModes={
  experiment:["Choose a changed input or small concrete example.","Predict the output or behavior before checking.","Explain the rule and trace relevant operations.","Record the observed result or state that you have not checked it.","Compare prediction with observation. Explain any discrepancy and an edge case."],
  system:["Choose a concrete resource, component or situation.","Predict observable behavior.","Explain component responsibilities and how information moves.","Record a safe demonstration or written walkthrough.","Explain which assumption matters and what happens if it changes."],
@@ -13,5 +14,5 @@ export const blankTransfer=():TransferDraft=>["","","","",""];
 export const predictionReady=(d:TransferDraft)=>d.slice(0,3).every(v=>v.trim().length>0);
 export const reflectionReady=(d:TransferDraft,kind:CheckKind|null)=>predictionReady(d)&&kind!==null&&d.slice(3).every(v=>v.trim().length>0);
 export function transferAllowed(enabled:boolean,phase:string,lesson:{id:string;version?:string;skill_id?:string},step:{step_type:string;step_id?:string;content?:string},binding:{version:string;skillId:string}|undefined):boolean{
- return enabled&&phase==="learn"&&!!binding&&lesson.version===binding.version&&lesson.skill_id===binding.skillId&&step.step_type==="explain"&&step.step_id===lesson.id+":transfer"&&typeof step.content==="string"&&!!step.content.trim();
+ return enabled&&phase==="learn"&&matchesLearningBinding(lesson,binding)&&step.step_type==="explain"&&step.step_id===lesson.id+":transfer"&&typeof step.content==="string"&&!!step.content.trim();
 }

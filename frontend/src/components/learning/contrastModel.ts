@@ -1,3 +1,4 @@
+import {matchesLearningBinding} from "./learningBindingIdentity";
 import type {TeachingCase} from "./TeachingCaseLab";
 
 export const normalizeContrastOutput=(value:string)=>value.replace(/\r\n/g,"\n").replace(/\r/g,"\n").replace(/\n$/,"");
@@ -30,5 +31,5 @@ export function comparePredictions(cases:[TeachingCase,TeachingCase],answers:[Pr
 
 // Match authored content version and skill; never enable on assessment phase.
 export function contrastAllowed(enabled:boolean,phase:string,lesson:{version?:string;skill_id?:string},binding:{version:string;skillId:string}|undefined):boolean{
- return enabled&&phase==="learn"&&!!binding&&lesson.version===binding.version&&lesson.skill_id===binding.skillId;
+ return enabled&&phase==="learn"&&matchesLearningBinding(lesson,binding);
 }

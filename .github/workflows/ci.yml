@@ -138,7 +138,7 @@ jobs:
         run: python -m pytest -q tests/test_kinetic_language_examples.py tests/test_batch09_executable_examples.py
 
       - name: Independent assessment and mastery contracts
-        run: python -m pytest -q tests/test_evidence_aggregate.py tests/test_released_assessment.py
+        run: python -m pytest -q tests/test_learning_intelligence.py tests/test_misconception_evidence_gates.py tests/test_discriminating_evidence.py tests/test_evidence_aggregate.py tests/test_released_assessment.py tests/test_mastery_evidence_integrity.py tests/test_concept_assessment_scope.py tests/test_readiness_integration.py
 
       - name: Independent assessment PostgreSQL smoke test
         run: |
@@ -200,6 +200,9 @@ jobs:
 
       - name: Authored deterministic teaching regressions
         run: npx vitest run src/components/learning/foundation-labs/linearSearch.test.ts src/components/learning/foundation-labs/bubbleSort.test.ts src/components/learning/foundation-labs/structureLabs.test.ts src/components/learning/foundation-labs/crossSubject.test.ts src/components/learning/foundation-labs/beginnerDecisions.test.ts src/components/learning/foundation-labs/beginnerLoops.test.ts src/components/learning/foundation-labs/beginnerCollections.test.ts src/components/learning/foundation-labs/ctReasoning.test.ts src/components/learning/foundation-labs/pseudocodeLabs.test.ts src/components/learning/foundation-labs/cMemoryLabs.test.ts src/components/learning/TeachingCaseLab.test.tsx src/components/learning/LanguageTeachingLab.test.tsx src/components/learning/foundation-labs/pythonObjectLabs.test.ts src/components/learning/foundation-labs/patternClosureLabs.test.ts src/components/learning/foundation-labs/patternClosureLabsMore.test.ts src/components/learning/studio/spatial.test.ts src/pages/MockOA.presets.test.ts
+
+      - name: Complete learning workspace regressions
+        run: npm run test:learning
 
       - name: Light-theme accessibility palette regressions
         run: npx vitest run src/components/learning/experience/palette.test.js src/components/learning/experience/demoSchedule.test.ts src/components/learning/experience/journeyDemoModel.test.ts src/utils/returnTo.test.ts

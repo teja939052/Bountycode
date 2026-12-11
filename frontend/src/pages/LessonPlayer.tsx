@@ -1,3 +1,4 @@
+import {matchesLearningBinding} from "../components/learning/learningBindingIdentity";
 import TopicExperiment from '../components/learning/TopicExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
 import LessonMilestone from '../components/learning/LessonMilestone';
@@ -1215,10 +1216,10 @@ export default function LessonPlayer() {
                 })}
               </div>);
               const elimination=eliminationBindingFor(lessonSlug);
-              if(elimination&&eliminationAllowed(import.meta.env.VITE_ENABLE_ELIMINATION_WORKSPACE==="true",phase,step.step_type,step.options.length))
-                return <EliminationWorkspace key={lessonSlug+":"+(step.step_id??currentStep)+":"+JSON.stringify(step.options)} mode={elimination.mode} options={step.options} submitted={showExplanation&&!!answerResult} selectedIndex={selectedAnswer} correct={answerResult?.correct??null} saving={saving}>{optionsView}</EliminationWorkspace>;
-              return binding&&workspaceAllowed(import.meta.env.VITE_ENABLE_REASONING_WORKSPACE==="true",step.step_type,phase,step.options.length)
-                ? <ReasoningWorkspace key={lessonSlug+":"+(step.step_id??currentStep)} mode={binding.mode} submitted={showExplanation&&!!answerResult} correct={answerResult?.correct??null}>{optionsView}</ReasoningWorkspace>
+              if(elimination&&matchesLearningBinding(lesson,elimination)&&eliminationAllowed(import.meta.env.VITE_ENABLE_ELIMINATION_WORKSPACE==="true",phase,step.step_type,step.options.length))
+                return <EliminationWorkspace key={lessonSlug+":"+lesson.version+":"+(step.step_id??currentStep)+":"+JSON.stringify(step.options)} mode={elimination.mode} options={step.options} submitted={showExplanation&&!!answerResult} selectedIndex={selectedAnswer} correct={answerResult?.correct??null} saving={saving}>{optionsView}</EliminationWorkspace>;
+              return binding&&matchesLearningBinding(lesson,binding)&&workspaceAllowed(import.meta.env.VITE_ENABLE_REASONING_WORKSPACE==="true",step.step_type,phase,step.options.length)
+                ? <ReasoningWorkspace key={lessonSlug+":"+lesson.version+":"+(step.step_id??currentStep)+":"+JSON.stringify(step.options)} mode={binding.mode} submitted={showExplanation&&!!answerResult} correct={answerResult?.correct??null}>{optionsView}</ReasoningWorkspace>
                 : optionsView;
             })()}
 
