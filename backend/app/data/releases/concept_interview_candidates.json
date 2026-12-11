@@ -580,6 +580,2862 @@
       ],
       "correct_index": 1,
       "explanation": "Ten ratio units, each ₹120. Largest 600 minus smallest 240 equals 360."
+    },
+    {
+      "id": "concept.interview.plan.python.002.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Numbers",
+      "difficulty": "medium",
+      "skill_id": "coding.types",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.types",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.002",
+        "skill_id": "coding.types"
+      },
+      "question": "In Python 3, a=10**30; b=a+1. What is b-a?",
+      "options": [
+        "0",
+        "1",
+        "OverflowError",
+        "A rounded floating-point value"
+      ],
+      "correct_index": 1,
+      "explanation": "Both values are integers. Python int does not round large integers to floating point."
+    },
+    {
+      "id": "concept.interview.plan.python.003.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Strings",
+      "difficulty": "medium",
+      "skill_id": "coding.strings",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.strings",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.003",
+        "skill_id": "coding.strings"
+      },
+      "question": "Given s=\"cat\", what happens when s[0]=\"b\" is executed?",
+      "options": [
+        "s becomes \"bat\"",
+        "s becomes \"bcat\"",
+        "TypeError",
+        "IndexError"
+      ],
+      "correct_index": 2,
+      "explanation": "Strings are immutable. Create a new string rather than assigning a character."
+    },
+    {
+      "id": "concept.interview.plan.python.004.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Slicing",
+      "difficulty": "medium",
+      "skill_id": "coding.strings",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.strings",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.004.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.004",
+        "skill_id": "coding.strings"
+      },
+      "question": "What does \"abcdef\"[1:6:2] produce?",
+      "options": [
+        "\"bce\"",
+        "\"ace\"",
+        "\"bcdef\"",
+        "\"bdf\""
+      ],
+      "correct_index": 3,
+      "explanation": "Indices 1, 3 and 5 are selected; stop 6 is excluded."
+    },
+    {
+      "id": "concept.interview.plan.python.005.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Lists",
+      "difficulty": "medium",
+      "skill_id": "coding.lists",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.lists",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.005.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.005",
+        "skill_id": "coding.lists"
+      },
+      "question": "Given a=[2,4,6]; a[1:2]=[8,10], what is a?",
+      "options": [
+        "[2,8,10,6]",
+        "[2,8,6]",
+        "[2,4,8,10,6]",
+        "[8,10]"
+      ],
+      "correct_index": 0,
+      "explanation": "Slice assignment replaces the single selected element with both supplied elements."
+    },
+    {
+      "id": "concept.interview.plan.python.006.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Tuples",
+      "difficulty": "medium",
+      "skill_id": "coding.collections",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.collections",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.006",
+        "skill_id": "coding.collections"
+      },
+      "question": "Which expression creates a one-element tuple containing 8?",
+      "options": [
+        "(8)",
+        "(8,)",
+        "[8]",
+        "tuple(8)"
+      ],
+      "correct_index": 1,
+      "explanation": "The comma is required; parentheses alone group the integer."
+    },
+    {
+      "id": "concept.interview.plan.python.007.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Sets",
+      "difficulty": "medium",
+      "skill_id": "coding.sets",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.sets",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.007.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.007",
+        "skill_id": "coding.sets"
+      },
+      "question": "Given s={2,4,6}; s.add(4); s.add(8), what is len(s)?",
+      "options": [
+        "5",
+        "3",
+        "4",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Adding an existing element changes nothing; adding 8 introduces one element."
+    },
+    {
+      "id": "concept.interview.plan.python.008.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Dictionaries",
+      "difficulty": "medium",
+      "skill_id": "coding.dicts",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.dicts",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.008.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.008",
+        "skill_id": "coding.dicts"
+      },
+      "question": "Given d={\"x\":1}; d[\"x\"]=7; d[\"y\"]=7, what is len(d)?",
+      "options": [
+        "3",
+        "1",
+        "7",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation": "Updating a key replaces its value; equal values do not merge distinct keys."
+    },
+    {
+      "id": "concept.interview.plan.python.009.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Mutability",
+      "difficulty": "medium",
+      "skill_id": "python.mutable_immutable",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.mutable_immutable",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.009",
+        "skill_id": "python.mutable_immutable"
+      },
+      "question": "Given a=[1]; b=a; b += [2], what is a?",
+      "options": [
+        "[1,2]",
+        "[1]",
+        "[2]",
+        "An error"
+      ],
+      "correct_index": 0,
+      "explanation": "List in-place addition mutates the list shared by both names."
+    },
+    {
+      "id": "concept.interview.plan.python.010.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Aliasing",
+      "difficulty": "medium",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.010",
+        "skill_id": "python.object_references"
+      },
+      "question": "Given a=[3,5]; b=a; b[0]=9; b=[7], what is a?",
+      "options": [
+        "[3,5]",
+        "[9,5]",
+        "[7]",
+        "[9,7]"
+      ],
+      "correct_index": 1,
+      "explanation": "The first write changes the shared list; rebinding b does not change a."
+    },
+    {
+      "id": "concept.interview.plan.python.011.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Shallow copy",
+      "difficulty": "medium",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.011",
+        "skill_id": "python.object_references"
+      },
+      "question": "Given a=[[1],[2]]; b=a.copy(); b[0].append(9); b.append([3]), what is a?",
+      "options": [
+        "[[1],[2]]",
+        "[[1,9],[2],[3]]",
+        "[[1,9],[2]]",
+        "[[1],[2],[3]]"
+      ],
+      "correct_index": 2,
+      "explanation": "The outer lists differ, but the nested first list is shared."
+    },
+    {
+      "id": "concept.interview.plan.python.012.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Deep copy",
+      "difficulty": "medium",
+      "skill_id": "python.object_references",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "python.object_references",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.012.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.012",
+        "skill_id": "python.object_references"
+      },
+      "question": "Given import copy; a=[[4]]; b=copy.deepcopy(a); b[0].append(8), what is a?",
+      "options": [
+        "[[4,8]]",
+        "[4,8]",
+        "[]",
+        "[[4]]"
+      ],
+      "correct_index": 3,
+      "explanation": "Deep copying this ordinary nested list creates a separate inner list."
+    },
+    {
+      "id": "concept.interview.plan.python.013.v1",
+      "type": "mcq",
+      "topic": "python",
+      "sub_topic": "Truthiness",
+      "difficulty": "medium",
+      "skill_id": "coding.booleans",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.booleans",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.python.013.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.python.013",
+        "skill_id": "coding.booleans"
+      },
+      "question": "In Python, which expression evaluates to False?",
+      "options": [
+        "bool([])",
+        "bool([0])",
+        "bool(\"0\")",
+        "bool(-1)"
+      ],
+      "correct_index": 0,
+      "explanation": "The empty list is false; all three other values are nonempty or nonzero."
+    },
+    {
+      "id": "concept.interview.plan.java.002.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Primitive types",
+      "difficulty": "medium",
+      "skill_id": "coding.types",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.types",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.002",
+        "skill_id": "coding.types"
+      },
+      "question": "int a=7; int b=a; b++; what is a?",
+      "options": [
+        "8",
+        "7",
+        "0",
+        "Compilation error"
+      ],
+      "correct_index": 1,
+      "explanation": "Primitive assignment copies a value; incrementing b does not modify a."
+    },
+    {
+      "id": "concept.interview.plan.java.003.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Conversions",
+      "difficulty": "medium",
+      "skill_id": "coding.types",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.types",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.003",
+        "skill_id": "coding.types"
+      },
+      "question": "Java code int n=2147483647; long m=(long)n+1; what is m?",
+      "options": [
+        "-2147483648",
+        "2147483647",
+        "2147483648",
+        "Compilation error"
+      ],
+      "correct_index": 2,
+      "explanation": "The cast widens n before addition, avoiding int overflow."
+    },
+    {
+      "id": "concept.interview.plan.java.004.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Operators",
+      "difficulty": "medium",
+      "skill_id": "coding.expressions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.expressions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.004.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.004",
+        "skill_id": "coding.expressions"
+      },
+      "question": "Java int a=-19, b=4; what is a%b?",
+      "options": [
+        "1",
+        "3",
+        "-4",
+        "-3"
+      ],
+      "correct_index": 3,
+      "explanation": "The quotient truncates toward zero to -4; remainder -19-(-16)=-3."
+    },
+    {
+      "id": "concept.interview.plan.java.005.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Strings",
+      "difficulty": "medium",
+      "skill_id": "coding.strings",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.strings",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.005.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.005",
+        "skill_id": "coding.strings"
+      },
+      "question": "String s=\"go\"; s.concat(\"od\"); what is s?",
+      "options": [
+        "\"go\"",
+        "\"good\"",
+        "\"od\"",
+        "null"
+      ],
+      "correct_index": 0,
+      "explanation": "concat returns a string; the original binding was not reassigned."
+    },
+    {
+      "id": "concept.interview.plan.java.006.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "StringBuilder",
+      "difficulty": "medium",
+      "skill_id": "coding.strings",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.strings",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.006",
+        "skill_id": "coding.strings"
+      },
+      "question": "StringBuilder b=new StringBuilder(\"ab\"); b.insert(1,\"X\"); b.append(\"!\"); what is b.toString()?",
+      "options": [
+        "\"abX!\"",
+        "\"aXb!\"",
+        "\"Xab!\"",
+        "\"ab\""
+      ],
+      "correct_index": 1,
+      "explanation": "Insert at index 1 shifts b's original second character, then append adds the exclamation."
+    },
+    {
+      "id": "concept.interview.plan.java.007.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Arrays",
+      "difficulty": "medium",
+      "skill_id": "coding.arrays",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.arrays",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.007.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.007",
+        "skill_id": "coding.arrays"
+      },
+      "question": "int[] a=new int[3]; what happens when a[3]=8 executes?",
+      "options": [
+        "Array grows to length 4",
+        "a[2] becomes 8",
+        "ArrayIndexOutOfBoundsException",
+        "Compile-time error"
+      ],
+      "correct_index": 2,
+      "explanation": "Valid indices are 0, 1, 2; Java arrays do not resize on assignment."
+    },
+    {
+      "id": "concept.interview.plan.java.008.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Control flow",
+      "difficulty": "medium",
+      "skill_id": "coding.conditions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.conditions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.008.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.008",
+        "skill_id": "coding.conditions"
+      },
+      "question": "int x=12; if(x>5) x=1; else if(x>10) x=2; else x=3; what is x?",
+      "options": [
+        "2",
+        "3",
+        "12",
+        "1"
+      ],
+      "correct_index": 3,
+      "explanation": "The first true branch executes and the rest of the chain is skipped."
+    },
+    {
+      "id": "concept.interview.plan.java.009.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Methods",
+      "difficulty": "medium",
+      "skill_id": "coding.functions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.functions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.009",
+        "skill_id": "coding.functions"
+      },
+      "question": "A method int twice(int x){return x*2;} is called as int y=twice(6)+1; what is y?",
+      "options": [
+        "13",
+        "12",
+        "7",
+        "6"
+      ],
+      "correct_index": 0,
+      "explanation": "The returned 12 is substituted into the caller expression before adding 1."
+    },
+    {
+      "id": "concept.interview.plan.java.010.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Overloading",
+      "difficulty": "medium",
+      "skill_id": "java.method_overloading",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.method_overloading",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.010",
+        "skill_id": "java.method_overloading"
+      },
+      "question": "Which pair of Java method declarations can coexist in one class?",
+      "options": [
+        "int f(int x) and long f(int x)",
+        "void f(int x) and void f(long x)",
+        "void f(int x) and void f(int y)",
+        "static void f(int x) and void f(int x)"
+      ],
+      "correct_index": 1,
+      "explanation": "Distinct parameter types distinguish overloads; return type, parameter name or static alone do not."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.01.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Exclusive prefix",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.01.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.01",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "For a=[3,-1,4], define P[0]=0 and P[i+1]=P[i]+a[i]. What is P?",
+      "options": [
+        "[3,2,6]",
+        "[0,3,4,8]",
+        "[0,3,2,6]",
+        "[0,3,-1,4]"
+      ],
+      "correct_index": 2,
+      "explanation": "Each next prefix adds one element; the empty prefix is included."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.02.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Inclusive range query",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.02.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.02",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "For a=[5,-2,4,1], P=[0,5,3,7,8]. What is the sum of indices 1 through 2 inclusive?",
+      "options": [
+        "7",
+        "3",
+        "6",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation": "P[3]-P[1]=7-5=2, covering -2 and 4."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.03.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Prefix count",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.03.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.03",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "In a=[2,5,6,7,8], an exclusive prefix counts evens. How many evens are in inclusive range [1,4]?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "The range [5,6,7,8] includes two even values; subtract the earlier prefix count."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.04.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Prefix XOR",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.04.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.04",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "For a=[6,3,5,3], what is XOR of indices 1 through 3 inclusive?",
+      "options": [
+        "0",
+        "5",
+        "3",
+        "6"
+      ],
+      "correct_index": 1,
+      "explanation": "The repeated 3 cancels because XOR is self-inverse, leaving 5."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.05.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Subarray sum with hash map",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.05.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.05",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "How many nonempty contiguous subarrays of [1,-1,1,-1] sum to zero?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_index": 2,
+      "explanation": "Prefixes are [0,1,0,1,0]. Equal-prefix pairs number 3 choose 2 plus 2 choose 2 = 4."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.06.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "2D prefix",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.06.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.06",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "For matrix rows [1,2,3], [4,5,6], [7,8,9], what is the sum in rows 1..2 and columns 0..1 (zero-based, inclusive)?",
+      "options": [
+        "28",
+        "20",
+        "12",
+        "24"
+      ],
+      "correct_index": 3,
+      "explanation": "The rectangle contains 4,5,7,8. Four-corner inclusion-exclusion yields 24."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.07.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Range update markers",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.07.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.07",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "For an array of length 5, add 7 to indices 1..3 inclusive. Which difference markers are required?",
+      "options": [
+        "D[1]+=7; D[4]-=7",
+        "D[1]+=7; D[3]-=7",
+        "D[0]+=7; D[4]-=7",
+        "D[1]-=7; D[4]+=7"
+      ],
+      "correct_index": 0,
+      "explanation": "The negative marker belongs immediately after the inclusive end."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.08.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Reconstruct values",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.08.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.08",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "Original array [10,10,10,10] has difference markers [0,3,0,-3,0] for updates. What is the updated array?",
+      "options": [
+        "[10,13,10,7]",
+        "[10,13,13,10]",
+        "[0,3,3,0]",
+        "[13,13,13,13]"
+      ],
+      "correct_index": 1,
+      "explanation": "Running marker sum is [0,3,3,0]. Add each to the corresponding original value."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.09.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Boundary cancellation",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.09.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.09",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "Add 4 to indices 0..1, then add 4 to indices 2..3. What is the net difference marker at index 2?",
+      "options": [
+        "4",
+        "-4",
+        "0",
+        "8"
+      ],
+      "correct_index": 2,
+      "explanation": "The first range stops with -4 at index 2; the second starts with +4 there."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.10.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Multiple updates",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.10.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.10",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "A zero array length 4 receives +3 on [0,2] and -1 on [1,3]. What is the final array?",
+      "options": [
+        "[3,3,3,-1]",
+        "[2,2,2,0]",
+        "[3,-1,-1,-1]",
+        "[3,2,2,-1]"
+      ],
+      "correct_index": 3,
+      "explanation": "Combine overlapping contributions at indices 1 and 2, with only the relevant update at each endpoint."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.11.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Prefix versus window",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.11.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.11",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "An immutable array receives thousands of arbitrary inclusive sum queries. Which strategy gives O(1) per query after O(n) preprocessing?",
+      "options": [
+        "Exclusive prefix sums",
+        "One fixed-width rolling sum",
+        "Sorting each requested slice",
+        "Linear scan per query"
+      ],
+      "correct_index": 0,
+      "explanation": "Stored prefixes allow each arbitrary interval to be evaluated using two prefix entries."
+    },
+    {
+      "id": "concept.interview.expand.pattern.prefix.12.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Integer overflow",
+      "difficulty": "medium",
+      "skill_id": "dsa.prefix_sum",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.prefix_sum",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.prefix.12.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.prefix.12",
+        "skill_id": "dsa.prefix_sum"
+      },
+      "question": "A Java array contains 100000 integers, each at most 1000000000 and nonnegative. Which accumulator safely holds their sum?",
+      "options": [
+        "int",
+        "long",
+        "short",
+        "byte"
+      ],
+      "correct_index": 1,
+      "explanation": "The sum can be 10^14, above int range but within signed long; widen before addition."
+    },
+    {
+      "id": "concept.interview.plan.sql.001.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "SELECT",
+      "difficulty": "medium",
+      "skill_id": "sql.select_projection",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.select_projection",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.001.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.001",
+        "skill_id": "sql.select_projection"
+      },
+      "question": "A table has rows (1,'A'), (2,'A'), (3,'B'). SELECT category FROM T without DISTINCT produces how many rows?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "Projection retains all input rows unless duplicate elimination is requested."
+    },
+    {
+      "id": "concept.interview.plan.sql.002.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "WHERE",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.002",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "T contains x values 3, NULL, 8. How many rows satisfy WHERE x<>3?",
+      "options": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ],
+      "correct_index": 3,
+      "explanation": "Only 8 evaluates TRUE. Comparing NULL with 3 gives UNKNOWN, which WHERE rejects."
+    },
+    {
+      "id": "concept.interview.plan.sql.003.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "NULL",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.003",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "Which predicate selects rows with missing phone numbers in SQL?",
+      "options": [
+        "phone IS NULL",
+        "phone = NULL",
+        "phone <> NULL",
+        "phone = 0"
+      ],
+      "correct_index": 0,
+      "explanation": "IS NULL tests missingness; ordinary equality with NULL yields UNKNOWN."
+    },
+    {
+      "id": "concept.interview.plan.sql.005.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "ORDER BY",
+      "difficulty": "medium",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.005.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.005",
+        "skill_id": "sql.order_by_sorting"
+      },
+      "question": "A leaderboard needs deterministic sorting by score descending, then unique id ascending. Which clause is correct?",
+      "options": [
+        "ORDER BY score ASC, id DESC",
+        "ORDER BY score DESC, id ASC",
+        "ORDER BY score DESC",
+        "ORDER BY id ASC, score DESC"
+      ],
+      "correct_index": 1,
+      "explanation": "The unique secondary key resolves equal scores without changing the primary order."
+    },
+    {
+      "id": "concept.interview.plan.sql.006.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "DISTINCT",
+      "difficulty": "medium",
+      "skill_id": "sql.select_projection",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.select_projection",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.006",
+        "skill_id": "sql.select_projection"
+      },
+      "question": "Rows (A,1),(A,2),(A,1),(B,1) are projected by SELECT DISTINCT category, qty. How many tuples remain?",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "1"
+      ],
+      "correct_index": 2,
+      "explanation": "DISTINCT compares the whole projected pair, leaving A1, A2 and B1."
+    },
+    {
+      "id": "concept.interview.plan.sql.007.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "GROUP BY",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.007.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.007",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "Sales rows are (east,4),(west,3),(east,6). SELECT region,SUM(amount) FROM Sales GROUP BY region returns which group totals?",
+      "options": [
+        "east 4; west 3; east 6",
+        "east 13; west 13",
+        "One row with 13",
+        "east 10; west 3"
+      ],
+      "correct_index": 3,
+      "explanation": "Each region receives its own aggregate; east contains 4+6."
+    },
+    {
+      "id": "concept.interview.plan.sql.009.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Aggregate functions",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.sql.009",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "A table contains amounts 10, NULL, 20. What are COUNT(*), COUNT(amount), AVG(amount)?",
+      "options": [
+        "3,2,15",
+        "3,3,10",
+        "2,2,15",
+        "3,2,10"
+      ],
+      "correct_index": 0,
+      "explanation": "COUNT(*) counts rows; COUNT(amount) and AVG(amount) ignore NULL."
+    },
+    {
+      "id": "concept.interview.plan.os.001.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Processes",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.001.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.001",
+        "skill_id": "os.process_management"
+      },
+      "question": "A user starts the same executable twice. Which statement is true?",
+      "options": [
+        "The second process must share all writable memory",
+        "Two running process instances can have separate address spaces",
+        "The executable file is itself a single running process",
+        "Only one instance can exist"
+      ],
+      "correct_index": 1,
+      "explanation": "A program file is passive; processes are running instances with their own execution state."
+    },
+    {
+      "id": "concept.interview.plan.os.002.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Threads",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.002",
+        "skill_id": "os.process_management"
+      },
+      "question": "Two threads of one process typically share which resource?",
+      "options": [
+        "Their current stack pointer",
+        "Their instruction pointer",
+        "The process address space",
+        "Their private call stacks"
+      ],
+      "correct_index": 2,
+      "explanation": "Threads share process memory, but maintain separate execution state and stacks."
+    },
+    {
+      "id": "concept.interview.plan.os.003.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Context switching",
+      "difficulty": "medium",
+      "skill_id": "os.process_scheduling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_scheduling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.003",
+        "skill_id": "os.process_scheduling"
+      },
+      "question": "A CPU stops running thread A and resumes thread B. What must the scheduler preserve to resume A correctly later?",
+      "options": [
+        "Only A's executable file name",
+        "Only its network address",
+        "Nothing if both threads share memory",
+        "A's execution context, including registers and instruction position"
+      ],
+      "correct_index": 3,
+      "explanation": "The saved execution context enables continuation of the interrupted thread."
+    },
+    {
+      "id": "concept.interview.plan.os.004.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "System calls",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.operating_systems",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.operating_systems",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.004.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.004",
+        "skill_id": "cs_fundamentals.operating_systems"
+      },
+      "question": "A user program requests that the OS open a protected file. Which operation is necessary for the kernel to enforce access permissions?",
+      "options": [
+        "A system call or equivalent controlled kernel entry",
+        "A direct write to kernel memory",
+        "A compiler optimization",
+        "A context switch to another user process in every case"
+      ],
+      "correct_index": 0,
+      "explanation": "A controlled kernel entry requests the protected service; another process need not run."
+    },
+    {
+      "id": "concept.interview.plan.os.006.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Scheduling SJF",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.006",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "Three CPU-only jobs arrive at time 0 with bursts 7,2,4. Under nonpreemptive SJF, what is their burst order?",
+      "options": [
+        "7,4,2",
+        "2,4,7",
+        "4,2,7",
+        "2,7,4"
+      ],
+      "correct_index": 1,
+      "explanation": "SJF selects the shortest ready burst first, then repeats when the job finishes."
+    },
+    {
+      "id": "concept.interview.plan.os.007.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Round robin",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.007.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.007",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "Jobs A and B arrive at time 0 in that order with bursts 5 and 2. Quantum=3, no switch cost. Which execution order occurs?",
+      "options": [
+        "A(5),B(2)",
+        "B(2),A(5)",
+        "A(3),B(2),A(2)",
+        "A(3),A(2),B(2)"
+      ],
+      "correct_index": 2,
+      "explanation": "After its quantum, unfinished A goes to the queue tail; B then completes."
+    },
+    {
+      "id": "concept.interview.plan.os.008.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Priority scheduling",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.008.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.008",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "Low-priority ready jobs never run because high-priority arrivals keep coming. Which technique directly addresses this?",
+      "options": [
+        "Increasing only high-priority job priorities",
+        "Disabling all interrupts",
+        "Using more virtual memory",
+        "Aging waiting jobs' priorities"
+      ],
+      "correct_index": 3,
+      "explanation": "Aging raises priority with waiting, mitigating starvation."
+    },
+    {
+      "id": "concept.interview.plan.os.009.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Waiting time",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.009",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "A CPU-only process arrives at t=2, runs for 5 total time units and completes at t=11. What is its total ready-queue waiting time?",
+      "options": [
+        "4",
+        "9",
+        "6",
+        "5"
+      ],
+      "correct_index": 0,
+      "explanation": "Turnaround is 11-2=9. With no I/O, subtract 5 running units."
+    },
+    {
+      "id": "concept.interview.plan.os.010.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Turnaround time",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.010",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "A job arrives at time 3, first runs at 6, and completes at 14. What is its turnaround time?",
+      "options": [
+        "8",
+        "11",
+        "3",
+        "14"
+      ],
+      "correct_index": 1,
+      "explanation": "Turnaround spans arrival to completion, 14-3=11; response time is 3."
+    },
+    {
+      "id": "concept.interview.plan.os.011.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Synchronization",
+      "difficulty": "medium",
+      "skill_id": "os.concurrency_synchronization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.concurrency_synchronization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.os.011",
+        "skill_id": "os.concurrency_synchronization"
+      },
+      "question": "Two threads each execute a non-atomic counter increment from initial value 0. Both read 0 before either writes. What can happen?",
+      "options": [
+        "Final value must be 2",
+        "Final value must be 0",
+        "Final value is 1 instead of 2",
+        "The OS prevents both reads"
+      ],
+      "correct_index": 2,
+      "explanation": "Both compute 1 and overwrite each other's result. A synchronization mechanism can prevent the lost update."
+    },
+    {
+      "id": "concept.interview.plan.cn.001.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "OSI model",
+      "difficulty": "medium",
+      "skill_id": "networking.osi_model",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.osi_model",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.001.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.001",
+        "skill_id": "networking.osi_model"
+      },
+      "question": "In the OSI model, which layer is primarily responsible for logical addressing and routing?",
+      "options": [
+        "Transport",
+        "Session",
+        "Physical",
+        "Network"
+      ],
+      "correct_index": 3,
+      "explanation": "Layer 3 is the network layer; routing is its function."
+    },
+    {
+      "id": "concept.interview.plan.cn.003.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "Ethernet",
+      "difficulty": "medium",
+      "skill_id": "networking.switching",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.switching",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.003",
+        "skill_id": "networking.switching"
+      },
+      "question": "Two hosts are in the same Ethernet VLAN. Which address is used by a switch to forward a known unicast frame?",
+      "options": [
+        "Destination MAC address",
+        "Destination TCP port",
+        "HTTP Host header",
+        "DNS hostname"
+      ],
+      "correct_index": 0,
+      "explanation": "An Ethernet switch forwards frames using link-layer destination addresses."
+    },
+    {
+      "id": "concept.interview.plan.cn.004.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "MAC addresses",
+      "difficulty": "medium",
+      "skill_id": "networking.switching",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.switching",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.004.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.004",
+        "skill_id": "networking.switching"
+      },
+      "question": "A laptop randomizes its Wi-Fi MAC address. What conclusion is valid?",
+      "options": [
+        "Its IP address must permanently change",
+        "MAC addresses cannot serve as immutable global device identities",
+        "TCP is no longer possible",
+        "The router no longer needs IP addresses"
+      ],
+      "correct_index": 1,
+      "explanation": "MACs identify interfaces within a link context and can change."
+    },
+    {
+      "id": "concept.interview.plan.cn.005.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "ARP",
+      "difficulty": "medium",
+      "skill_id": "networking.ip_addressing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ip_addressing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.005.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.005",
+        "skill_id": "networking.ip_addressing"
+      },
+      "question": "An IPv4 host sends a packet to a remote subnet through its default gateway. Which IP does it normally resolve using ARP?",
+      "options": [
+        "The remote destination's IPv4 address",
+        "The DNS server's IP in every case",
+        "The gateway's local IPv4 address",
+        "The host's own IP"
+      ],
+      "correct_index": 2,
+      "explanation": "The Ethernet next hop is the local router, so ARP resolves the router's MAC."
+    },
+    {
+      "id": "concept.interview.plan.cn.006.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "IPv4",
+      "difficulty": "medium",
+      "skill_id": "networking.ip_addressing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ip_addressing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.006",
+        "skill_id": "networking.ip_addressing"
+      },
+      "question": "What is the network address of 192.168.7.130/25?",
+      "options": [
+        "192.168.7.0",
+        "192.168.7.130",
+        "192.168.7.255",
+        "192.168.7.128"
+      ],
+      "correct_index": 3,
+      "explanation": "A /25 has blocks of 128 addresses. The address belongs to the block beginning at 128."
+    },
+    {
+      "id": "concept.interview.plan.cn.007.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "Subnetting",
+      "difficulty": "medium",
+      "skill_id": "networking.subnetting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.subnetting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.007.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.007",
+        "skill_id": "networking.subnetting"
+      },
+      "question": "How many conventional usable host addresses are in an IPv4 /27 subnet?",
+      "options": [
+        "30",
+        "32",
+        "62",
+        "27"
+      ],
+      "correct_index": 0,
+      "explanation": "Five host bits give 32 total; subtract network and broadcast addresses under conventional rules."
+    },
+    {
+      "id": "concept.interview.plan.cn.009.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "IPv6",
+      "difficulty": "medium",
+      "skill_id": "networking.ip_addressing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ip_addressing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.009",
+        "skill_id": "networking.ip_addressing"
+      },
+      "question": "Which compressed form is equivalent to 2001:0db8:0000:0000:0000:0000:0000:0001?",
+      "options": [
+        "2001::db8::1",
+        "2001:db8::1",
+        "2001:db8:1",
+        "2001:db8::10"
+      ],
+      "correct_index": 1,
+      "explanation": "Leading zeros may be omitted and one consecutive zero sequence compressed with ::."
+    },
+    {
+      "id": "concept.interview.plan.cn.010.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "Routing",
+      "difficulty": "medium",
+      "skill_id": "networking.routing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.routing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.010",
+        "skill_id": "networking.routing"
+      },
+      "question": "Routes 10.0.0.0/8, 10.1.0.0/16, and 10.1.2.0/24 all match 10.1.2.9. Which route wins under longest-prefix match?",
+      "options": [
+        "10.0.0.0/8",
+        "10.1.0.0/16",
+        "10.1.2.0/24",
+        "Any at random"
+      ],
+      "correct_index": 2,
+      "explanation": "The /24 has the most matching prefix bits."
+    },
+    {
+      "id": "concept.interview.plan.cn.011.v1",
+      "type": "mcq",
+      "topic": "networking",
+      "sub_topic": "Switching",
+      "difficulty": "medium",
+      "skill_id": "networking.switching",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.switching",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cn.011",
+        "skill_id": "networking.switching"
+      },
+      "question": "A layer-2 switch learns host A's source MAC on port 2. A subsequent frame for A arrives on port 5 in the same VLAN. What does a normal known-unicast switch do?",
+      "options": [
+        "Flood every port",
+        "Send only back through port 5",
+        "Route using the TCP destination port",
+        "Forward toward port 2"
+      ],
+      "correct_index": 3,
+      "explanation": "A learned MAC-to-port entry identifies the known unicast egress port."
+    },
+    {
+      "id": "concept.interview.plan.quant.001.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Number systems",
+      "difficulty": "medium",
+      "skill_id": "aptitude.number_systems",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.number_systems",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.001.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.001",
+        "skill_id": "aptitude.number_systems"
+      },
+      "question": "What is the tens digit of 73649?",
+      "options": [
+        "4",
+        "6",
+        "9",
+        "3"
+      ],
+      "correct_index": 0,
+      "explanation": "Integer division by 10 gives 7364; its remainder modulo 10 is 4."
+    },
+    {
+      "id": "concept.interview.plan.quant.002.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Divisibility",
+      "difficulty": "medium",
+      "skill_id": "aptitude.divisibility_rules",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.divisibility_rules",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.002",
+        "skill_id": "aptitude.divisibility_rules"
+      },
+      "question": "Which number is divisible by both 9 and 4?",
+      "options": [
+        "318",
+        "324",
+        "332",
+        "346"
+      ],
+      "correct_index": 1,
+      "explanation": "324 has digit sum 9 and last two digits 24 divisible by 4."
+    },
+    {
+      "id": "concept.interview.plan.quant.003.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "HCF LCM",
+      "difficulty": "medium",
+      "skill_id": "aptitude.hcf_lcm",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.hcf_lcm",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.003",
+        "skill_id": "aptitude.hcf_lcm"
+      },
+      "question": "Two periodic alarms ring every 18 and 24 minutes. If they ring together now, when is the next simultaneous ring?",
+      "options": [
+        "42 minutes",
+        "6 minutes",
+        "72 minutes",
+        "144 minutes"
+      ],
+      "correct_index": 2,
+      "explanation": "LCM=18×24/gcd(18,24)=432/6=72."
+    },
+    {
+      "id": "concept.interview.plan.quant.004.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Fractions",
+      "difficulty": "medium",
+      "skill_id": "aptitude.fractions_decimals",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.fractions_decimals",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.004.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.004",
+        "skill_id": "aptitude.fractions_decimals"
+      },
+      "question": "A tank is 3/8 full. Add water equal to 1/4 of total capacity. What fraction is now full?",
+      "options": [
+        "4/12",
+        "3/32",
+        "1/2",
+        "5/8"
+      ],
+      "correct_index": 3,
+      "explanation": "Convert 1/4 to 2/8 and add."
+    },
+    {
+      "id": "concept.interview.plan.quant.005.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Decimals",
+      "difficulty": "medium",
+      "skill_id": "aptitude.fractions_decimals",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.fractions_decimals",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.005.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.005",
+        "skill_id": "aptitude.fractions_decimals"
+      },
+      "question": "A measurement is 7.08 m and another is 0.935 m. What is their total?",
+      "options": [
+        "8.015 m",
+        "7.1015 m",
+        "8.105 m",
+        "7.1735 m"
+      ],
+      "correct_index": 0,
+      "explanation": "Align decimal places: 7.080+0.935=8.015."
+    },
+    {
+      "id": "concept.interview.plan.quant.009.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Discount",
+      "difficulty": "medium",
+      "skill_id": "aptitude.marked_price_discounts",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.marked_price_discounts",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.009",
+        "skill_id": "aptitude.marked_price_discounts"
+      },
+      "question": "A ₹2000 item receives successive discounts of 10% and 20%. What is the final price?",
+      "options": [
+        "₹1400",
+        "₹1440",
+        "₹1600",
+        "₹1500"
+      ],
+      "correct_index": 1,
+      "explanation": "Multiply 2000×0.9×0.8=1440. Discounts act on successive bases."
+    },
+    {
+      "id": "concept.interview.plan.quant.010.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Simple interest",
+      "difficulty": "medium",
+      "skill_id": "aptitude.simple_interest",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.simple_interest",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.010",
+        "skill_id": "aptitude.simple_interest"
+      },
+      "question": "₹6000 is invested at 8% annual simple interest for 18 months. What is the interest?",
+      "options": [
+        "₹480",
+        "₹6720",
+        "₹720",
+        "₹864"
+      ],
+      "correct_index": 2,
+      "explanation": "Time is 1.5 years; 6000×0.08×1.5=720."
+    },
+    {
+      "id": "concept.interview.plan.quant.011.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Compound interest",
+      "difficulty": "medium",
+      "skill_id": "aptitude.compound_interest",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.compound_interest",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.011",
+        "skill_id": "aptitude.compound_interest"
+      },
+      "question": "₹5000 earns 10% annually, compounded yearly. What is interest after two years?",
+      "options": [
+        "₹1000",
+        "₹6050",
+        "₹550",
+        "₹1050"
+      ],
+      "correct_index": 3,
+      "explanation": "Balance is 5000×1.1²=6050; subtract principal."
+    },
+    {
+      "id": "concept.interview.plan.quant.013.v1",
+      "type": "mcq",
+      "topic": "aptitude",
+      "sub_topic": "Proportion",
+      "difficulty": "medium",
+      "skill_id": "aptitude.quantitative",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "aptitude.quantitative",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.quant.013.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.quant.013",
+        "skill_id": "aptitude.quantitative"
+      },
+      "question": "For a fixed job, 6 identical workers finish in 12 days. At the same constant rate, how many days do 9 workers take?",
+      "options": [
+        "8",
+        "18",
+        "9",
+        "6"
+      ],
+      "correct_index": 0,
+      "explanation": "Worker-days are constant: 72/9=8, assuming no coordination penalty."
+    },
+    {
+      "id": "concept.interview.plan.cpp.002.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Const correctness",
+      "difficulty": "medium",
+      "skill_id": "cpp.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.002",
+        "skill_id": "cpp.encapsulation"
+      },
+      "question": "Given const std::vector<int>& v, which operation is permitted for a nonempty vector?",
+      "options": [
+        "Assign v[0]=4",
+        "Read v[0]",
+        "Call v.push_back(4)",
+        "Call v.clear()"
+      ],
+      "correct_index": 1,
+      "explanation": "A const reference permits reading, not mutating this vector through that reference."
+    },
+    {
+      "id": "concept.interview.plan.cpp.003.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Overloads",
+      "difficulty": "medium",
+      "skill_id": "coding.functions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.functions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.003",
+        "skill_id": "coding.functions"
+      },
+      "question": "C++ overloads f(int) and f(double) are declared. Which overload is selected for f(3.5)?",
+      "options": [
+        "f(int)",
+        "Ambiguous",
+        "f(double)",
+        "Both execute"
+      ],
+      "correct_index": 2,
+      "explanation": "The literal has type double, so the exact match wins."
+    },
+    {
+      "id": "concept.interview.plan.cpp.004.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Default arguments",
+      "difficulty": "medium",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.004.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.004",
+        "skill_id": "coding.parameters"
+      },
+      "question": "Given int f(int x, int y=4){return x*y;}, what is f(3)?",
+      "options": [
+        "3",
+        "7",
+        "Compilation error",
+        "12"
+      ],
+      "correct_index": 3,
+      "explanation": "The omitted trailing argument uses default 4 at the call."
+    },
+    {
+      "id": "concept.interview.plan.cpp.005.v1",
+      "type": "mcq",
+      "topic": "cpp",
+      "sub_topic": "Namespaces",
+      "difficulty": "medium",
+      "skill_id": "cpp.namespaces",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cpp.namespaces",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cpp.005.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.cpp.005",
+        "skill_id": "cpp.namespaces"
+      },
+      "question": "Two libraries define functions alpha::reset and beta::reset. Which call unambiguously selects beta's function?",
+      "options": [
+        "beta::reset()",
+        "reset()",
+        "alpha::reset()",
+        "beta.reset()"
+      ],
+      "correct_index": 0,
+      "explanation": "Qualified lookup with :: specifies the namespace."
+    },
+    {
+      "id": "concept.interview.expand.foundation.computer-model.01.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Hardware versus software",
+      "difficulty": "easy",
+      "skill_id": "cs_fundamentals.computer_architecture",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.computer_architecture",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.computer-model.01.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.computer-model.01",
+        "skill_id": "cs_fundamentals.computer_architecture"
+      },
+      "question": "A spreadsheet freezes while its laptop keyboard and display continue working. Which item is software?",
+      "options": [
+        "The keyboard",
+        "The spreadsheet program",
+        "The display panel",
+        "The processor"
+      ],
+      "correct_index": 1,
+      "explanation": "Software consists of instructions and programs; the other options are physical components."
+    },
+    {
+      "id": "concept.interview.expand.foundation.computer-model.02.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "CPU, memory and storage",
+      "difficulty": "easy",
+      "skill_id": "cs_fundamentals.cpu_memory_hierarchy",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.cpu_memory_hierarchy",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.computer-model.02.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.computer-model.02",
+        "skill_id": "cs_fundamentals.cpu_memory_hierarchy"
+      },
+      "question": "A document has been saved to SSD and the computer loses power. Which normally retains the saved document?",
+      "options": [
+        "CPU registers",
+        "Ordinary volatile RAM",
+        "SSD storage",
+        "The running process stack in RAM"
+      ],
+      "correct_index": 2,
+      "explanation": "Nonvolatile storage retains saved data; typical RAM and registers lose state."
+    },
+    {
+      "id": "concept.interview.expand.foundation.computer-model.03.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Input, processing and output",
+      "difficulty": "easy",
+      "skill_id": "coding.input_output",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.input_output",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.computer-model.03.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.computer-model.03",
+        "skill_id": "coding.input_output"
+      },
+      "question": "A program reads a temperature in Celsius, computes F=C*9/5+32 and displays F. Which part is processing?",
+      "options": [
+        "Reading the Celsius value",
+        "Displaying Fahrenheit",
+        "Pressing Enter",
+        "Applying the conversion formula"
+      ],
+      "correct_index": 3,
+      "explanation": "Processing transforms the input into the desired output."
+    },
+    {
+      "id": "concept.interview.expand.foundation.computer-model.04.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Bits and bytes",
+      "difficulty": "easy",
+      "skill_id": "cs_fundamentals.computer_architecture",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.computer_architecture",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.computer-model.04.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.computer-model.04",
+        "skill_id": "cs_fundamentals.computer_architecture"
+      },
+      "question": "How many distinct bit patterns can 3 bits represent?",
+      "options": [
+        "8",
+        "6",
+        "3",
+        "9"
+      ],
+      "correct_index": 0,
+      "explanation": "Each bit has two states, so 2^3=8 combinations."
+    },
+    {
+      "id": "concept.interview.expand.foundation.computer-model.05.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Source code versus machine instructions",
+      "difficulty": "easy",
+      "skill_id": "cs_fundamentals.computer_architecture",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.computer_architecture",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.computer-model.05.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.computer-model.05",
+        "skill_id": "cs_fundamentals.computer_architecture"
+      },
+      "question": "A CPU does not directly understand an ordinary C source file. What does it execute?",
+      "options": [
+        "English variable names",
+        "Machine instructions for its instruction set",
+        "The original comments",
+        "The source file's indentation"
+      ],
+      "correct_index": 1,
+      "explanation": "Source must be translated into executable instructions or executed through a suitable runtime."
+    },
+    {
+      "id": "concept.interview.expand.foundation.computer-model.06.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Compiler versus interpreter",
+      "difficulty": "easy",
+      "skill_id": "cs_fundamentals.computer_architecture",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.computer_architecture",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.computer-model.06.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.computer-model.06",
+        "skill_id": "cs_fundamentals.computer_architecture"
+      },
+      "question": "A tool translates source into machine code before the produced program is run. Which activity is this?",
+      "options": [
+        "Keyboard input",
+        "Saving a file",
+        "Compilation",
+        "Displaying output"
+      ],
+      "correct_index": 2,
+      "explanation": "Compilation produces another representation for execution."
+    },
+    {
+      "id": "concept.interview.expand.foundation.computer-model.07.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Build, run and inspect output",
+      "difficulty": "easy",
+      "skill_id": "coding.input_output",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.input_output",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.computer-model.07.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.computer-model.07",
+        "skill_id": "coding.input_output"
+      },
+      "question": "A program should add 7 and 5, but displays 11. What is the most useful first debugging action?",
+      "options": [
+        "Change random lines until it works",
+        "Delete the input file",
+        "Assume the CPU is defective",
+        "Reproduce using that known input and compare the actual and expected values"
+      ],
+      "correct_index": 3,
+      "explanation": "A reproducible small case gives a stable starting point to trace the computation."
+    },
+    {
+      "id": "concept.interview.expand.foundation.computer-model.08.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Compile-time versus runtime errors",
+      "difficulty": "easy",
+      "skill_id": "coding.debugging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.debugging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.computer-model.08.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.computer-model.08",
+        "skill_id": "coding.debugging"
+      },
+      "question": "A Java program compiles successfully but divides an integer by a variable whose value is zero during execution. What kind of failure occurs?",
+      "options": [
+        "Runtime arithmetic exception",
+        "Syntax error at compilation",
+        "Missing source file",
+        "No failure because compilation passed"
+      ],
+      "correct_index": 0,
+      "explanation": "The variable's zero value is encountered at runtime; successful compilation does not rule out execution errors."
+    },
+    {
+      "id": "concept.interview.expand.foundation.state.01.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Literal versus variable",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.state.01.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.state.01",
+        "skill_id": "coding.variables"
+      },
+      "question": "In pseudocode total ← price + 5, which item is a numeric literal?",
+      "options": [
+        "total",
+        "5",
+        "price",
+        "←"
+      ],
+      "correct_index": 1,
+      "explanation": "The literal directly denotes a number; names refer to stored or bound values."
+    },
+    {
+      "id": "concept.interview.expand.foundation.state.02.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Name versus value",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.state.02.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.state.02",
+        "skill_id": "coding.variables"
+      },
+      "question": "Given points ← 12, which item is the variable's name?",
+      "options": [
+        "12",
+        "←",
+        "points",
+        "The whole expression"
+      ],
+      "correct_index": 2,
+      "explanation": "points is the identifier, 12 is its current value."
+    },
+    {
+      "id": "concept.interview.expand.foundation.state.03.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Assignment direction",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.state.03.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.state.03",
+        "skill_id": "coding.variables"
+      },
+      "question": "In pseudocode a←4; b←9; a←b, what is a?",
+      "options": [
+        "4",
+        "13",
+        "0",
+        "9"
+      ],
+      "correct_index": 3,
+      "explanation": "The assignment reads b and writes its value to a."
+    },
+    {
+      "id": "concept.interview.expand.foundation.state.04.v1",
+      "type": "mcq",
+      "topic": "foundations",
+      "sub_topic": "Reassignment",
+      "difficulty": "easy",
+      "skill_id": "coding.variables",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.variables",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.beginner.state.04.v1",
+        "version": "1.0.0",
+        "planning_id": "expand.foundation.state.04",
+        "skill_id": "coding.variables"
+      },
+      "question": "A score begins at 10. Execute score←score+3; score←score*2. What is the final value?",
+      "options": [
+        "26",
+        "23",
+        "16",
+        "13"
+      ],
+      "correct_index": 0,
+      "explanation": "The first assignment changes score to 13. The second uses that updated value."
     }
   ]
 }

@@ -27,7 +27,8 @@ def test_candidate_bank_exact_scope_and_no_draft_authority():
         assert policy.released_scope(s["slug"], s["skill_id"]) is None
         assert resolve_release(raw, {"trust_status": "UNVERIFIED", "serving_status": "UNPUBLISHED"}) is None
         assert not raw.get("companies")
-    assert len(seen) == 17
+    assert len(seen) == len(data["questions"])
+    assert len(seen) >= 101
 
 @pytest.mark.asyncio
 async def test_pass_is_owned_and_exact(monkeypatch):

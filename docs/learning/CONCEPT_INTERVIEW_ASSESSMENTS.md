@@ -9,3 +9,7 @@ The lesson handoff requests a separate concept-scoped catalogue. The canonical a
 Before release: review the content and misconception mappings, verify no exposure through other teaching materials, install current skill records, use existing hash-bound question release review, publish reviewed lessons, run PostgreSQL integration, frontend typecheck and browser tests. These candidates are not published. Add further fresh questions and later independent retention variants per concept. Do not count repeated questions as new evidence.
 
 Verification: exact authored identities and option structures were inspected in the connector. New Python tests are committed but not executed here. Full 2,050 coverage remains outstanding.
+
+## Batch 2
+
+Added 84 distinct concept-bound questions; total 101. Counts: python 12, java 9, dsa 12, sql 7, os 10, networking 9, aptitude 9, cpp 4, foundations 12. Every new binding was resolved from the exact authored lesson title within its registered intake file and compared with its formative question and worked-example prompt. Options and unique IDs checked. Review and runtime verification remain pending; no publication.
