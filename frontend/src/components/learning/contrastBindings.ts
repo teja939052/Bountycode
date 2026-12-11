@@ -1801,6 +1801,750 @@ export const contrastBindings:Readonly<Record<string,ContrastBinding>>={
     "skillId": "dsa.heap",
     "version": "1.0.0",
     "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.01.v3": {
+    "planningId": "expand.pattern.backtracking.01",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.02.v3": {
+    "planningId": "expand.pattern.backtracking.02",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.03.v3": {
+    "planningId": "expand.pattern.backtracking.03",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.04.v3": {
+    "planningId": "expand.pattern.backtracking.04",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.05.v3": {
+    "planningId": "expand.pattern.backtracking.05",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.06.v3": {
+    "planningId": "expand.pattern.backtracking.06",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.07.v3": {
+    "planningId": "expand.pattern.backtracking.07",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.08.v3": {
+    "planningId": "expand.pattern.backtracking.08",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.09.v3": {
+    "planningId": "expand.pattern.backtracking.09",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.10.v3": {
+    "planningId": "expand.pattern.backtracking.10",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.11.v3": {
+    "planningId": "expand.pattern.backtracking.11",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.backtracking.12.v3": {
+    "planningId": "expand.pattern.backtracking.12",
+    "skillId": "dsa.backtracking",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.01.v3": {
+    "planningId": "expand.pattern.bst.01",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.02.v3": {
+    "planningId": "expand.pattern.bst.02",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.03.v3": {
+    "planningId": "expand.pattern.bst.03",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.04.v3": {
+    "planningId": "expand.pattern.bst.04",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.05.v3": {
+    "planningId": "expand.pattern.bst.05",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.06.v3": {
+    "planningId": "expand.pattern.bst.06",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.07.v3": {
+    "planningId": "expand.pattern.bst.07",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.08.v3": {
+    "planningId": "expand.pattern.bst.08",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.09.v3": {
+    "planningId": "expand.pattern.bst.09",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.bst.10.v3": {
+    "planningId": "expand.pattern.bst.10",
+    "skillId": "dsa.bst",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.01.v3": {
+    "planningId": "expand.pattern.dp.01",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.02.v3": {
+    "planningId": "expand.pattern.dp.02",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.03.v3": {
+    "planningId": "expand.pattern.dp.03",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.04.v3": {
+    "planningId": "expand.pattern.dp.04",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.05.v3": {
+    "planningId": "expand.pattern.dp.05",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.06.v3": {
+    "planningId": "expand.pattern.dp.06",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.07.v3": {
+    "planningId": "expand.pattern.dp.07",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.08.v3": {
+    "planningId": "expand.pattern.dp.08",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.09.v3": {
+    "planningId": "expand.pattern.dp.09",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.10.v3": {
+    "planningId": "expand.pattern.dp.10",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.11.v3": {
+    "planningId": "expand.pattern.dp.11",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.12.v3": {
+    "planningId": "expand.pattern.dp.12",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.13.v3": {
+    "planningId": "expand.pattern.dp.13",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.14.v3": {
+    "planningId": "expand.pattern.dp.14",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.15.v3": {
+    "planningId": "expand.pattern.dp.15",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.16.v3": {
+    "planningId": "expand.pattern.dp.16",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.17.v3": {
+    "planningId": "expand.pattern.dp.17",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.18.v3": {
+    "planningId": "expand.pattern.dp.18",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dp.19.v3": {
+    "planningId": "expand.pattern.dp.19",
+    "skillId": "dsa.dp",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.01.v3": {
+    "planningId": "expand.pattern.dsu.01",
+    "skillId": "dsa.union_find",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.02.v3": {
+    "planningId": "expand.pattern.dsu.02",
+    "skillId": "dsa.union_find",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.03.v3": {
+    "planningId": "expand.pattern.dsu.03",
+    "skillId": "dsa.union_find",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.04.v3": {
+    "planningId": "expand.pattern.dsu.04",
+    "skillId": "dsa.union_find",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.05.v3": {
+    "planningId": "expand.pattern.dsu.05",
+    "skillId": "dsa.union_find",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.06.v3": {
+    "planningId": "expand.pattern.dsu.06",
+    "skillId": "dsa.union_find",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.07.v3": {
+    "planningId": "expand.pattern.dsu.07",
+    "skillId": "dsa.union_find",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.08.v3": {
+    "planningId": "expand.pattern.dsu.08",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.09.v3": {
+    "planningId": "expand.pattern.dsu.09",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.10.v3": {
+    "planningId": "expand.pattern.dsu.10",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.dsu.11.v3": {
+    "planningId": "expand.pattern.dsu.11",
+    "skillId": "dsa.union_find",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.01.v3": {
+    "planningId": "expand.pattern.graph-order.01",
+    "skillId": "dsa.topological_sort",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.02.v3": {
+    "planningId": "expand.pattern.graph-order.02",
+    "skillId": "dsa.topological_sort",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.03.v3": {
+    "planningId": "expand.pattern.graph-order.03",
+    "skillId": "dsa.topological_sort",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.04.v3": {
+    "planningId": "expand.pattern.graph-order.04",
+    "skillId": "dsa.topological_sort",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.05.v3": {
+    "planningId": "expand.pattern.graph-order.05",
+    "skillId": "dsa.bfs",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.06.v3": {
+    "planningId": "expand.pattern.graph-order.06",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.07.v3": {
+    "planningId": "expand.pattern.graph-order.07",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.08.v3": {
+    "planningId": "expand.pattern.graph-order.08",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.09.v3": {
+    "planningId": "expand.pattern.graph-order.09",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.10.v3": {
+    "planningId": "expand.pattern.graph-order.10",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.graph-order.11.v3": {
+    "planningId": "expand.pattern.graph-order.11",
+    "skillId": "dsa.graph",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.01.v3": {
+    "planningId": "expand.pattern.greedy.01",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.02.v3": {
+    "planningId": "expand.pattern.greedy.02",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.03.v3": {
+    "planningId": "expand.pattern.greedy.03",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.04.v3": {
+    "planningId": "expand.pattern.greedy.04",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.05.v3": {
+    "planningId": "expand.pattern.greedy.05",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.06.v3": {
+    "planningId": "expand.pattern.greedy.06",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.07.v3": {
+    "planningId": "expand.pattern.greedy.07",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.08.v3": {
+    "planningId": "expand.pattern.greedy.08",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.09.v3": {
+    "planningId": "expand.pattern.greedy.09",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.greedy.10.v3": {
+    "planningId": "expand.pattern.greedy.10",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.heap.09.v3": {
+    "planningId": "expand.pattern.heap.09",
+    "skillId": "dsa.heap",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.heap.10.v3": {
+    "planningId": "expand.pattern.heap.10",
+    "skillId": "dsa.heap",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.heap.11.v3": {
+    "planningId": "expand.pattern.heap.11",
+    "skillId": "dsa.heap",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.heap.12.v3": {
+    "planningId": "expand.pattern.heap.12",
+    "skillId": "dsa.heap",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.01.v3": {
+    "planningId": "expand.pattern.intervals.01",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.02.v3": {
+    "planningId": "expand.pattern.intervals.02",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.03.v3": {
+    "planningId": "expand.pattern.intervals.03",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.04.v3": {
+    "planningId": "expand.pattern.intervals.04",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.05.v3": {
+    "planningId": "expand.pattern.intervals.05",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.06.v3": {
+    "planningId": "expand.pattern.intervals.06",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.07.v3": {
+    "planningId": "expand.pattern.intervals.07",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.08.v3": {
+    "planningId": "expand.pattern.intervals.08",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.09.v3": {
+    "planningId": "expand.pattern.intervals.09",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.10.v3": {
+    "planningId": "expand.pattern.intervals.10",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.intervals.11.v3": {
+    "planningId": "expand.pattern.intervals.11",
+    "skillId": "dsa.greedy",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.scan.11.v3": {
+    "planningId": "expand.pattern.scan.11",
+    "skillId": "dsa.arrays",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.scan.12.v3": {
+    "planningId": "expand.pattern.scan.12",
+    "skillId": "dsa.arrays",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.scan.13.v3": {
+    "planningId": "expand.pattern.scan.13",
+    "skillId": "dsa.arrays",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.scan.14.v3": {
+    "planningId": "expand.pattern.scan.14",
+    "skillId": "dsa.arrays",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.scan.15.v3": {
+    "planningId": "expand.pattern.scan.15",
+    "skillId": "dsa.bit_manipulation",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.scan.16.v3": {
+    "planningId": "expand.pattern.scan.16",
+    "skillId": "dsa.bit_manipulation",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.scan.17.v3": {
+    "planningId": "expand.pattern.scan.17",
+    "skillId": "dsa.bit_manipulation",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.scan.18.v3": {
+    "planningId": "expand.pattern.scan.18",
+    "skillId": "dsa.bit_manipulation",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.prefix.13.v3": {
+    "planningId": "expand.pattern.prefix.13",
+    "skillId": "dsa.fenwick_tree",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.prefix.14.v3": {
+    "planningId": "expand.pattern.prefix.14",
+    "skillId": "dsa.fenwick_tree",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.prefix.15.v3": {
+    "planningId": "expand.pattern.prefix.15",
+    "skillId": "dsa.fenwick_tree",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.prefix.16.v3": {
+    "planningId": "expand.pattern.prefix.16",
+    "skillId": "dsa.segment_tree",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.binary-search.14.v3": {
+    "planningId": "expand.pattern.binary-search.14",
+    "skillId": "dsa.binary_search",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.binary-search.15.v3": {
+    "planningId": "expand.pattern.binary-search.15",
+    "skillId": "dsa.binary_search",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.sorting.13.v3": {
+    "planningId": "expand.pattern.sorting.13",
+    "skillId": "dsa.sorting",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.sorting.14.v3": {
+    "planningId": "expand.pattern.sorting.14",
+    "skillId": "dsa.sorting",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.01.v3": {
+    "planningId": "expand.pattern.recursion.01",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.02.v3": {
+    "planningId": "expand.pattern.recursion.02",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.03.v3": {
+    "planningId": "expand.pattern.recursion.03",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.04.v3": {
+    "planningId": "expand.pattern.recursion.04",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.05.v3": {
+    "planningId": "expand.pattern.recursion.05",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.06.v3": {
+    "planningId": "expand.pattern.recursion.06",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.07.v3": {
+    "planningId": "expand.pattern.recursion.07",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.08.v3": {
+    "planningId": "expand.pattern.recursion.08",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.09.v3": {
+    "planningId": "expand.pattern.recursion.09",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.10.v3": {
+    "planningId": "expand.pattern.recursion.10",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.recursion.11.v3": {
+    "planningId": "expand.pattern.recursion.11",
+    "skillId": "dsa.recursion",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.01.v3": {
+    "planningId": "expand.pattern.tree.01",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.02.v3": {
+    "planningId": "expand.pattern.tree.02",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.03.v3": {
+    "planningId": "expand.pattern.tree.03",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.04.v3": {
+    "planningId": "expand.pattern.tree.04",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.05.v3": {
+    "planningId": "expand.pattern.tree.05",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.06.v3": {
+    "planningId": "expand.pattern.tree.06",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.07.v3": {
+    "planningId": "expand.pattern.tree.07",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.08.v3": {
+    "planningId": "expand.pattern.tree.08",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
+  },
+  "kinetic.dsa.pattern.tree.09.v3": {
+    "planningId": "expand.pattern.tree.09",
+    "skillId": "dsa.trees",
+    "version": "1.0.0",
+    "domain": "dsa"
   }
 };
 export function contrastBindingFor(slug:string):ContrastBinding|undefined{
