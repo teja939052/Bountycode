@@ -15,7 +15,7 @@ dict format are unchanged.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
-from datetime import date, timedelta, datetime
+from datetime import date, timedelta, datetime, timezone
 from zoneinfo import ZoneInfo
 from collections import Counter
 from typing import Any, Dict, List, Optional
@@ -38,8 +38,8 @@ from app.content.lesson_access import lesson_available, lesson_skill_id
 from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.services.skill_taxonomy import is_canonical, all_canonical_ids, graph_skill_id
 from app.services.question_store import find as released_questions
-from app.services.released_assessment import catalog as assessment_catalog
-from app.models.learning import Skill, LearningSession
+from app.services.released_assessment import catalog as assessment_catalog, targeted_repair_catalog
+from app.models.learning import Skill, LearningSession, ReviewCard
 from app.services.formative_progress import project_history, STATE as FORMATIVE_LESSON_STATE
 from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
@@ -216,8 +216,7 @@ class DailyPlanner:
         budget = (default_budget if override is None else override) if study_budget_minutes is None else study_budget_minutes
 
         # ── Due reviews and open repairs (async, own sessions) ─────────
-        # These obligations are not scheduled until their launch bindings exist.
-        # Do not run unused database queries seven times per forecast.
+        # Released repair and review obligations are loaded once in load_snapshot.
 
         # ── Language ───────────────────────────────────────────────────
         language = preferences.get("language", "python")
@@ -260,13 +259,13 @@ class DailyPlanner:
             tasks.append(DailyTask(
                 id=mission.action_id,
                 type=mission.kind,
-                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
+                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else "Targeted repair: " + mission.skill_id if mission.kind == "repair" else "Independent retest: " + mission.skill_id if mission.kind == "retest" else "Due skill review: " + mission.skill_id if mission.kind == "review" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
                 description=mission.content_id,
                 reason="; ".join(mission.reason),
                 estimated_minutes=mission.estimated_minutes,
                 skill_id=mission.skill_id,
                 priority="high" if mission.action_id == schedule.next_action_id else "medium",
-                to=(f"/lessons/{mission.content_id}" if mission.kind == "lesson" else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "assessment" else f"/prepare/practice/{mission.content_id}" if mission.kind == "practice" else None),
+                to=(f"/lessons/{mission.content_id}" if mission.kind == "lesson" else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "assessment" else f"/prepare/practice/{mission.content_id}" if mission.kind == "practice" else f"/repair/{mission.skill_id}" if mission.kind in {"repair", "retest"} else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "review" else None),
                 content_id=mission.content_id,
                 content_version=mission.content_version,
                 domain=mission.domain,
@@ -338,7 +337,40 @@ class DailyPlanner:
             ))).scalars().all()
             questions = await released_questions(session=session)
             checks = await assessment_catalog(session, UUID(user_id))
+            repairs = await targeted_repair_catalog(session, UUID(user_id))
+            skill_rows = (await session.execute(select(Skill.id, Skill.name).where(Skill.is_active.is_(True)))).all()
+            skill_by_uuid = {str(sid): name for sid, name in skill_rows}
+            due = (await session.execute(select(ReviewCard).where(
+                ReviewCard.user_id == UUID(user_id), ReviewCard.next_review <= datetime.now(timezone.utc)
+            ))).scalars().all()
+            # Materialize plain values while the session is open.
+            reviews = [{"id": str(card.id), "skill_id": skill_by_uuid.get(card.problem_id)} for card in due]
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
+        # Targeted repair launches through its owned mission route. A skill review
+        # is scheduled only when an unused independent released check exists.
+        # Do not schedule a generic review in place of an outstanding repair.
+        repairing = {item["skill_id"] for item in repairs}
+        available_checks = {item["skill_id"] for item in checks if item.get("available", 0) > 0}
+        reviewing = set()
+        for item in repairs:
+            sid = item["skill_id"]
+            kind = "repair" if item["phase"] == "guided" else "retest"
+            records.append(CatalogRecord(
+                action_id=kind + "_" + item["mission_id"], content_id="repair:" + item["mission_id"] + ":" + item["phase"],
+                version=item["version"], skill_id=sid, domain=sid.split(".",1)[0], kind=kind,
+                minutes=item["estimated_minutes"], trust="TRUSTED", publication="PUBLISHED",
+                available=True, quality=.9, difficulty_fit=1., obligation_id=item["mission_id"], repair_urgency=1.))
+        for review in reviews:
+            sid = review["skill_id"]
+            if sid not in available_checks or sid in repairing or sid in reviewing:
+                continue
+            reviewing.add(sid)
+            records.append(CatalogRecord(
+                action_id="review_" + review["id"], content_id="assessment:" + sid,
+                version="assessment-session-v1", skill_id=sid, domain=sid.split(".",1)[0], kind="review",
+                minutes=5, trust="TRUSTED", publication="PUBLISHED", available=True, quality=.9,
+                difficulty_fit=.8, obligation_id=review["id"], retention_urgency=1.))
+        records = [r for r in records if not (r.kind == "assessment" and r.skill_id in repairing | reviewing)]
         return {"onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows}
 
     # ── Helpers ────────────────────────────────────────────────────────
