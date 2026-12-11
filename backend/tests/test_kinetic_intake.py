@@ -267,7 +267,13 @@ def test_draft_curriculum_identity_and_release_boundary():
             if unit["status"] == "DRAFT_AUTHORED":
                 assert authored[unit["planning_id"]] == unit["draft_lesson_id"]
                 assert unit.get("teaching_mode") == lessons[unit["draft_lesson_id"]]["teaching_mode"]
-    assert expansion["progress"]["combined_intake_drafts"] == len(lessons)
+    extra = json.loads((INTAKE / "kinetic_expansion01_applied_gaps.json").read_text(encoding="utf-8"))
+    assert len(extra) == 24
+    for row in extra:
+        assert row["planning_id"] not in expected
+        expected[row["planning_id"]] = {"topic": row["title"], "domain": row["domain"]}
+        assert lessons[row["slug"]] == row
+    assert expansion["progress"]["combined_intake_drafts"] + len(extra) == len(lessons)
     assert sum(len(group["units"]) for group in expansion["foundations"]) == expansion["progress"]["expanded_foundation_units_planned"]
     assert all(unit["status"] == "DRAFT_AUTHORED" for group in expansion["foundations"] for unit in group["units"])
     assert expansion["progress"]["expanded_foundation_drafts"] == expansion["progress"]["expanded_foundation_units_planned"]

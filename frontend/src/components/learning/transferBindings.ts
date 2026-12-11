@@ -1,3 +1,4 @@
+import {expansion01TransferBindings} from "./expansion01TransferBindings";
 import {batch12BTransfer} from "./batch12BBindings";
 import {batch12ATransfer} from "./batch12ABindings";
 import {batch11ProgrammingTransfer} from "./batch11ProgrammingBindings";
@@ -2111,4 +2112,4 @@ export const transferBindings:Readonly<Record<string,TransferBinding>>={
     "domain": "cpp"
   }
 };
-export function transferBindingFor(slug:string):TransferBinding|undefined{return Object.prototype.hasOwnProperty.call(transferBindings,slug)?transferBindings[slug]:undefined}
+export function transferBindingFor(slug:string):TransferBinding|undefined{return Object.prototype.hasOwnProperty.call(transferBindings,slug)?transferBindings[slug]:Object.prototype.hasOwnProperty.call(expansion01TransferBindings,slug)?expansion01TransferBindings[slug]:undefined}
