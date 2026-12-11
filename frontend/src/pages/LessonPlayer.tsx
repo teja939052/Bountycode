@@ -2,6 +2,9 @@ import TopicExperiment from '../components/learning/TopicExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
 import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
+import ReasoningWorkspace from "../components/learning/ReasoningWorkspace";
+import {reasoningBindingFor} from "../components/learning/reasoningBindings";
+import {workspaceAllowed} from "../components/learning/reasoningWorkspaceModel";
 import {contrastBindingFor} from "../components/learning/contrastBindings";
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
@@ -1151,8 +1154,9 @@ export default function LessonPlayer() {
           )}
 
           {(["interactive", "practice", "debug_choice", "api_scenario"].includes(step.step_type)) &&
-            step.options && (
-              <div className="space-y-2 mb-4">
+            step.options && (() => {
+              const binding=reasoningBindingFor(lessonSlug);
+              const optionsView=(<div className="space-y-2 mb-4">
                 {step.options.map((opt, idx) => {
                   const isSelected = selectedAnswer === idx;
                   const isCorrect = answerResult?.correctIndex === idx;
@@ -1192,8 +1196,11 @@ export default function LessonPlayer() {
                     </button>
                   );
                 })}
-              </div>
-            )}
+              </div>);
+              return binding&&workspaceAllowed(import.meta.env.VITE_ENABLE_REASONING_WORKSPACE==="true",step.step_type,phase,step.options.length)
+                ? <ReasoningWorkspace key={lessonSlug+":"+(step.step_id??currentStep)} mode={binding.mode} submitted={showExplanation&&!!answerResult} correct={answerResult?.correct??null}>{optionsView}</ReasoningWorkspace>
+                : optionsView;
+            })()}
 
             {step.step_id && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string) && step.content && (
               <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id} content={step.content} example={step.example} reason={step.tip}/>
