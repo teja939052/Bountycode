@@ -1,7 +1,8 @@
-const CACHE_VERSION = "bountycode-cache-v3";
+const CACHE_VERSION = "bountycode-cache-v4";
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
-const PRECACHE_URLS = ["/"];
+const CRASH_URL = "/crash/";
+const PRECACHE_URLS = ["/", CRASH_URL];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -19,7 +20,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((key) => !key.startsWith(CACHE_VERSION))
+            .filter((key) => key.startsWith("bountycode-cache-") && !key.startsWith(CACHE_VERSION))
             .map((key) => caches.delete(key))
         )
       )
@@ -36,16 +37,26 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api")) return;
 
   if (request.mode === "navigate") {
+    const recovery = url.pathname === "/crash" || url.pathname === "/crash/" || url.pathname === "/crash/index.html";
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const clone = response.clone();
-          caches.open(CORE_CACHE).then((cache) => cache.put("/", clone));
-          return response;
-        })
-        .catch(() =>
-          caches.match(request).then((cached) => cached || caches.match("/"))
-        )
+      (async () => {
+        const cache = await caches.open(CORE_CACHE);
+        try {
+          const response = await fetch(request);
+          if (response.ok) {
+            if (recovery) await cache.put(CRASH_URL, response.clone());
+            else if (url.pathname === "/") await cache.put("/", response.clone());
+            return response;
+          }
+          if (response.status < 500) return response;
+        } catch {}
+        const fallback = await cache.match(CRASH_URL);
+        if (recovery && fallback) return fallback;
+        if (fallback) return Response.redirect(new URL(CRASH_URL, self.location.origin).href, 302);
+        return new Response("BountyCode is unavailable. Please retry when connected.", {
+          status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+      })()
     );
     return;
   }
@@ -66,7 +77,7 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(() => caches.match("/"));
+        .catch(() => caches.match(request).then((cached) => cached || Response.error()));
     })
   );
 });

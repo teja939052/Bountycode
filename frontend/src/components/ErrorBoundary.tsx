@@ -2,6 +2,7 @@ import { Component, type ReactNode, type ErrorInfo } from "react";
 import { AlertTriangle, RefreshCw, Copy } from "lucide-react";
 import { trackError } from "../services/errorTracker";
 import { captureException } from "../observability/sentry";
+import { openCrashArcade } from "../services/crashRecovery";
 
 interface ErrorBoundaryProps {
   children?: ReactNode;
@@ -45,6 +46,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
         this.props.onError(error, errorInfo);
       } catch {}
     }
+    if (!this.props.fallback) openCrashArcade(errorId);
   }
 
   copyDetails = () => {
@@ -71,8 +73,8 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
               Something went wrong
             </h2>
             <p className="text-gray-600 mb-4">
-              An unexpected error occurred. Your work has not been lost — please
-              try again or contact support with the error reference below.
+              An unexpected error occurred. Unsaved changes may not have been saved.
+              Please retry or open the recovery arcade.
             </p>
             {this.state.errorId && (
               <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-left">
@@ -101,6 +103,7 @@ export default class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBo
                 <Copy size={16} />
                 Copy Error ID
               </button>
+              <a href="/crash/" className="btn-secondary">Play Byte Rescue</a>
             </div>
             <p className="mt-4 text-sm text-gray-500">
               Internal diagnostics are never shown to students. Use the error

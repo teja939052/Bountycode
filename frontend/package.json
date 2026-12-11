@@ -13,6 +13,7 @@
     "generate:api": "orval --config orval.config.ts",
     "lint": "eslint . --ext .ts,.tsx && prettier --check \"src/**/*.{ts,tsx}\"",
     "test": "vitest run",
+    "test:crash": "node scripts/test-crash-arcade.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {
