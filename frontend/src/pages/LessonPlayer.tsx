@@ -2,6 +2,9 @@ import TopicExperiment from '../components/learning/TopicExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
 import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
+import TransferPracticeLab from "../components/learning/TransferPracticeLab";
+import {transferBindingFor} from "../components/learning/transferBindings";
+import {transferAllowed} from "../components/learning/transferPracticeModel";
 import EliminationWorkspace from "../components/learning/EliminationWorkspace";
 import {eliminationBindingFor} from "../components/learning/eliminationBindings";
 import {eliminationAllowed} from "../components/learning/eliminationModel";
@@ -84,6 +87,7 @@ type Step = {
 
 
 type LessonContent = {
+  version?: string;
   language?: string;
   teaching_mode?: "concise_explanation" | "worked_example" | "interactive_lab" | null;
   id: string;
@@ -877,6 +881,13 @@ export default function LessonPlayer() {
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
+
+          {(() => {
+            const binding=transferBindingFor(lessonSlug);
+            return binding&&transferAllowed(import.meta.env.VITE_ENABLE_TRANSFER_PRACTICE==="true",phase,lesson,step,binding)
+              ? <TransferPracticeLab key={lessonSlug+":"+step.step_id+":"+lesson.version} mode={binding.mode}/>
+              : null;
+          })()}
 
           {currentStep===0&&step.step_type==="explain"&&lesson.skill_id&&(experimentKind(lessonSlug,lesson.skill_id)?<TopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
 

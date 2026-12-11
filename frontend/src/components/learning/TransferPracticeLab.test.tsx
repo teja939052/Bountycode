@@ -1,0 +1,14 @@
+// @vitest-environment jsdom
+import React from "react";
+import {afterEach,describe,it,expect} from "vitest";
+import {cleanup,fireEvent,render,screen} from "@testing-library/react";
+import TransferPracticeLab from "./TransferPracticeLab";
+import {transferBindings,transferBindingFor} from "./transferBindings";
+import {blankTransfer,predictionReady,reflectionReady,transferAllowed,transferModes} from "./transferPracticeModel";
+afterEach(cleanup);
+describe("Transfer practice",()=>{
+ it("binds 300 unique identities",()=>{expect(Object.keys(transferBindings)).toHaveLength(300);expect(new Set(Object.values(transferBindings).map(x=>x.planningId)).size).toBe(300);for(const b of Object.values(transferBindings))expect(transferModes[b.mode]).toBeDefined();expect(transferBindingFor("constructor")).toBeUndefined()});
+ it("requires exact lesson version, skill and transfer step",()=>{const b={version:"1.0.0",skillId:"coding.test"},l={id:"lesson",version:"1.0.0",skill_id:"coding.test"},s={step_type:"explain",step_id:"lesson:transfer",content:"Try a different case"};expect(transferAllowed(true,"learn",l,s,b)).toBe(true);expect(transferAllowed(false,"learn",l,s,b)).toBe(false);expect(transferAllowed(true,"assessment",l,s,b)).toBe(false);expect(transferAllowed(true,"learn",{...l,version:"2"},s,b)).toBe(false);expect(transferAllowed(true,"learn",{...l,skill_id:"different"},s,b)).toBe(false);expect(transferAllowed(true,"learn",l,{...s,step_id:"lesson:concept"},b)).toBe(false);expect(transferAllowed(true,"learn",l,{...s,content:" "},b)).toBe(false)});
+ it("requires prediction and reflection",()=>{const d=blankTransfer();expect(predictionReady(d)).toBe(false);expect(predictionReady(["input","result","rule","",""])).toBe(true);expect(reflectionReady(["input","result","rule","",""],"manual")).toBe(false);expect(reflectionReady(["input","result","rule","not checked","need check"],"unchecked")).toBe(true)});
+ it("locks prediction before comparison and resets",()=>{render(<TransferPracticeLab mode="experiment"/>);const p=transferModes.experiment;const lock=screen.getByRole("button",{name:"Lock prediction and continue"}) as HTMLButtonElement;expect(lock.disabled).toBe(true);for(let i=0;i<3;i++)fireEvent.change(screen.getByLabelText(p[i]),{target:{value:"example "+i}});fireEvent.click(lock);expect((screen.getByLabelText(p[1]) as HTMLTextAreaElement).disabled).toBe(true);fireEvent.click(screen.getByLabelText("Not independently checked"));fireEvent.change(screen.getByLabelText(p[3]),{target:{value:"not checked"}});fireEvent.change(screen.getByLabelText(p[4]),{target:{value:"review edge"}});fireEvent.click(screen.getByRole("button",{name:"Review my reasoning"}));expect(screen.getByRole("status").textContent).toContain("not independently verified");fireEvent.click(screen.getByText("Clear and start another case"));expect((screen.getByLabelText(p[1]) as HTMLTextAreaElement).value).toBe("");expect(screen.queryByRole("status")).toBeNull()});
+});
