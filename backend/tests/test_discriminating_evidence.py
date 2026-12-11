@@ -73,3 +73,49 @@ class TestEvidence(unittest.TestCase):
                     self.assertEqual(probe.grade(probe.other), "other")
                     with self.assertRaises(ValueError):
                         probe.grade("not a valid option")
+
+
+class TestReleaseBridge(unittest.TestCase):
+    def test_review_candidates_and_live_gate(self):
+        import json
+        from pathlib import Path
+        from app.services.question_release import digest, resolve_release, public_question
+        from app.services.skill_taxonomy import is_canonical
+        from app.services.released_diagnostic_evidence import observation_for_release, summarize
+
+        bank = Path(__file__).resolve().parents[1] / "app/data/releases/discriminating_review_candidates.json"
+        data = json.loads(bank.read_text(encoding="utf-8"))
+        self.assertEqual(data["status"], "UNVERIFIED_UNPUBLISHED")
+        self.assertEqual(len(data["questions"]), 51)
+        for raw in data["questions"]:
+            with self.subTest(question=raw["id"]):
+                self.assertTrue(is_canonical(raw["skill_id"]))
+                metadata = {
+                    "question_id": raw["id"], "trust_status": "TRUSTED",
+                    "serving_status": "PUBLISHED", "is_active": True,
+                    "content_version": "1", "content_hash": digest(raw),
+                    "canonical_skill_id": raw["skill_id"], "estimated_minutes": 2,
+                }
+                self.assertIsNone(resolve_release(raw, {**metadata, "trust_status":"UNVERIFIED"}))
+                self.assertIsNone(resolve_release(raw, {**metadata, "serving_status":"UNPUBLISHED"}))
+                self.assertIsNone(resolve_release(raw, {**metadata, "content_hash":"bad"}))
+                released = resolve_release(raw, metadata)
+                self.assertIsNotNone(released)
+                self.assertNotIn("correct_index", public_question(released))
+                self.assertNotIn("repair_activity", public_question(released))
+                self.assertIsNone(observation_for_release(raw, "0", "u", raw["skill_id"]))
+                for index, option in enumerate(released["options"]):
+                    observation = observation_for_release(released, str(index), "u", raw["skill_id"])
+                    self.assertIsNotNone(observation)
+                    self.assertEqual(observation.outcome, PROBES[raw["id"]].grade(option))
+                self.assertIsNone(observation_for_release(released, "99", "u", raw["skill_id"]))
+                self.assertIsNone(observation_for_release({**released, "question":"changed"}, "0", "u", raw["skill_id"]))
+
+    def test_targeted_repair_requires_confirmation(self):
+        from app.services.released_diagnostic_evidence import summarize
+        model = MODELS["prog.scalar_copy"]
+        first = Evidence("u", model.suggested_skill_id, model.id, model.probes[0].id, "1",
+                         "supporting", "diagnostic", True, True, True, True)
+        second = replace(first, question_id=model.probes[1].id)
+        self.assertNotIn("repair_activity", summarize("u", model.suggested_skill_id, model.id, [first]))
+        self.assertIn("repair_activity", summarize("u", model.suggested_skill_id, model.id, [first, second]))
