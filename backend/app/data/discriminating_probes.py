@@ -67,3 +67,27 @@ for subject, code, skill, explanation, repair, *items in ROWS:
     MODELS[code] = Model(subject, code, skill, explanation, repair, probes)
 
 PROBES = {p.id: p for m in MODELS.values() for p in m.probes}
+
+# Distinct guided items: formative only; never counted as independent mastery.
+_REPAIR_ROWS = [
+    ["prog.scalar_copy","x=6; y=x; x=2. Which statement is true?","y retains 6","y becomes 2","x remains 6"],
+    ["c.pointer_value_probe","int x=5; int *p=&x; *p=8; Which object changes?","x changes to 8","Only p changes","Neither changes"],
+    ["cpp.reference_alias_probe","int a=3; int& r=a; r=10; What is a?","10","3","0"],
+    ["python.list_alias_probe","a=[2]; b=a; a.append(4). What is b?","[2, 4]","[2]","[4]"],
+    ["java.array_alias_probe","int[] x={5}; int[] y=x; y[0]=3; What is x[0]?","3","5","0"],
+    ["dsa.closed_binary_search_probe","Inclusive ascending search: mid=5, a[5]<target. Which index is the first remaining candidate?","6","5","4"],
+    ["ct.accumulator_probe","total=0; add 3, then 8, then 1. What is total?","12","1","3"],
+    ["pseudocode.exclusive_bound_probe","i starts at 0; while i<6, increment by 1. Last visited i before increment?","5","6","4"],
+    ["aptitude.weighted_average_probe","One person averages 20 and three average 40. Combined average?","35","30","60"],
+    ["reasoning.converse_probe","All roses are plants. A tree is a plant. Must it be a rose?","No","Yes","Only if roses exist"],
+    ["verbal.agreement_probe","The basket of apples ___ heavy. Present tense.","is","are","were"],
+    ["sql.null_predicate_probe","Choose the WHERE condition for a NULL email.","email IS NULL","email = NULL","email <> NULL"],
+    ["dbms.primary_key_probe","A table already contains primary key 7. May another row use 7 as that primary key?","No","Yes","Only if other fields differ"],
+    ["os.fragmentation_probe","A fixed 64-byte allocation stores 60 bytes. What is the four-byte unused space within it?","Internal fragmentation","External fragmentation","Deadlock"],
+    ["cn.tcp_boundary_probe","A sender writes two messages to a TCP socket. Can the receiver get both in a single read?","Yes","No","Only with UDP"],
+    ["oop.dispatch_probe","Java: Parent p=new Child(); Child overrides run(). Which run executes?","Child","Parent","Neither"],
+    ["interview.nested_count_probe","Two nested loops each execute four times per outer iteration (outer runs four times). Total body executions?","16","8","4"],
+]
+REPAIR_PROBES = {code: Probe(f"{code}.v1.repair", prompt, correct, wrong, other, "repair")
+                 for code, prompt, correct, wrong, other in _REPAIR_ROWS}
+ALL_PROBES = {**PROBES, **{p.id: p for p in REPAIR_PROBES.values()}}
