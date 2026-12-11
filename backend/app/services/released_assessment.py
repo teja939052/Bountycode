@@ -13,6 +13,8 @@ from app.services.question_store import reserved_assessment_items, get_grading_q
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
+from app.data.discriminating_probes import PROBES
+from app.services.released_diagnostic_evidence import observation_for_release, summarize
 
 PREFIX = "released-assessment:"
 STATE = "independent_assessment"
@@ -44,12 +46,21 @@ async def catalog(session, uid, skill_id=None):
     groups = {}
     for q in await reserved_assessment_items(session, skill_id):
         skill = q["skill_id"]
+        if not _diagnostic_candidate(q):
+            continue
         if skill not in installed or not is_canonical(skill):
             continue
         if q["id"] not in seen or active.get(skill) == q["id"]:
             entry = groups.setdefault(skill, {"skill_id":skill,"available":0})
             entry["available"] += 1
     return sorted(groups.values(), key=lambda x:x["skill_id"])
+
+def _diagnostic_candidate(q):
+    probe = PROBES.get(q['id'])
+    # Transfer candidates cannot be allocated as ordinary diagnostics.
+    # A separate repair-owned release and verification workflow is required.
+    return probe is None or probe.purpose == 'diagnostic'
+
 
 def _valid(q, skill):
     return bool(q and q.get("assessment_only") is True and q.get("format") == "single" and q.get("skill_id") == skill)
@@ -95,7 +106,7 @@ async def start(session, uid, skill, *, repair_mission_id=None):
     reserved = await reserved_assessment_items(session, skill)
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
     for candidate in reserved:
-        if candidate["id"] in seen or candidate["id"] in used:
+        if not _diagnostic_candidate(candidate) or candidate["id"] in seen or candidate["id"] in used:
             continue
         q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True, allow_reserved=True)
         if not _valid(q,skill):
@@ -156,7 +167,36 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
         raise HTTPException(409,"Independent evidence was not accepted")
     outcome = {"status":"accepted","correct":verdict["correct"],"can_retry":False,
         "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"]}
-    row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
+    # A successful canonical BKT update above establishes a bound, graded,
+    # independent encounter. Never accept a misconception flag from the client.
+    observation = observation_for_release(q, option_id, uid, q["skill_id"])
+    if observation is not None and observation.purpose == "diagnostic":
+        observations = [observation]
+        for prior_row in await _sessions(session, uid):
+            if prior_row.id == row.id or not prior_row.completed:
+                continue
+            if prior_row.simulation_states.get("skill_id") != q["skill_id"]:
+                continue
+            prior_results = prior_row.step_results or {}
+            if not prior_results.get("diagnostic_evidence_accepted"):
+                continue
+            prior_id = prior_row.lesson_id.removeprefix(PREFIX)
+            if prior_id not in PROBES:
+                continue
+            prior_q = await get_grading_question(
+                prior_id, session=session, version=prior_row.content_version,
+                lock=True, allow_reserved=True)
+            if prior_q is None:
+                continue
+            prior_observation = observation_for_release(
+                prior_q, prior_results.get("submission", {}).get("option_id"),
+                uid, q["skill_id"])
+            if prior_observation is not None:
+                observations.append(prior_observation)
+        outcome["diagnostic"] = summarize(
+            uid, q["skill_id"], observation.misconception_id, observations)
+    row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome,
+                        "diagnostic_evidence_accepted": observation is not None and observation.purpose == "diagnostic"}
     row.completed = True
     row.completed_at = datetime.now(timezone.utc)
     await session.flush()
