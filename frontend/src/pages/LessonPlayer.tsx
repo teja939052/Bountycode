@@ -1,3 +1,5 @@
+import TopicExperiment from '../components/learning/TopicExperiment';
+import {experimentKind} from '../components/learning/conceptModels.mjs';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
@@ -867,9 +869,9 @@ export default function LessonPlayer() {
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
-          {currentStep === 0 && step.step_type === "explain" && !showFoundationLab && lesson.skill_id && <ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
+          {currentStep === 0 && step.step_type === "explain" && lesson.skill_id && (experimentKind(lessonSlug, lesson.skill_id) ? <TopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/> : !showFoundationLab && <ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
 
-          {showFoundationLab && <Suspense fallback={<p role="status">Loading learning lab…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          {showFoundationLab && !experimentKind(lessonSlug, lesson.skill_id) && <Suspense fallback={<p role="status">Loading learning lab…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
