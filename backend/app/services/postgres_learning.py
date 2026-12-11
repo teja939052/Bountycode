@@ -460,7 +460,7 @@ class PostgresLearningService:
                     from app.services.cognitive_protocol import protocol_item
                     protocol_row = (await session.execute(select(LearningSession).where(
                         LearningSession.id == assessment_session_id, LearningSession.user_id == user_id,
-                        LearningSession.state == "cognitive_repair_protocol")).scalar_one_or_none()
+                        LearningSession.state == "cognitive_repair_protocol"))).scalar_one_or_none()
                     current = (protocol_row.simulation_states or {}).get("current", {}) if protocol_row else {}
                     mapping = protocol_item(released)
                     eligible = bool(eligible and mapping and mapping["role"] == "retest"
