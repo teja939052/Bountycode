@@ -118,6 +118,15 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const reset = () => { stop(); updateCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };
   const upload = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; event.target.value = ""; if (file.size > 120000) { setError("Source file exceeds the 120 KB upload limit."); return; } const reader = new FileReader(); reader.onerror = () => setError("Could not read the source file."); reader.onload = () => updateCode(String(reader.result || "")); reader.readAsText(file); };
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.ctrlKey || event.metaKey)) return;
+      if (event.key === "Enter") { event.preventDefault(); if (!running) void run(); }
+      if (event.key.toLowerCase() === "s") { event.preventDefault(); clearTimeout(draftTimer.current); writeDraft(storageKey, latestDraft.current); }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [code, stdin, running, storageKey]);
 
   return <div className="min-h-screen bg-[#f7faf7] text-[#17211b]">
     <header className="border-b border-[#dfe9e2] bg-white/90 backdrop-blur sticky top-0 z-30"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6"><a href="/" className="flex items-center gap-3" aria-label="BountyCode home"><img src="/assets/logo/bountycode-icon.svg" className="h-9 w-9" alt="" /><span className="font-display text-lg font-extrabold tracking-tight">bounty<span className="text-[#1f7a5c]">code</span><i className="text-[#d6a553]">.</i></span></a><nav className="hidden items-center gap-6 text-sm font-semibold text-[#526158] md:flex"><a href="/#learning" className="hover:text-[#1f7a5c]">Learn</a><a href="/prepare" className="hover:text-[#1f7a5c]">Prepare</a><span className="text-[#1f7a5c]">Online Compiler</span></nav><div className="flex items-center gap-2"><a href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[#526158] hover:bg-[#eef6f0] sm:inline-flex">Sign in</a><a href="/register" className="rounded-full bg-[#1f7a5c] px-4 py-2 text-sm font-bold text-white hover:bg-[#185d46]">Start learning</a></div></div></header>

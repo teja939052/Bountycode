@@ -62,8 +62,11 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   return new Promise((resolve, reject) => {
     let sent = false;
     let settled = false;
+    let handshakeTimer: number | undefined;
+    let executionTimer: number | undefined;
     const cleanup = () => {
-      clearTimeout(timer);
+      if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
+      if (executionTimer !== undefined) clearTimeout(executionTimer);
       window.removeEventListener("message", receive);
       signal?.removeEventListener("abort", cancel);
       frame.remove();
@@ -81,6 +84,8 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (!message || message.protocol !== "bountyforge-v1") return;
       if (message.type === "ready" && !sent) {
         sent = true;
+        if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
+        executionTimer = window.setTimeout(() => finish(new Error("Program execution timed out. Stop the run and try a smaller program.")), 120000);
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin }, origin);
       } else if (sent && message.id === id && message.type === "result") {
         try { finish(undefined, normalizePracticeResult(message.result)); }
@@ -92,7 +97,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         onProgress?.({ loaded: message.loaded, total: message.total });
       }
     };
-    const timer = window.setTimeout(() => finish(new Error("Browser compiler timed out. Check connectivity or try a smaller program.")), 180000);
+    handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 45000);
     window.addEventListener("message", receive);
     signal?.addEventListener("abort", cancel, { once: true });
     document.body.appendChild(frame);
