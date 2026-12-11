@@ -23632,6 +23632,2114 @@
       ],
       "correct_index": 3,
       "explanation": "An ordinary view stores a query definition and exposes its result when queried."
+    },
+    {
+      "id": "concept.interview.expand.dbms.014.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Schema versus instance",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.014.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.014",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A new employee row is inserted into an existing employees table without changing any column definitions. What changed?",
+      "options": [
+        "The database instance, not the schema",
+        "The schema, not the instance",
+        "Both must change",
+        "Neither can change"
+      ],
+      "correct_index": 0,
+      "explanation": "The schema defines the structure; inserting a row changes the current data state."
+    },
+    {
+      "id": "concept.interview.expand.dbms.015.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Current relation state",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.015.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.015",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "At noon a relation has 80 tuples and at 1 PM it has 83. Its attributes and constraints are unchanged. What differs between the snapshots?",
+      "options": [
+        "The relation instance",
+        "The relation's schema",
+        "The data model",
+        "The definition of its primary key"
+      ],
+      "correct_index": 0,
+      "explanation": "The instance is the collection of tuples at a particular time."
+    },
+    {
+      "id": "concept.interview.expand.dbms.016.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "External data abstraction",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.016.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.016",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "Payroll employees should see employee names and salaries, while other staff see names only. Which abstraction level supports these different user-facing representations?",
+      "options": [
+        "Internal physical level",
+        "External level",
+        "Disk block level",
+        "CPU scheduling level"
+      ],
+      "correct_index": 1,
+      "explanation": "External schemas describe different views appropriate to users or applications."
+    },
+    {
+      "id": "concept.interview.expand.dbms.017.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Physical data abstraction",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.017.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.017",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A database administrator changes how table records are laid out on storage pages. Which abstraction level describes this?",
+      "options": [
+        "External level",
+        "Conceptual business view only",
+        "Internal level",
+        "Application presentation layer"
+      ],
+      "correct_index": 2,
+      "explanation": "The internal schema concerns physical organization and access structures."
+    },
+    {
+      "id": "concept.interview.expand.dbms.018.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Logical data independence",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.018.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.018",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A team splits a conceptual employee relation into two relations and preserves the previous application interface through a compatible view. Which property is illustrated?",
+      "options": [
+        "Logical data independence",
+        "Physical data independence only",
+        "Referential integrity only",
+        "Durability only"
+      ],
+      "correct_index": 0,
+      "explanation": "Logical data independence permits conceptual schema changes without forcing changes to external schemas."
+    },
+    {
+      "id": "concept.interview.expand.dbms.019.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Physical data independence",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.019.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.019",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "An administrator replaces a heap storage organization with another physical layout without changing queries or logical table definitions. Which property allows this?",
+      "options": [
+        "Physical data independence",
+        "Logical data independence only",
+        "A foreign key",
+        "A multivalued dependency"
+      ],
+      "correct_index": 0,
+      "explanation": "Physical data independence separates physical representation from conceptual structure."
+    },
+    {
+      "id": "concept.interview.expand.dbms.020.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Metadata catalog",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.020.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.020",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A migration tool must discover a table's columns, types and constraints instead of reading application data. Where should it look?",
+      "options": [
+        "The application's transaction input queue",
+        "A random business row",
+        "The database system catalog",
+        "The operating system's CPU cache"
+      ],
+      "correct_index": 2,
+      "explanation": "The system catalog records database metadata."
+    },
+    {
+      "id": "concept.interview.expand.dbms.021.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Overall logical abstraction",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.021.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.021",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "An architect models customers, orders and their relationships without choosing disk layouts or role-specific views. Which database abstraction is being designed?",
+      "options": [
+        "External schema for a single user",
+        "Internal file organization",
+        "Conceptual schema",
+        "A physical index page"
+      ],
+      "correct_index": 2,
+      "explanation": "The conceptual schema describes the overall logical structure."
+    },
+    {
+      "id": "concept.interview.expand.dbms.022.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Superkey redundancy",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.022.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.022",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A table has unique employee_id. The set {employee_id, office} always uniquely identifies rows. How should this set be classified?",
+      "options": [
+        "A candidate key necessarily",
+        "A non-key because it has two attributes",
+        "A foreign key necessarily",
+        "A superkey but not a minimal candidate key"
+      ],
+      "correct_index": 3,
+      "explanation": "The employee_id alone already identifies rows, making office redundant for uniqueness."
+    },
+    {
+      "id": "concept.interview.expand.dbms.023.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Candidate key minimality",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.023.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.023",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "For relation R(A,B,C), A alone is unique and B alone is not. Which set is a candidate key based on these facts?",
+      "options": [
+        "{A,B}",
+        "{A,C}",
+        "{A}",
+        "{A,B,C}"
+      ],
+      "correct_index": 2,
+      "explanation": "A is a minimal identifying set; adding attributes makes the superkey nonminimal."
+    },
+    {
+      "id": "concept.interview.expand.dbms.024.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Alternate candidate key",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.024.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.024",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "Both passport_number and employee_id independently and minimally identify each employee. Employee_id is selected as primary key. What is passport_number?",
+      "options": [
+        "A non-key attribute",
+        "An alternate candidate key",
+        "A composite primary key",
+        "An automatically inferred foreign key"
+      ],
+      "correct_index": 1,
+      "explanation": "A candidate key not selected as primary is an alternate key."
+    },
+    {
+      "id": "concept.interview.expand.dbms.025.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Artificial row identifier",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.025.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.025",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A system assigns an opaque generated integer to each customer instead of using a business attribute such as email. What kind of identifier is that integer?",
+      "options": [
+        "Surrogate key",
+        "Natural key",
+        "Multivalued attribute",
+        "Derived attribute necessarily"
+      ],
+      "correct_index": 0,
+      "explanation": "A surrogate key is introduced to identify rows independently of business meaning."
+    },
+    {
+      "id": "concept.interview.expand.dbms.026.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Composite business key",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.026.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.026",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A warehouse records one stock row per product and location, and neither field is individually unique. Which business identity fits?",
+      "options": [
+        "product_id alone",
+        "The composite key (product_id, location_id)",
+        "location_id alone",
+        "A nullable quantity alone"
+      ],
+      "correct_index": 1,
+      "explanation": "The combination identifies a stock position even though its individual components repeat."
+    },
+    {
+      "id": "concept.interview.expand.dbms.027.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Natural identifier",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.027.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.027",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A book-edition table uses its real-world ISBN as an identifier, assuming ISBN is unique and required for its records. What kind of key is ISBN?",
+      "options": [
+        "Surrogate key",
+        "Foreign key necessarily",
+        "Natural key",
+        "Partial key necessarily"
+      ],
+      "correct_index": 2,
+      "explanation": "A natural key comes from the business domain rather than an artificial identifier."
+    },
+    {
+      "id": "concept.interview.expand.dbms.028.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Reference target key",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.028.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.028",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "An orders table has customer_email referencing a customers.email column that is declared UNIQUE and NOT NULL. Must the referenced email also be the primary key in standard relational design?",
+      "options": [
+        "Yes, only a primary key can ever be referenced",
+        "No, any nonunique column is equally suitable",
+        "No, a suitable declared unique candidate key can be referenced",
+        "Yes, because foreign keys must be integer-valued"
+      ],
+      "correct_index": 2,
+      "explanation": "Foreign keys may reference an eligible unique key, not only the designated primary key."
+    },
+    {
+      "id": "concept.interview.expand.dbms.029.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Nullable relationship",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.029.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.029",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "An employee may have no assigned mentor. A single nullable mentor_id references employees.id under ordinary foreign-key semantics. Is a NULL mentor_id valid?",
+      "options": [
+        "No, a foreign key must always be non-NULL",
+        "Only if employee_id is also NULL",
+        "Yes, it represents no relationship",
+        "Only if a target row has NULL primary key"
+      ],
+      "correct_index": 2,
+      "explanation": "A nullable single-column foreign key normally permits NULL without requiring a matching target."
+    },
+    {
+      "id": "concept.interview.expand.dbms.030.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "One-to-one cardinality",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.030.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.030",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "Each locker may belong to at most one employee, and each employee may have at most one locker. Which relationship cardinality is this?",
+      "options": [
+        "One-to-one",
+        "One-to-many",
+        "Many-to-many",
+        "Many-to-one with multiple employees per locker"
+      ],
+      "correct_index": 0,
+      "explanation": "Both sides have maximum participation cardinality one."
+    },
+    {
+      "id": "concept.interview.expand.dbms.031.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "One-to-many cardinality",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.031.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.031",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A library branch may contain many shelves; every shelf belongs to exactly one branch. From branches to shelves, what cardinality is represented?",
+      "options": [
+        "One-to-one",
+        "Many-to-many",
+        "Zero-to-zero",
+        "One-to-many"
+      ],
+      "correct_index": 3,
+      "explanation": "One branch can be referenced by many shelves, each of which references one branch."
+    },
+    {
+      "id": "concept.interview.expand.dbms.032.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Many-to-many junction",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.032.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.032",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "Students can enroll in multiple courses and each course can contain multiple students. Which relation represents this association without repeating groups?",
+      "options": [
+        "A single course_id in Students only",
+        "A single student_id in Courses only",
+        "A comma-separated student list in Courses",
+        "Enrollment(student_id, course_id)"
+      ],
+      "correct_index": 3,
+      "explanation": "A junction relation records each student-course pair independently."
+    },
+    {
+      "id": "concept.interview.expand.dbms.033.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Mandatory participation",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.033.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.033",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "Every invoice must belong to a customer, but a customer can exist before placing an invoice. Which side has mandatory participation in the invoice-customer relationship?",
+      "options": [
+        "Customer side only",
+        "Neither side",
+        "Invoice side",
+        "Both sides necessarily"
+      ],
+      "correct_index": 2,
+      "explanation": "An invoice cannot exist in the relationship model without its customer."
+    },
+    {
+      "id": "concept.interview.expand.dbms.034.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Owner-dependent entity",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.034.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.034",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "Apartment numbers are unique only within a building, and an apartment cannot exist independently of its building in the model. What entity pattern does Apartment illustrate?",
+      "options": [
+        "Independent entity identified globally by apartment number",
+        "Multivalued attribute with no identity",
+        "A database view necessarily",
+        "Weak entity identified with its owner"
+      ],
+      "correct_index": 3,
+      "explanation": "The apartment depends on the building and uses its owner identity together with a partial key."
+    },
+    {
+      "id": "concept.interview.expand.dbms.035.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Multiple attribute values",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.035.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.035",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A customer can have several phone numbers. Which relational representation avoids storing a variable-length comma-separated list?",
+      "options": [
+        "CustomerPhone(customer_id, phone_number) with one number per row",
+        "One phone1 column and infinitely many future columns",
+        "A single CSV string treated as atomic for phone queries",
+        "Replace customer_id with phone_number in every customer row"
+      ],
+      "correct_index": 0,
+      "explanation": "A separate relation models the multivalued attribute as individual associated values."
+    },
+    {
+      "id": "concept.interview.expand.dbms.036.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Derived attribute computation",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.036.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.036",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "An order stores quantity and unit_price. Which attribute is naturally derived from them when discounts and taxes are excluded?",
+      "options": [
+        "Order's independently assigned ID",
+        "Customer's stored address",
+        "Line total = quantity × unit_price",
+        "Product's independently assigned SKU"
+      ],
+      "correct_index": 2,
+      "explanation": "A derived attribute is computed from other values."
+    },
+    {
+      "id": "concept.interview.expand.dbms.037.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Composite attribute structure",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.037.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.037",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A conceptual Address attribute consists of street, city and postal_code, which applications must query separately. What kind of attribute is Address?",
+      "options": [
+        "Multivalued attribute necessarily",
+        "Surrogate key",
+        "Composite attribute",
+        "Atomic attribute in that conceptual model"
+      ],
+      "correct_index": 2,
+      "explanation": "A composite attribute has meaningful subcomponents."
+    },
+    {
+      "id": "concept.interview.expand.dbms.038.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Insertion anomaly",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.038.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.038",
+        "skill_id": "sql.normalization"
+      },
+      "question": "One table stores course_id, course_name and enrolled_student_id in rows that require a student. A new course cannot be recorded until a student enrolls. What anomaly is present?",
+      "options": [
+        "Lost update",
+        "Deletion anomaly only",
+        "Dirty read",
+        "Insertion anomaly"
+      ],
+      "correct_index": 3,
+      "explanation": "The representation prevents recording one fact without an unrelated enrollment."
+    },
+    {
+      "id": "concept.interview.expand.dbms.039.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Update anomaly",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.039.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.039",
+        "skill_id": "sql.normalization"
+      },
+      "question": "A department's name is copied into every employee row. Renaming it requires changing hundreds of rows, risking inconsistent names. What problem is this?",
+      "options": [
+        "Insertion anomaly only",
+        "Phantom read",
+        "Index collision",
+        "Update anomaly"
+      ],
+      "correct_index": 3,
+      "explanation": "Duplicated facts must be updated together, creating inconsistency risk."
+    },
+    {
+      "id": "concept.interview.expand.dbms.040.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Deletion anomaly",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.040.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.040",
+        "skill_id": "sql.normalization"
+      },
+      "question": "The sole remaining enrollment row for a course is deleted, unintentionally losing its course description. Which anomaly occurs?",
+      "options": [
+        "Insertion anomaly",
+        "Write skew",
+        "Dirty read",
+        "Deletion anomaly"
+      ],
+      "correct_index": 3,
+      "explanation": "Deleting one enrollment also deletes the only stored copy of another fact."
+    },
+    {
+      "id": "concept.interview.expand.dbms.041.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Dependency-based decomposition",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.041.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.041",
+        "skill_id": "sql.normalization"
+      },
+      "question": "R(employee_id, department_id, department_name) has employee_id determining department_id and department_id determining department_name. Which decomposition separates the department fact?",
+      "options": [
+        "Employee(employee_id, department_name) and Department(employee_id, department_id)",
+        "One relation containing all three fields unchanged",
+        "Employee(employee_id) and Department(department_name) with no shared identifier",
+        "Employee(employee_id, department_id) and Department(department_id, department_name)"
+      ],
+      "correct_index": 3,
+      "explanation": "The department-name dependency is represented in Department with department_id as its determinant."
+    },
+    {
+      "id": "concept.interview.expand.dbms.042.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Attribute closure computation",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.042.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.042",
+        "skill_id": "sql.normalization"
+      },
+      "question": "For attributes A,B,C,D with dependencies A→B and B→C, what is A+?",
+      "options": [
+        "{A,B}",
+        "{B,C,D}",
+        "{A,B,C,D}",
+        "{A,B,C}"
+      ],
+      "correct_index": 3,
+      "explanation": "Start with A, add B, then add C; no given dependency derives D."
+    },
+    {
+      "id": "concept.interview.expand.dbms.043.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Reflexivity inference",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.043.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.043",
+        "skill_id": "sql.normalization"
+      },
+      "question": "Which dependency follows by Armstrong reflexivity alone from the attribute set {A,B,C}?",
+      "options": [
+        "A→BC",
+        "B→A",
+        "ABC→B",
+        "C→AB"
+      ],
+      "correct_index": 2,
+      "explanation": "Reflexivity permits a set to determine any subset of itself."
+    },
+    {
+      "id": "concept.interview.expand.dbms.044.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Augmentation inference",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.044.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.044",
+        "skill_id": "sql.normalization"
+      },
+      "question": "Given X→Y, which dependency follows directly by augmenting both sides with Z?",
+      "options": [
+        "Y→XZ",
+        "XZ→YZ",
+        "Z→X",
+        "YZ→X"
+      ],
+      "correct_index": 1,
+      "explanation": "Augmentation adds the same attribute set to determinant and dependent."
+    },
+    {
+      "id": "concept.interview.expand.dbms.045.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Transitivity inference",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.045.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.045",
+        "skill_id": "sql.normalization"
+      },
+      "question": "Given A→B and B→C, which dependency follows directly by transitivity?",
+      "options": [
+        "C→A",
+        "B→A",
+        "A→C",
+        "C→B"
+      ],
+      "correct_index": 2,
+      "explanation": "Transitivity composes functional dependencies."
+    },
+    {
+      "id": "concept.interview.expand.dbms.046.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Trivial dependency",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.046.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.046",
+        "skill_id": "sql.normalization"
+      },
+      "question": "Which functional dependency is trivial regardless of the relation's actual data?",
+      "options": [
+        "A→B",
+        "B→C",
+        "AB→A",
+        "A→ABC"
+      ],
+      "correct_index": 2,
+      "explanation": "A dependency is trivial when its right-hand attributes are a subset of its left-hand attributes."
+    },
+    {
+      "id": "concept.interview.expand.dbms.047.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Full dependency on whole key",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.047.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.047",
+        "skill_id": "sql.normalization"
+      },
+      "question": "A relation has composite key (student_id, course_id). Grade depends on that pair, but neither component alone determines grade. What property does grade's dependency have?",
+      "options": [
+        "Partial dependency on student_id",
+        "Partial dependency on course_id",
+        "Full functional dependency on the pair",
+        "No dependency on the key"
+      ],
+      "correct_index": 2,
+      "explanation": "No proper subset of the composite determinant determines grade."
+    },
+    {
+      "id": "concept.interview.expand.dbms.048.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Partial dependency on key subset",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.048.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.048",
+        "skill_id": "sql.normalization"
+      },
+      "question": "Enrollment(student_id, course_id, student_name) has composite key (student_id, course_id), and student_id alone determines student_name. Which normal-form issue is exposed?",
+      "options": [
+        "Partial dependency of a non-key attribute",
+        "Trivial dependency only",
+        "A full dependency requiring both key attributes",
+        "A foreign-key violation necessarily"
+      ],
+      "correct_index": 0,
+      "explanation": "Student_name depends on a proper subset of the composite key, violating 2NF under the stated key assumptions."
+    },
+    {
+      "id": "concept.interview.expand.dbms.049.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Transitive non-key dependency",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.049.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.049",
+        "skill_id": "sql.normalization"
+      },
+      "question": "R(emp_id, dept_id, dept_name) has emp_id as its only candidate key; emp_id→dept_id and dept_id→dept_name. Why does dept_name raise a 3NF concern?",
+      "options": [
+        "It is part of the primary key",
+        "Every attribute is necessarily prime",
+        "It depends transitively on the key through a non-superkey determinant",
+        "The determinant dept_id must be a superkey"
+      ],
+      "correct_index": 2,
+      "explanation": "The nonprime dept_name is determined by dept_id, which is not a superkey."
+    },
+    {
+      "id": "concept.interview.expand.dbms.050.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Singleton RHS cover",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.050.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.050",
+        "skill_id": "sql.normalization"
+      },
+      "question": "How can A→BC be replaced by singleton-right-side functional dependencies with equivalent meaning?",
+      "options": [
+        "B→A and C→A",
+        "AB→C only",
+        "BC→A only",
+        "A→B and A→C"
+      ],
+      "correct_index": 3,
+      "explanation": "Decomposition splits a multiattribute dependent into individual dependencies."
+    },
+    {
+      "id": "concept.interview.expand.dbms.051.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Extraneous determinant removal",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.051.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.051",
+        "skill_id": "sql.normalization"
+      },
+      "question": "A dependency set contains A→B, A→C and AB→D. Can B be removed from the determinant of AB→D without changing its implications?",
+      "options": [
+        "Yes, A already determines B and therefore D",
+        "No, determinants can never be shortened",
+        "Yes, remove A instead based on these facts",
+        "No, because B appears on another dependency's right side"
+      ],
+      "correct_index": 0,
+      "explanation": "A derives B and then AB derives D, so A alone determines D."
+    },
+    {
+      "id": "concept.interview.expand.dbms.052.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Redundant dependency removal",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.052.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.052",
+        "skill_id": "sql.normalization"
+      },
+      "question": "Given A→B, B→C and A→C, which listed dependency can be removed while preserving all three implications?",
+      "options": [
+        "A→B",
+        "B→C",
+        "All three simultaneously",
+        "A→C"
+      ],
+      "correct_index": 3,
+      "explanation": "A→C follows transitively from the first two."
+    },
+    {
+      "id": "concept.interview.expand.dbms.053.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Union rule",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.053.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.053",
+        "skill_id": "sql.normalization"
+      },
+      "question": "Given X→Y and X→Z, which combined dependency follows by the union rule?",
+      "options": [
+        "X→YZ",
+        "YZ→X",
+        "Y→Z",
+        "Z→X"
+      ],
+      "correct_index": 0,
+      "explanation": "If X determines both sets, it determines their union."
+    },
+    {
+      "id": "concept.interview.expand.dbms.054.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Binary lossless decomposition test",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.054.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.054",
+        "skill_id": "sql.normalization"
+      },
+      "question": "R(A,B,C) is decomposed into R1(A,B) and R2(B,C). Under the given dependency B→C, is the binary decomposition lossless?",
+      "options": [
+        "Yes, the common attribute B determines all of R2",
+        "No, a shared attribute can never suffice",
+        "Only if C→A also holds",
+        "No, because the tables have different columns"
+      ],
+      "correct_index": 0,
+      "explanation": "A binary decomposition is lossless if the intersection functionally determines either component."
+    },
+    {
+      "id": "concept.interview.expand.dbms.055.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Spurious joined tuple",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.055.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.055",
+        "skill_id": "sql.normalization"
+      },
+      "question": "Original R(A,B,C) contains (1,x,p) and (2,x,q). Projecting to AB and BC then joining on B also creates (1,x,q). What is this extra row called?",
+      "options": [
+        "Candidate key",
+        "Spurious tuple",
+        "Dirty read",
+        "Surrogate identifier"
+      ],
+      "correct_index": 1,
+      "explanation": "The join produces a tuple that was not present in the original relation."
+    },
+    {
+      "id": "concept.interview.expand.dbms.056.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Local dependency enforcement",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.056.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.056",
+        "skill_id": "sql.normalization"
+      },
+      "question": "R(A,B,C) has A→B and B→C. Decomposing into AB and BC allows each original dependency to be checked within one component. Which property is illustrated?",
+      "options": [
+        "Loss of every functional dependency",
+        "Physical data independence",
+        "Deadlock freedom",
+        "Dependency preservation"
+      ],
+      "correct_index": 3,
+      "explanation": "The original dependencies can be enforced locally without joining components."
+    },
+    {
+      "id": "concept.interview.expand.dbms.057.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "BCNF dependency tradeoff",
+      "difficulty": "medium",
+      "skill_id": "sql.normalization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.normalization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.057.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.057",
+        "skill_id": "sql.normalization"
+      },
+      "question": "R(A,B,C) has AB→C and C→B. Decomposing into CB and AC achieves BCNF under these dependencies. Which tradeoff can arise?",
+      "options": [
+        "AB→C may no longer be enforceable using only local projected dependencies",
+        "BCNF guarantees every dependency is always preserved",
+        "The decomposition must delete every row",
+        "All foreign keys become invalid"
+      ],
+      "correct_index": 0,
+      "explanation": "BCNF decompositions can be lossless while failing dependency preservation."
+    },
+    {
+      "id": "concept.interview.expand.dbms.058.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Nonrepeatable read",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.058.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.058",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "Within one transaction a row's balance is read twice; another committed update changes that same row between the reads, so the values differ. What anomaly is this?",
+      "options": [
+        "Phantom read only",
+        "Nonrepeatable read",
+        "Dirty read",
+        "Insertion anomaly"
+      ],
+      "correct_index": 1,
+      "explanation": "The same row is observed with different committed values during the transaction."
+    },
+    {
+      "id": "concept.interview.expand.dbms.059.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Phantom read",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.059.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.059",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "A transaction runs the same predicate query twice and a concurrent committed insertion adds a new qualifying row to the second result. Which anomaly is this?",
+      "options": [
+        "Phantom read",
+        "Dirty read",
+        "Lost update",
+        "Update anomaly"
+      ],
+      "correct_index": 0,
+      "explanation": "The set of rows satisfying the predicate changes."
+    },
+    {
+      "id": "concept.interview.expand.dbms.060.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Lost update",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.060.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.060",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "Two workers each read counter=10, independently calculate 11 and write it back. Both writes commit, leaving 11 instead of 12. What happened?",
+      "options": [
+        "Lost update",
+        "Phantom read",
+        "Normal atomic increment",
+        "Deletion anomaly"
+      ],
+      "correct_index": 0,
+      "explanation": "One worker's read-modify-write result overwrites the other's increment."
+    },
+    {
+      "id": "concept.interview.expand.dbms.061.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Write skew",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.061.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.061",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "Under snapshot isolation, two doctors each see the other on call and independently mark themselves off call, violating a rule requiring at least one doctor on call. What anomaly is illustrated?",
+      "options": [
+        "Dirty read",
+        "Lost update on the same row",
+        "Write skew",
+        "A guaranteed serial execution"
+      ],
+      "correct_index": 2,
+      "explanation": "The transactions modify different rows based on a shared snapshot, violating a cross-row invariant."
+    },
+    {
+      "id": "concept.interview.expand.dbms.062.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Read committed behavior",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.062.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.062",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "Under Read Committed, a transaction reads a row, another transaction commits an update, and a later statement reads it again. Can the later statement see the new committed value?",
+      "options": [
+        "Yes, Read Committed permits that behavior",
+        "No, it always fixes one transaction-wide snapshot",
+        "Yes, but only before the other transaction commits",
+        "No, reads must block all updates until transaction end"
+      ],
+      "correct_index": 0,
+      "explanation": "Read Committed prevents dirty reads but permits nonrepeatable reads."
+    },
+    {
+      "id": "concept.interview.expand.dbms.063.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Serializable behavior",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.063.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.063",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "A concurrency mode promises that committed transactions have an effect equivalent to some serial ordering, potentially aborting conflicting transactions. Which isolation property is this?",
+      "options": [
+        "Read uncommitted",
+        "Read committed only",
+        "Serializability",
+        "Durability without isolation"
+      ],
+      "correct_index": 2,
+      "explanation": "Serializability constrains concurrent outcomes to those achievable by serial execution."
+    },
+    {
+      "id": "concept.interview.expand.dbms.064.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Shared lock compatibility",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.064.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.064",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "Under ordinary S/X locking, transaction T1 holds a shared lock on row R. Which lock may T2 simultaneously hold on R if no other restrictions apply?",
+      "options": [
+        "An exclusive lock",
+        "Both shared and exclusive locks simultaneously",
+        "No lock of any kind can ever coexist",
+        "A shared lock"
+      ],
+      "correct_index": 3,
+      "explanation": "Shared locks are compatible with one another; exclusive locks conflict."
+    },
+    {
+      "id": "concept.interview.expand.dbms.065.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Exclusive lock compatibility",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.065.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.065",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "Under ordinary S/X locking, T1 holds an exclusive lock on row R. Can T2 obtain a shared lock on R while T1 retains it?",
+      "options": [
+        "Yes, shared locks ignore exclusive holders",
+        "Yes, if T2 reads twice",
+        "Yes, as long as T2 has a different ID",
+        "No, the locks conflict"
+      ],
+      "correct_index": 3,
+      "explanation": "An exclusive lock conflicts with shared and exclusive locks held by other transactions."
+    },
+    {
+      "id": "concept.interview.expand.dbms.066.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Write-ahead log ordering",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.066.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.066",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A database uses write-ahead logging. Before a dirty data page is persisted, which condition must be satisfied for its corresponding log records?",
+      "options": [
+        "The data page must always reach disk before any log records",
+        "All other transactions must finish",
+        "The relevant log records must already be durable",
+        "The log must be deleted"
+      ],
+      "correct_index": 2,
+      "explanation": "WAL requires logging the changes durably before persisting the data page they describe."
+    },
+    {
+      "id": "concept.interview.expand.dbms.067.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Checkpoint recovery boundary",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.067.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.067",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A recovery algorithm records checkpoints identifying a known recovery boundary and associated state. Why can this reduce recovery work?",
+      "options": [
+        "Every checkpoint necessarily commits all active transactions",
+        "Checkpoints remove the need for logs entirely",
+        "Recovery can use checkpoint metadata rather than reconstructing all history from database creation",
+        "A checkpoint prevents every future crash"
+      ],
+      "correct_index": 2,
+      "explanation": "Checkpoints provide recovery state or a starting boundary under the particular recovery algorithm."
+    },
+    {
+      "id": "concept.interview.expand.dbms.068.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Redo operation",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.068.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.068",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "After a crash, a committed update is present in durable log records but its changed page was not persisted. Which recovery action restores the missing change?",
+      "options": [
+        "Undo",
+        "Drop the relation",
+        "Redo",
+        "Change the primary key"
+      ],
+      "correct_index": 2,
+      "explanation": "Redo reapplies logged changes when needed to restore the intended durable state."
+    },
+    {
+      "id": "concept.interview.expand.dbms.069.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Undo operation",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.069.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.069",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "In a recovery design using undo logging, a crash leaves an uncommitted update on a persisted page. Which operation removes that incomplete transaction's effect?",
+      "options": [
+        "Redo the uncommitted update permanently",
+        "Undo",
+        "Create a duplicate page without restoring the value",
+        "Reassign its foreign key"
+      ],
+      "correct_index": 1,
+      "explanation": "Undo restores prior state for updates that must not survive the aborted transaction."
+    },
+    {
+      "id": "concept.interview.expand.dbms.070.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Clustered data organization",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.070.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.070",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "In a database that maintains a clustered index on customer_id, which physical organization benefit is expected for nearby customer_id values?",
+      "options": [
+        "All secondary indexes become unnecessary",
+        "Every row must have exactly one byte",
+        "Queries on unrelated fields always become constant-time",
+        "Rows with nearby clustering keys tend to be stored near each other"
+      ],
+      "correct_index": 3,
+      "explanation": "Clustering organizes base rows by a chosen key, improving locality for key ranges under the implementation's rules."
+    },
+    {
+      "id": "concept.interview.expand.dbms.071.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Secondary access path",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.071.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.071",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A table is organized by primary key, but users often search by email. Which additional structure provides a separate access path without redefining the primary identity?",
+      "options": [
+        "A secondary index on email",
+        "A replacement primary key required for every query",
+        "A transaction checkpoint",
+        "A foreign key referencing email to itself"
+      ],
+      "correct_index": 0,
+      "explanation": "A secondary index provides an alternate lookup path to base rows."
+    },
+    {
+      "id": "concept.interview.expand.dbms.072.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Ordered tree range access",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.072.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.072",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "An application frequently retrieves all records with key values between 200 and 300 in sorted order. Which conventional index structure is well suited?",
+      "options": [
+        "An equality-only hash index",
+        "A random heap scan by definition",
+        "A transaction log only",
+        "An ordered B-tree index"
+      ],
+      "correct_index": 3,
+      "explanation": "Ordered tree indexes can seek to the lower bound and traverse the range."
+    },
+    {
+      "id": "concept.interview.expand.dbms.073.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Hash equality access",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.073.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.073",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A workload performs exact equality lookups on a key and does not require ordered traversal. What index family directly uses a hash of the lookup key?",
+      "options": [
+        "B-tree range scan only",
+        "A journal",
+        "Hash index",
+        "A foreign key constraint without an index"
+      ],
+      "correct_index": 2,
+      "explanation": "Hash indexing maps equality keys to buckets and does not inherently support ordered ranges."
+    },
+    {
+      "id": "concept.interview.expand.dbms.074.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Nested-loop join strategy",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.074.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.074",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "A join algorithm scans outer rows and, for each outer row, scans or probes the inner relation for matches. What strategy is this?",
+      "options": [
+        "Hash join necessarily",
+        "Sort-merge join necessarily",
+        "Union all",
+        "Nested-loop join"
+      ],
+      "correct_index": 3,
+      "explanation": "Nested-loop joins evaluate matching inner rows for successive outer rows."
+    },
+    {
+      "id": "concept.interview.expand.dbms.075.v1",
+      "type": "mcq",
+      "topic": "dbms",
+      "sub_topic": "Hash join strategy",
+      "difficulty": "medium",
+      "skill_id": "cs_fundamentals.databases",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "cs_fundamentals.databases",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dbms.extension.075.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.dbms.075",
+        "skill_id": "cs_fundamentals.databases"
+      },
+      "question": "An equijoin builds a hash table from one relation using the join key, then looks up each key from the other relation. Which strategy is being used?",
+      "options": [
+        "Nested-loop join without a hash table",
+        "Cross join only",
+        "Hash join",
+        "Window aggregation"
+      ],
+      "correct_index": 2,
+      "explanation": "Hash joins use build and probe phases on equality keys."
     }
   ]
 }

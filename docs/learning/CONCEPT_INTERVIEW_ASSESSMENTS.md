@@ -33,3 +33,7 @@ Added 52 original, unpublished networking concept candidates; cumulative 618/205
 ## Batch 5C — SQL
 
 Added 77 original, unpublished SQL assessment candidates; cumulative 695/2050. Checked exact locked lesson identity, authored skill and version, distinct options, unique prompts and IDs, and exact teaching-prompt non-reuse. PostgreSQL-specific syntax is identified where relevant. Executable SQL checks, independent review, pytest and publication remain pending.
+
+## Batch 5D — DBMS
+
+Added 62 original, unpublished DBMS candidates; cumulative 757/2050. Checked locked identity, authored skill and version, distinct options, unique prompts and IDs, and exact teaching-prompt non-reuse. Independent semantic review, executable regression tests and publication remain pending.
