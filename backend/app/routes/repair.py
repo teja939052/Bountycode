@@ -2,6 +2,7 @@
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
+from pydantic import BaseModel, Field
 from app.middleware.auth import get_current_user
 from app.database import get_session
 from app.models.learning import RepairMission, Skill, LearningSession
@@ -17,8 +18,9 @@ async def list_repair_missions(user=Depends(get_current_user), session=Depends(g
         .where(RepairMission.user_id == uid, RepairMission.status.in_(["open", "in_progress"]))
         .order_by(RepairMission.created_at, RepairMission.id)
     )).all()
-    from app.services.released_assessment import targeted_repair_catalog, STATE
+    from app.services.released_assessment import targeted_repair_catalog, cognitive_missions, STATE
     available = {item["mission_id"]: item for item in await targeted_repair_catalog(session, uid)}
+    cognitive_owned = await cognitive_missions(session, uid)
     completed = (await session.execute(select(LearningSession).where(
         LearningSession.user_id == uid, LearningSession.state == STATE,
         LearningSession.completed.is_(True)))).scalars().all()
@@ -36,9 +38,10 @@ async def list_repair_missions(user=Depends(get_current_user), session=Depends(g
          "description": m.description, "status": m.status, "tier": m.tier,
          "estimated_minutes": m.estimated_minutes,
          "targeted_phase": available.get(str(m.id), {}).get("phase"),
+         "cognitive_active": str(m.id) in cognitive_owned,
          "targeted_resolutions": resolutions.get(str(m.id), [])}
         for m, name in rows
-    ], "verified_retest_enabled": any(item["phase"] == "transfer" for item in available.values())}
+    ], "verified_retest_enabled": any(item["phase"] == "transfer" for item in available.values()), "cognitive_protocol_supported": True}
 
 
 @router.post("/missions/{mission_id}/follow-up")
@@ -69,3 +72,22 @@ async def complete_repair_mission(mission_id: UUID, user=Depends(get_current_use
         raise HTTPException(404, "Repair mission not found")
     # Canonical learning evidence owns verified repair transitions.
     raise HTTPException(409, "Repair completion requires a verified retest; direct completion is disabled")
+
+
+class CognitiveRepairAnswer(BaseModel):
+    operation_id: UUID
+    encounter_id: UUID
+    option_id: str = Field(min_length=1,max_length=2)
+    version: str = Field(min_length=1,max_length=100)
+
+
+@router.post("/missions/{mission_id}/cognitive/advance")
+async def advance_cognitive_repair(mission_id: UUID,user=Depends(get_current_user),session=Depends(get_session)):
+    from app.services.cognitive_repair_runtime import advance
+    return await advance(session,UUID(str(user["id"])),mission_id)
+
+
+@router.post("/missions/{mission_id}/cognitive/answer")
+async def answer_cognitive_repair(mission_id: UUID,body:CognitiveRepairAnswer,user=Depends(get_current_user),session=Depends(get_session)):
+    from app.services.cognitive_repair_runtime import answer
+    return await answer(session,UUID(str(user["id"])),mission_id,body.operation_id,body.encounter_id,body.option_id,body.version)
