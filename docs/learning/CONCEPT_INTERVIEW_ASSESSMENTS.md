@@ -13,3 +13,7 @@ Verification: exact authored identities and option structures were inspected in 
 ## Batch 2
 
 Added 84 distinct concept-bound questions; total 101. Counts: python 12, java 9, dsa 12, sql 7, os 10, networking 9, aptitude 9, cpp 4, foundations 12. Every new binding was resolved from the exact authored lesson title within its registered intake file and compared with its formative question and worked-example prompt. Options and unique IDs checked. Review and runtime verification remain pending; no publication.
+
+## Batch 3
+
+Added 105 concept-specific original interview-style candidates, total 206/2050 locked units. computational_thinking 18, pseudocode 18, dsa 20, dbms 9, verbal 15, reasoning 15, oop 10. Exact locked planning identity, current draft lesson version, canonical authored skill, distinct option strings, unique IDs and non-reuse of exact formative/worked-example/practice prompts checked for all new items. Independent review, executable regression suite and publication remain pending. No employer attribution.
