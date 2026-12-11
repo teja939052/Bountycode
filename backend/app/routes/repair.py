@@ -4,7 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from app.middleware.auth import get_current_user
 from app.database import get_session
-from app.models.learning import RepairMission, Skill
+from app.models.learning import RepairMission, Skill, LearningSession
 
 router = APIRouter(prefix="/api/v1/repair", tags=["repair"])
 
@@ -17,20 +17,36 @@ async def list_repair_missions(user=Depends(get_current_user), session=Depends(g
         .where(RepairMission.user_id == uid, RepairMission.status.in_(["open", "in_progress"]))
         .order_by(RepairMission.created_at, RepairMission.id)
     )).all()
+    from app.services.released_assessment import targeted_repair_catalog, STATE
+    available = {item["mission_id"]: item for item in await targeted_repair_catalog(session, uid)}
+    completed = (await session.execute(select(LearningSession).where(
+        LearningSession.user_id == uid, LearningSession.state == STATE,
+        LearningSession.completed.is_(True)))).scalars().all()
+    resolutions = {}
+    for row in completed:
+        context = row.simulation_states or {}
+        result = (row.step_results or {}).get("result") or {}
+        if context.get("repair_phase") == "transfer" and context.get("repair_mission_id"):
+            resolutions.setdefault(context["repair_mission_id"], []).append({
+                "misconception_id": context.get("misconception_id"),
+                "verified": result.get("repair_resolution_verified") is True,
+            })
     return {"missions": [
         {"mission_id": str(m.id), "skill_id": name, "title": m.title,
          "description": m.description, "status": m.status, "tier": m.tier,
-         "estimated_minutes": m.estimated_minutes}
+         "estimated_minutes": m.estimated_minutes,
+         "targeted_phase": available.get(str(m.id), {}).get("phase"),
+         "targeted_resolutions": resolutions.get(str(m.id), [])}
         for m, name in rows
-    ], "verified_retest_enabled": False}
+    ], "verified_retest_enabled": any(item["phase"] == "transfer" for item in available.values())}
 
 
 @router.post("/missions/{mission_id}/follow-up")
 async def start_repair_followup(mission_id: UUID, user=Depends(get_current_user), session=Depends(get_session)):
     """Start or resume a fresh independent check linked to an owned repair obligation.
 
-    This is evidence of a follow-up, not a repair-specific misconception retest
-    or authorization to close the mission.
+    If a confirmed misconception has released targeted content, start its guided
+    repair or unseen transfer. A generic check never closes a broad repair mission.
     """
     from app.services import released_assessment
     uid = UUID(str(user["id"]))
