@@ -129,7 +129,7 @@ async def lesson_learning_context(lesson_id: str, user=Depends(get_current_user)
         raise HTTPException(404, "Lesson not available")
     raw = get_lesson_dict(lesson_id)
     return await read_context(session, UUID(str(user["id"])), lesson.get("skill_id"),
-                              released=lesson_available(raw, lesson_id, preview=False))
+                              released=lesson_available(raw, lesson_id, preview=False), lesson_id=lesson_id)
 
 
 @router.get("/{lesson_id}")

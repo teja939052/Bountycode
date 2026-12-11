@@ -13,6 +13,7 @@ from app.services.question_store import reserved_assessment_items, get_grading_q
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
+from app.services.concept_assessment_scope import passed_scope, matches_scope, session_scope_valid, valid_scope
 from app.data.discriminating_probes import PROBES, ALL_PROBES, MODELS, REPAIR_PROBES, RETENTION_PROBES
 from app.services.released_diagnostic_evidence import observation_for_release, summarize, matched_probe
 from app.services.discriminating_evidence import State, classify, can_resolve
@@ -92,7 +93,10 @@ async def _due_retention_items(session, uid, rows, *, skill_id=None, lock=False)
     return items
 
 
-async def catalog(session, uid, skill_id=None):
+async def catalog(session, uid, skill_id=None, *, lesson_id=None):
+    scope = await passed_scope(session, uid, lesson_id, skill_id) if lesson_id is not None else None
+    if lesson_id is not None and scope is None:
+        return []
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
     families = await _seen_families(session, uid, rows)
@@ -113,11 +117,11 @@ async def catalog(session, uid, skill_id=None):
 
     for q in items:
         skill = q["skill_id"]
-        if not _diagnostic_candidate(q) or skill in repairing or skill not in installed or not is_canonical(skill):
+        if not matches_scope(q, scope) or not _diagnostic_candidate(q) or skill in repairing or skill not in installed or not is_canonical(skill):
             continue
         current = active.get(skill)
         if current is not None:
-            if current.lesson_id != PREFIX + q["id"] or current.content_version != q["version"]:
+            if current.lesson_id != PREFIX + q["id"] or current.content_version != q["version"] or not session_scope_valid(current, q):
                 continue
             if "cognitive_check" in q and (current.simulation_states.get("cognitive_check_basis") or {}).get("mapping") != check_mapping(q):
                 continue
@@ -125,13 +129,13 @@ async def catalog(session, uid, skill_id=None):
                 "cognitive_check" in q and reservation(q, history, families, now) is None):
             continue
         add(skill, priority(q))
-    for q in await _due_retention_items(session, uid, rows, skill_id=skill_id):
+    for q in (await _due_retention_items(session, uid, rows, skill_id=skill_id) if scope is None else []):
         skill = q["skill_id"]
         if skill not in installed or skill in active or not family_available(q, families):
             continue
         add(skill, 0)
     for row in rows:
-        if row.completed or not row.simulation_states.get("retention_review"):
+        if scope is not None or row.completed or not row.simulation_states.get("retention_review"):
             continue
         skill = row.simulation_states.get("skill_id")
         if skill not in installed or (skill_id is not None and skill != skill_id):
@@ -170,6 +174,9 @@ def _repair_context(row):
 def _check_context(row):
     basis = (row.simulation_states or {}).get("cognitive_check_basis")
     kind = (basis or {}).get("mapping", {}).get("kind")
+    scope = (row.simulation_states or {}).get("lesson_scope")
+    if valid_scope(scope):
+        return {"concept_lesson_id": scope["slug"], "concept_lesson_version": scope["version"]}
     return {"check_kind":kind} if kind in {"acquisition","transfer","retention"} else {}
 
 
@@ -299,7 +306,7 @@ async def _repair_is_verified(session, uid, row, q, option_id):
                        {o.question_id for o in confirmed[code]}, set(), obs, repair_completed=True)
 
 
-async def start(session, uid, skill, *, repair_mission_id=None):
+async def start(session, uid, skill, *, repair_mission_id=None, lesson_id=None):
     if not is_canonical(skill):
         raise HTTPException(422, "Unknown skill")
     await _lock_user(session, uid)
@@ -315,16 +322,25 @@ async def start(session, uid, skill, *, repair_mission_id=None):
             raise HTTPException(404, "Open repair mission not found for this skill")
         if str(repair_mission_id) in await cognitive_missions(session, uid):
             raise HTTPException(409, "Resume the existing guided repair from its mission")
+    scope = None
+    if lesson_id is not None:
+        if repair_mission_id is not None:
+            raise HTTPException(422, "Concept checks and repair follow-ups are separate")
+        scope = await passed_scope(session, uid, lesson_id, skill)
+        if scope is None:
+            raise HTTPException(409, "Complete the current released lesson check first")
     rows = await _sessions(session, uid)
     for row in rows:
         if row.completed or row.simulation_states.get("skill_id") != skill:
             continue
+        if row.simulation_states.get("lesson_scope") != scope:
+            raise HTTPException(409, "Finish the active assessment for this skill before starting a different check")
         if repair_mission_id is None and row.simulation_states.get("repair_phase"):
             raise HTTPException(409, "Resume the targeted repair from its mission")
         if repair_mission_id is not None and row.simulation_states.get("repair_mission_id") != str(repair_mission_id):
             raise HTTPException(409, "Finish the active independent check before starting a repair follow-up")
         q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True, allow_reserved=True, allow_cognitive_check=True)
-        if _valid(q, skill):
+        if _valid(q, skill) and session_scope_valid(row, q):
             if row.simulation_states.get("repair_phase") and matched_probe(q, skill) is None:
                 raise HTTPException(409, "Targeted repair release changed")
             if "cognitive_check" in q and (row.simulation_states.get("cognitive_check_basis") or {}).get("mapping") != check_mapping(q):
@@ -364,16 +380,16 @@ async def start(session, uid, skill, *, repair_mission_id=None):
         return _view(row,q)
     seen = await _seen(session,uid)
     families = await _seen_families(session, uid, rows)
-    retention = await _due_retention_items(session, uid, rows, skill_id=skill, lock=True) if repair_mission_id is None else []
+    retention = await _due_retention_items(session, uid, rows, skill_id=skill, lock=True) if repair_mission_id is None and scope is None else []
     retention_ids = {q["id"] for q in retention}
     reserved = retention + [q for q in await reserved_assessment_items(session, skill) if q["id"] not in retention_ids]
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
     history = await check_history(session, uid, installed) if any("cognitive_check" in q for q in reserved) else []
     for candidate in sorted(reserved, key=lambda q:(-1 if q["id"] in retention_ids else priority(q), q["id"])):
-        if (not _diagnostic_candidate(candidate) and candidate["id"] not in retention_ids) or candidate["id"] in seen or candidate["id"] in used or not family_available(candidate, families):
+        if not matches_scope(candidate, scope) or (not _diagnostic_candidate(candidate) and candidate["id"] not in retention_ids) or candidate["id"] in seen or candidate["id"] in used or not family_available(candidate, families):
             continue
         q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True, allow_reserved=True, allow_cognitive_check=True)
-        if not _valid(q,skill) or not family_available(q, families):
+        if not _valid(q,skill) or not matches_scope(q, scope) or not family_available(q, families):
             continue
         basis = None
         if "cognitive_check" in q:
@@ -393,6 +409,8 @@ async def start(session, uid, skill, *, repair_mission_id=None):
         row.simulation_states = {"skill_id":skill,"encounter_id":str(encounter.id),
                                  **({"repair_mission_id":str(repair_mission_id)} if repair_mission_id is not None else {}),
                                  **({"retention_review":True} if q["id"] in retention_ids else {})}
+        if scope is not None:
+            row.simulation_states = {**row.simulation_states, "lesson_scope":scope}
         if basis is not None:
             row.simulation_states = {**row.simulation_states, "cognitive_check_basis":basis}
         row.simulation_states = record_exposure(row.simulation_states, q)
@@ -409,7 +427,7 @@ async def view(session, uid, session_id):
     if row.completed:
         return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"], **_repair_context(row), **_check_context(row)}
     q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=row.content_version,allow_reserved=True,allow_cognitive_check=True)
-    if not _valid(q,row.simulation_states["skill_id"]):
+    if not _valid(q,row.simulation_states["skill_id"]) or not session_scope_valid(row, q):
         raise HTTPException(409, "Assessment release no longer available")
     return _view(row,q)
 
@@ -428,7 +446,7 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
             raise HTTPException(409,"Assessment already answered")
         return {"session_id":str(row.id),"completed":True,"result":row.step_results["result"], **_repair_context(row), **_check_context(row)}
     q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,version=version,lock=True, allow_reserved=True, allow_cognitive_check=True)
-    if not _valid(q,row.simulation_states["skill_id"]):
+    if not _valid(q,row.simulation_states["skill_id"]) or not session_scope_valid(row, q):
         raise HTTPException(409,"Assessment release no longer available")
     verdict = choice_verdict(q,option_id)
     phase = row.simulation_states.get("repair_phase")

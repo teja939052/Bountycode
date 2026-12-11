@@ -69,6 +69,7 @@ async def hint_released_practice(session_id: UUID, req: PracticeHint, user=Depen
 
 class AssessmentStart(BaseModel):
     skill_id: str = Field(min_length=1, max_length=150)
+    lesson_id: Optional[str] = Field(default=None, min_length=1, max_length=200)
 
 @router.get("/assessment/catalog")
 async def assessment_catalog(user=Depends(get_current_user), session=Depends(get_session)):
@@ -76,7 +77,7 @@ async def assessment_catalog(user=Depends(get_current_user), session=Depends(get
 
 @router.post("/assessment/start")
 async def assessment_start(req: AssessmentStart, user=Depends(get_current_user), session=Depends(get_session)):
-    result = await released_assessment.start(session, UUID(str(user["id"])), req.skill_id)
+    result = await released_assessment.start(session, UUID(str(user["id"])), req.skill_id, lesson_id=req.lesson_id)
     await session.commit()
     return result
 
