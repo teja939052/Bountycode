@@ -13,8 +13,9 @@ from app.services.question_store import reserved_assessment_items, get_grading_q
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
-from app.data.discriminating_probes import PROBES
-from app.services.released_diagnostic_evidence import observation_for_release, summarize
+from app.data.discriminating_probes import PROBES, ALL_PROBES, MODELS, REPAIR_PROBES
+from app.services.released_diagnostic_evidence import observation_for_release, summarize, matched_probe
+from app.services.discriminating_evidence import State, classify, can_resolve
 
 PREFIX = "released-assessment:"
 STATE = "independent_assessment"
@@ -56,7 +57,7 @@ async def catalog(session, uid, skill_id=None):
     return sorted(groups.values(), key=lambda x:x["skill_id"])
 
 def _diagnostic_candidate(q):
-    probe = PROBES.get(q['id'])
+    probe = ALL_PROBES.get(q['id'])
     # Transfer candidates cannot be allocated as ordinary diagnostics.
     # A separate repair-owned release and verification workflow is required.
     return probe is None or probe.purpose == 'diagnostic'
@@ -67,7 +68,11 @@ def _valid(q, skill):
 
 def _repair_context(row):
     mission_id = row.simulation_states.get("repair_mission_id")
-    return {"repair_mission_id": mission_id, "repair_resolution_verified": False} if mission_id else {}
+    if not mission_id:
+        return {}
+    return {"repair_mission_id": mission_id,
+            "repair_phase": row.simulation_states.get("repair_phase"),
+            "repair_resolution_verified": (row.step_results or {}).get("result", {}).get("repair_resolution_verified") is True}
 
 
 def _view(row, q):
@@ -76,7 +81,80 @@ def _view(row, q):
         "prompt":q["question"],"format":"single",
         "options":[{"id":str(i),"text":v} for i,v in enumerate(q["options"])]},
         "completed":row.completed,"result":(row.step_results or {}).get("result"),
+        **({"repair_instruction": MODELS[row.simulation_states["misconception_id"]].explanation + " " + MODELS[row.simulation_states["misconception_id"]].repair} if row.simulation_states.get("repair_phase") == "guided" else {}),
         **_repair_context(row)}
+
+async def _confirmed_diagnoses(session, uid, skill, rows):
+    """Recheck the exact released content and server-owned accepted answers."""
+    observations = []
+    for row in rows:
+        if not row.completed or row.simulation_states.get("skill_id") != skill:
+            continue
+        result = row.step_results or {}
+        if result.get("diagnostic_evidence_accepted") is not True:
+            continue
+        qid = row.lesson_id.removeprefix(PREFIX)
+        if qid not in PROBES:
+            continue
+        q = await get_grading_question(qid, session=session, version=row.content_version,
+                                       lock=True, allow_reserved=True)
+        if q is None:
+            continue
+        obs = observation_for_release(q, result.get("submission", {}).get("option_id"), uid, skill)
+        if obs is not None and obs.purpose == "diagnostic":
+            observations.append(obs)
+    return {code: [o for o in observations if o.misconception_id == code]
+            for code in sorted({o.misconception_id for o in observations})
+            if classify(str(uid), skill, code, observations) == State.CONFIRMED}
+
+
+async def _repair_target(session, uid, skill, rows, mission_id):
+    confirmed = await _confirmed_diagnoses(session, uid, skill, rows)
+    for code in confirmed:
+        scoped = [r for r in rows if r.simulation_states.get("repair_mission_id") == str(mission_id)
+                  and r.simulation_states.get("misconception_id") == code]
+        transfers = [r for r in scoped if r.simulation_states.get("repair_phase") == "transfer" and r.completed]
+        if transfers:
+            continue  # Never repeat an exposed independent transfer.
+        guided = next((r for r in scoped if r.simulation_states.get("repair_phase") == "guided"), None)
+        if guided and guided.completed and (guided.step_results or {}).get("result", {}).get("correct") is True:
+            probe = next(p for p in MODELS[code].probes if p.purpose == "transfer")
+            return code, "transfer", probe, guided
+        return code, "guided", REPAIR_PROBES[code], guided
+    return None
+
+
+async def _repair_is_verified(session, uid, row, q, option_id):
+    context = row.simulation_states
+    skill, code = context.get("skill_id"), context.get("misconception_id")
+    if context.get("repair_phase") != "transfer":
+        return False
+    rows = await _sessions(session, uid)
+    confirmed = await _confirmed_diagnoses(session, uid, skill, rows)
+    if code not in confirmed:
+        return False
+    guided = next((r for r in rows if str(r.id) == context.get("guided_session_id")
+                   and r.completed and r.simulation_states.get("repair_phase") == "guided"
+                   and r.simulation_states.get("misconception_id") == code
+                   and r.simulation_states.get("repair_mission_id") == context.get("repair_mission_id")
+                   and (r.step_results or {}).get("result", {}).get("correct") is True), None)
+    if guided is None:
+        return False
+    guided_q = await get_grading_question(guided.lesson_id.removeprefix(PREFIX), session=session,
+                                          version=guided.content_version, lock=True, allow_reserved=True)
+    if guided_q is None or matched_probe(guided_q, skill) != REPAIR_PROBES[code]:
+        return False
+    # The allocated encounter must be the only recorded exposure to this transfer.
+    prior_encounters = (await session.execute(select(QuestionEncounter.id).where(
+        QuestionEncounter.user_id == uid, QuestionEncounter.question_id == q["id"],
+        QuestionEncounter.id != UUID(context["encounter_id"])
+    ))).scalars().all()
+    obs = observation_for_release(q, option_id, uid, skill)
+    if obs is None or prior_encounters:
+        return False
+    return can_resolve(str(uid), skill, code, State.CONFIRMED,
+                       {o.question_id for o in confirmed[code]}, set(), obs, repair_completed=True)
+
 
 async def start(session, uid, skill, *, repair_mission_id=None):
     if not is_canonical(skill):
@@ -102,6 +180,34 @@ async def start(session, uid, skill, *, repair_mission_id=None):
         if _valid(q, skill):
             return _view(row,q)
         raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
+    target = await _repair_target(session, uid, skill, rows, repair_mission_id) if repair_mission_id is not None else None
+    if target:
+        code, phase, probe, guided = target
+        q = await get_grading_question(probe.id, session=session, version=probe.version, lock=True, allow_reserved=True)
+        if q is None or matched_probe(q, skill) != probe:
+            raise HTTPException(409, "Targeted repair content is awaiting release review")
+        if phase == "guided" and guided is not None:
+            # Formative retry only: never replay an independent transfer or award mastery.
+            guided.completed = False
+            guided.completed_at = None
+            guided.step_results = {}
+            await session.flush()
+            return _view(guided, q)
+        if probe.id in await _seen(session, uid) or any(r.lesson_id == PREFIX+probe.id for r in rows):
+            raise HTTPException(409, "No unseen targeted repair item remains")
+        row = LearningSession(user_id=uid, lesson_id=PREFIX+q["id"], content_version=q["version"],
+            state=STATE, current_step_index=0, step_results={}, submissions=[], hints_used={},
+            simulation_states={}, max_retries_per_step=1, completed=False)
+        session.add(row)
+        await session.flush()
+        encounter = QuestionEncounter(user_id=uid, assessment_session_id=row.id, question_id=q["id"])
+        session.add(encounter)
+        await session.flush()
+        row.simulation_states = {"skill_id":skill, "encounter_id":str(encounter.id),
+            "repair_mission_id":str(repair_mission_id), "misconception_id":code, "repair_phase":phase,
+            **({"guided_session_id":str(guided.id)} if phase == "transfer" else {})}
+        await session.flush()
+        return _view(row,q)
     seen = await _seen(session,uid)
     reserved = await reserved_assessment_items(session, skill)
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
@@ -156,6 +262,22 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     if not _valid(q,row.simulation_states["skill_id"]):
         raise HTTPException(409,"Assessment release no longer available")
     verdict = choice_verdict(q,option_id)
+    phase = row.simulation_states.get("repair_phase")
+    if phase == "guided":
+        probe = matched_probe(q, row.simulation_states["skill_id"])
+        if probe is None or probe != REPAIR_PROBES.get(row.simulation_states.get("misconception_id")):
+            raise HTTPException(409, "Guided repair release changed")
+        outcome = {**verdict, "mastery_level": None, "attempt_id": None, "formative_only": True,
+                   "repair_resolution_verified": False}
+        row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome}
+        row.completed = True
+        row.completed_at = datetime.now(timezone.utc)
+        await session.flush()
+        return {"session_id":str(row.id),"completed":True,"result":outcome, **_repair_context(row)}
+    if phase == "transfer":
+        probe = matched_probe(q, row.simulation_states["skill_id"])
+        if probe is None or probe.purpose != "transfer" or probe.id.rsplit(".v1.",1)[0] != row.simulation_states.get("misconception_id"):
+            raise HTTPException(409, "Transfer release changed")
     result = await PostgresLearningService(session).record_activity(
         user_id=uid,activity_type="assessment",score=10 if verdict["correct"] else 0,
         activity_data={"skill_id":q["skill_id"],"question_id":q["id"],
@@ -195,6 +317,12 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
                 observations.append(prior_observation)
         outcome["diagnostic"] = summarize(
             uid, q["skill_id"], observation.misconception_id, observations)
+    if phase == "transfer":
+        verified = await _repair_is_verified(session, uid, row, q, option_id)
+        outcome["repair_resolution_verified"] = verified
+        outcome["diagnostic"] = {"misconception_id": row.simulation_states["misconception_id"],
+                                 "state": "resolved" if verified else "retest_required",
+                                 "next_action": "schedule_retention" if verified else "additional_repair"}
     row.step_results = {"submission":{"operation_id":str(operation_id),"option_id":option_id},"result":outcome,
                         "diagnostic_evidence_accepted": observation is not None and observation.purpose == "diagnostic"}
     row.completed = True
