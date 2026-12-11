@@ -19246,6 +19246,1774 @@
       ],
       "correct_index": 3,
       "explanation": "Containers isolate user-space resources while using the host kernel."
+    },
+    {
+      "id": "concept.interview.expand.cn.014.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Physical signal transmission",
+      "difficulty": "medium",
+      "skill_id": "networking.osi_model",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.osi_model",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.014.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.014",
+        "skill_id": "networking.osi_model"
+      },
+      "question": "A fiber link has correct IP configuration but an optical transceiver cannot detect received light. Which OSI layer should be investigated first?",
+      "options": [
+        "Transport",
+        "Session",
+        "Physical",
+        "Application"
+      ],
+      "correct_index": 2,
+      "explanation": "The physical layer is responsible for transmitting signals over the medium."
+    },
+    {
+      "id": "concept.interview.expand.cn.015.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Local frame delivery",
+      "difficulty": "medium",
+      "skill_id": "networking.osi_model",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.osi_model",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.015.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.015",
+        "skill_id": "networking.osi_model"
+      },
+      "question": "A host on an Ethernet LAN must deliver a frame directly to a neighboring router. Which layer handles the destination MAC address?",
+      "options": [
+        "Transport",
+        "Application",
+        "Presentation",
+        "Data link"
+      ],
+      "correct_index": 3,
+      "explanation": "Local-link frame addressing uses the data-link layer."
+    },
+    {
+      "id": "concept.interview.expand.cn.016.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Inter-network packet delivery",
+      "difficulty": "medium",
+      "skill_id": "networking.osi_model",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.osi_model",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.016.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.016",
+        "skill_id": "networking.osi_model"
+      },
+      "question": "A packet must travel across three routers between distinct IP subnets. Which layer provides logical addressing and routing?",
+      "options": [
+        "Network",
+        "Physical",
+        "Session",
+        "Presentation"
+      ],
+      "correct_index": 0,
+      "explanation": "The network layer forwards packets across interconnected networks."
+    },
+    {
+      "id": "concept.interview.expand.cn.017.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "End-to-end process delivery",
+      "difficulty": "medium",
+      "skill_id": "networking.osi_model",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.osi_model",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.017.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.017",
+        "skill_id": "networking.osi_model"
+      },
+      "question": "Two applications use the same destination IP but different TCP ports. Which layer distinguishes their end-to-end transport endpoints?",
+      "options": [
+        "Physical",
+        "Transport",
+        "Data link",
+        "Presentation"
+      ],
+      "correct_index": 1,
+      "explanation": "Transport-layer port numbers identify communication endpoints."
+    },
+    {
+      "id": "concept.interview.expand.cn.018.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Connection establishment sequence",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.018.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.018",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "A TCP client sends SYN and receives SYN-ACK. What completes the normal three-way handshake?",
+      "options": [
+        "The server sends FIN",
+        "The client sends RST",
+        "The client sends ACK",
+        "The client sends a DNS MX query"
+      ],
+      "correct_index": 2,
+      "explanation": "The final ACK acknowledges the server's initial sequence number."
+    },
+    {
+      "id": "concept.interview.expand.cn.019.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Acknowledgment of byte sequence",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.019.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.019",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "A TCP segment carries bytes with sequence numbers 400 through 449 and all earlier bytes are already received. What cumulative ACK number is expected?",
+      "options": [
+        "449",
+        "400",
+        "50",
+        "450"
+      ],
+      "correct_index": 3,
+      "explanation": "A cumulative ACK identifies the next expected byte, which is 450."
+    },
+    {
+      "id": "concept.interview.expand.cn.020.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Retransmission after missing data",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.020.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.020",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "A TCP sender receives no acknowledgment for an outstanding segment before its retransmission timer expires. What can TCP do?",
+      "options": [
+        "Retransmit the unacknowledged data",
+        "Permanently skip those bytes",
+        "Change the destination port automatically",
+        "Guarantee that the segment never arrived"
+      ],
+      "correct_index": 0,
+      "explanation": "TCP retransmits to recover potentially lost data or acknowledgments."
+    },
+    {
+      "id": "concept.interview.expand.cn.021.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Orderly half-close",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.021.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.021",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "A TCP client sends FIN after finishing an upload, but it still needs the server's reply. What is possible after the server acknowledges the FIN?",
+      "options": [
+        "Both directions must instantly close",
+        "The server can continue sending data in its direction",
+        "The server cannot send any bytes",
+        "The server must create a new IP address"
+      ],
+      "correct_index": 1,
+      "explanation": "TCP FIN closes one direction; the opposite direction can remain open."
+    },
+    {
+      "id": "concept.interview.expand.cn.022.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Receiver buffer backpressure",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.022.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.022",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "A TCP receiver temporarily runs out of receive-buffer capacity and advertises a zero window. Which mechanism limits further ordinary new data?",
+      "options": [
+        "DNS caching",
+        "Ethernet loop prevention",
+        "Receiver flow control",
+        "Packet TTL reduction"
+      ],
+      "correct_index": 2,
+      "explanation": "The advertised receive window regulates the sender based on receiver capacity."
+    },
+    {
+      "id": "concept.interview.expand.cn.023.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Network overload response",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.023.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.023",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "A network becomes congested and TCP detects loss as a congestion signal. What does a conventional congestion-control algorithm generally do?",
+      "options": [
+        "Increase sending without limit",
+        "Change all destination IP addresses",
+        "Disable acknowledgments",
+        "Reduce its congestion window"
+      ],
+      "correct_index": 3,
+      "explanation": "Congestion control reduces offered load when congestion is inferred."
+    },
+    {
+      "id": "concept.interview.expand.cn.024.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Unreliable datagram semantics",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.024.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.024",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "A telemetry application sends UDP datagrams 1, 2 and 3. What delivery guarantee does UDP itself provide?",
+      "options": [
+        "No guarantee of arrival or ordering",
+        "All datagrams arrive exactly once in order",
+        "Missing datagrams are always retransmitted by UDP",
+        "All datagrams share TCP's byte sequence"
+      ],
+      "correct_index": 0,
+      "explanation": "UDP does not provide built-in reliable ordered delivery."
+    },
+    {
+      "id": "concept.interview.expand.cn.025.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Port-based demultiplexing",
+      "difficulty": "medium",
+      "skill_id": "networking.tcp_ip_stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.tcp_ip_stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.025.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.025",
+        "skill_id": "networking.tcp_ip_stack"
+      },
+      "question": "Two clients connect to one server listening on TCP port 443. How can the server distinguish their established connections?",
+      "options": [
+        "By destination port alone",
+        "By connection endpoint tuples including source and destination addresses and ports",
+        "By Ethernet frame size alone",
+        "By DNS hostname alone"
+      ],
+      "correct_index": 1,
+      "explanation": "TCP connections are distinguished by the endpoint address and port combinations."
+    },
+    {
+      "id": "concept.interview.expand.cn.026.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Private IPv4 addressing",
+      "difficulty": "medium",
+      "skill_id": "networking.ip_addressing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ip_addressing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.026.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.026",
+        "skill_id": "networking.ip_addressing"
+      },
+      "question": "A home router assigns 192.168.23.9 to a laptop. Why is that address not normally directly routed on the public Internet?",
+      "options": [
+        "It is an IPv4 multicast address",
+        "It is always the loopback address",
+        "It belongs to a private IPv4 range",
+        "It is a public anycast address"
+      ],
+      "correct_index": 2,
+      "explanation": "192.168.0.0/16 is reserved for private addressing."
+    },
+    {
+      "id": "concept.interview.expand.cn.027.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Loopback addressing",
+      "difficulty": "medium",
+      "skill_id": "networking.ip_addressing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ip_addressing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.027.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.027",
+        "skill_id": "networking.ip_addressing"
+      },
+      "question": "A developer connects to 127.0.0.1 on a laptop. Where is the traffic directed?",
+      "options": [
+        "The default Internet gateway",
+        "The nearest public DNS server",
+        "Every host on the LAN",
+        "The same laptop's local networking stack"
+      ],
+      "correct_index": 3,
+      "explanation": "127.0.0.0/8 is IPv4 loopback space."
+    },
+    {
+      "id": "concept.interview.expand.cn.028.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Network address translation",
+      "difficulty": "medium",
+      "skill_id": "networking.ip_addressing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ip_addressing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.028.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.028",
+        "skill_id": "networking.ip_addressing"
+      },
+      "question": "Two devices with private IP addresses browse the Internet through one public IPv4 address. Which common gateway mechanism distinguishes their translated sessions?",
+      "options": [
+        "Network address and port translation",
+        "DNS CNAME resolution",
+        "MAC flooding",
+        "IPv4 loopback"
+      ],
+      "correct_index": 0,
+      "explanation": "NAPT maintains translation mappings, commonly including transport ports."
+    },
+    {
+      "id": "concept.interview.expand.cn.029.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Automatic link-local fallback",
+      "difficulty": "medium",
+      "skill_id": "networking.ip_addressing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ip_addressing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.029.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.029",
+        "skill_id": "networking.ip_addressing"
+      },
+      "question": "A host with IPv4 link-local fallback enabled cannot obtain a DHCP lease and selects 169.254.20.7. What type of address is it?",
+      "options": [
+        "Public routable unicast",
+        "Link-local",
+        "Loopback",
+        "Private address from 10.0.0.0/8"
+      ],
+      "correct_index": 1,
+      "explanation": "169.254.0.0/16 is IPv4 link-local space used for local communication."
+    },
+    {
+      "id": "concept.interview.expand.cn.030.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Prefix length interpretation",
+      "difficulty": "medium",
+      "skill_id": "networking.subnetting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.subnetting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.030.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.030",
+        "skill_id": "networking.subnetting"
+      },
+      "question": "An IPv4 subnet is written 172.16.8.0/21. How many bits identify the network prefix?",
+      "options": [
+        "11",
+        "8",
+        "21",
+        "32"
+      ],
+      "correct_index": 2,
+      "explanation": "The prefix length states the number of leading network bits."
+    },
+    {
+      "id": "concept.interview.expand.cn.031.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Address block size",
+      "difficulty": "medium",
+      "skill_id": "networking.subnetting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.subnetting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.031.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.031",
+        "skill_id": "networking.subnetting"
+      },
+      "question": "How many total IPv4 addresses are in a /27 block, including its network and broadcast addresses?",
+      "options": [
+        "27",
+        "30",
+        "64",
+        "32"
+      ],
+      "correct_index": 3,
+      "explanation": "There are 32 minus 27 host-position bits, giving 2^5 addresses."
+    },
+    {
+      "id": "concept.interview.expand.cn.032.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Subnet network boundary",
+      "difficulty": "medium",
+      "skill_id": "networking.subnetting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.subnetting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.032.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.032",
+        "skill_id": "networking.subnetting"
+      },
+      "question": "Which network address contains IPv4 host 192.168.4.77 with prefix /26?",
+      "options": [
+        "192.168.4.64",
+        "192.168.4.0",
+        "192.168.4.77",
+        "192.168.4.128"
+      ],
+      "correct_index": 0,
+      "explanation": "A /26 has 64-address boundaries; 77 lies within 64 through 127."
+    },
+    {
+      "id": "concept.interview.expand.cn.033.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Traditional subnet broadcast",
+      "difficulty": "medium",
+      "skill_id": "networking.subnetting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.subnetting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.033.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.033",
+        "skill_id": "networking.subnetting"
+      },
+      "question": "What is the directed broadcast address of the traditional IPv4 subnet 10.4.2.32/28?",
+      "options": [
+        "10.4.2.32",
+        "10.4.2.47",
+        "10.4.2.46",
+        "10.4.2.48"
+      ],
+      "correct_index": 1,
+      "explanation": "The 16-address block ends at 47, with all host bits set."
+    },
+    {
+      "id": "concept.interview.expand.cn.034.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Most specific matching route",
+      "difficulty": "medium",
+      "skill_id": "networking.routing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.routing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.034.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.034",
+        "skill_id": "networking.routing"
+      },
+      "question": "A router has matching routes 10.0.0.0/8 and 10.20.0.0/16 for destination 10.20.4.9. Which wins under longest-prefix matching?",
+      "options": [
+        "10.0.0.0/8",
+        "Both must be selected equally",
+        "10.20.0.0/16",
+        "Neither because the host is not the network address"
+      ],
+      "correct_index": 2,
+      "explanation": "The /16 route has the more specific matching prefix."
+    },
+    {
+      "id": "concept.interview.expand.cn.035.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Fallback route",
+      "difficulty": "medium",
+      "skill_id": "networking.routing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.routing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.035.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.035",
+        "skill_id": "networking.routing"
+      },
+      "question": "A router has no specific match for a public IPv4 destination but does have 0.0.0.0/0. What route is used?",
+      "options": [
+        "The destination's loopback route",
+        "A random connected subnet",
+        "Only the shortest interface name",
+        "The default route"
+      ],
+      "correct_index": 3,
+      "explanation": "The default prefix matches every IPv4 address when no more specific route wins."
+    },
+    {
+      "id": "concept.interview.expand.cn.036.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Limit routing loops",
+      "difficulty": "medium",
+      "skill_id": "networking.routing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.routing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.036.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.036",
+        "skill_id": "networking.routing"
+      },
+      "question": "An IPv4 forwarding loop repeatedly passes a packet through routers. Which header field eventually prevents endless forwarding?",
+      "options": [
+        "TTL",
+        "Source port",
+        "DNS record type",
+        "Ethernet payload length"
+      ],
+      "correct_index": 0,
+      "explanation": "Routers decrement TTL; packets whose TTL expires are discarded."
+    },
+    {
+      "id": "concept.interview.expand.cn.037.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Next-hop selection",
+      "difficulty": "medium",
+      "skill_id": "networking.routing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.routing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.037.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.037",
+        "skill_id": "networking.routing"
+      },
+      "question": "A host sends traffic to a destination outside its local subnet using its configured default gateway. Which destination MAC address is normally used in the first Ethernet frame?",
+      "options": [
+        "The remote Internet server's MAC address",
+        "The local gateway's MAC address",
+        "The host's own MAC address",
+        "The destination DNS record name"
+      ],
+      "correct_index": 1,
+      "explanation": "The first frame reaches the local next hop, while the IP destination remains remote."
+    },
+    {
+      "id": "concept.interview.expand.cn.038.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Learn source MAC location",
+      "difficulty": "medium",
+      "skill_id": "networking.switching",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.switching",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.038.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.038",
+        "skill_id": "networking.switching"
+      },
+      "question": "An Ethernet switch receives a frame with source MAC M on port 7. What forwarding-table entry can it learn?",
+      "options": [
+        "Every destination is reachable via port 7",
+        "M is a DNS server",
+        "M is reachable via port 7",
+        "Port 7 is the frame's TCP port"
+      ],
+      "correct_index": 2,
+      "explanation": "Switches learn MAC-to-port associations from source addresses."
+    },
+    {
+      "id": "concept.interview.expand.cn.039.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Unknown destination flooding",
+      "difficulty": "medium",
+      "skill_id": "networking.switching",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.switching",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.039.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.039",
+        "skill_id": "networking.switching"
+      },
+      "question": "A switch receives an ordinary unicast frame for a destination MAC absent from its forwarding table. What is the normal behavior within that VLAN?",
+      "options": [
+        "Send only to the ingress port",
+        "Rewrite the destination IP",
+        "Drop all such frames unconditionally",
+        "Flood eligible forwarding ports except the ingress port"
+      ],
+      "correct_index": 3,
+      "explanation": "Unknown unicast flooding searches the local VLAN for the destination."
+    },
+    {
+      "id": "concept.interview.expand.cn.040.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Logical broadcast isolation",
+      "difficulty": "medium",
+      "skill_id": "networking.switching",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.switching",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.040.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.040",
+        "skill_id": "networking.switching"
+      },
+      "question": "Two groups share a managed switch but must remain separate Ethernet broadcast domains. Which configuration provides this separation?",
+      "options": [
+        "Separate VLANs",
+        "Different TCP ports alone",
+        "Different DNS TTLs alone",
+        "A larger Ethernet frame size"
+      ],
+      "correct_index": 0,
+      "explanation": "VLANs logically partition Layer 2 broadcast domains."
+    },
+    {
+      "id": "concept.interview.expand.cn.041.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Loop prevention in bridged topology",
+      "difficulty": "medium",
+      "skill_id": "networking.switching",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.switching",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.041.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.041",
+        "skill_id": "networking.switching"
+      },
+      "question": "Redundant Ethernet switch links form a physical cycle. Which conventional protocol prevents a Layer 2 forwarding loop?",
+      "options": [
+        "TCP slow start",
+        "Spanning Tree Protocol",
+        "DHCP discover",
+        "DNS recursion"
+      ],
+      "correct_index": 1,
+      "explanation": "STP selects a loop-free forwarding topology by blocking redundant paths as needed."
+    },
+    {
+      "id": "concept.interview.expand.cn.042.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "IPv4 address DNS record",
+      "difficulty": "medium",
+      "skill_id": "networking.dns",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.042.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.042",
+        "skill_id": "networking.dns"
+      },
+      "question": "A hostname needs to resolve to 203.0.113.7. Which DNS record type stores this IPv4 address?",
+      "options": [
+        "AAAA",
+        "MX",
+        "A",
+        "PTR"
+      ],
+      "correct_index": 2,
+      "explanation": "An A record associates a name with an IPv4 address."
+    },
+    {
+      "id": "concept.interview.expand.cn.043.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "IPv6 address DNS record",
+      "difficulty": "medium",
+      "skill_id": "networking.dns",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.043.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.043",
+        "skill_id": "networking.dns"
+      },
+      "question": "A service needs a DNS record containing IPv6 address 2001:db8::25. Which type is appropriate?",
+      "options": [
+        "A",
+        "MX",
+        "SOA",
+        "AAAA"
+      ],
+      "correct_index": 3,
+      "explanation": "AAAA records store IPv6 addresses."
+    },
+    {
+      "id": "concept.interview.expand.cn.044.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "DNS canonical alias",
+      "difficulty": "medium",
+      "skill_id": "networking.dns",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.044.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.044",
+        "skill_id": "networking.dns"
+      },
+      "question": "A subdomain assets.example.com should alias cdn.example.net rather than contain its own address record. Which DNS record type expresses this alias?",
+      "options": [
+        "CNAME",
+        "PTR",
+        "MX",
+        "TXT"
+      ],
+      "correct_index": 0,
+      "explanation": "A CNAME identifies another canonical domain name."
+    },
+    {
+      "id": "concept.interview.expand.cn.045.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Mail exchange DNS routing",
+      "difficulty": "medium",
+      "skill_id": "networking.dns",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.045.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.045",
+        "skill_id": "networking.dns"
+      },
+      "question": "A domain administrator wants inbound email senders to discover the domain's mail exchangers and priorities. Which record type is needed?",
+      "options": [
+        "AAAA",
+        "MX",
+        "PTR",
+        "NS"
+      ],
+      "correct_index": 1,
+      "explanation": "MX records identify mail exchangers with preference values."
+    },
+    {
+      "id": "concept.interview.expand.cn.046.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Cache lifetime",
+      "difficulty": "medium",
+      "skill_id": "networking.dns",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.046.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.046",
+        "skill_id": "networking.dns"
+      },
+      "question": "A DNS resolver caches an answer with a remaining TTL of 90 seconds. What does that value govern?",
+      "options": [
+        "How long a TCP session stays open",
+        "The maximum size of the DNS packet",
+        "How long the cached answer may ordinarily be reused before expiration",
+        "The number of routers allowed"
+      ],
+      "correct_index": 2,
+      "explanation": "DNS TTL controls the permitted lifetime of cached record data."
+    },
+    {
+      "id": "concept.interview.expand.cn.047.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Recursive resolution",
+      "difficulty": "medium",
+      "skill_id": "networking.dns",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.047.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.047",
+        "skill_id": "networking.dns"
+      },
+      "question": "A stub client requests a recursive DNS lookup. What is the recursive resolver expected to return if resolution succeeds?",
+      "options": [
+        "Only the IP address of the first root server",
+        "Only its own hostname",
+        "An unrelated cached domain",
+        "The resolved answer, performing or obtaining intermediate lookups as necessary"
+      ],
+      "correct_index": 3,
+      "explanation": "Recursive resolution seeks the requested result on the client's behalf."
+    },
+    {
+      "id": "concept.interview.expand.cn.048.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Authoritative data source",
+      "difficulty": "medium",
+      "skill_id": "networking.dns",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.048.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.048",
+        "skill_id": "networking.dns"
+      },
+      "question": "A DNS cache expires for a zone record. Which server role holds the designated source data for that zone?",
+      "options": [
+        "Authoritative name server",
+        "Ethernet switch",
+        "TCP client",
+        "DHCP relay alone"
+      ],
+      "correct_index": 0,
+      "explanation": "An authoritative server answers from the zone data for which it is authoritative."
+    },
+    {
+      "id": "concept.interview.expand.cn.049.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Reverse address lookup",
+      "difficulty": "medium",
+      "skill_id": "networking.dns",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dns",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.049.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.049",
+        "skill_id": "networking.dns"
+      },
+      "question": "An administrator needs the hostname registered for a particular IP address in reverse DNS. Which record type is queried?",
+      "options": [
+        "CNAME only",
+        "PTR",
+        "MX",
+        "SRV"
+      ],
+      "correct_index": 1,
+      "explanation": "Reverse DNS uses PTR records in the reverse-address namespace."
+    },
+    {
+      "id": "concept.interview.expand.cn.050.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Discover configuration servers",
+      "difficulty": "medium",
+      "skill_id": "networking.dhcp",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dhcp",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.050.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.050",
+        "skill_id": "networking.dhcp"
+      },
+      "question": "A DHCPv4 client begins with no valid IPv4 address and seeks available DHCP servers. Which message starts normal initial discovery?",
+      "options": [
+        "DHCPACK",
+        "DHCPRELEASE",
+        "DHCPDISCOVER",
+        "DHCPNAK"
+      ],
+      "correct_index": 2,
+      "explanation": "DISCOVER solicits configuration offers from servers."
+    },
+    {
+      "id": "concept.interview.expand.cn.051.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Offer address configuration",
+      "difficulty": "medium",
+      "skill_id": "networking.dhcp",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dhcp",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.051.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.051",
+        "skill_id": "networking.dhcp"
+      },
+      "question": "After receiving a DHCPDISCOVER, a server proposes an address and lease parameters. Which DHCPv4 message carries that proposal?",
+      "options": [
+        "DHCPACK",
+        "DHCPRELEASE",
+        "DHCPDECLINE",
+        "DHCPOFFER"
+      ],
+      "correct_index": 3,
+      "explanation": "OFFER advertises the available configuration to the client."
+    },
+    {
+      "id": "concept.interview.expand.cn.052.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Request selected lease",
+      "difficulty": "medium",
+      "skill_id": "networking.dhcp",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dhcp",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.052.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.052",
+        "skill_id": "networking.dhcp"
+      },
+      "question": "A DHCPv4 client receives several offers and selects one. Which message requests the selected lease?",
+      "options": [
+        "DHCPREQUEST",
+        "DHCPDISCOVER",
+        "DHCPNAK",
+        "DHCPINFORM"
+      ],
+      "correct_index": 0,
+      "explanation": "REQUEST communicates the selected offer during initial allocation."
+    },
+    {
+      "id": "concept.interview.expand.cn.053.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Confirm assigned lease",
+      "difficulty": "medium",
+      "skill_id": "networking.dhcp",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.dhcp",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.053.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.053",
+        "skill_id": "networking.dhcp"
+      },
+      "question": "A DHCPv4 server accepts the client's initial lease request. Which message confirms the assignment?",
+      "options": [
+        "DHCPDISCOVER",
+        "DHCPACK",
+        "DHCPOFFER",
+        "DHCPDECLINE"
+      ],
+      "correct_index": 1,
+      "explanation": "ACK confirms successful lease allocation and configuration."
+    },
+    {
+      "id": "concept.interview.expand.cn.054.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Safe retrieval semantics",
+      "difficulty": "medium",
+      "skill_id": "networking.http_https",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.http_https",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.054.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.054",
+        "skill_id": "networking.http_https"
+      },
+      "question": "An API endpoint returns an existing invoice without asking the server to modify application state. Which HTTP method best expresses this safe retrieval?",
+      "options": [
+        "POST",
+        "PATCH",
+        "GET",
+        "DELETE"
+      ],
+      "correct_index": 2,
+      "explanation": "GET has safe retrieval semantics; incidental logging does not change that intent."
+    },
+    {
+      "id": "concept.interview.expand.cn.055.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Complete resource replacement semantics",
+      "difficulty": "medium",
+      "skill_id": "networking.http_https",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.http_https",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.055.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.055",
+        "skill_id": "networking.http_https"
+      },
+      "question": "A client sends the complete desired representation of a known resource URI and repeating the same request should have the same intended effect. Which HTTP method is appropriate?",
+      "options": [
+        "POST",
+        "CONNECT",
+        "TRACE",
+        "PUT"
+      ],
+      "correct_index": 3,
+      "explanation": "PUT requests creation or replacement of the target resource's state and is idempotent."
+    },
+    {
+      "id": "concept.interview.expand.cn.056.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Resource-specific processing",
+      "difficulty": "medium",
+      "skill_id": "networking.http_https",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.http_https",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.056.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.056",
+        "skill_id": "networking.http_https"
+      },
+      "question": "A client submits an order to /orders for server-side processing and allocation of an order ID. Which method is conventionally appropriate?",
+      "options": [
+        "POST",
+        "HEAD",
+        "TRACE",
+        "OPTIONS"
+      ],
+      "correct_index": 0,
+      "explanation": "POST requests resource-specific processing, commonly creation under a collection."
+    },
+    {
+      "id": "concept.interview.expand.cn.057.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Partial resource modification",
+      "difficulty": "medium",
+      "skill_id": "networking.http_https",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.http_https",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.057.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.057",
+        "skill_id": "networking.http_https"
+      },
+      "question": "A client wants to apply only a defined change to a resource's email field, not send a complete replacement. Which method is intended for partial modification?",
+      "options": [
+        "GET",
+        "PATCH",
+        "HEAD",
+        "TRACE"
+      ],
+      "correct_index": 1,
+      "explanation": "PATCH applies a set of changes described by a patch document."
+    },
+    {
+      "id": "concept.interview.expand.cn.058.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Successful creation status",
+      "difficulty": "medium",
+      "skill_id": "networking.http_https",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.http_https",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.058.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.058",
+        "skill_id": "networking.http_https"
+      },
+      "question": "A POST successfully creates a new order resource. Which HTTP status specifically communicates creation?",
+      "options": [
+        "204 No Content",
+        "304 Not Modified",
+        "201 Created",
+        "409 Conflict"
+      ],
+      "correct_index": 2,
+      "explanation": "201 indicates successful creation of one or more resources."
+    },
+    {
+      "id": "concept.interview.expand.cn.059.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Missing valid authentication",
+      "difficulty": "medium",
+      "skill_id": "networking.http_https",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.http_https",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.059.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.059",
+        "skill_id": "networking.http_https"
+      },
+      "question": "A protected API receives a request without valid authentication credentials. Which status most directly requests authentication?",
+      "options": [
+        "403 Forbidden",
+        "404 Not Found",
+        "500 Internal Server Error",
+        "401 Unauthorized"
+      ],
+      "correct_index": 3,
+      "explanation": "401 indicates missing or invalid authentication credentials and normally includes a challenge."
+    },
+    {
+      "id": "concept.interview.expand.cn.060.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Authorization refusal status",
+      "difficulty": "medium",
+      "skill_id": "networking.http_https",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.http_https",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.060.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.060",
+        "skill_id": "networking.http_https"
+      },
+      "question": "An authenticated user lacks permission for a resource; the API chooses to disclose the refusal rather than conceal the resource. Which status is appropriate?",
+      "options": [
+        "403 Forbidden",
+        "201 Created",
+        "401 Unauthorized",
+        "302 Found"
+      ],
+      "correct_index": 0,
+      "explanation": "403 indicates that the server understands the request but refuses to fulfill it."
+    },
+    {
+      "id": "concept.interview.expand.cn.061.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Resource not found status",
+      "difficulty": "medium",
+      "skill_id": "networking.http_https",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.http_https",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.061.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.061",
+        "skill_id": "networking.http_https"
+      },
+      "question": "A public resource URI has no current representation and the server gives no information about permanence. Which status is appropriate?",
+      "options": [
+        "200 OK",
+        "404 Not Found",
+        "201 Created",
+        "401 Unauthorized"
+      ],
+      "correct_index": 1,
+      "explanation": "404 indicates no current representation was found or the server is unwilling to disclose one."
+    },
+    {
+      "id": "concept.interview.expand.cn.062.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Authenticate server identity",
+      "difficulty": "medium",
+      "skill_id": "networking.ssl_tls",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ssl_tls",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.062.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.062",
+        "skill_id": "networking.ssl_tls"
+      },
+      "question": "A browser connects to a TLS server whose certificate is validly signed but names a different hostname. What should proper verification do?",
+      "options": [
+        "Accept it because encryption exists",
+        "Ignore the hostname if the port is 443",
+        "Reject the identity mismatch",
+        "Trust any certificate with a long key"
+      ],
+      "correct_index": 2,
+      "explanation": "Server identity verification must include the requested hostname."
+    },
+    {
+      "id": "concept.interview.expand.cn.063.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Shared traffic protection keys",
+      "difficulty": "medium",
+      "skill_id": "networking.ssl_tls",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ssl_tls",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.063.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.063",
+        "skill_id": "networking.ssl_tls"
+      },
+      "question": "After establishing a modern TLS session, what kind of cryptography normally protects bulk application records?",
+      "options": [
+        "Public-key encryption of every application byte directly",
+        "Plaintext plus DNS checks",
+        "A shared MAC address",
+        "Symmetric authenticated encryption with derived traffic keys"
+      ],
+      "correct_index": 3,
+      "explanation": "TLS derives symmetric traffic keys for efficient authenticated record protection."
+    },
+    {
+      "id": "concept.interview.expand.cn.064.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Detect tampering in transit",
+      "difficulty": "medium",
+      "skill_id": "networking.ssl_tls",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ssl_tls",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.064.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.064",
+        "skill_id": "networking.ssl_tls"
+      },
+      "question": "An attacker changes ciphertext bytes in a modern authenticated TLS record. What should the receiver do when authentication fails?",
+      "options": [
+        "Reject the altered record",
+        "Accept the altered plaintext if the length matches",
+        "Automatically correct the ciphertext without verification",
+        "Treat the record as valid because TCP delivered it"
+      ],
+      "correct_index": 0,
+      "explanation": "Authenticated encryption detects unauthorized changes through tag verification."
+    },
+    {
+      "id": "concept.interview.expand.cn.065.v1",
+      "type": "mcq",
+      "topic": "cn",
+      "sub_topic": "Forward secrecy of sessions",
+      "difficulty": "medium",
+      "skill_id": "networking.ssl_tls",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "networking.ssl_tls",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.cn.extension.065.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.cn.065",
+        "skill_id": "networking.ssl_tls"
+      },
+      "question": "A server's long-term certificate private key is compromised months after a session used ephemeral Diffie-Hellman and erased ephemeral secrets. What property protects previously captured session traffic from that compromise alone?",
+      "options": [
+        "DNS recursion",
+        "Forward secrecy",
+        "TCP flow control",
+        "HTTP idempotency"
+      ],
+      "correct_index": 1,
+      "explanation": "Ephemeral key agreement prevents the later long-term key compromise alone from reconstructing old session keys."
     }
   ]
 }

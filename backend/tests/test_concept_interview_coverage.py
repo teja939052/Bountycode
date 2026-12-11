@@ -9,6 +9,6 @@ def test_locked_candidate_coverage():
     assert len(locked_units(plan)) == 2050
     result = audit(plan, load_kinetic_intake(), bank)
     assert not result["issues"], result["issues"]
-    assert result["covered"] >= 566
+    assert result["covered"] >= 618
     assert result["covered"] + result["missing"] == result["target"]
     assert result["status"] == "candidate_coverage_only"

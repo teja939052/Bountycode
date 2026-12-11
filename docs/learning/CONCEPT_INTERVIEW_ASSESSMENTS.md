@@ -25,3 +25,7 @@ Added 300 candidates across three commits (100 each): C 95, Java 34, C++ 51, Pyt
 ## Batch 5A — operating systems
 
 Added 60 original, unpublished OS concept assessment candidates; total 566/2050. Validated locked identity, unique prompt and ID, exact teaching-prompt non-reuse, four distinct options, authored skill and version. Independent semantic review, pytest and release remain pending. Batch 5 target: 350.
+
+## Batch 5B — networking
+
+Added 52 original, unpublished networking concept candidates; cumulative 618/2050. Checked exact locked lesson identity, authored skill and version, distinct options, unique prompts and IDs, and exact teaching-prompt non-reuse. Independent review, executable regression tests and publication remain pending.
