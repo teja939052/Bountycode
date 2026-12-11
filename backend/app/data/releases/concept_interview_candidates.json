@@ -17206,6 +17206,2046 @@
       ],
       "correct_index": 1,
       "explanation": "Repeatedly take the smaller remaining front value, then append leftovers."
+    },
+    {
+      "id": "concept.interview.expand.os.014.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Process control block",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.014.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.014",
+        "skill_id": "os.process_management"
+      },
+      "question": "After a timer interrupts task A, task B uses the CPU. Where should the kernel preserve A's instruction pointer for its later resumption?",
+      "options": [
+        "B's user stack",
+        "The ready queue length",
+        "A's process control block",
+        "The executable file"
+      ],
+      "correct_index": 2,
+      "explanation": "The PCB retains the saved CPU context for the interrupted process."
+    },
+    {
+      "id": "concept.interview.expand.os.015.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Ready versus waiting state",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.015.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.015",
+        "skill_id": "os.process_management"
+      },
+      "question": "A worker has all required input and memory but another task occupies the CPU. What state describes the worker?",
+      "options": [
+        "Blocked",
+        "Terminated",
+        "Running",
+        "Ready"
+      ],
+      "correct_index": 3,
+      "explanation": "It can execute as soon as the scheduler selects it; no event is missing."
+    },
+    {
+      "id": "concept.interview.expand.os.016.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Blocking on an event",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.016.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.016",
+        "skill_id": "os.process_management"
+      },
+      "question": "A thread issues a blocking read on an empty pipe whose writer remains open. What happens until data arrives?",
+      "options": [
+        "It waits for the read event",
+        "It permanently exits",
+        "It keeps executing the next instruction",
+        "It must be swapped to disk"
+      ],
+      "correct_index": 0,
+      "explanation": "A blocking operation prevents the thread from progressing until the event occurs."
+    },
+    {
+      "id": "concept.interview.expand.os.017.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Exited child awaiting collection",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.017.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.017",
+        "skill_id": "os.process_management"
+      },
+      "question": "A child exits, but its live parent never retrieves the exit status. Which resource remains in a Unix-like OS?",
+      "options": [
+        "A running child thread",
+        "A zombie process entry",
+        "A full duplicate of the child's address space",
+        "An uninterruptible disk request"
+      ],
+      "correct_index": 1,
+      "explanation": "The kernel retains termination information until the child is reaped."
+    },
+    {
+      "id": "concept.interview.expand.os.018.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Create a child process",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.018.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.018",
+        "skill_id": "os.process_management"
+      },
+      "question": "On Unix, a program needs a child that initially executes the same code from the point of creation. Which operation provides that behavior?",
+      "options": [
+        "execve()",
+        "waitpid()",
+        "fork()",
+        "exit()"
+      ],
+      "correct_index": 2,
+      "explanation": "fork creates a child with a distinct process identity; both return from the call."
+    },
+    {
+      "id": "concept.interview.expand.os.019.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Replace process image",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.019.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.019",
+        "skill_id": "os.process_management"
+      },
+      "question": "A Unix child must run a different executable without creating another process. Which operation should it use?",
+      "options": [
+        "fork()",
+        "waitpid()",
+        "getpid()",
+        "execve()"
+      ],
+      "correct_index": 3,
+      "explanation": "A successful exec replaces the process image while preserving the PID."
+    },
+    {
+      "id": "concept.interview.expand.os.020.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Collect child status",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.020.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.020",
+        "skill_id": "os.process_management"
+      },
+      "question": "A shell needs the termination status of a specific child. Which operation is appropriate?",
+      "options": [
+        "waitpid(child_pid, ...)",
+        "getpid()",
+        "execve()",
+        "sleep()"
+      ],
+      "correct_index": 0,
+      "explanation": "waitpid can collect the selected child's status and reap it."
+    },
+    {
+      "id": "concept.interview.expand.os.021.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Parent termination and reparenting",
+      "difficulty": "medium",
+      "skill_id": "os.process_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.021.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.021",
+        "skill_id": "os.process_management"
+      },
+      "question": "A parent process exits while its child is still running. On a typical Unix-like system, what happens to the child?",
+      "options": [
+        "It must terminate immediately",
+        "It can continue and is reparented",
+        "It becomes a zombie immediately",
+        "Its PID becomes the parent's PID"
+      ],
+      "correct_index": 1,
+      "explanation": "Orphaned live children are adopted by an appropriate reaper; parent exit alone does not imply child exit."
+    },
+    {
+      "id": "concept.interview.expand.os.022.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Admission policy",
+      "difficulty": "medium",
+      "skill_id": "os.process_scheduling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_scheduling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.022.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.022",
+        "skill_id": "os.process_scheduling"
+      },
+      "question": "A batch system already has enough admitted jobs to exhaust memory. Which scheduler decision limits further jobs entering the active set?",
+      "options": [
+        "Interrupt masking",
+        "CPU context restoration",
+        "Admission control",
+        "Page offset extraction"
+      ],
+      "correct_index": 2,
+      "explanation": "Admission control regulates which jobs enter the runnable workload."
+    },
+    {
+      "id": "concept.interview.expand.os.023.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Timer-driven CPU interruption",
+      "difficulty": "medium",
+      "skill_id": "os.process_scheduling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_scheduling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.023.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.023",
+        "skill_id": "os.process_scheduling"
+      },
+      "question": "A CPU-bound user task never voluntarily yields. What mechanism permits preemptive scheduling anyway?",
+      "options": [
+        "A file rename",
+        "A DNS lookup",
+        "A user-space return statement",
+        "A periodic or programmed timer interrupt"
+      ],
+      "correct_index": 3,
+      "explanation": "The timer transfers control to the kernel so it can preempt the task."
+    },
+    {
+      "id": "concept.interview.expand.os.024.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Dispatch latency",
+      "difficulty": "medium",
+      "skill_id": "os.process_scheduling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_scheduling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.024.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.024",
+        "skill_id": "os.process_scheduling"
+      },
+      "question": "A higher-priority task becomes ready at 12 ms and starts executing at 15 ms after scheduling and switching. What is its dispatch delay in this scenario?",
+      "options": [
+        "3 ms",
+        "12 ms",
+        "15 ms",
+        "27 ms"
+      ],
+      "correct_index": 0,
+      "explanation": "The elapsed delay between readiness and execution in the stated dispatch interval is 15 minus 12."
+    },
+    {
+      "id": "concept.interview.expand.os.025.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Priority aging",
+      "difficulty": "medium",
+      "skill_id": "os.process_scheduling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.process_scheduling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.025.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.025",
+        "skill_id": "os.process_scheduling"
+      },
+      "question": "A low-priority job is repeatedly bypassed by incoming high-priority jobs. Which policy can reduce starvation?",
+      "options": [
+        "Decrease its priority with waiting time",
+        "Increase its effective priority as waiting time grows",
+        "Never preempt high-priority jobs",
+        "Remove the job from the ready queue"
+      ],
+      "correct_index": 1,
+      "explanation": "Aging gradually raises waiting jobs' priorities."
+    },
+    {
+      "id": "concept.interview.expand.os.026.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Shortest remaining burst",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.026.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.026",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "A running job has 7 ms remaining when a new job needing 2 ms arrives. Under shortest remaining time first, what happens?",
+      "options": [
+        "Finish the 7 ms job first",
+        "Give both a fixed 10 ms slice",
+        "Preempt and run the 2 ms job",
+        "Always run the older job"
+      ],
+      "correct_index": 2,
+      "explanation": "SRTF chooses the ready job with the shortest remaining CPU burst."
+    },
+    {
+      "id": "concept.interview.expand.os.027.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Feedback-based scheduling",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.027.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.027",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "In a multilevel feedback queue, a job repeatedly consumes its entire slice. Under a policy that demotes CPU-intensive jobs, what is expected?",
+      "options": [
+        "It gains permanent highest priority",
+        "It exits automatically",
+        "It is classified as waiting for I/O",
+        "It moves toward a lower-priority queue"
+      ],
+      "correct_index": 3,
+      "explanation": "Feedback uses observed CPU behavior to adjust scheduling priority."
+    },
+    {
+      "id": "concept.interview.expand.os.028.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Time quantum tradeoff",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.028.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.028",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "A round-robin scheduler changes its slice from 20 ms to 1 ms while switch cost is unchanged. What risk increases?",
+      "options": [
+        "CPU time lost to context switching",
+        "Permanent elimination of preemption",
+        "Guaranteed starvation of every ready task",
+        "Loss of process identities"
+      ],
+      "correct_index": 0,
+      "explanation": "More frequent slices can cause proportionally more context-switch overhead."
+    },
+    {
+      "id": "concept.interview.expand.os.029.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "First execution delay",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.029.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.029",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "A request arrives at time 3 and first receives CPU at time 8, completing at time 20. What is its response time?",
+      "options": [
+        "17 time units",
+        "5 time units",
+        "12 time units",
+        "20 time units"
+      ],
+      "correct_index": 1,
+      "explanation": "Response time measures arrival to first execution, not completion."
+    },
+    {
+      "id": "concept.interview.expand.os.030.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Aggregate completion rate",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.030.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.030",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "A scheduler completes 240 jobs during a 60-second observation window. What is the observed throughput?",
+      "options": [
+        "240 jobs/s",
+        "0.25 jobs/s",
+        "4 jobs/s",
+        "60 jobs/s"
+      ],
+      "correct_index": 2,
+      "explanation": "Throughput is completed jobs divided by elapsed time."
+    },
+    {
+      "id": "concept.interview.expand.os.031.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Busy processor fraction",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.031.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.031",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "During a 100 ms window a CPU executes non-idle work for 73 ms. What is utilization for that window?",
+      "options": [
+        "27%",
+        "100%",
+        "7.3%",
+        "73%"
+      ],
+      "correct_index": 3,
+      "explanation": "Utilization is busy time divided by total observation time."
+    },
+    {
+      "id": "concept.interview.expand.os.032.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Earliest deadline priority",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.032.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.032",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "Two independent ready jobs have absolute deadlines at 40 ms and 25 ms. Under earliest-deadline-first, which is selected?",
+      "options": [
+        "The job due at 25 ms",
+        "The job due at 40 ms",
+        "The job with the larger PID",
+        "The job with the longest period regardless of deadline"
+      ],
+      "correct_index": 0,
+      "explanation": "EDF chooses the earliest absolute deadline among eligible jobs."
+    },
+    {
+      "id": "concept.interview.expand.os.033.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Periodic fixed priority",
+      "difficulty": "medium",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.cpu_scheduling_algorithms",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.033.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.033",
+        "skill_id": "os.cpu_scheduling_algorithms"
+      },
+      "question": "Two periodic tasks have periods of 10 ms and 40 ms. Under rate-monotonic fixed-priority scheduling, which receives higher priority?",
+      "options": [
+        "The 40 ms task",
+        "The 10 ms task",
+        "Both must have identical priority",
+        "Priority is based only on PID"
+      ],
+      "correct_index": 1,
+      "explanation": "Rate-monotonic assigns higher static priority to shorter periods."
+    },
+    {
+      "id": "concept.interview.expand.os.034.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Exclusive resource condition",
+      "difficulty": "medium",
+      "skill_id": "os.deadlocks",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.deadlocks",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.034.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.034",
+        "skill_id": "os.deadlocks"
+      },
+      "question": "Two jobs request the same printer, which can serve only one job at a time. Which Coffman condition is illustrated?",
+      "options": [
+        "Circular wait necessarily",
+        "No preemption necessarily",
+        "Mutual exclusion",
+        "Hold and wait necessarily"
+      ],
+      "correct_index": 2,
+      "explanation": "Exclusive use illustrates mutual exclusion; the other conditions are not established by the scenario."
+    },
+    {
+      "id": "concept.interview.expand.os.035.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Retaining resources while requesting more",
+      "difficulty": "medium",
+      "skill_id": "os.deadlocks",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.deadlocks",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.035.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.035",
+        "skill_id": "os.deadlocks"
+      },
+      "question": "A transaction holds lock A and waits to acquire lock B without releasing A. Which deadlock condition is illustrated?",
+      "options": [
+        "No mutual exclusion",
+        "Preemptive scheduling",
+        "Guaranteed circular wait",
+        "Hold and wait"
+      ],
+      "correct_index": 3,
+      "explanation": "It retains an acquired resource while requesting another."
+    },
+    {
+      "id": "concept.interview.expand.os.036.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "No forced resource release",
+      "difficulty": "medium",
+      "skill_id": "os.deadlocks",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.deadlocks",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.036.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.036",
+        "skill_id": "os.deadlocks"
+      },
+      "question": "A lock owner cannot be forcibly deprived of its lock by the resource manager. Which necessary deadlock condition does that illustrate?",
+      "options": [
+        "No preemption",
+        "No circular wait",
+        "Unlimited resources",
+        "Priority aging"
+      ],
+      "correct_index": 0,
+      "explanation": "The resource is not forcibly reclaimed from its owner."
+    },
+    {
+      "id": "concept.interview.expand.os.037.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Cyclic waiting",
+      "difficulty": "medium",
+      "skill_id": "os.deadlocks",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.deadlocks",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.037.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.037",
+        "skill_id": "os.deadlocks"
+      },
+      "question": "A waits for a lock held by B, B waits for C, and C waits for A. What structural feature is present?",
+      "options": [
+        "A linear dependency with no cycle",
+        "Circular wait",
+        "A ready-queue tie",
+        "A page fault"
+      ],
+      "correct_index": 1,
+      "explanation": "The wait-for edges form a directed cycle."
+    },
+    {
+      "id": "concept.interview.expand.os.038.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Safe-state allocation",
+      "difficulty": "medium",
+      "skill_id": "os.deadlocks",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.deadlocks",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.038.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.038",
+        "skill_id": "os.deadlocks"
+      },
+      "question": "One resource type has 3 available units. Two processes need at most 2 and 4 additional units respectively. When the first finishes it releases 2 held units. Is there a safe sequence?",
+      "options": [
+        "No, both must receive all their needs simultaneously",
+        "No, because the second needs 4 now",
+        "Yes, finish the first then the second",
+        "Yes, finish the second immediately"
+      ],
+      "correct_index": 2,
+      "explanation": "The first can finish using 2 of 3 available units; its completion restores borrowed units plus 2 held units, making 5 available."
+    },
+    {
+      "id": "concept.interview.expand.os.039.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Mandatory lock ordering",
+      "difficulty": "medium",
+      "skill_id": "os.deadlocks",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.deadlocks",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.039.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.039",
+        "skill_id": "os.deadlocks"
+      },
+      "question": "Threads need both locks L1 and L2. All threads must acquire L1 before L2. Which deadlock condition does the ordering directly prevent?",
+      "options": [
+        "Mutual exclusion",
+        "All blocking",
+        "All scheduling delays",
+        "Circular wait among these locks"
+      ],
+      "correct_index": 3,
+      "explanation": "A consistent global acquisition order rules out a cycle among those lock acquisitions."
+    },
+    {
+      "id": "concept.interview.expand.os.042.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Logical address translation",
+      "difficulty": "medium",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.042.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.042",
+        "skill_id": "os.memory_management"
+      },
+      "question": "A contiguous relocation scheme uses base 1000 and limit 200. For valid logical offset 35, what physical address is produced?",
+      "options": [
+        "965",
+        "35",
+        "1035",
+        "1200"
+      ],
+      "correct_index": 2,
+      "explanation": "The valid logical offset is added to the base."
+    },
+    {
+      "id": "concept.interview.expand.os.043.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Unused allocation tail",
+      "difficulty": "medium",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.043.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.043",
+        "skill_id": "os.memory_management"
+      },
+      "question": "A 6 KiB request occupies one fixed 8 KiB partition. How much internal fragmentation is introduced?",
+      "options": [
+        "6 KiB",
+        "8 KiB",
+        "14 KiB",
+        "2 KiB"
+      ],
+      "correct_index": 3,
+      "explanation": "Unused space inside the allocated partition is 8 minus 6 KiB."
+    },
+    {
+      "id": "concept.interview.expand.os.044.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Separated free holes",
+      "difficulty": "medium",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.044.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.044",
+        "skill_id": "os.memory_management"
+      },
+      "question": "A contiguous allocator has free holes of 3, 4 and 5 KiB separated by live blocks. An 8 KiB request fails despite 12 KiB free. Why?",
+      "options": [
+        "External fragmentation",
+        "Internal fragmentation only",
+        "TLB miss",
+        "CPU starvation"
+      ],
+      "correct_index": 0,
+      "explanation": "No single contiguous hole satisfies the request."
+    },
+    {
+      "id": "concept.interview.expand.os.045.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "First suitable region",
+      "difficulty": "medium",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.045.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.045",
+        "skill_id": "os.memory_management"
+      },
+      "question": "Holes in address order are 12, 30 and 20 bytes. A 17-byte request uses first fit. Which hole is chosen?",
+      "options": [
+        "12 bytes",
+        "30 bytes",
+        "20 bytes",
+        "62 bytes"
+      ],
+      "correct_index": 1,
+      "explanation": "First fit selects the first sufficient hole in traversal order."
+    },
+    {
+      "id": "concept.interview.expand.os.046.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Smallest sufficient region",
+      "difficulty": "medium",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.046.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.046",
+        "skill_id": "os.memory_management"
+      },
+      "question": "Free holes are 19, 50 and 24 bytes; a 22-byte request uses best fit. Which hole is chosen?",
+      "options": [
+        "19 bytes",
+        "50 bytes",
+        "24 bytes",
+        "93 bytes"
+      ],
+      "correct_index": 2,
+      "explanation": "Best fit selects the smallest adequate hole."
+    },
+    {
+      "id": "concept.interview.expand.os.047.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Largest sufficient region",
+      "difficulty": "medium",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.047.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.047",
+        "skill_id": "os.memory_management"
+      },
+      "question": "Free holes are 28, 40 and 12 bytes; a 10-byte request uses worst fit. Which hole is chosen?",
+      "options": [
+        "12 bytes",
+        "28 bytes",
+        "80 bytes",
+        "40 bytes"
+      ],
+      "correct_index": 3,
+      "explanation": "Worst fit uses the largest available hole."
+    },
+    {
+      "id": "concept.interview.expand.os.048.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Merge adjacent free blocks",
+      "difficulty": "medium",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.048.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.048",
+        "skill_id": "os.memory_management"
+      },
+      "question": "A free block from address 100 through 149 becomes adjacent to a newly freed block from 150 through 179. What size is available after coalescing?",
+      "options": [
+        "80 bytes",
+        "50 bytes",
+        "30 bytes",
+        "79 bytes"
+      ],
+      "correct_index": 0,
+      "explanation": "The inclusive contiguous range 100 through 179 holds 80 bytes."
+    },
+    {
+      "id": "concept.interview.expand.os.049.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Power-of-two buddy blocks",
+      "difficulty": "medium",
+      "skill_id": "os.memory_management",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.memory_management",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.049.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.049",
+        "skill_id": "os.memory_management"
+      },
+      "question": "A buddy allocator with power-of-two blocks and byte granularity receives a request for 70 bytes. Ignoring metadata, which smallest block fits?",
+      "options": [
+        "64 bytes",
+        "128 bytes",
+        "70 bytes",
+        "256 bytes"
+      ],
+      "correct_index": 1,
+      "explanation": "The next power of two at or above 70 is 128."
+    },
+    {
+      "id": "concept.interview.expand.os.050.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Virtual page mapping",
+      "difficulty": "medium",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.050.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.050",
+        "skill_id": "os.virtual_memory_paging"
+      },
+      "question": "A virtual page maps to physical frame 9, page size is 4096 bytes, and offset is 120. What physical byte address is formed?",
+      "options": [
+        "37004",
+        "4216",
+        "36984",
+        "9120"
+      ],
+      "correct_index": 2,
+      "explanation": "Frame 9 starts at 9 × 4096 = 36864; add 120."
+    },
+    {
+      "id": "concept.interview.expand.os.051.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Translation cache",
+      "difficulty": "medium",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.051.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.051",
+        "skill_id": "os.virtual_memory_paging"
+      },
+      "question": "A page-table entry is cached in the CPU's translation lookaside buffer. What work can a hit avoid?",
+      "options": [
+        "Fetching the actual program data in every case",
+        "All permission checks",
+        "All future page faults",
+        "A page-table walk for that translation"
+      ],
+      "correct_index": 3,
+      "explanation": "The TLB caches translations, not every data byte or every future mapping."
+    },
+    {
+      "id": "concept.interview.expand.os.052.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Missing resident page",
+      "difficulty": "medium",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.052.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.052",
+        "skill_id": "os.virtual_memory_paging"
+      },
+      "question": "A valid mapped virtual page is not resident in RAM when a load accesses it. Which exception initiates handling?",
+      "options": [
+        "Page fault",
+        "Divide-by-zero exception",
+        "System shutdown",
+        "Network timeout"
+      ],
+      "correct_index": 0,
+      "explanation": "The access triggers a page fault so the OS can resolve the nonresident mapping."
+    },
+    {
+      "id": "concept.interview.expand.os.053.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Lazy page population",
+      "difficulty": "medium",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.053.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.053",
+        "skill_id": "os.virtual_memory_paging"
+      },
+      "question": "A program maps 1000 demand-paged anonymous pages but touches just 3. Ignoring page-table overhead and shared-zero optimizations, which policy avoids eagerly populating all 1000?",
+      "options": [
+        "Eager prefaulting of every page",
+        "Demand paging",
+        "Contiguous physical allocation of every page",
+        "Unconditional swapping of all pages"
+      ],
+      "correct_index": 1,
+      "explanation": "Demand paging supplies pages on access rather than eagerly populating them all."
+    },
+    {
+      "id": "concept.interview.expand.os.054.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Oldest last-use replacement",
+      "difficulty": "medium",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.054.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.054",
+        "skill_id": "os.virtual_memory_paging"
+      },
+      "question": "Three resident pages were last accessed at times 8, 2 and 11. Under exact LRU replacement at time 12, which is evicted?",
+      "options": [
+        "The page last used at time 11",
+        "The page with the highest address",
+        "The page last used at time 2",
+        "The page with the largest content value"
+      ],
+      "correct_index": 2,
+      "explanation": "LRU evicts the resident page with the oldest last access."
+    },
+    {
+      "id": "concept.interview.expand.os.055.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Reference-bit second chance",
+      "difficulty": "medium",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.055.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.055",
+        "skill_id": "os.virtual_memory_paging"
+      },
+      "question": "The clock replacement hand encounters a page with reference bit 1. Under ordinary second-chance policy, what happens first?",
+      "options": [
+        "Evict it immediately regardless of the bit",
+        "Set all pages dirty",
+        "Stop replacement permanently",
+        "Clear the bit and advance"
+      ],
+      "correct_index": 3,
+      "explanation": "A referenced page receives a second chance as the hand advances."
+    },
+    {
+      "id": "concept.interview.expand.os.056.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Future-optimal benchmark",
+      "difficulty": "medium",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.056.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.056",
+        "skill_id": "os.virtual_memory_paging"
+      },
+      "question": "Resident pages A, B and C will next be accessed after 2, 20 and 5 references respectively. Which page does optimal offline replacement evict?",
+      "options": [
+        "B",
+        "A",
+        "C",
+        "All three"
+      ],
+      "correct_index": 0,
+      "explanation": "The optimal offline rule evicts the page whose next use is farthest in the future."
+    },
+    {
+      "id": "concept.interview.expand.os.057.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Excessive page turnover",
+      "difficulty": "medium",
+      "skill_id": "os.virtual_memory_paging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtual_memory_paging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.057.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.057",
+        "skill_id": "os.virtual_memory_paging"
+      },
+      "question": "After admitting extra jobs, disk paging rises sharply and useful CPU progress collapses. What is the likely phenomenon?",
+      "options": [
+        "Priority aging",
+        "Thrashing",
+        "Internal cache hit",
+        "Fast-forward merging"
+      ],
+      "correct_index": 1,
+      "explanation": "Excessive paging can dominate useful execution when working sets exceed available frames."
+    },
+    {
+      "id": "concept.interview.expand.os.058.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Indivisible update",
+      "difficulty": "medium",
+      "skill_id": "os.concurrency_synchronization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.concurrency_synchronization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.058.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.058",
+        "skill_id": "os.concurrency_synchronization"
+      },
+      "question": "Two threads increment a shared counter using separate load, add and store operations. What prevents lost increments for this operation?",
+      "options": [
+        "A larger integer type alone",
+        "A second unsynchronized load",
+        "An atomic read-modify-write increment",
+        "Declaring the variable read-only"
+      ],
+      "correct_index": 2,
+      "explanation": "An atomic increment prevents interleaving within the update."
+    },
+    {
+      "id": "concept.interview.expand.os.059.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Protected shared-state region",
+      "difficulty": "medium",
+      "skill_id": "os.concurrency_synchronization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.concurrency_synchronization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.059.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.059",
+        "skill_id": "os.concurrency_synchronization"
+      },
+      "question": "Two threads transfer funds between shared account objects. What should the same lock protect?",
+      "options": [
+        "Only the final print statement",
+        "Only thread creation",
+        "Only unrelated local variables",
+        "The entire invariant-changing read/update sequence"
+      ],
+      "correct_index": 3,
+      "explanation": "The critical section must encompass the operations whose interleaving could break the invariant."
+    },
+    {
+      "id": "concept.interview.expand.os.060.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Predicate-based waiting",
+      "difficulty": "medium",
+      "skill_id": "os.concurrency_synchronization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.concurrency_synchronization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.060.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.060",
+        "skill_id": "os.concurrency_synchronization"
+      },
+      "question": "A consumer waits on a condition variable for a nonempty queue. After waking and reacquiring the mutex, what should it do?",
+      "options": [
+        "Recheck the queue predicate in a loop",
+        "Assume an item exists unconditionally",
+        "Release the mutex before reading the queue",
+        "Delete the condition variable"
+      ],
+      "correct_index": 0,
+      "explanation": "The predicate may have changed or wakeup may be spurious."
+    },
+    {
+      "id": "concept.interview.expand.os.061.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Group rendezvous",
+      "difficulty": "medium",
+      "skill_id": "os.concurrency_synchronization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.concurrency_synchronization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.061.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.061",
+        "skill_id": "os.concurrency_synchronization"
+      },
+      "question": "Four worker threads must all finish phase one before any starts phase two. Which synchronization primitive directly supports this?",
+      "options": [
+        "An unrestricted atomic counter read",
+        "A barrier for four participants",
+        "A file descriptor",
+        "A DNS resolver"
+      ],
+      "correct_index": 1,
+      "explanation": "A barrier holds participants until the required group arrives."
+    },
+    {
+      "id": "concept.interview.expand.os.062.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Owner-based exclusion",
+      "difficulty": "medium",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.062.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.062",
+        "skill_id": "os.semaphores_mutex"
+      },
+      "question": "A thread acquires a normal ownership-enforcing mutex. Which thread is permitted to unlock it?",
+      "options": [
+        "Any thread with the same priority",
+        "Any child process",
+        "The owning thread",
+        "The next thread in the ready queue"
+      ],
+      "correct_index": 2,
+      "explanation": "A mutex's ownership rule requires its owner to release it."
+    },
+    {
+      "id": "concept.interview.expand.os.063.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Resource pool permits",
+      "difficulty": "medium",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.063.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.063",
+        "skill_id": "os.semaphores_mutex"
+      },
+      "question": "A service has five identical database connections. Which primitive can limit concurrent checkout to five?",
+      "options": [
+        "A barrier initialized to one",
+        "An unbounded queue alone",
+        "A read-only flag",
+        "A counting semaphore initialized to five"
+      ],
+      "correct_index": 3,
+      "explanation": "Each checkout acquires a permit and each return releases one."
+    },
+    {
+      "id": "concept.interview.expand.os.064.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Busy-wait lock",
+      "difficulty": "medium",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.064.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.064",
+        "skill_id": "os.semaphores_mutex"
+      },
+      "question": "A kernel critical section is expected to last only a few instructions and cannot sleep. What lock type may be suitable under the appropriate kernel constraints?",
+      "options": [
+        "A spinlock",
+        "A long blocking network request",
+        "A process barrier for all users",
+        "An unbounded message queue"
+      ],
+      "correct_index": 0,
+      "explanation": "Spinlocks busy-wait and may suit very short non-sleeping critical sections."
+    },
+    {
+      "id": "concept.interview.expand.os.065.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Multiple readers or exclusive writer",
+      "difficulty": "medium",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.065.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.065",
+        "skill_id": "os.semaphores_mutex"
+      },
+      "question": "Three threads hold a shared read lock. A writer requests the corresponding exclusive lock. When can it acquire that lock?",
+      "options": [
+        "While any reader remains active",
+        "After all active readers release their shared locks and the lock admits it",
+        "Only after all reader processes terminate",
+        "Immediately because writes never conflict with reads"
+      ],
+      "correct_index": 1,
+      "explanation": "A conventional reader-writer lock excludes writers while shared readers hold it."
+    },
+    {
+      "id": "concept.interview.expand.os.066.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Byte-stream IPC",
+      "difficulty": "medium",
+      "skill_id": "os.inter_process_communication",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.inter_process_communication",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.066.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.066",
+        "skill_id": "os.inter_process_communication"
+      },
+      "question": "A process writes bytes in two calls to an ordinary Unix pipe. What can the reader rely on regarding message boundaries?",
+      "options": [
+        "Each read always returns exactly one write",
+        "Each write is returned in reverse order",
+        "The pipe is a byte stream, not a message-record interface",
+        "The pipe always stores one record per process"
+      ],
+      "correct_index": 2,
+      "explanation": "Ordinary pipes expose ordered bytes; read boundaries need not match write boundaries."
+    },
+    {
+      "id": "concept.interview.expand.os.067.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Discrete message IPC",
+      "difficulty": "medium",
+      "skill_id": "os.inter_process_communication",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.inter_process_communication",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.067.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.067",
+        "skill_id": "os.inter_process_communication"
+      },
+      "question": "Two services need IPC that delivers separate work records rather than requiring stream framing. Which primitive fits?",
+      "options": [
+        "An ordinary byte-stream pipe alone",
+        "A shared integer with no synchronization",
+        "A timer interrupt alone",
+        "A message queue preserving message boundaries"
+      ],
+      "correct_index": 3,
+      "explanation": "Message queues represent discrete messages."
+    },
+    {
+      "id": "concept.interview.expand.os.068.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Common mapped memory",
+      "difficulty": "medium",
+      "skill_id": "os.inter_process_communication",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.inter_process_communication",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.068.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.068",
+        "skill_id": "os.inter_process_communication"
+      },
+      "question": "Two processes map the same shared-memory object to exchange records. What is still needed to prevent concurrent conflicting writes?",
+      "options": [
+        "An agreed synchronization protocol",
+        "Identical virtual addresses in both processes",
+        "A separate copy of every shared byte",
+        "Disabling all CPU caches"
+      ],
+      "correct_index": 0,
+      "explanation": "Shared memory provides visibility of common storage, not automatic race prevention."
+    },
+    {
+      "id": "concept.interview.expand.os.069.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Asynchronous notification",
+      "difficulty": "medium",
+      "skill_id": "os.inter_process_communication",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.inter_process_communication",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.069.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.069",
+        "skill_id": "os.inter_process_communication"
+      },
+      "question": "A Unix process must be notified asynchronously that termination was requested. Which mechanism conventionally conveys this notification?",
+      "options": [
+        "A page-table entry",
+        "A signal such as SIGTERM",
+        "A hard link",
+        "A CPU cache eviction"
+      ],
+      "correct_index": 1,
+      "explanation": "Signals provide asynchronous process notifications; SIGTERM conventionally requests termination."
+    },
+    {
+      "id": "concept.interview.expand.os.070.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "File metadata object",
+      "difficulty": "medium",
+      "skill_id": "os.file_systems",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.file_systems",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.070.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.070",
+        "skill_id": "os.file_systems"
+      },
+      "question": "Two hard links refer to the same Unix filesystem object. Which structure is shared?",
+      "options": [
+        "The directory entry name",
+        "The entire parent directory",
+        "The inode",
+        "The file descriptor number in every process"
+      ],
+      "correct_index": 2,
+      "explanation": "Hard links associate separate directory entries with the same inode."
+    },
+    {
+      "id": "concept.interview.expand.os.071.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Name mapping record",
+      "difficulty": "medium",
+      "skill_id": "os.file_systems",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.file_systems",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.071.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.071",
+        "skill_id": "os.file_systems"
+      },
+      "question": "A directory contains the filename report.txt and maps it to an inode number. What structure represents this association?",
+      "options": [
+        "A CPU register",
+        "A page replacement frame",
+        "A process control block",
+        "A directory entry"
+      ],
+      "correct_index": 3,
+      "explanation": "A directory entry associates a name with its filesystem object identifier."
+    },
+    {
+      "id": "concept.interview.expand.os.072.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Path-based symbolic reference",
+      "difficulty": "medium",
+      "skill_id": "os.file_systems",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.file_systems",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.072.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.072",
+        "skill_id": "os.file_systems"
+      },
+      "question": "A symbolic link points to /data/old.txt, which is renamed without updating the link. What may happen when opening the link?",
+      "options": [
+        "It becomes dangling",
+        "It automatically follows every rename",
+        "It acquires the old file's inode permanently",
+        "It duplicates the original data"
+      ],
+      "correct_index": 0,
+      "explanation": "A symbolic link stores a pathname, which can stop resolving after a rename."
+    },
+    {
+      "id": "concept.interview.expand.os.073.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Filesystem recovery log",
+      "difficulty": "medium",
+      "skill_id": "os.file_systems",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.file_systems",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.073.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.073",
+        "skill_id": "os.file_systems"
+      },
+      "question": "A crash interrupts a filesystem metadata update. Which design records intended changes so recovery can replay committed operations?",
+      "options": [
+        "CPU round robin",
+        "Journaling",
+        "DNS caching",
+        "Priority inheritance"
+      ],
+      "correct_index": 1,
+      "explanation": "A journal records filesystem changes to support crash recovery under its durability rules."
+    },
+    {
+      "id": "concept.interview.expand.os.074.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Separate guest kernel",
+      "difficulty": "medium",
+      "skill_id": "os.virtualization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtualization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.074.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.074",
+        "skill_id": "os.virtualization"
+      },
+      "question": "An application requires an operating-system kernel different from the host's. Which isolation model can provide it?",
+      "options": [
+        "An ordinary same-kernel Linux container",
+        "A user-space thread",
+        "A virtual machine with a separate guest kernel",
+        "A process environment variable"
+      ],
+      "correct_index": 2,
+      "explanation": "A VM can boot a separate guest OS kernel; ordinary containers share the host kernel."
+    },
+    {
+      "id": "concept.interview.expand.os.075.v1",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "Shared host kernel",
+      "difficulty": "medium",
+      "skill_id": "os.virtualization",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "os.virtualization",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.os.extension.075.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.os.075",
+        "skill_id": "os.virtualization"
+      },
+      "question": "Two ordinary Linux containers run different user-space distributions on one Linux host. What do they normally share?",
+      "options": [
+        "Every process ID namespace",
+        "Every writable root filesystem",
+        "Every application environment variable",
+        "The host kernel"
+      ],
+      "correct_index": 3,
+      "explanation": "Containers isolate user-space resources while using the host kernel."
     }
   ]
 }

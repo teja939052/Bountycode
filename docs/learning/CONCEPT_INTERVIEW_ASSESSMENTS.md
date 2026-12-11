@@ -21,3 +21,7 @@ Added 105 concept-specific original interview-style candidates, total 206/2050 l
 ## Batch 4 — 300-unit target
 
 Added 300 candidates across three commits (100 each): C 95, Java 34, C++ 51, Python 34, DSA 64, Git/SE 10, interview preparation 12. Total 506/2050 locked objectives. Each new item was checked for exact plan identity and authored version/skill, unique ID and prompt, four distinct options, explanation, and no exact reuse of the mapped teaching prompts. MCQs only, original interview-style tasks, not employer-attributed questions. Independent content review, runtime tests and release remain pending. Future batch target: 300, split into reviewable subcommits; do not artificially inflate counts or bypass release gates.
+
+## Batch 5A — operating systems
+
+Added 60 original, unpublished OS concept assessment candidates; total 566/2050. Validated locked identity, unique prompt and ID, exact teaching-prompt non-reuse, four distinct options, authored skill and version. Independent semantic review, pytest and release remain pending. Batch 5 target: 350.
