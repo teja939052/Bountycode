@@ -3,7 +3,7 @@ import unittest
 from dataclasses import replace
 
 from app.services.discriminating_evidence import Evidence, State, classify, can_resolve, next_action
-from app.data.discriminating_probes import MODELS, PROBES
+from app.data.discriminating_probes import MODELS, PROBES, REPAIR_PROBES, ALL_PROBES
 
 
 class TestEvidence(unittest.TestCase):
@@ -60,6 +60,8 @@ class TestEvidence(unittest.TestCase):
     def test_catalog(self):
         self.assertEqual(len(MODELS), 17)
         self.assertEqual(len(PROBES), 51)
+        self.assertEqual(len(REPAIR_PROBES), 17)
+        self.assertEqual(len(ALL_PROBES), 68)
         for code, model in MODELS.items():
             with self.subTest(code=code):
                 self.assertEqual(len(model.probes), 3)
@@ -81,12 +83,12 @@ class TestReleaseBridge(unittest.TestCase):
         from pathlib import Path
         from app.services.question_release import digest, resolve_release, public_question
         from app.services.skill_taxonomy import is_canonical
-        from app.services.released_diagnostic_evidence import observation_for_release, summarize
+        from app.services.released_diagnostic_evidence import observation_for_release, summarize, matched_probe
 
         bank = Path(__file__).resolve().parents[1] / "app/data/releases/discriminating_review_candidates.json"
         data = json.loads(bank.read_text(encoding="utf-8"))
         self.assertEqual(data["status"], "UNVERIFIED_UNPUBLISHED")
-        self.assertEqual(len(data["questions"]), 51)
+        self.assertEqual(len(data["questions"]), 68)
         for raw in data["questions"]:
             with self.subTest(question=raw["id"]):
                 self.assertTrue(is_canonical(raw["skill_id"]))
@@ -106,8 +108,12 @@ class TestReleaseBridge(unittest.TestCase):
                 self.assertIsNone(observation_for_release(raw, "0", "u", raw["skill_id"]))
                 for index, option in enumerate(released["options"]):
                     observation = observation_for_release(released, str(index), "u", raw["skill_id"])
-                    self.assertIsNotNone(observation)
-                    self.assertEqual(observation.outcome, PROBES[raw["id"]].grade(option))
+                    if raw["diagnostic_purpose"] == "repair":
+                        self.assertIsNone(observation)
+                        self.assertEqual(matched_probe(released, raw["skill_id"]), ALL_PROBES[raw["id"]])
+                    else:
+                        self.assertIsNotNone(observation)
+                        self.assertEqual(observation.outcome, PROBES[raw["id"]].grade(option))
                 self.assertIsNone(observation_for_release(released, "99", "u", raw["skill_id"]))
                 self.assertIsNone(observation_for_release({**released, "question":"changed"}, "0", "u", raw["skill_id"]))
 
