@@ -83,7 +83,7 @@ import {
   ApplicationTracker,
   Analytics,
   Enterprise,
-  Compiler,
+  PublicCompiler,
   SolveProblem,
   ForgotPassword,
   ResetPassword,
@@ -182,6 +182,9 @@ function AnimatedRoutes() {
     <Routes location={location} key={location.pathname}>
       <Route path="/" element={<LaunchLanding />} />
       <Route path="/demo/journey" element={<div className="min-h-screen bg-[#f5f7f4] p-4 sm:p-8"><div className="mx-auto max-w-[1400px]"><JourneyTeaching demoOnly/></div></div>} />
+      <Route path="/compiler" element={<PublicCompiler />} />
+      <Route path="/compiler/:language/examples" element={<PublicCompiler />} />
+      <Route path="/compiler/:language" element={<PublicCompiler />} />
       <Route path="/login" element={<LaunchAuth key="login" mode="login" />} />
       <Route path="/register" element={<LaunchAuth key="register" mode="register" />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -549,14 +552,6 @@ function AnimatedRoutes() {
           }
         />
         <Route
-          path="/compiler"
-          element={
-            <FeatureErrorBoundary featureName="Compiler">
-              <Compiler />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
           path="/playground"
           element={
             <FeatureErrorBoundary featureName="Compiler">
@@ -797,7 +792,7 @@ function PageSuspense({ children }) {
 
 function AppContent() {
   const launchLocation = useLocation();
-  const focusedLaunch = ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname);
+  const focusedLaunch = ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname) || launchLocation.pathname === "/compiler" || launchLocation.pathname.startsWith("/compiler/");
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({
