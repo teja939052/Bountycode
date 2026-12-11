@@ -43,13 +43,14 @@ async def catalog(session, uid, skill_id=None):
     seen = await _seen(session, uid)
     active = {r.simulation_states.get("skill_id"): r.lesson_id.removeprefix(PREFIX)
               for r in rows if not r.completed}
+    repairing = {r.simulation_states.get("skill_id") for r in rows if not r.completed and r.simulation_states.get("repair_phase")}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
     groups = {}
     for q in await reserved_assessment_items(session, skill_id):
         skill = q["skill_id"]
         if not _diagnostic_candidate(q):
             continue
-        if skill not in installed or not is_canonical(skill):
+        if skill in repairing or skill not in installed or not is_canonical(skill):
             continue
         if q["id"] not in seen or active.get(skill) == q["id"]:
             entry = groups.setdefault(skill, {"skill_id":skill,"available":0})
@@ -213,10 +214,14 @@ async def start(session, uid, skill, *, repair_mission_id=None):
     for row in rows:
         if row.completed or row.simulation_states.get("skill_id") != skill:
             continue
+        if repair_mission_id is None and row.simulation_states.get("repair_phase"):
+            raise HTTPException(409, "Resume the targeted repair from its mission")
         if repair_mission_id is not None and row.simulation_states.get("repair_mission_id") != str(repair_mission_id):
             raise HTTPException(409, "Finish the active independent check before starting a repair follow-up")
         q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session, version=row.content_version, lock=True, allow_reserved=True)
         if _valid(q, skill):
+            if row.simulation_states.get("repair_phase") and matched_probe(q, skill) is None:
+                raise HTTPException(409, "Targeted repair release changed")
             return _view(row,q)
         raise HTTPException(409, "Active assessment release changed; operator reconciliation required")
     target = await _repair_target(session, uid, skill, rows, repair_mission_id) if repair_mission_id is not None else None
@@ -303,6 +308,8 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
     verdict = choice_verdict(q,option_id)
     phase = row.simulation_states.get("repair_phase")
     if phase == "guided":
+        if (row.step_results or {}).get("submission"):
+            raise HTTPException(409, "Guided repair already answered")
         probe = matched_probe(q, row.simulation_states["skill_id"])
         if probe is None or probe != REPAIR_PROBES.get(row.simulation_states.get("misconception_id")):
             raise HTTPException(409, "Guided repair release changed")
