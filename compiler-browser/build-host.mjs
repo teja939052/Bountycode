@@ -11,6 +11,8 @@ const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
 const npmCommand=process.platform==="win32"?(process.env.ComSpec||"cmd.exe"):"npm";
 const npmPrefix=process.platform==="win32"?["/d","/s","/c","npm.cmd"]:[];
 const MAX_CHUNK_BYTES=16*1024*1024;
+const RISTRETTO_REF=process.env.BOUNTYFORGE_RISTRETTO_REF||"82242635974da370ba18b7feda579d282ed573e5";
+const RISTRETTO_ROOT=process.env.BOUNTYFORGE_RISTRETTO_ROOT||join(process.env.LOCALAPPDATA||tmpdir(),"bountyforge","ristretto");
 const parents=(process.env.BOUNTYFORGE_PARENTS||"").split(",").filter(Boolean).map(value=>{
   const url=new URL(value);
   if(url.protocol!=="https:" || url.href!==url.origin+"/") throw new Error("Expected exact HTTPS parent origin");
@@ -46,27 +48,42 @@ try {
   pack("pyodide@0.27.7","pyodide");
   let required=["bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/wasi/dist/index.js","bountyforge/vendor/pyodide/pyodide.mjs","bountyforge/vendor/pyodide/pyodide.asm.wasm","bountyforge/vendor/pyodide/python_stdlib.zip"];
   if(!skipJava){
-    const upstream=join(tmp,"ristretto");
-    run("git",["init",upstream]);
-    run("git",["remote","add","origin","https://github.com/theseus-rs/ristretto.git"],upstream);
-    run("git",["fetch","--depth=1","origin","f60197c3aa5c4ff0c0d3001729c0adcc7f0934d1"],upstream);
+    const upstream=RISTRETTO_ROOT;
+    mkdirSync(upstream,{recursive:true});
+    if(!existsSync(join(upstream,".git"))) run("git",["init"],upstream);
+    try { run("git",["remote","get-url","origin"],upstream); } catch { run("git",["remote","add","origin","https://github.com/theseus-rs/ristretto.git"],upstream); }
+    run("git",["fetch","--depth=1","origin",RISTRETTO_REF],upstream);
     run("git",["checkout","--detach","FETCH_HEAD"],upstream);
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
+    replaceOnce(join(web,"shared/protocol.ts"),"  source: string;\n  files?: SourceFile[];","  source: string;\n  stdin: string;\n  files?: SourceFile[];");
     // Stock playground sets stdin to io::empty(); supply bytes at the actual JVM boundary.
-    replaceOnce(rust,"    source: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,",
+    const rustSource=readFileSync(rust,"utf8");
+    if(!rustSource.includes("stdin: String")) replaceOnce(rust,"    source: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,",
       "    source: String,\n    #[serde(default)]\n    stdin: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,");
-    replaceOnce(rust,"        let config = configuration(&output_id, &written, paths)\n            .main_class(&request.class_name)",
+    if(!rustSource.includes("request.stdin.as_bytes()")) replaceOnce(rust,"        let config = configuration(&output_id, &written, paths)\n            .main_class(&request.class_name)",
       "        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)");
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
     writeFileSync(join(entry,"main.ts"),readFileSync(join(root,"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
-    replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell",','"include": ["shared", "playground", "jshell", "bountyforge",');
-    run(npmCommand,[...npmPrefix,"ci"],web);
-    run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
-    run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
-    run(npmCommand,[...npmPrefix,"run","build"],web);
+    replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
+    if(!existsSync(join(web,"node_modules"))) run(npmCommand,[...npmPrefix,"ci"],web);
+    const jdksPath=join(web,"jdks.json"), languagesPath=join(web,"languages.json");
+    const fullJdks=readFileSync(jdksPath,"utf8"), fullLanguages=readFileSync(languagesPath,"utf8");
+    try {
+      const jdks=JSON.parse(fullJdks);
+      const java21=jdks["21"]||jdks.find?.(entry=>String(entry.major)==="21");
+      if(!java21) throw new Error("Java 21 entry missing from Ristretto jdks.json");
+      writeFileSync(jdksPath,JSON.stringify({"21":java21},null,2)+"\n");
+      writeFileSync(languagesPath,"{}\n");
+      run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
+      run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
+      run(npmCommand,[...npmPrefix,"run","build"],web);
+    } finally {
+      writeFileSync(jdksPath,fullJdks);
+      writeFileSync(languagesPath,fullLanguages);
+    }
     cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
     cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
     required.push("ristretto/bountyforge/index.html");

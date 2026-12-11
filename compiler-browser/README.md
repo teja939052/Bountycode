@@ -5,7 +5,7 @@ Status: implementation candidate, not production-certified. Do not enable the fr
 ## Runtime choices
 - C/C++: browsercc 0.1.1 (Clang/LLD) + browser_wasi_shim 0.4.2. Unlike Runno's SharedArrayBuffer-based headless stdin, this candidate accepts batch stdin without imposing COOP/COEP on the authenticated SPA. C++ exceptions, threads and nonstandard headers may be unsupported.
 - Python: Pyodide 0.27.7, real CPython, byte-oriented stdin and stdout.
-- Java: Ristretto pinned f60197c3aa5c4ff0c0d3001729c0adcc7f0934d1; Java 21, Main.java. The stock playground uses empty stdin; the build patches the JVM input configuration, not student source. This Rust patch and upstream build need verification.
+- Java: Ristretto pinned to upstream commit 82242635974da370ba18b7feda579d282ed573e5; Java 21 only, Main.java. The build uses a persistent checkout/Cargo target cache, patches the JVM input configuration for batch stdin, and filters the runtime package to Java 21 instead of downloading unrelated language/JDK assets.
 
 ## Deploy
 On a networked Linux builder with Node 24, npm, git, tar, and the upstream Ristretto Rust/WASI toolchain installed (follow its rust-toolchain and web build instructions):

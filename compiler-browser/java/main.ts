@@ -57,7 +57,7 @@ addEventListener("message", async (event: MessageEvent) => {
       }
     };
     // Standard Main.java contract, same as BountyCode's existing Java starter.
-    const request: Request & {stdin:string} = {id:1,action:"run",language:"java",javaVersion:21,
+    const request: Request = {id:1,action:"run",language:"java",javaVersion:21,
       className:"Main",source:m.code,stdin:m.stdin,includeBytecode:false};
     worker.postMessage({request,assets});
   } catch { finish("unavailable"); }
