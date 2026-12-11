@@ -1,0 +1,133 @@
+import {readFileSync, writeFileSync} from "node:fs";
+
+// BrowserCC 0.1.1 patch. Keep this deliberately narrow: immutable WASM
+// modules and sysroot bytes are shared; every compile still receives fresh
+// Emscripten instances and fresh virtual filesystems.
+export function patchBrowserCc(path) {
+  const source = readFileSync(path, "utf8");
+  const start = source.indexOf("export async function getCompilerInvocation");
+  const end = source.indexOf("const compatibleWithPCH", start);
+  if (start < 0 || end < 0 || source.includes("const bountyForgeRuntimeCache")) {
+    throw new Error("BrowserCC 0.1.1 patch anchors changed or patch already applied");
+  }
+  const replacement = String.raw`const bountyForgeRuntimeCache = {
+    sysroot: null,
+    clangModule: null,
+    lldModule: null,
+};
+const bountyForgeFetchArrayBuffer = async (url) => {
+    const response = await fetch(url);
+    if (!response.ok)
+        throw new Error("BrowserCC runtime asset unavailable: " + response.status);
+    return response.arrayBuffer();
+};
+const bountyForgeRuntime = async () => {
+    const started = performance.now();
+    if (!bountyForgeRuntimeCache.sysroot) {
+        bountyForgeRuntimeCache.sysroot = bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
+    }
+    if (!bountyForgeRuntimeCache.clangModule) {
+        bountyForgeRuntimeCache.clangModule = bountyForgeFetchArrayBuffer(new URL("clang.wasm", import.meta.url).href).then(WebAssembly.compile);
+    }
+    if (!bountyForgeRuntimeCache.lldModule) {
+        bountyForgeRuntimeCache.lldModule = bountyForgeFetchArrayBuffer(new URL("lld.wasm", import.meta.url).href).then(WebAssembly.compile);
+    }
+    const [sysroot, clangModule, lldModule] = await Promise.all([
+        bountyForgeRuntimeCache.sysroot,
+        bountyForgeRuntimeCache.clangModule,
+        bountyForgeRuntimeCache.lldModule,
+    ]);
+    return {
+        sysroot,
+        clangModule,
+        lldModule,
+        preparationMs: Math.round(performance.now() - started),
+    };
+};
+const bountyForgeFactoryOptions = (wasmModule, thisProgram, printErr) => ({
+    thisProgram,
+    printErr,
+    instantiateWasm(imports, receiveInstance) {
+        WebAssembly.instantiate(wasmModule, imports).then((instance) => {
+            receiveInstance(wasmModule, instance);
+        });
+        return {};
+    },
+});
+export async function getCompilerInvocation(inputName, inputFile, flags, runtime) {
+    let stderr = "";
+    const clang = await Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", (data) => {
+        stderr += data + "\n";
+    }));
+    clang.FS.writeFile(inputName, inputFile);
+    clang.FS.mkdirTree("/lib/wasm32-wasi");
+    clang.FS.mkdirTree("/include/c++/v1");
+    clang.FS.writeFile("/lib/wasm32-wasi/crt1-command.o", new Uint8Array(0));
+    clang.FS.writeFile("/lib/wasm32-wasi/crt1-reactor.o", new Uint8Array(0));
+    const ret = clang.callMain([inputName, ...flags, "-###"]);
+    if (ret !== 0) {
+        console.error(stderr);
+        throw new Error("Clang driver failed with code " + ret);
+    }
+    const lines = stderr.split("\n");
+    const getArgs = (key) => {
+        const line = lines.find((line) => line.includes(key)) ?? "";
+        const args = line.match(/"([^"]*)"/g).map((s) => s.slice(1, -1)).slice(1);
+        const oIndex = args.findIndex((arg) => arg === "-o");
+        return { args, outputFileName: args[oIndex + 1] };
+    };
+    const cc1line = getArgs("-cc1");
+    const linkerLine = getArgs("wasm-ld");
+    return {
+        compilerArgs: cc1line.args,
+        compilerArtifact: cc1line.outputFileName,
+        linkerArgs: linkerLine.args,
+        linerArtifact: linkerLine.outputFileName,
+    };
+}
+export async function compile({ source, fileName, flags, extraFiles, }) {
+    const profile = {};
+    const runtimeStart = performance.now();
+    const runtime = await bountyForgeRuntime();
+    profile.runtimePreparationMs = Math.round(performance.now() - runtimeStart);
+    let stderr = "";
+    const clangStart = performance.now();
+    const clangPromise = Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", (data) => {
+        stderr += data + "\n";
+    }));
+    const lldPromise = LLD(bountyForgeFactoryOptions(runtime.lldModule, "wasm-ld", (data) => {
+        stderr += data + "\n";
+    }));
+    const invocationStart = performance.now();
+    const invocation = await getCompilerInvocation(fileName, source, flags, runtime);
+    profile.driverMs = Math.round(performance.now() - invocationStart);
+    const clang = await clangPromise;
+    clang.FS.writeFile(fileName, source);
+    const clangSysrootStart = performance.now();
+    setUpSysroot(clang, runtime.sysroot, extraFiles);
+    profile.clangSysrootMs = Math.round(performance.now() - clangSysrootStart);
+    const clangCompileStart = performance.now();
+    let exitCode = clang.callMain(invocation.compilerArgs);
+    profile.clangCompileMs = Math.round(performance.now() - clangCompileStart);
+    if (exitCode !== 0)
+        return { compileOutput: stderr, module: null, profile };
+    const binary = clang.FS.readFile(invocation.compilerArtifact, { encoding: "binary" });
+    const lld = await lldPromise;
+    lld.FS.writeFile(invocation.compilerArtifact, binary);
+    const lldSysrootStart = performance.now();
+    setUpSysroot(lld, runtime.sysroot, extraFiles);
+    profile.lldSysrootMs = Math.round(performance.now() - lldSysrootStart);
+    const lldLinkStart = performance.now();
+    exitCode = lld.callMain(invocation.linkerArgs);
+    profile.lldLinkMs = Math.round(performance.now() - lldLinkStart);
+    if (exitCode !== 0)
+        return { compileOutput: stderr, module: null, profile };
+    const output = lld.FS.readFile(invocation.linerArtifact, { encoding: "binary" });
+    const wasmCompileStart = performance.now();
+    const module = await WebAssembly.compile(output);
+    profile.outputWasmCompileMs = Math.round(performance.now() - wasmCompileStart);
+    return { compileOutput: stderr, module, profile };
+}
+`;
+  writeFileSync(path, source.slice(0, start) + replacement + source.slice(end));
+}

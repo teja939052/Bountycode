@@ -29,6 +29,14 @@ The browser path covers compiler Run and visible tests, playground, practice con
 
 Runtime preparation is optimized independently from student execution: oversized assets are reconstructed with at most two concurrent chunk downloads, each chunk and the complete asset are verified, and verified reconstructed assets are best-effort persisted in origin-scoped Cache Storage for later disposable workers. Cache operations have a one-second budget and never block execution; a stalled or unavailable cache falls back to the verified CDN chunks. Mutable compiler state is never reused between student runs.
 
+The pinned BrowserCC 0.1.1 build also caches immutable `WebAssembly.Module`
+objects for Clang and LLD and the validated `sysroot.tar` bytes inside each
+worker. Each compile still creates fresh Emscripten Clang/LLD instances and
+fresh virtual filesystems. The build patch emits `runtimePreparationMs`,
+`driverMs`, `clangSysrootMs`, `clangCompileMs`, `lldSysrootMs`, `lldLinkMs`,
+and `outputWasmCompileMs` so the optimization can be measured rather than
+inferred from a wrapper-level timer.
+
 ## Contract audit
 
 The canonical question bank can be audited without editing or promoting content:

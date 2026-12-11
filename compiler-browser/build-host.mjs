@@ -5,6 +5,7 @@ import {createHash} from "node:crypto";
 import {join, resolve, dirname} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
+import {patchBrowserCc} from "./browsercc-patch.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
@@ -47,9 +48,9 @@ try {
   pack("browsercc@0.1.1","browsercc");
   // BrowserCC hardcodes the clang++ driver even for .c input. Select driver mode explicitly.
   const cc=join(host,"vendor/browsercc/dist/index.js");
-  const ccSource=readFileSync(cc,"utf8");
-  const patched=ccSource.replace(/clang\.callMain\(\[inputName,\s*\.\.\.flags,\s*["\']-###["\']\]\)/,'clang.callMain(["-x", inputName.endsWith(".c") ? "c" : "c++", inputName, ...flags, "-###"])');
-  if(patched===ccSource) throw new Error("BrowserCC driver patch anchor changed");
+  patchBrowserCc(cc);
+  const patched=readFileSync(cc,"utf8").replace(/clang\.callMain\(\[inputName,\s*\.\.\.flags,\s*["\']-###["\']\]\)/,'clang.callMain(["-x", inputName.endsWith(".c") ? "c" : "c++", inputName, ...flags, "-###"])');
+  if(patched===readFileSync(cc,"utf8")) throw new Error("BrowserCC driver patch anchor changed");
   writeFileSync(cc,patched);
   pack("@bjorn3/browser_wasi_shim@0.4.2","wasi");
   pack("pyodide@0.27.7","pyodide");

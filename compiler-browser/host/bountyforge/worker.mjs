@@ -179,6 +179,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",
         flags:language==="c"?["-std=c17","-O0","-Wl,--max-memory=67108864"]:["-std=c++17","-O0","-fno-exceptions","-Wl,--max-memory=67108864"]});
       profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
+      if (build.profile && typeof build.profile === "object") Object.assign(profile.phases, build.profile);
       if (!build.module) { result(1,build.compileOutput||"Compilation failed"); return; }
       const out = new TextDecoder(), err = new TextDecoder();
       const fds = [new OpenFile(new File(new TextEncoder().encode(stdin))),
