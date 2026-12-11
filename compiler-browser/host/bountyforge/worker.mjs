@@ -129,6 +129,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       pyodidePromise ||= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
         loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
       const py = await pyodidePromise;
+      send({type:"runtime-metrics", language, reused:false, initializationCount:1});
       const bytes = new TextEncoder().encode(stdin);
       let offset = 0;
       py.setStdin({read(buffer) {
@@ -161,9 +162,11 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       send({type:"phase", phase:"downloading"});
       await installChunkedRuntimeFetch();
       send({type:"phase", phase:"compiling"});
+      const reused = Boolean(browserCcPromise && wasiPromise);
       browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
       wasiPromise ||= import("./vendor/wasi/dist/index.js");
       const [{compile},{WASI,File,OpenFile,ConsoleStdout}] = await Promise.all([browserCcPromise, wasiPromise]);
+      send({type:"runtime-metrics", language, reused, initializationCount:reused ? 0 : 1});
       const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",
         flags:language==="c"?["-std=c17","-O0","-Wl,--max-memory=67108864"]:["-std=c++17","-O0","-fno-exceptions","-Wl,--max-memory=67108864"]});
       if (!build.module) { result(1,build.compileOutput||"Compilation failed"); return; }

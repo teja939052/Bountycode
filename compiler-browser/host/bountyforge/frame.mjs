@@ -34,12 +34,13 @@ addEventListener("message", (event) => {
     send(origin, {id:m.id, ...message});
   }
   try {
-    worker = new Worker(new URL("./worker.mjs", import.meta.url), {type:"module"});
+    if (!worker) worker = new Worker(new URL("./worker.mjs", import.meta.url), {type:"module"});
     send(origin, {id:m.id, type:"phase", phase:"initializing"});
     timer = setTimeout(() => finish({type:"result", result:{success:false, stdout:"", stderr:"Time Limit: browser runtime exceeded its deadline", exit_code:124, execution_time:240}}, true), 240000);
     worker.onmessage = ({data}) => {
       if (data?.type === "result" || data?.type === "unavailable") finish(data);
       else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
+      else if (data?.type === "runtime-metrics") send(origin, {id:m.id, ...data});
       else if (data?.type === "phase") send(origin, {id:m.id, type:"phase", phase:data.phase});
       else if (data?.type === "running") {
         clearTimeout(timer);

@@ -9,6 +9,7 @@ export type PracticeResult = {
 export type VisibleCase = { input: string; expected: string; isHidden?: boolean; is_hidden?: boolean };
 export type RuntimeProgress = { loaded: number; total: number; cached?: boolean };
 export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
+export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
@@ -31,7 +32,48 @@ export function isStandaloneProgram(language: string, code: string): boolean {
   return false;
 }
 const MAX_OUTPUT = 65536;
-const framePool = new Map<string, HTMLIFrameElement>();
+type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discard?: boolean) => void };
+type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: Array<() => void>; idleTimer?: number };
+const framePool = new Map<string, FramePoolEntry>();
+function newFrame(origin: string, language: BrowserLanguage) {
+  const frame = document.createElement("iframe");
+  frame.sandbox.add("allow-scripts", "allow-same-origin");
+  frame.src = origin + (language === "java" ? "/ristretto/bountyforge/index.html" : "/bountyforge/index.html");
+  frame.referrerPolicy = "no-referrer";
+  frame.title = "Isolated practice compiler";
+  frame.hidden = true;
+  return frame;
+}
+function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean): Promise<FrameLease> {
+  if (!reusable) {
+    const frame = newFrame(origin, language);
+    return Promise.resolve({frame, created: true, release: () => frame.remove()});
+  }
+  const key = `${origin}:${language}`;
+  let entry = framePool.get(key);
+  if (!entry) { entry = {busy: false, waiters: []}; framePool.set(key, entry); }
+  return new Promise(resolve => {
+    const grant = () => {
+      if (entry!.idleTimer !== undefined) window.clearTimeout(entry!.idleTimer);
+      const created = !entry!.frame || !entry!.frame.isConnected;
+      if (created) entry!.frame = newFrame(origin, language);
+      entry!.busy = true;
+      let released = false;
+      resolve({frame: entry!.frame!, created, release: (discard = false) => {
+        if (released) return;
+        released = true;
+        if (discard) { entry!.frame?.remove(); entry!.frame = undefined; }
+        entry!.busy = false;
+        const next = entry!.waiters.shift();
+        if (next) next();
+        else entry!.idleTimer = window.setTimeout(() => {
+          if (!entry!.busy && !entry!.waiters.length) { entry!.frame?.remove(); framePool.delete(key); }
+        }, 60_000);
+      }});
+    };
+    if (entry!.busy) entry!.waiters.push(grant); else grant();
+  });
+}
 export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!value || typeof value !== "object") throw new Error("Invalid compiler response");
   const r = value as Record<string, unknown>;
@@ -47,27 +89,14 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
     exit_code: r.exit_code as number, execution_time: r.execution_time,
     source: "browser-practice", verified: false };
 }
-export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void): Promise<PracticeResult> {
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const id = crypto.randomUUID();
-  const poolKey = `${origin}:${language}`;
-  let frame = framePool.get(poolKey);
-  let freshFrame = false;
-  if (!frame || !frame.isConnected) {
-    frame = document.createElement("iframe");
-    framePool.set(poolKey, frame);
-    freshFrame = true;
-    frame.sandbox.add("allow-scripts", "allow-same-origin");
-    // Apply the sandbox before navigation. Setting src first can commit an opaque
-    // sandboxed origin, which prevents the verified postMessage handshake.
-    frame.src = origin + (language === "java" ? "/ristretto/bountyforge/index.html" : "/bountyforge/index.html");
-    frame.referrerPolicy = "no-referrer";
-    frame.title = "Isolated practice compiler";
-    frame.hidden = true;
-  }
+  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp");
+  const {frame} = lease;
   return new Promise((resolve, reject) => {
     let sent = false;
     let settled = false;
@@ -81,10 +110,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (executionTimer !== undefined) clearTimeout(executionTimer);
       window.removeEventListener("message", receive);
       signal?.removeEventListener("abort", cancel);
-      if (removeFrame && frame.isConnected) {
-        frame.remove();
-        if (framePool.get(poolKey) === frame) framePool.delete(poolKey);
-      }
+      lease.release(removeFrame);
     };
     const finish = (error?: Error, result?: PracticeResult) => {
       if (settled) return;
@@ -119,12 +145,15 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       } else if (sent && message.id === id && message.type === "runtime-progress" &&
           Number.isInteger(message.loaded) && Number.isInteger(message.total) && message.loaded >= 0 && message.loaded <= message.total) {
         onProgress?.({ loaded: message.loaded, total: message.total });
+      } else if (sent && message.id === id && message.type === "runtime-metrics" &&
+          supportsBrowserLanguage(message.language) && typeof message.reused === "boolean" && Number.isInteger(message.initializationCount)) {
+        onMetrics?.({language: message.language, reused: message.reused, initializationCount: message.initializationCount});
       }
     };
     handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 60000);
     window.addEventListener("message", receive);
     signal?.addEventListener("abort", cancel, { once: true });
-    if (freshFrame) frame.addEventListener("load", () => {
+    if (lease.created) frame.addEventListener("load", () => {
       frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "hello" }, origin);
     }, { once: true });
     if (!frame.isConnected) document.body.appendChild(frame);
