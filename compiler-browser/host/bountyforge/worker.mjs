@@ -107,6 +107,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
   if (active) return;
   active = true;
   const start = performance.now();
+  const profile = {language, phases:{}};
   let stdout = "", stderr = "", size = 0;
   const append = (stream, value) => {
     size += value.length;
@@ -115,6 +116,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
   };
   const result = (exit_code, compile_error) => {
     active = false;
+    send({type:"runtime-profile", language, phases:profile.phases});
     send({type:"result", result:{
     success: exit_code === 0 && !compile_error, stdout, stderr, exit_code,
     ...(compile_error ? {compile_error:compile_error.slice(0,CAP)} : {}),
@@ -128,7 +130,9 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       send({type:"phase", phase:"initializing"});
       pyodidePromise ||= import("./vendor/pyodide/pyodide.mjs").then(({loadPyodide}) =>
         loadPyodide({indexURL:new URL("./vendor/pyodide/", import.meta.url).href}));
+      const initStart = performance.now();
       const py = await pyodidePromise;
+      profile.phases.runtimeInitializationMs = Math.round(performance.now() - initStart);
       send({type:"runtime-metrics", language, reused:false, initializationCount:1});
       const bytes = new TextEncoder().encode(stdin);
       let offset = 0;
@@ -160,15 +164,21 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       }
     } else if (language === "c" || language === "cpp") {
       send({type:"phase", phase:"downloading"});
+      const chunkStart = performance.now();
       await installChunkedRuntimeFetch();
+      profile.phases.chunkAndIntegrityMs = Math.round(performance.now() - chunkStart);
       send({type:"phase", phase:"compiling"});
       const reused = Boolean(browserCcPromise && wasiPromise);
+      const moduleStart = performance.now();
       browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
       wasiPromise ||= import("./vendor/wasi/dist/index.js");
       const [{compile},{WASI,File,OpenFile,ConsoleStdout}] = await Promise.all([browserCcPromise, wasiPromise]);
+      profile.phases.moduleInitializationMs = Math.round(performance.now() - moduleStart);
       send({type:"runtime-metrics", language, reused, initializationCount:reused ? 0 : 1});
+      const compileStart = performance.now();
       const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",
         flags:language==="c"?["-std=c17","-O0","-Wl,--max-memory=67108864"]:["-std=c++17","-O0","-fno-exceptions","-Wl,--max-memory=67108864"]});
+      profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
       if (!build.module) { result(1,build.compileOutput||"Compilation failed"); return; }
       const out = new TextDecoder(), err = new TextDecoder();
       const fds = [new OpenFile(new File(new TextEncoder().encode(stdin))),

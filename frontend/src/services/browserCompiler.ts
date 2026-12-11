@@ -10,6 +10,7 @@ export type VisibleCase = { input: string; expected: string; isHidden?: boolean;
 export type RuntimeProgress = { loaded: number; total: number; cached?: boolean };
 export type RuntimePhase = "connecting" | "downloading" | "verifying" | "initializing" | "compiling" | "executing" | "completed" | "cancelled" | "failed";
 export type RuntimeMetrics = { language: BrowserLanguage; reused: boolean; initializationCount: number };
+export type RuntimeProfile = { language: BrowserLanguage; phases: Record<string, number> };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {
@@ -33,7 +34,8 @@ export function isStandaloneProgram(language: string, code: string): boolean {
 }
 const MAX_OUTPUT = 65536;
 type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discard?: boolean) => void };
-type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: Array<() => void>; idleTimer?: number };
+type FrameWaiter = { grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
+type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
 const framePool = new Map<string, FramePoolEntry>();
 function newFrame(origin: string, language: BrowserLanguage) {
   const frame = document.createElement("iframe");
@@ -44,7 +46,7 @@ function newFrame(origin: string, language: BrowserLanguage) {
   frame.hidden = true;
   return frame;
 }
-function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean): Promise<FrameLease> {
+function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean, signal?: AbortSignal): Promise<FrameLease> {
   if (!reusable) {
     const frame = newFrame(origin, language);
     return Promise.resolve({frame, created: true, release: () => frame.remove()});
@@ -52,8 +54,9 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
   const key = `${origin}:${language}`;
   let entry = framePool.get(key);
   if (!entry) { entry = {busy: false, waiters: []}; framePool.set(key, entry); }
-  return new Promise(resolve => {
+  return new Promise((resolve, reject) => {
     const grant = () => {
+      if (signal?.aborted) { reject(new Error("Run cancelled.")); return; }
       if (entry!.idleTimer !== undefined) window.clearTimeout(entry!.idleTimer);
       const created = !entry!.frame || !entry!.frame.isConnected;
       if (created) entry!.frame = newFrame(origin, language);
@@ -65,13 +68,28 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
         if (discard) { entry!.frame?.remove(); entry!.frame = undefined; }
         entry!.busy = false;
         const next = entry!.waiters.shift();
-        if (next) next();
+        if (next) { window.clearTimeout(next.timer); next.abort && next.signal?.removeEventListener("abort", next.abort); next.grant(); }
         else entry!.idleTimer = window.setTimeout(() => {
           if (!entry!.busy && !entry!.waiters.length) { entry!.frame?.remove(); framePool.delete(key); }
         }, 60_000);
       }});
     };
-    if (entry!.busy) entry!.waiters.push(grant); else grant();
+    if (!entry!.busy) { grant(); return; }
+    if (entry!.waiters.length >= 3) { reject(new Error("Compiler is busy; try again shortly.")); return; }
+    const waiter: FrameWaiter = {grant, reject, signal, timer: window.setTimeout(() => {
+      const index = entry!.waiters.indexOf(waiter);
+      if (index >= 0) entry!.waiters.splice(index, 1);
+      if (waiter.abort) signal?.removeEventListener("abort", waiter.abort);
+      reject(new Error("Compiler queue deadline exceeded."));
+    }, 60_000)};
+    waiter.abort = () => {
+      const index = entry!.waiters.indexOf(waiter);
+      if (index >= 0) entry!.waiters.splice(index, 1);
+      window.clearTimeout(waiter.timer);
+      reject(new Error("Run cancelled."));
+    };
+    signal?.addEventListener("abort", waiter.abort, {once:true});
+    entry!.waiters.push(waiter);
   });
 }
 export function normalizePracticeResult(value: unknown): PracticeResult {
@@ -89,13 +107,13 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
     exit_code: r.exit_code as number, execution_time: r.execution_time,
     source: "browser-practice", verified: false };
 }
-export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void): Promise<PracticeResult> {
+export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void): Promise<PracticeResult> {
   if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const id = crypto.randomUUID();
-  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp");
+  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp", signal);
   const {frame} = lease;
   return new Promise((resolve, reject) => {
     let sent = false;
@@ -148,6 +166,8 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       } else if (sent && message.id === id && message.type === "runtime-metrics" &&
           supportsBrowserLanguage(message.language) && typeof message.reused === "boolean" && Number.isInteger(message.initializationCount)) {
         onMetrics?.({language: message.language, reused: message.reused, initializationCount: message.initializationCount});
+      } else if (sent && message.id === id && message.type === "runtime-profile" && supportsBrowserLanguage(message.language) && message.phases && typeof message.phases === "object") {
+        onProfile?.({language: message.language, phases: message.phases as Record<string, number>});
       }
     };
     handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 60000);
