@@ -25740,6 +25740,1366 @@
       ],
       "correct_index": 2,
       "explanation": "Hash joins use build and probe phases on equality keys."
+    },
+    {
+      "id": "concept.interview.expand.oop.011.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Per-object state",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.011.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.011",
+        "skill_id": "coding.classes"
+      },
+      "question": "Two BankAccount objects begin with balances 10 and 20. Depositing 5 into the first must leave the second unchanged. How should balance be represented?",
+      "options": [
+        "A mutable static field shared by every account",
+        "A separate instance field in each account",
+        "A single global field shared by all objects",
+        "A local variable recreated on each balance read"
+      ],
+      "correct_index": 1,
+      "explanation": "Instance fields belong to individual objects."
+    },
+    {
+      "id": "concept.interview.expand.oop.012.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Class-wide state",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.012.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.012",
+        "skill_id": "coding.classes"
+      },
+      "question": "Every instance of a Java class must use the same mutable creation counter. Which field kind expresses this shared state?",
+      "options": [
+        "A static field",
+        "An ordinary instance field",
+        "A constructor parameter only",
+        "A local variable inside each instance method"
+      ],
+      "correct_index": 0,
+      "explanation": "A static field is associated with the class rather than each object."
+    },
+    {
+      "id": "concept.interview.expand.oop.013.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Receiver of an instance call",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.013.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.013",
+        "skill_id": "coding.classes"
+      },
+      "question": "In an ordinary Java instance method called as a.move(3), which object does this refer to?",
+      "options": [
+        "The class declaration rather than an object",
+        "The argument 3",
+        "The object referenced by a",
+        "The caller's stack frame"
+      ],
+      "correct_index": 2,
+      "explanation": "this denotes the receiver of the current instance method invocation."
+    },
+    {
+      "id": "concept.interview.expand.oop.014.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Behavior rather than exposed data",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.014.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.014",
+        "skill_id": "coding.classes"
+      },
+      "question": "A shopping cart should allow clients to add an item while keeping pricing rules inside the cart. Which interface better supports that?",
+      "options": [
+        "cart.addItem(product, quantity)",
+        "Expose the mutable item list and require every caller to calculate totals",
+        "Let clients directly overwrite total and item count independently",
+        "Use a global total for every cart"
+      ],
+      "correct_index": 0,
+      "explanation": "A behavior-focused method can encapsulate updates and preserve invariants."
+    },
+    {
+      "id": "concept.interview.expand.oop.015.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Public access boundary",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.015.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.015",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "A Java library intentionally offers a method to unrelated callers in other packages, and its containing class is accessible. Which member modifier permits this?",
+      "options": [
+        "private",
+        "package-private",
+        "protected only",
+        "public"
+      ],
+      "correct_index": 3,
+      "explanation": "A public member is accessible to unrelated callers subject to containing type and module accessibility."
+    },
+    {
+      "id": "concept.interview.expand.oop.016.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Private state access",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.016.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.016",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "An unrelated Java class attempts to directly access a private field of Account. What ordinarily happens at compilation?",
+      "options": [
+        "The field automatically becomes public",
+        "The compiler creates a setter automatically",
+        "The field is silently replaced with zero",
+        "The access is rejected"
+      ],
+      "correct_index": 3,
+      "explanation": "private restricts direct access to the enclosing class's permitted access context."
+    },
+    {
+      "id": "concept.interview.expand.oop.017.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Subclass-oriented access",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.017.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.017",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "A public Java base class offers an extension hook to derived classes outside its package without exposing it publicly to all unrelated callers. Which modifier best fits?",
+      "options": [
+        "public",
+        "private",
+        "protected",
+        "package-private"
+      ],
+      "correct_index": 2,
+      "explanation": "protected permits subclass-oriented access, with Java's receiver restrictions outside the package."
+    },
+    {
+      "id": "concept.interview.expand.oop.018.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Package scope in Java",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.018.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.018",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "A Java method has no access modifier. An unrelated class in the same package calls it. Assuming the declaring class is accessible, is that allowed?",
+      "options": [
+        "No, omitted modifiers mean private",
+        "Yes, package-private access allows same-package callers",
+        "Only when both classes inherit from each other",
+        "No, the method must be static"
+      ],
+      "correct_index": 1,
+      "explanation": "The absence of an explicit member access modifier gives package access in an ordinary class."
+    },
+    {
+      "id": "concept.interview.expand.oop.019.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Guard an object invariant",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.019.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.019",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "A SeatReservation object's remainingSeats must never be negative. Which design enforces that invariant most directly?",
+      "options": [
+        "Keep remainingSeats private and reject reservations exceeding availability",
+        "Expose remainingSeats publicly and trust callers",
+        "Allow every setter to store any integer",
+        "Validate only when printing the object"
+      ],
+      "correct_index": 0,
+      "explanation": "Control state transitions through methods that enforce the invariant."
+    },
+    {
+      "id": "concept.interview.expand.oop.020.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Read-only external property",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.020.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.020",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "A Java object has an immutable String identifier assigned during construction. Clients must read it but not replace it. Which design fits?",
+      "options": [
+        "A public mutable field",
+        "A public setter with no validation",
+        "A private final field and a public getter, with no setter",
+        "A static mutable field shared by every object"
+      ],
+      "correct_index": 2,
+      "explanation": "A private final field prevents reassignment and a getter exposes the immutable value."
+    },
+    {
+      "id": "concept.interview.expand.oop.021.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Avoid leaking mutable representation",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.021.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.021",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "An Order stores a mutable List of items. A getter must provide a snapshot that callers cannot mutate to change the original list structure. What should it return?",
+      "options": [
+        "The original mutable list",
+        "An iterator that permits removal from the original list",
+        "A second reference to the same mutable list",
+        "An unmodifiable defensive copy of the list"
+      ],
+      "correct_index": 3,
+      "explanation": "A defensive copy isolates the original list; an unmodifiable wrapper also prevents changes to the returned structure."
+    },
+    {
+      "id": "concept.interview.expand.oop.022.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "State transitions via domain operations",
+      "difficulty": "medium",
+      "skill_id": "coding.encapsulation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.encapsulation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.022.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.022",
+        "skill_id": "coding.encapsulation"
+      },
+      "question": "An order can move from PAID to SHIPPED but not from CANCELLED to SHIPPED. Which API best centralizes the transition rule?",
+      "options": [
+        "A public mutable status field",
+        "An unchecked setStatus(String) method",
+        "A separate caller-specific variable used instead of order state",
+        "A ship() operation that checks the current state"
+      ],
+      "correct_index": 3,
+      "explanation": "A domain operation validates allowed transitions at the object boundary."
+    },
+    {
+      "id": "concept.interview.expand.oop.023.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Overloaded construction",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.023.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.023",
+        "skill_id": "coding.classes"
+      },
+      "question": "A Java Rectangle needs construction with either one side length for a square or two lengths for a rectangle. Which approach supports both using constructors?",
+      "options": [
+        "Declare Rectangle(int side) and Rectangle(int width, int height)",
+        "Declare two Rectangle(int x) constructors with different parameter names",
+        "Declare two constructors differing only by visibility",
+        "Use a method named Rectangle with return type void"
+      ],
+      "correct_index": 0,
+      "explanation": "Constructor overloading distinguishes parameter lists, not names or access modifiers."
+    },
+    {
+      "id": "concept.interview.expand.oop.024.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Delegate between constructors",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.024.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.024",
+        "skill_id": "coding.classes"
+      },
+      "question": "In Java, Rectangle(int side) should reuse the initialization performed by Rectangle(int width, int height). Which invocation delegates to the other constructor of the same class?",
+      "options": [
+        "super(side, side)",
+        "Rectangle(side, side) as a normal statement",
+        "this(side, side)",
+        "new Rectangle(side, side) to initialize this automatically"
+      ],
+      "correct_index": 2,
+      "explanation": "this(...) delegates to another constructor in the same class; new constructs a different object."
+    },
+    {
+      "id": "concept.interview.expand.oop.025.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Create through a named static function",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.025.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.025",
+        "skill_id": "coding.classes"
+      },
+      "question": "A Java DateRange should expose named creation methods of(start,end) and singleDay(date) while hiding raw constructor choices. Which design supports this?",
+      "options": [
+        "Instance fields named of and singleDay",
+        "Two constructors with the same parameter signature and different names",
+        "Static factory methods returning DateRange instances",
+        "A public void method named DateRange"
+      ],
+      "correct_index": 2,
+      "explanation": "A static factory can have a descriptive method name and return a configured instance."
+    },
+    {
+      "id": "concept.interview.expand.oop.026.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Incremental construction of complex values",
+      "difficulty": "medium",
+      "skill_id": "coding.classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.026.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.026",
+        "skill_id": "coding.classes"
+      },
+      "question": "An immutable request has two required fields and seven optional settings. Callers want named incremental configuration followed by one validated creation step. Which pattern fits?",
+      "options": [
+        "Observer",
+        "Builder",
+        "Proxy",
+        "Template method only"
+      ],
+      "correct_index": 1,
+      "explanation": "A builder accumulates configuration and constructs the final object when build is invoked."
+    },
+    {
+      "id": "concept.interview.expand.oop.027.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Abstract base implementation",
+      "difficulty": "medium",
+      "skill_id": "coding.inheritance",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.inheritance",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.027.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.027",
+        "skill_id": "coding.inheritance"
+      },
+      "question": "Several Java exporters share a protected helper implementation but must each implement writeRecord. The base type itself should not be instantiated. Which class design fits?",
+      "options": [
+        "An abstract base class with an abstract writeRecord method",
+        "A final concrete base class with no extension points",
+        "A private instance field as the entire contract",
+        "A static utility method that disallows subtype implementations"
+      ],
+      "correct_index": 0,
+      "explanation": "Abstract classes may provide common implementation and declare required abstract operations."
+    },
+    {
+      "id": "concept.interview.expand.oop.028.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Behavior contract without fixed base state",
+      "difficulty": "medium",
+      "skill_id": "coding.inheritance",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.inheritance",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.028.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.028",
+        "skill_id": "coding.inheritance"
+      },
+      "question": "Unrelated Java classes need to promise a send(Message) operation without being forced to inherit the same base class or instance fields. Which construct best fits?",
+      "options": [
+        "A final class with private constructors only",
+        "A public mutable field",
+        "A single global function with no implementer contract",
+        "An interface declaring send"
+      ],
+      "correct_index": 3,
+      "explanation": "An interface defines a shared type contract across unrelated implementations."
+    },
+    {
+      "id": "concept.interview.expand.oop.029.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Prevent further Java class inheritance",
+      "difficulty": "medium",
+      "skill_id": "coding.inheritance",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.inheritance",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.029.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.029",
+        "skill_id": "coding.inheritance"
+      },
+      "question": "A Java value class must be instantiable but must not be subclassed. Which class modifier enforces this?",
+      "options": [
+        "final",
+        "abstract",
+        "protected",
+        "volatile"
+      ],
+      "correct_index": 0,
+      "explanation": "A final Java class cannot be extended."
+    },
+    {
+      "id": "concept.interview.expand.oop.030.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Restrict derived modification of a method",
+      "difficulty": "medium",
+      "skill_id": "coding.inheritance",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.inheritance",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.030.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.030",
+        "skill_id": "coding.inheritance"
+      },
+      "question": "A Java base class allows subclassing but must prevent subclasses from overriding its validation algorithm. Which modifier can be applied to that instance method?",
+      "options": [
+        "abstract",
+        "transient",
+        "volatile",
+        "final"
+      ],
+      "correct_index": 3,
+      "explanation": "A final instance method cannot be overridden."
+    },
+    {
+      "id": "concept.interview.expand.oop.031.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Compile-time binding of overloads",
+      "difficulty": "medium",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.031.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.031",
+        "skill_id": "coding.polymorphism"
+      },
+      "question": "Java has overloads log(Object) and log(String). With Object x = \"hi\"; which overload is selected by log(x)?",
+      "options": [
+        "log(String)",
+        "Both overloads at runtime",
+        "log(Object)",
+        "Neither because x contains a String"
+      ],
+      "correct_index": 2,
+      "explanation": "Overload resolution uses the argument's compile-time type, Object."
+    },
+    {
+      "id": "concept.interview.expand.oop.032.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Dynamic method selection",
+      "difficulty": "medium",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.032.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.032",
+        "skill_id": "coding.polymorphism"
+      },
+      "question": "Java code declares Animal a = new Dog(); Dog overrides Animal.speak(). Which implementation does a.speak() invoke for a normal virtual instance method?",
+      "options": [
+        "Animal.speak() always",
+        "Both automatically in sequence",
+        "Neither because the reference type differs from the runtime type",
+        "Dog.speak()"
+      ],
+      "correct_index": 3,
+      "explanation": "Dynamic dispatch selects the override based on the runtime receiver type."
+    },
+    {
+      "id": "concept.interview.expand.oop.033.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Explicit base implementation call",
+      "difficulty": "medium",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.033.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.033",
+        "skill_id": "coding.polymorphism"
+      },
+      "question": "A Java subclass overrides display() but needs to reuse the superclass implementation before adding output. Which expression inside the override invokes that implementation?",
+      "options": [
+        "this.display()",
+        "super.display()",
+        "new display()",
+        "display.super()"
+      ],
+      "correct_index": 1,
+      "explanation": "super.method() explicitly selects the superclass implementation."
+    },
+    {
+      "id": "concept.interview.expand.oop.034.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Safe subtype reference assignment",
+      "difficulty": "medium",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.034.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.034",
+        "skill_id": "coding.polymorphism"
+      },
+      "question": "Dog extends Animal in Java. Which assignment requires no explicit downcast?",
+      "options": [
+        "Dog pet = new Animal();",
+        "Animal pet = new Dog();",
+        "Dog pet = (Animal) new Dog();",
+        "Animal pet = new Object();"
+      ],
+      "correct_index": 1,
+      "explanation": "A subtype instance can be assigned to a reference of a supertype."
+    },
+    {
+      "id": "concept.interview.expand.oop.035.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Runtime narrowing check",
+      "difficulty": "medium",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.035.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.035",
+        "skill_id": "coding.polymorphism"
+      },
+      "question": "A Java Animal reference might point to a Cat or a Dog. Before casting it to Dog to call fetch(), which test safely establishes the runtime type?",
+      "options": [
+        "pet.getClass() == Animal.class",
+        "pet != null alone",
+        "pet.toString().length() > 0",
+        "pet instanceof Dog"
+      ],
+      "correct_index": 3,
+      "explanation": "instanceof verifies compatible runtime type and is false for null."
+    },
+    {
+      "id": "concept.interview.expand.oop.036.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Overridden return type compatibility",
+      "difficulty": "medium",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.036.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.036",
+        "skill_id": "coding.polymorphism"
+      },
+      "question": "A Java parent method returns Animal. A child overrides it to return Dog, where Dog extends Animal and the other override rules hold. Is this legal?",
+      "options": [
+        "No, all return types must match exactly",
+        "Only if both methods are static",
+        "No, a subclass may return only Object",
+        "Yes, Dog is a covariant return type"
+      ],
+      "correct_index": 3,
+      "explanation": "Java allows overriding reference return types to become more specific."
+    },
+    {
+      "id": "concept.interview.expand.oop.037.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Static member hiding",
+      "difficulty": "medium",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.037.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.037",
+        "skill_id": "coding.polymorphism"
+      },
+      "question": "Java classes Parent and Child each declare a static method tag(). Given Parent p = new Child(); which method does p.tag() resolve to?",
+      "options": [
+        "Child.tag() through dynamic dispatch",
+        "Both methods in declaration order",
+        "Parent.tag()",
+        "Neither because static methods cannot be referenced through a variable"
+      ],
+      "correct_index": 2,
+      "explanation": "Static methods are hidden rather than dynamically overridden; the declared reference type determines selection."
+    },
+    {
+      "id": "concept.interview.expand.oop.038.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Shared interface collection",
+      "difficulty": "medium",
+      "skill_id": "coding.polymorphism",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.polymorphism",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.038.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.038",
+        "skill_id": "coding.polymorphism"
+      },
+      "question": "Several classes implement a Java PaymentMethod interface. Which collection type can hold instances of all of them and invoke their common pay operation?",
+      "options": [
+        "List<OneSpecificImplementation> only",
+        "List<Integer>",
+        "List<PaymentMethod>",
+        "List<ClassLoader>"
+      ],
+      "correct_index": 2,
+      "explanation": "A collection typed to the shared interface accepts compatible implementations."
+    },
+    {
+      "id": "concept.interview.expand.oop.039.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Single responsibility principle",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.039.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.039",
+        "skill_id": "coding.oop"
+      },
+      "question": "An Invoice class calculates totals, formats PDFs and manages SMTP delivery. These responsibilities change for independent reasons. Which refactoring follows the single responsibility principle?",
+      "options": [
+        "Separate calculation, rendering and delivery into focused components",
+        "Add more unrelated responsibilities to Invoice",
+        "Make every method static without separating responsibilities",
+        "Move all behavior into one global utility class"
+      ],
+      "correct_index": 0,
+      "explanation": "SRP favors cohesion around a single reason to change."
+    },
+    {
+      "id": "concept.interview.expand.oop.040.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Open closed principle",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.040.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.040",
+        "skill_id": "coding.oop"
+      },
+      "question": "A pricing engine adds new discount algorithms monthly. Which design best supports the open-closed principle?",
+      "options": [
+        "Allow new implementations of a Discount interface without rewriting the core selection/execution logic",
+        "Add a new hard-coded branch throughout the engine for every discount",
+        "Modify each customer entity whenever a discount is introduced",
+        "Expose all internal fields for callers to change"
+      ],
+      "correct_index": 0,
+      "explanation": "Extension through a stable abstraction reduces modifications to existing logic."
+    },
+    {
+      "id": "concept.interview.expand.oop.041.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Liskov substitution principle",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.041.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.041",
+        "skill_id": "coding.oop"
+      },
+      "question": "A subtype of a mutable Rectangle rejects width changes that the Rectangle contract explicitly promises to support independently of height. Which design principle is violated when clients substitute it?",
+      "options": [
+        "Interface segregation principle only",
+        "Physical data independence",
+        "Liskov substitution principle",
+        "Database durability"
+      ],
+      "correct_index": 2,
+      "explanation": "A subtype must preserve the behavioral expectations of the base contract."
+    },
+    {
+      "id": "concept.interview.expand.oop.042.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Interface segregation principle",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.042.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.042",
+        "skill_id": "coding.oop"
+      },
+      "question": "A printer-only device is forced to implement scan and fax methods that always throw unsupported-operation errors. Which refactoring follows interface segregation?",
+      "options": [
+        "Split printing, scanning and faxing into smaller capability interfaces",
+        "Add more unused methods to the existing interface",
+        "Replace the interface with a larger concrete class",
+        "Require every caller to invoke all device capabilities"
+      ],
+      "correct_index": 0,
+      "explanation": "Clients and implementations should depend only on capabilities they require."
+    },
+    {
+      "id": "concept.interview.expand.oop.043.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Dependency inversion principle",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.043.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.043",
+        "skill_id": "coding.oop"
+      },
+      "question": "A high-level billing service directly constructs a specific database repository. Which architectural change illustrates dependency inversion?",
+      "options": [
+        "Have billing depend on a repository abstraction implemented by infrastructure",
+        "Make billing depend on more database-specific classes",
+        "Require all business rules to inherit from the database driver",
+        "Move SQL statements into every domain entity"
+      ],
+      "correct_index": 0,
+      "explanation": "High-level policy and concrete infrastructure should depend on abstractions rather than policy depending directly on details."
+    },
+    {
+      "id": "concept.interview.expand.oop.044.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Dependency injection",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.044.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.044",
+        "skill_id": "coding.oop"
+      },
+      "question": "A service's constructor accepts a MailSender instance supplied by its caller. In tests a fake sender is passed instead of a production sender. Which technique is illustrated?",
+      "options": [
+        "Method overloading only",
+        "Static member hiding",
+        "Constructor dependency injection",
+        "Database normalization"
+      ],
+      "correct_index": 2,
+      "explanation": "The dependency is supplied externally rather than constructed within the service."
+    },
+    {
+      "id": "concept.interview.expand.oop.045.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Strategy pattern",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.045.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.045",
+        "skill_id": "coding.oop"
+      },
+      "question": "A navigation app selects walking, cycling or driving route algorithms at runtime behind the same calculate interface. Which pattern fits?",
+      "options": [
+        "Observer",
+        "Singleton",
+        "Strategy",
+        "Facade"
+      ],
+      "correct_index": 2,
+      "explanation": "Strategy encapsulates interchangeable algorithms behind a common interface."
+    },
+    {
+      "id": "concept.interview.expand.oop.046.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Adapter pattern",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.046.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.046",
+        "skill_id": "coding.oop"
+      },
+      "question": "A legacy gateway exposes submitPayment(cents) but the new application expects pay(amount). A wrapper converts the call and units. Which pattern fits?",
+      "options": [
+        "Observer",
+        "Builder",
+        "Factory method only",
+        "Adapter"
+      ],
+      "correct_index": 3,
+      "explanation": "An adapter translates an existing interface into the interface expected by a client."
+    },
+    {
+      "id": "concept.interview.expand.oop.047.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Notify subscribers of change",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.047.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.047",
+        "skill_id": "coding.oop"
+      },
+      "question": "A price tracker must notify any registered alert listeners when a monitored price changes, without hard-coding their concrete classes. Which pattern fits?",
+      "options": [
+        "Builder",
+        "Observer",
+        "Adapter",
+        "Flyweight"
+      ],
+      "correct_index": 1,
+      "explanation": "Observer supports subscription and notification of interested dependents."
+    },
+    {
+      "id": "concept.interview.expand.oop.048.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Wrap behavior without subclass explosion",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.048.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.048",
+        "skill_id": "coding.oop"
+      },
+      "question": "A logging layer should add timing to any existing Storage implementation while preserving the Storage interface and composing with other enhancements. Which pattern fits?",
+      "options": [
+        "Observer",
+        "Builder",
+        "Decorator",
+        "Abstract factory only"
+      ],
+      "correct_index": 2,
+      "explanation": "A decorator wraps an object implementing the same interface and augments its behavior."
+    },
+    {
+      "id": "concept.interview.expand.oop.049.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Control access through a stand-in",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.049.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.049",
+        "skill_id": "coding.oop"
+      },
+      "question": "A document service exposes a stand-in implementing the same Document interface, checks authorization and only then forwards permitted calls to the real document. Which pattern best describes the stand-in's primary intent?",
+      "options": [
+        "Builder",
+        "Observer",
+        "Protection proxy",
+        "Adapter"
+      ],
+      "correct_index": 2,
+      "explanation": "A protection proxy controls access to another object through a compatible interface."
+    },
+    {
+      "id": "concept.interview.expand.oop.050.v1",
+      "type": "mcq",
+      "topic": "oop",
+      "sub_topic": "Simplify a complex subsystem",
+      "difficulty": "medium",
+      "skill_id": "coding.oop",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.oop",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.oop.extension.050.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.oop.050",
+        "skill_id": "coding.oop"
+      },
+      "question": "A checkout workflow coordinates tax, inventory, payment and receipt systems. Clients need one simple checkout operation hiding that orchestration. Which pattern fits?",
+      "options": [
+        "Facade",
+        "Iterator",
+        "Observer",
+        "Flyweight"
+      ],
+      "correct_index": 0,
+      "explanation": "A facade offers a simplified interface to a complex subsystem."
     }
   ]
 }

@@ -37,3 +37,7 @@ Added 77 original, unpublished SQL assessment candidates; cumulative 695/2050. C
 ## Batch 5D — DBMS
 
 Added 62 original, unpublished DBMS candidates; cumulative 757/2050. Checked locked identity, authored skill and version, distinct options, unique prompts and IDs, and exact teaching-prompt non-reuse. Independent semantic review, executable regression tests and publication remain pending.
+
+## Batch 5E — OOP
+
+Added 40 original, unpublished OOP assessment candidates; cumulative 797/2050. Checked locked identity, authored skill and version, distinct options, unique prompts and IDs, and exact teaching-prompt non-reuse. Java semantics are identified where applicable. Independent review, executable regression tests and publication remain pending.
