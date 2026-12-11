@@ -2,6 +2,7 @@ import TopicExperiment from '../components/learning/TopicExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
 import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
+import {contrastBindingFor} from "../components/learning/contrastBindings";
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
@@ -134,6 +135,7 @@ export default function LessonPlayer() {
   });
   const [searchParams] = useSearchParams();
   const lessonSlug = slug || routeLessonId || "";
+  const enableContrast = import.meta.env.VITE_ENABLE_CONTRAST_LABS === "true" && !!contrastBindingFor(lessonSlug);
   const trackId = searchParams.get("track_id") || undefined;
   const moduleId = searchParams.get("module_id") || undefined;
   const topicId = searchParams.get("topic_id") || undefined;
@@ -892,7 +894,7 @@ export default function LessonPlayer() {
             </div>
           )}
 
-          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
+          {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage} contrast={enableContrast}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases} contrast={enableContrast}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (
             <pre className="mb-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#101820] p-4 text-sm leading-6 text-slate-100">
