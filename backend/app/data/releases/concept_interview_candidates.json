@@ -13806,6 +13806,3406 @@
       ],
       "correct_index": 1,
       "explanation": "Expired indices cannot represent the current maximum."
+    },
+    {
+      "id": "concept.interview.plan.c.034.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Structs",
+      "difficulty": "medium",
+      "skill_id": "c.structs",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.structs",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.034.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.034",
+        "skill_id": "c.structs"
+      },
+      "question": "struct Item{int id; double price;}; struct Item x={4,2.5}; What is x.id?",
+      "options": [
+        "2",
+        "2.5",
+        "4",
+        "Undefined"
+      ],
+      "correct_index": 2,
+      "explanation": "A structure stores individually named member values."
+    },
+    {
+      "id": "concept.interview.plan.c.035.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Unions",
+      "difficulty": "medium",
+      "skill_id": "c.structs",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.structs",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.035.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.035",
+        "skill_id": "c.structs"
+      },
+      "question": "Why can a union generally occupy less memory than a struct containing the same member types?",
+      "options": [
+        "Its members cannot store any values",
+        "Every member is a pointer",
+        "All types have equal size",
+        "Its members share overlapping storage"
+      ],
+      "correct_index": 3,
+      "explanation": "A union provides storage sufficient for its members, with overlapping locations."
+    },
+    {
+      "id": "concept.interview.plan.c.036.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Enums",
+      "difficulty": "medium",
+      "skill_id": "c.structs",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.structs",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.036.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.036",
+        "skill_id": "c.structs"
+      },
+      "question": "enum Status{READY=3,RUNNING,DONE}; What is DONE?",
+      "options": [
+        "5",
+        "4",
+        "3",
+        "6"
+      ],
+      "correct_index": 0,
+      "explanation": "An unspecified enumerator is one greater than its predecessor."
+    },
+    {
+      "id": "concept.interview.plan.c.037.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Typedef",
+      "difficulty": "medium",
+      "skill_id": "c.structs",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.structs",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.037.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.037",
+        "skill_id": "c.structs"
+      },
+      "question": "typedef unsigned long Count; Which is true of Count?",
+      "options": [
+        "It is necessarily a distinct incompatible type",
+        "It aliases unsigned long",
+        "It is a function",
+        "It creates a new allocation"
+      ],
+      "correct_index": 1,
+      "explanation": "typedef introduces another name for an existing type."
+    },
+    {
+      "id": "concept.interview.plan.c.038.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Padding",
+      "difficulty": "medium",
+      "skill_id": "c.structs",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.structs",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.038.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.038",
+        "skill_id": "c.structs"
+      },
+      "question": "A struct contains a char followed by an int. Why might sizeof exceed the sum of member sizes?",
+      "options": [
+        "The char is always stored twice",
+        "The compiler stores the member names inside each object",
+        "Padding for alignment",
+        "sizeof includes every future instance"
+      ],
+      "correct_index": 2,
+      "explanation": "Alignment can introduce padding between or after members."
+    },
+    {
+      "id": "concept.interview.expand.c.objects.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Designated initializers",
+      "difficulty": "medium",
+      "skill_id": "c.structs",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.structs",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.objects.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.objects.01",
+        "skill_id": "c.structs"
+      },
+      "question": "struct P{int x,y;}; struct P p={.y=9}; What is p.x?",
+      "options": [
+        "9",
+        "Indeterminate",
+        "A compilation failure",
+        "0"
+      ],
+      "correct_index": 3,
+      "explanation": "Unspecified members in this aggregate initialization are zero-initialized."
+    },
+    {
+      "id": "concept.interview.expand.c.objects.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pass struct by value versus pointer",
+      "difficulty": "medium",
+      "skill_id": "c.structs",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.structs",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.objects.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.objects.02",
+        "skill_id": "c.structs"
+      },
+      "question": "void change(struct P p){p.x=8;} Called with object a whose x=2. What is a.x after the call?",
+      "options": [
+        "2",
+        "8",
+        "0",
+        "Undefined"
+      ],
+      "correct_index": 0,
+      "explanation": "Pass-by-value copies the struct; modifying that copy leaves a unchanged."
+    },
+    {
+      "id": "concept.interview.expand.c.objects.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Use size_t for object sizes",
+      "difficulty": "medium",
+      "skill_id": "c.type_casting_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.type_casting_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.objects.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.objects.03",
+        "skill_id": "c.type_casting_c"
+      },
+      "question": "Which type is the result of sizeof in C?",
+      "options": [
+        "int in every implementation",
+        "size_t",
+        "double",
+        "char"
+      ],
+      "correct_index": 1,
+      "explanation": "size_t represents object sizes."
+    },
+    {
+      "id": "concept.interview.plan.c.039.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Malloc",
+      "difficulty": "medium",
+      "skill_id": "c.dynamic_memory",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.dynamic_memory",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.039.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.039",
+        "skill_id": "c.dynamic_memory"
+      },
+      "question": "int *p=malloc(10*sizeof *p); Before dereferencing p, what must be checked?",
+      "options": [
+        "malloc zeroed every byte",
+        "p points to automatic storage",
+        "Allocation succeeded and the intended access is within bounds",
+        "p has the value 10"
+      ],
+      "correct_index": 2,
+      "explanation": "malloc can return NULL and does not itself initialize the elements."
+    },
+    {
+      "id": "concept.interview.plan.c.040.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Calloc",
+      "difficulty": "medium",
+      "skill_id": "c.dynamic_memory",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.dynamic_memory",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.040.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.040",
+        "skill_id": "c.dynamic_memory"
+      },
+      "question": "For a successful calloc(4,sizeof(int)), what is true about its storage initially?",
+      "options": [
+        "Each int contains the value 4",
+        "Each byte is uninitialized",
+        "The pointer must be NULL",
+        "All bits are zero"
+      ],
+      "correct_index": 3,
+      "explanation": "calloc initializes allocated storage to all-bits-zero."
+    },
+    {
+      "id": "concept.interview.plan.c.041.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Realloc",
+      "difficulty": "medium",
+      "skill_id": "c.dynamic_memory",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.dynamic_memory",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.041.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.041",
+        "skill_id": "c.dynamic_memory"
+      },
+      "question": "After successful realloc(p,new_size) with positive size, which pointer must the owner use?",
+      "options": [
+        "The returned pointer",
+        "The old pointer regardless of result",
+        "Both pointers as independent allocations",
+        "A null pointer always"
+      ],
+      "correct_index": 0,
+      "explanation": "realloc may move the object, so the returned pointer is authoritative."
+    },
+    {
+      "id": "concept.interview.plan.c.042.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Free",
+      "difficulty": "medium",
+      "skill_id": "c.dynamic_memory",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.dynamic_memory",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.042.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.042",
+        "skill_id": "c.dynamic_memory"
+      },
+      "question": "What does free(NULL) do in C?",
+      "options": [
+        "Always crashes",
+        "Nothing",
+        "Allocates a new object",
+        "Returns a replacement pointer"
+      ],
+      "correct_index": 1,
+      "explanation": "free explicitly accepts a null pointer as a no-op."
+    },
+    {
+      "id": "concept.interview.plan.c.043.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Lifetime",
+      "difficulty": "medium",
+      "skill_id": "coding.memory_model",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.memory_model",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.043.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.043",
+        "skill_id": "coding.memory_model"
+      },
+      "question": "A function returns the address of its ordinary automatic local int. Why must its caller not dereference that result?",
+      "options": [
+        "All ints are immutable",
+        "Pointers cannot cross function calls",
+        "The local object's lifetime ended on function exit",
+        "The value is guaranteed to become zero"
+      ],
+      "correct_index": 2,
+      "explanation": "The pointed-to object no longer exists."
+    },
+    {
+      "id": "concept.interview.plan.c.044.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Undefined behavior",
+      "difficulty": "medium",
+      "skill_id": "coding.debugging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.debugging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.044.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.044",
+        "skill_id": "coding.debugging"
+      },
+      "question": "A C program has signed integer overflow. Which conclusion is justified under C17?",
+      "options": [
+        "It is guaranteed to wrap like unsigned arithmetic",
+        "It always throws a portable exception",
+        "It must return zero",
+        "The execution has undefined behavior"
+      ],
+      "correct_index": 3,
+      "explanation": "Signed overflow is undefined; the standard does not require a specific result."
+    },
+    {
+      "id": "concept.interview.plan.c.045.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Buffer bounds",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.045.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.045",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "char buf[10]; Which index is the last valid element?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "Ten zero-based elements occupy indices 0 through 9."
+    },
+    {
+      "id": "concept.interview.expand.c.memory.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Allocation size overflow guard",
+      "difficulty": "medium",
+      "skill_id": "c.dynamic_memory",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.dynamic_memory",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.memory.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.memory.01",
+        "skill_id": "c.dynamic_memory"
+      },
+      "question": "With positive element size s and size_t count n, which check detects allocation size multiplication overflow before multiplying?",
+      "options": [
+        "n*s > SIZE_MAX after multiplication",
+        "n > SIZE_MAX / s",
+        "n > s",
+        "n+s == 0"
+      ],
+      "correct_index": 1,
+      "explanation": "Division gives the maximum safe count without first overflowing."
+    },
+    {
+      "id": "concept.interview.expand.c.memory.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Retain original pointer on realloc failure",
+      "difficulty": "medium",
+      "skill_id": "c.dynamic_memory",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.dynamic_memory",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.memory.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.memory.02",
+        "skill_id": "c.dynamic_memory"
+      },
+      "question": "You need to resize p to a positive size without losing it on allocation failure. Which approach is safe?",
+      "options": [
+        "Always assign p=realloc(p,size) directly",
+        "Free p before realloc(p,size)",
+        "Store realloc result in tmp; update p only on success",
+        "Ignore the returned value"
+      ],
+      "correct_index": 2,
+      "explanation": "A failed positive-size realloc preserves the original allocation."
+    },
+    {
+      "id": "concept.interview.expand.c.memory.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Ownership and single cleanup path",
+      "difficulty": "medium",
+      "skill_id": "c.dynamic_memory",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.dynamic_memory",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.memory.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.memory.03",
+        "skill_id": "c.dynamic_memory"
+      },
+      "question": "A function acquires a buffer and later encounters a validation error. Which design avoids leaking the owned buffer?",
+      "options": [
+        "Free the buffer only on successful result",
+        "Free twice on every error",
+        "Transfer ownership without informing callers",
+        "Route all exits after acquisition through one cleanup path"
+      ],
+      "correct_index": 3,
+      "explanation": "A consistent cleanup path releases each acquired resource once."
+    },
+    {
+      "id": "concept.interview.expand.c.memory.04.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Initialize allocated elements",
+      "difficulty": "medium",
+      "skill_id": "c.dynamic_memory",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.dynamic_memory",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.memory.04.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.memory.04",
+        "skill_id": "c.dynamic_memory"
+      },
+      "question": "int *p=malloc(sizeof *p); Allocation succeeds. Which action is needed before printing *p as an int?",
+      "options": [
+        "Initialize *p with a valid value",
+        "Call sizeof p again",
+        "Compare p with itself",
+        "Cast p to void*"
+      ],
+      "correct_index": 0,
+      "explanation": "malloc does not establish an initialized int value for reading."
+    },
+    {
+      "id": "concept.interview.plan.c.046.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Preprocessor",
+      "difficulty": "medium",
+      "skill_id": "c.preprocessor",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.preprocessor",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.046.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.046",
+        "skill_id": "c.preprocessor"
+      },
+      "question": "Which directive makes a header's declarations available during C preprocessing?",
+      "options": [
+        "printf",
+        "#include",
+        "return",
+        "typedef"
+      ],
+      "correct_index": 1,
+      "explanation": "#include incorporates the header's contents."
+    },
+    {
+      "id": "concept.interview.plan.c.047.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Macros",
+      "difficulty": "medium",
+      "skill_id": "c.preprocessor",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.preprocessor",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.047.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.047",
+        "skill_id": "c.preprocessor"
+      },
+      "question": "#define SQUARE(x) ((x)*(x)). Why avoid SQUARE(i++)?",
+      "options": [
+        "It increments i exactly once by definition",
+        "Macros always evaluate parameters before substitution",
+        "It expands the increment twice with unsequenced modifications",
+        "It is guaranteed to return i squared safely"
+      ],
+      "correct_index": 2,
+      "explanation": "Token substitution duplicates the side-effecting argument."
+    },
+    {
+      "id": "concept.interview.plan.c.049.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "File IO",
+      "difficulty": "medium",
+      "skill_id": "c.file_io_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.file_io_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.049.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.049",
+        "skill_id": "c.file_io_c"
+      },
+      "question": "fopen(\"data.txt\",\"r\") returns NULL. What should happen before any fgetc call?",
+      "options": [
+        "Call fgetc(NULL)",
+        "Assume the file is empty and use the pointer",
+        "Call fclose(NULL) immediately",
+        "Handle the open failure"
+      ],
+      "correct_index": 3,
+      "explanation": "A failed open does not supply a valid FILE stream."
+    },
+    {
+      "id": "concept.interview.plan.c.050.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Error handling",
+      "difficulty": "medium",
+      "skill_id": "coding.error_handling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.error_handling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.050.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.050",
+        "skill_id": "coding.error_handling"
+      },
+      "question": "An API documents -1 as its failure return and errno as additional error information. When is checking errno useful?",
+      "options": [
+        "After the documented failure result",
+        "Before every successful call only",
+        "Instead of checking the return value",
+        "Only if errno is always zero"
+      ],
+      "correct_index": 0,
+      "explanation": "errno is meaningful for the failure conditions documented by that API."
+    },
+    {
+      "id": "concept.interview.plan.c.051.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Bit operations",
+      "difficulty": "medium",
+      "skill_id": "c.bitwise_operations_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.bitwise_operations_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.051.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.051",
+        "skill_id": "c.bitwise_operations_c"
+      },
+      "question": "For unsigned int x=10 (binary 1010), what is x & 6 (binary 0110)?",
+      "options": [
+        "14",
+        "2",
+        "12",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Only the shared set bit with weight 2 survives."
+    },
+    {
+      "id": "concept.interview.plan.c.052.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Linked lists",
+      "difficulty": "medium",
+      "skill_id": "coding.data_structures",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.data_structures",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.052.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.052",
+        "skill_id": "coding.data_structures"
+      },
+      "question": "A singly linked list head points to A then B. To insert N at the front, what should happen?",
+      "options": [
+        "A.next=N; head=B",
+        "head=B; N.next=NULL",
+        "N.next=A; head=N",
+        "N.next=N; head=A"
+      ],
+      "correct_index": 2,
+      "explanation": "The new node links to the old head before becoming head."
+    },
+    {
+      "id": "concept.interview.plan.c.053.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Stacks",
+      "difficulty": "medium",
+      "skill_id": "coding.data_structures",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.data_structures",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.053.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.053",
+        "skill_id": "coding.data_structures"
+      },
+      "question": "A stack pushes 4,7,9 and then pops once. Which value is removed?",
+      "options": [
+        "4",
+        "7",
+        "20",
+        "9"
+      ],
+      "correct_index": 3,
+      "explanation": "The most recently pushed value is removed first."
+    },
+    {
+      "id": "concept.interview.plan.c.054.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Queues",
+      "difficulty": "medium",
+      "skill_id": "coding.data_structures",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.data_structures",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.054.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.054",
+        "skill_id": "coding.data_structures"
+      },
+      "question": "A circular queue has capacity 5, head=3,size=2. At which index should the next enqueue write?",
+      "options": [
+        "0",
+        "5",
+        "3",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation": "The tail slot is (head+size)%capacity=(3+2)%5=0."
+    },
+    {
+      "id": "concept.interview.plan.c.055.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Debugging",
+      "difficulty": "medium",
+      "skill_id": "coding.debugging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.debugging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.055.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.055",
+        "skill_id": "coding.debugging"
+      },
+      "question": "A calculation is wrong only for empty input. What is the most useful first debugging step?",
+      "options": [
+        "Rewrite every function at once",
+        "Reproduce the empty case and inspect the relevant initial state",
+        "Ignore the case because normal inputs pass",
+        "Change compiler randomly"
+      ],
+      "correct_index": 1,
+      "explanation": "Reproduction and a focused hypothesis isolate the bug."
+    },
+    {
+      "id": "concept.interview.plan.c.056.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Unit testing",
+      "difficulty": "medium",
+      "skill_id": "coding.testing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.testing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.056.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.056",
+        "skill_id": "coding.testing"
+      },
+      "question": "A function computes max of a nonempty array. Which unit test directly targets incorrect zero initialization?",
+      "options": [
+        "Input [1,2] with expected 2",
+        "Input [0] with expected 0",
+        "Input [-8,-2] with expected -2",
+        "Input [5,9] with expected 9"
+      ],
+      "correct_index": 2,
+      "explanation": "An all-negative case exposes a false initial maximum of zero."
+    },
+    {
+      "id": "concept.interview.expand.c.testing.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Use assert for regression checks",
+      "difficulty": "medium",
+      "skill_id": "coding.testing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.testing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.testing.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.testing.01",
+        "skill_id": "coding.testing"
+      },
+      "question": "A C program uses assert(ptr!=NULL) as its only production input validation. Why is this unsafe?",
+      "options": [
+        "assert always changes ptr to NULL",
+        "assert allocates memory",
+        "Assertions only work for floating-point values",
+        "Assertions can be disabled with NDEBUG"
+      ],
+      "correct_index": 3,
+      "explanation": "Assertions are useful for invariants, not a substitute for required runtime error handling."
+    },
+    {
+      "id": "concept.interview.expand.c.testing.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Separate error status and output value",
+      "difficulty": "medium",
+      "skill_id": "coding.error_handling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.error_handling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.testing.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.testing.02",
+        "skill_id": "coding.error_handling"
+      },
+      "question": "A C function can legitimately return any int, including -1. How can it represent failure without ambiguity?",
+      "options": [
+        "Return a separate status and write the value through an output pointer",
+        "Always reserve -1 despite the valid range",
+        "Return zero for both success and failure",
+        "Never signal errors"
+      ],
+      "correct_index": 0,
+      "explanation": "A separate status disambiguates all legitimate numeric outputs."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.04.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Frequency window",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.04.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.04",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "A length-3 window [2,2,5] slides by removing 2 and adding 7. What are the resulting frequencies?",
+      "options": [
+        "2:2,5:1,7:1",
+        "2:1,5:1,7:1",
+        "2:0,5:1,7:1",
+        "2:1,5:0,7:2"
+      ],
+      "correct_index": 1,
+      "explanation": "Decrement the outgoing occurrence and increment the incoming occurrence."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.05.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "At most k distinct",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.05.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.05",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "For window [1,2,1] with at most two distinct values, appending 3 makes it invalid. How many leftmost elements must be removed before it is valid again?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "Removing the first 1 leaves three distinct values; removing 2 leaves 1 and 3."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.06.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Exactly k via difference",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.06.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.06",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "There are 12 subarrays with at most 3 distinct values and 7 with at most 2. How many have exactly 3 distinct values?",
+      "options": [
+        "19",
+        "7",
+        "12",
+        "5"
+      ],
+      "correct_index": 3,
+      "explanation": "Subtract the nested at-most-2 set from at-most-3."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.07.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Longest valid window",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.07.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.07",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "Find the longest contiguous segment of [1,1,0,1,1,1] containing at most one zero. What is its length?",
+      "options": [
+        "6",
+        "5",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "The entire array has one zero and satisfies the condition."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.08.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Shortest feasible positive-sum window",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.08.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.08",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "For positive array [2,3,1,5], find the shortest nonempty contiguous segment with sum at least 6. What length is possible?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "[1,5] sums to 6; no single element reaches 6."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.09.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "No-repeat substring",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.09.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.09",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "What is the longest substring length without repeated characters in \"abcaef\"?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_index": 2,
+      "explanation": "The substring \"bcaef\" has five distinct characters."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.10.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Replacement budget",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.10.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.10",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "A window contains \"AABBC\". At most two characters may be replaced to make all equal. Is it feasible?",
+      "options": [
+        "Yes; exactly one replacement is required",
+        "Yes; two are enough",
+        "Yes; no replacements are needed",
+        "No; at least three replacements are required"
+      ],
+      "correct_index": 3,
+      "explanation": "Window length 5 minus largest character frequency 2 equals 3."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.11.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Monotonic feasibility",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.11.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.11",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "For nonnegative costs, a window must have sum at most B. Why can an invalid window be repaired by shrinking its left end?",
+      "options": [
+        "Removing nonnegative elements cannot increase its sum",
+        "Removing elements always doubles its sum",
+        "Every shorter window is invalid",
+        "The sum is independent of window length"
+      ],
+      "correct_index": 0,
+      "explanation": "The nonnegative assumption makes feasibility monotone under shrinking."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sliding-window.12.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Negative-number counterexamples",
+      "difficulty": "medium",
+      "skill_id": "dsa.sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sliding-window.12.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sliding-window.12",
+        "skill_id": "dsa.sliding_window"
+      },
+      "question": "Array [6,-4,3] has target sum at most 5. Why is shrinking immediately after seeing 6 unsafe for finding the longest valid segment?",
+      "options": [
+        "Every negative value must be discarded",
+        "Later negative elements can make the entire segment valid",
+        "The target is never reachable",
+        "The array is sorted automatically"
+      ],
+      "correct_index": 1,
+      "explanation": "The whole segment sums to 5; negative values break the monotone-window assumption."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.01.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Opposite ends",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.01.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.01",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "To reverse array [2,4,6,8] in place using opposite-end pointers, what is the first swap?",
+      "options": [
+        "Indices 0 and 1",
+        "Indices 1 and 3",
+        "Indices 0 and 3",
+        "Indices 2 and 3"
+      ],
+      "correct_index": 2,
+      "explanation": "Swap the endpoints, then move both pointers inward."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.02.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Sorted pair sum",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.02.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.02",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "Sorted [1,4,6,9] is searched for a pair summing to 10. Initial endpoint sum is 10. What pair works?",
+      "options": [
+        "4 and 9",
+        "6 and 9",
+        "1 and 4",
+        "1 and 9"
+      ],
+      "correct_index": 3,
+      "explanation": "The endpoints already sum to the target."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.03.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Elimination proof",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.03.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.03",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "In ascending data, a[left]+a[right] is below target. Which endpoint can be discarded safely?",
+      "options": [
+        "left",
+        "right",
+        "Both always",
+        "Neither even when values are distinct"
+      ],
+      "correct_index": 0,
+      "explanation": "Pairing the left value with any remaining value cannot exceed its current sum with the largest remaining value."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.04.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Duplicates",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.04.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.04",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "Sorted [1,1,3,3,5] is searched for distinct value pairs summing to 6. What distinct pairs exist?",
+      "options": [
+        "Only (1,5)",
+        "Only (1,5) and (3,3)",
+        "Only (3,3)",
+        "Four distinct value pairs"
+      ],
+      "correct_index": 1,
+      "explanation": "Equal index pairs need not be duplicate value pairs; there are two value combinations."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.05.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Same-direction read/write",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.05.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.05",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "Compact [0,4,0,7] in place by keeping nonzero values in order with a write cursor. What should occupy its first two positions?",
+      "options": [
+        "7,4",
+        "0,4",
+        "4,7",
+        "4,0"
+      ],
+      "correct_index": 2,
+      "explanation": "Read every element and write only retained values in encounter order."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.06.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Remove duplicates",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.06.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.06",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "Remove duplicates from sorted [2,2,5,5,5,8] in place. What logical unique length is returned?",
+      "options": [
+        "6",
+        "2",
+        "4",
+        "3"
+      ],
+      "correct_index": 3,
+      "explanation": "The distinct values are 2,5,8."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.07.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Partitioning",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.07.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.07",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "Partition [3,8,1,9] into values below 5 followed by values at least 5, with no stability requirement. Which result is valid?",
+      "options": [
+        "[1,3,9,8]",
+        "[3,8,1,9]",
+        "[9,8,3,1]",
+        "[1,9,3,8]"
+      ],
+      "correct_index": 0,
+      "explanation": "All values below 5 must precede every value at least 5."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.08.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Palindrome test",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.08.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.08",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "A case-sensitive palindrome test compares endpoints of \"level\". What is the result?",
+      "options": [
+        "False because the middle is unpaired",
+        "True",
+        "False because length is odd",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "l matches l and e matches e; the center needs no pair."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.09.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Three sum reduction",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.09.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.09",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "For sorted [-4,-1,0,2,5], fix -4 while searching for three values summing to zero. Which pair is needed in the remainder?",
+      "options": [
+        "0 and 2",
+        "2 and 5",
+        "-1 and 5",
+        "-1 and 2"
+      ],
+      "correct_index": 2,
+      "explanation": "The remaining pair must sum to 4, since the fixed value is -4."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.10.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Container constraints",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.10.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.10",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "Container endpoints at indices 1 and 5 have heights 7 and 3. What area do they form?",
+      "options": [
+        "28",
+        "40",
+        "21",
+        "12"
+      ],
+      "correct_index": 3,
+      "explanation": "Width is 4 and the limiting height is 3."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.11.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Sorted squares",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.11.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.11",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "Square sorted [-6,-2,1,4]. Which square should be placed at the final output index first?",
+      "options": [
+        "36",
+        "16",
+        "4",
+        "1"
+      ],
+      "correct_index": 0,
+      "explanation": "Compare absolute endpoint values 6 and 4; the larger gives 36."
+    },
+    {
+      "id": "concept.interview.expand.pattern.two-pointers.12.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Counterexamples on unsorted data",
+      "difficulty": "medium",
+      "skill_id": "dsa.two_pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.two_pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.two-pointers.12.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.two-pointers.12",
+        "skill_id": "dsa.two_pointers"
+      },
+      "question": "Why is sorted two-pointer sum elimination not valid directly on [8,1,5,3]?",
+      "options": [
+        "Every pair sum is negative",
+        "An interior value may be larger than an endpoint, breaking the elimination proof",
+        "The array has only four elements",
+        "Two pointers require duplicate elements"
+      ],
+      "correct_index": 1,
+      "explanation": "Without sortedness, endpoint values do not bound the remaining pair sums."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.01.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "LIFO",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.01.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.01",
+        "skill_id": "dsa.stack"
+      },
+      "question": "Push A then B then C onto a stack. Pop twice. What remains on top?",
+      "options": [
+        "B",
+        "C",
+        "A",
+        "Nothing"
+      ],
+      "correct_index": 2,
+      "explanation": "The last two inserted items C and B are removed first."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.02.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Balanced delimiters",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.02.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.02",
+        "skill_id": "dsa.stack"
+      },
+      "question": "Which delimiter sequence is balanced?",
+      "options": [
+        "[(])",
+        "(()",
+        "][",
+        "[()]"
+      ],
+      "correct_index": 3,
+      "explanation": "Every closer must match the most recent unmatched opener."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.03.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Expression evaluation",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.03.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.03",
+        "skill_id": "dsa.stack"
+      },
+      "question": "Evaluate postfix expression 9 3 - 2 *. What is the result?",
+      "options": [
+        "12",
+        "-12",
+        "3",
+        "18"
+      ],
+      "correct_index": 0,
+      "explanation": "Pop right operand 3 then left 9, subtract to get 6, then multiply by 2."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.04.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Undo",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.04.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.04",
+        "skill_id": "dsa.stack"
+      },
+      "question": "An editor inserts 4, inserts 7, undoes, then inserts 9. What surviving edit sequence remains?",
+      "options": [
+        "7,9",
+        "4,9",
+        "4,7,9",
+        "9"
+      ],
+      "correct_index": 1,
+      "explanation": "Undo removes the most recent surviving insertion."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.05.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Next greater",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.05.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.05",
+        "skill_id": "dsa.stack"
+      },
+      "question": "For [4,1,6,2], what is the next strictly greater value after index 0?",
+      "options": [
+        "1",
+        "2",
+        "6",
+        "No value"
+      ],
+      "correct_index": 2,
+      "explanation": "The nearest later value greater than 4 is 6."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.06.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Next smaller",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.06.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.06",
+        "skill_id": "dsa.stack"
+      },
+      "question": "For [3,5,2,1], what is the next strictly smaller value after index 0?",
+      "options": [
+        "5",
+        "1",
+        "No value",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation": "2 is the first later value below 3."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.07.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Previous greater",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.07.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.07",
+        "skill_id": "dsa.stack"
+      },
+      "question": "For [8,3,6,4], what is the previous strictly greater value for index 3?",
+      "options": [
+        "6",
+        "8",
+        "3",
+        "No value"
+      ],
+      "correct_index": 0,
+      "explanation": "The nearest earlier value above 4 is 6."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.08.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Duplicate tie policy",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.08.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.08",
+        "skill_id": "dsa.stack"
+      },
+      "question": "For [5,5,7], what is the next greater-or-equal value for index 0?",
+      "options": [
+        "7",
+        "5",
+        "No value",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "Equality qualifies under the specified tie policy."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.09.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Stock span",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.09.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.09",
+        "skill_id": "dsa.stack"
+      },
+      "question": "Prices are [100,80,60,70,75]. What is stock span on the last day?",
+      "options": [
+        "5",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "75 covers 75,70,60 consecutively; 80 blocks further extension."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.10.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Histogram area",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.10.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.10",
+        "skill_id": "dsa.stack"
+      },
+      "question": "Histogram heights [2,4,4,1] have unit-width bars. What is the maximum rectangle area?",
+      "options": [
+        "12",
+        "6",
+        "4",
+        "8"
+      ],
+      "correct_index": 3,
+      "explanation": "The two adjacent height-4 bars form area 8; three bars at height 2 give only 6."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.11.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Monotonic invariant",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.11.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.11",
+        "skill_id": "dsa.stack"
+      },
+      "question": "A stack maintains strictly decreasing values from bottom to top: [9,6,3]. To insert 7, what must be popped first?",
+      "options": [
+        "3 then 6",
+        "9 only",
+        "6 then 9",
+        "Nothing"
+      ],
+      "correct_index": 0,
+      "explanation": "Remove smaller candidates until the invariant can accept 7 above 9."
+    },
+    {
+      "id": "concept.interview.expand.pattern.stack.12.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Amortized analysis",
+      "difficulty": "medium",
+      "skill_id": "dsa.stack",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.stack",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.stack.12.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.stack.12",
+        "skill_id": "dsa.stack"
+      },
+      "question": "A monotonic stack processes n indices, pushing each once and popping each at most once. What is the total stack-operation bound?",
+      "options": [
+        "O(n²)",
+        "O(n)",
+        "O(log n)",
+        "O(2^n)"
+      ],
+      "correct_index": 1,
+      "explanation": "Aggregate pushes and pops total at most 2n."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.01.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "FIFO",
+      "difficulty": "medium",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.01.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.01",
+        "skill_id": "dsa.arrays"
+      },
+      "question": "A queue receives 8,2,5 in that order. Two dequeues remove which sequence?",
+      "options": [
+        "5,2",
+        "2,8",
+        "8,2",
+        "8,5"
+      ],
+      "correct_index": 2,
+      "explanation": "FIFO removes the earliest remaining element first."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.02.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Circular buffer",
+      "difficulty": "medium",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.02.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.02",
+        "skill_id": "dsa.arrays"
+      },
+      "question": "A circular buffer capacity 6 has head=5,size=1. After one dequeue, what is the new head under modulo advancement?",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "0"
+      ],
+      "correct_index": 3,
+      "explanation": "Advance (5+1)%6=0."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.03.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Deque endpoints",
+      "difficulty": "medium",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.03.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.03",
+        "skill_id": "dsa.arrays"
+      },
+      "question": "A deque contains [2,4,6]. Remove back, then remove front. What remains?",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "Nothing"
+      ],
+      "correct_index": 0,
+      "explanation": "Back removal deletes 6 and front removal deletes 2."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.04.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Queue using stacks",
+      "difficulty": "medium",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.04.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.04",
+        "skill_id": "dsa.arrays"
+      },
+      "question": "Two-stack queue has input stack bottom-to-top [2,5,9] and empty output stack. Transfer all input to output. What is next dequeued?",
+      "options": [
+        "9",
+        "2",
+        "5",
+        "Nothing"
+      ],
+      "correct_index": 1,
+      "explanation": "Reversal makes the oldest inserted item the output top."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.05.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Stack using queues",
+      "difficulty": "medium",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.05.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.05",
+        "skill_id": "dsa.arrays"
+      },
+      "question": "A stack implemented using one queue currently holds top-to-bottom [8,3]. Push 9 then rotate older items behind it. Which element is next popped?",
+      "options": [
+        "8",
+        "3",
+        "9",
+        "Nothing"
+      ],
+      "correct_index": 2,
+      "explanation": "The newest item is moved to the front, preserving LIFO behavior."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.06.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Monotonic deque",
+      "difficulty": "medium",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.06.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.06",
+        "skill_id": "dsa.fixed_sliding_window"
+      },
+      "question": "A maximum deque contains candidate values [9,5,3] in decreasing order. Append a later value 6. Which older tail values are dominated?",
+      "options": [
+        "9 and 5",
+        "9 only",
+        "None",
+        "3 and 5"
+      ],
+      "correct_index": 3,
+      "explanation": "A later 6 dominates smaller earlier candidates for future maxima."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.07.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Window maximum",
+      "difficulty": "medium",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.07.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.07",
+        "skill_id": "dsa.fixed_sliding_window"
+      },
+      "question": "For [2,7,1,5] and window length 2, what are consecutive maximum values?",
+      "options": [
+        "7,7,5",
+        "2,7,1",
+        "7,1,5",
+        "7,5,5"
+      ],
+      "correct_index": 0,
+      "explanation": "Windows [2,7],[7,1],[1,5] have maxima 7,7,5."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.08.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Expired indices",
+      "difficulty": "medium",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.08.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.08",
+        "skill_id": "dsa.fixed_sliding_window"
+      },
+      "question": "A length-3 window ends at index 8. Which candidate indices have expired?",
+      "options": [
+        "Indices at most 6",
+        "Indices at most 5",
+        "Indices 6 through 8",
+        "Only index 0"
+      ],
+      "correct_index": 1,
+      "explanation": "The active interval is [6,8]; earlier indices are invalid."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.09.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Tie policy",
+      "difficulty": "medium",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.09.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.09",
+        "skill_id": "dsa.fixed_sliding_window"
+      },
+      "question": "A deque must return the earliest index of equal maximum values. On adding a new equal maximum, which tie policy helps?",
+      "options": [
+        "Always discard the older equal candidate",
+        "Discard both equal candidates",
+        "Retain the older equal candidate until it expires",
+        "Return a random equal index"
+      ],
+      "correct_index": 2,
+      "explanation": "Keeping older equal maxima preserves earliest-index preference."
+    },
+    {
+      "id": "concept.interview.expand.pattern.queue.10.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Amortized operations",
+      "difficulty": "medium",
+      "skill_id": "dsa.fixed_sliding_window",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.fixed_sliding_window",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.queue.10.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.queue.10",
+        "skill_id": "dsa.fixed_sliding_window"
+      },
+      "question": "Each of n indices is inserted into a monotonic deque once and removed at most once. What is aggregate deque maintenance cost?",
+      "options": [
+        "O(n²)",
+        "O(log n)",
+        "O(n³)",
+        "O(n)"
+      ],
+      "correct_index": 3,
+      "explanation": "Every removal is charged to its single insertion."
+    },
+    {
+      "id": "concept.interview.plan.git_se.004.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Branches",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.branching_strategies",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.branching_strategies",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.004.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.004",
+        "skill_id": "software_engineering.branching_strategies"
+      },
+      "question": "Two local branches point at the same commit. A new commit is made on branch feature. What happens to main?",
+      "options": [
+        "It stays at its prior commit unless explicitly moved",
+        "It automatically advances to feature",
+        "It is deleted",
+        "It becomes an untracked file"
+      ],
+      "correct_index": 0,
+      "explanation": "Branch names are separate movable references."
+    },
+    {
+      "id": "concept.interview.plan.git_se.005.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Merge",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.merge_rebase",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.merge_rebase",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.005.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.005",
+        "skill_id": "software_engineering.merge_rebase"
+      },
+      "question": "Main is an ancestor of feature and a fast-forward merge is permitted. What can merging feature into main do?",
+      "options": [
+        "Delete feature's history",
+        "Advance main to feature's tip without a merge commit",
+        "Reapply commits with new IDs in every case",
+        "Replace every file with an empty snapshot"
+      ],
+      "correct_index": 1,
+      "explanation": "A fast-forward only advances the branch reference."
+    },
+    {
+      "id": "concept.interview.plan.git_se.006.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Rebase",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.merge_rebase",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.merge_rebase",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.006",
+        "skill_id": "software_engineering.merge_rebase"
+      },
+      "question": "A local feature branch is rebased onto an updated main. What can happen to its replayed commits?",
+      "options": [
+        "All commit IDs must stay the same",
+        "Main's remote history is necessarily deleted",
+        "They receive new commit identities",
+        "Files are never replayed"
+      ],
+      "correct_index": 2,
+      "explanation": "Rebase changes parents and therefore commit hashes."
+    },
+    {
+      "id": "concept.interview.plan.git_se.007.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Conflicts",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.merge_rebase",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.merge_rebase",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.007.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.007",
+        "skill_id": "software_engineering.merge_rebase"
+      },
+      "question": "A merge conflict occurs because both branches changed a validation rule. What should be done?",
+      "options": [
+        "Always accept whichever file is longer",
+        "Delete all validation logic",
+        "Ignore the conflict markers and deploy",
+        "Reconcile intended behavior, stage the resolved file, and test"
+      ],
+      "correct_index": 3,
+      "explanation": "A semantic resolution must preserve required behavior, not just remove markers."
+    },
+    {
+      "id": "concept.interview.plan.git_se.008.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Remote tracking",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.008.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.008",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "You run git fetch origin without merging. What is updated normally?",
+      "options": [
+        "Remote-tracking references such as origin/main",
+        "Your checked-out branch's files automatically",
+        "Every local commit is erased",
+        "Your uncommitted changes are published"
+      ],
+      "correct_index": 0,
+      "explanation": "Fetch obtains remote objects and updates tracking references without integrating them."
+    },
+    {
+      "id": "concept.interview.plan.git_se.009.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Pull requests",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.code_review",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.code_review",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.009",
+        "skill_id": "software_engineering.code_review"
+      },
+      "question": "What does an approved pull request demonstrate by itself?",
+      "options": [
+        "Every possible test passed",
+        "A review decision, not proof that every behavior is correct",
+        "The branch has necessarily deployed",
+        "No future regression can occur"
+      ],
+      "correct_index": 1,
+      "explanation": "PR approval is review metadata; verification and deployment are separate."
+    },
+    {
+      "id": "concept.interview.plan.git_se.010.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Revert",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.010",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "A harmful change is already on a shared branch. Which Git operation creates a new commit reversing it without rewriting published history?",
+      "options": [
+        "git reset --hard",
+        "git rebase -i",
+        "git revert",
+        "git clean -fd"
+      ],
+      "correct_index": 2,
+      "explanation": "Revert applies an inverse change in a new commit."
+    },
+    {
+      "id": "concept.interview.plan.git_se.011.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Reset",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.011",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "You want to move the current branch back one commit while keeping the previous changes staged and working files unchanged. Which reset mode does that?",
+      "options": [
+        "--hard",
+        "--mixed",
+        "--merge always",
+        "--soft"
+      ],
+      "correct_index": 3,
+      "explanation": "Soft reset moves HEAD while preserving the index and working tree."
+    },
+    {
+      "id": "concept.interview.plan.interview.001.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Self introduction",
+      "difficulty": "medium",
+      "skill_id": "interview.communication",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "interview.communication",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.001.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.001",
+        "skill_id": "interview.communication"
+      },
+      "question": "An interviewer asks for a short introduction. Which response provides the strongest truthful foundation?",
+      "options": [
+        "Name relevant skills, one concrete project contribution and interest in the role",
+        "Claim mastery of every technology without evidence",
+        "Read unrelated personal details for ten minutes",
+        "Repeat the job title without describing yourself"
+      ],
+      "correct_index": 0,
+      "explanation": "A useful introduction connects capability and evidence to the role."
+    },
+    {
+      "id": "concept.interview.plan.interview.002.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Resume evidence",
+      "difficulty": "medium",
+      "skill_id": "resume.content_quality",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "resume.content_quality",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.002",
+        "skill_id": "resume.content_quality"
+      },
+      "question": "You did not measure your project's speed improvement. Which resume bullet is most defensible?",
+      "options": [
+        "Claim a 90% improvement to sound impressive",
+        "Describe the optimization and the observed verification without inventing a percentage",
+        "Attribute the entire team's work to yourself",
+        "Say all users were satisfied without collecting evidence"
+      ],
+      "correct_index": 1,
+      "explanation": "Resume claims should be accurate and supportable during follow-up."
+    },
+    {
+      "id": "concept.interview.plan.interview.003.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Project explanation",
+      "difficulty": "medium",
+      "skill_id": "technical_interview.code_walkthrough",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.code_walkthrough",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.003",
+        "skill_id": "technical_interview.code_walkthrough"
+      },
+      "question": "Asked to explain a project, which order gives an interviewer useful context?",
+      "options": [
+        "List every library alphabetically",
+        "Describe the UI color then stop",
+        "Problem, approach, your contribution, trade-offs, verification",
+        "Claim the project has no limitations"
+      ],
+      "correct_index": 2,
+      "explanation": "A structured explanation clarifies why decisions were made and what was verified."
+    },
+    {
+      "id": "concept.interview.plan.interview.005.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Behavioral questions",
+      "difficulty": "medium",
+      "skill_id": "behavioral_interview.ownership",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral_interview.ownership",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.005.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.005",
+        "skill_id": "behavioral_interview.ownership"
+      },
+      "question": "A behavioral question asks about a missed deadline. Which answer approach is most useful?",
+      "options": [
+        "Invent a success story",
+        "Blame teammates without explaining your role",
+        "Refuse to discuss any learning",
+        "Describe a real situation, your action, result and what you learned"
+      ],
+      "correct_index": 3,
+      "explanation": "Concrete truthful actions and reflection are more informative than generic claims."
+    },
+    {
+      "id": "concept.interview.plan.interview.006.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Technical communication",
+      "difficulty": "medium",
+      "skill_id": "technical_interview.communication_during_interview",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.communication_during_interview",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.006",
+        "skill_id": "technical_interview.communication_during_interview"
+      },
+      "question": "An interviewer asks how your algorithm works. What should you explain first?",
+      "options": [
+        "The input-output contract and main approach",
+        "Every variable name without context",
+        "The number of lines you typed",
+        "A list of unrelated languages"
+      ],
+      "correct_index": 0,
+      "explanation": "Starting with the contract and approach makes detailed reasoning understandable."
+    },
+    {
+      "id": "concept.interview.plan.interview.008.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Think aloud",
+      "difficulty": "medium",
+      "skill_id": "technical_interview.communication_during_interview",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.communication_during_interview",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.008.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.008",
+        "skill_id": "technical_interview.communication_during_interview"
+      },
+      "question": "You are unsure whether duplicate values are allowed in a coding problem. What is a useful think-aloud action?",
+      "options": [
+        "Silently assume whatever produces the shortest code",
+        "Ask about duplicates or state the assumption and its impact",
+        "Narrate unrelated thoughts continuously",
+        "Claim duplicates cannot occur in arrays"
+      ],
+      "correct_index": 1,
+      "explanation": "Clarifying an ambiguity changes both algorithm and correctness conditions."
+    },
+    {
+      "id": "concept.interview.plan.interview.009.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Complexity explanation",
+      "difficulty": "medium",
+      "skill_id": "technical_interview.complexity_explanation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.complexity_explanation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.009",
+        "skill_id": "technical_interview.complexity_explanation"
+      },
+      "question": "Your algorithm sorts n elements in O(n log n) then scans them once. What total worst-case bound should you explain, assuming the sort's bound is guaranteed?",
+      "options": [
+        "O(n² log n)",
+        "O(n²)",
+        "O(n log n)",
+        "O(1)"
+      ],
+      "correct_index": 2,
+      "explanation": "The dominant sorting cost exceeds the subsequent linear pass."
+    },
+    {
+      "id": "concept.interview.plan.interview.010.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Testing aloud",
+      "difficulty": "medium",
+      "skill_id": "technical_interview.edge_case_handling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.edge_case_handling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.010",
+        "skill_id": "technical_interview.edge_case_handling"
+      },
+      "question": "Your solution returns the maximum of a nonempty array. Which test best challenges initialization to zero?",
+      "options": [
+        "[2,3] expected 3",
+        "[0] expected 0",
+        "[8] expected 8",
+        "[-9,-4] expected -4"
+      ],
+      "correct_index": 3,
+      "explanation": "All-negative values expose initialization that incorrectly assumes zero is a candidate."
+    },
+    {
+      "id": "concept.interview.plan.interview.011.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Debugging interview",
+      "difficulty": "medium",
+      "skill_id": "technical_interview.debugging_interview",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "technical_interview.debugging_interview",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.011",
+        "skill_id": "technical_interview.debugging_interview"
+      },
+      "question": "A program fails on [1,1] but succeeds on long distinct arrays. What is the strongest next debugging step?",
+      "options": [
+        "Reproduce the two-element failure and trace the duplicate-handling state",
+        "Increase the input size randomly",
+        "Change unrelated UI code",
+        "Declare the interviewer input invalid without checking"
+      ],
+      "correct_index": 0,
+      "explanation": "A small failing case isolates the affected assumption."
+    },
+    {
+      "id": "concept.interview.plan.interview.016.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "HR questions",
+      "difficulty": "medium",
+      "skill_id": "interview.communication",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "interview.communication",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.016.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.016",
+        "skill_id": "interview.communication"
+      },
+      "question": "An HR interviewer asks whether you can start on a date that conflicts with a known exam. What is the best response?",
+      "options": [
+        "Promise the conflicting date without intent to honor it",
+        "Explain the actual constraint and offer a feasible availability date",
+        "Invent a medical emergency",
+        "Say availability never matters"
+      ],
+      "correct_index": 1,
+      "explanation": "Honest availability supports realistic planning and avoids false commitments."
+    },
+    {
+      "id": "concept.interview.plan.interview.018.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Group discussion",
+      "difficulty": "medium",
+      "skill_id": "behavioral.communication",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "behavioral.communication",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.018.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.018",
+        "skill_id": "behavioral.communication"
+      },
+      "question": "In a group discussion, a quieter participant has not spoken. What action supports constructive participation?",
+      "options": [
+        "Interrupt every contribution",
+        "Repeat your own argument louder",
+        "Acknowledge the current point and invite their perspective respectfully",
+        "Ignore all disagreements"
+      ],
+      "correct_index": 2,
+      "explanation": "Constructive discussion combines reasoning with listening and inclusion."
+    },
+    {
+      "id": "concept.interview.plan.interview.019.v1",
+      "type": "mcq",
+      "topic": "interview",
+      "sub_topic": "Communication practice",
+      "difficulty": "medium",
+      "skill_id": "interview.communication",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "interview.communication",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.interview.019.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.interview.019",
+        "skill_id": "interview.communication"
+      },
+      "question": "Asked for a brief spoken explanation of a project feature, what structure is clearest?",
+      "options": [
+        "Unrelated details followed by the main point if time remains",
+        "Repeat the same sentence until time ends",
+        "Use unexplained jargon without examples",
+        "Main point, one supporting example, short conclusion"
+      ],
+      "correct_index": 3,
+      "explanation": "A concise structure gives the listener a clear takeaway and evidence."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sorting.01.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Bubble sort",
+      "difficulty": "medium",
+      "skill_id": "dsa.sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sorting.01.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sorting.01",
+        "skill_id": "dsa.sorting"
+      },
+      "question": "After one full left-to-right bubble-sort pass on [4,1,3,2], what is the final element?",
+      "options": [
+        "4",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation": "Adjacent swaps move the largest value to the end."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sorting.02.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Selection sort",
+      "difficulty": "medium",
+      "skill_id": "dsa.sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sorting.02.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sorting.02",
+        "skill_id": "dsa.sorting"
+      },
+      "question": "Selection sort starts on [7,3,5,1]. After the first selection and swap, what is index 0?",
+      "options": [
+        "3",
+        "1",
+        "5",
+        "7"
+      ],
+      "correct_index": 1,
+      "explanation": "The minimum of the unsorted suffix moves into its first position."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sorting.03.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Insertion sort",
+      "difficulty": "medium",
+      "skill_id": "dsa.sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sorting.03.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sorting.03",
+        "skill_id": "dsa.sorting"
+      },
+      "question": "Insertion sort has sorted prefix [2,5,8] and next key 4. What is the resulting sorted prefix?",
+      "options": [
+        "[4,2,5,8]",
+        "[2,5,8,4]",
+        "[2,4,5,8]",
+        "[2,5,4,8]"
+      ],
+      "correct_index": 2,
+      "explanation": "Shift 8 and 5 right and insert 4 in the gap."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sorting.04.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Stable ties",
+      "difficulty": "medium",
+      "skill_id": "dsa.sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sorting.04.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sorting.04",
+        "skill_id": "dsa.sorting"
+      },
+      "question": "Records (2,A),(1,B),(2,C) are sorted ascending by numeric key only, stably. What is the result?",
+      "options": [
+        "(1,B),(2,C),(2,A)",
+        "(2,A),(1,B),(2,C)",
+        "(2,C),(2,A),(1,B)",
+        "(1,B),(2,A),(2,C)"
+      ],
+      "correct_index": 3,
+      "explanation": "Stable sorting preserves the original order A before C among equal keys."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sorting.05.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Merge sort",
+      "difficulty": "medium",
+      "skill_id": "dsa.sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sorting.05.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sorting.05",
+        "skill_id": "dsa.sorting"
+      },
+      "question": "Standard merge sort splits an array into halves and uses a linear merge per recursion level. What is its time bound?",
+      "options": [
+        "O(n log n)",
+        "O(n²)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "correct_index": 0,
+      "explanation": "There are logarithmically many levels, each with total linear merge work."
+    },
+    {
+      "id": "concept.interview.expand.pattern.sorting.06.v1",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "Merge two sequences",
+      "difficulty": "medium",
+      "skill_id": "dsa.sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "dsa.sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.dsa.pattern.sorting.06.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.pattern.sorting.06",
+        "skill_id": "dsa.sorting"
+      },
+      "question": "Merge ascending sequences [1,6] and [2,4,9]. What is the merged output?",
+      "options": [
+        "[1,6,2,4,9]",
+        "[1,2,4,6,9]",
+        "[9,6,4,2,1]",
+        "[1,2,4,9,6]"
+      ],
+      "correct_index": 1,
+      "explanation": "Repeatedly take the smaller remaining front value, then append leftovers."
     }
   ]
 }

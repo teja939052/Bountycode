@@ -17,3 +17,7 @@ Added 84 distinct concept-bound questions; total 101. Counts: python 12, java 9,
 ## Batch 3
 
 Added 105 concept-specific original interview-style candidates, total 206/2050 locked units. computational_thinking 18, pseudocode 18, dsa 20, dbms 9, verbal 15, reasoning 15, oop 10. Exact locked planning identity, current draft lesson version, canonical authored skill, distinct option strings, unique IDs and non-reuse of exact formative/worked-example/practice prompts checked for all new items. Independent review, executable regression suite and publication remain pending. No employer attribution.
+
+## Batch 4 — 300-unit target
+
+Added 300 candidates across three commits (100 each): C 95, Java 34, C++ 51, Python 34, DSA 64, Git/SE 10, interview preparation 12. Total 506/2050 locked objectives. Each new item was checked for exact plan identity and authored version/skill, unique ID and prompt, four distinct options, explanation, and no exact reuse of the mapped teaching prompts. MCQs only, original interview-style tasks, not employer-attributed questions. Independent content review, runtime tests and release remain pending. Future batch target: 300, split into reviewable subcommits; do not artificially inflate counts or bypass release gates.
