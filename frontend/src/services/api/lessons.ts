@@ -52,6 +52,7 @@ export type LessonLearningContext = {
   skill_id: string | null;
   status: "preview_only" | "unmapped" | "skill_not_installed" | "available" | "no_released_check";
   assessment_available: number;
+  concept_assessment_available?: number;
   mastery: {level:string; recorded_attempts:number} | null;
   open_repair_count: number;
 };
