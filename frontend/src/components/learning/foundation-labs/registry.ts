@@ -26,7 +26,8 @@ import {sqlOperationLabs,sqlOperationBindings} from "./sqlOperationLabs";
 import {systemsNetworkLabs,systemsNetworkBindings} from "./systemsNetworkLabs";
 import {quantClosureLabs,quantClosureBindings} from "./quantClosureLabs";
 import {dbmsLabs,dbmsBindings} from "./dbmsLabs";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs,...sqlOperationLabs,...systemsNetworkLabs,...quantClosureLabs,...dbmsLabs].map(d=>[d.id,d]));
+import {oopLabs,oopBindings} from "./oopLabs";
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs,...sqlOperationLabs,...systemsNetworkLabs,...quantClosureLabs,...dbmsLabs,...oopLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  ...patternClosureBindings,
@@ -35,6 +36,7 @@ const bySlug:Readonly<Record<string,string>>={
  ...systemsNetworkBindings,
  ...quantClosureBindings,
  ...dbmsBindings,
+ ...oopBindings,
  "c.fundamentals.intro.01":"variables","c_fundamentals_01":"variables",
  "c.control_flow.if_else.01":"branching","python.control_flow.if_else.01":"branching",
  "c.loops.for.02":"loops","c.arrays.declaration.02":"arrays","python.collections.lists.01":"arrays",
