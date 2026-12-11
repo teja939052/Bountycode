@@ -84,7 +84,7 @@ def _view(row, q):
         **({"repair_instruction": MODELS[row.simulation_states["misconception_id"]].explanation + " " + MODELS[row.simulation_states["misconception_id"]].repair} if row.simulation_states.get("repair_phase") == "guided" else {}),
         **_repair_context(row)}
 
-async def _confirmed_diagnoses(session, uid, skill, rows):
+async def _confirmed_diagnoses(session, uid, skill, rows, *, lock=True):
     """Recheck the exact released content and server-owned accepted answers."""
     observations = []
     for row in rows:
@@ -97,7 +97,7 @@ async def _confirmed_diagnoses(session, uid, skill, rows):
         if qid not in PROBES:
             continue
         q = await get_grading_question(qid, session=session, version=row.content_version,
-                                       lock=True, allow_reserved=True)
+                                       lock=lock, allow_reserved=True)
         if q is None:
             continue
         obs = observation_for_release(q, result.get("submission", {}).get("option_id"), uid, skill)
@@ -108,8 +108,8 @@ async def _confirmed_diagnoses(session, uid, skill, rows):
             if classify(str(uid), skill, code, observations) == State.CONFIRMED}
 
 
-async def _repair_target(session, uid, skill, rows, mission_id):
-    confirmed = await _confirmed_diagnoses(session, uid, skill, rows)
+async def _repair_target(session, uid, skill, rows, mission_id, *, lock=True):
+    confirmed = await _confirmed_diagnoses(session, uid, skill, rows, lock=lock)
     for code in confirmed:
         scoped = [r for r in rows if r.simulation_states.get("repair_mission_id") == str(mission_id)
                   and r.simulation_states.get("misconception_id") == code]
@@ -124,10 +124,46 @@ async def _repair_target(session, uid, skill, rows, mission_id):
     return None
 
 
+async def targeted_repair_catalog(session, uid):
+    """Read-only inventory of actionable, reviewed repair phases for the planner."""
+    rows = await _sessions(session, uid)
+    seen = await _seen(session, uid)
+    missions = (await session.execute(select(RepairMission, Skill.name).join(
+        Skill, Skill.id == RepairMission.skill_id).where(
+        RepairMission.user_id == uid, RepairMission.status.in_(["open", "in_progress"]),
+        Skill.is_active.is_(True)))).all()
+    items = []
+    for mission, skill in missions:
+        target = await _repair_target(session, uid, skill, rows, mission.id, lock=False)
+        if target is None:
+            continue
+        code, phase, probe, guided = target
+        active = next((r for r in rows if not r.completed and
+                       r.simulation_states.get("skill_id") == skill), None)
+        if active is not None and (active.simulation_states.get("repair_mission_id") != str(mission.id)
+                                  or active.lesson_id != PREFIX + probe.id):
+            continue
+        if probe.id in seen and not (active is not None or (phase == "guided" and guided is not None)):
+            continue
+        q = await get_grading_question(probe.id, session=session, version=probe.version, allow_reserved=True)
+        if q is None or matched_probe(q, skill) != probe:
+            continue
+        items.append({"mission_id": str(mission.id), "skill_id": skill, "phase": phase,
+                      "version": q["version"], "estimated_minutes": q["estimated_minutes"],
+                      "misconception_id": code})
+    return items
+
+
 async def _repair_is_verified(session, uid, row, q, option_id):
     context = row.simulation_states
     skill, code = context.get("skill_id"), context.get("misconception_id")
     if context.get("repair_phase") != "transfer":
+        return False
+    mission = (await session.execute(select(RepairMission).join(Skill, Skill.id == RepairMission.skill_id).where(
+        RepairMission.id == UUID(context["repair_mission_id"]), RepairMission.user_id == uid,
+        Skill.name == skill, RepairMission.status.in_(["open", "in_progress"])
+    ).with_for_update())).scalar_one_or_none()
+    if mission is None:
         return False
     rows = await _sessions(session, uid)
     confirmed = await _confirmed_diagnoses(session, uid, skill, rows)
@@ -149,8 +185,11 @@ async def _repair_is_verified(session, uid, row, q, option_id):
         QuestionEncounter.user_id == uid, QuestionEncounter.question_id == q["id"],
         QuestionEncounter.id != UUID(context["encounter_id"])
     ))).scalars().all()
+    prior_practice = (await session.execute(select(LearningSession.id).where(
+        LearningSession.user_id == uid, LearningSession.lesson_id == "released-practice:" + q["id"]
+    ))).scalars().all()
     obs = observation_for_release(q, option_id, uid, skill)
-    if obs is None or prior_encounters:
+    if obs is None or prior_encounters or prior_practice:
         return False
     return can_resolve(str(uid), skill, code, State.CONFIRMED,
                        {o.question_id for o in confirmed[code]}, set(), obs, repair_completed=True)
