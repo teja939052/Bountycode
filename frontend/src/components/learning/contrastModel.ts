@@ -27,3 +27,8 @@ export function comparePredictions(cases:[TeachingCase,TeachingCase],answers:[Pr
  const feedback=correct.every(Boolean)?"Both predictions match.":expected[0]!==expected[1]&&supplied[0]===expected[1]&&supplied[1]===expected[0]?"The two outputs appear swapped. Check which code belongs to each case.":expected[0]!==expected[1]&&supplied[0]===supplied[1]?"You predicted identical outputs, but the authored cases differ. Revisit the changed operation.":"Compare each prediction with its own case and explanation.";
  return {correct,feedback};
 }
+
+// Match authored content version and skill; never enable on assessment phase.
+export function contrastAllowed(enabled:boolean,phase:string,lesson:{version?:string;skill_id?:string},binding:{version:string;skillId:string}|undefined):boolean{
+ return enabled&&phase==="learn"&&!!binding&&lesson.version===binding.version&&lesson.skill_id===binding.skillId;
+}

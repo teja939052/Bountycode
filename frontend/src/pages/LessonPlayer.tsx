@@ -11,6 +11,7 @@ import {eliminationAllowed} from "../components/learning/eliminationModel";
 import ReasoningWorkspace from "../components/learning/ReasoningWorkspace";
 import {reasoningBindingFor} from "../components/learning/reasoningBindings";
 import {workspaceAllowed} from "../components/learning/reasoningWorkspaceModel";
+import {contrastAllowed} from "../components/learning/contrastModel";
 import {contrastBindingFor} from "../components/learning/contrastBindings";
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
@@ -145,7 +146,7 @@ export default function LessonPlayer() {
   });
   const [searchParams] = useSearchParams();
   const lessonSlug = slug || routeLessonId || "";
-  const enableContrast = import.meta.env.VITE_ENABLE_CONTRAST_LABS === "true" && !!contrastBindingFor(lessonSlug);
+
   const trackId = searchParams.get("track_id") || undefined;
   const moduleId = searchParams.get("module_id") || undefined;
   const topicId = searchParams.get("topic_id") || undefined;
@@ -700,6 +701,8 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
+  const contrastBinding = contrastBindingFor(lessonSlug);
+  const enableContrast = contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS === "true",phase,lesson,contrastBinding);
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );

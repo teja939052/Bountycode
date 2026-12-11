@@ -1,7 +1,9 @@
+import {batch11ProgrammingContrast} from "./batch11ProgrammingBindings";
 // Exact authored identities; no inference from titles, and no draft answer data.
 // Source: locked kinetic curriculum, reviewed for structural eligibility only.
 export type ContrastBinding={planningId:string;skillId:string;version:string;domain:string};
 export const contrastBindings:Readonly<Record<string,ContrastBinding>>={
+  ...batch11ProgrammingContrast,
   "kinetic.java.002.v2": {
     "planningId": "plan.java.002",
     "skillId": "coding.types",
