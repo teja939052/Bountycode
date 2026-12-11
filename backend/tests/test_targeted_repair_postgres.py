@@ -1,5 +1,6 @@
 """Exercise the real canonical learning transaction with isolated release fixtures."""
 import json
+from datetime import datetime, timezone, timedelta
 import os
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -41,7 +42,7 @@ async def test_targeted_repair_roundtrip(monkeypatch):
                     bank = Path(__file__).resolve().parents[1] / "app/data/releases/discriminating_review_candidates.json"
                     fixtures = {q["id"]:q for q in json.loads(bank.read_text(encoding="utf-8"))["questions"]
                                 if q["misconception_id"] == "prog.scalar_copy"}
-                    assert len(fixtures) == 4
+                    assert len(fixtures) == 5
                     for q in fixtures.values():
                         db.add(QuestionMetadata(question_id=q["id"], topic=q["topic"], difficulty=q["difficulty"],
                             trust_status="TRUSTED", serving_status="PUBLISHED", is_active=True, content_bank="fixture",
@@ -106,6 +107,18 @@ async def test_targeted_repair_roundtrip(monkeypatch):
                     assert await checks.targeted_repair_catalog(db,user.id) == []
                     with pytest.raises(HTTPException):
                         await checks.start(db,user.id,skill.name,repair_mission_id=mission.id)
+                    assert await checks.catalog(db,user.id) == []
+                    card = (await db.execute(select(ReviewCard))).scalar_one()
+                    card.next_review = datetime.now(timezone.utc) - timedelta(days=1)
+                    await db.flush()
+                    assert (await checks.catalog(db,user.id))[0]["available"] == 1
+                    review = await checks.start(db,user.id,skill.name)
+                    assert review["retention_review"] is True
+                    assert review["question"]["id"].endswith(".retention")
+                    retained = await answer(review,True)
+                    assert retained["result"]["diagnostic"]["state"] == "retained"
+                    assert (await db.execute(select(func.count()).select_from(BKTObservation))).scalar_one() == 4
+                    assert await checks.catalog(db,user.id) == []
                     await db.commit()
                 await conn.execute(text("DROP SCHEMA "+schema+" CASCADE"))
     finally:
