@@ -8,6 +8,8 @@ import {fileURLToPath} from "node:url";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
+const npmCommand=process.platform==="win32"?(process.env.ComSpec||"cmd.exe"):"npm";
+const npmPrefix=process.platform==="win32"?["/d","/s","/c","npm.cmd"]:[];
 const parents=(process.env.BOUNTYFORGE_PARENTS||"").split(",").filter(Boolean).map(value=>{
   const url=new URL(value);
   if(url.protocol!=="https:" || url.href!==url.origin+"/") throw new Error("Expected exact HTTPS parent origin");
@@ -22,7 +24,7 @@ writeFileSync(join(host,"config.mjs"),"export const allowedParents = "+JSON.stri
 const tmp=mkdtempSync(join(tmpdir(),"bountyforge-"));
 function run(cmd,args,cwd=tmp){return execFileSync(cmd,args,{cwd,stdio:"inherit"});}
 function pack(spec,folder){
-  const name=JSON.parse(execFileSync("npm",["pack",spec,"--ignore-scripts","--json"],{cwd:tmp,encoding:"utf8"}))[0].filename;
+  const name=JSON.parse(execFileSync(npmCommand,[...npmPrefix,"pack",spec,"--ignore-scripts","--json"],{cwd:tmp,encoding:"utf8"}))[0].filename;
   const dest=join(host,"vendor",folder);mkdirSync(dest,{recursive:true});
   run("tar",["-xzf",join(tmp,name),"--strip-components=1","-C",dest]);
 }
@@ -60,10 +62,10 @@ try {
     writeFileSync(join(entry,"main.ts"),readFileSync(join(root,"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell",','"include": ["shared", "playground", "jshell", "bountyforge",');
-    run("npm",["ci"],web);
-    run("npm",["run","install:jdks"],web);
-    run("npm",["run","build:runtime"],web);
-    run("npm",["run","build"],web);
+    run(npmCommand,[...npmPrefix,"ci"],web);
+    run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
+    run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
+    run(npmCommand,[...npmPrefix,"run","build"],web);
     cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
     cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
     required.push("ristretto/bountyforge/index.html");
@@ -113,7 +115,7 @@ try {
     for(const name of readdirSync(dir).sort()){
       const file=join(dir,name);
       if(statSync(file).isDirectory()) scan(file);
-      else {const bytes=readFileSync(file);inventory.push({path:file.slice(out.length+1),size:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}
+      else {const bytes=readFileSync(file);inventory.push({path:file.slice(out.length+1).replaceAll("\\", "/"),size:bytes.length,sha256:createHash("sha256").update(bytes).digest("hex")});}
     }
   }
   scan(out);
