@@ -54,6 +54,10 @@ try {
     try { run("git",["remote","get-url","origin"],upstream); } catch { run("git",["remote","add","origin","https://github.com/theseus-rs/ristretto.git"],upstream); }
     run("git",["fetch","--depth=1","origin",RISTRETTO_REF],upstream);
     run("git",["checkout","--detach","FETCH_HEAD"],upstream);
+    // The checkout is persistent for Cargo/npm caches, but generated bridge files
+    // and prior patch edits must not become patch anchors on the next run.
+    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/vite.config.ts","web/tsconfig.json"],upstream);
+    rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
     replaceOnce(join(web,"shared/protocol.ts"),"  source: string;\n  files?: SourceFile[];","  source: string;\n  stdin: string;\n  files?: SourceFile[];");
