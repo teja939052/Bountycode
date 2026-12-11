@@ -2,6 +2,9 @@ import TopicExperiment from '../components/learning/TopicExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
 import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
+import EliminationWorkspace from "../components/learning/EliminationWorkspace";
+import {eliminationBindingFor} from "../components/learning/eliminationBindings";
+import {eliminationAllowed} from "../components/learning/eliminationModel";
 import ReasoningWorkspace from "../components/learning/ReasoningWorkspace";
 import {reasoningBindingFor} from "../components/learning/reasoningBindings";
 import {workspaceAllowed} from "../components/learning/reasoningWorkspaceModel";
@@ -1197,6 +1200,9 @@ export default function LessonPlayer() {
                   );
                 })}
               </div>);
+              const elimination=eliminationBindingFor(lessonSlug);
+              if(elimination&&eliminationAllowed(import.meta.env.VITE_ENABLE_ELIMINATION_WORKSPACE==="true",phase,step.step_type,step.options.length))
+                return <EliminationWorkspace key={lessonSlug+":"+(step.step_id??currentStep)+":"+JSON.stringify(step.options)} mode={elimination.mode} options={step.options} submitted={showExplanation&&!!answerResult} selectedIndex={selectedAnswer} correct={answerResult?.correct??null} saving={saving}>{optionsView}</EliminationWorkspace>;
               return binding&&workspaceAllowed(import.meta.env.VITE_ENABLE_REASONING_WORKSPACE==="true",step.step_type,phase,step.options.length)
                 ? <ReasoningWorkspace key={lessonSlug+":"+(step.step_id??currentStep)} mode={binding.mode} submitted={showExplanation&&!!answerResult} correct={answerResult?.correct??null}>{optionsView}</ReasoningWorkspace>
                 : optionsView;
