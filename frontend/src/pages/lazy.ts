@@ -22,7 +22,6 @@ const routeImportFns = {
   NotFound: () => import("./NotFound"),
   Settings: () => import("./Settings"),
   History: () => import("./History"),
-  Leaderboard: () => import("./Leaderboard"),
   DailyDrill: () => import("./DailyDrill"),
   StudyGroups: () => import("./StudyGroups"),
   Predictor: () => import("./Predictor"),
@@ -40,7 +39,6 @@ const routeImportFns = {
   SolveProblem: () => import("./SolveProblem"),
   ForgotPassword: () => import("./ForgotPassword"),
   ResetPassword: () => import("./ResetPassword"),
-  MonthlyContests: () => import("./MonthlyContests"),
   IndianPlacement: () => import("./IndianPlacement"),
   TowerDashboard: () => import("./TowerDashboard"),
   MockOA: () => import("./MockOA"),
@@ -56,9 +54,7 @@ const routeImportFns = {
   AdaptivePath: () => import("./AdaptivePath"),
    LearningModules: () => import("./LearningModules"),
    ProblemOfTheDay: () => import("./ProblemOfTheDay"),
-  DailyChallenge: () => import("./DailyChallenge"),
   DSAVisualizer: () => import("./DSAVisualizer"),
-  ChallengePacks: () => import("./ChallengePacks"),
   AIMentor: () => import("./AIMentor"),
   CodePlayground: () => import("./CodePlayground"),
   CompareVisualizer: () => import("./CompareVisualizer"),
@@ -156,7 +152,6 @@ const PlacementCalendar = lazy(() => import("./PlacementCalendar"));
 const NotFound = lazy(() => import("./NotFound"));
 const Settings = lazy(() => import("./Settings"));
 const History = lazy(() => import("./History"));
-const Leaderboard = lazy(() => import("./Leaderboard"));
 const DailyDrill = lazy(() => import("./DailyDrill"));
 const StudyGroups = lazy(() => import("./StudyGroups"));
 const Predictor = lazy(() => import("./Predictor"));
@@ -174,7 +169,6 @@ const Compiler = lazy(() => import("./Compiler"));
 const SolveProblem = lazy(() => import("./SolveProblem"));
 const ForgotPassword = lazy(() => import("./ForgotPassword"));
 const ResetPassword = lazy(() => import("./ResetPassword"));
-const MonthlyContests = lazy(() => import("./MonthlyContests"));
 const IndianPlacement = lazy(() => import("./IndianPlacement"));
 const TowerDashboard = lazy(() => import("./TowerDashboard"));
 const MockOA = lazy(() => import("./MockOA"));
@@ -194,9 +188,7 @@ const AdaptivePath = lazy(() => import("./AdaptivePath"));
 const LearningModules = lazy(() => import("./LearningModules"));
 const RepairMission = lazy(() => import("./RepairMission"));
 const ProblemOfTheDay = lazy(() => import('./ProblemOfTheDay'));
-const DailyChallenge = lazy(() => import('./DailyChallenge'));
 const DSAVisualizer = lazy(() => import('./DSAVisualizer'));
-const ChallengePacks = lazy(() => import('./ChallengePacks'));
 const AIMentor = lazy(() => import('./AIMentor'));
 const CodePlayground = lazy(() => import('./CodePlayground'));
 const CompareVisualizer = lazy(() => import('./CompareVisualizer'));
@@ -217,7 +209,6 @@ const StudyGoals = lazy(() => import('./StudyGoals'));
 const Home = lazy(() => import('./Home'));
 const Prepare = lazy(() => import('./Prepare'));
 const Practice = lazy(() => import('./Practice'));
-const Compete = lazy(() => import('./Compete'));
 const Career = lazy(() => import('./Career'));
 const Terms = lazy(() => import('./Terms'));
 const Privacy = lazy(() => import('./Privacy'));
@@ -248,9 +239,7 @@ export {
   CompareVisualizer,
   Community,
   ProblemOfTheDay,
-  DailyChallenge,
   DSAVisualizer,
-  ChallengePacks,
   AIMentor,
   Login,
   Register,
@@ -268,7 +257,6 @@ export {
   NotFound,
   Settings,
   History,
-  Leaderboard,
   DailyDrill,
   StudyGroups,
   Predictor,
@@ -286,7 +274,6 @@ export {
   SolveProblem,
   ForgotPassword,
   ResetPassword,
-  MonthlyContests,
   IndianPlacement,
   TowerDashboard,
   MockOA,
@@ -321,7 +308,6 @@ export {
   Home,
   Prepare,
   Practice,
-  Compete,
   Career,
   Concepts,
   Terms,

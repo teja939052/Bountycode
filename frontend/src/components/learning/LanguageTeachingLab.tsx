@@ -20,10 +20,10 @@ export default function LanguageTeachingLab({lenses,preferredLanguage}:{lenses:L
  const lens=lenses[language];
  if(!lens)return <p role="alert">The teaching examples for this language are unavailable.</p>;
  return <section aria-label="Language-specific implementation" className="my-4 space-y-4">
-  <div className="rounded-xl border border-[#aeb8ce] bg-[#fffdf5] p-4 text-[#20263d]">
+  <div className="rounded-xl border border-[#d7e5dc] bg-[#ffffff] p-4 text-[#17231c]">
    <div className="flex flex-wrap items-center justify-between gap-2">
     <h3 className="font-semibold">Implement it in {languageLabels[language]}</h3>
-    <label className="text-sm">Compare language <select aria-label="Compare language" value={language} onChange={e=>setOverride(resolveTeachingLanguage(e.target.value))} className="ml-2 rounded border border-[#aeb8ce] bg-white p-2">
+    <label className="text-sm">Compare language <select aria-label="Compare language" value={language} onChange={e=>setOverride(resolveTeachingLanguage(e.target.value))} className="ml-2 rounded border border-[#d7e5dc] bg-white p-2">
       {LANGUAGE_IDS.map(id=><option key={id} value={id}>{languageLabels[id]}</option>)}
     </select></label>
    </div>

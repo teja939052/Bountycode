@@ -161,6 +161,8 @@ class StudyPreferencesUpdate(BaseModel):
     language: str
     targets: list[StudyTarget] = Field(max_length=20)
     weekday_minutes: list[StrictInt] = Field(min_length=7, max_length=7)
+    preparation_deadline: Optional[date] = None
+    preparation_goal: Optional[str] = Field(default=None, pattern=r"^(foundations|internships|placements)$")
     academic_year: Optional[StrictInt] = Field(default=None, ge=1, le=4)
     experience_level: Optional[str] = Field(default=None, pattern=r"^(beginner|intermediate)$")
 
@@ -176,6 +178,8 @@ def _preferences_view(account, legacy_profile=None):
     return {"revision": saved.get("revision", 0),
             "language": saved.get("language", "python"),
             "academic_year": saved.get("academic_year"),
+            "preparation_deadline": saved.get("preparation_deadline"),
+            "preparation_goal": saved.get("preparation_goal", "placements"),
             "experience_level": saved.get("experience_level"),
             "languages": list(STUDY_LANGUAGES), "targets": targets,
             "options": options,
@@ -197,6 +201,9 @@ async def get_study_preferences(user=Depends(get_current_user)):
 async def save_study_preferences(req: StudyPreferencesUpdate, user=Depends(get_current_user)):
     if req.language not in STUDY_LANGUAGES or any(not 0 <= m <= 720 for m in req.weekday_minutes):
         raise HTTPException(422, "Invalid language or study minutes")
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    if req.preparation_deadline and not today <= req.preparation_deadline <= today + timedelta(days=3650):
+        raise HTTPException(422, "Choose a preparation deadline within the next ten years")
     valid = {(c["id"], r["id"]) for c in _company_options() for r in c["roles"]}
     pairs = [(t.company_id, t.role_id) for t in req.targets]
     if len(pairs) != len(set(pairs)) or any(pair not in valid for pair in pairs):
@@ -208,6 +215,8 @@ async def save_study_preferences(req: StudyPreferencesUpdate, user=Depends(get_c
             raise HTTPException(404, "User not found")
         current = (account.onboarding or {}).get(PREFERENCE_KEY) or {}
         payload = req.model_dump(mode="json", exclude={"revision"}, exclude_none=True)
+        if "preparation_deadline" in req.model_fields_set:
+            payload["preparation_deadline"] = req.preparation_deadline.isoformat() if req.preparation_deadline else None
         revision = current.get("revision", 0)
         # A replay of the same saved payload is safe even if the response was lost.
         if revision == req.revision + 1 and all(current.get(k) == v for k, v in payload.items()):
@@ -256,23 +265,63 @@ async def get_study_week(user=Depends(get_current_user)):
 
 @router.get("/activity-summary")
 async def get_activity_summary(user=Depends(get_current_user)):
-    """Read-only activity calendar from owned server-recorded attempts."""
+    """Calendar-day consistency from authenticated, server-recorded learning."""
     from sqlalchemy import func
-    from app.models.learning import LearningAttempt
+    from app.models.learning import LearningAttempt, LearningSession
+    from app.services.consistency import project_consistency
     uid = UUID(str(user["id"]))
-    tz = ZoneInfo("Asia/Kolkata")
-    today = datetime.now(tz).date()
-    day_expr = func.date(func.timezone("Asia/Kolkata", LearningAttempt.created_at))
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    attempt_day = func.date(func.timezone("Asia/Kolkata", LearningAttempt.created_at))
+    session_day = func.date(func.timezone("Asia/Kolkata", LearningSession.completed_at))
     async with get_session_factory()() as session:
-        rows = (await session.execute(select(day_expr, func.count(LearningAttempt.id))
-            .where(LearningAttempt.user_id == uid).group_by(day_expr))).all()
-    counts = {day: count for day, count in rows if day is not None and day <= today}
-    cursor = today if today in counts else today - timedelta(days=1)
-    streak = 0
-    while cursor in counts:
-        streak += 1
-        cursor -= timedelta(days=1)
-    return {"streak": streak, "active_days": len(counts), "attempts": sum(counts.values()),
-            "calendar": [{"date": (today-timedelta(days=i)).isoformat(),
-                          "attempts": counts.get(today-timedelta(days=i), 0)} for i in range(83,-1,-1)],
-            "milestones": [label for threshold,label in [(1,"First active day"),(7,"Seven active days"),(30,"Thirty active days")] if len(counts)>=threshold]}
+        attempts = (await session.execute(select(attempt_day, func.count(LearningAttempt.id))
+            .where(LearningAttempt.user_id == uid).group_by(attempt_day))).all()
+        formative = (await session.execute(select(session_day, func.count(LearningSession.id))
+            .where(LearningSession.user_id == uid, LearningSession.completed.is_(True),
+                   LearningSession.completed_at.is_not(None),
+                   LearningSession.state.in_(["formative_lesson_check", "formative_practice"]))
+            .group_by(session_day))).all()
+    return project_consistency(today, attempts, formative)
+
+
+@router.get("/horizon")
+async def get_study_horizon(user=Depends(get_current_user)):
+    from app.services.daily_planner import daily_planner
+    from app.services.study_horizon import curriculum_horizon, scope_skills
+    from app.services.formative_progress import project_history
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    snapshot = await daily_planner.load_snapshot(str(user["id"]))
+    prefs = snapshot["preferences"]
+    history = project_history(snapshot.get("history", ()), snapshot["records"], day=today)
+    raw = prefs.get("preparation_deadline")
+    deadline = date.fromisoformat(raw) if raw else None
+    return curriculum_horizon(today=today, deadline=deadline,
+        weekly=prefs.get("weekday_minutes", [30,30,30,30,30,0,0]),
+        language=prefs.get("language", "python"), required=scope_skills(prefs),
+        records=snapshot["records"], completed=history["completed_content"],
+        mastery_levels=daily_planner._mastery_levels(snapshot["skills"]))
+
+
+@router.get("/evidence-coverage")
+async def get_evidence_coverage(user=Depends(get_current_user)):
+    """Owned descriptive coverage; no private answers or experimental scores."""
+    from app.models.learning import LearningSession
+    from app.services.cognitive_evidence import from_sessions, evidence_coverage
+    uid = UUID(str(user["id"]))
+    async with get_session_factory()() as session:
+        rows = (await session.execute(select(LearningSession).where(
+            LearningSession.user_id == uid, LearningSession.state.in_(["independent_assessment","cognitive_repair_protocol"])
+        ).order_by(LearningSession.updated_at.desc(), LearningSession.id.desc()).limit(2001))).scalars().all()
+        coverage = evidence_coverage(from_sessions(rows[:2000], uid), history_truncated=len(rows)>2000)
+        context = {k: {"recorded":0,"passed":0} for k in ("acquisition","transfer","retention")}
+        for row in rows[:2000]:
+            result = (row.step_results or {}).get("result") or {}
+            kind = result.get("check_kind")
+            if (row.state=="independent_assessment" and row.completed is True
+                and result.get("status")=="accepted" and result.get("context_check_verified") is True
+                and type(result.get("correct")) is bool and result.get("attempt_id") and kind in context):
+                context[kind]["recorded"]+=1
+                context[kind]["passed"]+=int(result["correct"])
+        coverage["context_checks"] = context
+        coverage["limitations"].append("Context-check counts describe specific independent tasks, not total mastery or a guarantee of long-term memory.")
+        return coverage

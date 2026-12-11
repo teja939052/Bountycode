@@ -48,7 +48,6 @@ const CelebrationOverlay = lazy(
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
 import ReleasedPracticePage from "./pages/ReleasedPracticePage";
-import JourneyTeaching from "./components/learning/experience/JourneyTeaching";
 import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
 import { StudentExperience } from "@/components/learning/experience/StudentExperience";
 import { experienceApi } from "@/services/api/experience";
@@ -76,7 +75,6 @@ import {
   CodingChallenge,
   Settings,
   History,
-  Leaderboard,
   DailyDrill,
   StudyGroups,
   Predictor,
@@ -93,14 +91,12 @@ import {
   SolveProblem,
   ForgotPassword,
   ResetPassword,
-  MonthlyContests,
   IndianPlacement,
   TowerDashboard,
   StudyTimer,
   CTDiagnosticPage,
   StudyGoals,
   ProblemOfTheDay,
-  DailyChallenge,
   DSAVisualizer,
   ResumeATS,
   MockOA,
@@ -127,11 +123,9 @@ import {
    AdminContent,
    MyAssignments,
    AIMentor,
-   ChallengePacks,
    Home,
    Prepare,
    Practice,
-   Compete,
    Career,
    Community,
    Concepts,
@@ -197,7 +191,7 @@ function AnimatedRoutes() {
   return (
     <Routes location={location} key={location.pathname}>
       <Route path="/" element={<LaunchLanding />} />
-      <Route path="/demo/journey" element={<div className="min-h-screen bg-[#f5f7f4] p-4 sm:p-8"><div className="mx-auto max-w-[1400px]"><JourneyTeaching demoOnly/></div></div>} />
+      <Route path="/demo/journey" element={<Navigate to="/prepare?area=journey" replace />} />
       <Route path="/login" element={<LaunchAuth key="login" mode="login" />} />
       <Route path="/register" element={<LaunchAuth key="register" mode="register" />} />
       <Route path="/auth/callback" element={<SupabaseAuthCallback />} />
@@ -215,7 +209,7 @@ function AnimatedRoutes() {
 <Route path="/coding-academy" element={<CodingAcademy />} />
 <Route path="/target" element={<TargetPage />} />
 <Route path="/loops" element={<LoopsVertical />} />
-<Route path="/gamification" element={<GamificationDashboard />} />
+
 <Route path="/content" element={<ContentBundles />} />
       <Route
         path="/onboarding"
@@ -243,6 +237,7 @@ function AnimatedRoutes() {
         }
       >
         <Route path="/dashboard" element={<LaunchDashboard />} />
+        <Route path="/gamification" element={<GamificationDashboard />} />
         <Route
           path="/student-dashboard"
           element={<Navigate to="/dashboard" replace />}
@@ -258,7 +253,6 @@ function AnimatedRoutes() {
         <Route path="/sql-practice" element={<SQLPracticeStudio />} />
         <Route path="/mistake-notebook" element={<MistakeNotebook />} />
         <Route path="/ct-diagnostic" element={<CTDiagnosticPage />} />
-        <Route path="/compete" element={<Compete />} />
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
         <Route path="/prepare/practice/:questionId" element={<ReleasedPracticePage />} />
@@ -477,22 +471,6 @@ function AnimatedRoutes() {
             </FeatureErrorBoundary>
           }
         />
-        <Route
-          path="/daily-challenge"
-          element={
-            <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
-          path="/daily-challenge/leaderboard"
-          element={
-            <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
-            </FeatureErrorBoundary>
-          }
-        />
         {/* System Design & Company Prep */}
         <Route
           path="/system-design"
@@ -514,8 +492,6 @@ function AnimatedRoutes() {
         <Route path="/settings" element={<Settings />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/history" element={<History />} />
-        <Route path="/leaderboard" element={<Leaderboard />} />
-        <Route path="/contests" element={<MonthlyContests />} />
 
         {/* Question Bank Routes */}
         <Route
@@ -587,14 +563,6 @@ function AnimatedRoutes() {
           element={
             <FeatureErrorBoundary featureName="Compiler">
               <CodePlayground />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
-          path="/challenge-packs"
-          element={
-            <FeatureErrorBoundary featureName="Question Bank">
-              <ChallengePacks />
             </FeatureErrorBoundary>
           }
         />
@@ -681,7 +649,7 @@ function AnimatedRoutes() {
                 navigate={(t) => {
                   const next = new URLSearchParams({ area: t.area });
                   if (t.id) next.set("id", t.id);
-                  navigate("/prepare?" + next.toString());
+                  navigate(t.area === "today" && !t.id ? "/dashboard" : "/prepare?" + next.toString());
                 }}
               />
             </ProtectedRoute>
@@ -785,7 +753,6 @@ function AnimatedRoutes() {
         {/* Removed-page redirects (August 2026 cleanup) — keep old links alive */}
         <Route path="/academy" element={<Navigate to="/prepare?area=journey" replace />} />
         <Route path="/journey" element={<Navigate to="/prepare?area=journey" replace />} />
-        <Route path="/rank" element={<Navigate to="/leaderboard" replace />} />
         <Route path="/company-prep" element={<Navigate to="/prepare?area=companies" replace />} />
         <Route path="/quiz" element={<Navigate to="/question-bank" replace />} />
         <Route path="/levels" element={<Navigate to="/tower" replace />} />
@@ -819,7 +786,8 @@ function PageSuspense({ children }) {
 
 function AppContent() {
   const launchLocation = useLocation();
-  const focusedLaunch = ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname);
+  const signedIn = useAuthStore(s => Boolean(s.user));
+  const focusedLaunch = signedIn || ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname) || launchLocation.pathname.startsWith("/prepare");
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({
@@ -950,7 +918,7 @@ function AppContent() {
             {!focusedLaunch && <BottomNav />}
           </Suspense>
         </div>
-        <div className="h-16 md:hidden" />
+        {!focusedLaunch && <div className="h-16 md:hidden" />}
       </div>
     </>
   );

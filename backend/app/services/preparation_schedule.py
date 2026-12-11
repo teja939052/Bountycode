@@ -12,7 +12,7 @@ from datetime import date
 from math import isfinite
 from typing import Callable, Mapping, Any, Iterable
 
-POLICY_VERSION = "daily-schedule-v2-progression"
+POLICY_VERSION = "daily-schedule-v4-retention"
 KINDS = frozenset({"diagnostic", "lesson", "practice", "review", "repair", "retest", "assessment", "mock_oa", "interview", "transfer"})
 LANGUAGES = frozenset({"c", "cpp", "python", "java"})
 
@@ -130,6 +130,7 @@ class PlanningContext:
     taught_skills: frozenset[str] = frozenset()
     practiced_skills: frozenset[str] = frozenset()
     completed_content: frozenset[tuple[str, str]] = frozenset()
+    general_deadline: date | None = None
 
     def __post_init__(self):
         minutes(self.budget_minutes, "budget_minutes", allow_zero=True)
@@ -192,6 +193,8 @@ def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], t
     known = ev is not None and ev.mastery_probability is not None
     mastery = ev.mastery_probability if known else None
     relevance, urgency, target = _target_fit(c.skill_id, ctx)
+    if ctx.general_deadline is not None and ctx.general_deadline >= ctx.day:
+        urgency = max(urgency, 1 / (1 + (ctx.general_deadline - ctx.day).days / 14))
     uncertainty = 1 / (1 + ev.independent_observations / 4) if known else 1.0
     gap = 1 - mastery if known else 0.5  # prior for ranking only, never displayed as mastery
     factors = {"diagnostic": 0.05, "lesson": 0.85, "practice": 0.7, "review": 0.35,
@@ -207,11 +210,17 @@ def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], t
     else:
         reasons.append(f"Current mastery estimate: {mastery:.0%} (not placement readiness).")
     if target:
-        reasons.append(f"Relevant to {target}; deadline urgency {urgency:.2f}.")
+        reasons.append(f"Relevant to {target}.")
+    if ctx.general_deadline and ctx.general_deadline >= ctx.day:
+        reasons.append(f"Preparation goal: {ctx.general_deadline.isoformat()}.")
     if c.kind in {"repair", "retest"}:
         reasons.append("Open remediation obligation.")
     if c.kind == "review":
         reasons.append("Scheduled retention review.")
+    if c.kind == "assessment" and c.retention_urgency > 0:
+        reasons.append("A recorded retention review is due; retrieve the skill on a fresh question.")
+    if c.kind == "assessment" and c.repair_urgency > 0:
+        reasons.append("An open repair exists for this skill; a fresh check provides evidence, not verified repair closure.")
     return ({"action_id": c.action_id, "skill_id": c.skill_id, "kind": c.kind,
              "available": True, "estimated_minutes": c.estimated_minutes,
              "prerequisites_met": c.prerequisites_met, "expected_mastery_gain": gain,
@@ -221,13 +230,11 @@ def _policy_input(c: Candidate, ctx: PlanningContext) -> tuple[dict[str, Any], t
              "novelty": c.novelty, "fatigue_penalty": 0.0}, tuple(reasons), urgency)
 
 
-def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
-                 score_action: Callable[..., Mapping[str, Any]]) -> Schedule:
-    """Select concrete missions within remaining budget, reusing canonical scorer.
+def eligible_pool(context: PlanningContext, candidates: Iterable[Candidate], *, score_action):
+    """Shared first-pass canonical eligibility and uncalibrated utility.
 
-    Replan only unstarted missions. No optimistic mastery/prerequisite updates.
-    Greedy marginal utility with diversity penalties; not globally optimal.
-    No fabricated filler if eligible content runs out. No arbitrary task cap.
+    Both serving and research policies consume this pool. Sequence-specific
+    restrictions still apply after selection. No new eligibility authority.
     """
     items = list(candidates)
     if len({c.action_id for c in items}) != len(items):
@@ -275,7 +282,7 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
         if isinstance(base, bool) or not isinstance(base, (int, float)) or not isfinite(base) or base < 0:
             raise ValueError("canonical scorer returned invalid score")
         # Deadline/obligation urgency is explicit policy, not an AI prediction.
-        obligation = c.repair_urgency if c.kind in {"repair", "retest"} else c.retention_urgency if c.kind == "review" else 0.0
+        obligation = max(c.repair_urgency, c.retention_urgency) if c.kind == "assessment" else c.repair_urgency if c.kind in {"repair", "retest"} else c.retention_urgency if c.kind == "review" else 0.0
         # Floor the effective duration for ranking (not budget accounting):
         # a flood of tiny activities must not outrank coherent instruction.
         utility = (base * (1 + urgency) + 0.10 * obligation / c.estimated_minutes) * min(1., c.estimated_minutes / 15)
@@ -297,8 +304,29 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
         filtered.append((c, utility, reasons, obligation))
     pool = filtered
 
+    return pool, excluded
+
+
+def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
+                 score_action: Callable[..., Mapping[str, Any]]) -> Schedule:
+    """Select concrete missions within remaining budget, reusing canonical scorer.
+
+    Replan only unstarted missions. No optimistic mastery/prerequisite updates.
+    Greedy marginal utility with diversity penalties; not globally optimal.
+    No fabricated filler if eligible content runs out. No arbitrary task cap.
+    """
+    pool, excluded = eligible_pool(context, candidates, score_action=score_action)
+    used_content = {m.content_id for m in context.existing}
+    used_obligations = {m.obligation_id for m in context.existing if m.obligation_id}
+    domain_counts = Counter(m.domain for m in context.existing)
+    skill_counts = Counter(m.skill_id for m in context.existing)
+    accounted = sum(m.accounted_minutes for m in context.existing)
+    remaining = max(0, context.budget_minutes - accounted)
+
     missions: list[Mission] = []
     new_teaching_skills = set()
+    focus_skill = context.existing[-1].skill_id if context.existing else None
+    focus_run = 0
     while pool and remaining > 0:
         eligible = []
         for c, utility, reasons, obligation in pool:
@@ -310,8 +338,12 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
             elif c.estimated_minutes > remaining:
                 excluded[c.action_id] = "exceeds_remaining_budget"
             else:
-                # Diminishing returns for repeatedly targeting the same domain/skill.
-                marginal = utility / (1 + 0.18 * domain_counts[c.domain] + 0.55 * skill_counts[c.skill_id])
+                # Favor short coherent application blocks without inventing learning evidence.
+                # Urgent obligations retain priority; repeated drills still have diminishing returns.
+                continuation = c.skill_id == focus_skill and c.kind in {"practice", "assessment", "transfer"} and focus_run < 2
+                marginal = utility * (1.35 if continuation else 1.0) / (1 + 0.18 * domain_counts[c.domain] + 0.55 * skill_counts[c.skill_id])
+                if continuation:
+                    reasons = (*reasons, "Continue the same skill while the context is fresh.")
                 eligible.append((c, utility, reasons, obligation, marginal))
         if not eligible:
             break
@@ -328,6 +360,8 @@ def schedule_day(context: PlanningContext, candidates: Iterable[Candidate], *,
         missions.append(Mission(c.action_id, c.skill_id, c.domain, c.kind, c.content_id,
                                 c.content_version, c.estimated_minutes, c.obligation_id, reasons, round(marginal, 10)))
         remaining -= c.estimated_minutes
+        focus_run = focus_run + 1 if c.skill_id == focus_skill else 1
+        focus_skill = c.skill_id
         if c.kind == "lesson":
             new_teaching_skills.add(c.skill_id)
         domain_counts[c.domain] += 1

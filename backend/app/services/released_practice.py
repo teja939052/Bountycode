@@ -9,8 +9,10 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from app.models.learning import LearningSession
+from app.models.identity import User
 from app.services.question_store import get_grading_question
 from app.services.question_release import public_question
+from app.services.cognitive_evidence import record_exposure
 
 PREFIX = "released-practice:"
 STATE = "formative_practice"
@@ -55,6 +57,9 @@ async def _owned(session, user_id: UUID, session_id: UUID):
     return row, q
 
 async def start(session, user_id: UUID, question_id: str):
+    # Serialize newly served practice-family exposure with independent reservations.
+    if (await session.execute(select(User.id).where(User.id == user_id).with_for_update())).scalar_one_or_none() is None:
+        raise HTTPException(404, "User not found")
     q = _eligible(await get_grading_question(question_id, session=session))
     key = lesson_key(question_id)
     await session.execute(insert(LearningSession).values(
@@ -77,6 +82,7 @@ async def start(session, user_id: UUID, question_id: str):
         row.hints_used = {}
         row.completed = False
         row.completed_at = None
+    row.simulation_states = record_exposure(row.simulation_states, q)
     await session.flush()
     return _view(row, q)
 

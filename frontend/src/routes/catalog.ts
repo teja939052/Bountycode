@@ -55,11 +55,9 @@ const PersonalDashboard = lazy(() => import("../pages/PersonalDashboard"));
 const SkillMap = lazy(() => import("../pages/SkillMap"));
 const MyProgress = lazy(() => import("../pages/MyProgress"));
 const History = lazy(() => import("../pages/History"));
-const Leaderboard = lazy(() => import("../pages/Leaderboard"));
 const Home = lazy(() => import("../pages/Home"));
 const Prepare = lazy(() => import("../pages/Prepare"));
 const Practice = lazy(() => import("../pages/Practice"));
-const Compete = lazy(() => import("../pages/Compete"));
 const Career = lazy(() => import("../pages/Career"));
 const Concepts = lazy(() => import("../pages/Concepts"));
 
@@ -80,7 +78,6 @@ const AptitudeTest = lazy(() => import("../pages/AptitudeTest"));
 const MockOA = lazy(() => import("../pages/MockOA"));
 const CodingChallenge = lazy(() => import("../pages/CodingChallenge"));
 const DailyDrill = lazy(() => import("../pages/DailyDrill"));
-const DailyChallenge = lazy(() => import("../pages/DailyChallenge"));
 const Predictor = lazy(() => import("../pages/Predictor"));
 const SystemDesign = lazy(() => import("../pages/SystemDesign"));
 
@@ -90,7 +87,6 @@ const Topics = lazy(() => import("../pages/Topics"));
 const TopicProblems = lazy(() => import("../pages/TopicProblems"));
 const SolveProblem = lazy(() => import("../pages/SolveProblem"));
 const ProblemOfTheDay = lazy(() => import("../pages/ProblemOfTheDay"));
-const ChallengePacks = lazy(() => import("../pages/ChallengePacks"));
 const DSAVisualizer = lazy(() => import("../pages/DSAVisualizer"));
 const CompareVisualizer = lazy(() => import("../pages/CompareVisualizer"));
 const Compiler = lazy(() => import("../pages/Compiler"));
@@ -457,16 +453,6 @@ export const ROUTE_CATALOG: RouteDefinition[] = [
     navLocation: "practice",
   },
   {
-    id: "compete",
-    path: "/compete",
-    hub: "mock-oa",
-    auth: "protected",
-    component: Compete,
-    apis: ["/api/v1/oa/companies"],
-    loading: "Loading mocks…",
-    navLocation: "mock-oa",
-  },
-  {
     id: "career",
     path: "/career",
     hub: "company-tracks",
@@ -535,26 +521,6 @@ export const ROUTE_CATALOG: RouteDefinition[] = [
     apis: ["/api/v1/questions/recent"],
     loading: "Loading history…",
     navLocation: "profile",
-  },
-  {
-    id: "leaderboard",
-    path: "/leaderboard",
-    hub: "dashboard",
-    auth: "protected",
-    component: Leaderboard,
-    apis: ["/api/v1/gamification/leaderboard"],
-    loading: "Loading leaderboard…",
-    navLocation: "dashboard",
-  },
-  {
-    id: "contests",
-    path: "/contests",
-    hub: "mock-oa",
-    auth: "protected",
-    component: lazy(() => import("../pages/MonthlyContests")),
-    apis: ["/api/v1/contests"],
-    loading: "Loading contests…",
-    navLocation: "mock-oa",
   },
   {
     id: "question-bank",
@@ -662,17 +628,6 @@ export const ROUTE_CATALOG: RouteDefinition[] = [
     errorBoundary: "Compiler",
     apis: ["/api/v1/compiler/execute"],
     loading: "Loading playground…",
-    navLocation: "practice",
-  },
-  {
-    id: "challenge-packs",
-    path: "/challenge-packs",
-    hub: "practice",
-    auth: "protected",
-    component: ChallengePacks,
-    errorBoundary: "Question Bank",
-    apis: ["/api/v1/questions/filters"],
-    loading: "Loading packs…",
     navLocation: "practice",
   },
   {
@@ -857,17 +812,6 @@ export const ROUTE_CATALOG: RouteDefinition[] = [
     errorBoundary: "Assessment",
     apis: ["/api/v1/coding/start", "/api/v1/coding/submit"],
     loading: "Loading challenge…",
-    navLocation: "mock-oa",
-  },
-  {
-    id: "daily-challenge",
-    path: "/daily-challenge",
-    hub: "mock-oa",
-    auth: "protected",
-    component: DailyChallenge,
-    errorBoundary: "Assessment",
-    apis: ["/api/v1/daily-challenge"],
-    loading: "Loading daily challenge…",
     navLocation: "mock-oa",
   },
   {

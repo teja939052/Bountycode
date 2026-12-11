@@ -1,0 +1,139 @@
+"""Read-only planning horizon over the canonical scheduler inventory."""
+from collections import defaultdict
+from datetime import timedelta
+
+LANGUAGES = {"c", "cpp", "python", "java"}
+
+
+def capacity_between(start, end, weekday_minutes):
+    if end < start:
+        return 0, 0
+    days = (end - start).days + 1
+    weeks, remainder = divmod(days, 7)
+    active = weeks * sum(m > 0 for m in weekday_minutes)
+    capacity = weeks * sum(weekday_minutes)
+    for offset in range(remainder):
+        m = weekday_minutes[(start.weekday() + offset) % 7]
+        active += int(m > 0)
+        capacity += m
+    return active, capacity
+
+
+def weekly_pace(start, deadline, weekly, allocation):
+    """Allocate domain time to calendar weeks without assigning unearned prerequisites."""
+    if deadline is None or deadline < start:
+        return []
+    remaining = dict(allocation)
+    weeks = []
+    cursor = start
+    while cursor <= deadline:
+        end = min(deadline, cursor + timedelta(days=6-cursor.weekday()))
+        days, capacity = capacity_between(cursor, end, weekly)
+        total = sum(remaining.values())
+        budget = min(capacity, total)
+        assigned = {}
+        if total and budget:
+            shares = [(domain, budget * minutes // total, budget * minutes % total)
+                      for domain, minutes in sorted(remaining.items())]
+            extra = budget - sum(n for _, n, _ in shares)
+            bonus = {domain for domain, _, _ in sorted(shares, key=lambda row: (-row[2], row[0]))[:extra]}
+            for domain, n, _ in shares:
+                used = n + int(domain in bonus)
+                if used:
+                    assigned[domain] = used
+                    remaining[domain] -= used
+        weeks.append({"start": cursor.isoformat(), "end": end.isoformat(),
+                      "study_days": days, "capacity_minutes": capacity,
+                      "allocated_minutes": budget,
+                      "domains": [{"domain": domain, "minutes": n} for domain, n in sorted(assigned.items())]})
+        cursor = end + timedelta(days=1)
+    return weeks
+
+
+def curriculum_horizon(*, today, deadline, weekly, language, required, records, completed, mastery_levels):
+    """Inventory estimate, not a promised completion date or readiness score."""
+    groups = defaultdict(lambda: {"required_skills": 0, "mastered_skills": 0,
+        "released_skills": 0, "missing_skills": 0, "remaining_activities": 0,
+        "remaining_minutes": 0, "blocked_activities": 0})
+    seen = set()
+    covered = set()
+    for record in records:
+        if record.skill_id not in required or record.language not in (None, language):
+            continue
+        if not record.available or record.trust != "TRUSTED" or record.publication != "PUBLISHED":
+            continue
+        key = (record.kind, record.content_id, record.version)
+        if key in seen:
+            continue
+        seen.add(key)
+        covered.add(record.skill_id)
+        if (record.content_id, record.version) in completed:
+            continue
+        if mastery_levels.get(record.skill_id, 0) == 5:
+            continue
+        group = groups[record.skill_id.split(".", 1)[0]]
+        group["remaining_activities"] += 1
+        group["remaining_minutes"] += record.minutes
+        group["blocked_activities"] += int(any(mastery_levels.get(p, 0) < 3 for p in record.prerequisites))
+    for skill in required:
+        g = groups[skill.split(".", 1)[0]]
+        g["required_skills"] += 1
+        g["mastered_skills"] += int(mastery_levels.get(skill, 0) == 5)
+        g["released_skills"] += int(skill in covered)
+        g["missing_skills"] += int(skill not in covered and mastery_levels.get(skill, 0) != 5)
+    totals = {key: sum(g[key] for g in groups.values()) for key in (
+        "required_skills", "mastered_skills", "released_skills", "missing_skills",
+        "remaining_activities", "remaining_minutes", "blocked_activities")}
+    active, capacity = capacity_between(today, deadline, weekly) if deadline else (None, None)
+    # Include today in capacity; actual daily override and already-spent time are separate.
+    gap = max(0, totals["remaining_minutes"] - capacity) if capacity is not None else None
+    # A pacing estimate allocates available capacity across the remaining released inventory.
+    # It is deliberately not a future assignment or an assumption that mastery will increase.
+    work = totals["remaining_minutes"]
+    usable = min(capacity, work) if capacity is not None else None
+    if usable is not None and work:
+        shares = [(domain, usable * g["remaining_minutes"] // work, usable * g["remaining_minutes"] % work)
+                  for domain, g in sorted(groups.items())]
+        extra = usable - sum(n for _, n, _ in shares)
+        bonus = {d for d, _, _ in sorted(shares, key=lambda row: (-row[2], row[0]))[:extra]}
+        for d, n, _ in shares:
+            groups[d]["allocated_minutes"] = n + int(d in bonus)
+    else:
+        for g in groups.values():
+            g["allocated_minutes"] = 0 if usable is not None else None
+    return {"deadline": deadline.isoformat() if deadline else None,
+            "days_remaining": max(0, (deadline-today).days+1) if deadline else None,
+            "study_days": active, "capacity_minutes": capacity,
+            "inventory_gap_minutes": gap, **totals,
+            "domains": [{"domain": domain, **g} for domain, g in sorted(groups.items())],
+            "weeks": weekly_pace(today, deadline, weekly, {d: g["allocated_minutes"] or 0 for d,g in groups.items()}),
+            "status": "no_deadline" if deadline is None else "deadline_passed" if deadline < today else
+                      "capacity_shortfall" if gap else "coverage_gap" if totals["missing_skills"] else "inventory_fits",
+            "note": "Released inventory estimate only. Future learning, retests, review and repair can require additional time. Blocked activities are not yet eligible."}
+
+def scope_skills(preferences):
+    from app.services.skill_taxonomy import all_canonical_ids
+    from app.services.prerequisite_graph import SKILL_PREREQUISITES
+    from app.data.company_blueprints import get_blueprint
+    from app.services.company_lens import role_weights
+    language = preferences.get("language", "python")
+    selected = set()
+    goal = preferences.get("preparation_goal", "placements")
+    for target in ((preferences.get("targets") or []) if goal == "placements" else []):
+        bp = get_blueprint(target["company_id"])
+        if bp:
+            selected.update(s for s, weight in role_weights(bp, target["role_id"], target["company_id"]).items() if weight > 0)
+    canonical = set(all_canonical_ids())
+    if not selected:
+        domains = {"computational_thinking", "pseudocode", "coding", "programming", "c", "cpp", "python", "java", "dsa"}
+        if goal == "internships":
+            domains |= {"sql", "dbms", "cs_fundamentals", "os", "networking", "projects", "git", "software_engineering", "interview"}
+        selected = canonical if goal == "placements" else {sid for sid in canonical if sid.split(".", 1)[0] in domains}
+    selected = {s for s in selected & canonical if s.split(".", 1)[0] not in LANGUAGES - {language}}
+    pending = list(selected)
+    while pending:
+        for prerequisite in SKILL_PREREQUISITES.get(pending.pop(), {}).get("prerequisites", []):
+            if prerequisite in canonical and prerequisite not in selected and prerequisite.split(".", 1)[0] not in LANGUAGES - {language}:
+                selected.add(prerequisite)
+                pending.append(prerequisite)
+    return selected

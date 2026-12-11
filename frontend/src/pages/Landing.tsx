@@ -576,10 +576,10 @@ const REPAIR_STEPS = [
 const GAME_CARDS = [
   {
     icon: Target,
-    title: "Daily challenge",
-    body: "Three problems drawn from your weakest domains, sized for five to fifteen minutes, so the habit also moves readiness.",
-    to: "/daily-challenge",
-    cta: "Open today's challenge",
+    title: "Your daily plan",
+    body: "Work through a plan sized to your study time and available learning activities.",
+    to: "/dashboard",
+    cta: "Open today's plan",
     color: GREEN,
   },
   {
@@ -592,10 +592,10 @@ const GAME_CARDS = [
   },
   {
     icon: Trophy,
-    title: "Weekly league",
-    body: "A cohort of peers, promoted or relegated on the ISO week, ranked by the XP your practice actually earned.",
-    to: "/leaderboard",
-    cta: "View the leaderboard",
+    title: "Personal milestones",
+    body: "Review earned achievements and consistency milestones from your own learning history.",
+    to: "/gamification",
+    cta: "View your achievements",
     color: TEAL,
   },
 ];
@@ -1090,7 +1090,7 @@ export default function Landing() {
                   { label: "Practice", icon: Target, color: "#2563EB" },
                   { label: "XP", icon: Star, color: "#D97706" },
                   { label: "Streak", icon: Flame, color: "#DC2626" },
-                  { label: "League", icon: Trophy, color: "#7C3AED" },
+                  { label: "Achievements", icon: Trophy, color: "#7C3AED" },
                 ].map((item, index) => (
                   <li key={item.label} className="flex items-center gap-2">
                     <span

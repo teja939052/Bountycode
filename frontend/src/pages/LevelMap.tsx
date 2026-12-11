@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import {
-  Flame, Coins, Lock, Check, ChevronLeft, Trophy,
+  Flame, Coins, Lock, Check, ChevronLeft,
   Crown, Target, Anchor,
 } from "lucide-react";
 import { useJourneyState, type JourneyLevel, type JourneyWorld } from "../hooks/useJourneyState";
 import { useGamificationProfile } from "../hooks/useGamificationProfile";
-import { gamificationApi } from "../services/api/gamification";
-import type { LeaderboardEntry } from "../services/api/types";
 import { LevelPlayer } from "../components/journey/LevelPlayer";
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -18,7 +16,6 @@ import { LevelPlayer } from "../components/journey/LevelPlayer";
    REUSE ONLY, no new systems:
    - Nodes + statuses come from useJourneyState (canonical journey state).
     - Streak/coins/level come from useGamificationProfile (canonical owner).
-    - Leaderboard comes from the gamification leaderboard endpoints.
    - Tapping a node routes to the SAME destinations as JourneyPage:
      foundations → /lesson/:id, everything else → LevelPlayer overlay.
    ═══════════════════════════════════════════════════════════════════ */
@@ -117,19 +114,6 @@ export default function LevelMap() {
   const queryClient = useQueryClient();
   const { data: state, isLoading, isError } = useJourneyState();
   const { data: profile } = useGamificationProfile();
-  const { data: board } = useQuery({
-    queryKey: ["gamification", "leaderboard", "weekly", "top5"],
-    queryFn: () => gamificationApi.getLeaderboard(5, "weekly"),
-    staleTime: 60_000,
-    retry: 1,
-  });
-  const { data: myRank } = useQuery({
-    queryKey: ["gamification", "leaderboard", "me", "weekly"],
-    queryFn: () => gamificationApi.getMyRank("weekly"),
-    staleTime: 60_000,
-    retry: 1,
-  });
-
   const [activeLevel, setActiveLevel] = useState<JourneyLevel | null>(null);
   const [activeWorldId, setActiveWorldId] = useState<string | null>(null);
 
@@ -177,7 +161,6 @@ export default function LevelMap() {
 
   const streak = typeof profile?.streak === "number" ? profile.streak : state.stats.streak;
   const coins = typeof profile?.coins === "number" ? profile.coins : state.stats.coins;
-  const entries: LeaderboardEntry[] = Array.isArray(board) ? board : [];
 
   return (
     <div className="min-h-screen bg-white">
@@ -277,46 +260,9 @@ export default function LevelMap() {
             ))}
         </div>
 
-        {/* ═══ Side panel — all live data ═══ */}
-        <aside className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-          <Link
-            to="/leaderboard"
-            className="flex items-center gap-4 rounded-2xl border-2 border-[#E5E5E5] bg-white p-4 transition hover:border-slate-200"
-          >
-            <Trophy size={34} className="shrink-0 text-[#CE82FF]" />
-            <span>
-              <span className="block font-round text-base font-extrabold text-[#4B4B4B]">Crew Leaderboard</span>
-              <span className="block text-sm text-slate-500">
-                {myRank && myRank.rank ? `You are #${myRank.rank} this week` : "Climb the weekly board"}
-              </span>
-            </span>
-          </Link>
-
-          <div className="rounded-2xl border-2 border-[#E5E5E5] bg-white p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-round text-base font-extrabold text-[#4B4B4B]">Weekly Top 5</h3>
-              <Link to="/leaderboard" className="font-round text-xs font-extrabold uppercase text-[#1CB0F6] hover:underline">
-                Board
-              </Link>
-            </div>
-            {entries.length === 0 && (
-              <p className="text-sm text-slate-500">No rankings yet — sail a stage to appear.</p>
-            )}
-            <div className="space-y-3">
-              {entries.slice(0, 5).map((entry, i) => (
-                <div key={entry.user_id || i} className="flex items-center gap-3">
-                  <span className="font-round text-sm font-extrabold text-slate-500">#{i + 1}</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F5] text-sm">
-                    {entry.avatar || "🏴‍☠️"}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-[#4B4B4B]">{entry.name}</p>
-                    <p className="text-xs text-slate-500">{entry.diamonds?.toLocaleString?.() ?? 0} Diamonds</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+        <aside className="space-y-3 lg:sticky lg:top-20 lg:self-start">
+          <Link to="/prepare?area=today" className="block rounded-xl border border-emerald-100 bg-white p-4 text-sm font-semibold text-emerald-800">Return to today's learning plan</Link>
+          <Link to="/gamification" className="block rounded-xl border border-emerald-100 bg-white p-4 text-sm font-semibold text-emerald-800">Your personal achievements</Link>
         </aside>
       </main>
 

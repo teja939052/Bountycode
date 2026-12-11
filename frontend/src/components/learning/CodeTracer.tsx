@@ -45,9 +45,12 @@ export default function CodeTracer({ code, language = "python", stdin = "", clas
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [speed,setSpeed]=useState(2);
   const animationRef = useRef<number>(0);
 
   const generateTrace = useCallback(async () => {
+    clearTimeout(animationRef.current);
+    setIsRunning(false);
     setIsLoading(true);
     try {
       const result = await compilerApi.traceCode({ code, language, stdin });
@@ -55,7 +58,7 @@ export default function CodeTracer({ code, language = "python", stdin = "", clas
         algorithm: "Code Trace",
         steps: (result.trace || []).map((step: string, idx: number) => ({
           step: idx + 1,
-          line: idx + 1,
+          line: 0, // String trace events have no reliable source-line mapping.
           action: step,
           variables: {},
         })),
@@ -79,7 +82,7 @@ export default function CodeTracer({ code, language = "python", stdin = "", clas
 
   useEffect(() => {
     generateTrace();
-    return () => cancelAnimationFrame(animationRef.current);
+    return () => clearTimeout(animationRef.current);
   }, [generateTrace]);
 
   const currentStep = trace?.steps?.[currentStepIndex] || null;
@@ -87,20 +90,20 @@ export default function CodeTracer({ code, language = "python", stdin = "", clas
   const progressPct = totalSteps > 0 ? Math.round(((currentStepIndex + 1) / totalSteps) * 100) : 0;
 
   const playAnimation = useCallback(() => {
-    if (!trace || isRunning) return;
+    if (!trace || isRunning || !trace.steps.length) return;
     setIsRunning(true);
     let i = currentStepIndex;
     const tick = () => {
       if (i < trace.steps.length - 1) {
         i++;
         setCurrentStepIndex(i);
-        animationRef.current = window.setTimeout(() => tick(), 800) as unknown as number;
+        animationRef.current = window.setTimeout(() => tick(), 800/speed) as unknown as number;
       } else {
         setIsRunning(false);
       }
     };
     tick();
-  }, [trace, currentStepIndex, isRunning]);
+  }, [trace, currentStepIndex, isRunning, speed]);
 
   const goToStep = (index: number) => {
     if (index >= 0 && index < totalSteps) {
@@ -127,9 +130,9 @@ export default function CodeTracer({ code, language = "python", stdin = "", clas
         </div>
         <div className="flex items-center gap-2">
           <Badge variant={trace?.source === "ast_trace" ? "success" : "default"}>
-            {trace?.source === "ast_trace" ? "Live Trace" : "AI Trace"}
+            {trace?.source === "ast_trace" ? "Recorded trace events" : "Trace unavailable"}
           </Badge>
-          <button
+          <button type="button" onClick={()=>{if(isRunning){clearTimeout(animationRef.current);setIsRunning(false)}else playAnimation()}} disabled={!totalSteps||isLoading} className="rounded border px-2 py-1 text-sm">{isRunning?"Pause":"Play"}</button><select aria-label="Trace speed" disabled={isRunning} className="rounded border p-1 text-xs" value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[0.5,1,1.5,2].map(n=><option key={n} value={n}>{n}×</option>)}</select><button
             onClick={generateTrace}
             className="text-xs font-mono text-primary hover:text-primary-dark transition-colors"
           >
@@ -192,7 +195,7 @@ export default function CodeTracer({ code, language = "python", stdin = "", clas
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-6 h-6 rounded flex items-center justify-center bg-cyber-green/20 text-cyber-green text-xs font-bold">▶</div>
-                    <span className="text-sm font-medium text-text-primary">Line {currentLine} • {currentStep?.action || "Executing..."}</span>
+                    <span className="text-sm font-medium text-text-primary">{currentLine>0?`Line ${currentLine}`:`Event ${currentStepIndex+1}`} • {currentStep?.action || "No trace event"}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="w-1/2 bg-white/10 rounded-full h-1.5 overflow-hidden">
@@ -274,11 +277,11 @@ export default function CodeTracer({ code, language = "python", stdin = "", clas
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3 rounded-lg bg-surface-2 border border-border/40">
                     <span className="text-[10px] font-mono text-text-muted block mb-1">Time Complexity</span>
-                    <span className="text-sm font-bold text-text-primary">{trace.time_complexity || "O(n)"}</span>
+                    <span className="text-sm font-bold text-text-primary">{trace.time_complexity || "Not reported"}</span>
                   </div>
                   <div className="p-3 rounded-lg bg-surface-2 border border-border/40">
                     <span className="text-[10px] font-mono text-text-muted block mb-1">Space Complexity</span>
-                    <span className="text-sm font-bold text-text-primary">{trace.space_complexity || "O(1)"}</span>
+                    <span className="text-sm font-bold text-text-primary">{trace.space_complexity || "Not reported"}</span>
                   </div>
                 </div>
               </div>

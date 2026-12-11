@@ -27,7 +27,22 @@ def test_level_5_requires_transfer_and_retention():
     assert independent_summary(rows)["level"]==4
     for r in rows[:5]:r.attempt_metadata["transfer_verified"]=True
     for r in rows[:3]:r.attempt_metadata["retention_verified"]=True
+    # Bare legacy flags do not grant mastery.
+    assert independent_summary(rows)["level"]==4
+    for i,r in enumerate(rows[:8]):
+        kind="transfer" if i<5 else "retention"
+        context=f"application-{i}" if i<5 else "source"
+        r.attempt_metadata.update(source="released_assessment",cognitive_check={
+            "version":"cognitive-check-v1","kind":kind,"component":"dsa.arrays.max",
+            "context":context,"source_context":"source","family":f"family-{i}",
+            "anchors":["a","b"],"reserved_at":"2026-12-10T00:00:00+00:00",
+            "anchor_at":"2026-10-01T00:00:00+00:00",
+            "delay_days":None if i<5 else (7,21,45)[i-5]},
+            transfer_verified=i<5,retention_verified=i>=5)
     assert independent_summary(rows)["level"]==5
+    rows[1].attempt_metadata["cognitive_check"]["context"]="application-0"
+    assert independent_summary(rows)["transfer"]==4
+    assert independent_summary(rows)["level"]==4
 
 def test_competence_requires_weighted_evidence():
     assert independent_summary([attempt(str(i),difficulty="easy") for i in range(6)])["level"]==2
