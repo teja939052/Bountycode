@@ -135,9 +135,7 @@ export default function PersonalDashboard() {
   // Gamification
   const [gamProfile, setGamProfile] = useState(null);
   const [startup, setStartup] = useState(null);
-  const [league, setLeague] = useState(null);
   const [badges, setBadges] = useState([]);
-  const [leaderboard, setLeaderboard] = useState([]);
   const [skillGraph, setSkillGraph] = useState(null);
   const [weakSkills, setWeakSkills] = useState([]);
   const [gamReadiness, setGamReadiness] = useState(null);
@@ -170,9 +168,9 @@ export default function PersonalDashboard() {
         api.get("/api/v1/progress/daily-goal"),
         api.gamification.getProfile(),
         api.gamification.getAllBadges(),
-        api.gamification.getLeaderboard(10),
+        Promise.resolve(null), // retired competition slot; keep other response indices
         api.gamification.getStartupState(),
-        api.gamification.getLeague(),
+        Promise.resolve(null), // retired league slot
         api.gamification.getSkillGraph(),
         api.gamification.getWeakAreas(5),
         api.gamification.getReadinessScore(),
@@ -188,9 +186,7 @@ export default function PersonalDashboard() {
       if (fast[5]?.status === "fulfilled") setDailyGoalProgress(fast[5].value);
       if (fast[6]?.status === "fulfilled") setGamProfile(fast[6].value);
       if (fast[7]?.status === "fulfilled") setBadges((fast[7].value as any)?.badges || []);
-      if (fast[8]?.status === "fulfilled") setLeaderboard((fast[8].value as any) || []);
       if (fast[9]?.status === "fulfilled") setStartup(fast[9].value);
-      if (fast[10]?.status === "fulfilled") setLeague(fast[10].value);
       if (fast[11]?.status === "fulfilled") setSkillGraph(fast[11].value);
       if (fast[12]?.status === "fulfilled") setWeakSkills(fast[12].value || []);
       if (fast[13]?.status === "fulfilled") setGamReadiness(fast[13].value);
@@ -278,10 +274,6 @@ export default function PersonalDashboard() {
 
   const readinessRecs = gamReadiness?.recommendations || [];
 
-  const leaderTier = league?.tier || (startup?.league && startup.league.tier) || null;
-  const leaderRank = league?.rank || (startup?.league && startup.league.rank) || null;
-  const leaderOf = league?.of || (startup?.league && startup.league.of) || null;
-  const weeklyXp = league?.weekly_xp ?? (startup?.league && startup.league.weekly_xp) ?? 0;
 
   const dailyGoalCount = dailyGoalProgress?.solved_today ?? gamProfile?.daily_goal_count ?? 0;
   const dailyGoalTarget = dailyGoalProgress?.daily_goal ?? gamProfile?.daily_goal_target ?? 2;
@@ -574,39 +566,6 @@ export default function PersonalDashboard() {
 
           {/* Right column */}
           <div className="lg:col-span-2 space-y-3 sm:space-y-4">
-            {/* League */}
-            <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }} className={cardCls}>
-              <SectionHeader
-                icon={<Trophy size={14} />}
-                title="Weekly League"
-                subtitle={leaderRank && leaderOf ? `Ranked #${leaderRank} of ${leaderOf} this week` : "Compete for XP to climb tiers"}
-              />
-              {leaderTier ? (
-                <div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-3xl">{leaderTier.icon}</span>
-                    <div>
-                      <div className="text-sm font-bold text-text-primary" style={{ color: leaderTier.color }}>{leaderTier.name}</div>
-                      <div className="text-[10px] text-gray-500">{weeklyXp} XP this week</div>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mt-3">
-                    {league?.promoted_next_week && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-green-500/10 text-green-600 border border-green-500/20">⬆ Promoting</span>
-                    )}
-                    {league?.relegated_next_week && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-red-500/10 text-red-600 border border-red-500/20">⬇ Relegating</span>
-                    )}
-                    <Link to="/rank" className="px-2 py-0.5 rounded-full text-[10px] bg-cyber-blue/10 text-cyber-blue border border-cyber-blue/20 hover:bg-cyber-blue/20 transition-colors">
-                      Rank ladder →
-                    </Link>
-                  </div>
-                </div>
-              ) : (
-                <p className="text-xs text-gray-500">Earn XP to enter the weekly league ladder.</p>
-              )}
-            </motion.div>
-
             {/* Tower */}
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className={cardCls}>
               <SectionHeader icon={<Sword size={14} />} title="The Tower" subtitle="Climb floors and defeat bosses every 10 levels" />
@@ -788,36 +747,6 @@ export default function PersonalDashboard() {
           )}
         </motion.div>
 
-        {/* ── Leaderboard ── */}
-        {leaderboard.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.65 }} className={cardCls}>
-            <SectionHeader icon={<Trophy size={14} />} title="Leaderboard" subtitle="Top performers this week" />
-            <div className="space-y-2">
-              {leaderboard.slice(0, 5).map((entry, i) => {
-                const isMe = entry.user_id === user?.id;
-                return (
-                  <div key={i} className={`flex items-center gap-3 p-2.5 rounded-lg ${isMe ? "bg-cyber-blue/10 border border-cyber-blue/20" : "hover:bg-surface-2"}`}>
-                    <div className={`w-6 text-center text-xs font-bold ${i === 0 ? "text-yellow-600" : i === 1 ? "text-gray-500" : i === 2 ? "text-amber-500" : "text-gray-500"}`}>
-                      {i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `#${i + 1}`}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-xs font-medium text-text-primary truncate">{isMe ? "You" : `User ${entry.user_id?.slice(-4)}`}</div>
-                      <div className="text-[10px] text-gray-500">Level {entry.level} · {entry.streak}d streak</div>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <div className="text-xs font-bold text-cyber-blue">{entry.xp} XP</div>
-                      <div className="text-[10px] text-gray-500">{entry.badges_count} badges</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <Link to="/leaderboard" className="block text-center text-xs text-cyber-blue hover:text-cyber-blue/80 mt-3">
-              View Full Leaderboard →
-            </Link>
-          </motion.div>
-        )}
-
         {/* ── Quick Actions ── */}
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} className={cardCls}>
           <SectionHeader icon={<Rocket size={14} />} title="Quick Actions" subtitle="Jump straight into any feature" />
@@ -825,11 +754,9 @@ export default function PersonalDashboard() {
             {[
               { to: "/question-bank", label: "Practice", icon: <Code2 size={18} />, color: "from-blue-500 to-cyan-500" },
               { to: "/interview", label: "Interview", icon: <Target size={18} />, color: "from-green-500 to-emerald-500" },
-              { to: "/daily-challenge", label: "Daily Challenge", icon: <Calendar size={18} />, color: "from-orange-500 to-red-500" },
+              { to: "/dashboard", label: "Today", icon: <Calendar size={18} />, color: "from-orange-500 to-red-500" },
               { to: "/tower", label: "The Tower", icon: <Sword size={18} />, color: "from-purple-500 to-pink-500" },
-              { to: "/battles", label: "1v1 Battles", icon: <Users size={18} />, color: "from-yellow-500 to-amber-500" },
               { to: "/company-prep", label: "Company Prep", icon: <Building2 size={18} />, color: "from-indigo-500 to-blue-500" },
-              { to: "/scrims", label: "Scrims", icon: <PlayIcon size={18} />, color: "from-teal-500 to-cyan-500" },
               { to: "/learn", label: "Learning Hub", icon: <BookOpen size={18} />, color: "from-pink-500 to-rose-500" },
             ].map((link, i) => (
               <Link key={i} to={link.to}
@@ -852,6 +779,3 @@ function SnowIcon() {
   return <Shield size={16} />;
 }
 
-function PlayIcon({ size = 18 }: { size?: number }) {
-  return <Rocket size={size} />;
-}

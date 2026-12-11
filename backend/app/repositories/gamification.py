@@ -8,7 +8,7 @@ from datetime import datetime, timezone, timedelta
 from typing import Optional, List, Dict, Any
 from uuid import UUID
 
-from sqlalchemy import select, update, delete, func, desc, asc
+from sqlalchemy import select, update, delete, func, desc, asc, or_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import RepositoryBase
@@ -102,6 +102,8 @@ class XPEventLedgerRepository(RepositoryBase):
         diamonds_awarded: int = 0,
         metadata: dict = None,
         reward_policy_version: str = "v1",
+        idempotency_key: Optional[str] = None,
+        event_metadata: dict = None,
     ) -> XPEventLedger:
         event = XPEventLedger(
             user_id=user_id,
@@ -109,7 +111,8 @@ class XPEventLedgerRepository(RepositoryBase):
             score=int(score),  # 0-10 scale
             xp_awarded=xp_awarded,
             diamonds_awarded=diamonds_awarded,
-            metadata=metadata or {},
+            event_metadata=event_metadata if event_metadata is not None else (metadata or {}),
+            idempotency_key=idempotency_key,
             reward_policy_version=reward_policy_version,
         )
         self.session.add(event)
@@ -145,16 +148,15 @@ class XPEventLedgerRepository(RepositoryBase):
         user_id: UUID,
         idempotency_key: str,
     ) -> Optional[XPEventLedger]:
-        """Look up an XP event by user and idempotency key (stored in metadata)."""
+        """Use the indexed key, retaining compatibility with older ledger metadata."""
         result = await self.session.execute(
-            select(XPEventLedger)
-            .where(XPEventLedger.user_id == user_id)
+            select(XPEventLedger).where(
+                XPEventLedger.user_id == user_id,
+                or_(XPEventLedger.idempotency_key == idempotency_key,
+                    XPEventLedger.event_metadata["idempotency_key"].astext == idempotency_key),
+            ).order_by(XPEventLedger.created_at.asc()).limit(1)
         )
-        for event in result.scalars().all():
-            event_meta = event.event_metadata or {}
-            if event_meta.get("idempotency_key") == idempotency_key:
-                return event
-        return None
+        return result.scalar_one_or_none()
 
 
 class BadgeRepository(RepositoryBase):

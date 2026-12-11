@@ -27,7 +27,6 @@ import {
   CodingChallenge,
   Settings,
   History,
-  Leaderboard,
   DailyDrill,
   QuestionBank,
   PracticeMode,
@@ -40,17 +39,14 @@ import {
   SolveProblem,
   ForgotPassword,
   ResetPassword,
-  MonthlyContests,
   IndianPlacement,
   StudyTimer,
   ProblemOfTheDay,
   TowerDashboard,
-  DailyChallenge,
   DSAVisualizer,
   ResumeATS,
   MockOA,
   AIMentor,
-  ChallengePacks,
   Practice,
   Concepts,
   LessonPlayer,
@@ -76,7 +72,6 @@ import {
   StudyGoals,
   Home,
   Prepare,
-  Compete,
   Career,
   SkillMap,
 } from "../pages/lazy";
@@ -168,7 +163,6 @@ export function AnimatedRoutes() {
         <Route path="/my-dashboard" element={<Navigate to="/journey" replace />} />
         <Route path="/home" element={<Navigate to="/journey" replace />} />
         <Route path="/hub" element={<Navigate to="/journey" replace />} />
-        <Route path="/compete" element={<Navigate to="/mock-oa" replace />} />
         <Route path="/career" element={<Navigate to="/career-profile" replace />} />
         <Route path="/prepare" element={<Navigate to="/academy" replace />} />
         <Route path="/company-mocks" element={<Navigate to="/mock-oa" replace />} />
@@ -362,22 +356,6 @@ export function AnimatedRoutes() {
           }
         />
         <Route
-          path="/daily-challenge"
-          element={
-            <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
-          path="/daily-challenge/leaderboard"
-          element={
-            <FeatureErrorBoundary featureName="Assessment">
-              <DailyChallenge />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
           path="/system-design"
           element={
             <FeatureErrorBoundary featureName="System Design">
@@ -388,8 +366,6 @@ export function AnimatedRoutes() {
 
         <Route path="/settings" element={<Settings />} />
         <Route path="/history" element={<History />} />
-        <Route path="/leaderboard" element={<Leaderboard />} />
-        <Route path="/contests" element={<MonthlyContests />} />
 
         {/* Question Bank Routes */}
         <Route
@@ -497,14 +473,6 @@ export function AnimatedRoutes() {
           element={
             <FeatureErrorBoundary featureName="Compiler">
               <CodePlayground />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
-          path="/challenge-packs"
-          element={
-            <FeatureErrorBoundary featureName="Question Bank">
-              <ChallengePacks />
             </FeatureErrorBoundary>
           }
         />

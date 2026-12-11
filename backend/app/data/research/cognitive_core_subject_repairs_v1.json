@@ -1,0 +1,2819 @@
+{
+  "schema_version": 1,
+  "status": "UNVERIFIED_UNPUBLISHED",
+  "note": "Original proposed repairs. Families and distractor signals require independent semantic review; no employer attribution or serving approval.",
+  "pathways": [
+    {
+      "skill": "c.type_casting_c",
+      "component": "widen_before_operation",
+      "id": "late_widening",
+      "instruction": "Arithmetic happens before assignment. If operands are int, multiplication uses int even when the destination is long long. Convert an operand before the operation and ensure the chosen type can represent the result. In C17, signed overflow is undefined."
+    },
+    {
+      "skill": "cpp.encapsulation",
+      "component": "const_access_path",
+      "id": "const_alias_freeze",
+      "instruction": "A const reference restricts operations through that reference. It can refer to a non-const object which is still modifiable through another non-const access path. Distinguish a const-qualified object from a const view of an object."
+    },
+    {
+      "skill": "java.classes_objects_java",
+      "component": "reference_aliasing",
+      "id": "java_assignment_copies_object",
+      "instruction": "Java reference assignment copies the reference value, not the object. Draw names as arrows to objects. Mutating a shared object changes what both arrows observe; reassigning one name changes only that arrow."
+    },
+    {
+      "skill": "os.concurrency_synchronization",
+      "component": "read_modify_write_atomicity",
+      "id": "increment_is_atomic",
+      "instruction": "An ordinary increment may read a value, compute the next value, then write it. Two threads may read the same old value and overwrite each other's updates. Protect the whole read-modify-write operation, not just individual reads or writes."
+    },
+    {
+      "skill": "sql.constraints",
+      "component": "referential_not_unique",
+      "id": "foreign_key_is_unique",
+      "instruction": "A foreign key validates a reference to a qualifying key in another relation. Multiple rows may refer to the same parent unless an additional UNIQUE constraint forbids that. NULL behavior depends on the declared nullability and constraint."
+    },
+    {
+      "skill": "networking.ip_addressing",
+      "component": "resolve_next_hop",
+      "id": "arp_remote_mac",
+      "instruction": "ARP resolves IPv4 addresses to link-layer addresses on the local link. For an off-link destination, routing chooses a local next-hop router. The IP packet retains its remote destination while the local Ethernet frame addresses the next hop."
+    },
+    {
+      "skill": "reasoning.ordering_ranking",
+      "component": "double_counted_rank",
+      "id": "rank_add_without_overlap",
+      "instruction": "For one person in a uniquely ordered line, the top rank counts everyone above plus the person. The bottom rank counts everyone below plus the same person. Add both ranks and subtract one to remove the duplicate."
+    },
+    {
+      "skill": "verbal.grammar",
+      "component": "parallel_verb_forms",
+      "id": "mixed_coordinated_forms",
+      "instruction": "Identify the grammatical role shared by items in a coordination. A list of tasks can use gerunds throughout or parallel base-form verbs under a shared infinitive marker. Preserve the sentence meaning; do not mechanically require identical endings for unrelated clauses."
+    }
+  ],
+  "questions": [
+    {
+      "id": "cog-late_widening-destination_type",
+      "type": "mcq",
+      "topic": "type casting c",
+      "difficulty": "medium",
+      "question": "On an implementation with 32-bit int and 64-bit long long, int a=50000,b=50000; long long p=a*b; Is the multiplication guaranteed to produce 2500000000?",
+      "options": [
+        "Yes, p is long long",
+        "No, int multiplication overflows before assignment",
+        "Yes, signed overflow always wraps",
+        "No, long long cannot hold that number"
+      ],
+      "correct_index": 1,
+      "explanation": "The destination does not change the type of a*b.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "c.type_casting_c",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-late_widening-1",
+        "family": "cog-late_widening-destination_type",
+        "components": [
+          "c.type_casting_c.widen_before_operation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "late_widening",
+        "signals": {
+          "0": "late_widening"
+        }
+      }
+    },
+    {
+      "id": "cog-late_widening-cast_after",
+      "type": "mcq",
+      "topic": "type casting c",
+      "difficulty": "medium",
+      "question": "Under those same widths, which expression guarantees the product of a=b=50000 is computed in a sufficiently wide type?",
+      "options": [
+        "(long long)a*b",
+        "a*b followed by assignment to long long",
+        "(long long)(a*b+0)",
+        "(long long)(a*b)"
+      ],
+      "correct_index": 0,
+      "explanation": "Casting the product afterward is too late.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "c.type_casting_c",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-late_widening-1",
+        "family": "cog-late_widening-cast_after",
+        "components": [
+          "c.type_casting_c.widen_before_operation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "late_widening",
+        "signals": {
+          "3": "late_widening"
+        }
+      }
+    },
+    {
+      "id": "cog-late_widening-operand_trace",
+      "type": "mcq",
+      "topic": "type casting c",
+      "difficulty": "medium",
+      "question": "If a has type int and b is explicitly converted to long long before multiplication, which type is used for their product on the stated implementation?",
+      "options": [
+        "float",
+        "char",
+        "int",
+        "long long"
+      ],
+      "correct_index": 3,
+      "explanation": "The usual arithmetic conversions select long long.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "c.type_casting_c",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-late_widening-1",
+        "family": "cog-late_widening-operand_trace",
+        "components": [
+          "c.type_casting_c.widen_before_operation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "late_widening",
+        "instruction": "Arithmetic happens before assignment. If operands are int, multiplication uses int even when the destination is long long. Convert an operand before the operation and ensure the chosen type can represent the result. In C17, signed overflow is undefined."
+      }
+    },
+    {
+      "id": "cog-late_widening-addition",
+      "type": "mcq",
+      "topic": "type casting c",
+      "difficulty": "medium",
+      "question": "For 32-bit int x=2147483647, which expression computes x+1 safely as long long?",
+      "options": [
+        "(int)x+1",
+        "(long long)(x+1)",
+        "x+1",
+        "(long long)x+1"
+      ],
+      "correct_index": 3,
+      "explanation": "Convert the operand before adding.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "c.type_casting_c",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-late_widening-1",
+        "family": "cog-late_widening-addition",
+        "components": [
+          "c.type_casting_c.widen_before_operation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "late_widening",
+        "instruction": "Arithmetic happens before assignment. If operands are int, multiplication uses int even when the destination is long long. Convert an operand before the operation and ensure the chosen type can represent the result. In C17, signed overflow is undefined."
+      }
+    },
+    {
+      "id": "cog-late_widening-safe_sum",
+      "type": "mcq",
+      "topic": "type casting c",
+      "difficulty": "medium",
+      "question": "Two nonnegative 32-bit int values can each equal 2000000000. Which computes their sum safely as a 64-bit long long?",
+      "options": [
+        "(long long)(a+b)",
+        "a+(long long)b",
+        "a+b then widen",
+        "a+b+0LL"
+      ],
+      "correct_index": 1,
+      "explanation": "Only the second expression widens before the potentially overflowing addition.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "c.type_casting_c",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-late_widening-1",
+        "family": "cog-late_widening-safe_sum",
+        "components": [
+          "c.type_casting_c.widen_before_operation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "late_widening"
+      }
+    },
+    {
+      "id": "cog-late_widening-bound_analysis",
+      "type": "mcq",
+      "topic": "type casting c",
+      "difficulty": "medium",
+      "question": "Three int operands can each be 1000000000. What must you check before choosing a type for their product?",
+      "options": [
+        "Whether the chosen type can represent the maximum intermediate and final results",
+        "Whether the compiler emits a warning",
+        "Whether the inputs have equal values",
+        "Only the final variable's name"
+      ],
+      "correct_index": 0,
+      "explanation": "Even a 64-bit type cannot represent every such triple product.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "c.type_casting_c",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-late_widening-1",
+        "family": "cog-late_widening-bound_analysis",
+        "components": [
+          "c.type_casting_c.widen_before_operation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "late_widening"
+      }
+    },
+    {
+      "id": "cog-late_widening-integer_fraction",
+      "type": "mcq",
+      "topic": "type casting c",
+      "difficulty": "medium",
+      "question": "For positive int a=3,b=2, which computes 1.5 as a double?",
+      "options": [
+        "double result=a/b",
+        "a/b+0.0",
+        "(double)(a/b)",
+        "(double)a/b"
+      ],
+      "correct_index": 3,
+      "explanation": "Converting before division prevents integer truncation.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "c.type_casting_c",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-late_widening-1",
+        "family": "cog-late_widening-integer_fraction",
+        "components": [
+          "c.type_casting_c.widen_before_operation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "late_widening"
+      }
+    },
+    {
+      "id": "cog-late_widening-unsigned_contract",
+      "type": "mcq",
+      "topic": "type casting c",
+      "difficulty": "medium",
+      "question": "If unsigned int multiplication wraps modulo its range, does assignment to a wider unsigned type afterward recover the discarded high bits?",
+      "options": [
+        "Only if both inputs are odd",
+        "Yes",
+        "No",
+        "Only on little-endian machines"
+      ],
+      "correct_index": 2,
+      "explanation": "The narrow modular operation has already lost information.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "c.type_casting_c",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-late_widening-1",
+        "family": "cog-late_widening-unsigned_contract",
+        "components": [
+          "c.type_casting_c.widen_before_operation"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "late_widening"
+      }
+    },
+    {
+      "id": "cog-const_alias_freeze-read_only_view",
+      "type": "mcq",
+      "topic": "encapsulation",
+      "difficulty": "medium",
+      "question": "int x=3; const int& view=x; x=8; What does view read?",
+      "options": [
+        "3, because const freezes x",
+        "8",
+        "An undefined value",
+        "A compilation error"
+      ],
+      "correct_index": 1,
+      "explanation": "view refers to x; x is not a const object.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "cpp.encapsulation",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-const_alias_freeze-1",
+        "family": "cog-const_alias_freeze-read_only_view",
+        "components": [
+          "cpp.encapsulation.const_access_path"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "const_alias_freeze",
+        "signals": {
+          "0": "const_alias_freeze"
+        }
+      }
+    },
+    {
+      "id": "cog-const_alias_freeze-alias_permission",
+      "type": "mcq",
+      "topic": "encapsulation",
+      "difficulty": "medium",
+      "question": "Given a non-const vector v and const auto& read=v, which statement is true?",
+      "options": [
+        "v.push_back(1) may modify v through its non-const name",
+        "read.push_back(1) is permitted",
+        "read owns an independent vector copy",
+        "v can no longer be modified anywhere"
+      ],
+      "correct_index": 0,
+      "explanation": "A const reference is a restricted access path, not a new const object.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "cpp.encapsulation",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-const_alias_freeze-1",
+        "family": "cog-const_alias_freeze-alias_permission",
+        "components": [
+          "cpp.encapsulation.const_access_path"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "const_alias_freeze",
+        "signals": {
+          "3": "const_alias_freeze"
+        }
+      }
+    },
+    {
+      "id": "cog-const_alias_freeze-blocked_write",
+      "type": "mcq",
+      "topic": "encapsulation",
+      "difficulty": "medium",
+      "question": "int x=2; const int& r=x; Which write is permitted?",
+      "options": [
+        "Both",
+        "Neither",
+        "r=7",
+        "x=7"
+      ],
+      "correct_index": 3,
+      "explanation": "The restriction applies to assignment through r.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "cpp.encapsulation",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-const_alias_freeze-1",
+        "family": "cog-const_alias_freeze-blocked_write",
+        "components": [
+          "cpp.encapsulation.const_access_path"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "const_alias_freeze",
+        "instruction": "A const reference restricts operations through that reference. It can refer to a non-const object which is still modifiable through another non-const access path. Distinguish a const-qualified object from a const view of an object."
+      }
+    },
+    {
+      "id": "cog-const_alias_freeze-const_object",
+      "type": "mcq",
+      "topic": "encapsulation",
+      "difficulty": "medium",
+      "question": "const int x=2; Is writing to x through a cast-away-const reference valid?",
+      "options": [
+        "Only with an integer value",
+        "Yes always",
+        "No, modifying an actually const object is undefined behavior",
+        "Only if x is local"
+      ],
+      "correct_index": 2,
+      "explanation": "Removing the qualifier does not make an actually const object mutable.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "cpp.encapsulation",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-const_alias_freeze-1",
+        "family": "cog-const_alias_freeze-const_object",
+        "components": [
+          "cpp.encapsulation.const_access_path"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "const_alias_freeze",
+        "instruction": "A const reference restricts operations through that reference. It can refer to a non-const object which is still modifiable through another non-const access path. Distinguish a const-qualified object from a const view of an object."
+      }
+    },
+    {
+      "id": "cog-const_alias_freeze-function_parameter",
+      "type": "mcq",
+      "topic": "encapsulation",
+      "difficulty": "medium",
+      "question": "A function receives const std::vector<int>& items. What does this parameter itself prohibit?",
+      "options": [
+        "Reading size",
+        "Ordinary mutation of the vector through items",
+        "Every mutation through all other aliases",
+        "Passing a non-const vector to the function"
+      ],
+      "correct_index": 1,
+      "explanation": "The function has read-only access through the parameter.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "cpp.encapsulation",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-const_alias_freeze-1",
+        "family": "cog-const_alias_freeze-function_parameter",
+        "components": [
+          "cpp.encapsulation.const_access_path"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "const_alias_freeze"
+      }
+    },
+    {
+      "id": "cog-const_alias_freeze-reference_copy",
+      "type": "mcq",
+      "topic": "encapsulation",
+      "difficulty": "medium",
+      "question": "int a=1; const int& r=a; int snapshot=r; a=4; What is snapshot?",
+      "options": [
+        "1",
+        "An invalid reference",
+        "A const reference",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "snapshot is a distinct copied integer.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "cpp.encapsulation",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-const_alias_freeze-1",
+        "family": "cog-const_alias_freeze-reference_copy",
+        "components": [
+          "cpp.encapsulation.const_access_path"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "const_alias_freeze"
+      }
+    },
+    {
+      "id": "cog-const_alias_freeze-member_view",
+      "type": "mcq",
+      "topic": "encapsulation",
+      "difficulty": "medium",
+      "question": "A non-const object exposes a const reference to one of its fields. Its non-const member function later updates the field. What can the reference observe if it remains valid?",
+      "options": [
+        "A separate object",
+        "Nothing, references cannot be read",
+        "Only the original value",
+        "The updated field value"
+      ],
+      "correct_index": 3,
+      "explanation": "The reference still denotes the field.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "cpp.encapsulation",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-const_alias_freeze-1",
+        "family": "cog-const_alias_freeze-member_view",
+        "components": [
+          "cpp.encapsulation.const_access_path"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "const_alias_freeze"
+      }
+    },
+    {
+      "id": "cog-const_alias_freeze-const_member",
+      "type": "mcq",
+      "topic": "encapsulation",
+      "difficulty": "medium",
+      "question": "Which method qualifier allows calling an ordinary member function on a const object when its body only reads non-mutable fields?",
+      "options": [
+        "noexcept alone",
+        "static required",
+        "const after the parameter list",
+        "virtual required"
+      ],
+      "correct_index": 2,
+      "explanation": "A const-qualified member function has a const-qualified receiver.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "cpp.encapsulation",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-const_alias_freeze-1",
+        "family": "cog-const_alias_freeze-const_member",
+        "components": [
+          "cpp.encapsulation.const_access_path"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "const_alias_freeze"
+      }
+    },
+    {
+      "id": "cog-java_assignment_copies_object-shared_array",
+      "type": "mcq",
+      "topic": "classes objects java",
+      "difficulty": "medium",
+      "question": "int[] a={2}; int[] b=a; b[0]=7; What is a[0]?",
+      "options": [
+        "2, because assignment copies arrays",
+        "7",
+        "0",
+        "null"
+      ],
+      "correct_index": 1,
+      "explanation": "Both variables refer to the same array.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "java.classes_objects_java",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-java_assignment_copies_object-1",
+        "family": "cog-java_assignment_copies_object-shared_array",
+        "components": [
+          "java.classes_objects_java.reference_aliasing"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "java_assignment_copies_object",
+        "signals": {
+          "0": "java_assignment_copies_object"
+        }
+      }
+    },
+    {
+      "id": "cog-java_assignment_copies_object-shared_list",
+      "type": "mcq",
+      "topic": "classes objects java",
+      "difficulty": "medium",
+      "question": "ArrayList<Integer> a=new ArrayList<>(); ArrayList<Integer> b=a; a.add(4); What is b.size()?",
+      "options": [
+        "1",
+        "4",
+        "An error",
+        "0, because b is a separate list"
+      ],
+      "correct_index": 0,
+      "explanation": "Assignment did not allocate a second list.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "java.classes_objects_java",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-java_assignment_copies_object-1",
+        "family": "cog-java_assignment_copies_object-shared_list",
+        "components": [
+          "java.classes_objects_java.reference_aliasing"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "java_assignment_copies_object",
+        "signals": {
+          "3": "java_assignment_copies_object"
+        }
+      }
+    },
+    {
+      "id": "cog-java_assignment_copies_object-rebind",
+      "type": "mcq",
+      "topic": "classes objects java",
+      "difficulty": "medium",
+      "question": "int[] a={1}; int[] b=a; b=new int[]{9}; What is a[0]?",
+      "options": [
+        "0",
+        "null",
+        "9",
+        "1"
+      ],
+      "correct_index": 3,
+      "explanation": "Only b is rebound; the first array is unchanged.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "java.classes_objects_java",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-java_assignment_copies_object-1",
+        "family": "cog-java_assignment_copies_object-rebind",
+        "components": [
+          "java.classes_objects_java.reference_aliasing"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "java_assignment_copies_object",
+        "instruction": "Java reference assignment copies the reference value, not the object. Draw names as arrows to objects. Mutating a shared object changes what both arrows observe; reassigning one name changes only that arrow.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "Two names, one object",
+          "goal": "Distinguish object mutation from reference rebinding.",
+          "scenarios": [
+            {
+              "label": "Shared reference",
+              "setup": "Two Java names point to object A.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "A"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Execute b[0] = 11. What will a[0] read?",
+                  "options": [
+                    "4",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The two names point to the same array object.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "A"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "11"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "A"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "Execute b = new int[]{6}. What does a[0] read now?",
+                  "options": [
+                    "6",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Rebinding b does not modify A.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "B"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "11"
+                    },
+                    {
+                      "label": "B[0]",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Independent copy",
+              "setup": "An integer array was cloned before mutation.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "B"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B[0]",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Execute b[0] = 11. What does a[0] read?",
+                  "options": [
+                    "4",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The primitive array clone is a distinct object.",
+                  "next_state": [
+                    {
+                      "label": "a",
+                      "value": "A"
+                    },
+                    {
+                      "label": "b",
+                      "value": "B"
+                    },
+                    {
+                      "label": "A[0]",
+                      "value": "4"
+                    },
+                    {
+                      "label": "B[0]",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cog-java_assignment_copies_object-explicit_copy",
+      "type": "mcq",
+      "topic": "classes objects java",
+      "difficulty": "medium",
+      "question": "int[] a={1,2}; int[] b=a.clone(); b[0]=9; What is a[0]?",
+      "options": [
+        "0",
+        "9",
+        "1",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Cloning this primitive array creates a distinct array.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "java.classes_objects_java",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-java_assignment_copies_object-1",
+        "family": "cog-java_assignment_copies_object-explicit_copy",
+        "components": [
+          "java.classes_objects_java.reference_aliasing"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "java_assignment_copies_object",
+        "instruction": "Java reference assignment copies the reference value, not the object. Draw names as arrows to objects. Mutating a shared object changes what both arrows observe; reassigning one name changes only that arrow."
+      }
+    },
+    {
+      "id": "cog-java_assignment_copies_object-parameter_mutation",
+      "type": "mcq",
+      "topic": "classes objects java",
+      "difficulty": "medium",
+      "question": "A method receives an int[] parameter and sets element zero to 12. The caller passes its array. What may the caller observe after the method returns?",
+      "options": [
+        "No change because references are passed by value",
+        "Element zero is 12",
+        "A new caller variable",
+        "A null array"
+      ],
+      "correct_index": 1,
+      "explanation": "The copied reference still points to the same array.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "java.classes_objects_java",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-java_assignment_copies_object-1",
+        "family": "cog-java_assignment_copies_object-parameter_mutation",
+        "components": [
+          "java.classes_objects_java.reference_aliasing"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "java_assignment_copies_object"
+      }
+    },
+    {
+      "id": "cog-java_assignment_copies_object-parameter_rebinding",
+      "type": "mcq",
+      "topic": "classes objects java",
+      "difficulty": "medium",
+      "question": "A method assigns its array parameter to a newly allocated array but does not modify the original. Does the caller's variable now point to the new array?",
+      "options": [
+        "No",
+        "Only if the method is static",
+        "Only for arrays of length one",
+        "Yes"
+      ],
+      "correct_index": 0,
+      "explanation": "The parameter is its own local binding.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "java.classes_objects_java",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-java_assignment_copies_object-1",
+        "family": "cog-java_assignment_copies_object-parameter_rebinding",
+        "components": [
+          "java.classes_objects_java.reference_aliasing"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "java_assignment_copies_object"
+      }
+    },
+    {
+      "id": "cog-java_assignment_copies_object-nested_array_clone",
+      "type": "mcq",
+      "topic": "classes objects java",
+      "difficulty": "medium",
+      "question": "int[][] a={{1}}; int[][] b=a.clone(); b[0][0]=5; What is a[0][0]?",
+      "options": [
+        "0",
+        "An exception",
+        "1",
+        "5"
+      ],
+      "correct_index": 3,
+      "explanation": "The outer clone shares the inner array reference.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "java.classes_objects_java",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-java_assignment_copies_object-1",
+        "family": "cog-java_assignment_copies_object-nested_array_clone",
+        "components": [
+          "java.classes_objects_java.reference_aliasing"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "java_assignment_copies_object"
+      }
+    },
+    {
+      "id": "cog-java_assignment_copies_object-same_content",
+      "type": "mcq",
+      "topic": "classes objects java",
+      "difficulty": "medium",
+      "question": "Two independently allocated arrays contain identical integers. Does a==b establish equal array contents?",
+      "options": [
+        "It always throws",
+        "Yes",
+        "No, it compares reference identity",
+        "Yes for integer arrays only"
+      ],
+      "correct_index": 2,
+      "explanation": "Use a content comparison such as Arrays.equals for one-dimensional int arrays.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "java.classes_objects_java",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-java_assignment_copies_object-1",
+        "family": "cog-java_assignment_copies_object-same_content",
+        "components": [
+          "java.classes_objects_java.reference_aliasing"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "java_assignment_copies_object"
+      }
+    },
+    {
+      "id": "cog-increment_is_atomic-lost_update",
+      "type": "mcq",
+      "topic": "concurrency synchronization",
+      "difficulty": "medium",
+      "question": "A shared counter starts at 0. Two threads each read 0, compute 1, then each writes 1. What is the final counter?",
+      "options": [
+        "2, because both increments must count",
+        "1",
+        "0",
+        "3"
+      ],
+      "correct_index": 1,
+      "explanation": "Both writes store the same computed value.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "os.concurrency_synchronization",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-increment_is_atomic-1",
+        "family": "cog-increment_is_atomic-lost_update",
+        "components": [
+          "os.concurrency_synchronization.read_modify_write_atomicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "increment_is_atomic",
+        "signals": {
+          "0": "increment_is_atomic"
+        }
+      }
+    },
+    {
+      "id": "cog-increment_is_atomic-individual_access",
+      "type": "mcq",
+      "topic": "concurrency synchronization",
+      "difficulty": "medium",
+      "question": "Assume each individual load and store is atomic, but increment is a separate load, addition and store. Can two increments lose an update?",
+      "options": [
+        "Yes, the sequence can interleave",
+        "Only if the counter is negative",
+        "Only on one thread",
+        "No, every access is atomic"
+      ],
+      "correct_index": 0,
+      "explanation": "Atomic individual operations do not make the composition atomic.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "os.concurrency_synchronization",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-increment_is_atomic-1",
+        "family": "cog-increment_is_atomic-individual_access",
+        "components": [
+          "os.concurrency_synchronization.read_modify_write_atomicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "increment_is_atomic",
+        "signals": {
+          "3": "increment_is_atomic"
+        }
+      }
+    },
+    {
+      "id": "cog-increment_is_atomic-critical_section",
+      "type": "mcq",
+      "topic": "concurrency synchronization",
+      "difficulty": "medium",
+      "question": "Which lock scope prevents the described lost update when both threads use the same mutex?",
+      "options": [
+        "Lock only the write",
+        "Use a different mutex per thread",
+        "Lock only the read",
+        "Lock the read, computation and write together"
+      ],
+      "correct_index": 3,
+      "explanation": "The entire dependent operation must be mutually exclusive.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "os.concurrency_synchronization",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-increment_is_atomic-1",
+        "family": "cog-increment_is_atomic-critical_section",
+        "components": [
+          "os.concurrency_synchronization.read_modify_write_atomicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "increment_is_atomic",
+        "instruction": "An ordinary increment may read a value, compute the next value, then write it. Two threads may read the same old value and overwrite each other's updates. Protect the whole read-modify-write operation, not just individual reads or writes.",
+        "lab": {
+          "version": "guided-trace-v1",
+          "title": "Where did the increment go?",
+          "goal": "Explore two legal interleavings of a simplified shared-counter model.",
+          "scenarios": [
+            {
+              "label": "Unprotected updates",
+              "setup": "Each worker performs a separate read and write.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "10"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "not read"
+                    }
+                  ],
+                  "prompt": "B now reads the counter. Which value does B get?",
+                  "options": [
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A has not written anything yet.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "10"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "10"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A stores its local value plus one. What is the counter?",
+                  "options": [
+                    "11",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "A writes 11.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "B stores its local value plus one. What is the final counter?",
+                  "options": [
+                    "11",
+                    "12"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B also writes 11, losing an increment.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "A local",
+                      "value": "10"
+                    },
+                    {
+                      "label": "B local",
+                      "value": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "One shared lock",
+              "setup": "The lock covers the complete update.",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Lock",
+                      "value": "A"
+                    }
+                  ],
+                  "prompt": "A finishes its increment and releases the lock. What is the counter?",
+                  "options": [
+                    "10",
+                    "11"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "A has completed its whole operation.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Lock",
+                      "value": "free"
+                    }
+                  ]
+                },
+                {
+                  "state": [
+                    {
+                      "label": "Counter",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Lock",
+                      "value": "free"
+                    }
+                  ],
+                  "prompt": "B obtains the lock and performs its entire increment. What is the result?",
+                  "options": [
+                    "11",
+                    "12"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B reads the updated value before writing.",
+                  "next_state": [
+                    {
+                      "label": "Counter",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Lock",
+                      "value": "free"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cog-increment_is_atomic-serialized_trace",
+      "type": "mcq",
+      "topic": "concurrency synchronization",
+      "difficulty": "medium",
+      "question": "With the same lock held for each full increment, two threads increment zero once each. What is the final result?",
+      "options": [
+        "Undefined under the given model",
+        "0",
+        "1",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation": "One completes before the other reads the new value.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "os.concurrency_synchronization",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-increment_is_atomic-1",
+        "family": "cog-increment_is_atomic-serialized_trace",
+        "components": [
+          "os.concurrency_synchronization.read_modify_write_atomicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "increment_is_atomic",
+        "instruction": "An ordinary increment may read a value, compute the next value, then write it. Two threads may read the same old value and overwrite each other's updates. Protect the whole read-modify-write operation, not just individual reads or writes."
+      }
+    },
+    {
+      "id": "cog-increment_is_atomic-inventory_reservation",
+      "type": "mcq",
+      "topic": "concurrency synchronization",
+      "difficulty": "medium",
+      "question": "Two workers read inventory=1 and both decide to reserve the item. Which mechanism protects the check-and-decrement invariant?",
+      "options": [
+        "Atomic read alone",
+        "One atomic conditional update or correctly locked transaction",
+        "Print the value twice",
+        "Use two unrelated locks"
+      ],
+      "correct_index": 1,
+      "explanation": "The condition and update must act as one protected operation.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "os.concurrency_synchronization",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-increment_is_atomic-1",
+        "family": "cog-increment_is_atomic-inventory_reservation",
+        "components": [
+          "os.concurrency_synchronization.read_modify_write_atomicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "increment_is_atomic"
+      }
+    },
+    {
+      "id": "cog-increment_is_atomic-different_locks",
+      "type": "mcq",
+      "topic": "concurrency synchronization",
+      "difficulty": "medium",
+      "question": "Two threads protect a shared counter using different unrelated mutexes. Is their update mutually exclusive?",
+      "options": [
+        "No",
+        "Only when counter=0",
+        "Always if both locks have the same name",
+        "Yes"
+      ],
+      "correct_index": 0,
+      "explanation": "A common synchronization mechanism is required.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "os.concurrency_synchronization",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-increment_is_atomic-1",
+        "family": "cog-increment_is_atomic-different_locks",
+        "components": [
+          "os.concurrency_synchronization.read_modify_write_atomicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "increment_is_atomic"
+      }
+    },
+    {
+      "id": "cog-increment_is_atomic-atomic_fetch_add",
+      "type": "mcq",
+      "topic": "concurrency synchronization",
+      "difficulty": "medium",
+      "question": "A counter uses an atomic fetch-and-add for every increment. Starting at zero, three successful increments each add one. What is the final value?",
+      "options": [
+        "3",
+        "It depends on which increment finishes last",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation": "Each atomic read-modify-write contributes once.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "os.concurrency_synchronization",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-increment_is_atomic-1",
+        "family": "cog-increment_is_atomic-atomic_fetch_add",
+        "components": [
+          "os.concurrency_synchronization.read_modify_write_atomicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "increment_is_atomic"
+      }
+    },
+    {
+      "id": "cog-increment_is_atomic-multi_field",
+      "type": "mcq",
+      "topic": "concurrency synchronization",
+      "difficulty": "medium",
+      "question": "Two individually atomic fields represent a balance transfer. Does separate atomic subtraction and addition guarantee observers never see an intermediate total?",
+      "options": [
+        "Yes if both fields are integers",
+        "Yes",
+        "No, the combined invariant needs coordination",
+        "Only for positive values"
+      ],
+      "correct_index": 2,
+      "explanation": "Separate atomic operations do not guarantee a multi-field transaction.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "os.concurrency_synchronization",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-increment_is_atomic-1",
+        "family": "cog-increment_is_atomic-multi_field",
+        "components": [
+          "os.concurrency_synchronization.read_modify_write_atomicity"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "increment_is_atomic"
+      }
+    },
+    {
+      "id": "cog-foreign_key_is_unique-many_children",
+      "type": "mcq",
+      "topic": "constraints",
+      "difficulty": "medium",
+      "question": "Orders.customer_id is a non-null foreign key to Customers.id, with no uniqueness constraint. Can two orders reference customer 7?",
+      "options": [
+        "No, foreign keys are unique",
+        "Yes, if customer 7 exists",
+        "Only if the orders share their primary key",
+        "Only if the customer ID is NULL"
+      ],
+      "correct_index": 1,
+      "explanation": "Many child rows can reference one parent.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.constraints",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-foreign_key_is_unique-1",
+        "family": "cog-foreign_key_is_unique-many_children",
+        "components": [
+          "sql.constraints.referential_not_unique"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "foreign_key_is_unique",
+        "signals": {
+          "0": "foreign_key_is_unique"
+        }
+      }
+    },
+    {
+      "id": "cog-foreign_key_is_unique-one_to_one",
+      "type": "mcq",
+      "topic": "constraints",
+      "difficulty": "medium",
+      "question": "A Profile table has a foreign key user_id. Does the foreign key alone ensure at most one profile for each user?",
+      "options": [
+        "No, a UNIQUE constraint on user_id is also needed",
+        "Yes if the column is an integer",
+        "Only if there are two users",
+        "Yes, a foreign key is automatically unique"
+      ],
+      "correct_index": 0,
+      "explanation": "Referential integrity and uniqueness are separate.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.constraints",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-foreign_key_is_unique-1",
+        "family": "cog-foreign_key_is_unique-one_to_one",
+        "components": [
+          "sql.constraints.referential_not_unique"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "foreign_key_is_unique",
+        "signals": {
+          "3": "foreign_key_is_unique"
+        }
+      }
+    },
+    {
+      "id": "cog-foreign_key_is_unique-missing_parent",
+      "type": "mcq",
+      "topic": "constraints",
+      "difficulty": "medium",
+      "question": "With enforced non-null foreign keys, can an order reference an ID absent from Customers at constraint-check time?",
+      "options": [
+        "Only if the order is unique",
+        "Always if the order has a primary key",
+        "Yes",
+        "No"
+      ],
+      "correct_index": 3,
+      "explanation": "The referenced parent must exist.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.constraints",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-foreign_key_is_unique-1",
+        "family": "cog-foreign_key_is_unique-missing_parent",
+        "components": [
+          "sql.constraints.referential_not_unique"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "foreign_key_is_unique",
+        "instruction": "A foreign key validates a reference to a qualifying key in another relation. Multiple rows may refer to the same parent unless an additional UNIQUE constraint forbids that. NULL behavior depends on the declared nullability and constraint."
+      }
+    },
+    {
+      "id": "cog-foreign_key_is_unique-constraint_choice",
+      "type": "mcq",
+      "topic": "constraints",
+      "difficulty": "medium",
+      "question": "Which additional constraint restricts a non-null referencing column to one child row per parent?",
+      "options": [
+        "ORDER BY",
+        "DEFAULT",
+        "UNIQUE",
+        "CHECK (user_id>0)"
+      ],
+      "correct_index": 2,
+      "explanation": "UNIQUE forbids repeated referencing values.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.constraints",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-foreign_key_is_unique-1",
+        "family": "cog-foreign_key_is_unique-constraint_choice",
+        "components": [
+          "sql.constraints.referential_not_unique"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "foreign_key_is_unique",
+        "instruction": "A foreign key validates a reference to a qualifying key in another relation. Multiple rows may refer to the same parent unless an additional UNIQUE constraint forbids that. NULL behavior depends on the declared nullability and constraint."
+      }
+    },
+    {
+      "id": "cog-foreign_key_is_unique-enrollment",
+      "type": "mcq",
+      "topic": "constraints",
+      "difficulty": "medium",
+      "question": "Enrollment has a primary key (student_id,course_id); course_id references Course.id. Can two different students enroll in the same course?",
+      "options": [
+        "No",
+        "Yes",
+        "Only if they use the same student_id",
+        "Only without a primary key"
+      ],
+      "correct_index": 1,
+      "explanation": "Distinct composite keys may share the course ID.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.constraints",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-foreign_key_is_unique-1",
+        "family": "cog-foreign_key_is_unique-enrollment",
+        "components": [
+          "sql.constraints.referential_not_unique"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "foreign_key_is_unique"
+      }
+    },
+    {
+      "id": "cog-foreign_key_is_unique-optional_relation",
+      "type": "mcq",
+      "topic": "constraints",
+      "difficulty": "medium",
+      "question": "A single-column foreign key is nullable under standard MATCH SIMPLE behavior. Can an unmatched optional relation be represented as NULL?",
+      "options": [
+        "Yes",
+        "Only if NULL exists in the referenced key",
+        "Only if the column is UNIQUE",
+        "No"
+      ],
+      "correct_index": 0,
+      "explanation": "NULL does not require a matching referenced row under this contract.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.constraints",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-foreign_key_is_unique-1",
+        "family": "cog-foreign_key_is_unique-optional_relation",
+        "components": [
+          "sql.constraints.referential_not_unique"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "foreign_key_is_unique"
+      }
+    },
+    {
+      "id": "cog-foreign_key_is_unique-deletion_policy",
+      "type": "mcq",
+      "topic": "constraints",
+      "difficulty": "medium",
+      "question": "A parent row has referencing children. Does merely declaring a foreign key guarantee that deleting the parent deletes its children?",
+      "options": [
+        "Only for integer keys",
+        "Yes if the children are unique",
+        "Yes",
+        "No, the referential action determines the behavior"
+      ],
+      "correct_index": 3,
+      "explanation": "CASCADE is a separately specified action.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.constraints",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-foreign_key_is_unique-1",
+        "family": "cog-foreign_key_is_unique-deletion_policy",
+        "components": [
+          "sql.constraints.referential_not_unique"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "foreign_key_is_unique"
+      }
+    },
+    {
+      "id": "cog-foreign_key_is_unique-primary_vs_foreign",
+      "type": "mcq",
+      "topic": "constraints",
+      "difficulty": "medium",
+      "question": "Which constraint ensures a table's row identifier is unique and non-null?",
+      "options": [
+        "A plain index with no uniqueness constraint",
+        "Foreign key alone",
+        "Primary key",
+        "DEFAULT"
+      ],
+      "correct_index": 2,
+      "explanation": "A primary key enforces row identity.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "sql.constraints",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-foreign_key_is_unique-1",
+        "family": "cog-foreign_key_is_unique-primary_vs_foreign",
+        "components": [
+          "sql.constraints.referential_not_unique"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "foreign_key_is_unique"
+      }
+    },
+    {
+      "id": "cog-arp_remote_mac-off_link",
+      "type": "mcq",
+      "topic": "ip addressing",
+      "difficulty": "medium",
+      "question": "A host sends IPv4 traffic to an off-link server through its default router. With an empty ARP cache, which address does it normally resolve?",
+      "options": [
+        "The remote server's IPv4 address",
+        "The local router's next-hop IPv4 address",
+        "The server's DNS name",
+        "Its own MAC address"
+      ],
+      "correct_index": 1,
+      "explanation": "The local frame must reach the next hop.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "networking.ip_addressing",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-arp_remote_mac-1",
+        "family": "cog-arp_remote_mac-off_link",
+        "components": [
+          "networking.ip_addressing.resolve_next_hop"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "arp_remote_mac",
+        "signals": {
+          "0": "arp_remote_mac"
+        }
+      }
+    },
+    {
+      "id": "cog-arp_remote_mac-frame_destination",
+      "type": "mcq",
+      "topic": "ip addressing",
+      "difficulty": "medium",
+      "question": "For an Ethernet frame carrying a packet to a remote server via a local router, whose MAC is the frame destination?",
+      "options": [
+        "The next-hop router's local interface MAC",
+        "The source host's MAC",
+        "The DNS resolver's MAC",
+        "The remote server's MAC"
+      ],
+      "correct_index": 0,
+      "explanation": "Link-layer addressing is local to the current hop.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "networking.ip_addressing",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-arp_remote_mac-1",
+        "family": "cog-arp_remote_mac-frame_destination",
+        "components": [
+          "networking.ip_addressing.resolve_next_hop"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "arp_remote_mac",
+        "signals": {
+          "3": "arp_remote_mac"
+        }
+      }
+    },
+    {
+      "id": "cog-arp_remote_mac-same_subnet",
+      "type": "mcq",
+      "topic": "ip addressing",
+      "difficulty": "medium",
+      "question": "If a destination is directly reachable on the same ordinary IPv4 Ethernet subnet, which address is resolved?",
+      "options": [
+        "The public DNS server",
+        "A remote router",
+        "The default router always",
+        "The destination host's local IPv4 address"
+      ],
+      "correct_index": 3,
+      "explanation": "Directly connected hosts can be resolved on the local link.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "networking.ip_addressing",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-arp_remote_mac-1",
+        "family": "cog-arp_remote_mac-same_subnet",
+        "components": [
+          "networking.ip_addressing.resolve_next_hop"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "arp_remote_mac",
+        "instruction": "ARP resolves IPv4 addresses to link-layer addresses on the local link. For an off-link destination, routing chooses a local next-hop router. The IP packet retains its remote destination while the local Ethernet frame addresses the next hop."
+      }
+    },
+    {
+      "id": "cog-arp_remote_mac-two_layers",
+      "type": "mcq",
+      "topic": "ip addressing",
+      "difficulty": "medium",
+      "question": "Which packet field normally remains the remote server address while the host sends the frame to its router (ignore NAT)?",
+      "options": [
+        "Ethernet source MAC",
+        "Ethernet destination MAC",
+        "IP destination address",
+        "ARP sender hardware address"
+      ],
+      "correct_index": 2,
+      "explanation": "The IP destination differs from the local frame destination.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "networking.ip_addressing",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-arp_remote_mac-1",
+        "family": "cog-arp_remote_mac-two_layers",
+        "components": [
+          "networking.ip_addressing.resolve_next_hop"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "arp_remote_mac",
+        "instruction": "ARP resolves IPv4 addresses to link-layer addresses on the local link. For an off-link destination, routing chooses a local next-hop router. The IP packet retains its remote destination while the local Ethernet frame addresses the next hop."
+      }
+    },
+    {
+      "id": "cog-arp_remote_mac-specific_route",
+      "type": "mcq",
+      "topic": "ip addressing",
+      "difficulty": "medium",
+      "question": "A routing table chooses gateway G2 for a destination, even though G1 is the default gateway. Which next-hop IP should ARP resolve?",
+      "options": [
+        "G1",
+        "G2",
+        "The remote destination",
+        "Neither gateway under ordinary Ethernet forwarding"
+      ],
+      "correct_index": 1,
+      "explanation": "ARP follows the route's selected on-link next hop.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "networking.ip_addressing",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-arp_remote_mac-1",
+        "family": "cog-arp_remote_mac-specific_route",
+        "components": [
+          "networking.ip_addressing.resolve_next_hop"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "arp_remote_mac"
+      }
+    },
+    {
+      "id": "cog-arp_remote_mac-router_forward",
+      "type": "mcq",
+      "topic": "ip addressing",
+      "difficulty": "medium",
+      "question": "A router forwards an IPv4 packet out a different Ethernet interface. What happens to the outgoing Ethernet header?",
+      "options": [
+        "It uses link-layer addresses appropriate to the outgoing link",
+        "It becomes the IP header",
+        "It carries no destination MAC",
+        "It always retains the original source and destination MACs"
+      ],
+      "correct_index": 0,
+      "explanation": "Each routed Ethernet hop has its own frame.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "networking.ip_addressing",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-arp_remote_mac-1",
+        "family": "cog-arp_remote_mac-router_forward",
+        "components": [
+          "networking.ip_addressing.resolve_next_hop"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "arp_remote_mac"
+      }
+    },
+    {
+      "id": "cog-arp_remote_mac-cache",
+      "type": "mcq",
+      "topic": "ip addressing",
+      "difficulty": "medium",
+      "question": "A valid ARP cache entry already contains the local next-hop router's MAC. Must the host broadcast an ARP request for every outgoing packet?",
+      "options": [
+        "Only for remote destinations",
+        "Only for TCP",
+        "Yes",
+        "No"
+      ],
+      "correct_index": 3,
+      "explanation": "A valid cached mapping can be reused.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "networking.ip_addressing",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-arp_remote_mac-1",
+        "family": "cog-arp_remote_mac-cache",
+        "components": [
+          "networking.ip_addressing.resolve_next_hop"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "arp_remote_mac"
+      }
+    },
+    {
+      "id": "cog-arp_remote_mac-ipv6_distinction",
+      "type": "mcq",
+      "topic": "ip addressing",
+      "difficulty": "medium",
+      "question": "Which mechanism ordinarily provides analogous local neighbor resolution for IPv6?",
+      "options": [
+        "TCP handshake",
+        "ARP for IPv4",
+        "IPv6 Neighbor Discovery",
+        "DNS alone"
+      ],
+      "correct_index": 2,
+      "explanation": "IPv6 uses Neighbor Discovery rather than IPv4 ARP.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "networking.ip_addressing",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-arp_remote_mac-1",
+        "family": "cog-arp_remote_mac-ipv6_distinction",
+        "components": [
+          "networking.ip_addressing.resolve_next_hop"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "arp_remote_mac"
+      }
+    },
+    {
+      "id": "cog-rank_add_without_overlap-same_person",
+      "type": "mcq",
+      "topic": "ordering ranking",
+      "difficulty": "medium",
+      "question": "A student is seventh from the top and fifth from the bottom in a line with no ties. How many students are there?",
+      "options": [
+        "12",
+        "11",
+        "13",
+        "10"
+      ],
+      "correct_index": 1,
+      "explanation": "7+5-1=11.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.ordering_ranking",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-rank_add_without_overlap-1",
+        "family": "cog-rank_add_without_overlap-same_person",
+        "components": [
+          "reasoning.ordering_ranking.double_counted_rank"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "rank_add_without_overlap",
+        "signals": {
+          "0": "rank_add_without_overlap"
+        }
+      }
+    },
+    {
+      "id": "cog-rank_add_without_overlap-single_person",
+      "type": "mcq",
+      "topic": "ordering ranking",
+      "difficulty": "medium",
+      "question": "A person is first from both ends of a uniquely ranked line. How many people are in it?",
+      "options": [
+        "1",
+        "0",
+        "3",
+        "2"
+      ],
+      "correct_index": 0,
+      "explanation": "The two ranks count the same single person.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.ordering_ranking",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-rank_add_without_overlap-1",
+        "family": "cog-rank_add_without_overlap-single_person",
+        "components": [
+          "reasoning.ordering_ranking.double_counted_rank"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "rank_add_without_overlap",
+        "signals": {
+          "3": "rank_add_without_overlap"
+        }
+      }
+    },
+    {
+      "id": "cog-rank_add_without_overlap-count_regions",
+      "type": "mcq",
+      "topic": "ordering ranking",
+      "difficulty": "medium",
+      "question": "A person is fourth from the front and sixth from the back. How many people are strictly in front and strictly behind?",
+      "options": [
+        "4 and 5",
+        "3 and 6",
+        "4 and 6",
+        "3 and 5"
+      ],
+      "correct_index": 3,
+      "explanation": "Each inclusive rank includes the person once.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.ordering_ranking",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-rank_add_without_overlap-1",
+        "family": "cog-rank_add_without_overlap-count_regions",
+        "components": [
+          "reasoning.ordering_ranking.double_counted_rank"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "rank_add_without_overlap",
+        "instruction": "For one person in a uniquely ordered line, the top rank counts everyone above plus the person. The bottom rank counts everyone below plus the same person. Add both ranks and subtract one to remove the duplicate."
+      }
+    },
+    {
+      "id": "cog-rank_add_without_overlap-total_trace",
+      "type": "mcq",
+      "topic": "ordering ranking",
+      "difficulty": "medium",
+      "question": "There are eight people before R and three after R. What is the total?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "correct_index": 2,
+      "explanation": "8+1+3=12.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.ordering_ranking",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-rank_add_without_overlap-1",
+        "family": "cog-rank_add_without_overlap-total_trace",
+        "components": [
+          "reasoning.ordering_ranking.double_counted_rank"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "rank_add_without_overlap",
+        "instruction": "For one person in a uniquely ordered line, the top rank counts everyone above plus the person. The bottom rank counts everyone below plus the same person. Add both ranks and subtract one to remove the duplicate."
+      }
+    },
+    {
+      "id": "cog-rank_add_without_overlap-reverse_rank",
+      "type": "mcq",
+      "topic": "ordering ranking",
+      "difficulty": "medium",
+      "question": "In a line of 24, a person is ninth from the front. What is their rank from the back?",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "14"
+      ],
+      "correct_index": 1,
+      "explanation": "24-9+1=16.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.ordering_ranking",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-rank_add_without_overlap-1",
+        "family": "cog-rank_add_without_overlap-reverse_rank",
+        "components": [
+          "reasoning.ordering_ranking.double_counted_rank"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "rank_add_without_overlap"
+      }
+    },
+    {
+      "id": "cog-rank_add_without_overlap-last_position",
+      "type": "mcq",
+      "topic": "ordering ranking",
+      "difficulty": "medium",
+      "question": "A person is last in a unique line of 18. What are their front and back ranks?",
+      "options": [
+        "18 and 1",
+        "17 and 1",
+        "1 and 18",
+        "18 and 0"
+      ],
+      "correct_index": 0,
+      "explanation": "The person is included in each rank.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.ordering_ranking",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-rank_add_without_overlap-1",
+        "family": "cog-rank_add_without_overlap-last_position",
+        "components": [
+          "reasoning.ordering_ranking.double_counted_rank"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "rank_add_without_overlap"
+      }
+    },
+    {
+      "id": "cog-rank_add_without_overlap-between_two",
+      "type": "mcq",
+      "topic": "ordering ranking",
+      "difficulty": "medium",
+      "question": "A is fourth and B ninth from the front in the same line. How many people stand strictly between them?",
+      "options": [
+        "6",
+        "3",
+        "5",
+        "4"
+      ],
+      "correct_index": 3,
+      "explanation": "9-4-1=4.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.ordering_ranking",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-rank_add_without_overlap-1",
+        "family": "cog-rank_add_without_overlap-between_two",
+        "components": [
+          "reasoning.ordering_ranking.double_counted_rank"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "rank_add_without_overlap"
+      }
+    },
+    {
+      "id": "cog-rank_add_without_overlap-ties_contract",
+      "type": "mcq",
+      "topic": "ordering ranking",
+      "difficulty": "medium",
+      "question": "If multiple people can share a competition rank, can the unique-line formula always determine group size from one person's ranks?",
+      "options": [
+        "Always if ranks are equal",
+        "Yes",
+        "No, the rank and tie convention must be specified",
+        "Only if ranks are odd"
+      ],
+      "correct_index": 2,
+      "explanation": "The formula relies on unique inclusive positions.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "reasoning.ordering_ranking",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-rank_add_without_overlap-1",
+        "family": "cog-rank_add_without_overlap-ties_contract",
+        "components": [
+          "reasoning.ordering_ranking.double_counted_rank"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "rank_add_without_overlap"
+      }
+    },
+    {
+      "id": "cog-mixed_coordinated_forms-gerund_list",
+      "type": "mcq",
+      "topic": "grammar",
+      "difficulty": "medium",
+      "question": "Choose the sentence with parallel task forms.",
+      "options": [
+        "The job involves testing, documenting and to deploy software.",
+        "The job involves testing, documenting and deploying software.",
+        "The job involves to test, documenting and deploying software.",
+        "The job involves test, documentation and to deploy software."
+      ],
+      "correct_index": 1,
+      "explanation": "All three coordinated tasks use gerunds.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "verbal.grammar",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-mixed_coordinated_forms-1",
+        "family": "cog-mixed_coordinated_forms-gerund_list",
+        "components": [
+          "verbal.grammar.parallel_verb_forms"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "mixed_coordinated_forms",
+        "signals": {
+          "0": "mixed_coordinated_forms"
+        }
+      }
+    },
+    {
+      "id": "cog-mixed_coordinated_forms-shared_infinitive",
+      "type": "mcq",
+      "topic": "grammar",
+      "difficulty": "medium",
+      "question": "Complete: We plan to collect data, validate records and ___ results.",
+      "options": [
+        "publish",
+        "published",
+        "publication",
+        "publishing"
+      ],
+      "correct_index": 0,
+      "explanation": "The shared infinitive marker to governs parallel base forms.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "verbal.grammar",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-mixed_coordinated_forms-1",
+        "family": "cog-mixed_coordinated_forms-shared_infinitive",
+        "components": [
+          "verbal.grammar.parallel_verb_forms"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "diagnostic",
+        "discriminator": "mixed_coordinated_forms",
+        "signals": {
+          "3": "mixed_coordinated_forms"
+        }
+      }
+    },
+    {
+      "id": "cog-mixed_coordinated_forms-noun_list",
+      "type": "mcq",
+      "topic": "grammar",
+      "difficulty": "medium",
+      "question": "Which completion preserves the noun list: The kit includes a cable, a charger and ___?",
+      "options": [
+        "adapting",
+        "adapt",
+        "to adapt",
+        "an adapter"
+      ],
+      "correct_index": 3,
+      "explanation": "Each coordinated item is a noun phrase.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "verbal.grammar",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-mixed_coordinated_forms-1",
+        "family": "cog-mixed_coordinated_forms-noun_list",
+        "components": [
+          "verbal.grammar.parallel_verb_forms"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "mixed_coordinated_forms",
+        "instruction": "Identify the grammatical role shared by items in a coordination. A list of tasks can use gerunds throughout or parallel base-form verbs under a shared infinitive marker. Preserve the sentence meaning; do not mechanically require identical endings for unrelated clauses."
+      }
+    },
+    {
+      "id": "cog-mixed_coordinated_forms-form_repair",
+      "type": "mcq",
+      "topic": "grammar",
+      "difficulty": "medium",
+      "question": "Repair: She enjoys reading, writing and to draw.",
+      "options": [
+        "She enjoys reading, write and drawing.",
+        "She enjoys to read, writing and drawing.",
+        "She enjoys reading, writing and drawing.",
+        "She enjoys read, writing and drawing."
+      ],
+      "correct_index": 2,
+      "explanation": "Enjoys takes the parallel gerund complements here.",
+      "assessment_only": false,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "verbal.grammar",
+        "estimated_minutes": 5
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-mixed_coordinated_forms-1",
+        "family": "cog-mixed_coordinated_forms-form_repair",
+        "components": [
+          "verbal.grammar.parallel_verb_forms"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "intervention",
+        "discriminator": "mixed_coordinated_forms",
+        "instruction": "Identify the grammatical role shared by items in a coordination. A list of tasks can use gerunds throughout or parallel base-form verbs under a shared infinitive marker. Preserve the sentence meaning; do not mechanically require identical endings for unrelated clauses."
+      }
+    },
+    {
+      "id": "cog-mixed_coordinated_forms-adjective_series",
+      "type": "mcq",
+      "topic": "grammar",
+      "difficulty": "medium",
+      "question": "Which sentence uses parallel adjectives?",
+      "options": [
+        "The interface is fast, reliable and to use easily.",
+        "The interface is fast, reliable and easy to use.",
+        "The interface is fast, reliability and easy to use.",
+        "The interface is speed, reliable and easy to use."
+      ],
+      "correct_index": 1,
+      "explanation": "Fast, reliable and easy to use all describe the interface.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "verbal.grammar",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-mixed_coordinated_forms-1",
+        "family": "cog-mixed_coordinated_forms-adjective_series",
+        "components": [
+          "verbal.grammar.parallel_verb_forms"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "mixed_coordinated_forms"
+      }
+    },
+    {
+      "id": "cog-mixed_coordinated_forms-modal",
+      "type": "mcq",
+      "topic": "grammar",
+      "difficulty": "medium",
+      "question": "Complete: The tool can detect errors, suggest fixes and ___ a report.",
+      "options": [
+        "generate",
+        "generated",
+        "generation",
+        "generating"
+      ],
+      "correct_index": 0,
+      "explanation": "The modal can governs each coordinated base-form verb.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "verbal.grammar",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-mixed_coordinated_forms-1",
+        "family": "cog-mixed_coordinated_forms-modal",
+        "components": [
+          "verbal.grammar.parallel_verb_forms"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "mixed_coordinated_forms"
+      }
+    },
+    {
+      "id": "cog-mixed_coordinated_forms-independent_clauses",
+      "type": "mcq",
+      "topic": "grammar",
+      "difficulty": "medium",
+      "question": "Is this sentence necessarily nonparallel: She writes reports, and her colleague tests software?",
+      "options": [
+        "Yes, because reports and software differ",
+        "Yes, because the verbs have different meanings",
+        "Yes, because both subjects must match",
+        "No, it coordinates two complete clauses"
+      ],
+      "correct_index": 3,
+      "explanation": "Parallel coordination does not require identical subjects or meanings.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "verbal.grammar",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-mixed_coordinated_forms-1",
+        "family": "cog-mixed_coordinated_forms-independent_clauses",
+        "components": [
+          "verbal.grammar.parallel_verb_forms"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "mixed_coordinated_forms"
+      }
+    },
+    {
+      "id": "cog-mixed_coordinated_forms-meaning_preservation",
+      "type": "mcq",
+      "topic": "grammar",
+      "difficulty": "medium",
+      "question": "Which revision preserves the tasks in: The intern is responsible for planning meetings, to prepare notes and sending reminders?",
+      "options": [
+        "The intern is responsible to meetings and notes.",
+        "The intern is responsible for meetings only.",
+        "The intern is responsible for planning meetings, preparing notes and sending reminders.",
+        "The intern prepares notes instead of planning meetings."
+      ],
+      "correct_index": 2,
+      "explanation": "The revised coordinated gerunds retain all three tasks.",
+      "assessment_only": true,
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "candidate_binding": {
+        "version": "research-1",
+        "skill_id": "verbal.grammar",
+        "estimated_minutes": 3
+      },
+      "cognitive_mapping": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-mixed_coordinated_forms-1",
+        "family": "cog-mixed_coordinated_forms-meaning_preservation",
+        "components": [
+          "verbal.grammar.parallel_verb_forms"
+        ]
+      },
+      "cognitive_protocol": {
+        "review_status": "UNVERIFIED",
+        "version": "cognitive-repair-v1",
+        "role": "retest",
+        "discriminator": "mixed_coordinated_forms"
+      }
+    }
+  ]
+}

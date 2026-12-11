@@ -4,7 +4,7 @@ from app.middleware.auth import get_current_user
 from app.database import get_session
 from sqlalchemy import select
 from uuid import UUID
-from app.models.gamification import GamificationProfile
+from app.models.gamification import Badge, GamificationProfile
 
 router = APIRouter(prefix="/api/v1/gamification", tags=["gamification"])
 
@@ -23,3 +23,16 @@ async def get_gamification_profile(user=Depends(get_current_user), session=Depen
 async def get_leaderboard(user=Depends(get_current_user)):
     """Get gamification leaderboard."""
     return {"leaderboard": []}
+
+@router.get("/badges")
+async def get_badges(user=Depends(get_current_user), session=Depends(get_session)):
+    """Read the active catalogue and the canonical profile's earned badge IDs."""
+    profile = await session.get(GamificationProfile, UUID(user["id"]))
+    earned = set(profile.badges or []) if profile else set()
+    rows = (await session.execute(select(Badge).where(Badge.is_active.is_(True)).order_by(Badge.badge_id))).scalars().all()
+    badges = [{"id": row.badge_id, "name": row.name, "description": row.description,
+               "earned": row.badge_id in earned} for row in rows]
+    known = {row.badge_id for row in rows}
+    badges.extend({"id": badge_id, "name": badge_id.replace("_", " ").title(),
+                   "description": None, "earned": True} for badge_id in sorted(earned - known))
+    return {"badges": badges}

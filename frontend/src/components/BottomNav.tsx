@@ -1,9 +1,8 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, BookOpen, Code2, MessageSquare, Menu, Trophy, Briefcase, Castle, Brain, Calendar, Lightbulb, Home, type LucideIcon } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Code2, MessageSquare, Menu, Briefcase, Castle, Brain, Calendar, Lightbulb, type LucideIcon } from 'lucide-react';
 import useAuthStore from '../store/authStore';
-import { useGamification } from '../hooks/useGamification';
 
 interface NavItem {
   to: string;
@@ -15,10 +14,9 @@ interface NavItem {
    Dashboard is the student's home base; Career lives in More → Your Journey. */
 const NAV_ITEMS: NavItem[] = [
   { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/hub', icon: Home, label: 'Home' },
-  { to: '/prepare', icon: BookOpen, label: 'Prepare' },
-  { to: '/practice', icon: Code2, label: 'Practice' },
-  { to: '/compete', icon: Trophy, label: 'Compete' },
+  { to: '/prepare?area=companies', icon: Briefcase, label: 'Placements' },
+  { to: '/prepare?area=journey', icon: BookOpen, label: 'Journey' },
+  { to: '/prepare?area=practice', icon: Code2, label: 'Practice' },
   { to: '#', icon: Menu, label: 'More' },
 ];
 
@@ -47,14 +45,11 @@ export default function BottomNav() {
   const location = useLocation();
   const { user } = useAuthStore();
   const [moreOpen, setMoreOpen] = useState(false);
-  const { startup } = useGamification();
 
   const hideOn = ['/', '/login', '/register', '/playground'];
   if (hideOn.includes(location.pathname)) return null;
   if (!user) return null;
 
-  const tier = startup?.tier as { color?: string; name?: string } | undefined;
-  const showLeague = tier && startup?.of;
 
   return (
     <>
@@ -94,26 +89,9 @@ export default function BottomNav() {
       )}
 
       <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-border bg-white shadow-[0_-4px_20px_rgba(17,33,27,0.06)] safe-area-bottom">
-        {showLeague && (
-          <Link
-            to="/rank"
-            className="block border-b border-border"
-            style={{ background: `${tier.color}10` }}
-          >
-            <div className="flex items-center justify-center gap-1.5 h-7 px-3 text-[10px] font-mono">
-              <Trophy size={11} style={{ color: tier.color }} />
-              <span className="font-bold" style={{ color: tier.color }}>{tier.name} League</span>
-              <span className="text-text-muted">
-                #{startup.rank} of {startup.of} · {startup.weekly_xp || 0} XP
-              </span>
-              {startup.promoted_next_week && <span className="text-primary-dark">&uarr; promoting</span>}
-              {startup.relegated_next_week && <span className="text-coral">&darr; relegation</span>}
-            </div>
-          </Link>
-        )}
         <div className="flex items-center justify-around h-16 px-1">
           {NAV_ITEMS.map(({ to, icon: Icon, label }) => {
-            const isActive = location.pathname === to || location.pathname.startsWith(to + '/');
+            const isActive = to.includes('?') ? location.pathname+location.search === to : location.pathname === to || location.pathname.startsWith(to + '/');
             const isMore = label === 'More';
             return (
               <Link

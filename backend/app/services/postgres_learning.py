@@ -29,7 +29,6 @@ from app.repositories.learning import (
     SkillRepository,
     MasterySnapshotRepository,
 )
-from app.services.mission_lifecycle import MissionState, transition as mission_transition
 from app.repositories.gamification import (
     GamificationProfileRepository,
     XPEventLedgerRepository,
@@ -451,10 +450,28 @@ class PostgresLearningService:
 
             # A caller-provided trust label is not a release authorization.
             eligible = False
+            context_check = None
             if skill_exists and activity_data.get("_bound_encounter") is True and activity_data.get("server_graded") is True:
                 from app.services.question_store import get_grading_question
-                released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment")
+                released = await get_grading_question(question_id, session=session, version=content_version, lock=True, allow_reserved=activity_type == "assessment", allow_protocol=source == "cognitive_repair_retest" and activity_type == "assessment", allow_cognitive_check=source == "released_assessment" and activity_type == "assessment")
                 eligible = bool(released and released.get("skill_id") == skill.name)
+                if released and "cognitive_protocol" in released:
+                    from app.models.learning import LearningSession
+                    from app.services.cognitive_protocol import protocol_item
+                    protocol_row = (await session.execute(select(LearningSession).where(
+                        LearningSession.id == assessment_session_id, LearningSession.user_id == user_id,
+                        LearningSession.state == "cognitive_repair_protocol")).scalar_one_or_none()
+                    current = (protocol_row.simulation_states or {}).get("current", {}) if protocol_row else {}
+                    mapping = protocol_item(released)
+                    eligible = bool(eligible and mapping and mapping["role"] == "retest"
+                        and current.get("item") == question_id and current.get("version") == content_version
+                        and current.get("encounter") == str(encounter_id_obj) and current.get("mapping") == mapping
+                        and (str(submitted_answer) == str(released["correct_index"])) == (score >= 7))
+                if released and "cognitive_check" in released:
+                    from app.services.cognitive_check_runtime import verified_check
+                    context_check = await verified_check(session,user_id,skill_uuid,released,
+                        assessment_session_id,encounter_id_obj,submitted_answer,score) if eligible else None
+                    eligible = bool(eligible and context_check is not None)
             independent = eligible and hints_used == 0 and attempt_number == 1 and existing_bkt is None
 
             # 2. Determine diagnosis codes (server-computed on failure)
@@ -505,6 +522,10 @@ class PostgresLearningService:
                     "difficulty": released.get("difficulty") if eligible else None,
                     "trust_status": "TRUSTED" if eligible else "UNVERIFIED",
                     "server_graded": eligible,
+                    **({"cognitive_check":context_check,
+                        "transfer_verified":bool(passed and context_check["kind"]=="transfer"),
+                        "retention_verified":bool(passed and context_check["kind"]=="retention")}
+                        if independent and context_check is not None else {}),
                     "verification_version": activity_data.get("verification_version"),
                     "source_bank": activity_data.get("source_bank"),
                     "assessment_session_id": str(assessment_session_id),
@@ -643,7 +664,9 @@ class PostgresLearningService:
                     existing_mission = await self.repair_repo.get_open_by_user_and_skill(
                         user_id, skill_uuid
                     )
-                    if not existing_mission:
+                    if existing_mission:
+                        repair_id = existing_mission.id
+                    else:
                         mission = await self.repair_repo.create({
                             "user_id": user_id,
                             "skill_id": skill_uuid,
@@ -667,60 +690,7 @@ class PostgresLearningService:
                     logger.exception("Repair write failed for %s", user_id)
                     raise
 
-            # ── Mission lifecycle transitions ──
-            # Completion driven by canonical activity completion, not client click.
-            # Start: first activity for a skill with a planned repair mission → in_progress
-            # Complete: passed activity for a skill with an in-progress repair mission → completed
-            if independent and activity_type == "retest" and passed and activity_data.get("retest_verified") is True:
-                try:
-                    open_mission = await self.repair_repo.get_open_by_user_and_skill(user_id, skill_uuid)
-                    if open_mission:
-                        now = datetime.now(timezone.utc)
-                        mission_state = MissionState(
-                            id=str(open_mission.id),
-                            content_id=str(open_mission.id),
-                            version="v1",
-                            status=open_mission.status or "planned",
-                            revision=getattr(open_mission, "revision", 0),
-                            session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                            started_at=open_mission.started_at,
-                            finished_at=open_mission.finished_at,
-                            evidence_id=str(evidence.id),
-                            actual_seconds=time_spent if time_spent > 0 else None,
-                        )
-                        if passed and mission_state.status == "in_progress":
-                            mission_state = mission_transition(
-                                mission_state,
-                                event="complete",
-                                expected_revision=mission_state.revision,
-                                now=now,
-                                session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                                evidence_id=str(evidence.id),
-                                actual_seconds=time_spent if time_spent > 0 else None,
-                                canonical_completion=True,
-                            )
-                            await self.repair_repo.update(str(open_mission.id), {
-                                "status": mission_state.status,
-                                "revision": mission_state.revision,
-                                "finished_at": mission_state.finished_at,
-                            })
-                        elif not passed and mission_state.status == "planned":
-                            mission_state = mission_transition(
-                                mission_state,
-                                event="start",
-                                expected_revision=mission_state.revision,
-                                now=now,
-                                session_id=str(encounter_id_obj) if encounter_id_obj else None,
-                                eligible=True,
-                            )
-                            await self.repair_repo.update(str(open_mission.id), {
-                                "status": mission_state.status,
-                                "revision": mission_state.revision,
-                                "session_id": str(encounter_id_obj) if encounter_id_obj else None,
-                                "started_at": mission_state.started_at,
-                            })
-                except Exception as exc:
-                    logger.warning("Mission lifecycle transition failed for %s: %s", user_id, exc)
+            # Repair closure requires close_cognitive_repair; never a caller-supplied flag.
 
             # 8. Gamification / XP — shares this session, never commits independently
             diamonds = 0
@@ -777,6 +747,68 @@ class PostgresLearningService:
     # ================================================================================
     # DUE REVIEWS — SRS cards due now
     # ================================================================================
+
+    async def close_cognitive_repair(self, user_id, mission_id, session_id):
+        """Canonical repair closure. Re-read owned durable evidence in the same transaction."""
+        from app.models.learning import LearningSession, Skill
+        from app.services.cognitive_protocol import next_stage, validate_history, PROTOCOL_VERSION
+        from app.services.cognitive_tutoring import RetestProof, evaluate_repair
+        from app.services.question_store import get_grading_question
+        from app.services.cognitive_protocol import protocol_item
+        await self.session.execute(select(User.id).where(User.id == user_id).with_for_update())
+        pair=(await self.session.execute(select(RepairMission,Skill.name).join(Skill,Skill.id==RepairMission.skill_id).where(
+            RepairMission.id==mission_id,RepairMission.user_id==user_id,
+            RepairMission.status.in_(["open","in_progress"])).with_for_update(of=RepairMission))).one_or_none()
+        if pair is None:
+            raise HTTPException(409,"Open owned repair required")
+        mission,skill=pair
+        row=(await self.session.execute(select(LearningSession).where(LearningSession.id==session_id,
+            LearningSession.user_id==user_id,LearningSession.state=="cognitive_repair_protocol",
+            LearningSession.lesson_id=="cognitive-repair:"+str(mission_id),
+            LearningSession.content_version==PROTOCOL_VERSION).with_for_update())).scalar_one_or_none()
+        if row is None:
+            raise HTTPException(409,"Owned protocol required")
+        history=(row.step_results or {}).get("history",[])
+        if not validate_history(history):
+            raise HTTPException(409,"Repair history failed validation")
+        stage,target=next_stage(history)
+        if stage!="complete":
+            raise HTTPException(409,"Repair proof incomplete")
+        review_index=max(i for i,h in enumerate(history) if h["role"]=="intervention" and h["correct"] is True)
+        # Revalidate the content versions, role, family and discriminator for the complete route.
+        for h in history:
+            q=await get_grading_question(h["item"],session=self.session,version=h["version"],
+                lock=True,allow_reserved=True,allow_protocol=True)
+            m=protocol_item(q) if q else None
+            if not m or q["skill_id"]!=skill or (m["role"],m["family"],m["discriminator"])!=(h["role"],h["family"],h["discriminator"]):
+                raise HTTPException(409,"Repair proof release changed")
+            if (h["option"] == str(q["correct_index"])) != h["correct"] or m["signals"].get(h["option"]) != h.get("signal"):
+                raise HTTPException(409,"Repair proof response mismatch")
+        proofs=[]
+        for h in history[review_index+1:]:
+            if h["role"]!="retest" or not h.get("attempt_id"):
+                continue
+            attempt=(await self.session.execute(select(LearningAttempt).where(
+                LearningAttempt.id==UUID(h["attempt_id"]),LearningAttempt.user_id==user_id,
+                LearningAttempt.skill_id==mission.skill_id,LearningAttempt.assessment_session_id==row.id,
+                LearningAttempt.encounter_id==UUID(h["encounter"]),LearningAttempt.question_id==h["item"],
+                LearningAttempt.evidence_type=="independent",LearningAttempt.attempt_number==1
+            ))).scalar_one_or_none()
+            meta=attempt.attempt_metadata or {} if attempt else {}
+            if not attempt or meta.get("server_graded") is not True or meta.get("source")!="cognitive_repair_retest" or meta.get("content_version")!=h["version"]:
+                raise HTTPException(409,"Canonical retest evidence missing")
+            proofs.append(RetestProof(str(user_id),str(mission_id),skill,h["discriminator"],
+                h["item"],h["family"],h["version"],str(attempt.id),datetime.fromisoformat(h["at"]),
+                attempt.passed,0,True,True))
+        result=evaluate_repair(learner=str(user_id),mission=str(mission_id),skill=skill,discriminator=target,
+            reviewed_at=datetime.fromisoformat(history[review_index]["at"]),
+            exposed_items={h["item"] for h in history[:review_index+1]},
+            exposed_families={h["family"] for h in history[:review_index+1]},proofs=proofs)
+        if result["status"]!="candidate_resolution":
+            raise HTTPException(409,"Independent repair proof incomplete")
+        mission.status="completed"
+        mission.completed_at=datetime.now(timezone.utc)
+        await self.session.flush()
 
     async def get_due_reviews(self, user_id: UUID, limit: int = 5) -> List[Dict[str, Any]]:
         """Get due spaced-repetition cards for a user."""

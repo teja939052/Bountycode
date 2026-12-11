@@ -14,7 +14,7 @@ dict format are unchanged.
 """
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from datetime import date, timedelta, datetime
 from zoneinfo import ZoneInfo
 from collections import Counter
@@ -39,7 +39,8 @@ from app.content.lesson_player_adapter import adapt_for_lesson_player
 from app.services.skill_taxonomy import is_canonical, all_canonical_ids, graph_skill_id
 from app.services.question_store import find as released_questions
 from app.services.released_assessment import catalog as assessment_catalog
-from app.models.learning import Skill, LearningSession
+from app.models.learning import Skill, LearningSession, ReviewCard, RepairMission
+from app.services.learning_continuity import completed_checks, check_priority, CHECK_VERSION, adaptive_difficulty
 from app.services.formative_progress import project_history, STATE as FORMATIVE_LESSON_STATE
 from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
@@ -170,7 +171,7 @@ class DailyPlanner:
         user_id: str,
         study_budget_minutes: Optional[int] = None,
         target_date: Optional[date] = None,
-        *, snapshot: Optional[dict] = None,
+        *, snapshot: Optional[dict] = None, shadow_result: Optional[dict] = None,
     ) -> DailyPlan:
         """Generate a personalized daily study plan.
 
@@ -190,6 +191,8 @@ class DailyPlanner:
         if selected is None:
             selected = ([{"company_id": legacy_target[0], "role_id": legacy_target[1] or "general", "deadline": None}]
                         if legacy_target else [])
+        if preferences.get("preparation_goal", "placements") != "placements":
+            selected = []
         targets: List[Target] = []
         display_targets = []
         for item in selected:
@@ -207,7 +210,7 @@ class DailyPlanner:
                 targets.append(Target(company, role, deadline, skill_weights))
 
         history = project_history(snapshot.get("history", ()), snapshot["records"], day=target_date)
-        existing = history["existing"]
+        existing = (*history["existing"], *completed_checks(snapshot.get("assessment_history", ()), target_date))
 
         # ── Budget ─────────────────────────────────────────────────────
         weekly = preferences.get("weekday_minutes")
@@ -215,9 +218,7 @@ class DailyPlanner:
         override, revision = saved_budget(snapshot.get("onboarding"), target_date)
         budget = (default_budget if override is None else override) if study_budget_minutes is None else study_budget_minutes
 
-        # ── Due reviews and open repairs (async, own sessions) ─────────
-        # These obligations are not scheduled until their launch bindings exist.
-        # Do not run unused database queries seven times per forecast.
+        # Due reviews and repair steps use the current owned snapshot.
 
         # ── Language ───────────────────────────────────────────────────
         language = preferences.get("language", "python")
@@ -225,8 +226,32 @@ class DailyPlanner:
             language = "python"
 
         # ── Catalog records: real versioned content ────────────────────
+        raw_deadline = preferences.get("preparation_deadline")
+        general_deadline = date.fromisoformat(raw_deadline) if raw_deadline else None
         forecast_excluded = snapshot.get("forecast_excluded", frozenset())
-        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded]
+        from app.services.study_horizon import scope_skills
+        scope = scope_skills(preferences) if general_deadline is not None or preferences.get("preparation_goal") else None
+        records = [r for r in snapshot["records"] if r.action_id not in forecast_excluded
+                   and (scope is None or r.skill_id in scope)]
+        # Repairs are live obligations, not speculative future curriculum.
+        if target_date == datetime.now(ZoneInfo("Asia/Kolkata")).date():
+            for step in snapshot.get("repair_steps", ()):
+                aid="repair-step:"+step["mission_id"]
+                if aid in forecast_excluded:
+                    continue
+                records.append(CatalogRecord(action_id=aid,content_id=step["mission_id"],
+                    version=step["version"],skill_id=step["skill_id"],domain=step["skill_id"].split(".",1)[0],
+                    kind="repair",minutes=step["minutes"],trust="TRUSTED",publication="PUBLISHED",
+                    available=True,quality=1.,difficulty_fit=1.,repair_urgency=1.,obligation_id=step["mission_id"]))
+        # Due retrieval uses fresh reserved checks, not a repeated known answer.
+        # An open repair raises its skill priority; this does not certify repair closure.
+        prioritized = []
+        for r in records:
+            if r.kind == "assessment":
+                due, repair = check_priority(r.skill_id, snapshot.get("due_by_skill", {}), snapshot.get("repair_skills", set()), target_date)
+                r = replace(r, retention_urgency=max(due,r.retention_urgency), repair_urgency=repair)
+            prioritized.append(r)
+        records = prioritized
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
@@ -245,28 +270,30 @@ class DailyPlanner:
             taught_skills=history["taught_skills"],
             practiced_skills=history["practiced_skills"],
             completed_content=history["completed_content"],
+            general_deadline=general_deadline,
+            **({"shadow_result": shadow_result} if shadow_result is not None else {}),
         )
 
         # ── Convert Schedule → DailyPlan (backward-compatible format) ──
         by_id = {r.action_id: r for r in snapshot["records"]}
         tasks: List[DailyTask] = [DailyTask(
             id=m.action_id, type=m.kind, title=((get_lesson_dict(m.content_id) or {}).get("title", m.content_id)
-                if m.kind == "lesson" else snapshot["question_titles"].get(m.content_id, "Guided practice")),
-            description=m.content_id, reason="Completed formative activity; estimated minutes only",
+                if m.kind == "lesson" else "Independent check: " + m.skill_id if m.kind == "assessment" else "Guided repair: " + m.skill_id if m.kind == "repair" else snapshot["question_titles"].get(m.content_id, "Guided practice")),
+            description=m.content_id, reason="Recorded completed activity; estimated minutes only",
             estimated_minutes=m.accounted_minutes, skill_id=m.skill_id, domain=m.domain,
-            content_id=m.content_id, content_version=by_id[m.action_id].version, status="completed")
+            content_id=m.content_id, content_version=CHECK_VERSION if m.kind == "assessment" else "cognitive-repair-v1" if m.kind == "repair" else by_id[m.action_id].version, status="completed")
             for m in existing]
         for mission in schedule.missions:
             tasks.append(DailyTask(
                 id=mission.action_id,
                 type=mission.kind,
-                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
+                title=((get_lesson_dict(mission.content_id) or {}).get("title", mission.content_id) if mission.kind == "lesson" else ("Independent check: " + mission.skill_id if mission.kind == "assessment" else "Kestrel repair: " + mission.skill_id.replace("_"," ").replace("."," · ") if mission.kind == "repair" else snapshot["question_titles"].get(mission.content_id, "Guided practice"))),
                 description=mission.content_id,
                 reason="; ".join(mission.reason),
                 estimated_minutes=mission.estimated_minutes,
                 skill_id=mission.skill_id,
                 priority="high" if mission.action_id == schedule.next_action_id else "medium",
-                to=(f"/lessons/{mission.content_id}" if mission.kind == "lesson" else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "assessment" else f"/prepare/practice/{mission.content_id}" if mission.kind == "practice" else None),
+                to=(f"/lessons/{mission.content_id}" if mission.kind == "lesson" else f"/prepare/assessment/{mission.skill_id}" if mission.kind == "assessment" else f"/prepare/practice/{mission.content_id}" if mission.kind == "practice" else f"/repair/{mission.skill_id}?mission={mission.content_id}" if mission.kind == "repair" else None),
                 content_id=mission.content_id,
                 content_version=mission.content_version,
                 domain=mission.domain,
@@ -292,7 +319,7 @@ class DailyPlanner:
             accounted_minutes=schedule.accounted_minutes,
             targets=display_targets,
             excluded=dict(schedule.excluded),
-            eligible_catalog_count=len(snapshot["records"]),
+            eligible_catalog_count=len(records),
             revision=revision,
         )
 
@@ -336,10 +363,23 @@ class DailyPlanner:
                 LearningSession.user_id == UUID(user_id), LearningSession.completed.is_(True),
                 LearningSession.state.in_([FORMATIVE_LESSON_STATE, "formative_practice"])
             ))).scalars().all()
+            assessment_history = (await session.execute(select(LearningSession).where(
+                LearningSession.user_id == UUID(user_id), LearningSession.state.in_(["independent_assessment","cognitive_repair_protocol"])
+            ))).scalars().all()
+            review_rows = (await session.execute(select(ReviewCard.problem_id, ReviewCard.next_review).where(
+                ReviewCard.user_id == UUID(user_id)
+            ))).all()
+            skill_names = {str(sid): name for sid,name in (await session.execute(select(Skill.id, Skill.name).where(Skill.is_active.is_(True)))).all()}
+            due_by_skill = {skill_names[key]: due for key,due in review_rows if key in skill_names}
+            repair_skills = set((await session.execute(select(Skill.name).join(RepairMission, RepairMission.skill_id == Skill.id).where(
+                RepairMission.user_id == UUID(user_id), RepairMission.status.in_(["open", "in_progress"]), Skill.is_active.is_(True)
+            ))).scalars().all())
             questions = await released_questions(session=session)
             checks = await assessment_catalog(session, UUID(user_id))
+            from app.services.cognitive_repair_runtime import available_repair_steps
+            repair_steps = await available_repair_steps(session, UUID(user_id))
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
-        return {"onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows}
+        return {"onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
 
     # ── Helpers ────────────────────────────────────────────────────────
 
@@ -445,7 +485,7 @@ class DailyPlanner:
                 action_id=f"lesson_{lesson_id}", content_id=slug, version=str(version),
                 skill_id=skill_id, domain=skill_id.split(".", 1)[0], kind="lesson",
                 minutes=minutes, trust=trust, publication=publication, available=True,
-                quality=0.9, difficulty_fit=self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences, skill_id.split(".", 1)[0]),
+                quality=0.9, difficulty_fit=adaptive_difficulty(self._difficulty_fit(lesson.get("difficulty", "beginner"), preferences, skill_id.split(".", 1)[0]), lesson.get("difficulty","beginner"), skill_by_id.get(skill_id)),
                 prerequisites=tuple(sorted(prereqs)), language=language,
             ))
         return records
@@ -456,6 +496,7 @@ class DailyPlanner:
         from the lesson handoff; no compulsory upfront diagnosis.
         """
         records = []
+        skill_by_id = {s["skill_id"]: s for s in skills}
         for q in questions:
             sid = q.get("skill_id")
             if sid not in installed or not is_canonical(sid) or q.get("format") != "single":
@@ -472,7 +513,7 @@ class DailyPlanner:
             records.append(CatalogRecord(action_id="practice_" + q["id"], content_id=q["id"],
                 version=q["version"], skill_id=sid, domain=sid.split(".",1)[0], kind="practice",
                 minutes=mins, trust="TRUSTED", publication="PUBLISHED", available=True,
-                quality=.9, difficulty_fit=self._difficulty_fit(q.get("difficulty","beginner"),preferences,sid.split(".",1)[0]),
+                quality=.9, difficulty_fit=adaptive_difficulty(self._difficulty_fit(q.get("difficulty","beginner"),preferences,sid.split(".",1)[0]), q.get("difficulty","beginner"), skill_by_id.get(sid)),
                 prerequisites=prereqs, language=lang))
         # A skill-level assessment catalog delegates item selection to the
         # owned assessment runtime. It does not expose reserved question IDs.
@@ -484,6 +525,7 @@ class DailyPlanner:
                 version="assessment-session-v1", skill_id=sid, domain=sid.split(".",1)[0], kind="assessment",
                 minutes=5, trust="TRUSTED", publication="PUBLISHED", available=True,
                 quality=.9, difficulty_fit=.8,
+                retention_urgency=.8 if check.get("next_kind")=="retention" else 0.,
                 prerequisites=tuple(SKILL_PREREQUISITES.get(sid, {}).get("prerequisites", []))))
         return records
 
@@ -565,7 +607,7 @@ def serialize_daily_plan(plan: DailyPlan) -> dict:
         "date": plan.date,
         "budget_minutes": plan.study_budget_minutes,
         "accounted_minutes": plan.accounted_minutes,
-        "accounting_mode": "completed_formative_estimates",
+        "accounting_mode": "completed_activity_estimates",
         "scheduled_minutes": plan.total_estimated_minutes,
         "unallocated_minutes": max(0, plan.study_budget_minutes - plan.accounted_minutes - plan.total_estimated_minutes),
         "over_budget_minutes": max(0, plan.accounted_minutes - plan.study_budget_minutes),

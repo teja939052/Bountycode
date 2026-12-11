@@ -1,3 +1,5 @@
+import LessonMilestone from '../components/learning/LessonMilestone';
+import ConceptExperiment from '../components/learning/ConceptExperiment';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
 import LanguageTeachingLab, {type LanguageLenses, resolveTeachingLanguage} from "../components/learning/LanguageTeachingLab";
 import LessonLearningHandoff from "../components/learning/LessonLearningHandoff";
@@ -37,7 +39,6 @@ import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBui
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
-const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
 type Step = {
@@ -468,7 +469,7 @@ export default function LessonPlayer() {
       });
       setAssessmentResult(result);
       setAssessmentError(result.passed
-        ? "Knowledge check passed. Verified completion and mastery are not recorded by this check."
+        ? ""
         : "Review the explanations and retry the knowledge check.");
     } catch (error: any) {
       setAssessmentError(error?.message || "Unable to check answers.");
@@ -499,7 +500,7 @@ export default function LessonPlayer() {
         <p className="text-text-secondary mb-4">
           The lesson "{lessonSlug}" could not be loaded.
         </p>
-        <Link to="/academy" className="text-brand-sky hover:underline">
+        <Link to="/prepare?area=journey" className="text-brand-sky hover:underline">
           Back to Learn
         </Link>
       </div>
@@ -578,7 +579,7 @@ export default function LessonPlayer() {
     const questions = lesson.assessment?.questions || [];
     const allAnswered = questions.length > 0 && questions.every((_, index) => assessmentAnswers[String(index)] !== undefined);
     return (
-      <div className="max-w-2xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 py-6">
         <div className="mb-6">
           <Link to="/academy" className="inline-flex items-center gap-1 text-xs text-text-secondary hover:text-text-primary">
             <ArrowLeft size={12} /> Learn
@@ -591,7 +592,7 @@ export default function LessonPlayer() {
         </div>
 
         {assessmentError && (
-          <div role="alert" className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-200">
+          <div role="alert" className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900">
             {assessmentError}
           </div>
         )}
@@ -610,9 +611,9 @@ export default function LessonPlayer() {
                     const isChosen = chosen === optionIndex;
                     const style = result
                       ? isCorrect
-                        ? "border-green-500/50 bg-green-500/10 text-green-200"
+                        ? "border-green-500/50 bg-green-500/10 text-green-800"
                         : isChosen
-                          ? "border-red-500/50 bg-red-500/10 text-red-200"
+                          ? "border-red-500/50 bg-red-500/10 text-red-800"
                           : "border-slate-200 bg-slate-100 text-text-secondary"
                       : isChosen
                         ? "border-brand-sky/50 bg-brand-sky/10 text-brand-sky"
@@ -641,7 +642,8 @@ export default function LessonPlayer() {
           })}
         </div>
 
-        {assessmentResult?.passed && <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug}/>}
+        {assessmentResult?.passed&&assessmentResult.formative_progress_saved===true&&<LessonMilestone title={lesson.title}/>}
+        {assessmentResult?.passed && <LessonLearningHandoff key={lessonSlug} lessonSlug={lessonSlug} saved={assessmentResult.formative_progress_saved}/>}
         {assessmentResult && !assessmentResult.passed && (
           <div className="flex flex-col gap-2">
             <button
@@ -651,14 +653,14 @@ export default function LessonPlayer() {
                 setAssessmentResult(null);
                 setAssessmentError("");
               }}
-              className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-200"
+              className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm font-semibold text-amber-900"
             >
               Practise these questions again
             </button>
             <button
               type="button"
               onClick={() => {setPhase("learn"); setCurrentStep(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
-              className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/20"
+              className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-500/20"
             >
               <Rocket size={14} className="mr-2" />
               Review this skill
@@ -684,7 +686,6 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
-  const showFoundationLab = import.meta.env.VITE_FOUNDATION_LABS_PREVIEW === "true" && currentStep === 0 && step.step_type === "explain" && (lesson.teaching_mode == null || lesson.teaching_mode === "interactive_lab");
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
     candidate.step_id && candidate.content && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(candidate.step_type as string)
   );
@@ -708,7 +709,7 @@ export default function LessonPlayer() {
     : `Use the compiler for independent solutions in ${preferredLanguageLabel}.`;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-8">
+    <div className="max-w-3xl mx-auto px-4 py-8">
       <div className="mb-6">
         {resumedFromStep && (
           <p className="mb-3 rounded-lg border border-brand-sky/20 bg-brand-sky/5 px-3 py-2 text-xs text-brand-sky">
@@ -753,22 +754,22 @@ export default function LessonPlayer() {
         </div>
       </div>
 
-      <section className="mb-4 rounded-2xl border border-brand-sky/20 bg-brand-sky/5 p-4">
-        <p className="text-[10px] font-mono uppercase tracking-wider text-brand-sky">Your learning mode · {learningMode.label}</p>
+      <details className="mb-4 rounded-xl border border-emerald-200 bg-white p-3">
+        <summary className="cursor-pointer text-sm font-medium text-emerald-800">Lesson context · {learningMode.label}</summary>
         <p className="mt-1 text-sm leading-6 text-text-primary">{learningMode.description}</p>
         <p className="mt-2 text-xs leading-5 text-text-secondary">Preferred coding language: {preferredLanguageLabel}. {languageGuidance}</p>
-      </section>
+      </details>
 
       {lesson.quest && (
-        <section className="mb-4 overflow-hidden rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-500/10 via-surface-base/80 to-surface-base/80 p-4">
+        <section className="mb-4 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50 p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-violet-300">Story mission · {lesson.quest.chapter || "Academy quest"}</p>
-            {lesson.quest.rank && <span className="rounded-full border border-violet-300/20 bg-violet-300/10 px-2.5 py-1 text-[10px] font-semibold text-violet-200">{lesson.quest.rank}</span>}
+            <p className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800">Story mission · {lesson.quest.chapter || "Academy quest"}</p>
+            {lesson.quest.rank && <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-800">{lesson.quest.rank}</span>}
           </div>
           {lesson.quest.story && <p className="mt-3 text-sm leading-6 text-text-primary">{lesson.quest.story}</p>}
           {lesson.quest.mission && (
-            <div className="mt-3 rounded-xl border border-slate-200 bg-black/10 p-3">
-              <p className="text-[10px] font-bold uppercase tracking-wider text-violet-200">Your mission</p>
+            <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Your mission</p>
               <p className="mt-1 text-sm leading-6 text-text-primary">{lesson.quest.mission}</p>
             </div>
           )}
@@ -778,7 +779,7 @@ export default function LessonPlayer() {
               <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
                 {lesson.quest.success_criteria.map((criterion, index) => (
                   <li key={index} className="flex gap-2 text-xs leading-5 text-text-secondary">
-                    <span className="font-mono text-violet-300">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="font-mono text-emerald-800">{String(index + 1).padStart(2, "0")}</span>
                     {criterion}
                   </li>
                 ))}
@@ -822,7 +823,7 @@ export default function LessonPlayer() {
             ) : null}
             {lesson.common_misconceptions?.length ? (
               <div><h3 className="text-xs font-bold uppercase tracking-wider text-brand-sky">Common mistakes to avoid</h3><div className="mt-2 space-y-2">{lesson.common_misconceptions.map((item, index) => (
-                <div key={index} className="rounded-xl bg-amber-500/5 p-3"><p className="text-xs font-semibold text-amber-200">Misconception: {item.misconception}</p><p className="mt-1 text-xs leading-5 text-text-secondary">Correct idea: {item.correction}</p></div>
+                <div key={index} className="rounded-xl bg-amber-500/5 p-3"><p className="text-xs font-semibold text-amber-900">Misconception: {item.misconception}</p><p className="mt-1 text-xs leading-5 text-text-secondary">Correct idea: {item.correction}</p></div>
               ))}</div></div>
             ) : null}
             {lesson.company_applications?.length ? (
@@ -846,12 +847,12 @@ export default function LessonPlayer() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.2 }}
-          className="rounded-2xl border border-slate-200 bg-surface-base/80 p-6"
+          className="rounded-2xl border border-[#d7e5dc] bg-white p-4 sm:p-7"
         >
           <div className="flex items-start justify-between gap-3 mb-4">
             <div>
               <span className="text-[10px] font-mono uppercase tracking-wider text-brand-sky">
-                {step.step_type}
+                {({explain:"Understand",interactive:"Experiment",practice:"Apply",predict_output:"Predict",fill_blank:"Build",order_steps:"Construct",code_lab:"Implement",sql_lab:"Query",debug_choice:"Debug",api_scenario:"Apply",ct_interactive:"Experiment",assessment:"Check"} as Record<string,string>)[step.step_type]??"Explore"}
               </span>
               <h2 className="text-lg font-bold mt-1">{step.title}</h2>
             </div>
@@ -866,7 +867,8 @@ export default function LessonPlayer() {
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
-          {showFoundationLab && <Suspense fallback={<p role="status">Loading learning lab…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+
+          {currentStep===0&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
@@ -883,7 +885,7 @@ export default function LessonPlayer() {
 
           {step.log_output && (
             <div className="mb-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-4">
-              <p className="mb-2 text-[10px] font-mono uppercase tracking-wider text-amber-200">Observed log</p>
+              <p className="mb-2 text-[10px] font-mono uppercase tracking-wider text-amber-900">Observed log</p>
               <pre className="overflow-x-auto whitespace-pre-wrap text-xs leading-5 text-amber-100">{step.log_output}</pre>
             </div>
           )}
@@ -904,7 +906,7 @@ export default function LessonPlayer() {
 
           {step.tip && (
             <div className="rounded-xl border border-yellow-500/30 bg-yellow-500/10 p-3 mb-4">
-              <p className="text-xs text-yellow-200">💡 {step.tip}</p>
+              <p className="text-xs text-amber-900">💡 {step.tip}</p>
             </div>
           )}
 
@@ -914,7 +916,7 @@ export default function LessonPlayer() {
                 type="button"
                 onClick={() => setHintsRevealed((count) => Math.min(count + 1, step.hints!.length))}
                 disabled={hintsRevealed >= step.hints.length}
-                className="text-xs font-semibold text-yellow-200 disabled:opacity-50"
+                className="text-xs font-semibold text-amber-900 disabled:opacity-50"
               >
                 {hintsRevealed >= step.hints.length ? "All hints revealed" : `Reveal hint ${hintsRevealed + 1} of ${step.hints.length}`}
               </button>
@@ -924,7 +926,7 @@ export default function LessonPlayer() {
             </div>
           )}
           {stepError && (
-            <p role="alert" className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-200">
+            <p role="alert" className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-800">
               {stepError}
             </p>
           )}
@@ -1375,11 +1377,11 @@ export default function LessonPlayer() {
                 <Loader2 className="inline h-4 w-4 animate-spin" />
               ) : currentStep === lesson.steps.length - 1 ? (
                 <>
-                  Finish <Trophy size={14} className="inline ml-1" />
+                  Knowledge check <Trophy size={14} className="inline ml-1" />
                 </>
               ) : (
                 <>
-                  Next <ChevronRight size={14} className="inline ml-1" />
+                  Continue <ChevronRight size={14} className="inline ml-1" />
                 </>
               )}
             </button>
