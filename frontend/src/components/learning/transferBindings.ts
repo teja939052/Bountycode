@@ -1,3 +1,4 @@
+import {batch12BTransfer} from "./batch12BBindings";
 import {batch12ATransfer} from "./batch12ABindings";
 import {batch11ProgrammingTransfer} from "./batch11ProgrammingBindings";
 import {batch11CoreTransfer} from "./batch11CoreBindings";
@@ -8,6 +9,7 @@ export const transferBindings:Readonly<Record<string,TransferBinding>>={
   ...batch11ProgrammingTransfer,
   ...batch11CoreTransfer,
   ...batch12ATransfer,
+  ...batch12BTransfer,
   "kinetic.beginner.computer-model.01.v1": {
     "planningId": "expand.foundation.computer-model.01",
     "skillId": "cs_fundamentals.computer_architecture",
