@@ -21014,6 +21014,2624 @@
       ],
       "correct_index": 1,
       "explanation": "Ephemeral key agreement prevents the later long-term key compromise alone from reconstructing old session keys."
+    },
+    {
+      "id": "concept.interview.expand.sql.014.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Column aliases",
+      "difficulty": "medium",
+      "skill_id": "sql.select_projection",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.select_projection",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.014.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.014",
+        "skill_id": "sql.select_projection"
+      },
+      "question": "A report must show the column total_price under the output heading revenue without renaming the stored column. Which projection works?",
+      "options": [
+        "total_price AS revenue",
+        "revenue AS total_price",
+        "ALTER total_price revenue",
+        "WHERE total_price = revenue"
+      ],
+      "correct_index": 0,
+      "explanation": "AS assigns an output alias without changing the table schema."
+    },
+    {
+      "id": "concept.interview.expand.sql.015.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Arithmetic projections",
+      "difficulty": "medium",
+      "skill_id": "sql.select_projection",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.select_projection",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.015.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.015",
+        "skill_id": "sql.select_projection"
+      },
+      "question": "An order row has unit_price=12 and quantity=4. What does SELECT unit_price * quantity AS amount return for it?",
+      "options": [
+        "16",
+        "48",
+        "3",
+        "12"
+      ],
+      "correct_index": 1,
+      "explanation": "The projection multiplies the values in the same row."
+    },
+    {
+      "id": "concept.interview.expand.sql.016.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Conditional projections",
+      "difficulty": "medium",
+      "skill_id": "sql.select_projection",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.select_projection",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.016.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.016",
+        "skill_id": "sql.select_projection"
+      },
+      "question": "A report must output 'pass' for score >= 60 and 'retry' otherwise. Which SQL expression fits?",
+      "options": [
+        "WHERE score >= 60",
+        "CASE WHEN score >= 60 THEN 'pass' ELSE 'retry' END",
+        "COALESCE(score, 60)",
+        "COUNT(score >= 60)"
+      ],
+      "correct_index": 1,
+      "explanation": "CASE constructs a conditional value for each row."
+    },
+    {
+      "id": "concept.interview.expand.sql.017.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Null fallback projection",
+      "difficulty": "medium",
+      "skill_id": "sql.select_projection",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.select_projection",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.017.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.017",
+        "skill_id": "sql.select_projection"
+      },
+      "question": "A profile's preferred_name is NULL and legal_name is 'Ravi'. What does COALESCE(preferred_name, legal_name, 'Guest') return?",
+      "options": [
+        "Guest",
+        "Ravi",
+        "NULL",
+        "preferred_name"
+      ],
+      "correct_index": 1,
+      "explanation": "COALESCE returns the first non-NULL argument."
+    },
+    {
+      "id": "concept.interview.expand.sql.018.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Inclusive range predicate",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.018.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.018",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "Which numeric values satisfy WHERE marks BETWEEN 40 AND 60?",
+      "options": [
+        "50 only",
+        "40, 50 and 60",
+        "40 and 50 only",
+        "50 and 60 only"
+      ],
+      "correct_index": 1,
+      "explanation": "BETWEEN includes both endpoints."
+    },
+    {
+      "id": "concept.interview.expand.sql.019.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Finite-list membership",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.019.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.019",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "An order filter must match only status 'paid' or 'shipped'. Which predicate is equivalent to those two equality conditions joined by OR?",
+      "options": [
+        "status = ('paid','shipped')",
+        "status BETWEEN 'paid' AND 'shipped'",
+        "status NOT IN ('paid','shipped')",
+        "status IN ('paid','shipped')"
+      ],
+      "correct_index": 3,
+      "explanation": "IN tests membership in the listed values."
+    },
+    {
+      "id": "concept.interview.expand.sql.020.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Pattern wildcard predicate",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.020.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.020",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "Under case-sensitive LIKE matching, which name matches LIKE 'A_b%'?",
+      "options": [
+        "Abacus",
+        "AXBeta",
+        "BetaAb",
+        "Axbeta"
+      ],
+      "correct_index": 3,
+      "explanation": "The underscore matches exactly one character and percent matches any trailing sequence."
+    },
+    {
+      "id": "concept.interview.expand.sql.021.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Explicit absence predicate",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.021.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.021",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "A table stores SQL NULL for a missing delivery date. Which WHERE predicate selects these rows?",
+      "options": [
+        "delivered_at = NULL",
+        "delivered_at <> NULL",
+        "delivered_at = ''",
+        "delivered_at IS NULL"
+      ],
+      "correct_index": 3,
+      "explanation": "SQL NULL requires IS NULL; ordinary equality against NULL yields UNKNOWN."
+    },
+    {
+      "id": "concept.interview.expand.sql.022.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Conjunction of predicates",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.022.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.022",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "A promotion applies only to customers whose region is 'South' and whose spend exceeds 500. Which condition matches this requirement?",
+      "options": [
+        "region = 'South' OR spend > 500",
+        "NOT(region = 'South' AND spend > 500)",
+        "region = 'South' AND spend > 500",
+        "spend >= 500 OR region = 'South'"
+      ],
+      "correct_index": 2,
+      "explanation": "AND requires both predicates to be TRUE."
+    },
+    {
+      "id": "concept.interview.expand.sql.023.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Alternative predicates",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.023.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.023",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "A ticket should be selected if it is urgent, assigned to team 7, or both. Which filter is correct?",
+      "options": [
+        "urgent = TRUE AND team_id = 7",
+        "urgent = TRUE OR team_id = 7",
+        "urgent = FALSE AND team_id = 7",
+        "NOT(urgent = TRUE OR team_id = 7)"
+      ],
+      "correct_index": 1,
+      "explanation": "SQL OR includes rows meeting either or both conditions."
+    },
+    {
+      "id": "concept.interview.expand.sql.024.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Negation of unknown",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.024.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.024",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "A row has price=NULL. What is the truth value of NOT(price > 100) in standard SQL three-valued logic?",
+      "options": [
+        "TRUE",
+        "UNKNOWN",
+        "FALSE",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "Comparison with NULL is UNKNOWN and NOT UNKNOWN remains UNKNOWN."
+    },
+    {
+      "id": "concept.interview.expand.sql.025.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Control logical precedence",
+      "difficulty": "medium",
+      "skill_id": "sql.where_filtering",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.where_filtering",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.025.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.025",
+        "skill_id": "sql.where_filtering"
+      },
+      "question": "Return active users only if they are admins or editors. Which predicate makes the intended grouping explicit?",
+      "options": [
+        "active = TRUE AND role = 'admin' OR role = 'editor'",
+        "active = TRUE OR role = 'admin' AND role = 'editor'",
+        "active = TRUE AND (role = 'admin' OR role = 'editor')",
+        "active = TRUE AND role = 'admin' AND role = 'editor'"
+      ],
+      "correct_index": 2,
+      "explanation": "Parentheses require active status for either role."
+    },
+    {
+      "id": "concept.interview.expand.sql.026.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Descending sort",
+      "difficulty": "medium",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.026.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.026",
+        "skill_id": "sql.order_by_sorting"
+      },
+      "question": "A leaderboard has scores 15, 90 and 45. Which order results from ORDER BY score DESC?",
+      "options": [
+        "15, 45, 90",
+        "45, 90, 15",
+        "90, 15, 45",
+        "90, 45, 15"
+      ],
+      "correct_index": 3,
+      "explanation": "DESC sorts higher values before lower ones."
+    },
+    {
+      "id": "concept.interview.expand.sql.027.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Resolve ties with secondary sort",
+      "difficulty": "medium",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.027.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.027",
+        "skill_id": "sql.order_by_sorting"
+      },
+      "question": "Two tickets share created_at. Pagination requires stable order within ties using their unique IDs, smallest first. Which ORDER BY works?",
+      "options": [
+        "ORDER BY created_at ASC",
+        "ORDER BY id DESC, created_at ASC",
+        "ORDER BY created_at ASC, id DESC",
+        "ORDER BY created_at ASC, id ASC"
+      ],
+      "correct_index": 3,
+      "explanation": "The secondary ascending ID breaks timestamp ties deterministically."
+    },
+    {
+      "id": "concept.interview.expand.sql.028.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Explicit null placement",
+      "difficulty": "medium",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.028.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.028",
+        "skill_id": "sql.order_by_sorting"
+      },
+      "question": "In PostgreSQL, a report should sort known amounts highest first and show missing amounts last. Which clause works?",
+      "options": [
+        "ORDER BY amount DESC NULLS FIRST",
+        "ORDER BY amount ASC NULLS LAST",
+        "ORDER BY amount DESC NULLS LAST",
+        "ORDER BY amount DESC NULLS ONLY"
+      ],
+      "correct_index": 2,
+      "explanation": "NULLS LAST explicitly places NULL after non-NULL values."
+    },
+    {
+      "id": "concept.interview.expand.sql.029.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Sort by projection alias",
+      "difficulty": "medium",
+      "skill_id": "sql.order_by_sorting",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.order_by_sorting",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.029.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.029",
+        "skill_id": "sql.order_by_sorting"
+      },
+      "question": "A query selects quantity * price AS subtotal. How can it sort its result by largest computed subtotal?",
+      "options": [
+        "WHERE subtotal DESC",
+        "GROUP BY DESC subtotal",
+        "ORDER BY 'subtotal' DESC",
+        "ORDER BY subtotal DESC"
+      ],
+      "correct_index": 3,
+      "explanation": "ORDER BY can reference a select-list alias; quoting it as a string is not the same."
+    },
+    {
+      "id": "concept.interview.expand.sql.030.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Bound result row count",
+      "difficulty": "medium",
+      "skill_id": "sql.limit_pagination",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.limit_pagination",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.030.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.030",
+        "skill_id": "sql.limit_pagination"
+      },
+      "question": "In PostgreSQL, return at most five rows from the sorted top-sales query. Which clause belongs after ORDER BY?",
+      "options": [
+        "OFFSET 5",
+        "HAVING 5",
+        "COUNT 5",
+        "LIMIT 5"
+      ],
+      "correct_index": 3,
+      "explanation": "LIMIT bounds the number of returned rows."
+    },
+    {
+      "id": "concept.interview.expand.sql.031.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Skip ordered result prefix",
+      "difficulty": "medium",
+      "skill_id": "sql.limit_pagination",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.limit_pagination",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.031.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.031",
+        "skill_id": "sql.limit_pagination"
+      },
+      "question": "A query sorted by unique id ascending has 100 rows. Which clause retrieves rows 21 through 30?",
+      "options": [
+        "LIMIT 20 OFFSET 10",
+        "LIMIT 10 OFFSET 20",
+        "LIMIT 30 OFFSET 21",
+        "LIMIT 10 OFFSET 21"
+      ],
+      "correct_index": 1,
+      "explanation": "OFFSET skips the first 20 rows and LIMIT returns up to 10 more."
+    },
+    {
+      "id": "concept.interview.expand.sql.032.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Keyset pagination",
+      "difficulty": "medium",
+      "skill_id": "sql.limit_pagination",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.limit_pagination",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.032.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.032",
+        "skill_id": "sql.limit_pagination"
+      },
+      "question": "A feed ordered by unique id ASC ended its last page at id 120. What keyset predicate starts the next page?",
+      "options": [
+        "WHERE id >= 120",
+        "WHERE id < 120",
+        "WHERE id > 120",
+        "WHERE id = 120"
+      ],
+      "correct_index": 2,
+      "explanation": "A strict comparison avoids repeating the last seen record."
+    },
+    {
+      "id": "concept.interview.expand.sql.033.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Include cutoff ties",
+      "difficulty": "medium",
+      "skill_id": "sql.limit_pagination",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.limit_pagination",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.033.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.033",
+        "skill_id": "sql.limit_pagination"
+      },
+      "question": "In PostgreSQL, scores sorted descending are 90, 80, 80, 70. FETCH FIRST 2 ROWS WITH TIES ordered only by score returns which scores?",
+      "options": [
+        "90, 80",
+        "90, 80, 80",
+        "90, 80, 80, 70",
+        "80, 80"
+      ],
+      "correct_index": 1,
+      "explanation": "WITH TIES includes all rows tied with the last selected row on the ordering key."
+    },
+    {
+      "id": "concept.interview.expand.sql.034.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Count all rows including missing values",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.034.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.034",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "A table has four rows with bonus values 10, NULL, 0, NULL. What does SELECT COUNT(*) return?",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "3"
+      ],
+      "correct_index": 2,
+      "explanation": "COUNT(*) counts rows, including rows containing NULL."
+    },
+    {
+      "id": "concept.interview.expand.sql.035.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Count non-null expressions",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.035.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.035",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "For values 7, NULL, 0, NULL, what does COUNT(value) return?",
+      "options": [
+        "4",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "COUNT(expression) counts non-NULL results, including zero."
+    },
+    {
+      "id": "concept.interview.expand.sql.036.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Count distinct observed values",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.036.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.036",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "A category column contains 'a','a','b',NULL,'b'. What does COUNT(DISTINCT category) return?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "2"
+      ],
+      "correct_index": 3,
+      "explanation": "DISTINCT removes duplicates and COUNT ignores NULL."
+    },
+    {
+      "id": "concept.interview.expand.sql.037.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Sum ignores NULL",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.037.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.037",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "A table contains amounts 12, NULL and -2. What is SUM(amount)?",
+      "options": [
+        "NULL",
+        "12",
+        "14",
+        "10"
+      ],
+      "correct_index": 3,
+      "explanation": "SUM ignores NULL and adds 12 and -2."
+    },
+    {
+      "id": "concept.interview.expand.sql.038.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Average ignores NULL",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.038.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.038",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "Three review rows have scores 8, NULL and 4. What is AVG(score)?",
+      "options": [
+        "4",
+        "NULL",
+        "6",
+        "12"
+      ],
+      "correct_index": 2,
+      "explanation": "AVG divides the sum of non-NULL values by their count: 12/2."
+    },
+    {
+      "id": "concept.interview.expand.sql.039.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Minimum observed value",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.039.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.039",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "A numeric column contains 0, NULL, -3 and 9. What does MIN(value) return?",
+      "options": [
+        "-3",
+        "0",
+        "NULL",
+        "9"
+      ],
+      "correct_index": 0,
+      "explanation": "MIN considers non-NULL observed values."
+    },
+    {
+      "id": "concept.interview.expand.sql.040.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Maximum observed value",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.040.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.040",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "A numeric column contains -8, NULL, -2 and -5. What does MAX(value) return?",
+      "options": [
+        "0",
+        "-8",
+        "NULL",
+        "-2"
+      ],
+      "correct_index": 3,
+      "explanation": "MAX ignores NULL; -2 is the greatest observed value."
+    },
+    {
+      "id": "concept.interview.expand.sql.041.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Empty aggregate fallback",
+      "difficulty": "medium",
+      "skill_id": "sql.group_by_aggregation",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.group_by_aggregation",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.041.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.041",
+        "skill_id": "sql.group_by_aggregation"
+      },
+      "question": "A SUM query without GROUP BY matches zero input rows. How can its result be reported as numeric zero?",
+      "options": [
+        "COUNT(SUM(amount))",
+        "SUM(NULL)",
+        "COALESCE(SUM(amount), 0)",
+        "SUM(amount) + 0"
+      ],
+      "correct_index": 2,
+      "explanation": "SUM over no rows returns NULL; COALESCE supplies the desired fallback."
+    },
+    {
+      "id": "concept.interview.expand.sql.042.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Filter group count",
+      "difficulty": "medium",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.042.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.042",
+        "skill_id": "sql.having_filter"
+      },
+      "question": "A customer report should retain only groups containing at least three orders. Which clause follows GROUP BY customer_id?",
+      "options": [
+        "WHERE COUNT(*) >= 3",
+        "ORDER BY COUNT(*) >= 3",
+        "HAVING COUNT(*) >= 3",
+        "HAVING customer_id >= 3"
+      ],
+      "correct_index": 2,
+      "explanation": "HAVING filters groups after aggregation."
+    },
+    {
+      "id": "concept.interview.expand.sql.043.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Filter group total",
+      "difficulty": "medium",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.043.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.043",
+        "skill_id": "sql.having_filter"
+      },
+      "question": "For each department, compute total salary and retain only totals above 100000. Which group filter is correct?",
+      "options": [
+        "HAVING SUM(salary) > 100000",
+        "WHERE SUM(salary) > 100000",
+        "WHERE salary > 100000",
+        "HAVING COUNT(*) > 100000"
+      ],
+      "correct_index": 0,
+      "explanation": "The condition applies to the group's aggregate sum."
+    },
+    {
+      "id": "concept.interview.expand.sql.044.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Filter group average",
+      "difficulty": "medium",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.044.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.044",
+        "skill_id": "sql.having_filter"
+      },
+      "question": "Keep product groups whose average non-NULL rating is at least 4. Which clause expresses this?",
+      "options": [
+        "WHERE rating >= 4",
+        "HAVING AVG(rating) >= 4",
+        "HAVING SUM(rating) >= 4",
+        "HAVING COUNT(rating) >= 4"
+      ],
+      "correct_index": 1,
+      "explanation": "HAVING tests the computed group average rather than filtering individual ratings."
+    },
+    {
+      "id": "concept.interview.expand.sql.045.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Pre-filter aggregation inputs",
+      "difficulty": "medium",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.045.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.045",
+        "skill_id": "sql.having_filter"
+      },
+      "question": "Compute totals from paid orders only, grouping by customer. Where should status='paid' be applied?",
+      "options": [
+        "ORDER BY status = 'paid'",
+        "LIMIT status = 'paid'",
+        "A filter after computing totals that retains unpaid inputs",
+        "WHERE status = 'paid' before GROUP BY"
+      ],
+      "correct_index": 3,
+      "explanation": "WHERE removes unpaid rows before the aggregates are computed."
+    },
+    {
+      "id": "concept.interview.expand.sql.046.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Composite-key join",
+      "difficulty": "medium",
+      "skill_id": "sql.inner_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.inner_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.046.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.046",
+        "skill_id": "sql.inner_join"
+      },
+      "question": "An enrollment is identified by student_id and course_id. A grades row must match both fields. Which join predicate is correct?",
+      "options": [
+        "e.student_id = g.student_id AND e.course_id = g.course_id",
+        "e.student_id = g.student_id OR e.course_id = g.course_id",
+        "e.student_id = g.student_id only",
+        "e.course_id = g.course_id only"
+      ],
+      "correct_index": 0,
+      "explanation": "Both components of the composite identity must match."
+    },
+    {
+      "id": "concept.interview.expand.sql.047.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "One-to-many multiplication",
+      "difficulty": "medium",
+      "skill_id": "sql.inner_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.inner_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.047.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.047",
+        "skill_id": "sql.inner_join"
+      },
+      "question": "One customer has three matching orders, and a second customer has none. How many rows does an INNER JOIN from customers to orders return?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "The matching customer appears once per matching order; the unmatched customer contributes no row."
+    },
+    {
+      "id": "concept.interview.expand.sql.048.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Non-equality join",
+      "difficulty": "medium",
+      "skill_id": "sql.inner_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.inner_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.048.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.048",
+        "skill_id": "sql.inner_join"
+      },
+      "question": "A grade-band table holds nonoverlapping inclusive score intervals. Which join condition maps each score to its matching band?",
+      "options": [
+        "s.score = b.low_score AND s.score = b.high_score",
+        "s.score BETWEEN b.low_score AND b.high_score",
+        "s.score <> b.low_score",
+        "s.score = b.high_score only"
+      ],
+      "correct_index": 1,
+      "explanation": "A non-equality range join matches a score within the interval."
+    },
+    {
+      "id": "concept.interview.expand.sql.049.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Prevent Cartesian mismatch",
+      "difficulty": "medium",
+      "skill_id": "sql.inner_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.inner_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.049.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.049",
+        "skill_id": "sql.inner_join"
+      },
+      "question": "Two tables contain 4 employees and 3 departments. Every employee has one valid department ID. Joining without a matching predicate returns 12 combinations. What fixes the unintended Cartesian result?",
+      "options": [
+        "JOIN departments d ON e.department_id = d.id",
+        "CROSS JOIN departments d",
+        "ORDER BY d.id",
+        "LIMIT 12"
+      ],
+      "correct_index": 0,
+      "explanation": "The equality predicate restricts pairs to the intended relationship."
+    },
+    {
+      "id": "concept.interview.expand.sql.050.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Retain unmatched left records",
+      "difficulty": "medium",
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.left_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.050.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.050",
+        "skill_id": "sql.left_join"
+      },
+      "question": "A report must list all five projects even when they have no tasks. Which join from projects p to tasks t preserves the unmatched projects?",
+      "options": [
+        "LEFT JOIN tasks t ON t.project_id = p.id",
+        "INNER JOIN tasks t ON t.project_id = p.id",
+        "CROSS JOIN tasks t",
+        "RIGHT JOIN tasks t ON t.project_id = p.id"
+      ],
+      "correct_index": 0,
+      "explanation": "A left join preserves every left-side row and fills unmatched right columns with NULL."
+    },
+    {
+      "id": "concept.interview.expand.sql.051.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Filter matches while retaining left",
+      "difficulty": "medium",
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.left_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.051.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.051",
+        "skill_id": "sql.left_join"
+      },
+      "question": "List every customer together with their paid orders when present, retaining customers without any paid orders. Where should the paid condition go?",
+      "options": [
+        "LEFT JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid'",
+        "LEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'paid'",
+        "INNER JOIN orders o ON o.customer_id = c.id AND o.status = 'paid'",
+        "CROSS JOIN orders o WHERE o.status = 'paid'"
+      ],
+      "correct_index": 1,
+      "explanation": "Filtering in ON limits matches while retaining unmatched customers."
+    },
+    {
+      "id": "concept.interview.expand.sql.052.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Null-reject after left join",
+      "difficulty": "medium",
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.left_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.052.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.052",
+        "skill_id": "sql.left_join"
+      },
+      "question": "After LEFT JOIN orders o ON o.customer_id = c.id, a query applies WHERE o.status = 'paid'. What happens to customers with no matching orders?",
+      "options": [
+        "They are retained with NULL status",
+        "They are removed",
+        "Their status becomes paid",
+        "They are duplicated"
+      ],
+      "correct_index": 1,
+      "explanation": "Unmatched right values are NULL; the WHERE comparison is not TRUE."
+    },
+    {
+      "id": "concept.interview.expand.sql.053.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Outer anti-join",
+      "difficulty": "medium",
+      "skill_id": "sql.left_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.left_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.053.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.053",
+        "skill_id": "sql.left_join"
+      },
+      "question": "An orders table has a non-NULL primary key id. After left joining customers to orders, which filter finds customers with no orders?",
+      "options": [
+        "WHERE o.id IS NULL",
+        "WHERE o.id IS NOT NULL",
+        "WHERE o.id = NULL",
+        "WHERE c.id IS NULL"
+      ],
+      "correct_index": 0,
+      "explanation": "An unmatched right row is null-extended, so a non-nullable order key identifies absence."
+    },
+    {
+      "id": "concept.interview.expand.sql.054.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Manager employee roles",
+      "difficulty": "medium",
+      "skill_id": "sql.self_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.self_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.054.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.054",
+        "skill_id": "sql.self_join"
+      },
+      "question": "Employees have id and manager_id, where manager_id refers to another employee. Which self-join predicate matches each employee e to their manager m?",
+      "options": [
+        "e.id = m.id",
+        "e.manager_id = m.manager_id",
+        "e.manager_id = m.id",
+        "e.id <> m.id"
+      ],
+      "correct_index": 2,
+      "explanation": "The employee's manager reference must equal the manager's primary key."
+    },
+    {
+      "id": "concept.interview.expand.sql.055.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Catalog combinations",
+      "difficulty": "medium",
+      "skill_id": "sql.self_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.self_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.055.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.055",
+        "skill_id": "sql.self_join"
+      },
+      "question": "A catalog contains four distinct products with unique IDs. To generate each unordered pair once, excluding self-pairs, which self-join condition works?",
+      "options": [
+        "a.id <> b.id",
+        "a.id = b.id",
+        "a.id < b.id",
+        "a.id <= b.id"
+      ],
+      "correct_index": 2,
+      "explanation": "A strict ordering picks one orientation of each distinct pair."
+    },
+    {
+      "id": "concept.interview.expand.sql.056.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Both-side reconciliation",
+      "difficulty": "medium",
+      "skill_id": "sql.self_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.self_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.056.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.056",
+        "skill_id": "sql.self_join"
+      },
+      "question": "A reconciliation must retain IDs present in either source table, including IDs missing from the other. Which equality join is appropriate?",
+      "options": [
+        "INNER JOIN",
+        "LEFT JOIN only",
+        "FULL OUTER JOIN",
+        "CROSS JOIN"
+      ],
+      "correct_index": 2,
+      "explanation": "A full outer join preserves unmatched rows from both sources."
+    },
+    {
+      "id": "concept.interview.expand.sql.057.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Preserve right-side input",
+      "difficulty": "medium",
+      "skill_id": "sql.self_join",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.self_join",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.057.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.057",
+        "skill_id": "sql.self_join"
+      },
+      "question": "In A RIGHT JOIN B ON A.id=B.id, a B row has no matching A row. What happens?",
+      "options": [
+        "B is discarded",
+        "B is retained and A columns are NULL",
+        "A columns are copied from B automatically",
+        "The result must contain zero rows"
+      ],
+      "correct_index": 1,
+      "explanation": "A right join preserves the right relation."
+    },
+    {
+      "id": "concept.interview.expand.sql.058.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Single-value subquery",
+      "difficulty": "medium",
+      "skill_id": "sql.subqueries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.subqueries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.058.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.058",
+        "skill_id": "sql.subqueries"
+      },
+      "question": "Select products priced above the global average price. Which predicate uses a scalar aggregate subquery?",
+      "options": [
+        "price > (SELECT price FROM products)",
+        "price = (SELECT COUNT(*) FROM products)",
+        "price > (SELECT AVG(price) FROM products)",
+        "price IN (SELECT AVG(price) FROM products)"
+      ],
+      "correct_index": 2,
+      "explanation": "AVG without grouping returns a single value suitable for comparison."
+    },
+    {
+      "id": "concept.interview.expand.sql.059.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "List subquery membership",
+      "difficulty": "medium",
+      "skill_id": "sql.subqueries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.subqueries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.059.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.059",
+        "skill_id": "sql.subqueries"
+      },
+      "question": "Select students enrolled in at least one course named 'SQL', using a subquery that returns eligible student IDs. Which expression works?",
+      "options": [
+        "id = (SELECT student_id FROM enrollments WHERE course_name = 'SQL')",
+        "id IS NULL",
+        "id NOT IN (SELECT student_id FROM enrollments WHERE course_name = 'SQL')",
+        "id IN (SELECT student_id FROM enrollments WHERE course_name = 'SQL')"
+      ],
+      "correct_index": 3,
+      "explanation": "IN can match any of multiple values returned by the subquery."
+    },
+    {
+      "id": "concept.interview.expand.sql.060.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Derived table input",
+      "difficulty": "medium",
+      "skill_id": "sql.subqueries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.subqueries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.060.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.060",
+        "skill_id": "sql.subqueries"
+      },
+      "question": "A query first computes one revenue total per store and then selects totals above 500. Which FROM structure can supply the intermediate totals as a relation?",
+      "options": [
+        "FROM (SELECT store_id, SUM(amount) AS total FROM sales GROUP BY store_id) AS s",
+        "FROM SUM(amount)",
+        "FROM WHERE total > 500",
+        "FROM SELECT store_id without a derived-table wrapper"
+      ],
+      "correct_index": 0,
+      "explanation": "A parenthesized subquery in FROM defines a derived relation."
+    },
+    {
+      "id": "concept.interview.expand.sql.061.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Named common table expression",
+      "difficulty": "medium",
+      "skill_id": "sql.subqueries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.subqueries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.061.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.061",
+        "skill_id": "sql.subqueries"
+      },
+      "question": "A query needs to refer to a named intermediate result called monthly in its main SELECT. Which SQL construct defines it for the statement?",
+      "options": [
+        "CREATE DATABASE monthly",
+        "ALTER TABLE monthly",
+        "WHERE monthly AS (SELECT ...)",
+        "WITH monthly AS (SELECT ...)"
+      ],
+      "correct_index": 3,
+      "explanation": "A common table expression names a query result within a statement."
+    },
+    {
+      "id": "concept.interview.expand.sql.062.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Existence regardless of projected value",
+      "difficulty": "medium",
+      "skill_id": "sql.exists_clause",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.exists_clause",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.062.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.062",
+        "skill_id": "sql.exists_clause"
+      },
+      "question": "A correlated subquery returns one row whose selected expression is NULL. What is EXISTS(subquery)?",
+      "options": [
+        "TRUE",
+        "FALSE",
+        "UNKNOWN",
+        "NULL"
+      ],
+      "correct_index": 0,
+      "explanation": "EXISTS tests whether at least one row exists, regardless of projected values."
+    },
+    {
+      "id": "concept.interview.expand.sql.063.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Correlated absence check",
+      "difficulty": "medium",
+      "skill_id": "sql.exists_clause",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.exists_clause",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.063.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.063",
+        "skill_id": "sql.exists_clause"
+      },
+      "question": "Find departments for which no employee references the department. Which predicate avoids the NULL pitfalls of NOT IN?",
+      "options": [
+        "NOT EXISTS (SELECT 1 FROM employees e WHERE e.department_id = d.id)",
+        "EXISTS (SELECT 1 FROM employees e WHERE e.department_id = d.id)",
+        "d.id = NULL",
+        "NOT EXISTS (SELECT 1 FROM employees)"
+      ],
+      "correct_index": 0,
+      "explanation": "The correlation checks absence of matching employees for each department."
+    },
+    {
+      "id": "concept.interview.expand.sql.064.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Per-row correlated mean",
+      "difficulty": "medium",
+      "skill_id": "sql.exists_clause",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.exists_clause",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.064.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.064",
+        "skill_id": "sql.exists_clause"
+      },
+      "question": "Select employees whose salary exceeds their own department's average. Which correlated condition works?",
+      "options": [
+        "e.salary > (SELECT AVG(x.salary) FROM employees x)",
+        "e.salary = (SELECT MAX(x.salary) FROM employees x)",
+        "e.salary > e.department_id",
+        "e.salary > (SELECT AVG(x.salary) FROM employees x WHERE x.department_id = e.department_id)"
+      ],
+      "correct_index": 3,
+      "explanation": "The correlation limits the average to the current employee's department."
+    },
+    {
+      "id": "concept.interview.expand.sql.065.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Quantified comparison against all values",
+      "difficulty": "medium",
+      "skill_id": "sql.exists_clause",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.exists_clause",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.065.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.065",
+        "skill_id": "sql.exists_clause"
+      },
+      "question": "A nonempty subquery returns non-NULL prices 8, 12 and 15. What is 13 > ALL(subquery)?",
+      "options": [
+        "TRUE",
+        "UNKNOWN",
+        "FALSE",
+        "NULL"
+      ],
+      "correct_index": 2,
+      "explanation": "ALL requires every comparison to be TRUE; 13 > 15 is FALSE."
+    },
+    {
+      "id": "concept.interview.expand.sql.066.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Set combination with deduplication",
+      "difficulty": "medium",
+      "skill_id": "sql.union_operations",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.union_operations",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.066.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.066",
+        "skill_id": "sql.union_operations"
+      },
+      "question": "Two single-column result sets contain [1,2] and [2,3]. What distinct values does UNION return, ignoring order?",
+      "options": [
+        "1, 2, 3",
+        "1, 2, 2, 3",
+        "2 only",
+        "1, 3"
+      ],
+      "correct_index": 0,
+      "explanation": "UNION removes duplicate rows."
+    },
+    {
+      "id": "concept.interview.expand.sql.067.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Set combination preserving duplicates",
+      "difficulty": "medium",
+      "skill_id": "sql.union_operations",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.union_operations",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.067.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.067",
+        "skill_id": "sql.union_operations"
+      },
+      "question": "Two queries return two rows each and one value appears in both. How many rows does UNION ALL return?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "4"
+      ],
+      "correct_index": 3,
+      "explanation": "UNION ALL preserves duplicates and concatenates result rows."
+    },
+    {
+      "id": "concept.interview.expand.sql.068.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Shared result rows",
+      "difficulty": "medium",
+      "skill_id": "sql.union_operations",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.union_operations",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.068.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.068",
+        "skill_id": "sql.union_operations"
+      },
+      "question": "Result A contains IDs {2,4,6}; result B contains {4,6,8}. Which values are returned by INTERSECT?",
+      "options": [
+        "2, 8",
+        "4, 6",
+        "2, 4, 6, 8",
+        "2 only"
+      ],
+      "correct_index": 1,
+      "explanation": "INTERSECT returns common distinct rows by default."
+    },
+    {
+      "id": "concept.interview.expand.sql.069.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Set difference",
+      "difficulty": "medium",
+      "skill_id": "sql.union_operations",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.union_operations",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.069.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.069",
+        "skill_id": "sql.union_operations"
+      },
+      "question": "Result A contains IDs {1,3,5}; result B contains {3,7}. What does A EXCEPT B return?",
+      "options": [
+        "3, 7",
+        "1, 5",
+        "3 only",
+        "1, 3, 5, 7"
+      ],
+      "correct_index": 1,
+      "explanation": "EXCEPT keeps distinct rows from the first result absent from the second."
+    },
+    {
+      "id": "concept.interview.expand.sql.070.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Primary key identity",
+      "difficulty": "medium",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.070.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.070",
+        "skill_id": "sql.constraints"
+      },
+      "question": "A table must enforce that each invoice has one distinct non-NULL invoice_id. Which constraint explicitly designates that row identity?",
+      "options": [
+        "PRIMARY KEY(invoice_id)",
+        "CHECK(invoice_id > 0)",
+        "DEFAULT 0",
+        "FOREIGN KEY(invoice_id) alone"
+      ],
+      "correct_index": 0,
+      "explanation": "A primary key enforces uniqueness and non-nullability for the identity."
+    },
+    {
+      "id": "concept.interview.expand.sql.071.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Referential integrity declaration",
+      "difficulty": "medium",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.071.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.071",
+        "skill_id": "sql.constraints"
+      },
+      "question": "An orders.customer_id must refer to an existing customers.id, when it is non-NULL. Which constraint declares this relationship?",
+      "options": [
+        "CHECK(customer_id > 0)",
+        "UNIQUE(customer_id)",
+        "FOREIGN KEY(customer_id) REFERENCES customers(id)",
+        "DEFAULT 1"
+      ],
+      "correct_index": 2,
+      "explanation": "A foreign key enforces the reference to a valid target key."
+    },
+    {
+      "id": "concept.interview.expand.sql.072.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Alternate key uniqueness",
+      "difficulty": "medium",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.072.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.072",
+        "skill_id": "sql.constraints"
+      },
+      "question": "A users table already has an integer primary key. Each non-NULL email must also be unique. Which additional constraint directly enforces that?",
+      "options": [
+        "CHECK(email IS NOT NULL)",
+        "DEFAULT 'unknown'",
+        "UNIQUE(email)",
+        "FOREIGN KEY(email) alone"
+      ],
+      "correct_index": 2,
+      "explanation": "UNIQUE prevents duplicate non-NULL key values; NOT NULL is separate."
+    },
+    {
+      "id": "concept.interview.expand.sql.073.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Domain constraint",
+      "difficulty": "medium",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.073.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.073",
+        "skill_id": "sql.constraints"
+      },
+      "question": "A non-NULL quantity column must never contain a negative number. Which constraint enforces the domain rule?",
+      "options": [
+        "CHECK(quantity >= 0)",
+        "UNIQUE(quantity)",
+        "DEFAULT 0",
+        "PRIMARY KEY(quantity)"
+      ],
+      "correct_index": 0,
+      "explanation": "CHECK enforces the Boolean value restriction on rows."
+    },
+    {
+      "id": "concept.interview.expand.sql.074.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Insert with explicit columns",
+      "difficulty": "medium",
+      "skill_id": "sql.queries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.queries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.074.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.074",
+        "skill_id": "sql.queries"
+      },
+      "question": "A table items has columns id, label and price, with id generated automatically. Which insertion explicitly associates 'Pen' with label and 5 with price?",
+      "options": [
+        "INSERT INTO items(price, label) VALUES ('Pen', 5)",
+        "UPDATE items SET label='Pen', price=5",
+        "INSERT INTO items(label, price) VALUES ('Pen', 5)",
+        "INSERT INTO items VALUES (5, 'Pen')"
+      ],
+      "correct_index": 2,
+      "explanation": "The explicit column list maps supplied values in corresponding order."
+    },
+    {
+      "id": "concept.interview.expand.sql.075.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Update targeted rows",
+      "difficulty": "medium",
+      "skill_id": "sql.queries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.queries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.075.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.075",
+        "skill_id": "sql.queries"
+      },
+      "question": "Set the status to 'closed' for ticket id 42 only. Which statement does this without updating other tickets?",
+      "options": [
+        "UPDATE tickets SET status='closed'",
+        "DELETE FROM tickets WHERE id=42",
+        "UPDATE tickets SET status='closed' WHERE id=42",
+        "UPDATE tickets SET id=42"
+      ],
+      "correct_index": 2,
+      "explanation": "WHERE restricts the rows updated."
+    },
+    {
+      "id": "concept.interview.expand.sql.076.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Delete targeted rows",
+      "difficulty": "medium",
+      "skill_id": "sql.queries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.queries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.076.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.076",
+        "skill_id": "sql.queries"
+      },
+      "question": "Remove records from audit_log where archived=TRUE, retaining all others and the table itself. Which statement is appropriate?",
+      "options": [
+        "DROP TABLE audit_log",
+        "DELETE FROM audit_log WHERE archived=TRUE",
+        "TRUNCATE TABLE audit_log",
+        "DELETE FROM audit_log"
+      ],
+      "correct_index": 1,
+      "explanation": "A targeted DELETE removes only qualifying rows."
+    },
+    {
+      "id": "concept.interview.expand.sql.077.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Define a relation",
+      "difficulty": "medium",
+      "skill_id": "sql.queries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.queries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.077.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.077",
+        "skill_id": "sql.queries"
+      },
+      "question": "A new relation named projects needs an integer primary key id and text name. Which SQL statement defines it?",
+      "options": [
+        "SELECT id, name FROM projects",
+        "CREATE TABLE projects (id INTEGER PRIMARY KEY, name TEXT)",
+        "INSERT INTO projects(id, name) VALUES (1, 'x')",
+        "DROP TABLE projects"
+      ],
+      "correct_index": 1,
+      "explanation": "CREATE TABLE defines a new table and its schema."
+    },
+    {
+      "id": "concept.interview.expand.sql.078.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Finalize transaction",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.078.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.078",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "A PostgreSQL transaction updates inventory successfully. Which command makes the transaction's changes committed?",
+      "options": [
+        "ROLLBACK",
+        "SAVEPOINT final",
+        "BEGIN",
+        "COMMIT"
+      ],
+      "correct_index": 3,
+      "explanation": "COMMIT finalizes the transaction; actual durability follows database settings."
+    },
+    {
+      "id": "concept.interview.expand.sql.079.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Undo pending transaction",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.079.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.079",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "A transaction performs an unwanted update and has not committed. Which command discards its pending changes and ends it?",
+      "options": [
+        "COMMIT",
+        "SELECT",
+        "SAVEPOINT undo",
+        "ROLLBACK"
+      ],
+      "correct_index": 3,
+      "explanation": "ROLLBACK aborts the active transaction."
+    },
+    {
+      "id": "concept.interview.expand.sql.080.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Partial undo marker",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.080.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.080",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "Within a transaction, step A succeeds, then step B fails. A savepoint named before_b was created between them. What command undoes changes after that savepoint while keeping A pending?",
+      "options": [
+        "ROLLBACK TO SAVEPOINT before_b",
+        "COMMIT",
+        "ROLLBACK",
+        "DROP SAVEPOINT before_b"
+      ],
+      "correct_index": 0,
+      "explanation": "Rollback to the savepoint restores the transaction to that point without ending it."
+    },
+    {
+      "id": "concept.interview.expand.sql.081.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Atomic multi-statement scope",
+      "difficulty": "medium",
+      "skill_id": "sql.acid_transactions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.acid_transactions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.081.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.081",
+        "skill_id": "sql.acid_transactions"
+      },
+      "question": "A debit and its matching credit must succeed or fail together. Which design gives both statements one atomic database boundary?",
+      "options": [
+        "Execute both inside a single transaction and commit only when both succeed",
+        "Autocommit the debit before starting the credit",
+        "Execute the credit only after releasing the debit's transaction",
+        "Use a SELECT after each unrelated commit"
+      ],
+      "correct_index": 0,
+      "explanation": "One transaction can atomically commit or roll back both changes."
+    },
+    {
+      "id": "concept.interview.expand.sql.082.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Leading key in composite index",
+      "difficulty": "medium",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.082.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.082",
+        "skill_id": "sql.indexes"
+      },
+      "question": "A conventional PostgreSQL B-tree index is on (account_id, created_at). Which query best constrains its leading column and then a time range?",
+      "options": [
+        "WHERE created_at >= '2026-01-01' only",
+        "WHERE description='x'",
+        "WHERE account_id=7 AND created_at >= '2026-01-01'",
+        "WHERE amount > 5"
+      ],
+      "correct_index": 2,
+      "explanation": "Equality on the leading key followed by a range on the next key supports a focused index scan."
+    },
+    {
+      "id": "concept.interview.expand.sql.083.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Index write tradeoff",
+      "difficulty": "medium",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.083.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.083",
+        "skill_id": "sql.indexes"
+      },
+      "question": "A high-write table gains five additional secondary indexes. What tradeoff should an engineer expect even if some reads improve?",
+      "options": [
+        "All writes become free",
+        "Indexes eliminate transaction logging",
+        "Extra index maintenance on writes and storage usage",
+        "The table can no longer have a primary key"
+      ],
+      "correct_index": 2,
+      "explanation": "Relevant inserts, updates and deletes must maintain additional index structures."
+    },
+    {
+      "id": "concept.interview.expand.sql.084.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Inspect query execution plan",
+      "difficulty": "medium",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.084.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.084",
+        "skill_id": "sql.indexes"
+      },
+      "question": "A developer wants to inspect PostgreSQL's estimated plan for a SELECT without actually executing the query. Which command should be used?",
+      "options": [
+        "EXPLAIN ANALYZE SELECT ...",
+        "EXPLAIN SELECT ...",
+        "VACUUM SELECT ...",
+        "COMMIT SELECT ..."
+      ],
+      "correct_index": 1,
+      "explanation": "EXPLAIN alone displays a plan; ANALYZE executes the statement."
+    },
+    {
+      "id": "concept.interview.expand.sql.085.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Direct range for indexed timestamp",
+      "difficulty": "medium",
+      "skill_id": "sql.indexes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.indexes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.085.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.085",
+        "skill_id": "sql.indexes"
+      },
+      "question": "A timestamp column has a normal B-tree index. Which predicate expresses all timestamps on January 1, 2026 using a half-open range in the intended timestamp zone?",
+      "options": [
+        "DATE(ts) = '2026-01-01'",
+        "ts = '2026-01-01'",
+        "ts >= '2026-01-01' AND ts < '2026-01-02'",
+        "ts BETWEEN '2026-01-01' AND '2026-01-02'"
+      ],
+      "correct_index": 2,
+      "explanation": "A direct half-open range can use the ordinary index and excludes the next day's boundary."
+    },
+    {
+      "id": "concept.interview.expand.sql.086.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Rank peers with gaps",
+      "difficulty": "medium",
+      "skill_id": "sql.queries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.queries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.086.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.086",
+        "skill_id": "sql.queries"
+      },
+      "question": "Scores sorted descending are 100, 90, 90, 70. What ranks does RANK() OVER (ORDER BY score DESC) assign?",
+      "options": [
+        "1, 2, 2, 3",
+        "1, 2, 2, 4",
+        "1, 2, 3, 4",
+        "1, 1, 2, 3"
+      ],
+      "correct_index": 1,
+      "explanation": "RANK gives peers the same rank and leaves gaps for peer groups."
+    },
+    {
+      "id": "concept.interview.expand.sql.087.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Rank distinct levels without gaps",
+      "difficulty": "medium",
+      "skill_id": "sql.queries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.queries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.087.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.087",
+        "skill_id": "sql.queries"
+      },
+      "question": "Scores sorted descending are 50, 40, 40, 20. What does DENSE_RANK() assign in that order?",
+      "options": [
+        "1, 2, 2, 3",
+        "1, 2, 2, 4",
+        "1, 2, 3, 4",
+        "1, 1, 2, 2"
+      ],
+      "correct_index": 0,
+      "explanation": "DENSE_RANK counts distinct ordering levels without rank gaps."
+    },
+    {
+      "id": "concept.interview.expand.sql.088.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Assign sequential row numbers",
+      "difficulty": "medium",
+      "skill_id": "sql.queries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.queries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.088.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.088",
+        "skill_id": "sql.queries"
+      },
+      "question": "Three rows ordered by a unique ascending id require ordinal positions 1, 2 and 3 regardless of equal scores. Which expression is appropriate?",
+      "options": [
+        "COUNT(*) OVER ()",
+        "ROW_NUMBER() OVER (ORDER BY id)",
+        "DENSE_RANK() OVER (ORDER BY score)",
+        "SUM(id) OVER ()"
+      ],
+      "correct_index": 1,
+      "explanation": "ROW_NUMBER assigns sequential positions in the specified window ordering."
+    },
+    {
+      "id": "concept.interview.expand.sql.089.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Window running total",
+      "difficulty": "medium",
+      "skill_id": "sql.queries",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.queries",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.089.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.089",
+        "skill_id": "sql.queries"
+      },
+      "question": "Rows with unique increasing IDs have amounts 5, 3 and -2. What values does SUM(amount) OVER (ORDER BY id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) produce?",
+      "options": [
+        "5, 8, 6",
+        "6, 6, 6",
+        "5, 3, -2",
+        "5, 8, 10"
+      ],
+      "correct_index": 0,
+      "explanation": "The explicit window frame sums all rows up to the current row."
+    },
+    {
+      "id": "concept.interview.expand.sql.090.v1",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "Reusable query interface",
+      "difficulty": "medium",
+      "skill_id": "sql.views",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "sql.views",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.sql.extension.090.v3",
+        "version": "1.0.0",
+        "planning_id": "expand.sql.090",
+        "skill_id": "sql.views"
+      },
+      "question": "A team wants a reusable named SQL query that presents selected columns from a base table without storing a separate materialized copy. Which object fits?",
+      "options": [
+        "A materialized view",
+        "A database transaction",
+        "A primary key",
+        "An ordinary view"
+      ],
+      "correct_index": 3,
+      "explanation": "An ordinary view stores a query definition and exposes its result when queried."
     }
   ]
 }

@@ -29,3 +29,7 @@ Added 60 original, unpublished OS concept assessment candidates; total 566/2050.
 ## Batch 5B — networking
 
 Added 52 original, unpublished networking concept candidates; cumulative 618/2050. Checked exact locked lesson identity, authored skill and version, distinct options, unique prompts and IDs, and exact teaching-prompt non-reuse. Independent review, executable regression tests and publication remain pending.
+
+## Batch 5C — SQL
+
+Added 77 original, unpublished SQL assessment candidates; cumulative 695/2050. Checked exact locked lesson identity, authored skill and version, distinct options, unique prompts and IDs, and exact teaching-prompt non-reuse. PostgreSQL-specific syntax is identified where relevant. Executable SQL checks, independent review, pytest and publication remain pending.
