@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Navigate, useLocation, useParams } from "react-router-dom";
 import Editor from "@monaco-editor/react";
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
 import { runBrowserCode, type RuntimeProgress } from "../services/browserCompiler";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = { title: string; description: string; code: string; stdin: string };
+const CANONICAL_ORIGIN = import.meta.env.VITE_PUBLIC_CANONICAL_ORIGIN || "https://bountycode.pages.dev";
 
 const LANGUAGE_META: Record<LanguageId, { name: string; accent: string; filename: string; starter: string; examples: Example[] }> = {
   c: { name: "C", accent: "#1f7a5c", filename: "main.c", starter: `#include <stdio.h>\n\nint main(void) {\n    int number;\n    scanf("%d", &number);\n    printf("%d\\n", number + 1);\n    return 0;\n}\n`, examples: [{ title: "Read and calculate", description: "Read a number and print its successor.", code: `#include <stdio.h>\nint main(void) { int n; scanf("%d", &n); printf("%d\\n", n + 1); }`, stdin: "41\n" }] },
@@ -32,16 +33,21 @@ function setCanonical(href: string) {
   if (!node) { node = document.createElement("link"); node.rel = "canonical"; document.head.appendChild(node); }
   node.href = href;
 }
+function readDraft(key: string, fallback: string) { try { const value = localStorage.getItem(key); return value === null ? fallback : value; } catch { return fallback; } }
+function writeDraft(key: string, value: string) { try { localStorage.setItem(key, value); } catch { /* private browsing and full storage are valid guest states */ } }
+function removeDraft(key: string) { try { localStorage.removeItem(key); } catch { /* best effort */ } }
 
 export default function PublicCompiler() {
   const { language: rawLanguage } = useParams();
-  const language: LanguageId = isLanguage(rawLanguage) ? rawLanguage : "python";
+  const hasLanguage = isLanguage(rawLanguage);
+  const language: LanguageId = hasLanguage ? rawLanguage : "python";
   const meta = LANGUAGE_META[language];
+  const pageName = hasLanguage ? meta.name : "Free";
   const location = useLocation();
-  const navigate = useNavigate();
+  if (rawLanguage && !isLanguage(rawLanguage)) return <Navigate to="/compiler" replace />;
   const examplesPage = location.pathname.endsWith("/examples");
   const storageKey = `bountycode:public-compiler:${language}`;
-  const [code, setCode] = useState(() => localStorage.getItem(storageKey) || meta.starter);
+  const [code, setCode] = useState(() => readDraft(storageKey, meta.starter));
   const [stdin, setStdin] = useState("");
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
@@ -53,33 +59,44 @@ export default function PublicCompiler() {
   const abortRef = useRef<AbortController | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
+  const draftLanguageRef = useRef<LanguageId | null>(language);
+  const executionRef = useRef(0);
 
-  useEffect(() => { setCode(localStorage.getItem(storageKey) || meta.starter); setStdin(""); setOutput(""); setError(""); }, [language, storageKey, meta.starter]);
-  useEffect(() => { localStorage.setItem(storageKey, code); }, [storageKey, code]);
+  useEffect(() => {
+    draftLanguageRef.current = null;
+    setCode(readDraft(storageKey, meta.starter)); setStdin(""); setOutput(""); setError("");
+    const timer = window.setTimeout(() => { draftLanguageRef.current = language; }, 0);
+    return () => window.clearTimeout(timer);
+  }, [language, storageKey, meta.starter]);
+  useEffect(() => { if (draftLanguageRef.current === language) writeDraft(storageKey, code); }, [storageKey, language, code]);
+  useEffect(() => () => { executionRef.current += 1; abortRef.current?.abort(); }, []);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
-    document.title = `${meta.name} Online Compiler${suffix} | BountyCode`;
-    const description = `Write, compile and run ${meta.name} online in your browser with BountyCode. No installation or signup required.`;
-    setMeta("description", description); setCanonical(`${window.location.origin}/compiler/${language}${examplesPage ? "/examples" : ""}`);
-    setProperty("og:title", `${meta.name} Online Compiler | BountyCode`); setProperty("og:description", description); setProperty("og:url", window.location.href);
+    const title = hasLanguage ? `${meta.name} Online Compiler${suffix} | BountyCode` : `Free Online Compiler | BountyCode`;
+    document.title = title;
+    const description = hasLanguage ? `Write, compile and run ${meta.name} online in your browser with BountyCode. No installation or signup required.` : "Write, compile and run C, C++, Python and Java online in your browser with BountyCode.";
+    const route = `/compiler${hasLanguage ? `/${language}` : ""}${examplesPage ? "/examples" : ""}`;
+    setMeta("description", description); setCanonical(`${CANONICAL_ORIGIN}${route}`);
+    setProperty("og:title", title); setProperty("og:description", description); setProperty("og:url", `${CANONICAL_ORIGIN}${route}`);
     const id = "bountycode-compiler-schema"; document.getElementById(id)?.remove();
     const script = document.createElement("script"); script.id = id; script.type = "application/ld+json"; script.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: `${meta.name} Online Compiler`, applicationCategory: "DeveloperApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, url: window.location.href }); document.head.appendChild(script);
     return () => document.getElementById(id)?.remove();
-  }, [examplesPage, language, meta.name]);
+  }, [examplesPage, hasLanguage, language, meta.name]);
 
   const currentExample = useMemo(() => meta.examples[0], [meta.examples]);
-  const chooseLanguage = (next: LanguageId) => navigate(examplesPage ? `/compiler/${next}/examples` : `/compiler/${next}`);
   const run = async () => {
+    const executionId = ++executionRef.current;
     abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
     setRunning(true); setOutput(""); setError(""); setProgress(null);
     try {
       const result = await runBrowserCode(language, code, stdin, controller.signal, setProgress);
+      if (executionId !== executionRef.current) return;
       setOutput(result.stdout || "(program completed with no output)");
-      if (result.stderr || result.compile_error) setError(result.compile_error || result.stderr || "Program failed.");
+      if (result.stderr || result.compile_error || result.exit_code !== 0) setError(result.compile_error || result.stderr || `Program exited with code ${result.exit_code}.`);
     } catch (err) { if (!controller.signal.aborted) setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); }
-    finally { if (!controller.signal.aborted) setRunning(false); }
+    finally { if (!controller.signal.aborted && executionId === executionRef.current) setRunning(false); }
   };
-  const reset = () => { setCode(meta.starter); setStdin(""); setOutput(""); setError(""); localStorage.removeItem(storageKey); };
+  const reset = () => { setCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };
   const upload = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; const reader = new FileReader(); reader.onload = () => setCode(String(reader.result || "")); reader.readAsText(file); event.target.value = ""; };
 
@@ -87,7 +104,7 @@ export default function PublicCompiler() {
     <header className="border-b border-[#dfe9e2] bg-white/90 backdrop-blur sticky top-0 z-30"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6"><a href="/" className="flex items-center gap-3" aria-label="BountyCode home"><img src="/assets/logo/bountycode-icon.svg" className="h-9 w-9" alt="" /><span className="font-display text-lg font-extrabold tracking-tight">bounty<span className="text-[#1f7a5c]">code</span><i className="text-[#d6a553]">.</i></span></a><nav className="hidden items-center gap-6 text-sm font-semibold text-[#526158] md:flex"><a href="/#learning" className="hover:text-[#1f7a5c]">Learn</a><a href="/prepare" className="hover:text-[#1f7a5c]">Prepare</a><span className="text-[#1f7a5c]">Online Compiler</span></nav><div className="flex items-center gap-2"><a href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[#526158] hover:bg-[#eef6f0] sm:inline-flex">Sign in</a><a href="/register" className="rounded-full bg-[#1f7a5c] px-4 py-2 text-sm font-bold text-white hover:bg-[#185d46]">Start learning</a></div></div></header>
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">
       <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between"><div><p className="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-[#1f7a5c]">Powered by BountyForge</p><h1 className="max-w-3xl text-4xl font-black tracking-tight sm:text-5xl">{meta.name} online compiler</h1><p className="mt-3 max-w-2xl text-base leading-7 text-[#5f6e65]">Write, compile and execute {meta.name} directly in your browser. Your draft stays on this device; official assessment grading remains server-verified.</p></div><div className="flex flex-wrap gap-2 text-xs font-semibold text-[#526158]"><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">No installation</span><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">No signup</span><span className="rounded-full border border-[#cfe2d4] bg-white px-3 py-2">Four languages</span></div></div>
-      <div className="mb-5 flex flex-wrap gap-2" aria-label="Compiler languages">{languageIds.map(id => <button key={id} onClick={() => chooseLanguage(id)} className={`rounded-full border px-4 py-2 text-sm font-bold transition ${id === language ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#cfe2d4] bg-white text-[#526158] hover:border-[#1f7a5c] hover:text-[#1f7a5c]"}`}>{LANGUAGE_META[id].name}</button>)}<a href={`/compiler/${language}/examples`} className="ml-auto inline-flex items-center gap-2 rounded-full border border-[#d6e4da] bg-white px-4 py-2 text-sm font-bold text-[#526158] hover:border-[#1f7a5c] hover:text-[#1f7a5c]">Examples <ExternalLink size={15}/></a></div>
+      <div className="mb-5 flex flex-wrap gap-2" aria-label="Compiler languages">{languageIds.map(id => <a key={id} href={examplesPage ? `/compiler/${id}/examples` : `/compiler/${id}`} className={`rounded-full border px-4 py-2 text-sm font-bold transition ${id === language && hasLanguage ? "border-[#1f7a5c] bg-[#1f7a5c] text-white" : "border-[#cfe2d4] bg-white text-[#526158] hover:border-[#1f7a5c] hover:text-[#1f7a5c]"}`}>{LANGUAGE_META[id].name}</a>)}<a href={`/compiler/${language}/examples`} className="ml-auto inline-flex items-center gap-2 rounded-full border border-[#d6e4da] bg-white px-4 py-2 text-sm font-bold text-[#526158] hover:border-[#1f7a5c] hover:text-[#1f7a5c]">Examples <ExternalLink size={15}/></a></div>
       {examplesPage && <section className="mb-6 rounded-3xl border border-[#dbe9df] bg-white p-5 shadow-sm"><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b57b2d]">{meta.name} examples</p><h2 className="mt-2 text-2xl font-black">Start with a small, working idea.</h2><p className="mt-2 text-sm text-[#5f6e65]">Read the example, change it, then run it. The same workspace powers independent practice inside BountyCode.</p><div className="mt-4 flex flex-wrap items-center justify-between gap-3"><div><h3 className="font-bold">{currentExample.title}</h3><p className="text-sm text-[#5f6e65]">{currentExample.description}</p></div><button onClick={() => { setCode(currentExample.code); setStdin(currentExample.stdin); }} className="rounded-full bg-[#eef6f0] px-4 py-2 text-sm font-bold text-[#1f7a5c]">Open example</button></div></section>}
       <section ref={workspaceRef} className={`overflow-hidden rounded-3xl border border-[#cfe2d4] bg-white shadow-[0_24px_70px_rgba(30,79,54,0.12)] ${fullscreen ? "fixed inset-3 z-50 flex flex-col" : ""}`}><div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e3ece5] bg-[#fbfdfb] px-4 py-3"><div className="flex items-center gap-3"><span className="h-3 w-3 rounded-full" style={{ background: meta.accent }}/><strong>{meta.filename}</strong><span className="text-xs text-[#718077]">Local practice</span></div><div className="flex flex-wrap items-center gap-2"><button onClick={() => fileInput.current?.click()} className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold text-[#526158] hover:bg-[#eef6f0]"><Upload size={14}/> Upload</button><input ref={fileInput} type="file" accept=".c,.h,.cpp,.cc,.py,.java,.txt" onChange={upload} className="hidden"/><button onClick={download} className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-bold text-[#526158] hover:bg-[#eef6f0]"><Download size={14}/> Download</button><button onClick={() => setShowShortcuts(true)} className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]" aria-label="Keyboard shortcuts"><Keyboard size={16}/></button><button onClick={() => setFullscreen(v => !v)} className="rounded-lg p-1.5 text-[#526158] hover:bg-[#eef6f0]" aria-label="Toggle fullscreen">{fullscreen ? <Square size={16}/> : <Fullscreen size={16}/>}</button></div></div><div className={`grid min-h-[560px] ${fullscreen ? "flex-1 lg:grid-cols-[1fr_360px]" : "lg:grid-cols-[1fr_360px]"}`}><div className="min-h-[420px] border-b border-[#e3ece5] bg-[#fbfdfb] lg:border-b-0 lg:border-r"><Editor height={fullscreen ? "100%" : "560px"} language={language === "cpp" ? "cpp" : language} theme="vs" value={code} onChange={value => setCode(value || "")} onMount={setEditor} options={{ minimap: { enabled: false }, fontSize: 14, padding: { top: 18 }, automaticLayout: true, tabSize: 4, scrollBeyondLastLine: false, wordWrap: "on" }}/></div><aside className="flex flex-col bg-white"><div className="border-b border-[#e3ece5] p-4"><div className="flex items-center justify-between"><label htmlFor="compiler-stdin" className="flex items-center gap-2 text-sm font-bold"><Terminal size={16} className="text-[#1f7a5c]"/> Standard input</label><button onClick={() => setStdin("")} className="text-xs font-bold text-[#718077] hover:text-[#1f7a5c]">Clear</button></div><textarea id="compiler-stdin" value={stdin} onChange={e => setStdin(e.target.value)} placeholder="Input sent to your program…" className="mt-3 min-h-24 w-full resize-y rounded-xl border border-[#dbe9df] bg-[#fbfdfb] p-3 font-mono text-sm outline-none focus:border-[#1f7a5c]"/></div><div className="flex items-center justify-between border-b border-[#e3ece5] p-4"><span className="text-sm font-bold">Output</span>{progress && <span className="text-xs font-semibold text-[#1f7a5c]">Loading {Math.round(progress.loaded / Math.max(progress.total, 1) * 100)}%</span>}</div><pre aria-live="polite" className="min-h-40 flex-1 whitespace-pre-wrap break-words bg-[#17211b] p-4 font-mono text-sm text-[#e8f5eb]">{error ? <span className="text-[#ffb4a8]">{error}</span> : output || <span className="text-[#9eb3a5]">Run your program to see output here.</span>}</pre><div className="flex gap-2 border-t border-[#e3ece5] p-4"><button onClick={run} disabled={running} className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#1f7a5c] px-4 py-3 text-sm font-bold text-white hover:bg-[#185d46] disabled:cursor-wait disabled:opacity-60">{running ? <><RotateCcw size={16} className="animate-spin"/> Running…</> : <><Play size={16} fill="currentColor"/> Run code</>}</button><button onClick={reset} className="rounded-xl border border-[#cfe2d4] px-3 text-[#526158] hover:bg-[#eef6f0]" aria-label="Reset code"><RotateCcw size={16}/></button></div></aside></div></section>
       <div className="mt-5 grid gap-4 text-sm text-[#526158] sm:grid-cols-3"><div className="rounded-2xl border border-[#dbe9df] bg-white p-4"><ShieldCheck size={18} className="text-[#1f7a5c]"/><p className="mt-2 font-bold text-[#17211b]">Isolated practice</p><p className="mt-1">Execution runs in a browser worker on a separate runtime origin.</p></div><div className="rounded-2xl border border-[#dbe9df] bg-white p-4"><Terminal size={18} className="text-[#1f7a5c]"/><p className="mt-2 font-bold text-[#17211b]">Useful feedback</p><p className="mt-1">See stdout, compile errors, runtime errors and loading progress.</p></div><div className="rounded-2xl border border-[#dbe9df] bg-white p-4"><ExternalLink size={18} className="text-[#1f7a5c]"/><p className="mt-2 font-bold text-[#17211b]">Learn next</p><p className="mt-1"><a className="font-bold text-[#1f7a5c] hover:underline" href="/prepare?area=practice">Move from practice to placement preparation →</a></p></div></div>
