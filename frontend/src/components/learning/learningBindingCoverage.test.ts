@@ -1,3 +1,4 @@
+import {batch12AContrast,batch12ATransfer} from "./batch12ABindings";
 import {describe,it,expect} from "vitest";
 import {contrastBindings} from "./contrastBindings";
 import {transferBindings} from "./transferBindings";
@@ -22,10 +23,11 @@ describe("Batches 6–11 distinct learning bindings",()=>{
  for(const slug of Object.keys(batch11ProgrammingContrast))expect(contrastBindings[slug]).toEqual(batch11ProgrammingContrast[slug]);
  for(const bindings of [batch11ProgrammingTransfer,batch11CoreTransfer])for(const slug of Object.keys(bindings))expect(transferBindings[slug]).toEqual(bindings[slug]);
  });
+ it("contains 66 new Batch 12A identities",()=>{const added=[...Object.keys(batch12AContrast),...Object.keys(batch12ATransfer)];expect(added).toHaveLength(66);expect(new Set(added).size).toBe(66);for(const slug of Object.keys(batch12AContrast))expect(contrastBindings[slug]).toEqual(batch12AContrast[slug]);for(const slug of Object.keys(batch12ATransfer))expect(transferBindings[slug]).toEqual(batch12ATransfer[slug]);});
  it("counts distinct slugs across the actual simulation maps and formative manifests",()=>{
  const bindings=[sqlOperationBindings,systemsNetworkBindings,quantClosureBindings,dbmsBindings,oopBindings,sqlRelationalBindings,osStateBindings,networkProtocolBindings,gitWorkflowBindings,contrastBindings,transferBindings,reasoningBindings,eliminationBindings];
  const slugs=bindings.flatMap(b=>Object.keys(b));
- expect(slugs).toHaveLength(1850);expect(new Set(slugs).size).toBe(1850);
+ expect(slugs).toHaveLength(1916);expect(new Set(slugs).size).toBe(1916);
  });
  it("requires exact version, skill, flag and learn phase for code contrast",()=>{
  const lesson={version:"1.0.0",skill_id:"dsa.test"},binding={version:"1.0.0",skillId:"dsa.test"};
