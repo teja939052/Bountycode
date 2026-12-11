@@ -5,7 +5,7 @@ private question through the live question_store release gate in their
 transaction and accept canonical independent learning evidence first.
 """
 from app.data.discriminating_probes import MODELS, PROBES
-from app.services.discriminating_evidence import Evidence, classify, next_action
+from app.services.discriminating_evidence import Evidence, State, classify, next_action
 
 
 def observation_for_release(question, option_id, learner_id, skill_id):
@@ -41,5 +41,10 @@ def observation_for_release(question, option_id, learner_id, skill_id):
 
 def summarize(learner_id, skill_id, code, observations):
     state = classify(str(learner_id), skill_id, code, observations)
-    return {"misconception_id": code, "state": state.value,
-            "next_action": next_action(state)}
+    result = {"misconception_id": code, "state": state.value,
+              "next_action": next_action(state)}
+    model = MODELS.get(code)
+    if state == State.CONFIRMED and model is not None and model.suggested_skill_id == skill_id:
+        result["targeted_explanation"] = model.explanation
+        result["repair_activity"] = model.repair
+    return result
