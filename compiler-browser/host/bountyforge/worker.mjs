@@ -15,11 +15,11 @@ async function installChunkedRuntimeFetch() {
     const manifest = await response.json();
     if (!manifest || manifest.version !== 1 || manifest.max_chunk_bytes !== 16 * 1024 * 1024 || !Array.isArray(manifest.assets)) throw new Error("Invalid runtime chunk manifest");
     for (const asset of manifest.assets) {
-      if (!asset || typeof asset.asset !== "string" || !/^vendor\/[A-Za-z0-9._/-]+$/.test(asset.asset) || asset.asset.includes("..") ||
+      if (!asset || typeof asset.asset !== "string" || !/^vendor\/[A-Za-z0-9._+/-]+$/.test(asset.asset) || asset.asset.includes("..") ||
           !Number.isSafeInteger(asset.size) || asset.size <= 0 || !/^[a-f0-9]{64}$/.test(asset.sha256) || !Array.isArray(asset.chunks) || !asset.chunks.length) throw new Error("Invalid runtime asset manifest entry");
       let total = 0;
       for (const chunk of asset.chunks) {
-        if (!chunk || typeof chunk.path !== "string" || !/^vendor\/[A-Za-z0-9._/-]+$/.test(chunk.path) || chunk.path.includes("..") ||
+        if (!chunk || typeof chunk.path !== "string" || !/^vendor\/[A-Za-z0-9._+/-]+$/.test(chunk.path) || chunk.path.includes("..") ||
             !Number.isSafeInteger(chunk.size) || chunk.size <= 0 || chunk.size > manifest.max_chunk_bytes || !/^[a-f0-9]{64}$/.test(chunk.sha256)) throw new Error("Invalid runtime chunk manifest entry");
         total += chunk.size;
       }
