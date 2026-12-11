@@ -8,12 +8,12 @@ from uuid import UUID
 from fastapi import HTTPException
 from sqlalchemy import select
 from app.models.identity import User
-from app.models.learning import LearningSession, QuestionEncounter, Skill, RepairMission
+from app.models.learning import LearningSession, QuestionEncounter, Skill, RepairMission, ReviewCard
 from app.services.question_store import reserved_assessment_items, get_grading_question
 from app.services.released_practice import choice_verdict
 from app.services.postgres_learning import PostgresLearningService
 from app.services.skill_taxonomy import is_canonical
-from app.data.discriminating_probes import PROBES, ALL_PROBES, MODELS, REPAIR_PROBES
+from app.data.discriminating_probes import PROBES, ALL_PROBES, MODELS, REPAIR_PROBES, RETENTION_PROBES
 from app.services.released_diagnostic_evidence import observation_for_release, summarize, matched_probe
 from app.services.discriminating_evidence import State, classify, can_resolve
 
@@ -38,6 +38,41 @@ async def _seen(session, uid):
     ))).scalars().all()
     return set(encounters) | {p.removeprefix("released-practice:") for p in practice}
 
+async def _due_retention_items(session, uid, rows, *, skill_id=None, lock=False):
+    """Resolve due, previously unexposed retrieval items after verified transfer."""
+    skills = (await session.execute(select(Skill.id, Skill.name).where(Skill.is_active.is_(True)))).all()
+    by_uuid = {str(sid): name for sid, name in skills}
+    cards = (await session.execute(select(ReviewCard).where(
+        ReviewCard.user_id == uid, ReviewCard.next_review <= datetime.now(timezone.utc)
+    ))).scalars().all()
+    due = {by_uuid.get(card.problem_id) for card in cards}
+    seen = await _seen(session, uid)
+    items = []
+    for row in rows:
+        context = row.simulation_states or {}
+        result = (row.step_results or {}).get("result") or {}
+        skill, code = context.get("skill_id"), context.get("misconception_id")
+        if (not row.completed or context.get("repair_phase") != "transfer"
+                or result.get("repair_resolution_verified") is not True
+                or skill not in due or (skill_id is not None and skill != skill_id)):
+            continue
+        probe = RETENTION_PROBES.get(code)
+        if probe is None or probe.id in seen:
+            continue
+        transfer = await get_grading_question(row.lesson_id.removeprefix(PREFIX),
+            session=session, version=row.content_version, lock=lock, allow_reserved=True)
+        if transfer is None:
+            continue
+        source = matched_probe(transfer, skill)
+        if source is None or source.purpose != "transfer" or source.id.rsplit(".v1.", 1)[0] != code:
+            continue
+        q = await get_grading_question(probe.id, session=session, version=probe.version,
+                                       lock=lock, allow_reserved=True)
+        if q is not None and matched_probe(q, skill) == probe:
+            items.append(q)
+    return items
+
+
 async def catalog(session, uid, skill_id=None):
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
@@ -55,6 +90,23 @@ async def catalog(session, uid, skill_id=None):
         if q["id"] not in seen or active.get(skill) == q["id"]:
             entry = groups.setdefault(skill, {"skill_id":skill,"available":0})
             entry["available"] += 1
+    for q in await _due_retention_items(session, uid, rows, skill_id=skill_id):
+        skill = q["skill_id"]
+        if skill not in installed or skill in repairing:
+            continue
+        entry = groups.setdefault(skill, {"skill_id":skill, "available":0})
+        entry["available"] += 1
+    for row in rows:
+        if row.completed or not row.simulation_states.get("retention_review"):
+            continue
+        skill = row.simulation_states.get("skill_id")
+        if skill not in installed or (skill_id is not None and skill != skill_id):
+            continue
+        q = await get_grading_question(row.lesson_id.removeprefix(PREFIX), session=session,
+                                       version=row.content_version, allow_reserved=True)
+        if q is not None and matched_probe(q, skill) is not None:
+            entry = groups.setdefault(skill, {"skill_id":skill, "available":0})
+            entry["available"] += 1
     return sorted(groups.values(), key=lambda x:x["skill_id"])
 
 def _diagnostic_candidate(q):
@@ -68,6 +120,8 @@ def _valid(q, skill):
     return bool(q and q.get("assessment_only") is True and q.get("format") == "single" and q.get("skill_id") == skill)
 
 def _repair_context(row):
+    if row.simulation_states.get("retention_review"):
+        return {"retention_review": True}
     mission_id = row.simulation_states.get("repair_mission_id")
     if not mission_id:
         return {}
@@ -253,10 +307,12 @@ async def start(session, uid, skill, *, repair_mission_id=None):
         await session.flush()
         return _view(row,q)
     seen = await _seen(session,uid)
-    reserved = await reserved_assessment_items(session, skill)
+    retention = await _due_retention_items(session, uid, rows, skill_id=skill, lock=True) if repair_mission_id is None else []
+    retention_ids = {q["id"] for q in retention}
+    reserved = retention + [q for q in await reserved_assessment_items(session, skill) if q["id"] not in retention_ids]
     used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
     for candidate in reserved:
-        if not _diagnostic_candidate(candidate) or candidate["id"] in seen or candidate["id"] in used:
+        if (not _diagnostic_candidate(candidate) and candidate["id"] not in retention_ids) or candidate["id"] in seen or candidate["id"] in used:
             continue
         q = await get_grading_question(candidate["id"], session=session, version=candidate["version"], lock=True, allow_reserved=True)
         if not _valid(q,skill):
@@ -270,7 +326,8 @@ async def start(session, uid, skill, *, repair_mission_id=None):
         session.add(encounter)
         await session.flush()
         row.simulation_states = {"skill_id":skill,"encounter_id":str(encounter.id),
-                                 **({"repair_mission_id":str(repair_mission_id)} if repair_mission_id is not None else {})}
+                                 **({"repair_mission_id":str(repair_mission_id)} if repair_mission_id is not None else {}),
+                                 **({"retention_review":True} if q["id"] in retention_ids else {})}
         await session.flush()
         return _view(row,q)
     raise HTTPException(409, "No unused released assessment question for this skill")
@@ -324,6 +381,10 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
         probe = matched_probe(q, row.simulation_states["skill_id"])
         if probe is None or probe.purpose != "transfer" or probe.id.rsplit(".v1.",1)[0] != row.simulation_states.get("misconception_id"):
             raise HTTPException(409, "Transfer release changed")
+    if row.simulation_states.get("retention_review"):
+        probe = matched_probe(q, row.simulation_states["skill_id"])
+        if probe is None or probe.purpose != "retention":
+            raise HTTPException(409, "Retention release changed")
     result = await PostgresLearningService(session).record_activity(
         user_id=uid,activity_type="assessment",score=10 if verdict["correct"] else 0,
         activity_data={"skill_id":q["skill_id"],"question_id":q["id"],
@@ -363,6 +424,10 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
                 observations.append(prior_observation)
         outcome["diagnostic"] = summarize(
             uid, q["skill_id"], observation.misconception_id, observations)
+    if row.simulation_states.get("retention_review") and observation is not None:
+        outcome["diagnostic"] = {"misconception_id": observation.misconception_id,
+            "state": "retained" if verdict["correct"] else "retention_gap",
+            "next_action": "schedule_retention" if verdict["correct"] else "additional_repair"}
     if phase == "transfer":
         verified = await _repair_is_verified(session, uid, row, q, option_id)
         outcome["repair_resolution_verified"] = verified
