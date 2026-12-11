@@ -34,7 +34,7 @@ describe("ErrorBoundary", () => {
     );
     expect(screen.getByText("Something went wrong")).toBeInTheDocument();
     expect(screen.getByText("Refresh Page")).toBeInTheDocument();
-    expect(screen.getByText("Copy Error Details")).toBeInTheDocument();
+    expect(screen.getByText("Copy Error ID")).toBeInTheDocument();
   });
 
   it("renders custom fallback when provided", () => {
@@ -61,13 +61,14 @@ describe("ErrorBoundary", () => {
     );
   });
 
-  it("shows error message in the UI", () => {
+  it("shows a safe error reference without exposing the exception", () => {
     render(
       <ErrorBoundary>
         <ThrowingComponent />
       </ErrorBoundary>
     );
-    expect(screen.getByText("Test error")).toBeInTheDocument();
+    expect(screen.getByText(/Error reference:/)).toBeInTheDocument();
+    expect(screen.queryByText("Test error")).not.toBeInTheDocument();
   });
 
   it("copy button writes to clipboard", async () => {
@@ -80,10 +81,11 @@ describe("ErrorBoundary", () => {
       </ErrorBoundary>
     );
 
-    fireEvent.click(screen.getByText("Copy Error Details"));
+    fireEvent.click(screen.getByText("Copy Error ID"));
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText).toHaveBeenCalledWith(
-      expect.stringContaining("Test error")
+      expect.stringMatching(/^Error reference: /)
     );
+    expect(writeText.mock.calls[0][0]).not.toContain("Test error");
   });
 });

@@ -86,18 +86,19 @@ try {
     if(size<=MAX_CHUNK_BYTES) continue;
     const relative=file.slice(host.length+1).replaceAll("\\", "/");
     const bytes=readFileSync(file);
+    const assetSha256=createHash("sha256").update(bytes).digest("hex");
     const chunkDir=join(dirname(file),"chunks");
     mkdirSync(chunkDir,{recursive:true});
     const chunks=[];
     for(let offset=0,index=0;offset<bytes.length;offset+=MAX_CHUNK_BYTES,index++){
       const part=bytes.subarray(offset,Math.min(offset+MAX_CHUNK_BYTES,bytes.length));
-      const name=relative.split("/").pop()+`.part-${String(index).padStart(3,"0")}`;
+      const name=relative.split("/").pop()+`.`+assetSha256.slice(0,16)+`.part-${String(index).padStart(3,"0")}`;
       const chunkPath=join(chunkDir,name);
       writeFileSync(chunkPath,part);
       chunks.push({path:chunkPath.slice(host.length+1).replaceAll("\\", "/"),size:part.length,sha256:createHash("sha256").update(part).digest("hex")});
     }
     rmSync(file);
-    chunkManifest.push({asset:relative,size,sha256:createHash("sha256").update(bytes).digest("hex"),chunks});
+    chunkManifest.push({asset:relative,size,sha256:assetSha256,chunks});
   }
   writeFileSync(join(host,"runtime-chunks.json"),JSON.stringify({version:1,max_chunk_bytes:MAX_CHUNK_BYTES,assets:chunkManifest},null,2)+"\n");
   for(const file of required) if(!existsSync(join(out,file))) throw new Error("Missing runtime asset: "+file);

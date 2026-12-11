@@ -13,9 +13,24 @@ async function installChunkedRuntimeFetch() {
     const response = await originalFetch("./runtime-chunks.json", {cache: "no-store"});
     if (!response.ok) throw new Error("Runtime chunk manifest unavailable");
     const manifest = await response.json();
+    if (!manifest || manifest.version !== 1 || manifest.max_chunk_bytes !== 16 * 1024 * 1024 || !Array.isArray(manifest.assets)) throw new Error("Invalid runtime chunk manifest");
+    for (const asset of manifest.assets) {
+      if (!asset || typeof asset.asset !== "string" || !/^vendor\/[A-Za-z0-9._/-]+$/.test(asset.asset) || asset.asset.includes("..") ||
+          !Number.isSafeInteger(asset.size) || asset.size <= 0 || !/^[a-f0-9]{64}$/.test(asset.sha256) || !Array.isArray(asset.chunks) || !asset.chunks.length) throw new Error("Invalid runtime asset manifest entry");
+      let total = 0;
+      for (const chunk of asset.chunks) {
+        if (!chunk || typeof chunk.path !== "string" || !/^vendor\/[A-Za-z0-9._/-]+$/.test(chunk.path) || chunk.path.includes("..") ||
+            !Number.isSafeInteger(chunk.size) || chunk.size <= 0 || chunk.size > manifest.max_chunk_bytes || !/^[a-f0-9]{64}$/.test(chunk.sha256)) throw new Error("Invalid runtime chunk manifest entry");
+        total += chunk.size;
+      }
+      if (total !== asset.size) throw new Error("Runtime chunk lengths do not match manifest");
+    }
     const assets = new Map(manifest.assets.map(asset => [asset.asset, asset]));
     globalThis.fetch = async (input, init) => {
-      const requestUrl = new URL(typeof input === "string" ? input : input.url, self.location.href);
+      const request = input instanceof Request ? input : null;
+      const requestUrl = input instanceof URL ? input : new URL(typeof input === "string" ? input : request?.url, self.location.href);
+      const method = String(init?.method || request?.method || "GET").toUpperCase();
+      if (requestUrl.origin !== self.location.origin || method !== "GET") return originalFetch(input, init);
       const assetPath = requestUrl.pathname.replace(/^\/bountyforge\//, "");
       const asset = assets.get(assetPath);
       if (!asset) return originalFetch(input, init);
