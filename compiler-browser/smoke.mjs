@@ -33,6 +33,7 @@ async function run(language,code,stdin) {
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
       if(e.data.type==="ready"&&!sent){sent=true;frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
       if(e.data.id!==id)return;
+      if(e.data.type==="runtime-progress") console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network");
       if(e.data.type==="result"){cleanup();resolve(e.data.result);}
       if(e.data.type==="unavailable"){cleanup();reject(Error("runtime unavailable"));}
     };
@@ -50,13 +51,14 @@ try {
       ["infinite loop",loops[language],"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}]
     ]){
       let result;
+      const startedAt=performance.now();
       try{
         result=await run(language,source,input);
         check(result);
-        console.log("PASS",language,label);
+        console.log("PASS",language,label,`${Math.round(performance.now()-startedAt)}ms`);
       } catch(error){
         failures++;
-        console.error("FAIL",language,label,String(error),result?JSON.stringify(result):"");
+        console.error("FAIL",language,label,`${Math.round(performance.now()-startedAt)}ms`,String(error),result?JSON.stringify(result):"");
       }
     }
   }

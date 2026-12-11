@@ -27,6 +27,8 @@ Use real Chromium/Firefox/Android with the actual deployed runner: C scanf/array
 
 The browser path covers compiler Run and visible tests, playground, practice console, lesson exploration and Run, and complete-program practice workspaces. Function-only LeetCode templates and function-call grading retain the existing server path until real local language harnesses are implemented; graded Check/Submit remains server-side. SQL and other languages are outside this four-language migration.
 
+Runtime preparation is optimized independently from student execution: oversized assets are reconstructed with at most two concurrent chunk downloads, each chunk and the complete asset are verified, and verified reconstructed assets are best-effort persisted in origin-scoped Cache Storage for later disposable workers. Cache operations have a one-second budget and never block execution; a stalled or unavailable cache falls back to the verified CDN chunks. Mutable compiler state is never reused between student runs.
+
 ## Contract audit
 
 The canonical question bank can be audited without editing or promoting content:

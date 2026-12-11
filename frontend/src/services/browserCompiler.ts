@@ -7,7 +7,7 @@ export type PracticeResult = {
   exit_code: number; execution_time: number; source: "browser-practice"; verified: false;
 };
 export type VisibleCase = { input: string; expected: string; isHidden?: boolean; is_hidden?: boolean };
-export type RuntimeProgress = { loaded: number; total: number };
+export type RuntimeProgress = { loaded: number; total: number; cached?: boolean };
 export const supportsBrowserLanguage = (language: string): language is BrowserLanguage =>
   ["c", "cpp", "python", "java"].includes(language);
 export function compilerOrigin(raw: string | undefined, appOrigin: string): string {

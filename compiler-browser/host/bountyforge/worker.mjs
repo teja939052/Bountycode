@@ -3,6 +3,11 @@ const send = self.postMessage.bind(self);
 let started = false;
 let originalFetch;
 let chunkRuntimePromise;
+let runtimeCachePromise;
+const CACHE_BUDGET_MS = 1000;
+function withinCacheBudget(promise, fallback = null) {
+  return Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(fallback), CACHE_BUDGET_MS))]);
+}
 function digest(bytes) {
   return crypto.subtle.digest("SHA-256", bytes).then(hash => Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join(""));
 }
@@ -26,6 +31,30 @@ async function installChunkedRuntimeFetch() {
       if (total !== asset.size) throw new Error("Runtime chunk lengths do not match manifest");
     }
     const assets = new Map(manifest.assets.map(asset => [asset.asset, asset]));
+    runtimeCachePromise = typeof caches === "undefined"
+      ? Promise.resolve(null)
+      : caches.open(`bountyforge-runtime-v${manifest.version}`);
+    const readCachedAsset = async (requestUrl, asset) => {
+      const cache = await withinCacheBudget(runtimeCachePromise);
+      if (!cache) return null;
+      const cached = await withinCacheBudget(cache.match(requestUrl.href));
+      if (!cached) return null;
+      const bytes = new Uint8Array(await cached.arrayBuffer());
+      if (bytes.byteLength !== asset.size || await digest(bytes) !== asset.sha256) {
+        void withinCacheBudget(cache.delete(requestUrl.href)).catch(() => {});
+        return null;
+      }
+      send({type: "runtime-progress", loaded: asset.size, total: asset.size, cached: true});
+      return bytes;
+    };
+    const writeCachedAsset = async (requestUrl, asset, bytes) => {
+      const cache = await withinCacheBudget(runtimeCachePromise);
+      if (!cache) return;
+      await withinCacheBudget(cache.put(requestUrl.href, new Response(bytes, {status: 200, headers: {
+        "Content-Type": asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream",
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }})));
+    };
     globalThis.fetch = async (input, init) => {
       const request = input instanceof Request ? input : null;
       const requestUrl = input instanceof URL ? input : new URL(typeof input === "string" ? input : request?.url, self.location.href);
@@ -34,18 +63,37 @@ async function installChunkedRuntimeFetch() {
       const assetPath = requestUrl.pathname.replace(/^\/bountyforge\//, "");
       const asset = assets.get(assetPath);
       if (!asset) return originalFetch(input, init);
+      const cached = await readCachedAsset(requestUrl, asset);
+      if (cached) {
+        return new Response(cached, {status: 200, headers: {"Content-Type": asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream"}});
+      }
+      const downloaded = new Array(asset.chunks.length);
+      let next = 0;
+      let loaded = 0;
+      const download = async () => {
+        while (true) {
+          const index = next++;
+          if (index >= asset.chunks.length) return;
+          const chunk = asset.chunks[index];
+          if (init?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
+          const chunkResponse = await originalFetch(new URL("./" + chunk.path, self.location.href), {cache: "force-cache", signal: init?.signal});
+          if (!chunkResponse.ok) throw new Error(`Runtime chunk ${index + 1} unavailable`);
+          const bytes = new Uint8Array(await chunkResponse.arrayBuffer());
+          if (bytes.byteLength !== chunk.size || await digest(bytes) !== chunk.sha256) throw new Error(`Runtime chunk ${index + 1} failed integrity verification`);
+          downloaded[index] = bytes;
+          loaded += bytes.byteLength;
+          send({type: "runtime-progress", loaded, total: asset.size});
+        }
+      };
+      await Promise.all(Array.from({length: Math.min(2, asset.chunks.length)}, download));
       const target = new Uint8Array(asset.size);
       let offset = 0;
-      for (const [index, chunk] of asset.chunks.entries()) {
-        if (init?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
-        const chunkResponse = await originalFetch(new URL("./" + chunk.path, self.location.href), {cache: "force-cache", signal: init?.signal});
-        if (!chunkResponse.ok) throw new Error(`Runtime chunk ${index + 1} unavailable`);
-        const bytes = new Uint8Array(await chunkResponse.arrayBuffer());
-        if (bytes.byteLength !== chunk.size || await digest(bytes) !== chunk.sha256) throw new Error(`Runtime chunk ${index + 1} failed integrity verification`);
-        target.set(bytes, offset); offset += bytes.byteLength;
-        send({type: "runtime-progress", loaded: offset, total: asset.size});
-      }
+      for (const bytes of downloaded) { target.set(bytes, offset); offset += bytes.byteLength; }
       if (await digest(target) !== asset.sha256) throw new Error("Reconstructed runtime failed integrity verification");
+      // Do not make a student wait for persistent storage. The bytes are already
+      // integrity-verified and ready for the compiler; cache persistence is a
+      // best-effort warm-start optimization for the next disposable worker.
+      void writeCachedAsset(requestUrl, asset, target).catch(() => {});
       const contentType = asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream";
       return new Response(target, {status: 200, headers: {"Content-Type": contentType}});
     };
