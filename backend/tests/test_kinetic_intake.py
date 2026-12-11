@@ -269,6 +269,9 @@ def test_draft_curriculum_identity_and_release_boundary():
                 assert unit.get("teaching_mode") == lessons[unit["draft_lesson_id"]]["teaching_mode"]
     extra = json.loads((INTAKE / "kinetic_expansion01_applied_gaps.json").read_text(encoding="utf-8"))
     assert len(extra) == 24
+    extra2 = json.loads((INTAKE / "kinetic_expansion02_systems_and_reasoning.json").read_text(encoding="utf-8"))
+    assert len(extra2) == 20
+    extra.extend(extra2)
     for row in extra:
         assert row["planning_id"] not in expected
         expected[row["planning_id"]] = {"topic": row["title"], "domain": row["domain"]}
