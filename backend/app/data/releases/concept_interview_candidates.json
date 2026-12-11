@@ -7006,6 +7006,3406 @@
       ],
       "correct_index": 1,
       "explanation": "Managed memory does not guarantee prompt release of file handles."
+    },
+    {
+      "id": "concept.interview.plan.c.002.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Compilation and linking",
+      "difficulty": "medium",
+      "skill_id": "c.preprocessor",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.preprocessor",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.002.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.002",
+        "skill_id": "c.preprocessor"
+      },
+      "question": "Two C files compile successfully, but the final build reports undefined reference to helper. Which phase failed?",
+      "options": [
+        "Preprocessing",
+        "Runtime",
+        "Linking",
+        "Parsing"
+      ],
+      "correct_index": 2,
+      "explanation": "The linker resolves external symbols across object files."
+    },
+    {
+      "id": "concept.interview.plan.c.003.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "main",
+      "difficulty": "medium",
+      "skill_id": "coding.return_values",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.return_values",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.003",
+        "skill_id": "coding.return_values"
+      },
+      "question": "For a hosted C17 program taking no command-line arguments, which standard entry signature works?",
+      "options": [
+        "void main(void)",
+        "int start(void)",
+        "main() returning double",
+        "int main(void)"
+      ],
+      "correct_index": 3,
+      "explanation": "Hosted C defines int main(void) as a standard entry form."
+    },
+    {
+      "id": "concept.interview.expand.c.toolchain.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Separate declaration and definition across files",
+      "difficulty": "medium",
+      "skill_id": "c.preprocessor",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.preprocessor",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.toolchain.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.toolchain.01",
+        "skill_id": "c.preprocessor"
+      },
+      "question": "Three C files include a header for int square(int). Where should its ordinary external function body appear?",
+      "options": [
+        "In exactly one source file",
+        "In every including source file",
+        "Only in a comment",
+        "In no source file"
+      ],
+      "correct_index": 0,
+      "explanation": "The header declares the interface; one external definition supplies the body."
+    },
+    {
+      "id": "concept.interview.expand.c.toolchain.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Internal versus external linkage",
+      "difficulty": "medium",
+      "skill_id": "c.preprocessor",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.preprocessor",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.toolchain.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.toolchain.02",
+        "skill_id": "c.preprocessor"
+      },
+      "question": "Two C source files each declare static void helper(void). Why can they have separate helpers with the same name?",
+      "options": [
+        "Static makes both declarations one shared function",
+        "Each has internal linkage",
+        "The linker ignores every static function",
+        "Functions cannot have duplicate names in any context"
+      ],
+      "correct_index": 1,
+      "explanation": "File-scope static limits linkage to the translation unit."
+    },
+    {
+      "id": "concept.interview.expand.c.toolchain.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Use compiler warnings as feedback",
+      "difficulty": "medium",
+      "skill_id": "coding.debugging",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.debugging",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.toolchain.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.toolchain.03",
+        "skill_id": "coding.debugging"
+      },
+      "question": "A compiler warns that printf(\"%d\", 2.5) has a format mismatch. What is the best response?",
+      "options": [
+        "Disable all warnings",
+        "Assume successful compilation proves safety",
+        "Correct the specifier to match the double argument",
+        "Cast the format string to int"
+      ],
+      "correct_index": 2,
+      "explanation": "Format mismatches can cause undefined behavior; inspect and fix the type mismatch."
+    },
+    {
+      "id": "concept.interview.expand.c.toolchain.04.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Return an exit status",
+      "difficulty": "medium",
+      "skill_id": "coding.return_values",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.return_values",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.toolchain.04.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.toolchain.04",
+        "skill_id": "coding.return_values"
+      },
+      "question": "A shell script should detect whether a hosted C program completed successfully. Which return from main signals success?",
+      "options": [
+        "return -1;",
+        "return 1;",
+        "printf(\"success\");",
+        "return 0;"
+      ],
+      "correct_index": 3,
+      "explanation": "Zero exit status conventionally indicates successful termination."
+    },
+    {
+      "id": "concept.interview.plan.c.004.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Types and ranges",
+      "difficulty": "medium",
+      "skill_id": "c.type_casting_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.type_casting_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.004.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.004",
+        "skill_id": "c.type_casting_c"
+      },
+      "question": "Which C header provides INT_MAX for the actual implementation?",
+      "options": [
+        "<limits.h>",
+        "<stdio.h>",
+        "<string.h>",
+        "<ctype.h>"
+      ],
+      "correct_index": 0,
+      "explanation": "limits.h defines implementation integer limits."
+    },
+    {
+      "id": "concept.interview.plan.c.006.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Conversions",
+      "difficulty": "medium",
+      "skill_id": "c.type_casting_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.type_casting_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.006.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.006",
+        "skill_id": "c.type_casting_c"
+      },
+      "question": "In C, what is (int)7.9 when the value is representable?",
+      "options": [
+        "8",
+        "7",
+        "7.9",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "Conversion from floating point to integer discards the fractional part."
+    },
+    {
+      "id": "concept.interview.plan.c.007.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Operators",
+      "difficulty": "medium",
+      "skill_id": "coding.expressions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.expressions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.007.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.007",
+        "skill_id": "coding.expressions"
+      },
+      "question": "In C, what integer value is produced by 4 < 9?",
+      "options": [
+        "4",
+        "9",
+        "1",
+        "-1"
+      ],
+      "correct_index": 2,
+      "explanation": "Relational operators produce int 1 for true and 0 for false."
+    },
+    {
+      "id": "concept.interview.plan.c.008.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Precedence",
+      "difficulty": "medium",
+      "skill_id": "coding.expressions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.expressions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.008.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.008",
+        "skill_id": "coding.expressions"
+      },
+      "question": "What is the value of 3+4*5 in C?",
+      "options": [
+        "35",
+        "27",
+        "60",
+        "23"
+      ],
+      "correct_index": 3,
+      "explanation": "Multiplication binds more tightly than addition."
+    },
+    {
+      "id": "concept.interview.expand.c.types.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Unsigned wrap versus signed overflow",
+      "difficulty": "medium",
+      "skill_id": "c.type_casting_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.type_casting_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.types.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.types.01",
+        "skill_id": "c.type_casting_c"
+      },
+      "question": "For a C unsigned int u=UINT_MAX, what does u+1u produce?",
+      "options": [
+        "0",
+        "Undefined behavior",
+        "UINT_MAX",
+        "A negative signed integer"
+      ],
+      "correct_index": 0,
+      "explanation": "Unsigned arithmetic wraps modulo UINT_MAX+1."
+    },
+    {
+      "id": "concept.interview.expand.c.types.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Widen before multiplying",
+      "difficulty": "medium",
+      "skill_id": "c.type_casting_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.type_casting_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.types.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.types.03",
+        "skill_id": "c.type_casting_c"
+      },
+      "question": "With 32-bit int and at least 64-bit long long, which computes 60000 squared safely?",
+      "options": [
+        "long long x=60000*60000",
+        "1LL*60000*60000",
+        "(long long)(60000*60000)",
+        "int x=60000*60000"
+      ],
+      "correct_index": 1,
+      "explanation": "Widen an operand before multiplication; converting the result is too late."
+    },
+    {
+      "id": "concept.interview.expand.c.types.04.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Floating point rounding",
+      "difficulty": "medium",
+      "skill_id": "c.type_casting_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.type_casting_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.types.04.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.types.04",
+        "skill_id": "c.type_casting_c"
+      },
+      "question": "A C double is printed with %.2f. What does the format change?",
+      "options": [
+        "The variable's type to int",
+        "The stored variable to exactly two decimal digits",
+        "Displayed precision, not the stored variable",
+        "The size of double"
+      ],
+      "correct_index": 2,
+      "explanation": "Formatting rounds the display without assigning a new stored value."
+    },
+    {
+      "id": "concept.interview.expand.c.types.05.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Character codes and digit conversion",
+      "difficulty": "medium",
+      "skill_id": "c.type_casting_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.type_casting_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.types.05.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.types.05",
+        "skill_id": "c.type_casting_c"
+      },
+      "question": "In C, ch is guaranteed to be a decimal digit character '7'. What yields integer 7 portably?",
+      "options": [
+        "ch-7",
+        "ch-'7'",
+        "ch+1",
+        "ch-'0'"
+      ],
+      "correct_index": 3,
+      "explanation": "Decimal digit codes are consecutive in the execution character set."
+    },
+    {
+      "id": "concept.interview.expand.c.types.06.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Boolean values with stdbool",
+      "difficulty": "medium",
+      "skill_id": "coding.booleans",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.booleans",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.types.06.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.types.06",
+        "skill_id": "coding.booleans"
+      },
+      "question": "In C17 with stdbool.h, bool b=42; what is its value?",
+      "options": [
+        "true",
+        "42",
+        "-1",
+        "Undefined"
+      ],
+      "correct_index": 0,
+      "explanation": "Conversion to the Boolean type produces 1 for a nonzero scalar."
+    },
+    {
+      "id": "concept.interview.plan.c.009.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Formatted input",
+      "difficulty": "medium",
+      "skill_id": "coding.input_output",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.input_output",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.009.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.009",
+        "skill_id": "coding.input_output"
+      },
+      "question": "Given int n, which scanf call has the correct destination type?",
+      "options": [
+        "scanf(\"%d\",n)",
+        "scanf(\"%d\",&n)",
+        "scanf(\"%f\",&n)",
+        "scanf(\"%s\",&n)"
+      ],
+      "correct_index": 1,
+      "explanation": "The %d conversion requires a pointer to int."
+    },
+    {
+      "id": "concept.interview.plan.c.010.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Formatted output",
+      "difficulty": "medium",
+      "skill_id": "coding.input_output",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.input_output",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.010.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.010",
+        "skill_id": "coding.input_output"
+      },
+      "question": "Given double x=2.75, which printf specifier matches x?",
+      "options": [
+        "%d",
+        "%s",
+        "%f",
+        "%c"
+      ],
+      "correct_index": 2,
+      "explanation": "printf floating conversion %f expects a double after promotions."
+    },
+    {
+      "id": "concept.interview.expand.c.io.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Check scanf conversion count",
+      "difficulty": "medium",
+      "skill_id": "coding.error_handling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.error_handling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.io.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.io.01",
+        "skill_id": "coding.error_handling"
+      },
+      "question": "scanf(\"%d%d\",&a,&b) returns 1. What can the program safely infer?",
+      "options": [
+        "Both integers were assigned",
+        "No input was consumed",
+        "The second integer is zero",
+        "Exactly one integer conversion was assigned"
+      ],
+      "correct_index": 3,
+      "explanation": "The return count reports successful assignments, not initialized defaults."
+    },
+    {
+      "id": "concept.interview.expand.c.io.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Read a bounded line with fgets",
+      "difficulty": "medium",
+      "skill_id": "c.file_io_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.file_io_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.io.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.io.02",
+        "skill_id": "c.file_io_c"
+      },
+      "question": "char s[8]; fgets(s,sizeof s,stdin) succeeds. At most how many input characters are stored before the terminator?",
+      "options": [
+        "7",
+        "8",
+        "9",
+        "Unlimited"
+      ],
+      "correct_index": 0,
+      "explanation": "fgets leaves one slot for the null terminator."
+    },
+    {
+      "id": "concept.interview.expand.c.io.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Parse integer text with strtol",
+      "difficulty": "medium",
+      "skill_id": "coding.error_handling",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.error_handling",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.io.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.io.03",
+        "skill_id": "coding.error_handling"
+      },
+      "question": "strtol(\"42kg\",&end,10) parses without range error. What indicates that the whole text was not an integer?",
+      "options": [
+        "The returned value is necessarily zero",
+        "*end is 'k', not the null terminator",
+        "end must be NULL",
+        "errno must always be ERANGE"
+      ],
+      "correct_index": 1,
+      "explanation": "The end pointer identifies the first unparsed character."
+    },
+    {
+      "id": "concept.interview.expand.c.io.04.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Format integer types portably",
+      "difficulty": "medium",
+      "skill_id": "coding.input_output",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.input_output",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.io.04.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.io.04",
+        "skill_id": "coding.input_output"
+      },
+      "question": "Which printf format matches a size_t value?",
+      "options": [
+        "%d",
+        "%f",
+        "%zu",
+        "%lld"
+      ],
+      "correct_index": 2,
+      "explanation": "The z length modifier with u matches size_t."
+    },
+    {
+      "id": "concept.interview.plan.c.011.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Conditionals",
+      "difficulty": "medium",
+      "skill_id": "coding.conditions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.conditions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.011.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.011",
+        "skill_id": "coding.conditions"
+      },
+      "question": "int x=-4; if(x) puts(\"yes\"); else puts(\"no\"); What prints?",
+      "options": [
+        "no",
+        "Both",
+        "Neither",
+        "yes"
+      ],
+      "correct_index": 3,
+      "explanation": "A nonzero scalar is true in a C condition."
+    },
+    {
+      "id": "concept.interview.plan.c.012.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Switch",
+      "difficulty": "medium",
+      "skill_id": "coding.conditionals",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.conditionals",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.012.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.012",
+        "skill_id": "coding.conditionals"
+      },
+      "question": "A C switch finds no matching case but has a default label. Where does execution enter?",
+      "options": [
+        "default",
+        "The first case automatically",
+        "The final case",
+        "Nowhere even with default"
+      ],
+      "correct_index": 0,
+      "explanation": "Default is selected when no case matches."
+    },
+    {
+      "id": "concept.interview.plan.c.013.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "For loops",
+      "difficulty": "medium",
+      "skill_id": "coding.for_loops",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.for_loops",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.013.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.013",
+        "skill_id": "coding.for_loops"
+      },
+      "question": "How many iterations does for(int i=2;i<9;i+=3) execute?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "7"
+      ],
+      "correct_index": 1,
+      "explanation": "The body runs for i=2,5,8."
+    },
+    {
+      "id": "concept.interview.plan.c.014.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "While loops",
+      "difficulty": "medium",
+      "skill_id": "coding.while",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.while",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.014.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.014",
+        "skill_id": "coding.while"
+      },
+      "question": "int n=10,c=0; while(n>1){n/=2;c++;} What is c?",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Integer states are 10,5,2,1; three updates occur."
+    },
+    {
+      "id": "concept.interview.plan.c.015.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Do while",
+      "difficulty": "medium",
+      "skill_id": "coding.loops",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.loops",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.015.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.015",
+        "skill_id": "coding.loops"
+      },
+      "question": "int i=5; do{i++;}while(i<3); What is i?",
+      "options": [
+        "5",
+        "3",
+        "An infinite loop",
+        "6"
+      ],
+      "correct_index": 3,
+      "explanation": "A do-while executes the body before testing the condition."
+    },
+    {
+      "id": "concept.interview.plan.c.016.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Break and continue",
+      "difficulty": "medium",
+      "skill_id": "coding.loop_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.loop_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.016.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.016",
+        "skill_id": "coding.loop_control"
+      },
+      "question": "A for loop runs i=0..4, skips i=2 with continue and breaks at i=4 before printing. Which values print?",
+      "options": [
+        "0,1,3",
+        "0,1,2,3",
+        "0,1,3,4",
+        "2,4"
+      ],
+      "correct_index": 0,
+      "explanation": "continue skips the current body remainder; break exits the loop."
+    },
+    {
+      "id": "concept.interview.expand.c.control.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Short-circuit evaluation in C",
+      "difficulty": "medium",
+      "skill_id": "coding.booleans",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.booleans",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.control.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.control.01",
+        "skill_id": "coding.booleans"
+      },
+      "question": "int *p=NULL; if(p && *p>0){} Why is the condition safe?",
+      "options": [
+        "NULL points to a valid int",
+        "The false left operand skips dereference",
+        "Both operands must execute",
+        "The compiler always allocates p"
+      ],
+      "correct_index": 1,
+      "explanation": "C logical AND short-circuits left to right."
+    },
+    {
+      "id": "concept.interview.expand.c.control.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Postfix versus prefix increment",
+      "difficulty": "medium",
+      "skill_id": "coding.expressions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.expressions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.control.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.control.02",
+        "skill_id": "coding.expressions"
+      },
+      "question": "int x=8; int y=x++; What are x,y afterward?",
+      "options": [
+        "9,9",
+        "8,9",
+        "9,8",
+        "8,8"
+      ],
+      "correct_index": 2,
+      "explanation": "Postfix yields the old value and increments x."
+    },
+    {
+      "id": "concept.interview.expand.c.control.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Switch fallthrough and break",
+      "difficulty": "medium",
+      "skill_id": "coding.conditionals",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.conditionals",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.control.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.control.03",
+        "skill_id": "coding.conditionals"
+      },
+      "question": "int x=0; switch(1){case 1:x+=2;case 2:x+=4;break;default:x=9;} What is x?",
+      "options": [
+        "2",
+        "4",
+        "9",
+        "6"
+      ],
+      "correct_index": 3,
+      "explanation": "Without a break, execution falls through into case 2."
+    },
+    {
+      "id": "concept.interview.expand.c.control.04.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Nested loop bounds",
+      "difficulty": "medium",
+      "skill_id": "coding.nested_loops",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.nested_loops",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.control.04.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.control.04",
+        "skill_id": "coding.nested_loops"
+      },
+      "question": "for(int i=0;i<3;i++) for(int j=0;j<=i;j++) count++; How many increments occur?",
+      "options": [
+        "6",
+        "9",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "Inner iteration counts are 1,2,3."
+    },
+    {
+      "id": "concept.interview.expand.c.control.05.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Loop termination and update order",
+      "difficulty": "medium",
+      "skill_id": "coding.loops",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.loops",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.control.05.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.control.05",
+        "skill_id": "coding.loops"
+      },
+      "question": "int i=0; while(i<5){i+=2;} What is final i?",
+      "options": [
+        "4",
+        "6",
+        "5",
+        "An infinite loop"
+      ],
+      "correct_index": 1,
+      "explanation": "The update sequence 0,2,4,6 crosses the limit."
+    },
+    {
+      "id": "concept.interview.plan.c.017.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Functions",
+      "difficulty": "medium",
+      "skill_id": "coding.functions",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.functions",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.017.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.017",
+        "skill_id": "coding.functions"
+      },
+      "question": "int add(int a,int b){return a+b;} What does add(7,4)*2 evaluate to?",
+      "options": [
+        "15",
+        "11",
+        "22",
+        "18"
+      ],
+      "correct_index": 2,
+      "explanation": "The return value 11 becomes an operand in the caller."
+    },
+    {
+      "id": "concept.interview.plan.c.018.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Prototypes",
+      "difficulty": "medium",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.018.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.018",
+        "skill_id": "coding.parameters"
+      },
+      "question": "Which C declaration supplies a prototype for a function taking an int and returning double?",
+      "options": [
+        "double f();",
+        "int f(double);",
+        "void f(int);",
+        "double f(int);"
+      ],
+      "correct_index": 3,
+      "explanation": "A prototype declares the return and parameter types explicitly."
+    },
+    {
+      "id": "concept.interview.plan.c.019.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Recursion",
+      "difficulty": "medium",
+      "skill_id": "coding.recursion",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.recursion",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.019.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.019",
+        "skill_id": "coding.recursion"
+      },
+      "question": "int f(int n){if(n<=1)return 1;return n*f(n-1);} What is f(4)?",
+      "options": [
+        "24",
+        "10",
+        "16",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "The recurrence multiplies 4,3,2,1."
+    },
+    {
+      "id": "concept.interview.plan.c.020.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Scope",
+      "difficulty": "medium",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.020.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.020",
+        "skill_id": "coding.scope"
+      },
+      "question": "int x=3; {int x=8;} What is x after the inner block?",
+      "options": [
+        "8",
+        "3",
+        "Undefined",
+        "11"
+      ],
+      "correct_index": 1,
+      "explanation": "The inner declaration shadows the outer variable only within its scope."
+    },
+    {
+      "id": "concept.interview.plan.c.021.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Storage duration",
+      "difficulty": "medium",
+      "skill_id": "coding.memory_model",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.memory_model",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.021.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.021",
+        "skill_id": "coding.memory_model"
+      },
+      "question": "A normal nonstatic block-local int ceases to exist when its block exits. What storage duration does it have?",
+      "options": [
+        "Static",
+        "Thread",
+        "Automatic",
+        "Allocated via malloc"
+      ],
+      "correct_index": 2,
+      "explanation": "Automatic objects have block-associated lifetime."
+    },
+    {
+      "id": "concept.interview.expand.c.functions.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pass an integer by value",
+      "difficulty": "medium",
+      "skill_id": "coding.parameters",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.parameters",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.functions.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.functions.01",
+        "skill_id": "coding.parameters"
+      },
+      "question": "void f(int n){n=100;} int x=4; f(x); What is x?",
+      "options": [
+        "100",
+        "0",
+        "Undefined",
+        "4"
+      ],
+      "correct_index": 3,
+      "explanation": "C passes the integer argument by value."
+    },
+    {
+      "id": "concept.interview.expand.c.functions.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Return an output through a pointer",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.functions.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.functions.02",
+        "skill_id": "c.pointers"
+      },
+      "question": "void set(int *p){*p=9;} int x=2; set(&x); What is x?",
+      "options": [
+        "9",
+        "2",
+        "0",
+        "An address"
+      ],
+      "correct_index": 0,
+      "explanation": "The pointer parameter designates the caller's object."
+    },
+    {
+      "id": "concept.interview.expand.c.functions.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Static local state across calls",
+      "difficulty": "medium",
+      "skill_id": "coding.scope",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.scope",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.functions.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.functions.03",
+        "skill_id": "coding.scope"
+      },
+      "question": "int next(void){static int n=4;return ++n;} What do two consecutive calls return?",
+      "options": [
+        "5 then 5",
+        "5 then 6",
+        "4 then 4",
+        "6 then 5"
+      ],
+      "correct_index": 1,
+      "explanation": "Static local storage persists across calls."
+    },
+    {
+      "id": "concept.interview.expand.c.functions.04.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Recursive base case and stack state",
+      "difficulty": "medium",
+      "skill_id": "coding.recursion",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.recursion",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.functions.04.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.functions.04",
+        "skill_id": "coding.recursion"
+      },
+      "question": "int sum(int n){if(n==0)return 0;return n+sum(n-1);} What does sum(3) return?",
+      "options": [
+        "3",
+        "0",
+        "6",
+        "9"
+      ],
+      "correct_index": 2,
+      "explanation": "The base returns zero, then suspended calls add 1,2,3."
+    },
+    {
+      "id": "concept.interview.plan.c.022.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Arrays",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.022.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.022",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "int a[4]={7,2}; What is a[3]?",
+      "options": [
+        "2",
+        "7",
+        "Indeterminate",
+        "0"
+      ],
+      "correct_index": 3,
+      "explanation": "Remaining elements of an initialized aggregate are zero-initialized."
+    },
+    {
+      "id": "concept.interview.plan.c.023.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Multidimensional arrays",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.023.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.023",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "int a[2][3]={{1,2,3},{4,5,6}}; What is a[1][2]?",
+      "options": [
+        "6",
+        "5",
+        "3",
+        "4"
+      ],
+      "correct_index": 0,
+      "explanation": "The second row and third column contain 6."
+    },
+    {
+      "id": "concept.interview.plan.c.024.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Strings",
+      "difficulty": "medium",
+      "skill_id": "c.strings_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.strings_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.024.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.024",
+        "skill_id": "c.strings_c"
+      },
+      "question": "char s[]=\"abc\"; What is sizeof s?",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "Pointer size"
+      ],
+      "correct_index": 1,
+      "explanation": "The array includes three characters and a null terminator."
+    },
+    {
+      "id": "concept.interview.expand.c.arrays.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Array length before decay",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.arrays.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.arrays.01",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "int a[5]; Which expression in the declaring block yields 5?",
+      "options": [
+        "sizeof a",
+        "sizeof &a",
+        "sizeof a / sizeof a[0]",
+        "strlen(a)"
+      ],
+      "correct_index": 2,
+      "explanation": "The ratio divides total array bytes by bytes per element before decay."
+    },
+    {
+      "id": "concept.interview.expand.c.arrays.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pass array with explicit length",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.arrays.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.arrays.02",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "A C function receives int *a and must iterate over every element. What extra input is normally required?",
+      "options": [
+        "The compiler name",
+        "The first element twice",
+        "sizeof the pointer as element count",
+        "The valid element count"
+      ],
+      "correct_index": 3,
+      "explanation": "A pointer alone does not encode the number of elements."
+    },
+    {
+      "id": "concept.interview.expand.c.arrays.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Find first and last positions",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.arrays.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.arrays.03",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "Array [2,7,2,2,9] is scanned for value 2. What are first and last zero-based indices?",
+      "options": [
+        "0,3",
+        "0,2",
+        "2,3",
+        "1,4"
+      ],
+      "correct_index": 0,
+      "explanation": "The matching indices are 0,2,3."
+    },
+    {
+      "id": "concept.interview.expand.c.arrays.04.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Shift elements with spare capacity",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.arrays.04.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.arrays.04",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "int a[5]={1,2,3}; logical length 3. To insert 9 at index 1 while preserving order, which shift is safe?",
+      "options": [
+        "Shift index 1 then 2 one position right",
+        "Shift indices 2 then 1 one position right",
+        "Overwrite index 1 without shifting",
+        "Shift indices left"
+      ],
+      "correct_index": 1,
+      "explanation": "Right-to-left movement avoids overwriting unread elements."
+    },
+    {
+      "id": "concept.interview.expand.c.arrays.05.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Copy overlapping buffers with memmove",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.arrays.05.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.arrays.05",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "A byte buffer needs an overlapping copy from b to b+1. Which C function is defined for overlap?",
+      "options": [
+        "memcpy",
+        "strcpy",
+        "memmove",
+        "memcmp"
+      ],
+      "correct_index": 2,
+      "explanation": "memmove handles overlapping source and destination regions."
+    },
+    {
+      "id": "concept.interview.expand.c.arrays.06.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Compare strings with strcmp",
+      "difficulty": "medium",
+      "skill_id": "c.strings_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.strings_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.arrays.06.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.arrays.06",
+        "skill_id": "c.strings_c"
+      },
+      "question": "What does strcmp(\"abc\",\"abc\") return?",
+      "options": [
+        "1",
+        "-1",
+        "3",
+        "0"
+      ],
+      "correct_index": 3,
+      "explanation": "strcmp returns zero for equal strings."
+    },
+    {
+      "id": "concept.interview.expand.c.arrays.07.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Bound string concatenation",
+      "difficulty": "medium",
+      "skill_id": "c.strings_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.strings_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.arrays.07.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.arrays.07",
+        "skill_id": "c.strings_c"
+      },
+      "question": "Destination char d[6]=\"ab\"; append \"cde\" including its terminator. Is there sufficient space?",
+      "options": [
+        "Yes, final length 5 plus terminator fits",
+        "No, six bytes are needed beyond the original two",
+        "No, the array has only five bytes",
+        "Yes, because terminators never use storage"
+      ],
+      "correct_index": 0,
+      "explanation": "Two existing characters plus three appended plus NUL occupy six bytes."
+    },
+    {
+      "id": "concept.interview.plan.c.026.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pointer types",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.026.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.026",
+        "skill_id": "c.pointers"
+      },
+      "question": "Which declaration describes a pointer to a double object?",
+      "options": [
+        "double p;",
+        "double *p;",
+        "int *p;",
+        "double p[3];"
+      ],
+      "correct_index": 1,
+      "explanation": "The pointed-to type is double."
+    },
+    {
+      "id": "concept.interview.plan.c.027.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Address and dereference",
+      "difficulty": "medium",
+      "skill_id": "c.memory_addresses",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.memory_addresses",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.027.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.027",
+        "skill_id": "c.memory_addresses"
+      },
+      "question": "int v=12; int *p=&v; What is *p?",
+      "options": [
+        "The address of p",
+        "The address of v",
+        "12",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "Dereferencing p accesses the object v."
+    },
+    {
+      "id": "concept.interview.plan.c.028.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pointer arithmetic",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.028.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.028",
+        "skill_id": "c.pointers"
+      },
+      "question": "int a[5]; int *p=&a[1]; What element does p+2 designate?",
+      "options": [
+        "a[2]",
+        "a[1]",
+        "a[4]",
+        "a[3]"
+      ],
+      "correct_index": 3,
+      "explanation": "Pointer arithmetic advances by elements, not raw bytes."
+    },
+    {
+      "id": "concept.interview.plan.c.029.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Array decay",
+      "difficulty": "medium",
+      "skill_id": "c.arrays_c",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.arrays_c",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.029.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.029",
+        "skill_id": "c.arrays_c"
+      },
+      "question": "In most expressions, int a[4] converts to which pointer?",
+      "options": [
+        "Pointer to its first int element",
+        "Pointer to its final element",
+        "Pointer to the entire array in every expression",
+        "Pointer to a pointer"
+      ],
+      "correct_index": 0,
+      "explanation": "Array-to-pointer conversion usually yields &a[0]."
+    },
+    {
+      "id": "concept.interview.plan.c.030.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pointer parameters",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.030.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.030",
+        "skill_id": "c.pointers"
+      },
+      "question": "void increment(int *p){++*p;} int n=6; increment(&n); What is n?",
+      "options": [
+        "6",
+        "7",
+        "0",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "Dereference modifies the caller's int."
+    },
+    {
+      "id": "concept.interview.plan.c.031.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Double pointers",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.031.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.031",
+        "skill_id": "c.pointers"
+      },
+      "question": "int x=3; int *p=&x; int **pp=&p; **pp=8; What is x?",
+      "options": [
+        "3",
+        "0",
+        "8",
+        "The address of p"
+      ],
+      "correct_index": 2,
+      "explanation": "Two dereferences reach x through p."
+    },
+    {
+      "id": "concept.interview.plan.c.032.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Const pointers",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.032.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.032",
+        "skill_id": "c.pointers"
+      },
+      "question": "Given const int *p pointing to a valid int, which operation is prohibited through p?",
+      "options": [
+        "Read *p",
+        "Reassign p to another const int address",
+        "Compare p with NULL",
+        "*p=7"
+      ],
+      "correct_index": 3,
+      "explanation": "The pointed-to object is read-only through this pointer."
+    },
+    {
+      "id": "concept.interview.plan.c.033.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Function pointers",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.033.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.c.033",
+        "skill_id": "c.pointers"
+      },
+      "question": "Given int twice(int x){return 2*x;} which declares a compatible function pointer?",
+      "options": [
+        "int (*p)(int)=twice;",
+        "int *p(int)=twice;",
+        "void (*p)(int)=twice;",
+        "int p=twice;"
+      ],
+      "correct_index": 0,
+      "explanation": "Parentheses make p a pointer to a function accepting and returning int."
+    },
+    {
+      "id": "concept.interview.expand.c.pointers.01.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Null checks and pointer contracts",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.pointers.01.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.pointers.01",
+        "skill_id": "c.pointers"
+      },
+      "question": "A function dereferences its int *argument. What precondition is required?",
+      "options": [
+        "It has any nonzero numeric representation",
+        "It points to a valid accessible int for the operation",
+        "It must point to itself",
+        "It must be the first array element"
+      ],
+      "correct_index": 1,
+      "explanation": "Non-NULL alone does not prove valid lifetime or access."
+    },
+    {
+      "id": "concept.interview.expand.c.pointers.02.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "One-past pointer is not dereferenceable",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.pointers.02.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.pointers.02",
+        "skill_id": "c.pointers"
+      },
+      "question": "int a[3]; int *end=a+3; Which action is valid?",
+      "options": [
+        "Read *end",
+        "Write *end=7",
+        "Compare end with a+3 without dereferencing",
+        "Increment end again"
+      ],
+      "correct_index": 2,
+      "explanation": "The one-past pointer is a valid boundary but not a dereferenceable element."
+    },
+    {
+      "id": "concept.interview.expand.c.pointers.03.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pointer to an array versus array of pointers",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.pointers.03.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.pointers.03",
+        "skill_id": "c.pointers"
+      },
+      "question": "Which declaration is a pointer to an array of four ints?",
+      "options": [
+        "int *p[4];",
+        "int p[4];",
+        "int **p[4];",
+        "int (*p)[4];"
+      ],
+      "correct_index": 3,
+      "explanation": "Parentheses bind the pointer declarator before the array dimension."
+    },
+    {
+      "id": "concept.interview.expand.c.pointers.04.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pointer comparison within one array",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.pointers.04.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.pointers.04",
+        "skill_id": "c.pointers"
+      },
+      "question": "int a[6]; int *p=&a[1],*q=&a[4]; What is q-p?",
+      "options": [
+        "3",
+        "12",
+        "5",
+        "Undefined"
+      ],
+      "correct_index": 0,
+      "explanation": "Pointer subtraction within one array gives distance in elements."
+    },
+    {
+      "id": "concept.interview.expand.c.pointers.05.v1",
+      "type": "mcq",
+      "topic": "c",
+      "sub_topic": "Pointer-to-pointer output parameter",
+      "difficulty": "medium",
+      "skill_id": "c.pointers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "c.pointers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.c.pointers.05.v2",
+        "version": "1.0.0",
+        "planning_id": "expand.c.pointers.05",
+        "skill_id": "c.pointers"
+      },
+      "question": "A function must update the caller's int *p to point to an existing object. What parameter type allows assigning the caller's pointer?",
+      "options": [
+        "int *",
+        "int **",
+        "int",
+        "const int *"
+      ],
+      "correct_index": 1,
+      "explanation": "Passing &p permits updating p through a pointer-to-pointer."
+    },
+    {
+      "id": "concept.interview.plan.java.013.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Classes",
+      "difficulty": "medium",
+      "skill_id": "java.classes_objects_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.classes_objects_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.013.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.013",
+        "skill_id": "java.classes_objects_java"
+      },
+      "question": "class Box{int value;} Box a=new Box(); Box b=new Box(); a.value=8; What is b.value?",
+      "options": [
+        "8",
+        "null",
+        "0",
+        "Uninitialized compile error"
+      ],
+      "correct_index": 2,
+      "explanation": "Each object has its own instance field initialized to zero."
+    },
+    {
+      "id": "concept.interview.plan.java.014.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Constructors",
+      "difficulty": "medium",
+      "skill_id": "java.classes_objects_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.classes_objects_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.014.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.014",
+        "skill_id": "java.classes_objects_java"
+      },
+      "question": "Which member is a constructor of class Item?",
+      "options": [
+        "void Item(int n){}",
+        "int Item(){return 1;}",
+        "static Item(){}",
+        "Item(int n){}"
+      ],
+      "correct_index": 3,
+      "explanation": "A constructor has the class name and no return type."
+    },
+    {
+      "id": "concept.interview.plan.java.016.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Access modifiers",
+      "difficulty": "medium",
+      "skill_id": "java.access_modifiers",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.access_modifiers",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.016.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.016",
+        "skill_id": "java.access_modifiers"
+      },
+      "question": "Which Java access modifier restricts a field to its declaring class and its nestmates?",
+      "options": [
+        "private",
+        "public",
+        "protected",
+        "Package-private"
+      ],
+      "correct_index": 0,
+      "explanation": "Private members are inaccessible from ordinary unrelated classes."
+    },
+    {
+      "id": "concept.interview.plan.java.017.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Inheritance",
+      "difficulty": "medium",
+      "skill_id": "java.inheritance_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.inheritance_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.017.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.017",
+        "skill_id": "java.inheritance_java"
+      },
+      "question": "class Dog extends Animal. Which assignment is valid without a cast?",
+      "options": [
+        "Dog d=new Animal();",
+        "Animal a=new Dog();",
+        "int x=new Dog();",
+        "Dog d=new Object();"
+      ],
+      "correct_index": 1,
+      "explanation": "A subclass instance can be referenced as its superclass."
+    },
+    {
+      "id": "concept.interview.plan.java.019.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Dynamic dispatch",
+      "difficulty": "medium",
+      "skill_id": "java.method_overriding",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.method_overriding",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.019.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.019",
+        "skill_id": "java.method_overriding"
+      },
+      "question": "Base b=new Child(); Child overrides public nonstatic run(). What does b.run() execute?",
+      "options": [
+        "Base's method always",
+        "Both automatically",
+        "Child's override",
+        "A compilation failure"
+      ],
+      "correct_index": 2,
+      "explanation": "Instance method dispatch depends on runtime class."
+    },
+    {
+      "id": "concept.interview.plan.java.020.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Abstract classes",
+      "difficulty": "medium",
+      "skill_id": "java.abstract_classes",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.abstract_classes",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.020.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.020",
+        "skill_id": "java.abstract_classes"
+      },
+      "question": "abstract class Shape {abstract double area();} Which is allowed?",
+      "options": [
+        "new Shape() directly",
+        "Instantiate Shape without implementing area",
+        "Call area without an instance",
+        "Declare Shape s referring to a concrete subclass"
+      ],
+      "correct_index": 3,
+      "explanation": "Abstract classes cannot be instantiated directly."
+    },
+    {
+      "id": "concept.interview.plan.java.021.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Interfaces",
+      "difficulty": "medium",
+      "skill_id": "java.interfaces",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.interfaces",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.021.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.021",
+        "skill_id": "java.interfaces"
+      },
+      "question": "Which declaration lets Java class Printer fulfill interface Printable?",
+      "options": [
+        "class Printer implements Printable",
+        "class Printer extends Printable",
+        "interface Printer implements Printable",
+        "class Printer imports Printable"
+      ],
+      "correct_index": 0,
+      "explanation": "A class implements interfaces."
+    },
+    {
+      "id": "concept.interview.plan.java.022.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Object equality",
+      "difficulty": "medium",
+      "skill_id": "java.classes_objects_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.classes_objects_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.022.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.022",
+        "skill_id": "java.classes_objects_java"
+      },
+      "question": "String a=new String(\"abc\"), b=new String(\"abc\"); Which comparison is true?",
+      "options": [
+        "a==b",
+        "a.equals(b)",
+        "a!=b is false",
+        "a.equals(null)"
+      ],
+      "correct_index": 1,
+      "explanation": "String equals compares content; separate new objects have distinct identities."
+    },
+    {
+      "id": "concept.interview.plan.java.024.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Exceptions",
+      "difficulty": "medium",
+      "skill_id": "java.exception_handling_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.exception_handling_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.024.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.024",
+        "skill_id": "java.exception_handling_java"
+      },
+      "question": "A Java try block throws an exception matched by its catch. What happens next?",
+      "options": [
+        "The remaining try statements execute first",
+        "Every catch executes",
+        "The matching catch executes",
+        "The exception is always ignored"
+      ],
+      "correct_index": 2,
+      "explanation": "Control transfers to the first applicable handler."
+    },
+    {
+      "id": "concept.interview.plan.java.025.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Checked exceptions",
+      "difficulty": "medium",
+      "skill_id": "java.exception_handling_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.exception_handling_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.025.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.025",
+        "skill_id": "java.exception_handling_java"
+      },
+      "question": "A method calls a Java method declared throws IOException. It does not catch the exception. What is generally required?",
+      "options": [
+        "Ignore it because all exceptions are unchecked",
+        "Declare only RuntimeException",
+        "Return null before compilation",
+        "Declare IOException or a suitable supertype in its throws clause"
+      ],
+      "correct_index": 3,
+      "explanation": "Checked exceptions must be caught or declared."
+    },
+    {
+      "id": "concept.interview.plan.java.026.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Generics",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.026.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.026",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "List<String> names=new ArrayList<>(); Which add is type-correct?",
+      "options": [
+        "names.add(\"Ada\")",
+        "names.add(5)",
+        "names.add(new Object())",
+        "names.add(true)"
+      ],
+      "correct_index": 0,
+      "explanation": "Generics restrict the list element type to String."
+    },
+    {
+      "id": "concept.interview.plan.java.027.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Wildcards",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.027.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.027",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "For List<? extends Number> nums, which operation is type-safe?",
+      "options": [
+        "Add Integer.valueOf(3)",
+        "Read an element as Number",
+        "Add Double.valueOf(2.0)",
+        "Assign nums to List<Integer>"
+      ],
+      "correct_index": 1,
+      "explanation": "The unknown subtype can be read as Number but arbitrary nonnull additions are unsafe."
+    },
+    {
+      "id": "concept.interview.plan.java.028.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "ArrayList",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.028.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.028",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "An ArrayList grows from three to four elements with add. What is its size afterward?",
+      "options": [
+        "3",
+        "The backing capacity necessarily 4",
+        "4",
+        "0"
+      ],
+      "correct_index": 2,
+      "explanation": "Size counts stored elements, not capacity."
+    },
+    {
+      "id": "concept.interview.plan.java.029.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "LinkedList",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.029.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.029",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "For a Java LinkedList of n elements, what is worst-case indexed get near the middle?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n²)",
+        "O(n)"
+      ],
+      "correct_index": 3,
+      "explanation": "A linked list must traverse links to reach an arbitrary middle index."
+    },
+    {
+      "id": "concept.interview.plan.java.030.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "HashMap",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.030.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.030",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "HashMap<String,Integer> m contains x→3. After m.put(\"x\",9), what is m.get(\"x\")?",
+      "options": [
+        "9",
+        "3",
+        "null",
+        "12"
+      ],
+      "correct_index": 0,
+      "explanation": "put replaces the value for an equal existing key."
+    },
+    {
+      "id": "concept.interview.plan.java.031.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "TreeMap",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.031.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.031",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "A natural-order TreeMap<Integer,String> stores keys 8,2,5. What is its firstKey()?",
+      "options": [
+        "8",
+        "2",
+        "5",
+        "Insertion dependent"
+      ],
+      "correct_index": 1,
+      "explanation": "TreeMap orders keys using their comparison order."
+    },
+    {
+      "id": "concept.interview.plan.java.032.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "HashSet",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.032.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.032",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "A HashSet<Integer> receives 4,4,8. What is its size?",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "8"
+      ],
+      "correct_index": 2,
+      "explanation": "The duplicate equal value is retained only once."
+    },
+    {
+      "id": "concept.interview.plan.java.033.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "TreeSet",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.033.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.033",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "A natural-order TreeSet<Integer> contains 9,3,6. What is first()?",
+      "options": [
+        "9",
+        "6",
+        "Undefined",
+        "3"
+      ],
+      "correct_index": 3,
+      "explanation": "TreeSet maintains sorted order."
+    },
+    {
+      "id": "concept.interview.plan.java.034.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Deque",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.034.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.034",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "A Deque starts empty. addFirst(3); addLast(7); removeFirst(); What was removed?",
+      "options": [
+        "3",
+        "7",
+        "null",
+        "Both"
+      ],
+      "correct_index": 0,
+      "explanation": "The first end contains 3."
+    },
+    {
+      "id": "concept.interview.plan.java.035.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "PriorityQueue",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.035.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.035",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "A natural-order PriorityQueue<Integer> receives 7,2,5. What does poll() return?",
+      "options": [
+        "7",
+        "2",
+        "5",
+        "All three"
+      ],
+      "correct_index": 1,
+      "explanation": "Default integer priority uses the smallest element first."
+    },
+    {
+      "id": "concept.interview.plan.java.036.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Comparable",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.036.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.036",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "A class implements Comparable<Item>. Which method supplies natural ordering?",
+      "options": [
+        "equals(Item other)",
+        "hashCode(Item other)",
+        "compareTo(Item other)",
+        "compare(Item a,Item b)"
+      ],
+      "correct_index": 2,
+      "explanation": "Comparable declares compareTo on the object itself."
+    },
+    {
+      "id": "concept.interview.plan.java.037.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Comparator",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.037.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.037",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "A list of jobs should sort by duration descending without changing the Job class. What is appropriate?",
+      "options": [
+        "Override hashCode only",
+        "Use an unordered HashSet",
+        "Change every job's duration",
+        "A Comparator<Job> ordering by descending duration"
+      ],
+      "correct_index": 3,
+      "explanation": "A comparator supplies an external ordering policy."
+    },
+    {
+      "id": "concept.interview.plan.java.038.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Iterators",
+      "difficulty": "medium",
+      "skill_id": "java.collections_framework",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.collections_framework",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.038.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.038",
+        "skill_id": "java.collections_framework"
+      },
+      "question": "An Iterator over a supported mutable ArrayList has just returned an element using next(). Which method removes that element through the iterator?",
+      "options": [
+        "remove()",
+        "clear()",
+        "pop()",
+        "next()"
+      ],
+      "correct_index": 0,
+      "explanation": "Iterator.remove removes the last returned element when supported."
+    },
+    {
+      "id": "concept.interview.plan.java.039.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Streams",
+      "difficulty": "medium",
+      "skill_id": "java.streams_lambda",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.streams_lambda",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.039.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.039",
+        "skill_id": "java.streams_lambda"
+      },
+      "question": "Stream.of(1,2,3,4).filter(x->x%2==0).mapToInt(x->x).sum() returns what?",
+      "options": [
+        "10",
+        "6",
+        "2",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Filter retains 2 and 4, whose sum is 6."
+    },
+    {
+      "id": "concept.interview.plan.java.040.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Lambda",
+      "difficulty": "medium",
+      "skill_id": "java.streams_lambda",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.streams_lambda",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.040.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.040",
+        "skill_id": "java.streams_lambda"
+      },
+      "question": "Which lambda implements a one-int-to-int operation that doubles its input?",
+      "options": [
+        "x -> {x*2;}",
+        "() -> x*2",
+        "x -> x*2",
+        "(x,y) -> x+y"
+      ],
+      "correct_index": 2,
+      "explanation": "The lambda accepts one argument and returns its expression."
+    },
+    {
+      "id": "concept.interview.plan.java.041.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Optional",
+      "difficulty": "medium",
+      "skill_id": "java.streams_lambda",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.streams_lambda",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.041.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.041",
+        "skill_id": "java.streams_lambda"
+      },
+      "question": "Optional.ofNullable(null).orElse(\"fallback\") returns what?",
+      "options": [
+        "null",
+        "Optional.empty()",
+        "An exception always",
+        "\"fallback\""
+      ],
+      "correct_index": 3,
+      "explanation": "An empty Optional uses its fallback."
+    },
+    {
+      "id": "concept.interview.plan.java.042.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "File IO",
+      "difficulty": "medium",
+      "skill_id": "coding.files",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.files",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.042.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.042",
+        "skill_id": "coding.files"
+      },
+      "question": "Which standard Java abstraction reads bytes from a file?",
+      "options": [
+        "InputStream",
+        "StringBuilder",
+        "Comparator",
+        "HashSet"
+      ],
+      "correct_index": 0,
+      "explanation": "An input stream provides byte-oriented reading."
+    },
+    {
+      "id": "concept.interview.plan.java.043.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Try with resources",
+      "difficulty": "medium",
+      "skill_id": "java.exception_handling_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.exception_handling_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.043.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.043",
+        "skill_id": "java.exception_handling_java"
+      },
+      "question": "A try-with-resources block opens a stream then throws an exception. What normally happens to the resource?",
+      "options": [
+        "It stays open until application exit",
+        "close is invoked during block exit",
+        "The exception is necessarily suppressed entirely",
+        "The stream is automatically copied"
+      ],
+      "correct_index": 1,
+      "explanation": "AutoCloseable resources are closed even on exceptional exit."
+    },
+    {
+      "id": "concept.interview.plan.java.044.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Packages",
+      "difficulty": "medium",
+      "skill_id": "coding.modules",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.modules",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.044.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.044",
+        "skill_id": "coding.modules"
+      },
+      "question": "Two Java classes share a simple name in distinct packages. How can code identify one unambiguously?",
+      "options": [
+        "Remove all package declarations",
+        "Import both with the same simple name and assume first wins",
+        "Use its fully qualified class name",
+        "Rename the JVM"
+      ],
+      "correct_index": 2,
+      "explanation": "The package-qualified name identifies the desired class."
+    },
+    {
+      "id": "concept.interview.plan.java.045.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Threads",
+      "difficulty": "medium",
+      "skill_id": "java.multithreading",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.multithreading",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.045.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.045",
+        "skill_id": "java.multithreading"
+      },
+      "question": "Calling Thread.start() rather than run() directly does what?",
+      "options": [
+        "Always executes synchronously on the caller",
+        "Restarts the JVM",
+        "Guarantees the new thread finishes first",
+        "Requests execution on a new thread"
+      ],
+      "correct_index": 3,
+      "explanation": "start schedules a separate thread; run alone is a normal method call."
+    },
+    {
+      "id": "concept.interview.plan.java.046.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Synchronization",
+      "difficulty": "medium",
+      "skill_id": "java.multithreading",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.multithreading",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.046.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.046",
+        "skill_id": "java.multithreading"
+      },
+      "question": "Two threads increment one shared counter within synchronized blocks using the same lock. What does mutual exclusion prevent?",
+      "options": [
+        "Both threads executing those guarded critical sections simultaneously",
+        "All context switching",
+        "Every possible program bug",
+        "Any other unrelated thread running"
+      ],
+      "correct_index": 0,
+      "explanation": "A shared monitor serializes access to the protected section."
+    },
+    {
+      "id": "concept.interview.plan.java.047.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Memory model basics",
+      "difficulty": "medium",
+      "skill_id": "java.multithreading",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.multithreading",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.047.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.047",
+        "skill_id": "java.multithreading"
+      },
+      "question": "A volatile boolean stop is shared between Java threads. Which guarantee is relevant?",
+      "options": [
+        "Every compound operation on volatile data is atomic",
+        "A subsequent volatile read observes the ordered volatile write under happens-before",
+        "All writes to all unrelated objects become instantly atomic",
+        "The thread can never be scheduled out"
+      ],
+      "correct_index": 1,
+      "explanation": "Volatile provides visibility and ordering, not general compound-operation atomicity."
+    },
+    {
+      "id": "concept.interview.plan.java.048.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Garbage collection",
+      "difficulty": "medium",
+      "skill_id": "java.garbage_collection_java",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "java.garbage_collection_java",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.048.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.048",
+        "skill_id": "java.garbage_collection_java"
+      },
+      "question": "An unreachable Java object owns an open network connection. What should code do for timely resource release?",
+      "options": [
+        "Rely on immediate garbage collection",
+        "Set all integers to zero",
+        "Close it explicitly with an appropriate resource-management construct",
+        "Force a new thread"
+      ],
+      "correct_index": 2,
+      "explanation": "GC manages memory and does not guarantee timely external resource closure."
+    },
+    {
+      "id": "concept.interview.plan.java.049.v1",
+      "type": "mcq",
+      "topic": "java",
+      "sub_topic": "Testing",
+      "difficulty": "medium",
+      "skill_id": "coding.testing",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "coding.testing",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.java.049.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.java.049",
+        "skill_id": "coding.testing"
+      },
+      "question": "A method should return -1 for an empty array and the first match index otherwise. Which test specifically exercises the empty boundary?",
+      "options": [
+        "Input [4,8] with target 4",
+        "Input [1,2] with target 2",
+        "Input [5,5] with target 5",
+        "Input [] with expected -1"
+      ],
+      "correct_index": 3,
+      "explanation": "An empty input directly checks the stated boundary contract."
+    },
+    {
+      "id": "concept.interview.plan.git_se.001.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Git working tree",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.001.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.001",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "You edit a tracked file, run git add on it, then edit it again. Which version is staged?",
+      "options": [
+        "The version at the time of git add",
+        "The newest working-tree version automatically",
+        "The old HEAD version always",
+        "Both versions in one file"
+      ],
+      "correct_index": 0,
+      "explanation": "The index stores the snapshot staged at the time of add."
+    },
+    {
+      "id": "concept.interview.plan.git_se.003.v1",
+      "type": "mcq",
+      "topic": "git_se",
+      "sub_topic": "Commits",
+      "difficulty": "medium",
+      "skill_id": "software_engineering.git_version_control",
+      "estimated_minutes": 3,
+      "assessment_only": true,
+      "review_state": "unverified",
+      "source_provenance": {
+        "source": "Original BountyCode interview-style question; no employer attribution"
+      },
+      "candidate_binding": {
+        "skill_id": "software_engineering.git_version_control",
+        "version": "1",
+        "estimated_minutes": 3
+      },
+      "lesson_scope": {
+        "slug": "kinetic.git_se.003.v2",
+        "version": "1.0.0",
+        "planning_id": "plan.git_se.003",
+        "skill_id": "software_engineering.git_version_control"
+      },
+      "question": "You commit staged changes locally with no push. What happened on the remote?",
+      "options": [
+        "The remote always received the commit",
+        "Nothing necessarily changed",
+        "The remote branch was deleted",
+        "A pull request was automatically approved"
+      ],
+      "correct_index": 1,
+      "explanation": "A local commit records a snapshot; push is separate."
     }
   ]
 }
