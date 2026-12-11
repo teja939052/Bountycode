@@ -15,7 +15,7 @@ from app.models.identity import User
 from app.models.learning import Skill, LearningAttempt, BKTObservation, ReviewCard, RepairMission
 from app.models.content import QuestionMetadata
 from app.services.question_release import digest
-from app.services import question_store, released_assessment as checks
+from app.services import question_store, released_assessment as checks, cognitive_repair_runtime
 
 
 @pytest.mark.asyncio
@@ -66,12 +66,19 @@ async def test_targeted_repair_roundtrip(monkeypatch):
                     mission = (await db.execute(select(RepairMission))).scalar_one()
                     assert (await checks.targeted_repair_catalog(db,user.id))[0]["phase"] == "guided"
                     assert await checks.targeted_repair_catalog(db,other.id) == []
+                    # A second repair protocol cannot claim an actionable targeted mission.
+                    with pytest.raises(HTTPException) as conflict:
+                        await cognitive_repair_runtime.advance(db,user.id,mission.id)
+                    assert conflict.value.status_code == 409
                     with pytest.raises(HTTPException):
                         await checks.start(db,other.id,skill.name,repair_mission_id=mission.id)
 
                     guided = await checks.start(db,user.id,skill.name,repair_mission_id=mission.id)
                     assert guided["repair_phase"] == "guided"
                     assert guided["repair_instruction"]
+                    with pytest.raises(HTTPException) as conflict:
+                        await cognitive_repair_runtime.advance(db,user.id,mission.id)
+                    assert conflict.value.status_code == 409
                     assert await checks.catalog(db,user.id) == []
                     with pytest.raises(HTTPException):
                         await checks.start(db,user.id,skill.name)
@@ -85,6 +92,7 @@ async def test_targeted_repair_roundtrip(monkeypatch):
                     correct = await answer(retry,True)
                     assert correct["result"]["formative_only"] is True
                     assert correct["result"]["mastery_level"] is None
+                    assert not correct["result"].get("xp_awarded", 0)
                     assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 2
                     assert (await checks.targeted_repair_catalog(db,user.id))[0]["phase"] == "transfer"
 
