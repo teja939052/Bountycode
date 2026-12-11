@@ -112,6 +112,9 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 60000);
     window.addEventListener("message", receive);
     signal?.addEventListener("abort", cancel, { once: true });
+    frame.addEventListener("load", () => {
+      frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "hello" }, origin);
+    }, { once: true });
     document.body.appendChild(frame);
     if (signal?.aborted) cancel();
   });

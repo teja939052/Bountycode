@@ -1,10 +1,22 @@
-import { allowedParents } from "./config.mjs";
+import { allowedParents, allowedParentSuffixes } from "./config.mjs";
 const protocol = "bountyforge-v1";
 let started = false;
+function isAllowedParent(origin) {
+  if (allowedParents.includes(origin)) return true;
+  if (!origin.startsWith("https://")) return false;
+  try {
+    const host = new URL(origin).hostname.toLowerCase();
+    return allowedParentSuffixes.some((suffix) => host.endsWith(suffix));
+  } catch { return false; }
+}
 function send(origin, message) { parent.postMessage({protocol, ...message}, origin); }
 addEventListener("message", (event) => {
   const m = event.data;
-  if (started || event.source !== parent || !allowedParents.includes(event.origin) ||
+  if (!started && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "hello") {
+    send(event.origin, {type:"ready"});
+    return;
+  }
+  if (started || event.source !== parent || !isAllowedParent(event.origin) ||
       m?.protocol !== protocol || m.type !== "run" || !["c","cpp","python"].includes(m.language) ||
       typeof m.id !== "string" || typeof m.code !== "string" || typeof m.stdin !== "string" ||
       m.code.length > 120000 || m.stdin.length > 50000) return;

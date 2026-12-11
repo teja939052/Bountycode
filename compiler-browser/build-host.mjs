@@ -8,6 +8,7 @@ import {fileURLToPath} from "node:url";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
+const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="true";
 const npmCommand=process.platform==="win32"?(process.env.ComSpec||"cmd.exe"):"npm";
 const npmPrefix=process.platform==="win32"?["/d","/s","/c","npm.cmd"]:[];
 const MAX_CHUNK_BYTES=16*1024*1024;
@@ -18,12 +19,16 @@ const parents=(process.env.BOUNTYFORGE_PARENTS||"").split(",").filter(Boolean).m
   if(url.protocol!=="https:" || url.href!==url.origin+"/") throw new Error("Expected exact HTTPS parent origin");
   return url.origin;
 });
+const parentSuffixes=(process.env.BOUNTYFORGE_PARENT_SUFFIXES||"").split(",").filter(Boolean).map(value=>{
+  if(!/^\.[a-z0-9.-]+$/i.test(value)) throw new Error("Expected a DNS host suffix beginning with a dot");
+  return value.toLowerCase();
+});
 if(!parents.length) throw new Error("Set BOUNTYFORGE_PARENTS to allowed application origins.");
 if (existsSync(out) && readdirSync(out).length) throw new Error("Build into a new or empty output directory.");
 mkdirSync(out,{recursive:true});
 cpSync(join(root,"host"),out,{recursive:true});
 const host=join(out,"bountyforge");
-writeFileSync(join(host,"config.mjs"),"export const allowedParents = "+JSON.stringify(parents)+";\n");
+writeFileSync(join(host,"config.mjs"),"export const allowedParents = "+JSON.stringify(parents)+";\nexport const allowedParentSuffixes = "+JSON.stringify(parentSuffixes)+";\n");
 const tmp=mkdtempSync(join(tmpdir(),"bountyforge-"));
 function run(cmd,args,cwd=tmp){return execFileSync(cmd,args,{cwd,stdio:"inherit"});}
 function pack(spec,folder){
@@ -58,11 +63,15 @@ try {
     run("git",["checkout","--detach","FETCH_HEAD"],upstream);
     // The checkout is persistent for Cargo/npm caches, but generated bridge files
     // and prior patch edits must not become patch anchors on the next run.
-    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/vite.config.ts","web/tsconfig.json"],upstream);
+    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
     rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
-    replaceOnce(join(web,"shared/protocol.ts"),"  source: string;\n  files?: SourceFile[];","  source: string;\n  stdin: string;\n  files?: SourceFile[];");
+    replaceOnce(join(web,"shared/protocol.ts"),"  source: string;\n  files?: SourceFile[];","  source: string;\n  stdin?: string;\n  files?: SourceFile[];");
+    // The Java-only package intentionally carries no Kotlin/Groovy/Scala/Clojure
+    // archives. Keep the upstream manifest type while making that scope explicit
+    // instead of fabricating downloadable language entries.
+    replaceOnce(join(web,"shared/runtime.ts"),"import manifest from '../generated/runtime-manifest.json';","import manifestJson from '../generated/runtime-manifest.json';\nimport type { RuntimeManifest } from './manifest';\n\nconst manifest = manifestJson as unknown as RuntimeManifest;");
     // Stock playground sets stdin to io::empty(); supply bytes at the actual JVM boundary.
     const rustSource=readFileSync(rust,"utf8");
     if(!rustSource.includes("stdin: String")) replaceOnce(rust,"    source: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,",
@@ -71,22 +80,29 @@ try {
       "        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)");
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)));
+    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
-    if(!existsSync(join(web,"node_modules"))) run(npmCommand,[...npmPrefix,"ci"],web);
+    if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,"node_modules/.bin/tsc.cmd"))) run(npmCommand,[...npmPrefix,"ci"],web);
     const jdksPath=join(web,"jdks.json"), languagesPath=join(web,"languages.json");
     const fullJdks=readFileSync(jdksPath,"utf8"), fullLanguages=readFileSync(languagesPath,"utf8");
     try {
-      const jdks=JSON.parse(fullJdks);
-      const java21=jdks["21"]||jdks.find?.(entry=>String(entry.major)==="21");
-      if(!java21) throw new Error("Java 21 entry missing from Ristretto jdks.json");
-      // Ristretto's installer consumes the manifest as an array; keep only the
-      // Java 21 entry without changing the upstream schema.
-      writeFileSync(jdksPath,JSON.stringify([java21],null,2)+"\n");
-      writeFileSync(languagesPath,"{}\n");
-      run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
-      run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
+      if(!reuseRistrettoRuntime){
+        const jdks=JSON.parse(fullJdks);
+        const java21=jdks["21"]||jdks.find?.(entry=>String(entry.major)==="21");
+        if(!java21) throw new Error("Java 21 entry missing from Ristretto jdks.json");
+        // Ristretto's installer consumes the manifest as an array; keep only the
+        // Java 21 entry without changing the upstream schema.
+        writeFileSync(jdksPath,JSON.stringify([java21],null,2)+"\n");
+        writeFileSync(languagesPath,"{}\n");
+        run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
+        run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
+      } else {
+        const cachedRuntime=join(web,"public/runtime");
+        const cachedManifest=join(web,"generated/runtime-manifest.json");
+        if(!existsSync(cachedRuntime) || !existsSync(cachedManifest)) throw new Error("Validated Ristretto runtime cache is incomplete");
+        console.log("Reusing validated Ristretto runtime and Java 21 assets; rebuilding bridge only.");
+      }
       run(npmCommand,[...npmPrefix,"run","build"],web);
     } finally {
       writeFileSync(jdksPath,fullJdks);
@@ -133,8 +149,9 @@ try {
     rmSync(join(out,"ristretto/jshell"),{recursive:true,force:true});
   }
   cpSync(join(root,"serve-host.mjs"),join(out,"serve-host.mjs"));
-  const csp="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; frame-ancestors "+parents.join(" ")+"; base-uri 'none'; form-action 'none'; object-src 'none'";
-  writeFileSync(join(out,"host-policy.json"),JSON.stringify({parents,csp},null,2));
+  const cspParents=[...parents,...parentSuffixes.map(suffix=>"https://*"+suffix)].join(" ");
+  const csp="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; frame-ancestors "+cspParents+"; base-uri 'none'; form-action 'none'; object-src 'none'";
+  writeFileSync(join(out,"host-policy.json"),JSON.stringify({parents,parentSuffixes,csp},null,2));
   // Pages reads _headers from the deployment root. Keep the runner's policy
   // explicit and reproducible when this output is deployed as its own Pages
   // project; the portable Node host applies the same values from host-policy.

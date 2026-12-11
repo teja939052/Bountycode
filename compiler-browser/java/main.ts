@@ -2,11 +2,22 @@ import { loadRuntime } from "../shared/runtime";
 import { loadWorker } from "../shared/worker-client";
 import type { Event, Request } from "../shared/protocol";
 const allowedParents = __BOUNTYFORGE_PARENTS__;
+const allowedParentSuffixes = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
 let started = false;
+function isAllowedParent(origin: string) {
+  if (allowedParents.includes(origin)) return true;
+  if (!origin.startsWith("https://")) return false;
+  try { return allowedParentSuffixes.some((suffix: string) => new URL(origin).hostname.toLowerCase().endsWith(suffix)); }
+  catch { return false; }
+}
 addEventListener("message", async (event: MessageEvent) => {
   const m = event.data;
-  if (started || event.source !== parent || !allowedParents.includes(event.origin) ||
+  if (!started && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "hello") {
+    parent.postMessage({protocol, type:"ready"}, event.origin);
+    return;
+  }
+  if (started || event.source !== parent || !isAllowedParent(event.origin) ||
       m?.protocol !== protocol || m.type !== "run" || m.language !== "java" ||
       typeof m.id !== "string" || typeof m.code !== "string" || typeof m.stdin !== "string" ||
       m.code.length > 120000 || m.stdin.length > 50000) return;
