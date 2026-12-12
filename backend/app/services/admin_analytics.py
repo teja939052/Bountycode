@@ -10,6 +10,33 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 
 async def _rows(session: AsyncSession, query: str, **params) -> list[dict]:
+    if "from public.analytics_events" in query:
+        columns = set((await session.execute(text("""
+            SELECT attname FROM pg_attribute
+            WHERE attrelid = to_regclass('public.analytics_events')
+              AND attnum > 0 AND NOT attisdropped
+        """))).scalars())
+
+        legacy = {"event", "path", "meta", "timestamp",
+                  "date", "hour", "user_id"}
+        canonical = {"event_type", "properties",
+                     "created_at", "user_id"}
+
+        if canonical <= columns and not legacy <= columns:
+            query = query.replace(
+                "from public.analytics_events",
+                """from (
+                    SELECT user_id,
+                           event_type AS event,
+                           properties->>'path' AS path,
+                           properties AS meta,
+                           created_at AS timestamp
+                    FROM public.analytics_events
+                ) AS analytics_events"""
+            )
+        elif not (legacy <= columns and not canonical <= columns):
+            raise RuntimeError("Unsupported analytics schema")
+
     result = await session.execute(text(query), params)
     return [dict(r) for r in result.mappings().all()]
 

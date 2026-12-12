@@ -40,10 +40,13 @@ REPORTS = Path.home() / '.bountyops' / 'runs'
 BACKEND = ('tests/test_preparation_schedule.py', 'tests/test_planner_progression.py',
            'tests/test_prerequisite_graph.py', 'tests/test_health_readiness.py',
            'tests/test_evidence_aggregate.py',
-           'tests/test_bountyops_restored_exports.py')
+           'tests/test_bountyops_restored_exports.py',
+           'tests/test_bountyops_assessment_middleware.py')
 POSTGRES = ('tests/test_independent_assessment_postgres.py',
             'tests/test_foundation_planner_postgres.py',
-            'tests/test_bountyops_analytics_rollups.py')
+            'tests/test_bountyops_analytics_rollups.py',
+            'tests/test_bountyops_admin_analytics.py',
+            'tests/test_bountyops_analytics_migration.py')
 
 
 def local_services(env):

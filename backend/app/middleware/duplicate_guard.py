@@ -10,6 +10,7 @@ identical requests without triggering the 429 response.
 import asyncio
 import time
 import hashlib
+import re
 import json
 import os
 from pathlib import Path
@@ -93,6 +94,23 @@ class DuplicateRequestGuard(BaseHTTPMiddleware):
         # window is a normal retry, not a double-click, and double-submitting
         # already returns a proper 400/401 from the route itself.
         if path.startswith("/api/v1/auth/") or path == "/api/v1/auth":
+            return await call_next(request)
+
+
+        # Independent assessments enforce transactional idempotency
+        # and ownership in their service layer. Identical requests
+        # must reach that layer to return the authoritative result.
+        # Global rate limiting remains active.
+        if request.method == "POST" and (
+            path == "/api/v1/questions/assessment/start"
+            or re.fullmatch(
+                r"/api/v1/questions/assessment/"
+                r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-"
+                r"[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-"
+                r"[0-9a-fA-F]{12}/answer",
+                path
+            )
+        ):
             return await call_next(request)
 
         body = await request.body()

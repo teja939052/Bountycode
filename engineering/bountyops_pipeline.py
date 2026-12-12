@@ -106,6 +106,77 @@ def schema_stage(root, directory, git, save, password):
         report['status'] = 'REVIEW_REQUIRED'
     if report['issues']:
         report['status'] = 'INCOMPLETE'
+
+    migration = root / (
+        'backend/supabase/migrations/'
+        '20261212182549_analytics_canonical_contract.sql'
+    )
+
+    if (migration.is_file()
+            and not report['issues']
+            and all(r['live_matches_orm']
+                    for r in report['tables'].values())):
+
+        from bountyops_discovery import junit_evidence
+
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        xml = directory / 'migration.xml'
+        log = directory / 'migration.log'
+
+        digest = hashlib.sha256(migration.read_bytes()).hexdigest()
+
+        with log.open('wb') as handle:
+            result = subprocess.run(
+                [sys.executable, '-m', 'pytest', '-q',
+                 'tests/test_bountyops_analytics_migration.py',
+                 '--junitxml', str(xml)],
+                cwd=root / 'backend',
+                env=backend_env(password),
+                stdout=handle,
+                stderr=subprocess.STDOUT,
+                timeout=120
+            )
+
+        replay = junit_evidence(
+            xml,
+            {
+                'test_analytics_migration[legacy]',
+                'test_analytics_migration[canonical]'
+            },
+            'test_bountyops_analytics_migration'
+        )
+
+        report['migration_replay'] = replay
+        report['migration_sha256'] = digest
+
+        if (result.returncode == 0
+                and replay.get('complete') is True
+                and replay.get('successful') is True
+                and replay.get('passed') == 2
+                and hashlib.sha256(
+                    migration.read_bytes()
+                ).hexdigest() == digest):
+
+            report['status'] = 'MIGRATION_REPLAY_VERIFIED'
+            report['limitations'].append(
+                'Focused analytics migration replay only; '
+                'not a complete database migration history replay.'
+            )
+
+            return record_stage(
+                directory, git, save, 'schema', 'PASS', report,
+                {
+                    'migration.xml': hashlib.sha256(
+                        xml.read_bytes()
+                    ).hexdigest(),
+                    'migration.log': hashlib.sha256(
+                        log.read_bytes()
+                    ).hexdigest()
+                }
+            )
+
+        report['status'] = 'INCOMPLETE'
+
     status = {'NO_COLUMN_DIFFERENCES':'PASS','REVIEW_REQUIRED':'REVIEW_REQUIRED'}.get(report['status'],'NOT_VERIFIED')
     return record_stage(directory,git,save,'schema',status,report)
 

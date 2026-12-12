@@ -31,6 +31,24 @@ def call(c, method, path, status, payload=None):
     check(path.startswith('/api/v1/') and not path.startswith('//'), 'Unexpected request path')
     kwargs = {} if payload is None else {'json':payload}
     r = c.request(method, path, **kwargs)
+
+    if r.status_code == 429 and status != 429:
+        reason = "unknown throttling mechanism"
+
+        if len(r.content) <= 8192:
+            try:
+                detail = r.json().get("detail")
+                if detail == "Duplicate request":
+                    reason = "duplicate-request guard"
+                elif r.headers.get("Retry-After"):
+                    reason = "rate limiter or temporary throttling"
+            except (ValueError, AttributeError):
+                pass
+
+        raise ContractFailure(
+            f"{method} {path}: received 429 ({reason})"
+        )
+
     check(r.status_code == status, f'{method} {path}: expected {status}, received {r.status_code}')
     check(len(r.content) <= 1024*1024, 'Response too large')
     if status == 200:
