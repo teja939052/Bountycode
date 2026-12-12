@@ -1,0 +1,206 @@
+{
+  "schema": "bountycode/golden-checkpoint-draft/v1",
+  "notice": "Authoring prompts and expected reasoning only. Not served to students. Require full coverage, independent review, private assessment references and distinct retests.",
+  "checkpoints": [
+    {
+      "after_ordinal": 110,
+      "prompt": "Given a C program that reads two ints, prints their sum and returns success, explain how to handle invalid input, why a declaration in a header is not enough to link a missing function, and why signed overflow is not a valid test expectation.",
+      "answer_author_only": "Check scanf return count 2, return failure without using invalid values; linker needs definition; signed overflow undefined; check representability or use suitable wider type.",
+      "fresh_retest_brief": "New program reads one count and links a separately defined validator; test EOF and range.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 120,
+      "prompt": "Trace x=3; y=x++; z=++x; then a switch matching case 1 with no break before case 2, and a static counter incremented across two calls.",
+      "answer_author_only": "x=5,y=3,z=5; both case bodies execute if no intervening exit; counter returns 1 then 2 from zero.",
+      "fresh_retest_brief": "New pre/post example, do-while boundary, and status-return caller.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 130,
+      "prompt": "For char s[6]=\"abc\", compute capacity and strlen; show safe reversal, and explain why sizeof inside an array parameter is not its element count.",
+      "answer_author_only": "Capacity 6, length 3; cba plus terminator; parameter adjusted to pointer; pass length.",
+      "fresh_retest_brief": "Use a one-character string, truncated input and a 2D offset.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 140,
+      "prompt": "Given x=7,y=9,p=&x,pp=&p, assign *pp=&y then **pp=4. Explain allocation failure and a dangling pointer after free.",
+      "answer_author_only": "x=7,y=4,p targets y; check malloc result; free invalidates accesses through aliases; retain original on failed nonzero realloc.",
+      "fresh_retest_brief": "Fresh alias graph plus allocation size check and failed realloc.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 150,
+      "prompt": "Design a Student struct with ID and marks, access marks via pointer, compute 13 AND 3 bitwise, and describe a correct file-reading loop.",
+      "answer_author_only": "p->marks; result 1; read while operation succeeds then distinguish EOF/error and close.",
+      "fresh_retest_brief": "New struct, XOR mask and missing-file case.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 160,
+      "prompt": "Trace vector [2,4] through range-for with auto x increment, then auto& x increment. Explain reference binding and invalidation when vector reallocates.",
+      "answer_author_only": "First unchanged, second [3,5]; reference aliases; old iterators invalid after reallocation.",
+      "fresh_retest_brief": "New vector reserve, overload selection and exceptional scope cleanup.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 170,
+      "prompt": "Pick a C++ container for ordered unique keys, key-value frequency counts, and retrieving largest pending value; explain ownership transfer.",
+      "answer_author_only": "set, unordered_map (or map if ordered), priority_queue; unique_ptr move transfers ownership; RAII cleanup.",
+      "fresh_retest_brief": "New comparator tie and weak observer after last owner released.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 180,
+      "prompt": "Trace a=[1,2]; b=a; b.append(3); c=a[1:]; c[0]=9. Compute -7//2 and list(range(4,0,-2)).",
+      "answer_author_only": "a=b=[1,2,3]; c=[9,3]; -4; [4,2].",
+      "fresh_retest_brief": "New nested list and dict missing get plus tuple containing list.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 190,
+      "prompt": "Explain repeated calls to a Python function with a mutable default, then trace a generator yielding two values and a file context manager on exception.",
+      "answer_author_only": "Default shared across calls; use None and allocate; generator suspends/resumes; context manager exits and closes file.",
+      "fresh_retest_brief": "New scope rebinding, exhausted iterator and shallow nested copy.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 200,
+      "prompt": "Trace Java int max+1, two separately allocated equal Strings, and array reference assignment followed by mutation. Explain unboxing null.",
+      "answer_author_only": "Integer.MIN_VALUE; equals true, identity false; both aliases see mutation; NullPointerException.",
+      "fresh_retest_brief": "Fresh byte arithmetic, static field versus instance, StringBuilder.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 210,
+      "prompt": "Design a Java Shape abstraction and compare overload vs override; explain equal keys and hash code contract; trace resources A,B closing after exception.",
+      "answer_author_only": "Abstract class or interface plus implementation; overload chosen from signatures, overridden instance method dynamically dispatched; equals implies equal hash; B then A close.",
+      "fresh_retest_brief": "New conflicting defaults and checked exception flow.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 220,
+      "prompt": "Choose Java structures for FIFO, unique values, sorted keys and retrieving minimum; trace object reachability after removing one of two references.",
+      "answer_author_only": "ArrayDeque, HashSet, TreeMap, PriorityQueue; remaining reachable alias keeps object reachable; no guaranteed GC time.",
+      "fresh_retest_brief": "Fresh collection operation, null unboxing and monitor identity scenario.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 230,
+      "prompt": "Find lower/upper bounds of 3 in [1,3,3,5], merge [2,4] with [1,4], explain stable ordering for equal IDs.",
+      "answer_author_only": "1 and 3; [1,2,4,4]; retain original relative order of equal-key records when stable.",
+      "fresh_retest_brief": "Fresh absent-key boundary and quicksort partition trace.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 240,
+      "prompt": "Find max nonempty sum of [-4,-1,-3], frequency of target-sum 2 in [1,-1,2], and product-except-self of [0,2,3].",
+      "answer_author_only": "-1; 2 subarrays; [6,0,0]. Explain why negative values complicate simple sum window.",
+      "fresh_retest_brief": "New prefix sum, duplicate-character window and overlapping intervals.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 250,
+      "prompt": "Validate ([)], trace push 3,1,1 then pop on min stack, reverse A→B→C, and explain two-stack FIFO transfer.",
+      "answer_author_only": "Invalid; min remains 1; C→B→A; transfer when output stack empty and removal needed.",
+      "fresh_retest_brief": "New bracket case, cycle detection and deque window maximum.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 260,
+      "prompt": "For root 2 with left 1 and right 3, output three traversals; count components of edges A-B,C-D plus isolated E; explain why cycle blocks topological order.",
+      "answer_author_only": "Pre 2,1,3; in 1,2,3; post 1,3,2; 3 components; directed cycle prevents all prerequisites ordered.",
+      "fresh_retest_brief": "New tree height convention, BFS/DFS comparison and memoization state.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 270,
+      "prompt": "Find minimum coins for 6 with 1,3,4; count paths in open 2x2 grid; explain 0/1 knapsack descending capacity; choose shortest path algorithm for weighted nonnegative graph.",
+      "answer_author_only": "2; 2; avoids item reuse; Dijkstra (BFS for equal weights).",
+      "fresh_retest_brief": "Fresh unreachable coin amount, robber values and interval-selection case.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 280,
+      "prompt": "Given students 1,2 and marks only for 1, design query keeping both, count marks per student, and explain why normalized department contact and an index help.",
+      "answer_author_only": "LEFT JOIN; COUNT(mark column or nonnull mark ID) gives 1 and 0 under one-row example; avoid update anomaly; index aids access with write cost.",
+      "fresh_retest_brief": "Fresh NULL filter, HAVING and isolation scenario.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 290,
+      "prompt": "Trace round-robin first two slices for ready A=5 B=3 quantum2; LRU with capacity2 A,B,A,C; explain TCP vs UDP and HTTPS trust.",
+      "answer_author_only": "A then B; evict B; TCP reliable ordered byte stream, UDP datagrams without built-in reliable delivery; validate TLS certificate.",
+      "fresh_retest_brief": "Fresh page translation and opposite lock-order cycle plus HTTP status.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    },
+    {
+      "after_ordinal": 300,
+      "prompt": "A price ₹200 rises 20% then falls 20%; compute weighted mean of 2 scores 50 and 3 scores 80; calculate simple interest on ₹500 at 8% for 3 years.",
+      "answer_author_only": "₹192, 4% net decrease; 68; ₹120.",
+      "fresh_retest_brief": "Fresh ratio, inverse proportion and compound interest mixed set.",
+      "assessment_ref": null,
+      "status": "DRAFT_UNVERIFIED_UNPUBLISHED",
+      "timing": "untimed until competency supports timed practice",
+      "grading": "author rubric and bind private server assessment; no client grading or mastery credit"
+    }
+  ]
+}
