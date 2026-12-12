@@ -60,5 +60,6 @@ export default function SimulationStage({trace,questionIndex,revealed,choice,kin
  <div className="bc-aq-step-jumps" aria-label="Jump to revealed state">{trace.map((s,i)=><button key={s.step} type="button" disabled={i>max} aria-current={current.current.step===i?"step":undefined} onClick={()=>seek(i)} aria-label={"State "+(i+1)}>{i+1}</button>)}</div>
  <small>Focus this stage: Space plays/pauses · ←/→ review revealed states · R resets. Future states unlock only after a prediction.</small>
  {spatial?.(current.current.frame.cells,current.phase>=.85?current.prediction?.target:undefined)}
+ <details className="bc-aq-inputs"><summary>Revealed instruction history</summary><ol className="bc-aq-instructions">{trace.slice(0,max+1).map(s=><li key={s.step} data-active={current.current.step===s.step}><button type="button" onClick={()=>seek(s.step)} aria-current={current.current.step===s.step?"step":undefined}>{s.step+1}. {s.instruction}</button></li>)}</ol></details>
  </section>
 }

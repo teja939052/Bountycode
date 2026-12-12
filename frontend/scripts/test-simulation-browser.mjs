@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {chromium} from "playwright";
 const url=process.env.SIMULATION_TEST_URL??"http://localhost:5177/tests/fixtures/simulation.html";
 const memory=["quiz-state-01","quiz-state-02","quiz-state-03","quiz-state-04","quiz-state-05","quiz-state-06"];
-test("15 memory lesson navigations with actual WebGL and reduced-motion snapshots",async()=>{
+test("15 memory lesson navigations with actual WebGL and reduced-motion snapshots",{timeout:120000},async()=>{
  const browser=await chromium.launch({headless:true,args:["--enable-webgl","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
  try{
   const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
@@ -42,5 +42,23 @@ test("15 memory lesson navigations with actual WebGL and reduced-motion snapshot
   assert.match(await page.getByLabel("Variable watchers").innerText(),/2/);
   await page.keyboard.press("ArrowRight");await page.keyboard.press("r");
   assert.equal(await page.getByRole("button",{name:"State 2",exact:true}).isDisabled(),true);
+ }finally{await browser.close()}
+});
+
+test("normal-motion playback can pause and seek without revealing the next prediction",{timeout:45000},async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"no-preference"});
+  await page.goto(url);
+  await page.getByRole("combobox",{name:"Motion speed"}).selectOption("1");
+  await page.getByRole("radio").first().check();await page.getByRole("button",{name:"Run this instruction"}).click();
+  await page.getByRole("button",{name:"Pause",exact:true}).click();
+  const timeline=page.getByRole("slider",{name:"Execution timeline"});
+  const paused=await timeline.inputValue();await page.waitForTimeout(180);assert.equal(await timeline.inputValue(),paused);
+  await timeline.fill("0");
+  assert.match(await page.getByLabel("Variable watchers").innerText(),/4/);
+  await page.getByRole("button",{name:"Next revealed state"}).click();
+  assert.match(await page.getByLabel("Variable watchers").innerText(),/6/);
+  assert.equal(await page.getByRole("button",{name:"State 3",exact:true}).isDisabled(),true);
  }finally{await browser.close()}
 });

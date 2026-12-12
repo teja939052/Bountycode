@@ -24,7 +24,7 @@ export async function createMemoryScene(host,isCurrent,onLost){
    const canvas=document.createElement("canvas");canvas.width=256;canvas.height=256;const ctx=canvas.getContext("2d");
    if(ctx){ctx.fillStyle=c.label===active?"#146b43":"#eef5ef";ctx.fillRect(0,0,256,256);ctx.fillStyle=c.label===active?"#ffffff":"#173f29";ctx.font="bold 48px sans-serif";ctx.textAlign="center";ctx.fillText(c.label,128,85,230);ctx.font="bold 64px sans-serif";ctx.fillText(c.value,128,165,230)}
    const map=new T.CanvasTexture(canvas),material=new T.MeshStandardMaterial({map,roughness:.45});resources.push(map,material);
-   const value=new T.Mesh(payload,material);value.position.set(x,c.label===active?.65:.4,0);group.add(value);
+   const value=new T.Mesh(payload,material);value.position.set(x,c.label===active ? .65 : .4,0);group.add(value);
   }
   draw();
  }
