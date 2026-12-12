@@ -166,6 +166,7 @@ export default function LessonPlayer() {
   const [loading, setLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(0);
   const [phase, setPhase] = useState<"learn" | "assessment">("learn");
+  const [assessmentIndex, setAssessmentIndex] = useState(0);
   const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
   const [assessmentResult, setAssessmentResult] = useState<any>(null);
   const [assessmentError, setAssessmentError] = useState("");
@@ -215,6 +216,7 @@ export default function LessonPlayer() {
     setCurrentStep(0);
     setResumedFromStep(false);
     setPhase("learn");
+    setAssessmentIndex(0);
     setAssessmentAnswers({});
     setAssessmentResult(null);
     setAssessmentError("");
@@ -453,14 +455,17 @@ export default function LessonPlayer() {
       setAnswerResult(null);
       setShowExplanation(false);
     } else {
+      setAssessmentIndex(0);
       setPhase("assessment");
       setAssessmentError("");
     }
   }, [lesson, currentStep, answerResult, codeLabResult]);
 
   const goBack = useCallback(() => {
+    if (saving) return;
     if (phase === "assessment") {
       setPhase("learn");
+      setAssessmentIndex(0);
       setAssessmentAnswers({});
       setAssessmentResult(null);
       setAssessmentError("");
@@ -472,10 +477,12 @@ export default function LessonPlayer() {
       setAnswerResult(null);
       setShowExplanation(false);
     }
-  }, [currentStep, phase]);
+  }, [currentStep, phase, saving]);
 
   const handleComplete = useCallback(async () => {
-    if (!lesson || saving) return;
+    if (!lesson || saving || assessmentResult) return;
+    const questions = lesson.assessment?.questions ?? [];
+    if (!questions.length || !questions.every((_, i) => Number.isInteger(assessmentAnswers[String(i)]))) return;
     setSaving(true);
     setAssessmentError("");
     try {
@@ -492,7 +499,7 @@ export default function LessonPlayer() {
     } finally {
       setSaving(false);
     }
-  }, [lesson, lessonSlug, assessmentAnswers, saving]);
+  }, [lesson, lessonSlug, assessmentAnswers, saving, assessmentResult]);
 
     const handleRepairAndRetest = useCallback(async () => {
       if (!lesson) return;
@@ -593,7 +600,9 @@ export default function LessonPlayer() {
 
   if (phase === "assessment") {
     const questions = lesson.assessment?.questions || [];
-    const allAnswered = questions.length > 0 && questions.every((_, index) => assessmentAnswers[String(index)] !== undefined);
+    const answeredCount = questions.filter((_, index) => assessmentAnswers[String(index)] !== undefined).length;
+    const allAnswered = questions.length > 0 && answeredCount === questions.length;
+    const activeIndex = Math.max(0, Math.min(assessmentIndex, questions.length - 1));
     return (
       <div className="max-w-4xl mx-auto px-3 sm:px-6 py-6">
         <div className="mb-6">
@@ -607,6 +616,8 @@ export default function LessonPlayer() {
           </p>
         </div>
 
+        <section className="mb-5 rounded-2xl border border-emerald-200 bg-white p-4" aria-label="Knowledge check progress"><div className="flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-semibold text-emerald-900">{assessmentResult ? "Review your answers" : `${answeredCount} of ${questions.length} answered`}</p><p className="text-xs text-slate-600">Practice check · no mastery or XP</p></div><progress className="mt-3 h-2 w-full accent-emerald-700" max={Math.max(1,questions.length)} value={answeredCount} aria-label="Questions answered"/>{!assessmentResult&&questions.length>1&&<div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Question navigation">{questions.map((_,i)=><button key={i} type="button" disabled={saving} aria-current={i===activeIndex?"step":undefined} aria-label={`Question ${i+1}${assessmentAnswers[String(i)]!==undefined?", answered":", unanswered"}`} onClick={()=>setAssessmentIndex(i)} className={"min-h-10 min-w-10 rounded-lg border px-2 text-sm "+(i===activeIndex?"border-emerald-800 bg-emerald-700 text-white":assessmentAnswers[String(i)]!==undefined?"border-emerald-300 bg-emerald-50 text-emerald-900":"border-slate-200 text-slate-600")}>{i+1}</button>)}</div>}</section>
+        {assessmentResult&&<section role="status" className="mb-5 rounded-2xl border border-emerald-200 bg-white p-5"><p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">Knowledge check result</p><div className="mt-2 flex flex-wrap items-baseline gap-3"><strong className="text-4xl tabular-nums">{Number.isFinite(assessmentResult.score)?`${Math.round(assessmentResult.score)}%`:"—"}</strong><span className="text-lg font-semibold">{assessmentResult.passed?"Check passed":"Review recommended"}</span></div><p className="mt-2 text-sm text-slate-600">{assessmentResult.results?.filter((r:any)=>r.correct===true).length??0} of {questions.length} correct. {assessmentResult.formative_progress_saved===true?"Progress saved.":"Saved progress not confirmed."} Independent evidence is assessed separately.</p></section>}
         {assessmentError && (
           <div role="alert" className="mb-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-sm text-amber-900">
             {assessmentError}
@@ -615,6 +626,7 @@ export default function LessonPlayer() {
 
         <div className="space-y-4">
           {questions.map((question, index) => {
+            if (!assessmentResult && index !== activeIndex) return null;
             const result = assessmentResult?.results?.find((item: any) => item.index === index);
             const chosen = assessmentAnswers[String(index)];
             return (
@@ -638,7 +650,8 @@ export default function LessonPlayer() {
                       <button
                         key={optionIndex}
                         type="button"
-                        disabled={!!assessmentResult}
+                        disabled={saving || !!assessmentResult}
+                        aria-pressed={isChosen}
                         onClick={() => setAssessmentAnswers((previous) => ({ ...previous, [String(index)]: optionIndex }))}
                         className={`w-full rounded-xl border px-4 py-3 text-left text-sm transition-all ${style}`}
                       >
@@ -665,6 +678,7 @@ export default function LessonPlayer() {
             <button
               type="button"
               onClick={() => {
+                setAssessmentIndex(0);
                 setAssessmentAnswers({});
                 setAssessmentResult(null);
                 setAssessmentError("");
@@ -675,7 +689,7 @@ export default function LessonPlayer() {
             </button>
             <button
               type="button"
-              onClick={() => {setPhase("learn"); setCurrentStep(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
+              onClick={() => {setPhase("learn"); setCurrentStep(0); setAssessmentIndex(0); setAssessmentResult(null); setAssessmentAnswers({}); setAssessmentError("");}}
               className="mt-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-500/20"
             >
               <Rocket size={14} className="mr-2" />
@@ -685,14 +699,16 @@ export default function LessonPlayer() {
         )}
 
         <div className="mt-6 flex items-center justify-between gap-3">
-          <button type="button" onClick={goBack} className="rounded-xl border border-slate-200 px-4 py-3 text-sm hover:bg-slate-100">
+          <button type="button" disabled={saving} onClick={goBack} className="rounded-xl border border-slate-200 px-4 py-3 text-sm hover:bg-slate-100 disabled:opacity-40">
             <ArrowLeft size={14} className="mr-1 inline" /> Back to lesson
           </button>
+          {!assessmentResult&&activeIndex>0&&<button type="button" disabled={saving} className="rounded-xl border px-3 py-3 text-sm" onClick={()=>setAssessmentIndex(activeIndex-1)}>Previous question</button>}
+          {!assessmentResult&&activeIndex<questions.length-1&&<button type="button" disabled={saving||assessmentAnswers[String(activeIndex)]===undefined} className="rounded-xl bg-emerald-700 px-4 py-3 text-sm font-semibold text-white disabled:opacity-40" onClick={()=>setAssessmentIndex(activeIndex+1)}>Next question</button>}
           <button
             type="button"
             onClick={handleComplete}
             disabled={!allAnswered || saving || !!assessmentResult}
-            className="rounded-xl bg-brand-sky px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-40"
           >
             {saving ? <Loader2 className="inline h-4 w-4 animate-spin" /> : "Submit assessment"}
           </button>
@@ -764,7 +780,7 @@ export default function LessonPlayer() {
           aria-valuenow={Math.round(progress)}
         >
           <motion.div
-            className="h-full bg-brand-sky"
+            className="h-full bg-emerald-700"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.3 }}
@@ -808,15 +824,15 @@ export default function LessonPlayer() {
       )}
 
       {lesson.learning_objectives?.length ? (
-        <section className="mb-4 rounded-2xl border border-brand-sky/20 bg-brand-sky/5 p-4">
-          <p className="text-[10px] font-mono uppercase tracking-wider text-brand-sky">By the end of this lesson</p>
+        <details key={lessonSlug} className="mb-4 rounded-2xl border border-emerald-100 bg-white p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-emerald-900">What you will learn</summary>
           <ul className="mt-2 space-y-1.5">
             {lesson.learning_objectives.map((objective, index) => (
               <li key={index} className="flex gap-2 text-sm text-text-primary"><CheckCircle2 size={15} className="mt-0.5 shrink-0 text-brand-sky"/>{objective}</li>
             ))}
           </ul>
           {lesson.prerequisites?.length ? <p className="mt-3 text-xs text-text-secondary">Recommended first: {lesson.prerequisites.join(", ").split("_").join(" ")}</p> : null}
-        </section>
+        </details>
       ) : null}
 
       <details className="mb-4" onToggle={event=>setResourcesOpen(event.currentTarget.open)}><summary className="cursor-pointer text-sm">Optional learning resources</summary>{resourcesOpen&&<Suspense fallback={<p role="status">Loading resources…</p>}><LearningResourcesPanel domain={lesson.domain} topic={[lessonSlug, lesson.title, ...(lesson.concepts || [])].join(" ")} /></Suspense>}</details>
