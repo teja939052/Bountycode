@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ArrowRight, RotateCcw, ChevronRight } from "lucide-react";
+import "./MemoryTheatre.css";
 
 export const memory = [4, 9, 15, 23, 38, 57, 72, 91] as const;
 export type Trace = { lo:number; hi:number; comparisons:number; found:boolean; finished:boolean };
@@ -45,7 +46,7 @@ export function MemoryTheatre({compact=false}:{compact?:boolean}){
     return <div key={n} className={"mt-cell"+(active?" mt-active":"")+(discarded?" mt-discarded":"")+(state.found&&active?" mt-found":"")} data-memory-active={active?"":undefined}><small>{i}</small><strong>{n}</strong>{active&&<span className="mt-pointer">{state.found?"FOUND":"MID"}</span>}</div>;
    })}</div>
    <div className="mt-explanation" data-memory-explanation role="status">
-    {state.found?<><strong>Found it at index {mid}.</strong><span>You found {target} in {state.comparisons} comparisons, without checking every cell.</span></>:state.finished?<><strong>Target not present.</strong><span>The search range is empty. No remaining cell can contain {target}.</span></>:<><strong>{value} {value===target?"=":value!<target?"<":">"} {target}</strong><span>{value===target?"The middle value is the target.": "Which part of the array should we keep?"}</span></>}
+    {state.found?<><strong>Found it at index {mid}.</strong><span>You found {target} in {state.comparisons} comparisons, without checking every cell.</span></>:state.finished?<><strong>Target not present.</strong><span>The search range is empty. No remaining cell can contain {target}.</span></>:<><strong>{value} {value===target?"=":(value ?? 0)<target?"<":">"} {target}</strong><span>{value===target?"The middle value is the target.": "Which part of the array should we keep?"}</span></>}
    </div>
    {!state.finished?<div className="mt-choices"><button type="button" onClick={()=>choose("left")}>Left half</button><button type="button" onClick={()=>choose("right")}>Right half <ChevronRight size={15}/></button><button type="button" onClick={()=>choose("found")}>Found it</button></div>:<button type="button" className="mt-again" onClick={()=>reset(target===57?23:57)}>Try another target <ArrowRight size={16}/></button>}
    {feedback&&<p className="mt-feedback" role="alert">{feedback}</p>}
