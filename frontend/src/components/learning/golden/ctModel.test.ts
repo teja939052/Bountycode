@@ -15,6 +15,14 @@ describe("golden CT formative models",()=>{
    expect(matchingConcepts("unrelated",c.lesson)).toEqual([]);
   }
  });
+
+ it("maps explicitly reviewed runtime IDs and refuses unrelated lessons",()=>{
+  expect(matchingConcepts("ct.abstraction","ct-l01-01").map(c=>c.id)).toEqual(["GL-001-003"]);
+  expect(matchingConcepts("ct.problem_decomposition","ct-l02-01").map(c=>c.id)).toEqual(["GL-001-001"]);
+  expect(matchingConcepts("ct.sequential_execution","ct-l08-03").map(c=>c.id)).toEqual(["GL-001-005","GL-001-007"]);
+  expect(matchingConcepts("ct.abstraction","ct-l02-01")).toEqual([]);
+  expect(matchingConcepts("ct.problem_decomposition","ct-l02-02")).toEqual([]);
+ });
  for(const c of CT_CONCEPTS){
   it(c.title+" has deterministic valid frames and answers for all bounded inputs",()=>{
    for(let n=c.input.min;n<=c.input.max;n++){
