@@ -11,6 +11,8 @@ const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
 const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="true";
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
+const reuseJdkImage=process.env.BOUNTYFORGE_REUSE_JDK_IMAGE==="true";
+if(reuseJdkImage && reuseRistrettoRuntime) throw Error("JDK-only reuse requires rebuilding the WASM runtime");
 if(splitJava && skipJava) throw Error("Split Java requires Java runtime");
 const npmCommand=process.platform==="win32"?(process.env.ComSpec||"cmd.exe"):"npm";
 const npmPrefix=process.platform==="win32"?["/d","/s","/c","npm.cmd"]:[];
@@ -66,7 +68,7 @@ try {
     run("git",["checkout","--detach","FETCH_HEAD"],upstream);
     // The checkout is persistent for Cargo/npm caches, but generated bridge files
     // and prior patch edits must not become patch anchors on the next run.
-    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/engine.ts","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
+    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/engine.ts","web/scripts/install-jdks.mjs","web/scripts/build-runtime.mjs","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
     rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
@@ -142,6 +144,39 @@ try {
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,"node_modules/.bin/tsc.cmd"))) run(npmCommand,[...npmPrefix,"ci"],web);
     const jdksPath=join(web,"jdks.json"), languagesPath=join(web,"languages.json");
     const fullJdks=readFileSync(jdksPath,"utf8"), fullLanguages=readFileSync(languagesPath,"utf8");
+    // Preserve the exact pinned archive checksum even for an offline/local download.
+    const installer=join(web,"scripts/install-jdks.mjs");
+    replaceOnce(installer,"      ['--proto', '=https', '--tlsv1.2', '-fLsS', '--retry', '3', url, '-o', archive],","      ['--proto', '=https', '--tlsv1.2', '-fLsS', '--connect-timeout', '15', '--max-time', '600', '--speed-limit', '1024', '--speed-time', '45', '--retry', '2', '--retry-max-time', '900', url, '-o', archive],");
+    replaceOnce(installer,"    execFileSync(\n      'curl',","    if (process.env.BOUNTYFORGE_JDK_ARCHIVE) {\n      const local = readFileSync(process.env.BOUNTYFORGE_JDK_ARCHIVE);\n      if (createHash('sha256').update(local).digest('hex') !== sha256) throw new Error('Local Corretto archive checksum mismatch');\n      const { copyFileSync } = await import('node:fs');\n      copyFileSync(process.env.BOUNTYFORGE_JDK_ARCHIVE, archive);\n    } else execFileSync(\n      'curl',");
+    if(reuseJdkImage){
+      // Reuse ONLY the previously generated, exact-version JDK image; regenerate
+      // all WASM and generated bindings from the current Rust source.
+      const runtimeBuilder=join(web,"scripts/build-runtime.mjs");
+      replaceOnce(runtimeBuilder,"import { zipSync } from 'fflate';","import { zipSync, unzipSync } from 'fflate';");
+      replaceOnce(runtimeBuilder,"if (!process.argv.includes('--skip-rust')) {",[
+        "const previousManifest = JSON.parse(readFileSync(join(generated, 'runtime-manifest.json'), 'utf8'));",
+        "const pinned = jdks.find(jdk => jdk.major === 21);",
+        "const entry = previousManifest.jdks?.[21];",
+        "if (jdks.length !== 1 || !pinned || !entry || entry.version !== pinned.version || !/^[a-f0-9]{16}-jdk-21\\.zip$/.test(entry.file)) throw new Error('No matching cached Java 21 image; supply exact Corretto archive instead.');",
+        "const previousJdk = readFileSync(join(assets, entry.file));",
+        "if (previousJdk.length !== entry.size || createHash('sha256').update(previousJdk).digest('hex') !== entry.sha256 || !entry.file.startsWith(entry.sha256.slice(0,16)+'-')) throw new Error('Cached Java 21 image failed integrity verification');",
+        "const cachedJdkFiles = unzipSync(previousJdk);",
+        "if (!cachedJdkFiles.release || !Buffer.from(cachedJdkFiles.release).toString('utf8').includes(pinned.version) || !cachedJdkFiles['lib/modules'] || !cachedJdkFiles['browser-jshell.jar'] || !Object.keys(cachedJdkFiles).some(name=>name.startsWith('legal/'))) throw new Error('Cached Java 21 image failed version or required-file verification');",
+        "console.log('Reusing verified exact-version JDK image; rebuilding the WASM engine.');",
+        "if (!process.argv.includes('--skip-rust')) {"
+      ].join("\n"));
+      replaceOnce(runtimeBuilder,"for (const { major, version } of jdks) {",[
+        "for (const { major, version } of jdks) {",
+        "  if (major === 21) {",
+        "    manifest.jdks[major] = { version, ...asset('jdk-21.zip', previousJdk) };",
+        "    notices.push('\\n=== Amazon Corretto '+version+' ===\\nSource: https://github.com/corretto/corretto-21/tree/'+version);",
+        "    for (const [path, bytes] of Object.entries(cachedJdkFiles)) {",
+        "      if (path.startsWith('legal/') || /^(LICENSE|ASSEMBLY_EXCEPTION|THIRD_PARTY_README)$/.test(path)) notices.push('\\n--- '+path+' ---\\n'+Buffer.from(bytes).toString('utf8'));",
+        "    }",
+        "    continue;",
+        "  }"
+      ].join("\n"));
+    }
     const runtimeStamp=join(web,"generated/bountyforge-runtime-build.sha256");
     const runtimeKey=createHash("sha256").update(RISTRETTO_REF).update(readFileSync(rust)).digest("hex");
     if(reuseRistrettoRuntime && (splitJava || existsSync(runtimeStamp)) && (!existsSync(runtimeStamp)||readFileSync(runtimeStamp,"utf8").trim()!==runtimeKey)) throw Error("Java runtime build mismatch: rebuild without BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME");
@@ -154,7 +189,7 @@ try {
         // Java 21 entry without changing the upstream schema.
         writeFileSync(jdksPath,JSON.stringify([java21],null,2)+"\n");
         writeFileSync(languagesPath,"{}\n");
-        run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
+        if(!reuseJdkImage) run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
         run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
         writeFileSync(runtimeStamp,runtimeKey+"\n");
       } else {
