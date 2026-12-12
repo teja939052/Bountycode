@@ -9,6 +9,7 @@ const mode=process.env.BOUNTYFORGE_MODE||"correctness";
 if(!["correctness","repeat","both"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
+const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
 const {writeFileSync,renameSync}=await import("node:fs");
 function saveReport(complete=false) {
@@ -18,7 +19,7 @@ function saveReport(complete=false) {
     const q=p=>times.length?times[Math.ceil(times.length*p)-1]:null;
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
-  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,complete,summary,evidence},null,2));
+  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,complete,summary,evidence},null,2));
   renameSync(report+".tmp",report);
 }
 const browserName=(process.env.BOUNTYFORGE_BROWSER||"chromium").toLowerCase();
@@ -45,32 +46,35 @@ const empty={
 };
 let failures=0;
 async function run(language,code,stdin) {
-  return page.evaluate(({host,language,code,stdin})=>new Promise((resolve,reject)=>{
+  return page.evaluate(({host,language,code,stdin,splitJava})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
-    const frame=document.createElement("iframe");
+    const reuse=language==="java"&&splitJava;
+    const existing=reuse?document.querySelector("iframe[data-java-certification]"):null;
+    const frame=existing||document.createElement("iframe");
+    if(reuse)frame.dataset.javaCertification="true";
     frame.sandbox.add("allow-scripts","allow-same-origin");
     frame.hidden=true;
-    frame.src=host+(language==="java"?"/ristretto/bountyforge/index.html":"/bountyforge/index.html");
+    if(!existing)frame.src=host+(language==="java"?"/ristretto/bountyforge/index.html":"/bountyforge/index.html");
     let sent=false;
     let profile=null;
     let progress=[];
     let phases=[];
     const started=performance.now();
-    const cleanup=()=>{clearTimeout(timer);removeEventListener("message",receive);frame.remove();};
+    const cleanup=(discard=false)=>{clearTimeout(timer);removeEventListener("message",receive);if(!reuse||discard)frame.remove();};
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){sent=true;frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
+      if(e.data.type==="ready"&&!sent){if(reuse&&e.data.javaSplitWorkers!==true){cleanup(true);reject(Error("Split Java runtime not deployed"));return;}sent=true;frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
       if(e.data.type==="phase") phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
-      if(e.data.type==="result"){cleanup();resolve({result:e.data.result,profile,progress,phases});}
-      if(e.data.type==="unavailable"){cleanup();reject(Error("runtime unavailable"));}
+      if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124);resolve({result:e.data.result,profile,progress,phases});}
+      if(e.data.type==="unavailable"){cleanup(true);reject(Error("runtime unavailable"));}
     };
-    const timer=setTimeout(()=>{cleanup();reject(Error("host deadline exceeded; phases="+JSON.stringify(phases)));},315000);
-    addEventListener("message",receive); frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);
-  }),{host,language,code,stdin});
+    const timer=setTimeout(()=>{cleanup(true);reject(Error("host deadline exceeded; phases="+JSON.stringify(phases)));},315000);
+    addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
+  }),{host,language,code,stdin,splitJava});
 }
 try {
   await page.goto(app,{waitUntil:"domcontentloaded"});
@@ -81,6 +85,10 @@ try {
       ["compile error",errors[language],"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.ok(r.compile_error);assert.doesNotMatch(r.compile_error,/timed out|deadline exceeded|runtime unavailable/i);}],
       ["infinite loop",loops[language],"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}]
     ];
+    if(language==="java"&&splitJava) {
+      cases.push(["static state and filesystem isolation",`import java.nio.file.*; public class Main { static int x=0; public static void main(String[] args) throws Exception { Path p=Path.of("/tmp/bountyforge-state"); System.out.println(++x + ":" + Files.exists(p)); Files.writeString(p,"private"); } }`,"",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"1:false");}]);
+      cases.push(cases[cases.length-1]);
+    }
     const schedule=[];
     if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
     if(mode!=="correctness") for(let repetition=mode==="both"?2:1;repetition<=repetitions;repetition++) schedule.push({test:cases[0],repetition});
@@ -88,7 +96,9 @@ try {
       let result, runEvidence;
       const startedAt=performance.now();
       try{
-        runEvidence=await run(language,source,input);
+        // Change the source and input on each repeated Java run, so reuse is not a result cache.
+        const variant=language==="java"&&label==="stdin and standard libraries"&&repetition>1?source+"\n// certification "+repetition:source;
+        runEvidence=await run(language,variant,input);
         result=runEvidence.result;
         check(result);
         if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
