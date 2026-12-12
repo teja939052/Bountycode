@@ -32,35 +32,46 @@ const bountyForgeMemoize = (key, loader) => {
     return bountyForgeRuntimeCache[key];
 };
 const bountyForgeOpenModuleDb = () => new Promise((resolve) => {
+    let settled = false;
+    const finish = (db = null) => {
+        if (settled) { if (db) db.close(); return; }
+        settled = true; clearTimeout(timer); resolve(db);
+    };
+    const timer = setTimeout(() => finish(), 800);
     try {
-        if (typeof indexedDB === "undefined") return resolve(null);
+        if (typeof indexedDB === "undefined") return finish();
         const request = indexedDB.open("bountyforge-browsercc-0.1.1", 1);
-        request.onupgradeneeded = () => request.result.createObjectStore("modules");
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => resolve(null);
-    } catch { resolve(null); }
+        request.onupgradeneeded = () => {
+            if (!request.result.objectStoreNames.contains("modules")) request.result.createObjectStore("modules");
+        };
+        request.onsuccess = () => finish(request.result);
+        request.onerror = request.onblocked = () => finish();
+    } catch { finish(); }
 });
-const bountyForgeStoredModule = async (key) => {
+const bountyForgeModuleTransaction = async (mode, operation) => {
     const db = await bountyForgeOpenModuleDb();
     if (!db) return null;
-    return new Promise((resolve) => {
+    return new Promise(resolve => {
+        let settled = false, tx, value = null;
+        const finish = (result = null) => {
+            if (settled) return;
+            settled = true; clearTimeout(timer); db.close(); resolve(result);
+        };
+        const timer = setTimeout(() => {
+            try { tx?.abort(); } catch {}
+            finish();
+        }, 800);
         try {
-            const request = db.transaction("modules", "readonly").objectStore("modules").get(key);
-            request.onsuccess = () => resolve(request.result || null);
-            request.onerror = () => resolve(null);
-        } catch { resolve(null); }
+            tx = db.transaction("modules", mode);
+            const request = operation(tx.objectStore("modules"));
+            request.onsuccess = () => { value = request.result; };
+            tx.oncomplete = () => finish(value);
+            tx.onerror = tx.onabort = () => finish();
+        } catch { finish(); }
     });
 };
-const bountyForgeStoreModule = async (key, module) => {
-    const db = await bountyForgeOpenModuleDb();
-    if (!db) return;
-    await new Promise((resolve) => {
-        try {
-            const request = db.transaction("modules", "readwrite").objectStore("modules").put(module, key);
-            request.onsuccess = request.onerror = () => resolve(null);
-        } catch { resolve(null); }
-    });
-};
+const bountyForgeStoredModule = key => bountyForgeModuleTransaction("readonly", store => store.get(key));
+const bountyForgeStoreModule = (key, module) => bountyForgeModuleTransaction("readwrite", store => store.put(module, key));
 const bountyForgeLoadModule = async (name) => {
     const key = "browsercc-0.1.1-" + name;
     const stored = await bountyForgeStoredModule(key);
