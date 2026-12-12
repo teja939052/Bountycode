@@ -22,3 +22,6 @@ Added PacketTracer for IPv4 TTL (kinetic.cn.extension.036.v3) and explicit MathC
 
 ### Tests added
 Batch identity/registry and trace-boundary test; component-level packet TTL cases (64 combinations), math adapter default/boundary rendering, and a real-browser changed-input packet mission walkthrough. These tests are authored, not executed in this environment. GitHub DNS prevents cloning for the full build and browser test. No claims of completed runtime checks or publication.
+
+## Next visual pass
+Implemented explicit relational join pictures, CPU timeline and policy comparisons, a call-stack scene, and indexed write/shift scenes. All use the existing trace and stage-relative geometry. These are review builds, not verified production lessons. No additional curriculum identities or dependency changes.
