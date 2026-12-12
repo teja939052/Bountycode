@@ -29,3 +29,6 @@ Implemented explicit relational join pictures, CPU timeline and policy compariso
 Memory management: nine adapters for contiguous allocation, internal/external fragmentation, coalescing, first/best/worst fit and LRU/Clock/optimal replacement. Total intended dedicated adapters in the second pass: 33 (12 joins, 9 scheduling, one call stack, two array write/shift, nine memory). Added adapter identity, emitted row, 576 scheduling combinations, and boundary geometry regression tests; unexecuted here. Cumulative intended dedicated scenes: 49/300. Existing generic pictures remain provisional for 251. No new curriculum, release or reward changes.
 
 Follow-up: page-hit metadata changes no longer launch a replacement token. Round-robin scene generation is explicitly bounded to authored inputs, guarding against nonterminating loops if called incorrectly. Browser and complete TypeScript verification still pending.
+
+## Bulk pass: SQL operation compositions
+44 explicit adapters for the remaining SQL lesson models: aggregate scans, set membership, row ordering/selection, window ranking, predicates, projection, group/HAVING, and subqueries. State values are read from the existing trace; stable row identity is used only for unambiguous row IDs. These are domain review scenes, not evidence of release quality. Full browser/typecheck pending.
