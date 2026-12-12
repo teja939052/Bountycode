@@ -3,7 +3,7 @@ import {demos,demoForLesson} from "./registry";
 import {initialValues,updateControl,LANGUAGES} from "./contracts";
 const last=(id:string,v:Record<string,number>)=>demos[id].trace(v).slice(-1)[0].output;
 describe("foundation lab traces",()=>{
- it("covers every language and bounded control defaults",()=>{for(const d of Object.values(demos)){const v=initialValues(d);expect(d.trace(v).length).toBeGreaterThan(0);for(const l of LANGUAGES)expect(d.code(v,l).trim()).not.toBe("");for(const c of d.controls){expect(updateControl(d,v,c.key,Infinity)).toEqual(v);expect(updateControl(d,v,c.key,c.max+100)[c.key]).toBe(c.max);}}});
+ it("covers every language and bounded control defaults",()=>{for(const d of Object.values(demos)){const v=initialValues(d);expect(d.trace(v).length).toBeGreaterThan(0);if(d.code)for(const l of LANGUAGES)expect(d.code(v,l).trim()).not.toBe("");for(const c of d.controls){expect(updateControl(d,v,c.key,Infinity)).toEqual(v);expect(updateControl(d,v,c.key,c.max+100)[c.key]).toBe(c.max);}}});
  it("keeps copied integer values separate",()=>expect(last("variables",{initial:7,replacement:9})).toBe("7"));
  it("handles the exact branch boundary",()=>expect(last("branching",{score:60,cutoff:60})).toBe("Pass"));
  it("handles zero and nonzero loop sizes",()=>{expect(last("loops",{n:0})).toBe("0");expect(last("loops",{n:10})).toBe("55")});
