@@ -14,7 +14,7 @@ const clean=(s:string)=>s.replace(/ ✓$/,"");
 const pointerAnchor=(b:CellBox):Point=>({x:upper(b).x,y:b.y-2});
 const lookup=(boxes:CellBox[],id:string|undefined)=>boxes.find(b=>b.id===id);
 function ComputeUnit({x,y,width,label,detail}:{x:number;y:number;width:number;label:string;detail:string}){
- return <g transform={"translate("+x+" "+y+")"}><rect x={-width/2+2} y="-26" width={width} height="58" rx="13" fill="#dce9df"/><rect x={-width/2} y="-30" width={width} height="58" rx="13" fill="white" stroke="#b7d3bf"/><text textAnchor="middle" y="-9" fill="#52715d" fontSize="11" fontWeight="700">{label}</text><text textAnchor="middle" y="14" fill="#146b43" fontWeight="800" fontSize="16">{detail}</text></g>
+ return <g transform={"translate("+x+" "+y+")"}><rect x={-width/2+2} y="-26" width={width} height="58" rx="13" fill="#E2E8F0"/><rect x={-width/2} y="-30" width={width} height="58" rx="13" fill="white" stroke="#CBD5E1"/><text textAnchor="middle" y="-9" fill="#475569" fontSize="11" fontWeight="700">{label}</text><text textAnchor="middle" y="14" fill="#1D4ED8" fontWeight="800" fontSize="16">{detail}</text></g>
 }
 export default function DomainPrimitiveScene({kind,before,after,prediction:q,phase:p,pending,choice,onChoose,ghost}:PrimitiveSceneProps){
  const {ref,width:w}=useStageWidth(),committed=p>=COMMIT_PHASE,visible=committed?after:before,impact=phaseBetween(p,COMMIT_PHASE,1);
@@ -46,14 +46,14 @@ export default function DomainPrimitiveScene({kind,before,after,prediction:q,pha
  const showResult=moveValue&&p>=.40;
  const unitDetail=acc&&q&&input!==undefined?showResult?old+" + "+input+" = "+fresh:old+" + "+input:showResult?fresh??"—":input??"Awaiting input";
  return <div className="bc-vp-root" ref={ref}><svg viewBox={"0 0 "+w+" "+height} width="100%" height={height} preserveAspectRatio="xMidYMid meet" role={pending?.visualTargets?.length?"group":"img"} aria-label={memory?"Named memory slots":acc?"Running sum with array cursor":"Array iteration track"}>
- <text x={w/2} y="22" textAnchor="middle" fill="#52715d" fontSize="11" fontWeight="750" letterSpacing=".7">{memory?"READ · COMPUTE · WRITE":acc?"READ ITEM · ADD · STORE":"ITERATION TRACK"}</text>
+ <text x={w/2} y="22" textAnchor="middle" fill="#475569" fontSize="11" fontWeight="750" letterSpacing=".7">{memory?"READ · COMPUTE · WRITE":acc?"READ ITEM · ADD · STORE":"ITERATION TRACK"}</text>
  {memory&&<ComputeUnit x={unit.x} y={unit.y} width={Math.min(210,w-40)} label={q?.operation==="copy"?"COPY VALUE":"VALUE / CALCULATION"} detail={unitDetail}/>}
  {primaryBoxes.map(renderCell)}
- {(!memory&&indexedCells.length===0)&&<text x={w/2} y="47" textAnchor="middle" fontSize="13" fill="#567564">Empty input</text>}
+ {(!memory&&indexedCells.length===0)&&<text x={w/2} y="47" textAnchor="middle" fontSize="13" fill="#475569">Empty input</text>}
  {acc&&<ComputeUnit x={unit.x} y={unit.y} width={Math.min(240,w-40)} label="ADD TO RUNNING TOTAL" detail={unitDetail}/>}
  {summary.boxes.map(renderCell)}
  {pointerFrom&&pointerTo&&!memory&&<PointerCursor from={pointerFrom} to={pointerTo} phase={q?phaseBetween(p,0,.20):1} label={nextIndex>=0?"i = "+nextIndex:previousIndex>=0?"i = "+previousIndex:"end"}/>}
  {moveValue&&<>{src&&input!==undefined&&<FlyingToken from={sourcePoint} to={unit} value={input} phase={p} start={acc ? .20 : 0} end={.40}/>}<FlyingToken from={unit} to={destinationPoint} value={fresh??"—"} phase={p} start={.43} end={COMMIT_PHASE}/></>}
- {ghost&&!ghost.visual&&dest&&committed&&<g transform={"translate("+center(dest).x+" "+(dest.y-12)+")"}><rect x="-58" y="-18" width="116" height="24" rx="7" fill="white" stroke="#71917a" strokeDasharray="5 4"/><text textAnchor="middle" y="-2" fontSize="11" fill="#355342">Guess: {ghost.choice.slice(0,12)}</text></g>}
- </svg>{pending?.visualTargets?.length?<p className="bc-vp-help">Select a memory slot in the diagram or use the answer options.</p>:null}{kind==="track"&&<p className="bc-vp-help">Green cells have been inspected. END is a boundary, not an array element.</p>}</div>
+ {ghost&&!ghost.visual&&dest&&committed&&<g transform={"translate("+center(dest).x+" "+(dest.y-12)+")"}><rect x="-58" y="-18" width="116" height="24" rx="7" fill="white" stroke="#B45309" strokeDasharray="5 4"/><text textAnchor="middle" y="-2" fontSize="11" fill="#92400E">Guess: {ghost.choice.slice(0,12)}</text></g>}
+ </svg>{pending?.visualTargets?.length?<p className="bc-vp-help">Select a memory slot in the diagram or use the answer options.</p>:null}{kind==="track"&&<p className="bc-vp-help">Shaded cells have been inspected. END is a boundary, not an array element.</p>}</div>
 }

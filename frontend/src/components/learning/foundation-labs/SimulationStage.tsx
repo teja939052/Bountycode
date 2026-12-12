@@ -3,10 +3,11 @@ import {gsap} from "gsap";
 import {Play,Pause,RotateCcw,ChevronLeft,ChevronRight} from "lucide-react";
 import type {Demo,Prediction,Frame} from "./contracts";
 import {sampleTrace,unlockedStep,clampPosition,ghostFor,type Snapshot} from "./simulationTrace";
+import CodeSyncRibbon from "../../visual-primitives/CodeSyncRibbon";
 import SemanticScene from "./SemanticScene";
-type Props={trace:readonly Snapshot[];questionIndex:number;revealed:boolean;choice:string|null;kind:NonNullable<Demo["quizScene"]>;speed:number;onChoose:(s:string)=>void;onReset:()=>void;spatial?:(cells:Frame["cells"],active?:string)=>ReactNode};
+type Props={sourceCode?:Demo["sourceCode"];trace:readonly Snapshot[];questionIndex:number;revealed:boolean;choice:string|null;kind:NonNullable<Demo["quizScene"]>;speed:number;onChoose:(s:string)=>void;onReset:()=>void;spatial?:(cells:Frame["cells"],active?:string)=>ReactNode};
 /** One clock for SVG, HUD, controls, and optional WebGL. No grading or reward writes. */
-export default function SimulationStage({trace,questionIndex,revealed,choice,kind,speed,onChoose,onReset,spatial}:Props){
+export default function SimulationStage({sourceCode,trace,questionIndex,revealed,choice,kind,speed,onChoose,onReset,spatial}:Props){
  const max=unlockedStep(trace,questionIndex,revealed),waiting=!revealed&&questionIndex<trace.length-1;
  const [position,setPosition]=useState(questionIndex),[playing,setPlaying]=useState(false),[reduced,setReduced]=useState(()=>typeof window!=="undefined"&&!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
  const clock=useRef<gsap.core.Timeline|null>(null),positionRef=useRef(questionIndex);
@@ -48,6 +49,7 @@ export default function SimulationStage({trace,questionIndex,revealed,choice,kin
  return <section className="bc-aq-simulation" tabIndex={0} aria-label="Simulation stage" onKeyDown={keyboard}>
  <div className="bc-aq-stage-top"><span>State {current.current.step+1} / {trace.length}</span><strong>{current.current.instruction}</strong><span>{atQuestion?"Awaiting prediction":playing?"Executing":"Review"}</span></div>
  <SemanticScene kind={kind} before={current.before} after={current.after} prediction={current.prediction} phase={current.phase} pending={pending} choice={choice} onChoose={onChoose} ghost={ghost}/>
+ {sourceCode&&current.before.codeState&&current.after.codeState&&<CodeSyncRibbon lines={sourceCode.lines} language={sourceCode.language} before={current.before.codeState} after={current.after.codeState} phase={current.phase} committed={current.phase>=.85}/>}
  <div className="bc-aq-watch" aria-label="Variable watchers">{current.current.watch.map(c=><div key={c.label}><small>{c.label}</small><strong>{c.value}</strong></div>)}</div>
  {ghost&&<div className="bc-aq-ghost" role="status"><span><small>Your prediction</small><strong>{ghost.choice}</strong></span><span><small>Actual answer</small><strong>{ghost.actual}</strong></span></div>}
  <div className="bc-aq-playback">

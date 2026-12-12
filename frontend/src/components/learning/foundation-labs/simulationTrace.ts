@@ -9,7 +9,11 @@ export function buildTrace(demo:Demo,inputs:Record<string,number>):readonly Snap
   const q=frame.prediction;
   if(step>0&&(!q||!q.choices.includes(q.correct)||new Set(q.choices).size!==q.choices.length))throw Error("Invalid prediction at "+step);
   if(q?.visualTargets?.some(t=>!q.choices.includes(t.choice)||t.kind==="cell"&&!frames[step-1]?.cells.some(c=>c.label===t.target)))throw Error("Invalid visual target at "+step);
-  const snapshot:Frame={...frame,cells:frame.cells.map(c=>Object.freeze({...c})),...(q?{prediction:{...q,choices:[...q.choices],visualTargets:q.visualTargets?.map(t=>Object.freeze({...t}))}}:{})};
+  const codeState=frame.codeState?Object.freeze({...frame.codeState,badges:frame.codeState.badges?Object.freeze({...frame.codeState.badges}):undefined}):undefined;
+  if(codeState&&(!demo.sourceCode||!Number.isInteger(codeState.activeLine)||codeState.activeLine<1||codeState.activeLine>demo.sourceCode.lines.length))throw Error("Invalid source line at "+step);
+  const focus=frame.focus?Object.freeze({activeIds:Object.freeze([...frame.focus.activeIds]),eliminatedIds:Object.freeze([...frame.focus.eliminatedIds])}):undefined;
+  if(focus&&[...focus.activeIds,...focus.eliminatedIds].some(id=>!frame.cells.some(c=>c.label===id)))throw Error("Invalid focus identity at "+step);
+  const snapshot:Frame={...frame,codeState,focus,cells:frame.cells.map(c=>Object.freeze({...c})),...(q?{prediction:{...q,choices:[...q.choices],visualTargets:q.visualTargets?.map(t=>Object.freeze({...t}))}}:{})};
   Object.freeze(snapshot.cells);if(snapshot.prediction){Object.freeze(snapshot.prediction.choices);if(snapshot.prediction.visualTargets)Object.freeze(snapshot.prediction.visualTargets);Object.freeze(snapshot.prediction)}
   Object.freeze(snapshot);return Object.freeze({step,instruction:snapshot.title,watch:snapshot.cells,frame:snapshot});
  }));
