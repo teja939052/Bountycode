@@ -1,6 +1,6 @@
 import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import {Link} from "react-router-dom";
-import {ArrowDown,ArrowRight,ArrowUpRight,Menu,X,Check,Code2,Compass,Target,CalendarDays,BookOpen,ChartNoAxesCombined} from "lucide-react";
+import {ArrowDown,ArrowRight,ArrowUpRight,Menu,X,Check,Code2,Compass,Target,CalendarDays,BookOpen,BarChart3} from "lucide-react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {BrandIdentity} from "../components/brand/BrandIdentity";
@@ -71,8 +71,8 @@ function CareerArtwork(){
  </div>
 }
 function FeatureGraphic({kind}:{kind:"plan"|"evidence"}){
- if(kind==="plan")return <div className="bcg-feature-graphic bcg-plan-graphic" aria-hidden="true"><div className="bcg-window-head"><CalendarDays size={19}/><strong>Your next move</strong><span>ILLUSTRATION</span></div>{[[BookOpen,"Learn a concept","mint"],[Code2,"Practise a pattern","lavender"],[Target,"Check understanding","peach"]].map(([Icon,label,color])=>{const Glyph=Icon as typeof BookOpen;return <div key={String(label)} className="bcg-plan-row"><span className={"bcg-mini-icon "+color}><Glyph size={19}/></span><b>{String(label)}</b><ArrowRight size={16}/></div>})}<div className="bcg-plan-bottom">One clear plan. Less guessing.</div></div>;
- return <div className="bcg-feature-graphic bcg-evidence-graphic" aria-hidden="true"><div className="bcg-window-head"><ChartNoAxesCombined size={19}/><strong>Learning evidence</strong><span>ILLUSTRATION</span></div><div className="bcg-evidence-flow">{[[Check,"Practise","mint"],[Compass,"Find gaps","rose"],[Target,"Retest","lavender"]].map(([Icon,label,color])=>{const Glyph=Icon as typeof Check;return <div key={String(label)}><span className={"bcg-mini-icon "+color}><Glyph size={22}/></span><b>{String(label)}</b></div>})}</div><p>Build confidence from what you can do independently.</p></div>;
+ if(kind==="plan")return <div className="bcg-feature-graphic bcg-plan-graphic" aria-hidden="true"><div className="bcg-window-head"><CalendarDays size={19}/><strong>Your next move</strong><span>ILLUSTRATION</span></div>{([[BookOpen,"Learn a concept","mint"],[Code2,"Practise a pattern","lavender"],[Target,"Check understanding","peach"]] as const).map(([Glyph,label,color])=>{return <div key={String(label)} className="bcg-plan-row"><span className={"bcg-mini-icon "+color}><Glyph size={19}/></span><b>{String(label)}</b><ArrowRight size={16}/></div>})}<div className="bcg-plan-bottom">One clear plan. Less guessing.</div></div>;
+ return <div className="bcg-feature-graphic bcg-evidence-graphic" aria-hidden="true"><div className="bcg-window-head"><BarChart3 size={19}/><strong>Learning evidence</strong><span>ILLUSTRATION</span></div><div className="bcg-evidence-flow">{([[Check,"Practise","mint"],[Compass,"Find gaps","rose"],[Target,"Retest","lavender"]] as const).map(([Glyph,label,color])=>{return <div key={String(label)}><span className={"bcg-mini-icon "+color}><Glyph size={22}/></span><b>{String(label)}</b></div>})}</div><p>Build confidence from what you can do independently.</p></div>;
 }
 export default function LaunchLanding(){
  const root=useRef<HTMLDivElement>(null),user=useAuthStore(s=>s.user),[menu,setMenu]=useState(false);
