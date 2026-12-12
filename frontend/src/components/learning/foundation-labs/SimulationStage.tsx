@@ -5,9 +5,9 @@ import type {Demo,Prediction,Frame} from "./contracts";
 import {sampleTrace,unlockedStep,clampPosition,ghostFor,type Snapshot} from "./simulationTrace";
 import CodeSyncRibbon from "../../visual-primitives/CodeSyncRibbon";
 import SemanticScene from "./SemanticScene";
-type Props={observation?:boolean;renderScene?:(sample:ReturnType<typeof sampleTrace>)=>ReactNode;sourceCode?:Demo["sourceCode"];trace:readonly Snapshot[];questionIndex:number;revealed:boolean;choice:string|null;kind:NonNullable<Demo["quizScene"]>;speed:number;onChoose:(s:string)=>void;onReset:()=>void;spatial?:(cells:Frame["cells"],active?:string)=>ReactNode};
+type Props={onSettled?:(settled:boolean)=>void;observation?:boolean;renderScene?:(sample:ReturnType<typeof sampleTrace>)=>ReactNode;sourceCode?:Demo["sourceCode"];trace:readonly Snapshot[];questionIndex:number;revealed:boolean;choice:string|null;kind:NonNullable<Demo["quizScene"]>;speed:number;onChoose:(s:string)=>void;onReset:()=>void;spatial?:(cells:Frame["cells"],active?:string)=>ReactNode};
 /** One clock for SVG, HUD, controls, and optional WebGL. No grading or reward writes. */
-export default function SimulationStage({observation=false,renderScene,sourceCode,trace,questionIndex,revealed,choice,kind,speed,onChoose,onReset,spatial}:Props){
+export default function SimulationStage({onSettled,observation=false,renderScene,sourceCode,trace,questionIndex,revealed,choice,kind,speed,onChoose,onReset,spatial}:Props){
  const max=unlockedStep(trace,questionIndex,observation?false:revealed),waiting=!observation&&!revealed&&questionIndex<trace.length-1;
  const [position,setPosition]=useState(questionIndex),[playing,setPlaying]=useState(false),[reduced,setReduced]=useState(()=>typeof window!=="undefined"&&!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
  const clock=useRef<gsap.core.Timeline|null>(null),positionRef=useRef(questionIndex);
@@ -29,6 +29,7 @@ export default function SimulationStage({observation=false,renderScene,sourceCod
  },[trace,questionIndex,revealed,reduced,observation]);
  useEffect(()=>{clock.current?.timeScale(speed)},[speed]);
  const current=sampleTrace(trace,position,max,waiting);
+ useEffect(()=>{onSettled?.(Math.abs(position-max)<.001)},[position,max,onSettled]);
  const atQuestion=waiting&&Math.abs(current.position-questionIndex)<.00001;
  const pending:Prediction|undefined=atQuestion?trace[questionIndex+1]?.frame.prediction:undefined;
  const comparing=!observation&&revealed&&current.current.step===questionIndex+1;

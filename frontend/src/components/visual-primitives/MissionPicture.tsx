@@ -1,3 +1,4 @@
+import type {CSSProperties} from "react";
 import type {Frame} from "../learning/foundation-labs/contracts";
 import {themeFor,missionEntities,entryMotion,mutationMotion} from "../learning/foundation-labs/missionPictureModel";
 import {layoutCells,phaseBetween,springProgress,clamp01,center,type CellBox} from "./geometry";
@@ -20,7 +21,7 @@ export default function MissionPicture({domain,before,after,phase}:Props){
  const pointerA=boxes.find(b=>entities.find(c=>c.id===b.id)?.label===oldActive?.label),pointerB=boxes.find(b=>entities.find(c=>c.id===b.id)?.label===newActive?.label);
  const p=clamp01(springProgress(phaseBetween(phase,.05,.85)));
  const selected=entities.find(c=>c.active&&!c.departing),headline=committed?after.title:before.title;
- return <div ref={ref} className="bc-vp-root bc-mission-picture" style={{"--mission-accent":theme.accent,"--mission-surface":theme.surface} as React.CSSProperties}>
+ return <div ref={ref} className="bc-vp-root bc-mission-picture" style={{"--mission-accent":theme.accent,"--mission-surface":theme.surface} as CSSProperties}>
  <svg viewBox={"0 0 "+width+" "+height} role="img" aria-label={theme.name+": "+headline}>
  <rect x="0" y="0" width={width} height="44" rx="12" fill={theme.surface}/>
  <circle cx="19" cy="22" r="5" fill={theme.accent}/><text x="32" y="26" fill={theme.accent} fontSize="11" fontWeight="750">{theme.label}</text>
