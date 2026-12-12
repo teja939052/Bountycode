@@ -25,11 +25,11 @@ describe("selected-language DSA teaching",()=>{
   render(<LanguageTeachingLab lenses={lenses} preferredLanguage="java"/>);
   fireEvent.change(screen.getByLabelText("Your predicted output"),{target:{value:"3"}});
   fireEvent.click(screen.getByRole("button",{name:"Compare prediction"}));
-  expect(screen.getByText("Your prediction matches.")).toBeTruthy();
+  expect(screen.getByText("Correct prediction.")).toBeTruthy();
   fireEvent.change(screen.getByLabelText("Compare language"),{target:{value:"c"}});
   expect(screen.getByText("c operations")).toBeTruthy();
   expect(screen.getByText("c example 1")).toBeTruthy();
-  expect(screen.queryByText("Your prediction matches.")).toBeNull();
+  expect(screen.queryByText("Correct prediction.")).toBeNull();
   expect((screen.getByLabelText("Your predicted output") as HTMLTextAreaElement).value).toBe("");
  });
  it("follows a loaded profile when there is no local override",()=>{

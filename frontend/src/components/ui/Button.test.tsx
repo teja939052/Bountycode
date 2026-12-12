@@ -11,19 +11,19 @@ describe("Button", () => {
   it("applies primary variant by default", () => {
     render(<Button>Primary</Button>);
     const btn = screen.getByRole("button");
-    expect(btn).toHaveClass("btn-primary");
+    expect(btn).toHaveClass("bg-primary", "text-white", "hover:bg-primary-dark");
   });
 
   it("applies secondary variant", () => {
     render(<Button variant="secondary">Secondary</Button>);
     const btn = screen.getByRole("button");
-    expect(btn).toHaveClass("btn-secondary");
+    expect(btn).toHaveClass("bg-surface-2", "text-primary", "border-primary/20");
   });
 
   it("applies danger variant", () => {
     render(<Button variant="danger">Delete</Button>);
     const btn = screen.getByRole("button");
-    expect(btn).toHaveClass("btn-danger");
+    expect(btn).toHaveClass("bg-red-500", "text-white", "hover:bg-red-600");
   });
 
   it("disables button when disabled prop is true", () => {

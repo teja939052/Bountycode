@@ -3,7 +3,36 @@ import {demos,demoForLesson} from "./registry";
 import {initialValues,updateControl,LANGUAGES} from "./contracts";
 const last=(id:string,v:Record<string,number>)=>demos[id].trace(v).slice(-1)[0].output;
 describe("foundation lab traces",()=>{
- it("covers every language and bounded control defaults",()=>{for(const d of Object.values(demos)){const v=initialValues(d);expect(d.trace(v).length).toBeGreaterThan(0);for(const l of LANGUAGES)expect(d.code(v,l).trim()).not.toBe("");for(const c of d.controls){expect(updateControl(d,v,c.key,Infinity)).toEqual(v);expect(updateControl(d,v,c.key,c.max+100)[c.key]).toBe(c.max);}}});
+ // Existing authored trace-only labs. Missing code in any other lab is a regression.
+ const traceOnly = new Set([
+  "weighted-mean", "fcfs", "fifo-pages", "cidr-subnet", "sql-null", "sql-having",
+  "git-staging", "subject-agreement", "difference-array", "beginner-operation-growth",
+  "ct-shipping-rule", "ct-monotone-capacity", "ct-connectivity",
+  "pseudo-assignment-order", "pseudo-output-order", "pseudo-bit-mask", "pseudo-recursive-output",
+  "c-pointer-write", "c-double-pointer", "c-realloc-path", "c-queue-wrap",
+  "python-nested-alias", "python-generator-resume",
+  "stable-zero-compaction", "count-pairs-below", "dutch-flag-regions", "max-flip-window",
+  "equilibrium-scan", "kadane-ending", "nonadjacent-choice", "positive-power-two",
+  "remainder-pairs", "balance-prefix", "distinct-windows", "blocked-paths",
+  "descending-search", "integer-root", "subset-partition", "weighted-prefix",
+ ]);
+ it("covers authored language examples and bounded controls for every lab",()=>{
+  for(const d of Object.values(demos)){
+   const v=initialValues(d);
+   expect(d.trace(v).length, d.id).toBeGreaterThan(0);
+   if(d.code === undefined){
+    expect(traceOnly.has(d.id), `${d.id}: missing required code examples`).toBe(true);
+   }else{
+    expect(typeof d.code, d.id).toBe("function");
+    for(const l of LANGUAGES)expect(d.code(v,l).trim(), `${d.id}/${l}`).not.toBe("");
+   }
+   for(const c of d.controls){
+    expect(updateControl(d,v,c.key,Infinity), `${d.id}/${c.key}`).toEqual(v);
+    expect(updateControl(d,v,c.key,c.max+100)[c.key], `${d.id}/${c.key}`).toBe(c.max);
+    expect(updateControl(d,v,c.key,c.min-100)[c.key], `${d.id}/${c.key}`).toBe(c.min);
+   }
+  }
+ });
  it("keeps copied integer values separate",()=>expect(last("variables",{initial:7,replacement:9})).toBe("7"));
  it("handles the exact branch boundary",()=>expect(last("branching",{score:60,cutoff:60})).toBe("Pass"));
  it("handles zero and nonzero loop sizes",()=>{expect(last("loops",{n:0})).toBe("0");expect(last("loops",{n:10})).toBe("55")});

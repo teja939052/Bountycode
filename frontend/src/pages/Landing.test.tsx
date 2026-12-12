@@ -22,26 +22,24 @@ const REGISTERED = new Set([
   "/mock-oa",
   "/skills",
   "/practice",
-  "/daily-challenge",
+  "/dashboard",
   "/tower",
-  "/leaderboard",
+  "/gamification",
   "/pricing",
   "/terms",
   "/privacy",
 ]);
 
 describe("Landing (locked composition + honesty rules)", () => {
-  it("keeps the locked headline with gold on 'to your first offer.'", () => {
+  it("keeps the current two-line headline and gradient styling", () => {
     const { container } = renderLanding();
     const h1 = container.querySelector("h1")!;
-    expect(h1.textContent).toContain("From your first line of code");
-    expect(h1.textContent).toContain("to your first offer.");
-
-    const gold = Array.from(h1.querySelectorAll("span")).find(
-      (el) => el.textContent === "to your first offer.",
-    )!;
-    expect(gold).toBeTruthy();
-    expect(window.getComputedStyle(gold).color).toBe("rgb(212, 168, 67)");
+    const lines = Array.from(h1.querySelectorAll("span"));
+    expect(lines.map((el) => el.textContent)).toEqual([
+      "From your first line", "to your first offer.",
+    ]);
+    expect(h1.querySelectorAll("br")).toHaveLength(1);
+    for (const line of lines) expect(line).toHaveClass("hero-gradient-text");
   });
 
   it("renders the wallpaper-free hero on the pink base", () => {

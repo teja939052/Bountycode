@@ -59,7 +59,7 @@ def audit(items):
                 "full_context_inventory_present":not collision and len(g["acquisition"])>=2
                     and len(g["transfer"])>=5 and set(g["retention"])==set(DELAYS)})
         report.append({"skill_id":skill,"context_checks":contexts,"invalid_context_metadata":invalid_checks,
-            "minimum_context_inventory_present":any(c["full_context_inventory_present"] for c in contexts),,"released_items":len(questions),"mapped_items":len(mapped),
+            "minimum_context_inventory_present":any(c["full_context_inventory_present"] for c in contexts),"released_items":len(questions),"mapped_items":len(mapped),
             "unmapped_items":len(questions)-len(mapped),"mapped_families":len({mapping_snapshot(q)["family"] for q in mapped}),
             "invalid_protocol_metadata":invalid,"repair_routes":routes,
             "minimum_repair_inventory_present":any(x["minimum_inventory_present"] for x in routes)})

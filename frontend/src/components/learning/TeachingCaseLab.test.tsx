@@ -18,7 +18,7 @@ describe("authored dynamic teaching cases",()=>{
   expect(screen.queryByText("First trace.")).toBeNull();
   fireEvent.change(screen.getByLabelText("Your predicted output"),{target:{value:"3"}});
   fireEvent.click(screen.getByRole("button",{name:"Compare prediction"}));
-  expect(screen.getByText("Your prediction matches.")).toBeTruthy();
+  expect(screen.getByText("Correct prediction.")).toBeTruthy();
   expect(screen.getByText("First trace.")).toBeTruthy();
   fireEvent.click(screen.getByRole("button",{name:"Case B"}));
   expect(screen.queryByText("First trace.")).toBeNull();
@@ -26,7 +26,7 @@ describe("authored dynamic teaching cases",()=>{
   expect((screen.getByLabelText("Your predicted output") as HTMLTextAreaElement).value).toBe("");
   fireEvent.change(screen.getByLabelText("Your predicted output"),{target:{value:"3"}});
   fireEvent.click(screen.getByRole("button",{name:"Compare prediction"}));
-  expect(screen.getByText("Compare your reasoning with the example.")).toBeTruthy();
+  expect(screen.getByText("Not quite. Compare your prediction with the authored output.")).toBeTruthy();
   expect(screen.getByText("Second trace.")).toBeTruthy();
  });
 });

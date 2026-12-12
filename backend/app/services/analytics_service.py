@@ -26,9 +26,10 @@ async def get_analytics_events(user_id: str) -> list:
     return [{"id": str(e.id), "event_type": e.event_type, "created_at": e.created_at.isoformat() if e.created_at else None} for e in events]
 
 
-async def refresh_rollups() -> dict:
-    """Refresh analytics rollups."""
-    return {"refreshed": True, "timestamp": datetime.now(timezone.utc).isoformat()}
+async def refresh_rollups(days: int = 2) -> dict:
+    """Persist actual daily traffic rollups."""
+    from app.services.analytics_rollups import refresh_page_rollups
+    return await refresh_page_rollups(days=days)
 
 
 async def get_overview(user_id: str) -> dict:
@@ -93,9 +94,6 @@ async def get_page_stats(user_id: str) -> dict:
     return {"user_id": user_id, "page_stats": {}}
 
 
-async def get_company_stats(company_id: str) -> dict:
-    """Get company stats."""
-    return {"company_id": company_id, "stats": {}}
 
 
 async def get_feature_usage(user_id: str) -> dict:
@@ -103,9 +101,6 @@ async def get_feature_usage(user_id: str) -> dict:
     return {"user_id": user_id, "feature_usage": {}}
 
 
-async def get_page_stats(user_id: str) -> dict:
-    """Get page stats."""
-    return {"user_id": user_id, "page_stats": {}}
 
 async def get_geo_breakdown(user_id: str) -> dict:
     """Stub for get_geo_breakdown."""

@@ -376,50 +376,6 @@ class WebSocketHandler:
 
 # ─── Pre-defined message builders for common events ────────────────────────
 # (same as original - WSEvents class copied from original file)
-class WSEvents:
-    @staticmethod
-    def job_started(job_id: str, job_type: str) -> WSMessage:
-        return WSMessage(type=MessageType.JOB_STARTED, payload={"job_id": job_id, "job_type": job_type})
-
-    @staticmethod
-    def job_progress(job_id: str, progress: int, stage: str = "") -> WSMessage:
-        return WSMessage(type=MessageType.JOB_PROGRESS, payload={"job_id": job_id, "progress": progress, "stage": stage})
-
-    @staticmethod
-    def job_completed(job_id: str, result: Dict[str, Any]) -> WSMessage:
-        return WSMessage(type=MessageType.JOB_COMPLETED, payload={"job_id": job_id, "result": result})
-
-    @staticmethod
-    def job_failed(job_id: str, error: str) -> WSMessage:
-        return WSMessage(type=MessageType.JOB_FAILED, payload={"job_id": job_id, "error": error})
-
-    @staticmethod
-    def xp_gained(user_id: str, amount: int, source: str, new_total: int, new_level: int) -> WSMessage:
-        return WSMessage(type=MessageType.XP_GAINED, payload={"amount": amount, "source": source, "new_total": new_total, "new_level": new_level})
-
-    @staticmethod
-    def level_up(user_id: str, new_level: int, title: str, rewards: Dict[str, Any]) -> WSMessage:
-        return WSMessage(type=MessageType.LEVEL_UP, payload={"new_level": new_level, "title": title, "rewards": rewards})
-
-    @staticmethod
-    def streak_update(user_id: str, current_streak: int, longest_streak: int, protected: bool) -> WSMessage:
-        return WSMessage(type=MessageType.STREAK_UPDATE, payload={"current_streak": current_streak, "longest_streak": longest_streak, "protected": protected})
-
-    @staticmethod
-    def badge_earned(user_id: str, badge_id: str, badge_name: str, badge_icon: str) -> WSMessage:
-        return WSMessage(type=MessageType.BADGE_EARNED, payload={"badge_id": badge_id, "name": badge_name, "icon": badge_icon})
-
-    @staticmethod
-    def league_update(user_id: str, tier: str, rank: int, weekly_xp: int, promoted: bool = False, relegated: bool = False) -> WSMessage:
-        return WSMessage(type=MessageType.LEAGUE_UPDATE, payload={"tier": tier, "rank": rank, "weekly_xp": weekly_xp, "promoted": promoted, "relegated": relegated})
-
-    @staticmethod
-    def battle_update(battle_id: str, status: str, data: Dict[str, Any]) -> WSMessage:
-        return WSMessage(type=MessageType.BATTLE_UPDATE, payload={"battle_id": battle_id, "status": status, **data})
-
-    @staticmethod
-    def notification(user_id: str, title: str, body: str, type: str = "info", action_url: str = "") -> WSMessage:
-        return WSMessage(type=MessageType.NOTIFICATION, payload={"title": title, "body": body, "type": type, "action_url": action_url})
 
 async def MessageType_stub(user_id: str) -> dict:
     """Stub for MessageType."""
