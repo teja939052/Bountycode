@@ -484,6 +484,8 @@ async def answer(session, uid, session_id, operation_id, option_id, version):
         "feedback":verdict["feedback"],"mastery_level":result["mastery_after"],"attempt_id":result["event_id"],
         "xp_awarded":int(result.get("xp_awarded",0) or 0),
         "new_repair_mission_id":result.get("repair_id") if not verdict["correct"] else None}
+    if result.get("reward_receipt") is not None:
+        outcome["reward_receipt"] = result["reward_receipt"]
     if "cognitive_check" in q:
         outcome["check_kind"] = q["cognitive_check"]["kind"]
         outcome["context_check_verified"] = True
