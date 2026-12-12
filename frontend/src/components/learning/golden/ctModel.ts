@@ -152,6 +152,19 @@ export const CT_CONCEPTS: Concept[] = [
  }
 ];
 export const initialControls=(c:Concept):Controls=>({n:c.input.initial,alternate:false,order:[...(c.actions??[])]});
+// Explicit aliases from the existing CT runtime registry. Do not infer from title,
+// prefix, or skill alone: several lessons share a skill but teach different ideas.
+const RUNTIME_ALIASES: Readonly<Record<string,{skill:string;ids:string[]}>> = {
+ "ct-l01-01": {skill:"ct.abstraction",ids:["GL-001-003"]},
+ "ct-l02-01": {skill:"ct.problem_decomposition",ids:["GL-001-001"]},
+ "ct-l03-01": {skill:"ct.pattern_recognition",ids:["GL-001-002"]},
+ "ct-l04-01": {skill:"ct.algorithmic_thinking",ids:["GL-001-004"]},
+ "ct-l05-01": {skill:"ct.understanding_problems",ids:["GL-001-010"]},
+ "ct-l08-03": {skill:"ct.sequential_execution",ids:["GL-001-005","GL-001-007"]},
+};
 export function matchingConcepts(skill:string,lesson:string):Concept[]{
- return CT_CONCEPTS.filter(c=>c.skill===skill && c.lesson===lesson);
+ const exact=CT_CONCEPTS.filter(c=>c.skill===skill && c.lesson===lesson);
+ if(exact.length)return exact;
+ const alias=RUNTIME_ALIASES[lesson];
+ return alias?.skill===skill?CT_CONCEPTS.filter(c=>alias.ids.includes(c.id)):[];
 }
