@@ -5,9 +5,10 @@ export const trackIndex=(q:Prediction|undefined)=>{
  for(const label of [q.source,q.target]){const m=label?.match(/^\[(\d+)\]$/);if(m)return Number(m[1]);}
  return -1;
 };
-export function branchPath(frame:Frame,q:Prediction|undefined):"body"|"alternate"|"stop"|"unknown"{
+export function branchPath(frame:Frame,q:Prediction|undefined):"body"|"alternate"|"stop"|"continue"|"unknown"{
  if(!q)return "unknown";
  if(q.operation==="stop")return "stop";
+ if(q.operation==="visit")return "continue";
  const gate=valueAt(frame,"Gate"),result=valueAt(frame,"Result");
  if(gate==="open"||gate==="body ran"||result==="pass")return "body";
  if(gate==="closed"||gate==="body skipped"||result==="fail"||q.operation==="skip")return "alternate";

@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useRef,useState,type ReactNode} from "react";
 import {gsap} from "gsap";
 import {Play,Pause,RotateCcw} from "lucide-react";
 import type {Demo,Frame,Prediction} from "./contracts";
@@ -7,34 +7,35 @@ type Props={kind:NonNullable<Demo["quizScene"]>;before:Frame;after?:Frame;reveal
 const ink="#153b29",green="#168047",muted="#567564",line="#bed9c5",soft="#edf6ef";
 const progress=(p:number,a:number,b:number)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
 const shorten=(s:string,n=20)=>s.length>n?s.slice(0,n-1)+"…":s;
-function Caption({x,y,children}:{x:number;y:number;children:React.ReactNode}){return <text x={x} y={y} textAnchor="middle" fill={muted} fontSize="12" fontWeight="600">{children}</text>}
+function Caption({x,y,children}:{x:number;y:number;children:ReactNode}){return <text x={x} y={y} textAnchor="middle" fill={muted} fontSize="12" fontWeight="600">{children}</text>}
 function Token({x,y,value,opacity=1}:{x:number;y:number;value:string;opacity?:number}){return <g transform={"translate("+x+" "+y+")"} opacity={opacity}><rect x="-33" y="-17" width="66" height="34" rx="10" fill={green}/><text y="5" textAnchor="middle" fontSize="15" fontWeight="700" fill="white">{shorten(value,8)}</text></g>}
 function Memory({before,after,q,p}:{before:Frame;after:Frame;q?:Prediction;p:number}){
  const slots=before.cells,space=560/Math.max(1,slots.length),pos=(label:string|undefined)=>{const i=slots.findIndex(c=>c.label===label);return i<0?320:40+space*(i+.5)};
- const destination=pos(q?.target),source=pos(q?.source),old=q?valueAt(before,q.target):undefined,fresh=q?valueAt(after,q.target):undefined;
+ const destination=pos(q?.target),source=q?.source?pos(q.source):320,old=q?valueAt(before,q.target):undefined,fresh=q?valueAt(after,q.target):undefined;
  const flying=progress(p,.35,.82),read=progress(p,0,.28),write=p>=.82;
+ const input=q?.source?valueAt(before,q.source):q?.operation==="write"?fresh:undefined;
  return <><Caption x={320} y={22}>READ → CALCULATE / COPY → WRITE</Caption>
  <rect x="210" y="40" width="220" height="65" rx="15" fill="white" stroke={line}/><text x="320" y="65" fill={ink} fontWeight="700" fontSize="15" textAnchor="middle">{q?.operation==="copy"?"COPY UNIT":"INSTRUCTION / ALU"}</text>
- <text x="320" y="88" fill={green} fontSize="14" textAnchor="middle">{q?shorten(p<.35?valueAt(before,q.source??q.target)??"read":fresh??"write",23):"Awaiting prediction"}</text>
+ <text x="320" y="88" fill={green} fontSize="14" textAnchor="middle">{q?shorten(p<.35?input??"read":fresh??"write",23):"Awaiting prediction"}</text>
  {slots.map((cell,i)=>{const x=40+space*(i+.5),active=!!q&&cell.label===q.target&&write,v=active?fresh??cell.value:cell.value,w=Math.min(142,space-14);return <g key={cell.label}><rect x={x-w/2} y="155" width={w} height="86" rx="12" fill={active?"#d8f0dd":"white"} stroke={active?green:line} strokeWidth={active?2:1}/><path d={"M "+(x-w/2)+" 168 L "+(x+w/2)+" 168"} stroke={line}/><Caption x={x} y={184}>{shorten(cell.label,16)}</Caption><text x={x} y="215" textAnchor="middle" fontWeight="800" fontSize="22" fill={ink}>{shorten(v,12)}</text></g>})}
  {q&&<><path d={"M "+source+" 155 Q "+source+" 112 320 105"} fill="none" stroke={line} strokeDasharray="5 5"/><path d={"M 320 105 Q "+destination+" 115 "+destination+" 155"} fill="none" stroke={green} strokeDasharray="5 5"/>
- {p>0&&p<.35&&<Token x={lerp(source,320,read)} y={lerp(146,110,read)} value={valueAt(before,q.source??q.target)??"value"}/>}
+ {q.source&&p>0&&p<.35&&<Token x={lerp(source,320,read)} y={lerp(146,110,read)} value={input??"value"}/>}
  {p>=.35&&p<.82&&<Token x={lerp(320,destination,flying)} y={lerp(108,184,flying)} value={fresh??"value"}/>}
  {write&&<Caption x={320} y={267}>{q.target}: {old??"empty"} → {fresh??"unchanged"}</Caption>}</>}
  </>;
 }
 function Gate({before,after,q,p}:{before:Frame;after:Frame;q?:Prediction;p:number}){
- const path=branchPath(after,q),choice=path==="body"?0:path==="alternate"?1:path==="stop"?2:-1;
+ const path=branchPath(after,q),choice=path==="body"?0:path==="alternate"?1:path==="stop"||path==="continue"?2:-1;
  const active=p>=.25&&choice>=0,x=choice===0?150:choice===1?490:320;
- const route=choice===2?"M320 91 L320 193":choice===0?"M320 91 L320 125 L150 125 L150 192":"M320 91 L320 125 L490 125 L490 192";
+ const route=choice===2?"M320 138 L320 193":choice===0?"M292 110 H150 V192":"M348 110 H490 V192";
  return <><Caption x={320} y={24}>CONTROL FLOW · CHECK BEFORE ACTING</Caption>
  <rect x="238" y="38" width="164" height="44" rx="10" stroke={line} fill="white"/><text x="320" y="65" textAnchor="middle" fill={ink} fontWeight="700" fontSize="14">{shorten(before.cells.slice(0,2).map(c=>c.label+"="+c.value).join(" · "),29)}</text>
  <path d="M320 82 L348 110 L320 138 L292 110 Z" fill={soft} stroke={green} strokeWidth="2"/><text x="320" y="114" textAnchor="middle" fontSize="12" fill={ink}>?</text>
  <path d="M292 110 H150 V192 M348 110 H490 V192 M320 138 V192" fill="none" stroke={line} strokeWidth="3" strokeDasharray="5 5"/>
  {active&&<path d={route} fill="none" stroke={green} strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-progress(p,.25,.8)} strokeLinecap="round"/>}
- {[["Run body",150,0],["Exit loop",320,2],["Skip / else",490,1]].map(([label,cx,k])=><g key={String(k)}><rect x={Number(cx)-65} y="194" width="130" height="43" rx="10" fill={active&&choice===k?"#d8f0dd":"white"} stroke={active&&choice===k?green:line}/><text x={Number(cx)} y="220" textAnchor="middle" fill={ink} fontSize="13" fontWeight="700">{label}</text></g>)}
+ {[["Run body",150,0],[path==="continue"?"Continue":"Exit loop",320,2],["Skip / else",490,1]].map(([label,cx,k])=><g key={String(k)}><rect x={Number(cx)-65} y="194" width="130" height="43" rx="10" fill={active&&choice===k?"#d8f0dd":"white"} stroke={active&&choice===k?green:line}/><text x={Number(cx)} y="220" textAnchor="middle" fill={ink} fontSize="13" fontWeight="700">{label}</text></g>)}
  {active&&p<.85&&<Token x={lerp(320,x,progress(p,.42,.82))} y={lerp(111,190,progress(p,.25,.82))} value="flow"/>}
- <Caption x={320} y={266}>{p>=.85&&choice>=0?choice===0?"Condition allows the action":choice===1?"Other path / body skipped":"Condition failed: no further iteration":"Which path will execute?"}</Caption></>;
+ <Caption x={320} y={266}>{p>=.85&&choice>=0?choice===0?"Condition allows the action":choice===1?"Other path / body skipped":path==="continue"?"Continue after the selected branch":"Condition failed: no further iteration":"Which path will execute?"}</Caption></>;
 }
 function Track({before,after,q,p}:{before:Frame;after:Frame;q?:Prediction;p:number}){
  const items=before.cells.filter(c=>/^\[\d+\]$/.test(c.label)),n=items.length,space=560/Math.max(1,n),current=trackIndex(q);

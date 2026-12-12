@@ -5,6 +5,7 @@ describe("semantic scenes consume actual trace state",()=>{
  it("routes actual true, false and stop branches",()=>{
   for(const [balance,expected] of [[29,"alternate"],[30,"body"],[31,"body"]] as const){const f=singleIf.trace({balance,cost:30})[1];expect(branchPath(f,f.prediction)).toBe(expected)}
   const f=ifElse.trace({marks:29,cut:30})[1];expect(branchPath(f,f.prediction)).toBe("alternate");
+  const shared=ifElse.trace({marks:29,cut:30})[2];expect(branchPath(shared,shared.prediction)).toBe("continue");
   const stop=pretest.trace({x:0})[1];expect(branchPath(stop,stop.prediction)).toBe("stop");
  });
  it("uses exact indexed cells and not invented locations",()=>{
