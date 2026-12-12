@@ -9,12 +9,19 @@ export default function SupabaseAuthCallback() {
   const setAuth = useAuthStore(s => s.setAuth);
   const running = useRef(false);
   const [error, setError] = useState("");
+  const [verified, setVerified] = useState(false);
+  const [slow, setSlow] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const exchanged = useRef(false);
 
   useEffect(() => {
     if (running.current) return;
     running.current = true;
     void (async () => {
       try {
+        setError("");
+        setSlow(false);
+        if (!exchanged.current) {
         const result = await finishAuthRedirect(window.location.search, window.location.hash);
         // Remove tokens and one-time codes from browser history immediately.
         window.history.replaceState(window.history.state, "", "/auth/callback");
@@ -22,6 +29,9 @@ export default function SupabaseAuthCallback() {
           navigate("/reset-password", { replace: true });
           return;
         }
+        exchanged.current = true;
+        }
+        setVerified(true);
         try {
           const { user, token } = await syncAppProfile();
           setAuth(user, token);
@@ -35,19 +45,28 @@ export default function SupabaseAuthCallback() {
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : "Sign-in failed. Please try again.");
-      }
+      } finally { running.current = false; }
     })();
-  }, [navigate, setAuth]);
+  }, [navigate, setAuth, retry]);
+
+  useEffect(() => {
+    if (!verified || error) return;
+    const timer = setTimeout(() => setSlow(true), 3500);
+    return () => clearTimeout(timer);
+  }, [verified, error, retry]);
 
   return <main className="min-h-screen bg-white flex items-center justify-center p-6">
     <section className="max-w-md w-full rounded-2xl border border-emerald-100 p-8 shadow-xl text-center">
+      <img src="/bountycode-knot.png" alt="" width={56} height={52} className="mx-auto mb-5"/>
       <h1 className="text-2xl font-bold text-slate-900">Signing in to BountyCode</h1>
+      {verified && <p className="mt-3 text-sm font-medium text-emerald-800">Your sign-in is verified</p>}
       {error ? <>
         <p role="alert" className="mt-4 text-red-700">{error}</p>
+        {verified && <button type="button" className="mt-5 block mx-auto rounded-lg bg-emerald-800 px-4 py-3 text-white" onClick={()=>setRetry(n=>n+1)}>Retry connecting</button>}
         <Link className="mt-6 inline-block text-emerald-700 underline" to="/login">Back to sign in</Link>
       </> : <>
-        <div aria-label="Connecting account" className="mx-auto mt-6 h-9 w-9 animate-spin rounded-full border-4 border-green-200 border-t-green-700" />
-        <p className="mt-4 text-slate-600">Checking your secure session…</p>
+        <div aria-label="Connecting account" className="mx-auto mt-6 h-9 w-9 animate-spin motion-reduce:animate-none rounded-full border-4 border-green-200 border-t-green-700" />
+        <p className="mt-4 text-slate-600">{!verified ? "Checking your secure session…" : slow ? "Your sign-in is verified. We’re connecting to your learning workspace. No need to sign in again." : "Opening your learning workspace…"}</p>
       </>}
     </section>
   </main>;
