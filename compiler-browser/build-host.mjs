@@ -85,6 +85,11 @@ try {
     replaceOnce(engine,"      terminal = event;\n      notifyTerminal?.();","      terminal = event;\n      if (event.type === 'error') {\n        terminalForwarded = true;\n        emit(stopped ? { ...event, fatal: true } : event);\n      }\n      notifyTerminal?.();");
     replaceOnce(engine,"      terminal = undefined;","      terminal = undefined;\n      terminalForwarded = false;");
     replaceOnce(engine,"      if (finalEvent) {","      if (finalEvent && !terminalForwarded) {");
+    // BountyForge only exposes compile/run. Explicitly reject the optional JShell
+    // action in Rust when reusing the compile/run JDK image.
+    if(reuseJdkImage) replaceOnce(rust,
+      "    if request.action == Action::Jshell {\n        if request.language != Language::Java {",
+      "    if request.action == Action::Jshell && !std::path::Path::new(\"/jdk/browser-jshell.jar\").is_file() {\n        return Err(\"JShell is not included in this BountyForge runtime\".into());\n    }\n    if request.action == Action::Jshell {\n        if request.language != Language::Java {");
     // Stock playground sets stdin to io::empty(); supply bytes at the actual JVM boundary.
     const rustSource=readFileSync(rust,"utf8");
     if(!rustSource.includes("stdin: String")) replaceOnce(rust,"    source: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,",
@@ -161,7 +166,9 @@ try {
         "const previousJdk = readFileSync(join(assets, entry.file));",
         "if (previousJdk.length !== entry.size || createHash('sha256').update(previousJdk).digest('hex') !== entry.sha256 || !entry.file.startsWith(entry.sha256.slice(0,16)+'-')) throw new Error('Cached Java 21 image failed integrity verification');",
         "const cachedJdkFiles = unzipSync(previousJdk);",
-        "if (!cachedJdkFiles.release || !Buffer.from(cachedJdkFiles.release).toString('utf8').includes(pinned.version) || !cachedJdkFiles['lib/modules'] || !cachedJdkFiles['browser-jshell.jar'] || !Object.keys(cachedJdkFiles).some(name=>name.startsWith('legal/'))) throw new Error('Cached Java 21 image failed version or required-file verification');",
+        // BrowserJShell is used only by the removed JShell entrypoint, never javac or Main.
+        "if (!cachedJdkFiles.release || !Buffer.from(cachedJdkFiles.release).toString('utf8').includes(pinned.version) || !cachedJdkFiles['lib/modules'] || cachedJdkFiles['lib/modules'].length < 4 || !Object.keys(cachedJdkFiles).some(name=>name.startsWith('legal/') && cachedJdkFiles[name].length > 0)) throw new Error('Cached Java 21 image failed version or required-file verification');",
+        "if (!cachedJdkFiles['browser-jshell.jar']) console.log('Cached JDK has no JShell bridge; compile/run only.');",
         "console.log('Reusing verified exact-version JDK image; rebuilding the WASM engine.');",
         "if (!process.argv.includes('--skip-rust')) {"
       ].join("\n"));
