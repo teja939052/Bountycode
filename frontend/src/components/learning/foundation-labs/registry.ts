@@ -91,4 +91,5 @@ const bySlug:Readonly<Record<string,string>>={
  "kinetic.git_se.002.v1":"git-staging","kinetic.verbal.001.v1":"subject-agreement","kinetic.dsa.007.v1":"difference-array",
  "kinetic.dsa.prereq.31.v2":"stack-queue",
 };
-export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(beginnerQuizBindings,slug)?demos[beginnerQuizBindings[slug].id]:Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
+export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
+export const quizDemoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(beginnerQuizBindings,slug)?demos[beginnerQuizBindings[slug].id]:undefined;

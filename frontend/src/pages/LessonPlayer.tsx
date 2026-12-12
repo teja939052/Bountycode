@@ -1,5 +1,6 @@
 import {matchesLearningBinding} from "../components/learning/learningBindingIdentity";
 import {beginnerQuizBindings} from "../components/learning/foundation-labs/beginnerQuizBindings";
+import {checkSceneFor} from "../components/learning/foundation-labs/beginnerCheckScenes";
 import TopicExperiment from '../components/learning/TopicExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
 import LessonMilestone from '../components/learning/LessonMilestone';
@@ -54,6 +55,7 @@ import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBui
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
+const AnimatedCheckSetup = lazy(() => import("../components/learning/foundation-labs/AnimatedCheckSetup"));
 const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
@@ -644,10 +646,12 @@ export default function LessonPlayer() {
             if (!assessmentResult && index !== activeIndex) return null;
             const result = assessmentResult?.results?.find((item: any) => item.index === index);
             const chosen = assessmentAnswers[String(index)];
+            const visual = import.meta.env.VITE_ENABLE_ANIMATED_QUIZZES==="true"&&Object.prototype.hasOwnProperty.call(beginnerQuizBindings,lessonSlug)&&matchesLearningBinding(lesson,beginnerQuizBindings[lessonSlug])?checkSceneFor(lessonSlug,question):undefined;
             return (
               <section key={index} className="rounded-2xl border border-slate-200 bg-surface-base/80 p-5">
                 <p className="mb-3 text-[10px] font-mono uppercase tracking-wider text-brand-sky">Question {index + 1}</p>
                 <h2 className="mb-4 text-base font-semibold text-text-primary">{question.prompt || question.question || question.title}</h2>
+                {visual&&<Suspense fallback={null}><AnimatedCheckSetup scene={visual}/></Suspense>}
                 <div className="space-y-2">
                   {(question.options || []).map((option, optionIndex) => {
                     const isCorrect = result?.correct === true && chosen === optionIndex;
@@ -913,7 +917,7 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {animatedQuiz&&<Suspense fallback={<p role="status">Loading your interactive mission…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          {animatedQuiz&&<Suspense fallback={<p role="status">Loading your interactive mission…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage} animatedQuiz/></Suspense>}
           {step.content && !animatedQuiz && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}

@@ -2,12 +2,12 @@ import {describe,it,expect} from "vitest";
 import {beginnerQuizLabs} from "./beginnerQuizLabs";
 import {beginnerQuizBindings} from "./beginnerQuizBindings";
 import {initialValues,updateControl} from "./contracts";
-import {demoForLesson} from "./registry";
+import {quizDemoForLesson} from "./registry";
 describe("animation-first beginner quiz traces",()=>{
  it("binds twenty distinct exact lesson identities and deterministic traces",()=>{
   expect(Object.keys(beginnerQuizBindings)).toHaveLength(20);
   expect(new Set(beginnerQuizLabs.map(d=>d.id)).size).toBe(20);
-  for(const [slug,b] of Object.entries(beginnerQuizBindings))expect(demoForLesson(slug)?.id).toBe(b.id);
+  for(const [slug,b] of Object.entries(beginnerQuizBindings))expect(quizDemoForLesson(slug)?.id).toBe(b.id);
   for(const d of beginnerQuizLabs){
    const defaults=initialValues(d),variants=[defaults,...d.controls.flatMap(c=>[updateControl(d,defaults,c.key,c.min),updateControl(d,defaults,c.key,c.max)])];
    for(const v of variants){
