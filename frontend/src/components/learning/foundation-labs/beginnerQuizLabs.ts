@@ -4,19 +4,19 @@ type Cell=[string,string|number];
 const c=(key:string,label:string,min:number,max:number,initial:number):Control=>({key,label,min,max,initial});
 const state=(cells:Cell[],active?:string)=>cells.map(([label,value])=>({label,value:String(value),active:label===active}));
 const start=(title:string,narration:string,cells:Cell[]):Frame=>({title,narration,cells:state(cells)});
-function change(title:string,cells:Cell[],prompt:string,correct:string|number,alternatives:(string|number)[],why:string,misconception:string,target:string,operation:Prediction["operation"],source?:string):Frame{
+function change(title:string,cells:Cell[],prompt:string,correct:string|number,alternatives:(string|number)[],why:string,misconception:string,target:string,operation:Prediction["operation"],source?:string,visualTargets?:Prediction["visualTargets"]):Frame{
  const key=String(correct),choices=[...new Set([key,...alternatives.map(String)])];
  if(choices.length<2)throw Error("Prediction needs a distinct distractor");
  // Stable ordering independent of correctness; no repeated same-position pattern.
  choices.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
- return {title,narration:why,cells:state(cells,target),prediction:{prompt,choices,correct:key,why,misconception,target,operation,source}};
+ return {title,narration:why,cells:state(cells,target),prediction:{prompt,choices,correct:key,why,misconception,target,operation,source,visualTargets}};
 }
 function finish(frames:Frame[],value:string|number){return frames.map((f,i)=>i===frames.length-1?{...f,output:String(value)}:f)}
 const lab=(id:string,title:string,purpose:string,trap:string,quizScene:Demo["quizScene"],controls:Control[],trace:(v:V)=>Frame[]):Demo=>({id:"quiz-"+id,title,purpose,trap,shortcut:purpose,quizScene,controls,trace});
 export const literal=lab("state-01","Names and the numbers they hold","A number written directly is a literal. A name lets us reuse a number.","The name score is not the number itself.","memory",[c("score","Score",1,9,7),c("bonus","Bonus",1,5,3)],({score,bonus})=>finish([
  start("Two empty slots","Imagine labeled lockers for values. The labels stay even when their values change.",[["score","empty"],["bonus","empty"],["total","empty"]]),
  change("score = "+score,[["score",score],["bonus","empty"],["total","empty"]],"Which token is the literal in score = "+score+"?",score,["score","=","total"],"The number is written directly. score is the name of the slot.","A label tells us where to store or find a value; it is not the literal.","score","write"),
- change("bonus = "+bonus,[["score",score],["bonus",bonus],["total","empty"]],"Which slot receives the new number?", "bonus",["score","total"],"The name to the left of = receives the value.","Do not overwrite a different slot.","bonus","write"),
+ change("bonus = "+bonus,[["score",score],["bonus",bonus],["total","empty"]],"Which slot receives the new number?", "bonus",["score","total"],"The name to the left of = receives the value.","Do not overwrite a different slot.","bonus","write",undefined,["score","bonus","total"].map(target=>({kind:"cell",target,choice:target}))),
  change("total = score + bonus",[["score",score],["bonus",bonus],["total",score+bonus]],"What number goes into total?",score+bonus,[score,bonus,String(score)+bonus],"Read both named values, add them, then store the sum.","Names are looked up; they are not concatenated as text.","total","calculate","score")
  ],score+bonus));
 export const separate=lab("state-02","Equal values, separate names","Two integer variables can hold equal numbers without being linked.","Changing apples does not change oranges just because both started equal.","memory",[c("n","Starting amount",1,9,5),c("add","New apples to add",1,5,1)],({n,add})=>finish([
@@ -26,7 +26,7 @@ export const separate=lab("state-02","Equal values, separate names","Two integer
  ],n+1));
 export const direction=lab("state-03","Copy in the arrow's direction","Read the source on the right, then write the destination on the left.","Assignment does not erase the source.","memory",[c("a","Starting a",1,5,2),c("b","Starting b",6,12,9)],({a,b})=>finish([
  start("Before assignment","The two names have different values.",[["a",a],["b",b]]),
- change("a ← b",[["a",b],["b",b]],"Which name receives a copied value?","a",["b","both"],"Read b and copy its number into a. b keeps its value.","The arrow points to the destination, not the source.","a","copy","b"),
+ change("a ← b",[["a",b],["b",b]],"Which name receives a copied value?","a",["b","both"],"Read b and copy its number into a. b keeps its value.","The arrow points to the destination, not the source.","a","copy","b",["a","b"].map(target=>({kind:"cell",target,choice:target}))),
  change("b ← a + 1",[["a",b],["b",b+1]],"What is b now?",b+1,[b,a+1],"Read the current a, add one, and replace b.","The original a value was overwritten.","b","calculate","a")
  ],b+1));
 export const reassign=lab("state-04","Watch a balance change","Read the old value, do the calculation, then replace that one value.","Every line reads the latest state, not the starting number.","memory",[c("x","Starting balance",0,20,4),c("add","Deposit",1,9,2),c("mul","Multiplier",2,4,3)],({x,add,mul})=>finish([
@@ -43,17 +43,17 @@ export const trace=lab("state-05","Follow two values through four lines","Trace 
 export const swap=lab("state-06","Swap without losing a number","Save the first number before replacing its slot.","Two direct assignments can destroy the original first value.","memory",[c("a","First value",1,5,3),c("b","Second value",6,12,8)],({a,b})=>finish([
  start("Original pair","Exchange these two numbers without losing either one.",[["a",a],["b",b],["temp","empty"]]),
  change("temp = a",[["a",a],["b",b],["temp",a]],"What should temp hold?",a,[b,a+b],"Save the first value in an extra slot.","You need a copy before overwriting a.","temp","copy","a"),
- change("a = b",[["a",b],["b",b],["temp",a]],"Where is the original a still available?","temp",["a","b","nowhere"],"a now holds b, but temp saved the original a.","A temporary slot preserves the overwritten number.","a","copy","b"),
+ change("a = b",[["a",b],["b",b],["temp",a]],"Where is the original a still available?","temp",["a","b","nowhere"],"a now holds b, but temp saved the original a.","A temporary slot preserves the overwritten number.","a","copy","b",["a","b","temp"].map(target=>({kind:"cell",target,choice:target}))),
  change("b = temp",[["a",b],["b",a],["temp",a]],"What is the new b?",a,[b,a+b],"Copy the saved number back into b. Both originals survive.","Reading a now would give the wrong original value.","b","copy","temp")
  ],b+","+a));
 export const singleIf=lab("branching-01","Let the guard decide","A condition decides whether a single action runs.","A false guard skips its body; the rest of the program still runs.","gate",[c("balance","Balance",0,200,80),c("cost","Withdrawal",1,100,100)],({balance,cost})=>{const pass=balance>=cost,left=pass?balance-cost:balance;return finish([
  start("Withdrawal request","Compare the balance and requested amount.",[["Balance",balance],["Requested",cost],["Gate","waiting"]]),
- change("balance >= withdrawal",[["Balance",balance],["Requested",cost],["Gate",pass?"open":"closed"]],"Does the condition allow the withdrawal?",pass?"yes":"no",["yes","no"],pass?"Enough money: enter the if body.":"Not enough: skip the if body.","The boundary includes equality because the operator is >=.","Gate","branch"),
+ change("balance >= withdrawal",[["Balance",balance],["Requested",cost],["Gate",pass?"open":"closed"]],"Does the condition allow the withdrawal?",pass?"yes":"no",["yes","no"],pass?"Enough money: enter the if body.":"Not enough: skip the if body.","The boundary includes equality because the operator is >=.","Gate","branch",undefined,[{kind:"branch",target:"body",choice:"yes"},{kind:"branch",target:"alternate",choice:"no"}]),
  change(pass?"Subtract the withdrawal":"Skip subtraction",[["Balance",left],["Gate",pass?"body ran":"body skipped"]],"What balance is reported next?",left,[balance,balance-cost,balance+cost],"Only a true condition allows subtraction. The report runs either way.","Do not subtract when the condition is false.","Balance",pass?"calculate":"skip")
  ],left)});
 export const ifElse=lab("branching-02","Choose exactly one path","An if-else chooses one of two paths.","The else branch does not run after the if branch.","gate",[c("marks","Exam marks",0,100,40),c("cut","Pass mark",1,100,40)],({marks,cut})=>{const pass=marks>=cut;return finish([
  start("Before the test","Two possible outcomes: pass or fail.",[["Marks",marks],["Threshold",cut],["Result","waiting"]]),
- change("marks >= "+cut,[["Marks",marks],["Threshold",cut],["Result",pass?"pass":"fail"]],"Which branch runs?",pass?"if":"else",["if","else","both"],pass?"The comparison is true, so only the if branch runs.":"The comparison is false, so only the else branch runs.","Exactly one path runs in this example.","Result","branch"),
+ change("marks >= "+cut,[["Marks",marks],["Threshold",cut],["Result",pass?"pass":"fail"]],"Which branch runs?",pass?"if":"else",["if","else","both"],pass?"The comparison is true, so only the if branch runs.":"The comparison is false, so only the else branch runs.","Exactly one path runs in this example.","Result","branch",undefined,[{kind:"branch",target:"body",choice:"if"},{kind:"branch",target:"alternate",choice:"else"}]),
  change("After the branches",[["Result",pass?"pass":"fail"],["Next line","report"]],"Does the shared report line execute?", "yes",["no"],"The branches join before the common report line.","Finishing one branch does not terminate the whole program.","Next line","visit")
  ],pass?"pass":"fail")});
 const labels=(values:number[],active:number,visited:Set<number>)=>values.map((v,i)=>["["+i+"]",visited.has(i)?String(v)+" ✓":String(v)] as Cell);
