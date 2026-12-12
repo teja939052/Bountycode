@@ -44,3 +44,5 @@ Added concurrency wait diagrams, resource permits, atomic counter models and pro
 Added 29 formula-specific aptitude compositions and 20 engineering workflow compositions. The equation workshop uses authored expressions and actual intermediate results; modular lessons have a moving residue dial. Engineering diagrams use actual disclosed trace events and special boundary, migration and async-timing pictures. Many of these remain operation-trace visualizations, not independently judged premium pictures. Full review required.
 
 Added all 15 remaining OS process/resource lifecycle compositions, five database design/anomaly pictures, and the bounded direct-addressing frequency array. The diagrams expose the original state transitions; all remain review-gated.
+
+Added 23 remaining object-contract compositions (visibility, encapsulation, construction, Java declaration rules and design patterns) plus 12 remaining network-policy compositions. This completes the intended scene dispatch coverage for Batch 1. Coverage must be validated against the real registry; visual craft, pedagogy and full browser execution are still separate quality gates.
