@@ -56,12 +56,15 @@ function Lesson({concept}:{concept:Concept}){
  const [controls,setControls]=useState<Controls>(()=>initialControls(concept));
  const [mode,setMode]=useState<"basic"|"deep"|"revision">("basic");
  const [step,setStep]=useState(0);
+ const [demoStep,setDemoStep]=useState(0);
  const [replay,setReplay]=useState(0);
  const [paused,setPaused]=useState(false);
  const [speed,setSpeed]=useState(1);
  const [guess,setGuess]=useState<string|null>(null);
  const [revealed,setRevealed]=useState(false);
  const frames=useMemo(()=>concept.build(controls),[concept,controls]);
+ const demoFrames=useMemo(()=>{const baseline=initialControls(concept);return concept.build({...baseline,n:baseline.n===concept.input.min?baseline.n+1:baseline.n-1,alternate:true});},[concept]);
+ const demo=demoFrames[Math.min(demoStep,demoFrames.length-1)];
  const question=useMemo(()=>concept.predict(controls),[concept,controls]);
  const options=useMemo(()=>[...new Set(question.options)].sort((a,b)=>a.localeCompare(b)),[question]);
  const current=frames[Math.min(step,frames.length-1)];
@@ -75,6 +78,7 @@ function Lesson({concept}:{concept:Concept}){
   {mode==="basic"&&<p className="text-base leading-7"><strong>First, know this.</strong> {concept.prerequisite}</p>}
   {mode==="deep"&&<p className="text-base leading-7"><strong>Under the hood.</strong> {concept.deep}</p>}
   {mode==="revision"&&<p className="text-base leading-7"><strong>Recall without looking.</strong> {concept.revision}</p>}
+  {mode!=="revision"&&<div className="rounded-xl border border-slate-200 p-3 sm:p-4"><p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Worked example — before your turn</p><h3 className="mt-2 font-semibold">{demo.title}</h3><TraceScene frame={demo} speed={speed} replay={demoStep} paused={false}/><p className="text-base leading-7">{demo.explanation}</p><div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={demoStep===0} onClick={()=>setDemoStep(i=>i-1)}>Previous example step</button><button type="button" className={btn} disabled={demoStep===demoFrames.length-1} onClick={()=>setDemoStep(i=>i+1)}>Next example step</button><span className="self-center text-sm text-slate-600">{demoStep+1}/{demoFrames.length}</span></div></div>}
   <div className="space-y-3 rounded-lg border border-slate-200 p-3">
    <label className="block text-sm font-semibold">{concept.input.label}: <output>{controls.n}</output><input className="mt-2 block w-full accent-emerald-700" type="range" min={concept.input.min} max={concept.input.max} value={controls.n} onChange={e=>change({...controls,n:Number(e.target.value)})}/></label>
    <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={controls.alternate} onChange={e=>change({...controls,alternate:e.target.checked})}/>{concept.toggle}</label>
