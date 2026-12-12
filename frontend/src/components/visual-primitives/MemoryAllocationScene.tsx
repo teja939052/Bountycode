@@ -9,15 +9,15 @@ export const memoryAllocationSceneIds=Object.freeze(["os-internal-waste","os-ext
 type Props={id:string;values:Record<string,number>;before:Frame;after:Frame;phase:number};
 const val=(f:Frame,label:string)=>f.cells.find(c=>c.label===label)?.value;
 const active=(f:Frame)=>f.cells.find(c=>c.active)?.label;
-const number=(f:Frame,label:string)=>Number(val(f,label));
 const showPage=(f:Frame,i:number)=>val(f,"Frame "+i)??"empty";
+export const residentPage=(value:string)=>value.split(" / ")[0];
 export default function MemoryAllocationScene({id,values:v,before,after,phase}:Props){
  const {ref,width}=useStageWidth(),p=clamp01(springProgress(phaseBetween(phase,.05,.85))),committed=phase>=.85,current=committed?after:before,w=width-32;
  if(id.startsWith("os-page-")){
   // Final fault count intentionally keeps the last resident state on screen.
   const previous=before.title==="Reference stream"?null:before,latest=after.title==="Total faults"?previous:after,old=previous??before,next=latest??before;
   const frames=layoutCells(Array.from({length:v.capacity},(_,i)=>({id:String(i)})),width,100),boxes=frames.boxes;
-  const changed=boxes.find(b=>showPage(old,Number(b.id))!==showPage(next,Number(b.id))),page=after.title.match(/^Reference (\d+)$/)?.[1],pageFrom={x:width/2,y:55};
+  const changed=boxes.find(b=>residentPage(showPage(old,Number(b.id)))!==residentPage(showPage(next,Number(b.id)))),page=after.title.match(/^Reference (\d+)$/)?.[1],pageFrom={x:width/2,y:55};
   const faults=Number(val(current,"Faults")??0),hand=Number(val(current,"Next hand")),handBox=boxes.find(b=>Number(b.id)===hand);
   return <div ref={ref} className="bc-vp-root"><svg viewBox={"0 0 "+width+" "+(frames.height+166)} role="img" aria-label="Resident memory pages and page faults" data-primitive="page-replacement">
    <text x="16" y="24" fontSize="12" fontWeight="750" fill="#7c3aed">PAGE REPLACEMENT · {id.split("-").at(-1)?.toUpperCase()}</text>

@@ -8,7 +8,7 @@ import RelationalGrid,{relationalSceneIds,joinInputs,emittedPairs} from "./Relat
 import SchedulerTrack,{schedulerSceneIds,roundRobinSegments} from "./SchedulerTrack";
 import ElasticContainer,{elasticSceneIds} from "./ElasticContainer";
 import ArrayShiftScene,{arrayShiftSceneIds} from "./ArrayShiftScene";
-import MemoryAllocationScene,{memoryAllocationSceneIds} from "./MemoryAllocationScene";
+import MemoryAllocationScene,{memoryAllocationSceneIds,residentPage} from "./MemoryAllocationScene";
 afterEach(cleanup);
 describe("additional dedicated mission pictures",()=>{
  it("binds all 33 adapters to existing batch identities",()=>{
@@ -38,6 +38,7 @@ describe("additional dedicated mission pictures",()=>{
    expect(s.filter(x=>x.label==="B").reduce((a,b)=>a+b.duration,0)).toBe(burst);
   }
  });
+ it("treats reference metadata updates as the same resident page",()=>{expect(residentPage("1 / last 3")).toBe(residentPage("1 / last 6"));expect(residentPage("1 / bit 0")).toBe(residentPage("1 / bit 1"));expect(residentPage("2")).not.toBe(residentPage("1"))});
  it("renders all remaining adapters for defaults and single-control bounds without invalid geometry",()=>{
   for(const slug of Object.keys(missionBatch01)){
    const demo=demoForLesson(slug)!,id=demo.id,initial=initialValues(demo);

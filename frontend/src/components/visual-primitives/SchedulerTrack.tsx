@@ -7,6 +7,7 @@ type Segment={label:string;duration:number;color:string};
 export const schedulerSceneIds=Object.freeze(["os-metric-response","os-metric-throughput","os-metric-utilization",...["aging","srtf","feedback","quantum","edf","rm"].map(n=>"os-state-schedule-"+n)]);
 const colors={A:"#2563eb",B:"#7c3aed",idle:"#94a3b8",switch:"#ea580c",wait:"#d97706"};
 export function roundRobinSegments(burst:number,q:number,overhead:number):Segment[]{
+ if(!Number.isInteger(burst)||!Number.isInteger(q)||!Number.isInteger(overhead)||burst<1||burst>12||q<1||q>12||overhead<0||overhead>3)throw Error("Outside bounded teaching inputs");
  const result:Segment[]=[];let a=burst,b=burst;
  while(a>0||b>0){for(const name of ["A","B"] as const){const remaining=name==="A"?a:b;if(remaining<=0)continue;if(result.length&&overhead>0)result.push({label:"Switch",duration:overhead,color:colors.switch});const duration=Math.min(q,remaining);result.push({label:name,duration,color:colors[name]});if(name==="A")a-=duration;else b-=duration}}
  return result;
