@@ -1,13 +1,22 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import useAuthStore from "../store/authStore";
 
 vi.mock("../store/authStore");
 
+function LoginProbe() {
+  const location = useLocation();
+  const navigation = useNavigationType();
+  return <div><h1>Sign in</h1><output data-testid="login-path">{location.pathname}</output><output data-testid="return-to">{location.state?.returnTo}</output><output data-testid="navigation-type">{navigation}</output></div>;
+}
+
 function renderWithRouter(ui: React.ReactElement) {
-  return render(<MemoryRouter>{ui}</MemoryRouter>);
+  // Mount the guard only on the protected route, never on its login destination.
+  return render(<MemoryRouter initialEntries={["/dashboard?tab=practice#today"]}>
+    <Routes><Route path="/dashboard" element={ui}/><Route path="/login" element={<LoginProbe/>}/></Routes>
+  </MemoryRouter>);
 }
 
 describe("ProtectedRoute", () => {
@@ -43,6 +52,10 @@ describe("ProtectedRoute", () => {
 
     renderWithRouter(<ProtectedRoute><div>Protected</div></ProtectedRoute>);
     expect(screen.queryByText("Protected")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", {name:"Sign in"})).toBeInTheDocument();
+    expect(screen.getByTestId("login-path")).toHaveTextContent("/login");
+    expect(screen.getByTestId("return-to")).toHaveTextContent("/dashboard?tab=practice#today");
+    expect(screen.getByTestId("navigation-type")).toHaveTextContent("REPLACE");
   });
 
   it("renders children when authenticated", () => {
