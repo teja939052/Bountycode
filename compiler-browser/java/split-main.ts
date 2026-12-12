@@ -86,6 +86,12 @@ addEventListener("message", async (event: MessageEvent) => {
     worker.onerror=worker.onmessageerror=()=>{if(!finished)finish("unavailable");};
     worker.onmessage=({data:e}:MessageEvent<Event>)=>{
       if(finished||e.id!==id)return;
+      if(e.type==="guest-profile") {
+        const prefix=worker===compiler?"compilerGuest":"executionGuest";
+        for(const [key,value] of Object.entries(e.profile)) if(typeof value==="number"&&Number.isFinite(value)) profile[prefix+key[0].toUpperCase()+key.slice(1)]=value;
+        send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:{...profile}});
+        return;
+      }
       try {handle(e);}catch {finish("unavailable");}
     };
   }

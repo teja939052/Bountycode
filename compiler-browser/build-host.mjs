@@ -11,6 +11,8 @@ const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
 const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="true";
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
+const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
+if(batchJavaPolls && !splitJava) throw Error("Java poll batching requires split workers");
 const reuseJdkImage=process.env.BOUNTYFORGE_REUSE_JDK_IMAGE==="true";
 if(reuseJdkImage && reuseRistrettoRuntime) throw Error("JDK-only reuse requires rebuilding the WASM runtime");
 if(splitJava && skipJava) throw Error("Split Java requires Java runtime");
@@ -98,13 +100,31 @@ try {
       "        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)");
     if(splitJava){
       cpSync(join(root,"java/wasm-cache.ts"),join(web,"shared/bountyforge-wasm-cache.ts"));
+      cpSync(join(root,"java/guest-scheduler.mjs"),join(web,"shared/guest-scheduler.mjs"));
+      cpSync(join(root,"java/guest-scheduler.d.mts"),join(web,"shared/guest-scheduler.d.mts"));
+      replaceOnce(engine,"import { filesystem, http } from '@bytecodealliance/preview2-shim';","import { filesystem, http } from '@bytecodealliance/preview2-shim';\nimport { driveGuest } from './guest-scheduler.mjs';");
+      replaceOnce(engine,[
+        "          while (!outputLimitExceeded && !(await component.pollRequest())) {",
+        "            await new Promise<void>((resume) => {",
+        "              turns.port1.onmessage = () => resume();",
+        "              turns.port2.postMessage(null);",
+        "            });",
+        "          }"
+      ].join("\n"),[
+        "          await driveGuest(async () => await component.pollRequest(), () => outputLimitExceeded,",
+        "            () => new Promise<void>((resume) => {",
+        "              turns.port1.onmessage = () => resume();",
+        "              turns.port2.postMessage(null);",
+        "            }), () => performance.now(), {batch: "+(batchJavaPolls?8:1)+", budgetMs: 12,",
+        "              report: (profile) => emit({id: request.id, type: 'guest-profile', profile})});"
+      ].join("\n"));
       replaceOnce(engine,"import { filesystem, http } from '@bytecodealliance/preview2-shim';","import { filesystem, http } from '@bytecodealliance/preview2-shim';\nimport { compileCachedModule } from './bountyforge-wasm-cache';");
       replaceOnce(engine,"    return WebAssembly.compile(bytes);","    return compileCachedModule(name, bytes);");
       // Compile-only workers never execute student bytecode. A disposable second
       // worker loads verified class bytes into a fresh VM and virtual filesystem.
       const protocolPath=join(web,"shared/protocol.ts");
       replaceOnce(protocolPath,"  stdin?: string;\n  files?: SourceFile[];","  stdin?: string;\n  classBytes?: number[][];\n  emitClassFiles?: boolean;\n  files?: SourceFile[];");
-      replaceOnce(protocolPath,"  | { id: number; type: 'compiled'; classes: number }","  | { id: number; type: 'compiled'; classes: number }\n  | { id: number; type: 'class-files'; classes: number[][] }");
+      replaceOnce(protocolPath,"  | { id: number; type: 'compiled'; classes: number }","  | { id: number; type: 'compiled'; classes: number }\n  | { id: number; type: 'class-files'; classes: number[][] }\n  | { id: number; type: 'guest-profile'; profile: {polls:number; yields:number; pollMs:number; yieldMs:number} }");
       replaceOnce(rust,"    stdin: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,","    stdin: String,\n    #[serde(default)]\n    class_bytes: Vec<Vec<u8>>,\n    #[serde(default)]\n    emit_class_files: bool,\n    #[serde(default)]\n    files: Vec<SourceFile>,");
       replaceOnce(rust,'    emit(&json!({"id": id, "type": "phase", "phase": "compiling"}))?;',[
         '    if request.action == Action::Run && !request.class_bytes.is_empty() {',
