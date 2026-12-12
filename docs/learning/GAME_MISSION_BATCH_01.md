@@ -32,3 +32,5 @@ Follow-up: page-hit metadata changes no longer launch a replacement token. Round
 
 ## Bulk pass: SQL operation compositions
 44 explicit adapters for the remaining SQL lesson models: aggregate scans, set membership, row ordering/selection, window ranking, predicates, projection, group/HAVING, and subqueries. State values are read from the existing trace; stable row identity is used only for unambiguous row IDs. These are domain review scenes, not evidence of release quality. Full browser/typecheck pending.
+
+Network review scenes: TCP exchange and window, IPv4 bit masks, switch ports/VLAN/blocked topology, DNS, DHCP and HTTP. The packet scene is a conceptual model of the existing trace, not a network capture. Unsupported security/routing/cache decisions deliberately retain the review fallback. Source and geometry browser validation remains pending.
