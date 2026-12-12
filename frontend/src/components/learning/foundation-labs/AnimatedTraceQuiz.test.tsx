@@ -3,7 +3,7 @@ import {describe,it,expect,vi,afterEach} from "vitest";
 import {render,screen,fireEvent,cleanup} from "@testing-library/react";
 import AnimatedTraceQuiz from "./AnimatedTraceQuiz";
 import {reassign,breakLab} from "./beginnerQuizLabs";
-vi.mock("./SimulationStage",()=>({default:()=>null}));
+vi.mock("../../visual-primitives/AnimationStage",()=>({default:()=>null}));
 afterEach(cleanup);
 describe("interactive prediction sequencing",()=>{
  it("requires a prediction, reveals an actual state, and resets after changing inputs",()=>{

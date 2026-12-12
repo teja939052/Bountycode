@@ -1,0 +1,21 @@
+# Domain Visual Engine — pilot architecture
+
+The curriculum scope remains frozen. This is a rendering upgrade, not a lesson registry, assessment writer or new progress system.
+
+## Existing source of truth
+Demo.trace → buildTrace → SimulationStage (exported as AnimationStage) → DomainPrimitiveScene. No private animation clock. GSAP advances the normalized time cursor; visible object movement is an analytically sampled spring (380 / 28 / 0.8) so forward/backward seeks are deterministic. A linear clock is intentional; it is not a linear visual movement. Existing prediction gate and evidence boundary remain unchanged.
+
+## First three primitives
+- MemoryCell: 2.5D layered storage, optional authored address/byte metadata, explicit selection/ghost, mutation pulse. Do not invent physical memory addresses for abstract variables.
+- FlyingToken: quadratic path between measured layout anchors; source value remains in its slot, transfer/compute occurs only after a prediction.
+- PointerCursor: magnetic badge with spring interpolation and bounded velocity tilt; only actual inspected indices.
+- Responsive layout derives anchors from a ResizeObserver-measured stage width; array rows wrap on portrait. SVG redraw is not claimed to be entirely GPU-composited. All animated object motion uses translation/rotation/scale/opacity; dimensions are recalculated on resize, not tweened.
+
+## Showcase
+Use the existing local Vite fixture /tests/fixtures/simulation.html and choose Primitive showcase: running sum (quiz-loops-15). It combines all three primitives on a real accumulator trace with changed-input predictions. Memory and track pilots also use the shared primitives. The other semantic renderers remain intact. No new dependencies.
+
+## Next primitives (not implemented yet)
+ElasticContainer, SpotlightMask, PacketTracer, SchedulerTrack, RelationalGrid, MathCanvas, CodeSyncRibbon, plus explicitly authored address/pointer-tether models. Do not call the 2,000 lessons complete or production-ready from three primitives. No fabricated language-specific line number or byte address. Each new composition needs semantic, mobile, reduced-motion and browser validation.
+
+## Validation
+npm ci, npm run test:learning, npx vitest run src/components/visual-primitives, npm run typecheck, npm run build, npm run test:simulation:browser. Manual browser workflow remains the quality gate; no deployment in this change.
