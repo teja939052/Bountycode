@@ -38,3 +38,5 @@ Network review scenes: TCP exchange and window, IPv4 bit masks, switch ports/VLA
 Added indexed algorithm track/obstacle grid, dependency closure and selected Git history diagrams. Existing sources and lesson identities retained. Network corrections narrow the conceptual protocol visualizations. Preview only, no production release.
 
 Added object/reference, method selection, observer and proxy compositions, plus explicit transaction/recovery event lanes. The transaction picture uses only unlocked trace frames. These scenes remain formative and review-gated.
+
+Added concurrency wait diagrams, resource permits, atomic counter models and programming grid/loop/boundary/Boolean/parameter-binding/bit pictures. Exact demo IDs determine composition. No mastery or assessment writer is added. Full student flow remains to be tested.
