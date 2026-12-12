@@ -1,4 +1,6 @@
 import type {Demo} from "./contracts";
+import {beginnerQuizLabs} from "./beginnerQuizLabs";
+import {beginnerQuizBindings} from "./beginnerQuizBindings";
 import {variables} from "./variables";
 import {branching} from "./branching";
 import {loops} from "./loops";
@@ -31,7 +33,7 @@ import {sqlRelationalLabs,sqlRelationalBindings} from "./sqlRelationalLabs";
 import {osStateLabs,osStateBindings} from "./osStateLabs";
 import {networkProtocolLabs,networkProtocolBindings} from "./networkProtocolLabs";
 import {gitWorkflowLabs,gitWorkflowBindings} from "./gitWorkflowLabs";
-export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs,...sqlOperationLabs,...systemsNetworkLabs,...quantClosureLabs,...dbmsLabs,...oopLabs,...sqlRelationalLabs,...osStateLabs,...networkProtocolLabs,...gitWorkflowLabs].map(d=>[d.id,d]));
+export const demos:Readonly<Record<string,Demo>>=Object.fromEntries([variables,branching,loops,arrays,functions,percentages,binarySearch,prefixSums,linearSearch,bubbleSort,stackQueue,recursion,hashing,...crossSubjectLabs,...beginnerDecisionLabs,...beginnerLoopLabs,...beginnerCollectionLabs,...ctReasoningLabs,...pseudocodeLabs,...cMemoryLabs,...pythonObjectLabs,...patternClosureLabs,...morePatternLabs,...sqlOperationLabs,...systemsNetworkLabs,...quantClosureLabs,...dbmsLabs,...oopLabs,...sqlRelationalLabs,...osStateLabs,...networkProtocolLabs,...gitWorkflowLabs,...beginnerQuizLabs].map(d=>[d.id,d]));
 // Explicit authored identity; never infer from a title, which can describe another skill.
 const bySlug:Readonly<Record<string,string>>={
  ...patternClosureBindings,
@@ -89,4 +91,4 @@ const bySlug:Readonly<Record<string,string>>={
  "kinetic.git_se.002.v1":"git-staging","kinetic.verbal.001.v1":"subject-agreement","kinetic.dsa.007.v1":"difference-array",
  "kinetic.dsa.prereq.31.v2":"stack-queue",
 };
-export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;
+export const demoForLesson=(slug:string):Demo|undefined=>Object.prototype.hasOwnProperty.call(beginnerQuizBindings,slug)?demos[beginnerQuizBindings[slug].id]:Object.prototype.hasOwnProperty.call(bySlug,slug)?demos[bySlug[slug]]:undefined;

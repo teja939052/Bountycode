@@ -1,4 +1,5 @@
 import {matchesLearningBinding} from "../components/learning/learningBindingIdentity";
+import {beginnerQuizBindings} from "../components/learning/foundation-labs/beginnerQuizBindings";
 import TopicExperiment from '../components/learning/TopicExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
 import LessonMilestone from '../components/learning/LessonMilestone';
@@ -53,6 +54,7 @@ import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBui
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
+const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
 type Step = {
@@ -731,6 +733,7 @@ export default function LessonPlayer() {
   }
 
   const step = lesson.steps[currentStep];
+  const animatedQuiz = import.meta.env.VITE_ENABLE_ANIMATED_QUIZZES === "true" && Object.prototype.hasOwnProperty.call(beginnerQuizBindings,lessonSlug) && matchesLearningBinding(lesson,beginnerQuizBindings[lessonSlug]) && currentStep === 0 && step.step_type === "explain";
   const contrastBinding = contrastBindingFor(lessonSlug);
   const enableContrast = contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS === "true",phase,lesson,contrastBinding);
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
@@ -910,7 +913,8 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {step.content && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
+          {animatedQuiz&&<Suspense fallback={<p role="status">Loading your interactive mission…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          {step.content && !animatedQuiz && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
@@ -922,7 +926,7 @@ export default function LessonPlayer() {
               : null;
           })()}
 
-          {currentStep===0&&step.step_type==="explain"&&lesson.skill_id&&(experimentKind(lessonSlug,lesson.skill_id)?<TopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
+          {!animatedQuiz&&currentStep===0&&step.step_type==="explain"&&lesson.skill_id&&(experimentKind(lessonSlug,lesson.skill_id)?<TopicExperiment key={lessonSlug} slug={lessonSlug} skill={lesson.skill_id}/>:<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>)}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
@@ -1252,7 +1256,7 @@ export default function LessonPlayer() {
                 : optionsView;
             })()}
 
-            {step.step_id && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string) && step.content && (
+            {!animatedQuiz && step.step_id && ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string) && step.content && (
               <LessonExplanation key={lessonSlug + ":" + step.step_id} lessonId={lessonSlug} stepId={step.step_id} content={step.content} example={step.example} reason={step.tip}/>
             )}
 
