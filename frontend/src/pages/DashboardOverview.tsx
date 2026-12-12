@@ -4,7 +4,8 @@ import RewardHud from '../components/learning/experience/RewardHud';
 import {useCallback,useEffect,useState,useRef,type FormEvent} from "react";
 import {Link,useNavigate} from "react-router-dom";
 import {ArrowRight,ArrowUpRight,BookOpen,CalendarDays,CheckCircle2,Clock,Target,RefreshCw,Layers,LayoutDashboard,Code2,Building2,ClipboardCheck,BarChart3,Settings2,LogOut,ChevronDown,Menu,X,Play,Flame} from "lucide-react";
-import {BountyTriquetra} from "../components/brand/BountyTriquetra";
+import {BrandIdentity} from "../components/brand/BrandIdentity";
+import {gsap} from "gsap";
 import useAuthStore from "../store/authStore";
 import {requestWithRetry as request} from "../services/api/request";
 import type {StudyProfile} from "../components/learning/experience/contracts";
@@ -26,7 +27,7 @@ function DeskNav({open,onClose}:{open:boolean;onClose:()=>void}){
  const user=useAuthStore(s=>s.user),logout=useAuthStore(s=>s.logout),navigate=useNavigate();
  const [signingOut,setSigningOut]=useState(false);
  async function leave(){setSigningOut(true);try{await logout();navigate("/login",{replace:true})}finally{setSigningOut(false)}}
- return <aside className={"db-nav "+(open?"db-nav-open":"")} aria-label="Dashboard navigation"><div className="db-brand"><BountyTriquetra size={38} color="#146b43"/><span>bounty<strong>code</strong><i>.</i><small>PLACEMENT STUDIO</small></span><button className="db-mobile-close" aria-label="Close menu" onClick={onClose}><X size={20}/></button></div>
+ return <aside className={"db-nav "+(open?"db-nav-open":"")} aria-label="Dashboard navigation"><div className="db-brand"><div className="db-brand-lockup"><BrandIdentity to="/dashboard" compact/><small>LEARNING STUDIO</small></div><button className="db-mobile-close" aria-label="Close menu" onClick={onClose}><X size={20}/></button></div>
  <nav>{navigation.map(({label,to,icon:Icon},i)=><div key={to}>{(i===0)&&<p className="db-nav-label">{"WORKSPACE"}</p>}<Link to={to} onClick={onClose} aria-current={i===0?"page":undefined} className={i===0?"db-nav-current":""}><Icon size={19} strokeWidth={1.7}/><span>{label}</span>{i===0&&<span className="db-nav-dot"/>}</Link></div>)}</nav>
  <div className="db-nav-bottom"><Link to="/gamification" className="db-demo-link"><span>Achievements & rewards</span><Flame size={16}/></Link><Link to="/prepare?area=profile" className="db-demo-link"><span>Study preferences</span><Settings2 size={16}/><small>Language, targets and routine</small></Link><div className="db-user"><span className="db-avatar">{user?.name?.trim().slice(0,1).toUpperCase()||"S"}</span><span><strong>{user?.name||"Student"}</strong><small>{user?.plan?user.plan+" plan":"Student workspace"}</small></span><button aria-label="Sign out" title="Sign out" disabled={signingOut} onClick={()=>void leave()}><LogOut size={18}/></button></div></div></aside>
 }
@@ -36,6 +37,18 @@ function AllocationRing({plan}:{plan:DailyPlan}){
  return <div className="db-ring-wrap"><svg viewBox="0 0 120 120" role="img" aria-label={plan.accounted_minutes+" completed estimated minutes, "+plan.scheduled_minutes+" scheduled minutes"}><circle cx="60" cy="60" r="49" fill="none" stroke="#e8e9e2" strokeWidth="10"/><g transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="49" pathLength="100" fill="none" stroke="#146b43" strokeWidth="10" strokeDasharray={done+" "+(100-done)}/><circle cx="60" cy="60" r="49" pathLength="100" fill="none" stroke="#9bc9a8" strokeWidth="10" strokeDasharray={planned+" "+(100-planned)} strokeDashoffset={-done}/></g></svg><div><strong>{duration(plan.budget_minutes)}</strong><small>today's time</small></div></div>
 }
 export default function DashboardOverview(){
+ const motionRoot=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  if(!motionRoot.current||!window.matchMedia)return;
+  const mm=gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)",()=>{
+   const ctx=gsap.context(()=>{
+    gsap.fromTo(".db-welcome, .db-priority-grid, .db-learning-session",{y:12,opacity:.72},{y:0,opacity:1,stagger:.08,duration:.42,ease:"power2.out",clearProps:"transform,opacity"});
+   },motionRoot);
+   return()=>ctx.revert();
+  });
+  return()=>mm.revert();
+ },[]);
  const nav=useNavigate(),user=useAuthStore(s=>s.user),[menu,setMenu]=useState(false),budgetLock=useRef(false),[data,setData]=useState<Snapshot>(blank),[refresh,setRefresh]=useState(0),[selected,setSelected]=useState(0),[budget,setBudget]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const reload=useCallback(()=>setRefresh(v=>v+1),[]);
  useEffect(()=>{const controller=new AbortController(),timer=window.setTimeout(()=>controller.abort(),18000);let active=true;setData(blank);
@@ -53,7 +66,7 @@ export default function DashboardOverview(){
  const levelCounts=Array.from({length:6},(_,i)=>measured.filter(s=>s.mastery_level===i||s.mastery_level==="level_"+i).length);
  const firstName=user?.name?.trim().split(/\s+/)[0]||"there";
  const dateLabel=plan?.date?new Date(plan.date+"T12:00:00+05:30").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",timeZone:"Asia/Kolkata"}):"Your personal preparation space";
- return <div className="db-shell"><DeskNav open={menu} onClose={()=>setMenu(false)}/>{menu&&<button aria-label="Close navigation" className="db-backdrop" onClick={()=>setMenu(false)}/>}
+ return <div ref={motionRoot} className="db-shell"><DeskNav open={menu} onClose={()=>setMenu(false)}/>{menu&&<button aria-label="Close navigation" className="db-backdrop" onClick={()=>setMenu(false)}/>}
  <main className="db-content" id="dashboard-content"><header className="db-topbar"><div className="db-breadcrumb"><button className="db-menu-toggle" onClick={()=>setMenu(true)} aria-label="Open navigation" aria-expanded={menu}><Menu size={22}/></button><span>Workspace</span><span className="db-slash">/</span><strong>Today</strong></div><div className="db-actions"><button className="db-icon-button" onClick={reload} aria-label="Refresh dashboard" title="Refresh dashboard"><RefreshCw size={17}/></button><Link className="db-top-settings" to="/prepare?area=profile"><Settings2 size={16}/> Preferences</Link></div></header>
  <div className="db-inner">
  <section className="db-welcome"><div><p className="db-kicker">{dateLabel}</p><h1>Welcome, {firstName}<span>.</span></h1><p>Your next activity and the work that matters today.</p></div><span className="db-live"><i className={data.today.status==="ready"?"db-live-on":data.today.status==="error"?"db-live-error":""}/>{data.today.status==="ready"?"Plan loaded":data.today.status==="error"?"Plan unavailable":"Loading plan"}</span></section>
