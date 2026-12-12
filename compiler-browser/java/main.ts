@@ -27,11 +27,21 @@ addEventListener("message", async (event: MessageEvent) => {
   let timer: ReturnType<typeof setTimeout>;
   let stdout = "", stderr = "", phase = "loading";
   const start = performance.now();
+  const profile: Record<string, number> = {};
+  let phaseStarted = start;
+  let executionStarted = false;
+  function recordPhase(next: string) {
+    const now = performance.now();
+    profile[phase + "Ms"] = (profile[phase + "Ms"] || 0) + Math.round(now - phaseStarted);
+    phaseStarted = now; phase = next;
+  }
   function finish(type: "result" | "unavailable", exit_code = 1, compile_error?: string) {
     if (finished) return;
     finished = true;
     clearTimeout(timer);
     worker?.terminate();
+    recordPhase("finished");
+    parent.postMessage({protocol,type:"runtime-profile",id:m.id,language:"java",phases:profile},event.origin);
     parent.postMessage({protocol, type, id:m.id, result:{success:exit_code===0 && !compile_error,
       stdout, stderr, exit_code, compile_error, execution_time:(performance.now()-start)/1000}},event.origin);
   }
@@ -45,18 +55,19 @@ addEventListener("message", async (event: MessageEvent) => {
   parent.postMessage({protocol, type:"phase", id:m.id, phase:"initializing"},event.origin);
   deadline(240000);
   try {
-    const [url, assets] = await Promise.all([loadWorker(),loadRuntime(21,({loaded,total}) => {
+    const [url, assets] = await Promise.all([loadWorker().then(value => { profile.workerAssetLoadMs = Math.round(performance.now()-start); return value; }),loadRuntime(21,({loaded,total}) => {
       parent.postMessage({protocol, type:"runtime-progress", id:m.id, loaded, total}, event.origin);
-    },"java")]);
+    },"java").then(value => { profile.jdkAssetLoadMs = Math.round(performance.now()-start); return value; })]);
     if (finished) return;
     worker = new Worker(url,{type:"module"});
     worker.onerror = () => finish("unavailable");
+    worker.onmessageerror = () => finish("unavailable");
     worker.onmessage = ({data:e}:MessageEvent<Event>) => {
       if(e.id!==1 || finished) return;
       if(e.type==="phase") {
-        phase=e.phase;
+        if (phase !== e.phase) recordPhase(e.phase);
         parent.postMessage({protocol, type:"phase", id:m.id, phase:e.phase},event.origin);
-        if(phase==="running") deadline(10000);
+        if(phase==="running" && !executionStarted) { executionStarted = true; deadline(10000); }
       } else if(e.type==="output") {
         if(stdout.length+stderr.length+e.text.length>65536) {
           stderr+="\nOutput limit exceeded"; finish("result",1); return;
