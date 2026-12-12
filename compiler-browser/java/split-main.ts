@@ -90,13 +90,13 @@ addEventListener("message", async (event: MessageEvent) => {
   try {
     send(origin,{type:"phase",id:m.id,phase:"initializing"});
     deadline(240000);
+    if(compilerRuns>=20)discardCompiler();
     const reused=Boolean(compiler);
     if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
     const [url,assets]=await retained;
     if(finished)return;
     profile.assetsMs=Math.round(performance.now()-started);
     profile.compilerReused=reused?1:0;
-    if(compilerRuns>=20)discardCompiler();
     const fresh=!compiler;
     compiler??=startWorker(url);
     const compileId=++nextId;

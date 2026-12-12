@@ -90,6 +90,9 @@ try {
     if(!rustSource.includes("request.stdin.as_bytes()")) replaceOnce(rust,"        let config = configuration(&output_id, &written, paths)\n            .main_class(&request.class_name)",
       "        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)");
     if(splitJava){
+      cpSync(join(root,"java/wasm-cache.ts"),join(web,"shared/bountyforge-wasm-cache.ts"));
+      replaceOnce(engine,"import { filesystem, http } from '@bytecodealliance/preview2-shim';","import { filesystem, http } from '@bytecodealliance/preview2-shim';\nimport { compileCachedModule } from './bountyforge-wasm-cache';");
+      replaceOnce(engine,"    return WebAssembly.compile(bytes);","    return compileCachedModule(name, bytes);");
       // Compile-only workers never execute student bytecode. A disposable second
       // worker loads verified class bytes into a fresh VM and virtual filesystem.
       const protocolPath=join(web,"shared/protocol.ts");

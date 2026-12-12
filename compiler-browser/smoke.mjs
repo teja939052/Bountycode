@@ -102,6 +102,7 @@ try {
         result=runEvidence.result;
         check(result);
         if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
+        if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) assert.equal(runEvidence.profile?.compilerReused,1,"Isolation test must actually reuse the compiler");
         const durationMs=Math.round(performance.now()-startedAt);
         evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,progress:runEvidence.progress,phases:runEvidence.phases});
         console.log("PASS",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`);
