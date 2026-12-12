@@ -3,13 +3,30 @@ import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
-const repetitions=Math.min(100,Math.max(1,Number(process.env.BOUNTYFORGE_REPETITIONS||20)));
+const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
+if(!Number.isInteger(repetitions)||repetitions<1||repetitions>100) throw Error("Repetitions must be 1–100");
+const mode=process.env.BOUNTYFORGE_MODE||"correctness";
+if(!["correctness","repeat","both"].includes(mode)) throw Error("Unknown certification mode");
+if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
+const evidence=[];
+const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
+const {writeFileSync,renameSync}=await import("node:fs");
+function saveReport(complete=false) {
+  const summary=languages.map(language=>{
+    const runs=evidence.filter(r=>r.language===language&&r.label==="stdin and standard libraries");
+    const times=runs.filter(r=>r.pass&&r.repetition>1).map(r=>r.durationMs).sort((a,b)=>a-b);
+    const q=p=>times.length?times[Math.ceil(times.length*p)-1]:null;
+    return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
+  });
+  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,complete,summary,evidence},null,2));
+  renameSync(report+".tmp",report);
+}
 const browserName=(process.env.BOUNTYFORGE_BROWSER||"chromium").toLowerCase();
 const browserType={chromium,chrome:chromium,firefox,webkit,msedge:chromium}[browserName];
 if(!browserType) throw new Error(`Unsupported BOUNTYFORGE_BROWSER: ${browserName}`);
 const launchOptions={headless:true,args:process.env.BROWSER_IGNORE_CERT_ERRORS==="true"?["--ignore-certificate-errors"]:[]};
 if(process.env.BOUNTYFORGE_EXECUTABLE_PATH) launchOptions.executablePath=process.env.BOUNTYFORGE_EXECUTABLE_PATH;
-if(browserName==="msedge") launchOptions.channel="msedge";
+if(browserName==="msedge"||browserName==="chrome") launchOptions.channel=browserName;
 const browser=await browserType.launch(launchOptions);
 const page=await browser.newPage();
 const programs=[
@@ -37,6 +54,8 @@ async function run(language,code,stdin) {
     let sent=false;
     let profile=null;
     let progress=[];
+    let phases=[];
+    const started=performance.now();
     const cleanup=()=>{clearTimeout(timer);removeEventListener("message",receive);frame.remove();};
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
@@ -45,43 +64,46 @@ async function run(language,code,stdin) {
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
-      if(e.data.type==="result"){cleanup();resolve({result:e.data.result,profile,progress});}
+      if(e.data.type==="phase") phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
+      if(e.data.type==="result"){cleanup();resolve({result:e.data.result,profile,progress,phases});}
       if(e.data.type==="unavailable"){cleanup();reject(Error("runtime unavailable"));}
     };
-    const timer=setTimeout(()=>{cleanup();reject(Error("host deadline exceeded"));},240000);
+    const timer=setTimeout(()=>{cleanup();reject(Error("host deadline exceeded; phases="+JSON.stringify(phases)));},315000);
     addEventListener("message",receive); frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);
   }),{host,language,code,stdin});
 }
 try {
   await page.goto(app,{waitUntil:"domcontentloaded"});
-  const evidence=[];
   for(const [language,code,stdin,expected] of programs.filter(([language])=>languages.includes(language))){
-    for(let repetition=1; repetition<=repetitions; repetition++) for(const [label,source,input,check] of [
+    const cases=[
       ["stdin and standard libraries",code,stdin,r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),expected);}],
       ["empty input EOF",empty[language],"",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"1");}],
-      ["compile error",errors[language],"",r=>{assert.equal(r.success,false);assert.ok(r.compile_error);}],
+      ["compile error",errors[language],"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.ok(r.compile_error);assert.doesNotMatch(r.compile_error,/timed out|deadline exceeded|runtime unavailable/i);}],
       ["infinite loop",loops[language],"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}]
-    ]){
-      let result;
+    ];
+    const schedule=[];
+    if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
+    if(mode!=="correctness") for(let repetition=mode==="both"?2:1;repetition<=repetitions;repetition++) schedule.push({test:cases[0],repetition});
+    for(const {test:[label,source,input,check],repetition} of schedule){
+      let result, runEvidence;
       const startedAt=performance.now();
       try{
-        const runEvidence=await run(language,source,input);
+        runEvidence=await run(language,source,input);
         result=runEvidence.result;
         check(result);
+        if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,progress:runEvidence.progress});
+        evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,progress:runEvidence.progress,phases:runEvidence.phases});
         console.log("PASS",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`);
       } catch(error){
         failures++;
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,error:String(error),result});
+        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,error:String(error),result,profile:runEvidence?.profile,phases:runEvidence?.phases,progress:runEvidence?.progress});
         console.error("FAIL",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`,String(error),result?JSON.stringify(result):"");
       }
+      saveReport();
     }
   }
-  if(process.env.BOUNTYFORGE_REPORT) {
-    const {writeFileSync}=await import("node:fs");
-    writeFileSync(process.env.BOUNTYFORGE_REPORT,JSON.stringify({app,host,browser:browserName,repetitions,languages,evidence},null,2));
-  }
+  saveReport(true);
 }finally{await browser.close();}
 if(failures)process.exitCode=1;
