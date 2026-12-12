@@ -6,7 +6,7 @@ type Props={id:string;values:Record<string,number>;before:Frame;after:Frame;phas
 export const networkSceneIds=Object.freeze([
  ...["handshake","ack","retransmit","half-close","receive-window"].map(x=>"cn-tcp-"+x),
  ...["prefix","size","network","broadcast"].map(x=>"cn-cidr-"+x),
- ...["mac-learn","unknown-flood","vlan","spanning-tree","dns-a","dns-aaaa","dns-cname","dns-recursive","dns-ptr","dhcp-discover","dhcp-offer","dhcp-request","dhcp-ack","http-get","http-put","http-post","http-patch","http-created","http-unauthenticated","http-forbidden","http-not-found"].map(x=>"cn-protocol-"+x)
+ ...["mac-learn","unknown-flood","vlan","spanning-tree","dns-a","dns-aaaa","dns-cname","dns-ptr","dhcp-offer","dhcp-request","dhcp-ack","http-get","http-put","http-post","http-patch","http-created","http-unauthenticated","http-forbidden","http-not-found"].map(x=>"cn-protocol-"+x)
 ]);
 const read=(f:Frame,k:string)=>f.cells.find(c=>c.label===k)?.value;
 const trim=(s:string,n=24)=>s.length>n?s.slice(0,n-1)+"…":s;
@@ -38,13 +38,13 @@ export default function NetworkProtocolScene({id,values:v,before,after,phase,ini
    const reached=(f:Frame)=>{const raw=f.output??read(f,"Reached ports");if(raw!==undefined)return raw.split(",").map(Number).filter(Number.isFinite);return f.cells.filter(c=>c.value==="send").map(c=>Number(c.label.split(" ").at(-1)))};
    const out=reached(after),currentReached=reached(cur),forwarding=suffix!=="mac-learn"&&out.length>0;
    picture=<>{portPoints.map((at,i)=><Link key={i} a={at} b={sw} muted={i+1!==source&&!currentReached.includes(i+1)}/>)}<Node at={sw} label="Switch" color={purple}/>{portPoints.map((at,i)=><Node key={i} at={at} label={"Port "+(i+1)} color={i+1===source?blue:currentReached.includes(i+1)?teal:"#94a3b8"}/>)}{source>=1&&source<=4&&<Packet a={portPoints[source-1]} b={sw} p={Math.min(1,p*2)} label="frame" opacity={p<.5?1:0}/>}
-   {forwarding&&p>.5&&out.map(i=><Packet key={i} a={sw} b={portPoints[i-1]} p={(p-.5)*2} label="frame"/>)}<Result width={width} y={234} value={cur.output??read(cur,"Reached ports")??read(cur,"MAC M")??"Inspect eligible ports"}/></>;
+   {forwarding&&p>.5&&out.filter(i=>i>=1&&i<=4).map(i=><Packet key={i} a={sw} b={portPoints[i-1]} p={(p-.5)*2} label="frame"/>)}<Result width={width} y={234} value={cur.output??read(cur,"Reached ports")??read(cur,"MAC M")??"Inspect eligible ports"}/></>;
   }
  }else if(id.startsWith("cn-tcp-")||suffix.startsWith("http-")||suffix.startsWith("dhcp-")||suffix.startsWith("dns-")){
   const tcp=id.startsWith("cn-tcp-"),http=suffix.startsWith("http-"),dns=suffix.startsWith("dns-"),window=tcp&&suffix==="receive-window";
   const headline=after.title,terminal=headline==="Result",same=before.title===after.title;
   // Explicit protocol stages only. A summary frame never creates an extra packet.
-  const response=tcp?/ACK|acknowledge|Server still sends|Complete/.test(headline)&&headline!=="SYN":http?headline==="Response":dns?/Answer|Resolve|Question/.test(headline):/OFFER|Response/.test(headline);
+  const response=tcp?(suffix==="handshake"?headline==="SYN-ACK":/ACK|acknowledge|Server still sends|Complete/.test(headline)&&headline!=="SYN"):http?headline==="Response":dns?/Answer|Resolve|Question/.test(headline):/OFFER|Response/.test(headline);
   const label=tcp?headline==="SYN-ACK"?"SYN-ACK":/ACK|acknowledge|Complete/.test(headline)?"ACK":/FIN/.test(headline)?"FIN":"DATA":http?headline==="Response"?"HTTP "+(read(after,"Status")??""):suffix.slice(5).toUpperCase():dns?"DNS":headline==="Response"?read(after,"Response")??"reply":headline;
   const drop=tcp&&suffix==="retransmit"&&headline==="Network"&&v.loss===1;
   const canMove=!same&&!terminal&&(!dns||/Query|Answer|Resolve|Question|PTR/.test(headline))&&(!window||headline==="Send new data");
