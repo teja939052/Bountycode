@@ -36,3 +36,5 @@ Follow-up: page-hit metadata changes no longer launch a replacement token. Round
 Network review scenes: TCP exchange and window, IPv4 bit masks, switch ports/VLAN/blocked topology, DNS, DHCP and HTTP. The packet scene is a conceptual model of the existing trace, not a network capture. Unsupported security/routing/cache decisions deliberately retain the review fallback. Source and geometry browser validation remains pending.
 
 Added indexed algorithm track/obstacle grid, dependency closure and selected Git history diagrams. Existing sources and lesson identities retained. Network corrections narrow the conceptual protocol visualizations. Preview only, no production release.
+
+Added object/reference, method selection, observer and proxy compositions, plus explicit transaction/recovery event lanes. The transaction picture uses only unlocked trace frames. These scenes remain formative and review-gated.
