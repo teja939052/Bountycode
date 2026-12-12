@@ -73,7 +73,11 @@ addEventListener("message", async (event: MessageEvent) => {
       if(e.type==="phase") {
         if (phase !== e.phase) recordPhase(e.phase);
         parent.postMessage({protocol, type:"phase", id:m.id, phase:e.phase},event.origin);
-        if(phase==="compiling" && !compilationStarted && !executionStarted) { compilationStarted = true; deadline(90000); }
+        // The certification baseline shows occasional compiler JVM startup/compile
+        // phases just above 90s. Keep the bounded outer preparation deadline, but
+        // give diagnostics a measured 120s window so valid programs are not
+        // misclassified as compilation failures at the observed p95.
+        if(phase==="compiling" && !compilationStarted && !executionStarted) { compilationStarted = true; deadline(120000); }
         if(phase==="running" && !executionStarted) { executionStarted = true; deadline(10000); }
       } else if(e.type==="output") {
         if(stdout.length+stderr.length+e.text.length>65536) {
