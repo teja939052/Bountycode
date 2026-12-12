@@ -1,70 +1,25 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect,useLayoutEffect,useRef,useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, Menu, Pause, Play, RotateCcw, X } from "lucide-react";
+import { ArrowDown,ArrowRight,ArrowUpRight,Menu,X,Check } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BrandIdentity } from "../components/brand/BrandIdentity";
-import { SignatureMotion } from "../components/brand/SignatureMotion";
-import useAuthStore from "../store/authStore";
+import { MemoryTheatre } from "../components/landing/MemoryTheatre";
 import GoogleOneTap from "../components/landing/GoogleOneTap";
-import { compare, initialSearch, shelf } from "../components/landing/launchModel";
-import { sampleSession, languages, examples } from "../components/landing/studioModel";
-import CaptainConcept from "../components/learning/CaptainConcept";
+import useAuthStore from "../store/authStore";
+import { sampleSession } from "../components/landing/studioModel";
 import "./LaunchLanding.css";
+import "./BountyEditorial.css";
 
-const Orbit = lazy(() => import("../components/landing/LearningOrbit"));
-const stages = [
-  { label: "01 / Understand", title: "Make it click.", copy: "See why a concept works before writing the code.", color: "#597a6c" },
-  { label: "02 / Practice", title: "Make it yours.", copy: "Recognize a pattern, try it, and learn from the result.", color: "#ca9850" },
-  { label: "03 / Prepare", title: "Make it count.", copy: "Connect what you learn to your placement goals.", color: "#4c6c91" },
-];
-const companies = ["TCS", "Infosys", "Wipro", "Accenture", "Cognizant", "Capgemini", "HCLTech", "Tech Mahindra"];
-const areas = [
-  ["01", "Programming", "Variables, control flow, functions and OOP."],
-  ["02", "Data structures", "Arrays, strings, trees and reusable problem-solving patterns."],
-  ["03", "Aptitude & reasoning", "Quantitative, logical and verbal preparation."],
-  ["04", "Core computer science", "SQL, DBMS, operating systems and networks."],
-];
-function Brand(){return <BrandIdentity/>}
-function useFeedback<T extends HTMLElement>(value: unknown) {
-  const ref = useRef<T>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
-    let active = true;
-    let animation: { cancel: () => void } | undefined;
-    void import("animejs").then(({ animate }) => {
-      if (active) animation = animate(el, { opacity: [0.7, 1], translateY: [5, 0], duration: 300, ease: "outQuad" });
-    }).catch(() => {});
-    return () => { active = false; animation?.cancel(); el.style.removeProperty("opacity"); el.style.removeProperty("transform"); };
-  }, [value]);
-  return ref;
-}
-function SearchLab() {
-  const [target, setTarget] = useState(77);
-  const [state, setState] = useState(initialSearch);
-  const feedback = useFeedback<HTMLDivElement>(state);
-  return <div className="bs-lab">
-    <div className="bs-window"><span><i/><i/><i/></span><span>LAB / 01</span><span>Binary search</span></div>
-    <div className="bs-lab-body">
-      <div className="bs-lab-heading"><div><span className="bs-tag">PATTERN / DIVIDE & CONQUER</span><h3>Find the number.</h3></div><label>Target <select value={target} onChange={e => { setTarget(Number(e.target.value)); setState(initialSearch()); }}>{[...shelf,17].map(n => <option key={n} value={n}>{n}</option>)}</select></label></div>
-      <p>Every comparison removes half of the remaining search space (approximately).</p>
-      <div className="bs-array" aria-label="Sorted array">{shelf.map((n,i) => <div key={n} className={["bs-cell", i<state.lo||i>state.hi?"is-discarded":"", state.mid===i?"is-middle":"", state.found&&state.mid===i?"is-found":""].join(" ")}><small>{String(i).padStart(2,"0")}</small><b>{n}</b></div>)}</div>
-      <div ref={feedback} className="bs-feedback" aria-live="polite"><span>{state.found ? "Found at index "+state.mid+"." : state.finished ? "Target not present." : state.mid === null ? "Start with the full sorted array." : "Compared "+shelf[state.mid]+". Keep indices "+state.lo+"–"+state.hi+"."}</span><strong>{state.count} comparisons</strong></div>
-      <div className="bs-lab-actions"><button className="bs-primary" disabled={state.finished} onClick={()=>setState(s=>compare(target,s))}>Compare middle <ChevronRight size={18}/></button><button className="bs-secondary" onClick={()=>setState(initialSearch())}><RotateCcw size={16}/> Reset</button></div>
-      <small className="bs-note">Interactive sample · no account or progress credit required.</small>
-    </div>
-  </div>;
-}
-function LanguageStudio() {
-  const [language,setLanguage]=useState<(typeof languages)[number]>("Python");
-  const [answer,setAnswer]=useState<number|null>(null);
-  const ref=useFeedback<HTMLDivElement>(language);
-  return <div className="bs-code">
-    <div className="bs-code-tabs" aria-label="Sample programming language">{languages.map(l=><button key={l} aria-pressed={language===l} onClick={()=>{setLanguage(l);setAnswer(null)}}>{l}</button>)}</div>
-    <div ref={ref}><pre aria-label={language+" sample code"}><code>{examples[language]}</code></pre></div>
-    <div className="bs-predict"><strong>What will this print?</strong><div>{[3,6,10].map(n=><button key={n} aria-pressed={answer===n} onClick={()=>setAnswer(n)}>{n}</button>)}</div><p aria-live="polite">{answer===null?"Predict the output before checking.":answer===6?"Exactly. 0 + 1 + 2 + 3 = 6.":"Try again: the loop visits 0, 1, 2 and 3."}</p></div>
-  </div>;
+const companies=["TCS","Infosys","Wipro","Accenture","Cognizant","Capgemini","HCLTech","Tech Mahindra"];
+function useFeedback<T extends HTMLElement>(value:unknown){
+ const ref=useRef<T>(null);
+ useLayoutEffect(()=>{
+  if(!ref.current||!window.matchMedia||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const ctx=gsap.context(()=>gsap.fromTo(ref.current,{opacity:.65,y:5},{opacity:1,y:0,duration:.25,clearProps:"opacity,transform"}),ref);
+  return()=>ctx.revert();
+ },[value]);
+ return ref;
 }
 function CompanyStudio({start}:{start:string}) {
   const [company,setCompany]=useState(companies[0]);
@@ -90,54 +45,53 @@ function PlanStudio() {
     <small className="bs-note">Sample allocation only. Your signed-in planner uses your actual learning evidence and availability.</small>
   </div>;
 }
-export default function LaunchLanding() {
-  const root=useRef<HTMLDivElement>(null);
-  const user=useAuthStore(s=>s.user);
-  const start=user?"/dashboard":"/register";
-  const [mode,setMode]=useState(0),[paused,setPaused]=useState(false),[menu,setMenu]=useState(false);
-  const stageRef=useFeedback<HTMLDivElement>(mode);
-  useLayoutEffect(()=>{
-    if (!window.matchMedia) return;
-    gsap.registerPlugin(ScrollTrigger);
-    const mm=gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)",()=>{
-      const ctx=gsap.context(()=>{
-        gsap.timeline({defaults:{ease:"power3.out"}})
-          .fromTo(".bs-hero-line",{yPercent:102,opacity:.65},{yPercent:0,opacity:1,duration:.85,stagger:.14,clearProps:"transform,opacity"})
-          .fromTo("[data-bs-intro]",{y:16,opacity:.55},{y:0,opacity:1,duration:.6,stagger:.085,clearProps:"transform,opacity"},"-.58")
-          .fromTo(".bs-hero-art",{scale:.97,opacity:.55},{scale:1,opacity:1,duration:.75,clearProps:"transform,opacity"},"-.55");
-        gsap.fromTo(".bs-scroll-progress",{scaleX:0},{scaleX:1,ease:"none",scrollTrigger:{trigger:root.current ?? undefined,start:"top top",end:"bottom bottom",scrub:true}});
-        gsap.utils.toArray<HTMLElement>(".bs-area-list article").forEach((el,i)=>{
-          gsap.fromTo(el,{y:16,opacity:.7},{y:0,opacity:1,duration:.48,delay:i*.07,clearProps:"transform,opacity",scrollTrigger:{trigger:el,start:"top 90%",once:true}});
-        });
-        gsap.utils.toArray<HTMLElement>("[data-bs-reveal]").forEach(el=>{
-          gsap.fromTo(el,{y:28,opacity:.55},{y:0,opacity:1,duration:.65,ease:"power2.out",clearProps:"all",scrollTrigger:{trigger:el,start:"top 92%",once:true}});
-        });
-        gsap.utils.toArray<HTMLElement>(".bs-section-index").forEach(el=>{
-          gsap.fromTo(el,{x:-12},{x:0,ease:"none",scrollTrigger:{trigger:el,start:"top bottom",end:"top 35%",scrub:true}});
-        });
-      },root);
-      return ()=>ctx.revert();
-    });
-    return ()=>mm.revert();
-  },[]);
-  const nav=[["Learning","#learning"],["Company prep","#companies"],["Daily plan","#planner"]];
-  return <div className="bs-shell" ref={root}>
-    <div className="bs-scroll-progress" aria-hidden="true"/><a className="bs-skip" href="#bs-main">Skip to content</a>
-    <GoogleOneTap/>
-    <header className="bs-header"><nav aria-label="Main navigation" className="bs-bound bs-nav"><Brand/><div className={"bs-nav-links "+(menu?"is-open":"")}>{nav.map(([label,url])=><a key={url} href={url} onClick={()=>setMenu(false)}>{label}</a>)}{!user&&<Link className="bs-mobile-signin" to="/login" onClick={()=>setMenu(false)}>Sign in</Link>}</div><div className="bs-nav-actions">{!user&&<Link className="bs-signin" to="/login">Sign in</Link>}<Link className="bs-primary" to={start}>{user?"Dashboard":"Get started"} <ArrowUpRight size={16}/></Link><button className="bs-menu" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div></nav></header>
-    <main id="bs-main">
-      <section className="bs-hero bs-bound">
-        <div className="bs-hero-copy"><span className="bs-tag" data-bs-intro><i/> A STUDIO FOR ENGINEERING MINDS</span><h1><span className="bs-line-mask"><span className="bs-hero-line">Learn to think.</span></span><span className="bs-line-mask"><em className="bs-hero-line">Not just code.</em></span></h1><p data-bs-intro>From your first line of code to company-focused preparation. Understand the ideas, practise the patterns, and know what to work on next.</p><div className="bs-hero-actions" data-bs-intro><Link to={start} className="bs-primary">{user?"Continue learning":"Start learning"} <ArrowRight size={20}/></Link><Link to={start} className="bs-secondary"><Play size={17}/> Explore the curriculum</Link></div><div className="bs-hero-meta" data-bs-intro><span><i/>01 — UNDERSTAND</span><span><i/>02 — APPLY</span><span><i/>03 — REFINE</span></div></div>
-        <div className="bs-hero-art"><div className="bs-art-top"><span>FIG. 01 / THE LEARNING ORBIT</span><button className="bs-motion" aria-pressed={paused} aria-label={paused?"Resume orbit motion":"Pause orbit motion"} onClick={()=>setPaused(p=>!p)}>{paused?<Play size={17}/>:<Pause size={17}/>}</button></div><div className="bs-orbit-stage"><div className="bs-orbit-grid"/><Suspense fallback={<div className="bs-orbit-loading"><SignatureMotion variant="landing"/></div>}><Orbit mode={mode} paused={paused}/></Suspense><span className="bs-coordinate bs-coordinate-a">A / CONCEPT</span><span className="bs-coordinate bs-coordinate-b">B / PATTERN</span><span className="bs-coordinate bs-coordinate-c">C / GOAL</span></div><div className="bs-stage-tabs" aria-label="Learning stages">{stages.map((s,i)=><button key={s.label} aria-pressed={mode===i} onClick={()=>setMode(i)}><i style={{background:s.color}}/>{s.label}</button>)}</div><div className="bs-stage-caption" ref={stageRef}><strong>{stages[mode].title}</strong><p>{stages[mode].copy}</p></div></div>
-      </section>
-      <div className="bs-index-strip"><div className="bs-bound"><span>THE BOUNTYCODE METHOD</span><div>Understand <ArrowRight size={15}/> Apply <ArrowRight size={15}/> Refine</div><a href="#learning">Explore the studio <ArrowDown size={16}/></a></div></div>
-      <section id="learning" className="bs-section bs-bound"><div className="bs-section-index"><span>01</span> THE LEARNING STUDIO</div><div className="bs-section-head" data-bs-reveal><h2>Make the invisible<br/><em>visible.</em></h2><p>Algorithms aren't just lines on a screen. Move through an actual example, see why it works, and build intuition before independent practice.</p></div><div className="bs-learning-grid"><div data-bs-reveal><div className="bs-editorial-note"><span>01 / EXPERIMENT</span><h3>Less memorising.<br/>More discovering.</h3><p>Choose a target and work through the search. The result comes from the algorithm, not a prerecorded animation.</p><Link to={start} className="bs-text-link">Explore more concepts <ArrowUpRight size={18}/></Link></div><CaptainConcept title="Binary search" content={"Imagine finding a word in a dictionary. You open somewhere in the middle, not at page one.\n\nCompare the middle value with your target. Because the array is sorted, one side can be eliminated.\n\nRepeat on the remaining range until the target is found or the range becomes empty."}/></div><div data-bs-reveal><SearchLab/></div></div></section>
-      <section className="bs-language-band"><div className="bs-bound bs-language-grid"><div data-bs-reveal><span className="bs-tag">02 / FROM IDEA TO CODE</span><h2>Four languages.<br/><em>One way to think.</em></h2><p>Choose C, C++, Python or Java. Learn the idea, then understand how your language expresses it.</p><Link to={start} className="bs-text-link">Discover the learning experience <ArrowUpRight size={18}/></Link></div><div data-bs-reveal><LanguageStudio/></div></div></section>
-      <section id="companies" className="bs-section bs-bound"><div className="bs-section-index"><span>02</span> COMPANY PREPARATION</div><div className="bs-section-head" data-bs-reveal><h2>Don't prepare<br/><em>without a direction.</em></h2><p>Choose the companies you want to prepare for. Build transferable skills first, then focus on role-specific preparation rather than starting over for every employer.</p></div><div data-bs-reveal><CompanyStudio start={start}/></div><div className="bs-area-list" data-bs-reveal>{areas.map(([num,title,copy])=><article key={num}><span>{num}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></section>
-      <section id="planner" className="bs-planning-band"><div className="bs-bound bs-planning-grid"><div data-bs-reveal><div className="bs-section-index"><span>03</span> THE DAILY PLAN</div><h2>Small steps.<br/><em>Real progress.</em></h2><p>Set aside the time you have, learn something new, apply it and revisit what needs attention. Your progress should reflect what you actually understand.</p><div className="bs-proof"><Check size={20}/> Learn before independent assessment</div><div className="bs-proof"><Check size={20}/> Review and retest based on evidence</div><Link to={start} className="bs-text-link">Open your learning workspace <ArrowUpRight size={18}/></Link></div><div data-bs-reveal><PlanStudio/></div></div></section>
-      <section className="bs-end bs-bound" data-bs-reveal><div className="bs-end-mark" aria-hidden="true"><img src="/bountycode-knot.png" alt="" width={112} height={103}/></div><div><span className="bs-tag">THE NEXT MOVE IS YOURS</span><h2>Start with<br/>understanding.</h2><p>Build the skills behind the answers.</p></div><div className="bs-end-actions"><Link to={start} className="bs-primary">{user?"Open dashboard":"Start my journey"} <ArrowRight size={20}/></Link><Link to={start} className="bs-secondary">Explore learning <ArrowUpRight size={17}/></Link></div></section>
-    </main>
-    <footer className="bs-footer bs-bound"><Brand/><span>Made for engineering students. Built around understanding.</span><div><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link></div></footer>
-  </div>;
+
+const disciplines=[
+ ["01","Computational thinking","Learn to break problems into steps, before learning a language.","CT"],
+ ["02","Programming","C, C++, Python and Java. Follow the code as it changes memory.","{ }"],
+ ["03","Problem solving","Arrays, trees, graphs and the patterns connecting them.","DS"],
+ ["04","Core CS","Understand databases, operating systems and computer networks.","CS"],
+ ["05","Placement preparation","Aptitude, reasoning, verbal skills and company-focused practice.","OA"]
+];
+export default function LaunchLanding(){
+ const root=useRef<HTMLDivElement>(null),user=useAuthStore(s=>s.user),[menu,setMenu]=useState(false);
+ const start=user?"/dashboard":"/register";
+ useLayoutEffect(()=>{
+  if(!window.matchMedia)return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm=gsap.matchMedia();
+  mm.add("(prefers-reduced-motion: no-preference)",()=>{
+   const ctx=gsap.context(()=>{
+    gsap.timeline({defaults:{ease:"power3.out"}})
+     .fromTo(".be-headline span",{yPercent:90,opacity:.35},{yPercent:0,opacity:1,duration:.75,stagger:.09,clearProps:"transform,opacity"})
+     .fromTo(".be-intro-copy",{y:9,opacity:.6},{y:0,opacity:1,duration:.45,clearProps:"transform,opacity"},"-.4")
+     .fromTo(".be-theatre-wrap",{y:20,opacity:.65},{y:0,opacity:1,duration:.62,clearProps:"transform,opacity"},"-.5");
+    gsap.utils.toArray<HTMLElement>("[data-editorial-reveal]").forEach(el=>gsap.fromTo(el,{y:18,opacity:.6},{y:0,opacity:1,duration:.55,clearProps:"transform,opacity",scrollTrigger:{trigger:el,start:"top 93%",once:true}}));
+    gsap.fromTo(".be-road-line",{scaleY:0},{scaleY:1,ease:"none",scrollTrigger:{trigger:".be-road",start:"top 80%",end:"bottom 45%",scrub:true}});
+   },root);
+   return()=>ctx.revert();
+  });
+  return()=>mm.revert();
+ },[]);
+ useEffect(()=>{if(!menu)return;const close=(e:KeyboardEvent)=>{if(e.key==="Escape")setMenu(false)};window.addEventListener("keydown",close);return()=>window.removeEventListener("keydown",close)},[menu]);
+ return <div ref={root} className="be-site">
+  <a className="be-skip" href="#be-main">Skip to content</a><GoogleOneTap/>
+  <header className="be-header"><nav aria-label="Main navigation" className="be-bound be-nav">
+   <BrandIdentity/><div className={"be-nav-links"+(menu?" be-open":"")}><a href="#learn" onClick={()=>setMenu(false)}>Curriculum</a><a href="#companies" onClick={()=>setMenu(false)}>Placements</a><a href="#planner" onClick={()=>setMenu(false)}>Study plan</a><Link to="/pricing" onClick={()=>setMenu(false)}>Pricing</Link>{!user&&<Link className="be-mobile-login" to="/login">Sign in</Link>}</div>
+   <div className="be-nav-actions">{!user&&<Link className="be-login" to="/login">Sign in</Link>}<Link className="be-button be-button-small" to={start}>{user?"Dashboard":"Join BountyCode"}<ArrowUpRight size={16}/></Link><button className="be-menu" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
+  </nav></header>
+  <main id="be-main">
+   <section className="be-hero be-bound">
+    <div className="be-masthead"><span><i/> ENGINEERING, MADE UNDERSTANDABLE.</span><span>01 / THE EXPERIENCE</span></div>
+    <div className="be-intro"><h1 className="be-headline"><span>See how</span><span>code <em>thinks.</em></span></h1><div className="be-intro-copy"><p>Don't just read an algorithm. Change the input, watch what happens in memory, and discover why the answer works.</p><div><Link className="be-button" to={start}>{user?"Open your workspace":"Start learning"}<ArrowRight size={19}/></Link><a className="be-plain" href="#learn">What you'll learn <ArrowDown size={16}/></a></div></div></div>
+    <div className="be-theatre-wrap"><MemoryTheatre/><aside className="be-annotation"><span>01 — TRY IT YOURSELF</span><p>Pick a number.<br/>Make a decision.<br/>Watch the search change.</p><small>No signup needed for this example.</small></aside></div>
+   </section>
+   <section className="be-method" data-editorial-reveal><div className="be-bound"><span>THE DIFFERENCE</span><h2>Knowing the answer<br/>is not <em>understanding it.</em></h2><p>Learn the idea, predict what happens, run through it, then test yourself without help. Revisit the gaps that your practice reveals.</p><div className="be-method-flow">{["Understand","Predict","Apply","Assess","Repair"].map((n,i)=><div key={n}><small>0{i+1}</small><strong>{n}</strong>{i<4&&<ArrowRight size={18}/>}</div>)}</div></div></section>
+   <section className="be-curriculum be-bound" id="learn"><div className="be-section-intro" data-editorial-reveal><span>02 / CURRICULUM</span><h2>From first principles<br/>to your first offer.</h2><p>A connected curriculum for engineering students, not a scattered collection of questions.</p></div><div className="be-road"><div className="be-road-line" aria-hidden="true"/>{disciplines.map(([n,title,description,symbol])=><article data-editorial-reveal key={n}><span className="be-road-number">{n}</span><div><h3>{title}</h3><p>{description}</p></div><span className="be-road-symbol" aria-hidden="true">{symbol}</span></article>)}</div><Link to={start} className="be-button">Explore your learning path <ArrowUpRight size={18}/></Link></section>
+   <section id="companies" className="be-bound be-section"><div className="be-section-intro" data-editorial-reveal><span>03 / CAREER DIRECTION</span><h2>Prepare for the<br/>company you want.</h2><p>Build transferable skills first, then practise toward a target role.</p></div><div className="bs-shell be-embedded" data-editorial-reveal><CompanyStudio start={start}/></div></section>
+   <section id="planner" className="be-bound be-section be-plan"><div className="be-section-intro" data-editorial-reveal><span>04 / THE DAILY WORK</span><h2>Make every study<br/>session count.</h2><p>Plan around your available time. Use recorded evidence to revisit what needs attention.</p><div className="be-plan-proof"><Check size={18}/> Independent assessments and targeted revision</div></div><div className="bs-shell be-embedded" data-editorial-reveal><PlanStudio/></div></section>
+   <section className="be-end"><div className="be-bound"><p>THE FIRST STEP IS YOURS.</p><h2>Make it click.</h2><Link className="be-button" to={start}>{user?"Continue learning":"Start your journey"} <ArrowRight size={20}/></Link></div></section>
+  </main>
+  <footer className="be-bound be-footer"><BrandIdentity/><span>Built for engineering students.</span><div><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link></div></footer>
+ </div>
 }
