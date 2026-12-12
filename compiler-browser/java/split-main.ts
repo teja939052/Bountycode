@@ -37,8 +37,9 @@ addEventListener("message", async (event: MessageEvent) => {
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
   const origin=event.origin;
   if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true}); return; }
-  if (m.type!=="run" || m.language!=="java" || typeof m.id!=="string" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000) return;
-  if(busy) { send(origin,{type:"unavailable",id:m.id}); return; }
+  const prefetch=m.type==="prefetch";
+  if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && (m.type!=="run" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
+  if(busy) { send(origin,{type:prefetch?"prefetch-failed":"unavailable",id:m.id}); return; }
   busy=true;
   clearTimeout(idle);
   let execution: Worker | undefined;
@@ -67,7 +68,8 @@ addEventListener("message", async (event: MessageEvent) => {
     busy=false;
     idle=setTimeout(()=>{discardCompiler();retained=undefined;},60000);
     send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
-    send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000}});
+    if(prefetch) send(origin,{type:type==="result"&&exit===0?"prefetch-ready":"prefetch-failed",id:m.id});
+    else send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000}});
   }
   function deadline(ms: number, preparation=true) {
     clearTimeout(timer);
@@ -92,6 +94,7 @@ addEventListener("message", async (event: MessageEvent) => {
     deadline(240000);
     if(compilerRuns>=20)discardCompiler();
     const reused=Boolean(compiler);
+    if(prefetch && reused){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
     const [url,assets]=await retained;
     if(finished)return;
@@ -121,6 +124,7 @@ addEventListener("message", async (event: MessageEvent) => {
       } else if(e.type==="done") {
         if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
         compilerRuns++;
+        if(prefetch){finish("result",0,undefined,true);return;}
         // No student execution has taken place in this worker.
         compiler!.onmessage=null;
         phaseChange("executionLoading","initializing");deadline(240000);
@@ -137,7 +141,7 @@ addEventListener("message", async (event: MessageEvent) => {
         compiled=undefined;
       }
     });
-    post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source:m.code,stdin:"",emitClassFiles:true},fresh?assets:undefined);
+    post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source:prefetch?"public class Main { public static void main(String[] args) {} }":m.code,stdin:"",emitClassFiles:true},fresh?assets:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });
 for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true});

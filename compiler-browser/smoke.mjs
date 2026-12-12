@@ -56,24 +56,29 @@ async function run(language,code,stdin) {
     frame.hidden=true;
     if(!existing)frame.src=host+(language==="java"?"/ristretto/bountyforge/index.html":"/bountyforge/index.html");
     let sent=false;
+    let handshake;
+    let helloRetry;
     let profile=null;
     let progress=[];
     let phases=[];
     const started=performance.now();
-    const cleanup=(discard=false)=>{clearTimeout(timer);removeEventListener("message",receive);if(!reuse||discard)frame.remove();};
+    const cleanup=(discard=false)=>{clearTimeout(timer);clearTimeout(handshake);clearInterval(helloRetry);removeEventListener("message",receive);if(!reuse||discard)frame.remove();};
+    const fail=(error)=>{cleanup(true);resolve({error,profile,progress,phases});};
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if(reuse&&e.data.javaSplitWorkers!==true){cleanup(true);reject(Error("Split Java runtime not deployed"));return;}sent=true;frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
+      if(e.data.type==="ready"&&!sent){if(reuse&&e.data.javaSplitWorkers!==true){fail("Split Java runtime not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
       if(e.data.type==="phase") phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
       if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124);resolve({result:e.data.result,profile,progress,phases});}
-      if(e.data.type==="unavailable"){cleanup(true);reject(Error("runtime unavailable"));}
+      if(e.data.type==="unavailable"){fail("runtime unavailable");}
     };
-    const timer=setTimeout(()=>{cleanup(true);reject(Error("host deadline exceeded; phases="+JSON.stringify(phases)));},315000);
+    const timer=setTimeout(()=>fail("host deadline exceeded"),315000);
+    handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
+    helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
   }),{host,language,code,stdin,splitJava});
 }
 try {
@@ -100,6 +105,7 @@ try {
         const variant=language==="java"&&label==="stdin and standard libraries"&&repetition>1?source+"\n// certification "+repetition:source;
         runEvidence=await run(language,variant,input);
         result=runEvidence.result;
+        if(runEvidence.error)throw Error(runEvidence.error);
         check(result);
         if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
         if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) assert.equal(runEvidence.profile?.compilerReused,1,"Isolation test must actually reuse the compiler");

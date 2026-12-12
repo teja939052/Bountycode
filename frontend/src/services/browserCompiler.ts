@@ -93,27 +93,38 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
   });
 }
 export function prepareBrowserRuntime(language: string, signal?: AbortSignal): Promise<void> {
-  if (language !== "c" && language !== "cpp") return Promise.resolve();
+  if (language !== "c" && language !== "cpp" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
+  if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const id = crypto.randomUUID();
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
     let settled = false;
+    let sent = false;
     const timer = window.setTimeout(() => finish(new Error("Browser runtime preparation timed out.")), 240000);
+    const cancel = () => finish(new Error("Run cancelled."));
     const finish = (error?: Error) => {
       if (settled) return;
       settled = true;
       window.clearTimeout(timer);
       window.removeEventListener("message", receive);
+      signal?.removeEventListener("abort", cancel);
       lease.release(Boolean(error));
       if (error) reject(error); else resolve();
     };
     const receive = (event: MessageEvent) => {
-      if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1" || event.data.id !== id) return;
-      if (event.data.type === "ready") lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language}, origin);
-      else if (event.data.type === "prefetch-ready") finish();
+      if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1") return;
+      if (event.data.type === "ready" && !sent) {
+        if (language === "java" && event.data.javaSplitWorkers !== true) { finish(new Error("Java preparation requires the split runtime.")); return; }
+        sent = true;
+        lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language}, origin);
+        return;
+      }
+      if (!sent || event.data.id !== id) return;
+      if (event.data.type === "prefetch-ready") finish();
       else if (event.data.type === "prefetch-failed") finish(new Error("Browser runtime preparation failed."));
     };
     window.addEventListener("message", receive);
+    signal?.addEventListener("abort", cancel, {once:true});
     if (lease.created) lease.frame.addEventListener("load", () => lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"}, origin), {once:true});
     if (!lease.frame.isConnected) document.body.appendChild(lease.frame);
     lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"}, origin);
