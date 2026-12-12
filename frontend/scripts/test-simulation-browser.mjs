@@ -105,3 +105,24 @@ test("binary search showcase dims the discarded half and keeps source and watche
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  }finally{await browser.close()}
 });
+
+test("mission walkthrough and changed-input packet experiment",{timeout:45000},async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+  await page.goto(url);
+  await page.getByRole("combobox",{name:"Fixture lesson"}).selectOption("kinetic.cn.extension.036.v3");
+  await page.getByLabel("Current step explanation").waitFor();
+  const next=page.getByRole("button",{name:"Next mission step"});
+  for(let i=0;i<12&&await next.isVisible();i++)await next.click();
+  await page.getByRole("button",{name:"Your turn: manipulate the picture"}).click();
+  await page.getByRole("spinbutton",{name:"Initial TTL numeric value"}).fill("2");
+  await page.getByRole("spinbutton",{name:"Requested router hops numeric value"}).fill("5");
+  await page.getByPlaceholder("Your prediction").fill("discarded");
+  await page.getByRole("button",{name:"Run experiment"}).click();
+  for(let i=0;i<12&&await next.isVisible();i++)await next.click();
+  await page.getByText("Your prediction matches",{exact:true}).waitFor();
+  assert.equal(await page.locator('[data-primitive="packet-drop"]').count(),1);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }finally{await browser.close()}
+});

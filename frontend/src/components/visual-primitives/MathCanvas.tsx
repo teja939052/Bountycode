@@ -1,3 +1,4 @@
+import type {ReactNode} from "react";
 import type {Frame} from "../learning/foundation-labs/contracts";
 import {clamp01,phaseBetween,springProgress} from "./geometry";
 import {useStageWidth} from "./useStageWidth";
@@ -22,7 +23,7 @@ function Train({x,y,w,color,label,direction=1}:{x:number;y:number;w:number;color
 }
 /** Explicit model adapters. Visual quantities are read from the authored trace or known inputs, not guessed from labels across unrelated concepts. */
 export default function MathCanvas({id,values:v,before,after,phase}:Props){
- const {ref,width}=useStageWidth(),n=Number(id.replace("quant-closure-","")),t=transition(phase),done=phase>=.85,current=done?after:before,w=width-44;let drawing:React.ReactNode;
+ const {ref,width}=useStageWidth(),n=Number(id.replace("quant-closure-","")),t=transition(phase),done=phase>=.85,current=done?after:before,w=width-44;let drawing:ReactNode;
  let heading="QUANTITY LAB",height=220;
  if([45,49,50,51,53,58,67].includes(n)){
   const start=n===45?v.total:n===49||n===53?100:n===50?v.start:n===51?v.cost:n===58?v.p:v.v;

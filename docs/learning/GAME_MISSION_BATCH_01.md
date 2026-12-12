@@ -19,3 +19,6 @@ Existing 20 animated quizzes remain separate. Canonical engine and feature flag 
 
 ## Dedicated domain pictures (first targeted group)
 Added PacketTracer for IPv4 TTL (kinetic.cn.extension.036.v3) and explicit MathCanvas adapters for 15 existing aptitude simulations (45,49,50,51,53,58,59,65,66,67,70,72,73,74,75). These show actual packet movement/drop, changing quantities, proportional split, mixture/dilution, tank flow and moving vehicles. All use the canonical trace cursor and input values. The remaining 284 candidates use the review-level trace picture renderer; they are not claimed to meet the premium domain-animation bar yet. Next mission controls wait for the current trace animation to settle (reduced-motion remains immediate; seeking to the revealed endpoint is allowed). Full browser verification pending.
+
+### Tests added
+Batch identity/registry and trace-boundary test; component-level packet TTL cases (64 combinations), math adapter default/boundary rendering, and a real-browser changed-input packet mission walkthrough. These tests are authored, not executed in this environment. GitHub DNS prevents cloning for the full build and browser test. No claims of completed runtime checks or publication.

@@ -14,7 +14,7 @@ type Props={demo:Demo;domain:string};
 export default function MissionLab({demo,domain}:Props){
  const theme=themeFor(domain),[values,setValues]=useState(()=>initialValues(demo)),[index,setIndex]=useState(0),[mode,setMode]=useState<"teach"|"experiment">("teach"),[prediction,setPrediction]=useState(""),[committed,setCommitted]=useState(false),[speed,setSpeed]=useState(2),[settled,setSettled]=useState(true);
  const built=useMemo(()=>{try{return {trace:buildTrace(demo,values,"observe"),error:false}}catch{return {trace:[],error:true}}},[demo,values]);
- const trace=built.trace,last=Math.max(0,trace.length-1),step=Math.min(index,last),final=trace[last]?.frame.output,finished=step===last,locked=mode==="experiment"&&!committed;
+ const trace=built.trace,last=Math.max(0,trace.length-1),step=Math.min(index,last),final=last>0?trace[last]?.frame.output:undefined,finished=step===last,locked=mode==="experiment"&&!committed;
  const reset=()=>{setSettled(true);setValues(initialValues(demo));setIndex(0);setMode("teach");setPrediction("");setCommitted(false)};
  const edit=(key:string,value:number)=>{setSettled(true);setIndex(0);setCommitted(false);setPrediction("");setValues(v=>updateControl(demo,v,key,value))};
  const experiment=()=>{setSettled(true);setMode("experiment");setIndex(0);setCommitted(false);setPrediction("")};
