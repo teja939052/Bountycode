@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BountyTriquetra } from "../components/brand/BountyTriquetra";
 import useAuthStore from "../store/authStore";
+import GoogleOneTap from "../components/landing/GoogleOneTap";
 import { compare, initialSearch, shelf } from "../components/landing/launchModel";
 import { sampleSession, languages, examples } from "../components/landing/studioModel";
 import CaptainConcept from "../components/learning/CaptainConcept";
@@ -122,6 +123,7 @@ export default function LaunchLanding() {
   const nav=[["Learning","#learning"],["Company prep","#companies"],["Daily plan","#planner"]];
   return <div className="bs-shell" ref={root}>
     <a className="bs-skip" href="#bs-main">Skip to content</a>
+    <GoogleOneTap/>
     <header className="bs-header"><nav aria-label="Main navigation" className="bs-bound bs-nav"><Brand/><div className={"bs-nav-links "+(menu?"is-open":"")}>{nav.map(([label,url])=><a key={url} href={url} onClick={()=>setMenu(false)}>{label}</a>)}{!user&&<Link className="bs-mobile-signin" to="/login" onClick={()=>setMenu(false)}>Sign in</Link>}</div><div className="bs-nav-actions">{!user&&<Link className="bs-signin" to="/login">Sign in</Link>}<Link className="bs-primary" to={start}>{user?"Dashboard":"Get started"} <ArrowUpRight size={16}/></Link><button className="bs-menu" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div></nav></header>
     <main id="bs-main">
       <section className="bs-hero bs-bound">

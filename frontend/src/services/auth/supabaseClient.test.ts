@@ -86,6 +86,38 @@ describe("Supabase Auth REST client", () => {
     expect(await client.getSupabaseAccessToken()).toBe("test-access");
   });
 
+  it("exchanges a Google One Tap credential and raw nonce via GoTrue, without premature auth notification", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => session() });
+    vi.stubGlobal("fetch", fetchMock);
+    const notify = vi.spyOn(window, "dispatchEvent");
+    const client = await import("./supabaseClient");
+    await client.signInWithGoogleIdToken("google-id-token", "raw-nonce");
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(url).toBe("https://test.supabase.co/auth/v1/token?grant_type=id_token");
+    expect(JSON.parse(options.body)).toEqual({ provider: "google", id_token: "google-id-token", nonce: "raw-nonce" });
+    expect(client.hasSupabaseSession()).toBe(true);
+    expect(notify).not.toHaveBeenCalled();
+  });
+
+  it("rejects rejected Google credentials without creating a local session", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: async () => ({ msg: "Invalid nonce" }) }));
+    const client = await import("./supabaseClient");
+    await expect(client.signInWithGoogleIdToken("token", "wrong-nonce")).rejects.toThrow("Invalid nonce");
+    expect(client.hasSupabaseSession()).toBe(false);
+  });
+
+  it("does not save incomplete or aborted Google sessions", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => ({ access_token: "incomplete" }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => session() });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await expect(client.signInWithGoogleIdToken("token", "nonce")).rejects.toThrow("did not return a session");
+    const controller = new AbortController();
+    controller.abort();
+    await expect(client.signInWithGoogleIdToken("token", "nonce", controller.signal)).rejects.toThrow("cancelled");
+    expect(client.hasSupabaseSession()).toBe(false);
+  });
+
   it("requests a real recovery email through GoTrue", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true, json: async () => ({}),

@@ -43,7 +43,7 @@ function readSession(): SupabaseSession | null {
   } catch { return null; }
 }
 
-function saveSession(value: Record<string, unknown> | null) {
+function saveSession(value: Record<string, unknown> | null, notify = true) {
   const access_token = typeof value?.access_token === "string" ? value.access_token : "";
   const refresh_token = typeof value?.refresh_token === "string" ? value.refresh_token : "";
   const expires_in = Number(value?.expires_in ?? 3600);
@@ -55,7 +55,7 @@ function saveSession(value: Record<string, unknown> | null) {
     if (cached) localStorage.setItem(storageKey, JSON.stringify(cached));
     else localStorage.removeItem(storageKey);
   } catch { /* private browsing may disallow persistence */ }
-  window.dispatchEvent(new CustomEvent("bounty-auth-session"));
+  if (notify) window.dispatchEvent(new CustomEvent("bounty-auth-session"));
 }
 
 export function clearSupabaseSession() { saveSession(null); }
@@ -109,6 +109,21 @@ export async function getSupabaseAccessToken(forceRefresh = false): Promise<stri
     }).finally(() => { refreshPending = null; });
   }
   return (await refreshPending)?.access_token || null;
+}
+
+/** GIS returns a Google ID token; GoTrue verifies the signature, audience and nonce. */
+export async function signInWithGoogleIdToken(idToken: string, nonce: string, signal?: AbortSignal): Promise<void> {
+  if (!idToken || !nonce) throw new Error("Google sign-in is incomplete");
+  const data = await authRequest("/token?grant_type=id_token", {
+    method: "POST", body: JSON.stringify({ provider: "google", id_token: idToken, nonce }), signal,
+  });
+  if (signal?.aborted) throw new Error("Google sign-in was cancelled");
+  if (typeof data.access_token !== "string" || !data.access_token ||
+      typeof data.refresh_token !== "string" || !data.refresh_token) {
+    throw new Error("Google sign-in did not return a session");
+  }
+  // The caller synchronizes the application profile before publishing auth state.
+  saveSession(data, false);
 }
 
 export async function signInWithPassword(email: string, password: string): Promise<string> {
