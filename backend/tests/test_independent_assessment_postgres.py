@@ -37,10 +37,21 @@ async def test_independent_assessment_roundtrip(monkeypatch):
     schema="check_"+uuid4().hex
     try:
         async with engine.connect() as conn:
-            async with conn.begin():
+            async with conn.begin() as outer:
+                identity = (await conn.execute(text(
+                    "SELECT current_database(), current_user, host(inet_server_addr())"
+                ))).one()
+                assert tuple(identity) == ("bountycode_test", "bountyops_test", "127.0.0.1")
                 await conn.execute(text("CREATE SCHEMA "+schema))
-                await conn.execute(text("SET LOCAL search_path TO "+schema+",public"))
-                await conn.run_sync(Base.metadata.create_all)
+                await conn.execute(text("SET LOCAL search_path TO "+schema))
+                assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema
+                assert (await conn.execute(text("SELECT current_schemas(false)"))).scalar_one() == [schema]
+                assert all(t.schema is None for t in Base.metadata.tables.values())
+                await conn.run_sync(lambda sync: Base.metadata.create_all(sync, checkfirst=False))
+                actual = set((await conn.execute(text(
+                    "SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = :schema"
+                ), {"schema": schema})).scalars().all())
+                assert {t.name for t in Base.metadata.tables.values()} <= actual
                 factory=async_sessionmaker(bind=conn,expire_on_commit=False,join_transaction_mode="create_savepoint")
                 async with factory() as db:
                     user=User(email="learner@example.invalid",name="Learner",password_hash="fixture")
@@ -245,6 +256,6 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                             assert (await db.execute(select(func.count()).select_from(model))).scalar_one() == 3
 
                     await db.commit()
-                await conn.execute(text("DROP SCHEMA "+schema+" CASCADE"))
+                await outer.rollback()
     finally:
         await engine.dispose()

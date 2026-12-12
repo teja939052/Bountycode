@@ -1,13 +1,25 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Routes, Route, useLocation } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import useAuthStore from "../store/authStore";
 
 vi.mock("../store/authStore");
 
 function renderWithRouter(ui: React.ReactElement) {
-  return render(<MemoryRouter>{ui}</MemoryRouter>);
+  return render(
+    <MemoryRouter initialEntries={["/protected?tab=practice#today"]}>
+      <Routes>
+        <Route path="/protected" element={ui} />
+        <Route path="/login" element={<LoginDestination />} />
+      </Routes>
+    </MemoryRouter>
+  );
+}
+
+function LoginDestination() {
+  const location = useLocation();
+  return <div>Login destination: {location.state?.returnTo}</div>;
 }
 
 describe("ProtectedRoute", () => {
@@ -31,7 +43,7 @@ describe("ProtectedRoute", () => {
     expect(spinner).toBeInTheDocument();
   });
 
-  it("redirects to /login when no user", () => {
+  it("redirects to /login when no user", async () => {
     vi.mocked(useAuthStore).mockReturnValue({
       user: null,
       loading: false,
@@ -42,6 +54,7 @@ describe("ProtectedRoute", () => {
     });
 
     renderWithRouter(<ProtectedRoute><div>Protected</div></ProtectedRoute>);
+    expect(await screen.findByText("Login destination: /protected?tab=practice#today")).toBeInTheDocument();
     expect(screen.queryByText("Protected")).not.toBeInTheDocument();
   });
 

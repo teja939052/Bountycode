@@ -235,13 +235,9 @@ async def lifespan(app: FastAPI):
         except Exception as e:
             logger.warning(f"Analytics rollup task could not be started: {e}")
 
-        # Start periodic metrics flush (every 5 minutes)
-        try:
-            await request_metrics.start_periodic_flush(300)
-        except Exception as e:
-            logger.warning(f"Metrics flush could not be started: {e}")
+        logger.info("Request metrics enabled (process-local, not persisted)")
         
-        logger.info("PlacementPro API startup complete - all services initialized")
+        logger.info("PlacementPro API startup complete; inspect warnings for degraded services")
 
         yield
         
@@ -251,10 +247,7 @@ async def lifespan(app: FastAPI):
     finally:
         # Shutdown: close all connections
         logger.info("Shutting down PlacementPro API...")
-        try:
-            await request_metrics.stop_periodic_flush()
-        except Exception as e:
-            logger.warning(f"Metrics flush shutdown failed: {e}")
+        # Process-local metrics have no background flush task.
 
         if analytics_rollup_task:
             analytics_rollup_task.cancel()
@@ -666,6 +659,8 @@ async def health():
         },
         "memory_mb": mem_mb,
         "metrics": {
+            "scope": metrics_snap["scope"],
+            "persistent": metrics_snap["persistent"],
             "services": metrics_snap["services"],
             "failures": metrics_snap["failures"],
             "last_error": metrics_snap["last_error"],

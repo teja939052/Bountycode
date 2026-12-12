@@ -889,49 +889,6 @@ class AcademyDiagnosticSessionRepository(RepositoryBase):
 # ACADEMY LEARNING PLAN REPOSITORY
 # ═══════════════════════════════════════════════════════════════════════════
 
-class AcademyLearningPlanRepository(RepositoryBase):
-    """Repository for academy learning plans — replaces academy_learning_plans."""
-
-    async def get_by_user(self, user_id: UUID) -> Optional[AcademyLearningPlan]:
-        result = await self.session.execute(
-            select(AcademyLearningPlan).where(AcademyLearningPlan.user_id == user_id)
-        )
-        return result.scalar_one_or_none()
-
-    async def get_active(self, user_id: UUID) -> Optional[AcademyLearningPlan]:
-        result = await self.session.execute(
-            select(AcademyLearningPlan).where(
-                AcademyLearningPlan.user_id == user_id,
-                AcademyLearningPlan.plan.has_key("generated_at"),
-            )
-        )
-        return result.scalar_one_or_none()
-
-    async def create(
-        self,
-        user_id: UUID,
-        plan: dict,
-    ) -> AcademyLearningPlan:
-        plan_doc = AcademyLearningPlan(
-            user_id=user_id,
-            plan=plan,
-        )
-        self.session.add(plan_doc)
-        await self.flush()
-        return plan_doc
-
-    async def update(
-        self,
-        user_id: UUID,
-        plan: dict,
-    ) -> Optional[AcademyLearningPlan]:
-        plan_doc = await self.get_by_user(user_id)
-        if not plan_doc:
-            return None
-        plan_doc.plan = plan
-        plan_doc.updated_at = datetime.now(timezone.utc)
-        await self.flush()
-        return plan_doc
 
 # ═════════════════════════════════════════════════════════════════════════════════
 # LEARNING SESSION REPOSITORY

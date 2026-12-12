@@ -79,8 +79,6 @@ def get_all_roles() -> Dict[str, Dict[str, Any]]:
     return ROLE_CURRICULA
 
 
-def get_role_ids() -> list:
-    return list(ROLE_CURRICULA.keys())
 
 
 def get_role_display_order() -> list:
@@ -2377,32 +2375,18 @@ ALL_ROLES = list(ROLE_CURRICULA.keys())
 ROLE_DISPLAY_ORDER = ["sde", "data-analyst", "ai-engineer", "java-engineer", "ml-engineer", "data-scientist", "technical-assistant", "devops-engineer", "qa-engineer", "product-analyst"]
 
 
-def get_role(role_id: str) -> Dict[str, Any] | None:
-    return ROLE_CURRICULA.get(role_id.lower())
 
 
-def get_all_roles() -> Dict[str, Dict[str, Any]]:
-    return ROLE_CURRICULA
 
 
 def get_role_ids() -> list:
     return ALL_ROLES
 
 
-def get_role_display_order() -> list:
-    return ROLE_DISPLAY_ORDER
 
 
-def get_skill_tree(role_id: str) -> dict:
-    role = get_role(role_id)
-    if not role:
-        return {}
-    return role.get("skill_tree", {})
 
 
-def get_total_target(role_id: str) -> int:
-    skill_tree = get_skill_tree(role_id)
-    return sum(s.get("target", 0) for s in skill_tree.values())
 
 
 print(f"Role Curriculum definitions: {len(ROLE_CURRICULA)} roles")

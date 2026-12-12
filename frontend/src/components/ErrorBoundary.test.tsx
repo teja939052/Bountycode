@@ -34,7 +34,7 @@ describe("ErrorBoundary", () => {
     );
     expect(screen.getByText("Something went wrong")).toBeInTheDocument();
     expect(screen.getByText("Refresh Page")).toBeInTheDocument();
-    expect(screen.getByText("Copy Error Details")).toBeInTheDocument();
+    expect(screen.getByText("Copy Error ID")).toBeInTheDocument();
   });
 
   it("renders custom fallback when provided", () => {
@@ -61,29 +61,34 @@ describe("ErrorBoundary", () => {
     );
   });
 
-  it("shows error message in the UI", () => {
-    render(
+  it("shows a reference ID without exposing internal error details", () => {
+    const { container } = render(
       <ErrorBoundary>
         <ThrowingComponent />
       </ErrorBoundary>
     );
-    expect(screen.getByText("Test error")).toBeInTheDocument();
+    expect(screen.getByText(/^Error reference: [a-z0-9-]+$/i)).toBeInTheDocument();
+    expect(container).not.toHaveTextContent("Test error");
   });
 
   it("copy button writes to clipboard", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.assign(navigator, { clipboard: { writeText } });
-
-    render(
-      <ErrorBoundary>
-        <ThrowingComponent />
-      </ErrorBoundary>
-    );
-
-    fireEvent.click(screen.getByText("Copy Error Details"));
-    expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText).toHaveBeenCalledWith(
-      expect.stringContaining("Test error")
-    );
+    const previous = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    try {
+      render(
+        <ErrorBoundary>
+          <ThrowingComponent />
+        </ErrorBoundary>
+      );
+      const reference = screen.getByText(/^Error reference: [a-z0-9-]+$/i).textContent;
+      fireEvent.click(screen.getByRole("button", { name: "Copy Error ID" }));
+      expect(writeText).toHaveBeenCalledTimes(1);
+      expect(writeText).toHaveBeenCalledWith(reference);
+      expect(writeText.mock.calls[0][0]).not.toContain("Test error");
+    } finally {
+      if (previous) Object.defineProperty(navigator, "clipboard", previous);
+      else Reflect.deleteProperty(navigator, "clipboard");
+    }
   });
 });

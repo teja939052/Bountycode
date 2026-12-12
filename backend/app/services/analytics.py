@@ -26,9 +26,10 @@ async def get_analytics_events(user_id: str) -> list:
     return [{"id": str(e.id), "event_type": e.event_type, "created_at": e.created_at.isoformat() if e.created_at else None} for e in events]
 
 
-async def refresh_rollups() -> dict:
-    """Refresh analytics rollups."""
-    return {"refreshed": True, "timestamp": datetime.now(timezone.utc).isoformat()}
+async def refresh_rollups(days: int = 2) -> dict:
+    """Persist actual daily traffic rollups."""
+    from app.services.analytics_rollups import refresh_page_rollups
+    return await refresh_page_rollups(days=days)
 
 
 async def get_overview(user_id: str) -> dict:

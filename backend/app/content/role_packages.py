@@ -479,8 +479,6 @@ ROLE_PACKAGES: Dict[str, RolePackage] = {
     HEXAWARE_PACKAGE.id: HEXAWARE_PACKAGE,
     PERSISTENT_PACKAGE.id: PERSISTENT_PACKAGE,
 }
-def get_role_package(role_id: str) -> Optional[RolePackage]:
-    return ROLE_PACKAGES.get(role_id)
 
 
 def all_roles() -> List[RolePackage]:
