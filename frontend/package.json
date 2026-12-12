@@ -13,7 +13,8 @@
     "generate:api": "orval --config orval.config.ts",
     "lint": "eslint . --ext .ts,.tsx && prettier --check \"src/**/*.{ts,tsx}\"",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:native": "node --test src/components/bc2/ultra_j/model.test.mjs"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",

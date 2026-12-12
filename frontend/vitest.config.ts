@@ -10,6 +10,7 @@ export default defineConfig({
     setupFiles: "./src/test/setup.ts",
     css: true,
     include: ["src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
+    exclude: ["src/**/*.test.mjs"],
     testTimeout: 10000,
     pool: "threads",
     coverage: {
