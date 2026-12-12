@@ -4,22 +4,26 @@ let active = false;
 let originalFetch;
 let chunkRuntimePromise;
 let runtimeCachePromise;
-let progressByAsset = new Map();
-let totalRuntimeBytes = 0;
-function reportAssetProgress(asset, loaded, cached = false) {
-  progressByAsset.set(asset.asset, Math.max(progressByAsset.get(asset.asset) || 0, Math.min(loaded, asset.size)));
-  send({type:"runtime-progress", loaded:[...progressByAsset.values()].reduce((a,b)=>a+b,0), total:totalRuntimeBytes, cached});
-}
+let runtimeProgress;
 let pyodidePromise;
 let browserCcPromise;
 let wasiPromise;
 const CACHE_BUDGET_MS = 1000;
 function withinCacheBudget(promise, fallback = null) {
-  let timer;
-  return Promise.race([Promise.resolve(promise).catch(() => fallback), new Promise(resolve => { timer = setTimeout(() => resolve(fallback), CACHE_BUDGET_MS); })]).finally(() => clearTimeout(timer));
+  return Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(fallback), CACHE_BUDGET_MS))]);
 }
 function digest(bytes) {
   return crypto.subtle.digest("SHA-256", bytes).then(hash => Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join(""));
+}
+function runtimeCache() {
+  if (typeof caches === "undefined") return Promise.resolve(null);
+  if (!runtimeCachePromise) {
+    runtimeCachePromise = caches.open("bountyforge-runtime-v1").catch(() => {
+      runtimeCachePromise = null;
+      return null;
+    });
+  }
+  return withinCacheBudget(runtimeCachePromise).catch(() => null);
 }
 async function installChunkedRuntimeFetch() {
   if (chunkRuntimePromise) return chunkRuntimePromise;
@@ -41,32 +45,37 @@ async function installChunkedRuntimeFetch() {
       if (total !== asset.size) throw new Error("Runtime chunk lengths do not match manifest");
     }
     const assets = new Map(manifest.assets.map(asset => [asset.asset, asset]));
-    totalRuntimeBytes = manifest.assets.reduce((sum, asset) => sum + asset.size, 0);
-    runtimeCachePromise = typeof caches === "undefined"
-      ? Promise.resolve(null)
-      : Promise.resolve().then(() => caches.open(`bountyforge-runtime-v${manifest.version}`)).catch(() => null);
+    runtimeCachePromise = null;
+    const runtimeTotal = manifest.assets.reduce((sum, asset) => sum + asset.size, 0);
+    const assetProgress = new Map();
+    const reportProgress = (asset, loaded, cached = false) => {
+      assetProgress.set(asset.asset, loaded);
+      const totalLoaded = Array.from(assetProgress.values()).reduce((sum, value) => sum + value, 0);
+      send({type: "runtime-progress", loaded: totalLoaded, total: runtimeTotal, cached});
+    };
+    runtimeProgress = {total: runtimeTotal, assetProgress, reportProgress};
     const readCachedAsset = async (requestUrl, asset) => {
-      const cache = await withinCacheBudget(runtimeCachePromise);
+      try {
+      const cache = await runtimeCache();
       if (!cache) return null;
       const cached = await withinCacheBudget(cache.match(requestUrl.href));
       if (!cached) return null;
-      const buffer = await withinCacheBudget(cached.arrayBuffer());
-      if (!buffer) return null;
-      const bytes = new Uint8Array(buffer);
+      const bytes = new Uint8Array(await cached.arrayBuffer());
       if (bytes.byteLength !== asset.size || await digest(bytes) !== asset.sha256) {
         void withinCacheBudget(cache.delete(requestUrl.href)).catch(() => {});
         return null;
       }
-      reportAssetProgress(asset, asset.size, true);
+      reportProgress(asset, asset.size, true);
       return bytes;
+      } catch { return null; }
     };
     const writeCachedAsset = async (requestUrl, asset, bytes) => {
-      const cache = await withinCacheBudget(runtimeCachePromise);
+      const cache = await runtimeCache();
       if (!cache) return;
       await withinCacheBudget(cache.put(requestUrl.href, new Response(bytes, {status: 200, headers: {
         "Content-Type": asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream",
         "Cache-Control": "public, max-age=31536000, immutable"
-      }})));
+      }}))).catch(() => {});
     };
     globalThis.fetch = async (input, init) => {
       const request = input instanceof Request ? input : null;
@@ -80,11 +89,9 @@ async function installChunkedRuntimeFetch() {
       if (cached) {
         return new Response(cached, {status: 200, headers: {"Content-Type": asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream"}});
       }
-      const target = new Uint8Array(asset.size);
-      const offsets = []; let position = 0;
-      for (const chunk of asset.chunks) { offsets.push(position); position += chunk.size; }
       let next = 0;
       let loaded = 0;
+      const target = new Uint8Array(asset.size);
       const download = async () => {
         while (true) {
           const index = next++;
@@ -93,26 +100,11 @@ async function installChunkedRuntimeFetch() {
           if (init?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
           const chunkResponse = await originalFetch(new URL("./" + chunk.path, self.location.href), {cache: "force-cache", signal: init?.signal});
           if (!chunkResponse.ok) throw new Error(`Runtime chunk ${index + 1} unavailable`);
-          const bytes = target.subarray(offsets[index], offsets[index] + chunk.size);
-          if (chunkResponse.body) {
-            const reader = chunkResponse.body.getReader();
-            let written = 0;
-            try {
-              while (true) {
-                const {done,value} = await reader.read();
-                if (done) break;
-                if (written + value.byteLength > chunk.size) throw new Error("Runtime chunk exceeds declared length");
-                bytes.set(value, written); written += value.byteLength;
-                loaded += value.byteLength; reportAssetProgress(asset, loaded);
-              }
-              if (written !== chunk.size) throw new Error("Runtime chunk is truncated");
-            } finally { await reader.cancel().catch(() => {}); reader.releaseLock(); }
-          } else {
-            const buffer = new Uint8Array(await chunkResponse.arrayBuffer());
-            if (buffer.byteLength !== chunk.size) throw new Error("Runtime chunk length mismatch");
-            bytes.set(buffer); loaded += buffer.byteLength; reportAssetProgress(asset, loaded);
-          }
-          if (await digest(bytes) !== chunk.sha256) throw new Error(`Runtime chunk ${index + 1} failed integrity verification`);
+          const bytes = new Uint8Array(await chunkResponse.arrayBuffer());
+          if (bytes.byteLength !== chunk.size || await digest(bytes) !== chunk.sha256) throw new Error(`Runtime chunk ${index + 1} failed integrity verification`);
+          target.set(bytes, index * manifest.max_chunk_bytes);
+          loaded += bytes.byteLength;
+          reportProgress(asset, loaded);
         }
       };
       await Promise.all(Array.from({length: Math.min(2, asset.chunks.length)}, download));
@@ -130,7 +122,6 @@ async function installChunkedRuntimeFetch() {
 self.onmessage = async ({data:{language,code,stdin}}) => {
   if (active) return;
   active = true;
-  progressByAsset = new Map();
   const start = performance.now();
   const profile = {language, phases:{}};
   let stdout = "", stderr = "", size = 0;
@@ -191,7 +182,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
       send({type:"phase", phase:"downloading"});
       const chunkStart = performance.now();
       await installChunkedRuntimeFetch();
-      profile.phases.manifestSetupMs = Math.round(performance.now() - chunkStart);
+      profile.phases.chunkAndIntegrityMs = Math.round(performance.now() - chunkStart);
       send({type:"phase", phase:"compiling"});
       const reused = Boolean(browserCcPromise && wasiPromise);
       const moduleStart = performance.now();
@@ -219,7 +210,7 @@ self.onmessage = async ({data:{language,code,stdin}}) => {
     } else { active = false; send({type:"unavailable"}); }
   } catch(error) {
     if (running) { stderr=(stderr+"\n"+String(error)).slice(0,CAP); result(1); }
-    else if (language === "c" || language === "cpp") { active = false; send({type:"unavailable"}); }
+    else if (language === "c" || language === "cpp") result(1,String(error));
     else { active = false; send({type:"unavailable"}); }
   }
 };
