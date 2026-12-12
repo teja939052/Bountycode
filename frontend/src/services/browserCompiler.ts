@@ -141,7 +141,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   if (signal?.aborted) throw new Error("Run cancelled.");
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
   const id = crypto.randomUUID();
-  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp", signal);
+  const lease = await acquireFrame(origin, language, language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal);
   const {frame} = lease;
   return new Promise((resolve, reject) => {
     let sent = false;
@@ -161,7 +161,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     const finish = (error?: Error, result?: PracticeResult) => {
       if (settled) return;
       settled = true;
-      cleanup(Boolean(error));
+      cleanup(Boolean(error) || (language === "java" && result?.exit_code === 124));
       if (error) reject(error); else resolve(result!);
     };
     const cancel = () => finish(new Error("Run cancelled."));

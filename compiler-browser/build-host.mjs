@@ -10,6 +10,8 @@ const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
 const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="true";
+const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
+if(splitJava && skipJava) throw Error("Split Java requires Java runtime");
 const npmCommand=process.platform==="win32"?(process.env.ComSpec||"cmd.exe"):"npm";
 const npmPrefix=process.platform==="win32"?["/d","/s","/c","npm.cmd"]:[];
 const MAX_CHUNK_BYTES=16*1024*1024;
@@ -87,14 +89,59 @@ try {
       "    source: String,\n    #[serde(default)]\n    stdin: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,");
     if(!rustSource.includes("request.stdin.as_bytes()")) replaceOnce(rust,"        let config = configuration(&output_id, &written, paths)\n            .main_class(&request.class_name)",
       "        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)");
+    if(splitJava){
+      // Compile-only workers never execute student bytecode. A disposable second
+      // worker loads verified class bytes into a fresh VM and virtual filesystem.
+      const protocolPath=join(web,"shared/protocol.ts");
+      replaceOnce(protocolPath,"  stdin?: string;\n  files?: SourceFile[];","  stdin?: string;\n  classBytes?: number[][];\n  emitClassFiles?: boolean;\n  files?: SourceFile[];");
+      replaceOnce(protocolPath,"  | { id: number; type: 'compiled'; classes: number }","  | { id: number; type: 'compiled'; classes: number }\n  | { id: number; type: 'class-files'; classes: number[][] }");
+      replaceOnce(rust,"    stdin: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,","    stdin: String,\n    #[serde(default)]\n    class_bytes: Vec<Vec<u8>>,\n    #[serde(default)]\n    emit_class_files: bool,\n    #[serde(default)]\n    files: Vec<SourceFile>,");
+      replaceOnce(rust,'    emit(&json!({"id": id, "type": "phase", "phase": "compiling"}))?;',[
+        '    if request.action == Action::Run && !request.class_bytes.is_empty() {',
+        '        if request.class_bytes.len() > 256 || request.class_bytes.iter().map(Vec::len).sum::<usize>() > 262144 {',
+        '            return Err("Compiled classes exceed browser practice limits".into());',
+        '        }',
+        '        let output_id = Arc::new(AtomicU32::new(id));',
+        '        let written = Arc::new(AtomicUsize::new(0));',
+        '        let memory = Memory::new("bountyforge-execution");',
+        '        for bytecode in &request.class_bytes { memory.add_class(bytecode).await?; }',
+        '        let config = configuration(&output_id, &written, paths)',
+        '            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))',
+        '            .main_class(&request.class_name)',
+        '            .class_path(ClassPath::new(vec![ClassPathEntry::Memory(memory)]))',
+        '            .build()?;',
+        '        let vm = VM::new(config).await?;',
+        '        emit(&json!({"id": id, "type": "phase", "phase": "running"}))?;',
+        '        if let Err(error) = vm.invoke_main(&[] as &[&str]).await {',
+        '            return report_vm_error(id, &vm, error).await;',
+        '        }',
+        '        emit(&json!({"id": id, "type": "done", "exitCode": 0}))?;',
+        '        return Ok(());',
+        '    }',
+        '    emit(&json!({"id": id, "type": "phase", "phase": "compiling"}))?;'
+      ].join("\n"));
+      replaceOnce(rust,'    if request.include_bytecode {',[
+        '    if request.action == Action::Compile && request.emit_class_files {',
+        '        if classes.len() > 256 || classes.iter().map(|(_, bytes)| bytes.len()).sum::<usize>() > 262144 {',
+        '            return Err("Compiled classes exceed browser practice limits".into());',
+        '        }',
+        '        let bytes: Vec<&[u8]> = classes.iter().map(|(_, bytes)| bytes).collect();',
+        '        emit(&json!({"id": id, "type": "class-files", "classes": bytes}))?;',
+        '    }',
+        '    if request.include_bytecode {'
+      ].join("\n"));
+    }
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)));
+    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,"node_modules/.bin/tsc.cmd"))) run(npmCommand,[...npmPrefix,"ci"],web);
     const jdksPath=join(web,"jdks.json"), languagesPath=join(web,"languages.json");
     const fullJdks=readFileSync(jdksPath,"utf8"), fullLanguages=readFileSync(languagesPath,"utf8");
+    const runtimeStamp=join(web,"generated/bountyforge-runtime-build.sha256");
+    const runtimeKey=createHash("sha256").update(RISTRETTO_REF).update(readFileSync(rust)).digest("hex");
+    if(reuseRistrettoRuntime && (splitJava || existsSync(runtimeStamp)) && (!existsSync(runtimeStamp)||readFileSync(runtimeStamp,"utf8").trim()!==runtimeKey)) throw Error("Java runtime build mismatch: rebuild without BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME");
     try {
       if(!reuseRistrettoRuntime){
         const jdks=JSON.parse(fullJdks);
@@ -106,6 +153,7 @@ try {
         writeFileSync(languagesPath,"{}\n");
         run(npmCommand,[...npmPrefix,"run","install:jdks"],web);
         run(npmCommand,[...npmPrefix,"run","build:runtime"],web);
+        writeFileSync(runtimeStamp,runtimeKey+"\n");
       } else {
         const cachedRuntime=join(web,"public/runtime");
         const cachedManifest=join(web,"generated/runtime-manifest.json");

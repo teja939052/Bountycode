@@ -1,0 +1,143 @@
+import { loadRuntime } from "../shared/runtime";
+import { loadWorker } from "../shared/worker-client";
+import type { Event, Request } from "../shared/protocol";
+
+const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
+const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
+const protocol = "bountyforge-v1";
+type Assets = Awaited<ReturnType<typeof loadRuntime>>;
+let busy = false;
+let compiler: Worker | undefined;
+let compilerRuns = 0;
+let nextId = 0;
+let idle: ReturnType<typeof setTimeout> | undefined;
+let retained: Promise<[string, Assets]> | undefined;
+
+function isAllowed(origin: string) {
+  if (allowedParents.includes(origin)) return true;
+  try { return origin.startsWith("https://") && allowedParentSuffixes.some(s => new URL(origin).hostname.toLowerCase().endsWith(s)); }
+  catch { return false; }
+}
+function discardCompiler() {
+  compiler?.terminate();
+  compiler = undefined;
+  compilerRuns = 0;
+}
+function send(origin: string, message: object) { parent.postMessage({protocol, ...message}, origin); }
+function startWorker(url: string) { return new Worker(url, {type:"module"}); }
+function post(worker: Worker, request: Request, assets?: Assets) {
+  // Do not transfer the retained original. Each worker receives its own buffers,
+  // and the execution worker cannot mutate the compiler's assets or filesystem.
+  const copies = assets?.map(([name, bytes]) => [name, bytes.slice()] as [string, Uint8Array<ArrayBuffer>]);
+  worker.postMessage({request, assets:copies}, copies?.map(([,bytes])=>bytes.buffer) ?? []);
+}
+addEventListener("pagehide", () => { discardCompiler(); retained=undefined; });
+addEventListener("message", async (event: MessageEvent) => {
+  const m=event.data;
+  if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
+  const origin=event.origin;
+  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true}); return; }
+  if (m.type!=="run" || m.language!=="java" || typeof m.id!=="string" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000) return;
+  if(busy) { send(origin,{type:"unavailable",id:m.id}); return; }
+  busy=true;
+  clearTimeout(idle);
+  let execution: Worker | undefined;
+  let finished=false;
+  let timer: ReturnType<typeof setTimeout>;
+  let stdout="", stderr="";
+  let phase="loading";
+  const started=performance.now();
+  let phaseAt=started;
+  const prepEnd=started+240000;
+  const profile: Record<string,number>={};
+  function phaseChange(next: string, publicPhase?: string) {
+    const now=performance.now();
+    profile[phase+"Ms"]=(profile[phase+"Ms"]||0)+Math.round(now-phaseAt);
+    phaseAt=now; phase=next;
+    if(publicPhase) send(origin,{type:"phase",id:m.id,phase:publicPhase});
+  }
+  function finish(type: "result"|"unavailable", exit=1, diagnostic?: string, keep=false) {
+    if(finished)return;
+    finished=true;
+    clearTimeout(timer);
+    execution?.terminate();
+    if(!keep) discardCompiler();
+    if(compiler) { compiler.onmessage=null; compiler.onerror=null; compiler.onmessageerror=null; }
+    phaseChange("finished");
+    busy=false;
+    idle=setTimeout(()=>{discardCompiler();retained=undefined;},60000);
+    send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
+    send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000}});
+  }
+  function deadline(ms: number, preparation=true) {
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      stderr=(stderr+"\nTime Limit: Java "+phase+" deadline exceeded.").slice(0,65536);
+      finish("result",124);
+    },Math.max(0,preparation?Math.min(ms,prepEnd-performance.now()):ms));
+  }
+  function append(stream: "stdout"|"stderr", text: string) {
+    if(stdout.length+stderr.length+text.length>65536) { stderr=(stderr+"\nOutput limit exceeded").slice(0,65536);finish("result");return; }
+    if(stream==="stdout")stdout+=text;else stderr+=text;
+  }
+  function wire(worker: Worker, id: number, handle: (e: Event)=>void) {
+    worker.onerror=worker.onmessageerror=()=>{if(!finished)finish("unavailable");};
+    worker.onmessage=({data:e}:MessageEvent<Event>)=>{
+      if(finished||e.id!==id)return;
+      try {handle(e);}catch {finish("unavailable");}
+    };
+  }
+  try {
+    send(origin,{type:"phase",id:m.id,phase:"initializing"});
+    deadline(240000);
+    const reused=Boolean(compiler);
+    if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
+    const [url,assets]=await retained;
+    if(finished)return;
+    profile.assetsMs=Math.round(performance.now()-started);
+    profile.compilerReused=reused?1:0;
+    if(compilerRuns>=20)discardCompiler();
+    const fresh=!compiler;
+    compiler??=startWorker(url);
+    const compileId=++nextId;
+    let compiled: number[][] | undefined;
+    let compiling=false;
+    phaseChange("compilerLoading","initializing");
+    wire(compiler,compileId,e=>{
+      if(e.type==="phase"&&e.phase==="compiling"&&!compiling) {
+        compiling=true;phaseChange("compiling","compiling");deadline(120000);
+      } else if(e.type==="output") {
+        // Compiler stdout is not student program stdout.
+        append("stderr",e.text);
+      } else if(e.type==="class-files") {
+        const files=e.classes;
+        if(!Array.isArray(files)||!files.length||files.length>256||files.some(b=>!Array.isArray(b)||b.length<4||b[0]!==202||b[1]!==254||b[2]!==186||b[3]!==190||b.some(x=>!Number.isInteger(x)||x<0||x>255))||files.reduce((n,b)=>n+b.length,0)>262144) {
+          finish("unavailable");return;
+        }
+        compiled=files;
+      } else if(e.type==="error") {
+        if(!e.reported)append("stderr",e.message);
+        if(!finished)finish(e.fatal||!compiling?"unavailable":"result",1,e.fatal||!compiling?undefined:stderr||"Compilation failed");
+      } else if(e.type==="done") {
+        if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
+        compilerRuns++;
+        // No student execution has taken place in this worker.
+        compiler!.onmessage=null;
+        phaseChange("executionLoading","initializing");deadline(240000);
+        execution=startWorker(url);
+        const runId=++nextId;
+        let running=false;
+        wire(execution,runId,r=>{
+          if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
+          else if(r.type==="output")append(r.stream,r.text);
+          else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
+          else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
+        });
+        post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:compiled},assets);
+        compiled=undefined;
+      }
+    });
+    post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source:m.code,stdin:"",emitClassFiles:true},fresh?assets:undefined);
+  } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
+});
+for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true});
