@@ -106,7 +106,7 @@ export default function LaunchLanding() {
           .fromTo(".bs-hero-line",{yPercent:102,opacity:.65},{yPercent:0,opacity:1,duration:.85,stagger:.14,clearProps:"transform,opacity"})
           .fromTo("[data-bs-intro]",{y:16,opacity:.55},{y:0,opacity:1,duration:.6,stagger:.085,clearProps:"transform,opacity"},"-.58")
           .fromTo(".bs-hero-art",{scale:.97,opacity:.55},{scale:1,opacity:1,duration:.75,clearProps:"transform,opacity"},"-.55");
-        gsap.fromTo(".bs-scroll-progress",{scaleX:0},{scaleX:1,ease:"none",scrollTrigger:{trigger:root.current,start:"top top",end:"bottom bottom",scrub:true}});
+        gsap.fromTo(".bs-scroll-progress",{scaleX:0},{scaleX:1,ease:"none",scrollTrigger:{trigger:root.current ?? undefined,start:"top top",end:"bottom bottom",scrub:true}});
         gsap.utils.toArray<HTMLElement>(".bs-area-list article").forEach((el,i)=>{
           gsap.fromTo(el,{y:16,opacity:.7},{y:0,opacity:1,duration:.48,delay:i*.07,clearProps:"transform,opacity",scrollTrigger:{trigger:el,start:"top 90%",once:true}});
         });
