@@ -4,13 +4,15 @@ export type Snapshot=Readonly<{step:number;instruction:string;watch:Readonly<Fra
 export function buildTrace(demo:Demo,inputs:Record<string,number>):readonly Snapshot[]{
  const frames=demo.trace({...inputs});
  if(!frames.length||frames.length>100)throw Error("Simulation must have 1–100 snapshots");
- return frames.map((frame,step)=>{
+ return Object.freeze(frames.map((frame,step)=>{
   if(new Set(frame.cells.map(c=>c.label)).size!==frame.cells.length)throw Error("Duplicate watcher identity");
   const q=frame.prediction;
   if(step>0&&(!q||!q.choices.includes(q.correct)||new Set(q.choices).size!==q.choices.length))throw Error("Invalid prediction at "+step);
   if(q?.visualTargets?.some(t=>!q.choices.includes(t.choice)||t.kind==="cell"&&!frames[step-1]?.cells.some(c=>c.label===t.target)))throw Error("Invalid visual target at "+step);
-  return {step,instruction:frame.title,watch:frame.cells,frame};
- });
+  const snapshot:Frame={...frame,cells:frame.cells.map(c=>Object.freeze({...c})),...(q?{prediction:{...q,choices:[...q.choices],visualTargets:q.visualTargets?.map(t=>Object.freeze({...t}))}}:{})};
+  Object.freeze(snapshot.cells);if(snapshot.prediction){Object.freeze(snapshot.prediction.choices);if(snapshot.prediction.visualTargets)Object.freeze(snapshot.prediction.visualTargets);Object.freeze(snapshot.prediction)}
+  Object.freeze(snapshot);return Object.freeze({step,instruction:snapshot.title,watch:snapshot.cells,frame:snapshot});
+ }));
 }
 export const COMMIT_PHASE=.85;
 export function clampPosition(position:number,unlocked:number):number{return Number.isFinite(position)?Math.max(0,Math.min(unlocked,position)):0}

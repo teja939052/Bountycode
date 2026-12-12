@@ -19,3 +19,6 @@ ElasticContainer, SpotlightMask, PacketTracer, SchedulerTrack, RelationalGrid, M
 
 ## Validation
 npm ci, npm run test:learning, npx vitest run src/components/visual-primitives, npm run typecheck, npm run build, npm run test:simulation:browser. Manual browser workflow remains the quality gate; no deployment in this change.
+
+### Recorded verification
+Executed an isolated Node 22 harness against geometry.ts, exact Git blob 57eb5a6b3690218609d77f5e4f3bdeb9b053a2b1: 12/12 tests passed (1,001 seek samples, arc/pointer endpoints, tilt, layout collision/bounds for 0–20 cells at five widths, authored width weighting, phase bounds). The React composition tests and real-browser showcase test are committed, not executed. Full Vitest, TypeScript and browser checks are blocked here by GitHub DNS; the branch remains preview-gated. The existing test:learning command now covers both learning and visual-primitives directories. Frozen snapshot copies prevent renderer mutation. No new lessons.

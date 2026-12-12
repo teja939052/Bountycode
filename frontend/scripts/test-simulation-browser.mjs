@@ -62,3 +62,25 @@ test("normal-motion playback can pause and seek without revealing the next predi
   assert.equal(await page.getByRole("button",{name:"State 3",exact:true}).isDisabled(),true);
  }finally{await browser.close()}
 });
+
+test("running-sum primitive showcase composes the three primitives and seeks across actual values",{timeout:45000},async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"no-preference"});
+  await page.goto(url);
+  await page.getByRole("button",{name:"Primitive showcase: running sum"}).click();
+  await page.getByRole("combobox",{name:"Motion speed"}).selectOption("1");
+  await page.getByRole("radio").first().check();await page.getByRole("button",{name:"Run this instruction"}).click();
+  await page.getByRole("button",{name:"Pause",exact:true}).click();
+  const timeline=page.getByRole("slider",{name:"Execution timeline"});
+  await timeline.fill("0.3");
+  assert.ok(await page.locator('[data-primitive="pointer-cursor"]').count());
+  assert.ok(await page.locator('[data-primitive="flying-token"]').count());
+  assert.equal(await page.locator('[data-cell="Total"] title').textContent(),"Total: 0");
+  await page.getByRole("button",{name:"State 2",exact:true}).click();
+  assert.equal(await page.locator('[data-cell="Total"] title').textContent(),"Total: 3");
+  await page.getByRole("button",{name:"State 1",exact:true}).click();
+  assert.equal(await page.locator('[data-cell="Total"] title').textContent(),"Total: 0");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }finally{await browser.close()}
+});
