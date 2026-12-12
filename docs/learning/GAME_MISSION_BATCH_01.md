@@ -46,3 +46,7 @@ Added 29 formula-specific aptitude compositions and 20 engineering workflow comp
 Added all 15 remaining OS process/resource lifecycle compositions, five database design/anomaly pictures, and the bounded direct-addressing frequency array. The diagrams expose the original state transitions; all remain review-gated.
 
 Added 23 remaining object-contract compositions (visibility, encapsulation, construction, Java declaration rules and design patterns) plus 12 remaining network-policy compositions. This completes the intended scene dispatch coverage for Batch 1. Coverage must be validated against the real registry; visual craft, pedagogy and full browser execution are still separate quality gates.
+
+## Batch 01 single-pass dispatch consolidation
+
+The original 300 lesson identities were statically resolved to 300 unique demo IDs. The 251 outstanding compositions have been authored; the 23 adapter families now share a single exact-ID dispatch with no silent generic fallback. Added a 300-binding uniqueness test and mount smoke test (initial, intermediate and final state). These tests have NOT been executed in the current environment. Full browser, TypeScript, accessibility, animation-quality and student-flow verification remain required. Formula and workflow compositions are review candidates; implementation coverage is not premium-quality acceptance. Production publishing remains disabled.
