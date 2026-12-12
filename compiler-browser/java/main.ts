@@ -1,8 +1,8 @@
 import { loadRuntime } from "../shared/runtime";
 import { loadWorker } from "../shared/worker-client";
 import type { Event, Request } from "../shared/protocol";
-const allowedParents = __BOUNTYFORGE_PARENTS__;
-const allowedParentSuffixes = __BOUNTYFORGE_PARENT_SUFFIXES__;
+const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
+const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
 let started = false;
 function isAllowedParent(origin: string) {
