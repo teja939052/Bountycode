@@ -84,3 +84,24 @@ test("running-sum primitive showcase composes the three primitives and seeks acr
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  }finally{await browser.close()}
 });
+
+test("binary search showcase dims the discarded half and keeps source and watchers reversible",{timeout:45000},async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+  await page.goto(url);await page.getByRole("button",{name:"Primitive showcase: binary search"}).click();
+  await page.getByRole("button",{name:"Select index 3",exact:true}).click();
+  await page.getByRole("button",{name:"Run this instruction"}).click();
+  await page.getByRole("button",{name:"Next prediction"}).click();
+  await page.getByRole("radio",{name:"right",exact:true}).check();
+  await page.getByRole("button",{name:"Run this instruction"}).click();
+  await page.getByRole("button",{name:"State 3",exact:true}).click();
+  const left=page.locator('[data-focus-id="[0]"]'),code=page.getByLabel("Synchronized source code");
+  assert.ok(Math.abs(Number(await left.getAttribute("opacity"))-.28)<.001);
+  assert.match(await code.locator('[aria-current="step"]').innerText(),/low = mid \+ 1/);
+  await page.getByRole("button",{name:"State 1",exact:true}).click();
+  assert.equal(await left.getAttribute("opacity"),"1");
+  assert.match(await code.locator('[aria-current="step"]').innerText(),/low, high = 0/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }finally{await browser.close()}
+});

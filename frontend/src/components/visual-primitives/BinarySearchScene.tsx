@@ -15,7 +15,7 @@ export default function BinarySearchScene({before,after,phase,pending,choice,onC
  const height=Math.max(215,...boxes.map(b=>b.y+b.height+24)),current=phase>=COMMIT_PHASE?after:before;
  const byId=(id:string)=>boxes.find(b=>b.id===id);
  const anchor=(b:CellBox,lane:number)=>({x:upper(b).x,y:b.y-4-lane*25});
- const bound=(frame:Frame,name:string)=>{const n=Number(valueAt(frame,name));return Number.isInteger(n)?byId("["+n+"]"):undefined};
+ const bound=(frame:Frame,name:string)=>{const raw=valueAt(frame,name);const n=raw===undefined||raw==="—"?NaN:Number(raw);return Number.isInteger(n)?byId("["+n+"]"):undefined};
  const active=after.focus?.activeIds??[],eliminated=after.focus?.eliminatedIds??[];
  return <div ref={ref} className="bc-vp-root"><svg viewBox={"0 0 "+width+" "+height} role={pending?.visualTargets?.length?"group":"img"} aria-label="Binary search bounds and midpoint">
  <text x={width/2} y="20" textAnchor="middle" fontSize="12" fill="#475569" fontWeight="700">TARGET {valueAt(current,"target")} · SORTED ARRAY</text>

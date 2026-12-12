@@ -20,7 +20,7 @@ export function binarySearchTrace(target:number):Frame[]{
  function frame(line:number,title:string,narration:string,prediction?:Prediction,output?:string){
   const cells=[...SEARCH_VALUES.map((v,i)=>({label:"["+i+"]",value:String(v)})),{label:"low",value:String(low)},{label:"mid",value:mid===null?"—":String(mid)},{label:"high",value:String(high)},{label:"target",value:String(target)}];
   const activeIds=found===null?SEARCH_VALUES.flatMap((_,i)=>i>=low&&i<=high?["["+i+"]"]:[]):["["+found+"]"];
-  const eliminatedIds=SEARCH_VALUES.flatMap((_,i)=>i<low||i>high?["["+i+"]"]:[]);
+  const eliminatedIds=SEARCH_VALUES.flatMap((_,i)=>(found!==null?i!==found:i<low||i>high)?["["+i+"]"]:[]);
   frames.push({title,narration,cells,prediction,output,focus:{activeIds,eliminatedIds},codeState:{activeLine:line,badges:{low:String(low),mid:mid===null?"—":String(mid),high:String(high),target:String(target)}}});
  }
  const question=(prompt:string,correct:string,choices:string[],why:string,misconception:string,target:string,operation:Prediction["operation"],visualTargets?:Prediction["visualTargets"]):Prediction=>({prompt,correct,choices:[...new Set(choices)],why,misconception,target,operation,visualTargets});
@@ -45,4 +45,4 @@ export function binarySearchTrace(target:number):Frame[]{
  frame(11,"Return not found","The remaining search interval is empty.",question("What should search return now?","-1",["-1","0",String(mid)],"low is greater than high. There is no remaining candidate.","Do not return the last middle index unless it actually matched.","target","stop"),"-1");
  return frames;
 }
-export const binarySearchQuiz:Demo={id:"quiz-binary-search-showcase",title:"Find 23 without checking every number",purpose:"Use sorted order to eliminate impossible indices.",trap:"Discard mid only after comparing its value. Stop when low exceeds high.",shortcut:"Compare, eliminate, repeat.",controls:[{key:"target",label:"Target",min:0,max:40,initial:23}],trace:({target})=>binarySearchTrace(target),quizScene:"binary-search",sourceCode:{language:"Python",lines:SEARCH_CODE}};
+export const binarySearchQuiz:Demo={id:"quiz-binary-search-showcase",title:"Find a target without checking every number",purpose:"Use sorted order to eliminate impossible indices.",trap:"Discard mid only after comparing its value. Stop when low exceeds high.",shortcut:"Compare, eliminate, repeat.",controls:[{key:"target",label:"Target",min:0,max:40,initial:23}],trace:({target})=>binarySearchTrace(target),quizScene:"binary-search",sourceCode:{language:"Python",lines:SEARCH_CODE}};

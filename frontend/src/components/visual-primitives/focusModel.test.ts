@@ -12,6 +12,7 @@ describe("code and focus primitives",()=>{
   expect(ribbonOffset(8,2,1)).toBe(30);
  });
  it("retains exact source text",()=>{for(const line of SEARCH_CODE)expect(tokenizeLine(line).map(t=>t.text).join("")).toBe(line)});
+ it("does not confuse Python floor division with a comment",()=>{expect(tokenizeLine("mid = (low + high) // 2","Python").filter(t=>t.kind==="comment")).toEqual([]);expect(tokenizeLine("int x = 2; // note","C").at(-1)?.kind).toBe("comment")});
  it("matches independent linear search for every allowed target",()=>{
   for(let target=0;target<=40;target++){const f=binarySearchTrace(target);expect(f.at(-1)?.output).toBe(String(SEARCH_VALUES.indexOf(target)));const trace=buildTrace(binarySearchQuiz,{target});expect(trace.length).toBeLessThan(12);for(const s of trace){expect(s.frame.codeState?.activeLine).toBeGreaterThan(0);expect(s.frame.codeState?.activeLine).toBeLessThanOrEqual(SEARCH_CODE.length);expect(sampleTrace(trace,s.step,trace.length-1,false).current.step).toBe(s.step)}}
  });
