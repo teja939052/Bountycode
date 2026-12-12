@@ -118,6 +118,35 @@ describe("Supabase Auth REST client", () => {
     expect(client.hasSupabaseSession()).toBe(false);
   });
 
+  it("deduplicates concurrent profile requests for the same session", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => session() })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ user: { id: "app-user" } }) });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithGoogleIdToken("credential", "nonce");
+    const results = await Promise.all([client.syncAppProfile(), client.syncAppProfile()]);
+    expect(results[0].user.id).toBe("app-user");
+    expect(results[1]).toEqual(results[0]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("retries startup HTML but not an account linking conflict", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => session() })
+        .mockResolvedValueOnce(new Response("<html>Starting</html>", { status: 200, headers: { "Content-Type": "text/html" } }))
+        .mockResolvedValueOnce(new Response(JSON.stringify({ detail: "LEGACY_CLAIM_REQUIRED" }), { status: 409 }));
+      vi.stubGlobal("fetch", fetchMock);
+      const client = await import("./supabaseClient");
+      await client.signInWithGoogleIdToken("credential", "nonce");
+      const expectation = expect(client.syncAppProfile()).rejects.toThrow("LEGACY_CLAIM_REQUIRED");
+      await vi.advanceTimersByTimeAsync(1000);
+      await expectation;
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+      expect(client.hasSupabaseSession()).toBe(true);
+    } finally { vi.useRealTimers(); }
+  });
+
   it("requests a real recovery email through GoTrue", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true, json: async () => ({}),
