@@ -87,7 +87,9 @@ addEventListener("message", async (event: MessageEvent) => {
     if(stream==="stdout")stdout+=text;else stderr+=text;
   }
   function wire(worker: Worker, id: number, handle: (e: Event)=>void) {
-    worker.onerror=worker.onmessageerror=(event)=>{if(!finished){stderr=(stderr+"\nJava worker failed during "+phase+("message" in event?": "+String(event.message):"")).slice(0,65536);finish("unavailable");}};
+    const failWorker=(event: ErrorEvent|MessageEvent)=>{if(!finished){stderr=(stderr+"\nJava worker failed during "+phase+("message" in event?": "+String(event.message):"")).slice(0,65536);finish("unavailable");}};
+    worker.onerror=failWorker;
+    worker.onmessageerror=failWorker;
     worker.onmessage=({data:e}:MessageEvent<Event>)=>{
       if(finished||e.id!==id)return;
       if(e.type==="guest-profile") {
