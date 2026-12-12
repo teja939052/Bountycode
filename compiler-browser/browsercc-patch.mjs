@@ -21,17 +21,20 @@ const bountyForgeFetchArrayBuffer = async (url) => {
         throw new Error("BrowserCC runtime asset unavailable: " + response.status);
     return response.arrayBuffer();
 };
+const bountyForgeMemoize = (key, loader) => {
+    if (!bountyForgeRuntimeCache[key]) {
+        bountyForgeRuntimeCache[key] = loader().catch((error) => {
+            bountyForgeRuntimeCache[key] = null;
+            throw error;
+        });
+    }
+    return bountyForgeRuntimeCache[key];
+};
 const bountyForgeRuntime = async () => {
     const started = performance.now();
-    if (!bountyForgeRuntimeCache.sysroot) {
-        bountyForgeRuntimeCache.sysroot = bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
-    }
-    if (!bountyForgeRuntimeCache.clangModule) {
-        bountyForgeRuntimeCache.clangModule = bountyForgeFetchArrayBuffer(new URL("clang.wasm", import.meta.url).href).then(WebAssembly.compile);
-    }
-    if (!bountyForgeRuntimeCache.lldModule) {
-        bountyForgeRuntimeCache.lldModule = bountyForgeFetchArrayBuffer(new URL("lld.wasm", import.meta.url).href).then(WebAssembly.compile);
-    }
+    bountyForgeMemoize("sysroot", () => bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href));
+    bountyForgeMemoize("clangModule", () => bountyForgeFetchArrayBuffer(new URL("clang.wasm", import.meta.url).href).then(WebAssembly.compile));
+    bountyForgeMemoize("lldModule", () => bountyForgeFetchArrayBuffer(new URL("lld.wasm", import.meta.url).href).then(WebAssembly.compile));
     const [sysroot, clangModule, lldModule] = await Promise.all([
         bountyForgeRuntimeCache.sysroot,
         bountyForgeRuntimeCache.clangModule,
@@ -47,12 +50,7 @@ const bountyForgeRuntime = async () => {
 const bountyForgeFactoryOptions = (wasmModule, thisProgram, printErr) => ({
     thisProgram,
     printErr,
-    instantiateWasm(imports, receiveInstance) {
-        WebAssembly.instantiate(wasmModule, imports).then((instance) => {
-            receiveInstance(wasmModule, instance);
-        });
-        return {};
-    },
+    bountyForgeWasmModule: wasmModule,
 });
 export async function getCompilerInvocation(inputName, inputFile, flags, runtime) {
     let stderr = "";
@@ -130,4 +128,14 @@ export async function compile({ source, fileName, flags, extraFiles, }) {
 }
 `;
   writeFileSync(path, source.slice(0, start) + replacement + source.slice(end));
+  for (const sibling of ["clang.js", "lld.js"]) {
+    const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
+    const factorySource = readFileSync(factoryPath, "utf8");
+    const anchor = 'if(Module["instantiateWasm"])';
+    if (!factorySource.includes(anchor) || factorySource.includes('Module["bountyForgeWasmModule"]')) {
+      throw new Error(`BrowserCC Emscripten ${sibling} patch anchor changed or patch already applied`);
+    }
+    const hook = 'if(Module["bountyForgeWasmModule"]){return new Promise((resolve,reject)=>{WebAssembly.instantiate(Module["bountyForgeWasmModule"],info).then(receiveInstantiationResult).then(resolve).catch(reason=>{readyPromiseReject(reason);reject(reason)})})}';
+    writeFileSync(factoryPath, factorySource.replace(anchor, hook + anchor));
+  }
 }
