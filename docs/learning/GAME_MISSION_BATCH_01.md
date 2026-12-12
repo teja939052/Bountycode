@@ -42,3 +42,5 @@ Added object/reference, method selection, observer and proxy compositions, plus 
 Added concurrency wait diagrams, resource permits, atomic counter models and programming grid/loop/boundary/Boolean/parameter-binding/bit pictures. Exact demo IDs determine composition. No mastery or assessment writer is added. Full student flow remains to be tested.
 
 Added 29 formula-specific aptitude compositions and 20 engineering workflow compositions. The equation workshop uses authored expressions and actual intermediate results; modular lessons have a moving residue dial. Engineering diagrams use actual disclosed trace events and special boundary, migration and async-timing pictures. Many of these remain operation-trace visualizations, not independently judged premium pictures. Full review required.
+
+Added all 15 remaining OS process/resource lifecycle compositions, five database design/anomaly pictures, and the bounded direct-addressing frequency array. The diagrams expose the original state transitions; all remain review-gated.
