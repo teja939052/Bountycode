@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import useAuthStore from "../store/authStore";
-import { finishAuthRedirect, syncAppProfile } from "../services/auth/supabaseClient";
+import { finishAuthRedirect, hasSupabaseSession, syncAppProfile } from "../services/auth/supabaseClient";
 import { destinationAfterLogin } from "../utils/ownerRouting";
 
 export default function SupabaseAuthCallback() {
   const navigate = useNavigate();
+  const location = useLocation();
   const setAuth = useAuthStore(s => s.setAuth);
   const running = useRef(false);
   const [error, setError] = useState("");
   const [verified, setVerified] = useState(false);
   const [slow, setSlow] = useState(false);
   const [retry, setRetry] = useState(0);
-  const exchanged = useRef(false);
+  const exchanged = useRef(location.state?.oneTap === true && hasSupabaseSession());
 
   useEffect(() => {
     if (running.current) return;
