@@ -870,7 +870,7 @@ export default function LessonPlayer() {
 
 
           {currentStep===0&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
-          {GoldenCTLab && searchParams.get("golden")==="1" && currentStep===0 && lesson.skill_id && <Suspense fallback={<p>Loading formative developer preview…</p>}><GoldenCTLab key={lessonSlug} skill={lesson.skill_id} lesson={lesson.id}/></Suspense>}
+          {GoldenCTLab && searchParams.get("golden")==="1" && currentStep===0 && lesson.skill_id && <Suspense fallback={<p>Loading formative developer preview…</p>}><GoldenCTLab key={lessonSlug} skill={lesson.skill_id} lesson={lesson.slug || lesson.id}/></Suspense>}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
@@ -1250,8 +1250,8 @@ export default function LessonPlayer() {
                 {step.component_id === "decomposition_builder" && (
                   <DecompositionBuilder
                     task={step.props?.task ?? "split_subtasks"}
-                    onComplete={(result: any) => {
-                      setCtInteracted(true);
+                    onComplete={(result) => {
+                      setCtInteracted(result.correct);
                       setAnswerResult({
                         correct: Boolean(result?.correct),
                         correctIndex: null,
