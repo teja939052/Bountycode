@@ -1,0 +1,46 @@
+// Requires a local Vite dev server and playwright installed as a test-only tool.
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+const url=process.env.SIMULATION_TEST_URL??"http://localhost:5177/tests/fixtures/simulation.html";
+const memory=["quiz-state-01","quiz-state-02","quiz-state-03","quiz-state-04","quiz-state-05","quiz-state-06"];
+test("15 memory lesson navigations with actual WebGL and reduced-motion snapshots",async()=>{
+ const browser=await chromium.launch({headless:true,args:["--enable-webgl","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
+ try{
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+  const warnings=[],errors=[];
+  page.on("console",m=>{if(/CONTEXT_LOST_WEBGL|too many active WebGL contexts|THREE\.WebGLRenderer: Context Lost/i.test(m.text()))warnings.push(m.text())});
+  page.on("pageerror",e=>errors.push(e.message));
+  await page.addInitScript(()=>{window.__unexpectedContextLoss=0;document.addEventListener("webglcontextlost",e=>{if(e.target?.isConnected)window.__unexpectedContextLoss++},true)});
+  await page.goto(url);await page.getByRole("combobox",{name:"Fixture lesson"}).waitFor();
+  for(let i=0;i<15;i++){
+   await page.getByRole("combobox",{name:"Fixture lesson"}).selectOption(memory[i%memory.length]);
+   await page.getByRole("button",{name:"Show 3D memory model"}).click();
+   const canvas=page.locator(".bc-aq-spatial canvas");await canvas.waitFor({timeout:10000});
+   assert.equal(await canvas.count(),1);
+   assert.ok(await canvas.evaluate(c=>!!(c.getContext("webgl2")||c.getContext("webgl"))),"real WebGL context required");
+   const before=await page.getByRole("region",{name:"Simulation stage"}).getByLabel("Variable watchers").innerText();
+   assert.ok(before.length>0);
+   await page.getByRole("radio").first().check();await page.getByRole("button",{name:"Run this instruction"}).click();
+   await page.getByRole("button",{name:"State 2",exact:true}).waitFor();
+   await page.waitForFunction(()=>document.querySelector(".bc-aq-step-jumps [aria-current=step]")?.textContent==="2");
+   assert.equal(await canvas.count(),1,"same viewer remains mounted after a snapshot change");
+   await page.getByRole("button",{name:"Previous state"}).click();
+   assert.equal(await page.getByLabel("Variable watchers").innerText(),before);
+   await page.getByRole("button",{name:"Next revealed state"}).click();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"portrait layout must not overflow");
+   await page.getByRole("button",{name:"Hide 3D memory model"}).click();
+   await canvas.waitFor({state:"detached"});
+  }
+  assert.equal(await page.evaluate(()=>window.__unexpectedContextLoss),0);
+  assert.deepEqual(warnings,[]);assert.deepEqual(errors,[]);
+  await page.getByRole("combobox",{name:"Fixture lesson"}).selectOption("quiz-state-03");
+  await page.getByRole("button",{name:"Select slot b"}).click();await page.getByRole("button",{name:"Run this instruction"}).click();
+  await page.getByText("Your prediction",{exact:true}).waitFor();
+  assert.match(await page.locator(".bc-aq-ghost").innerText(),/Actual answer/);
+  const stage=page.getByRole("region",{name:"Simulation stage"});await stage.focus();await page.keyboard.press("ArrowLeft");
+  assert.match(await page.getByLabel("Variable watchers").innerText(),/2/);
+  await page.keyboard.press("ArrowRight");await page.keyboard.press("r");
+  assert.equal(await page.getByRole("button",{name:"State 2",exact:true}).isDisabled(),true);
+ }finally{await browser.close()}
+});

@@ -15,7 +15,8 @@
     "test": "vitest run",
     "test:learning": "vitest run src/components/learning",
     "test:learning:offline": "node --experimental-strip-types --test scripts/verify-learning-models.mjs",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:simulation:browser": "node --test scripts/test-simulation-browser.mjs"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "^1.4.0",
@@ -23,7 +24,6 @@
     "@sentry/react": "^7.0.0",
     "@tanstack/react-query": "^5.51.0",
     "@tanstack/react-query-devtools": "^5.51.0",
-    "animejs": "4.5.0",
     "canvas-confetti": "^1.9.4",
     "framer-motion": "^12.42.2",
     "gsap": "^3.15.0",

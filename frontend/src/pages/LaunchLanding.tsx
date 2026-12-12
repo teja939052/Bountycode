@@ -31,12 +31,8 @@ function useFeedback<T extends HTMLElement>(value: unknown) {
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
-    let active = true;
-    let animation: { cancel: () => void } | undefined;
-    void import("animejs").then(({ animate }) => {
-      if (active) animation = animate(el, { opacity: [0.7, 1], translateY: [5, 0], duration: 300, ease: "outQuad" });
-    }).catch(() => {});
-    return () => { active = false; animation?.cancel(); el.style.removeProperty("opacity"); el.style.removeProperty("transform"); };
+    const scope=gsap.context(()=>{gsap.fromTo(el,{opacity:.7,y:5},{opacity:1,y:0,duration:.3,ease:"power2.out"})},el);
+    return ()=>scope.revert();
   }, [value]);
   return ref;
 }
