@@ -13,3 +13,6 @@ Scope: 300 existing trace-backed lesson identities selected from authored regist
 - quant: 44
 
 Existing 20 animated quizzes remain separate. Canonical engine and feature flag preserved. Domain-specific animation quality and independent lesson correctness still require review. No generic fallback is counted as a finished domain-specific visualization.
+
+## Shared mission flow
+`MissionLab` uses the existing `SimulationStage` in observation mode, not a second playback engine. Each authored step has its original explanation, a DOOM coach panel, deterministic state animation, speed controls and rewind. The experiment phase lets learners alter the actual numerical inputs, rebuild the trace and predict the final output before unlocking the next execution. Domain color themes distinguish programming, algorithms, SQL, database, object, OS, networking, Git and aptitude. `MissionPicture` displays actual trace entities with separate track/object/row/process presentation; it does not fabricate packet routes, table joins or transfers. Existing 20 quiz lessons stay on their prediction-first path. The new 300 are review candidates, with original authored lesson text preserved; `VITE_ENABLE_GAME_MISSIONS=true` is explicitly opt-in. Full browser and trace regression suite pending. No release, XP, mastery or bank changes.

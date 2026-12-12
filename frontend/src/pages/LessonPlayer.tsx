@@ -1,5 +1,6 @@
 import {matchesLearningBinding} from "../components/learning/learningBindingIdentity";
 import {beginnerQuizBindings} from "../components/learning/foundation-labs/beginnerQuizBindings";
+import {missionBatch01} from "../components/learning/foundation-labs/missionBatch01";
 import {checkSceneFor} from "../components/learning/foundation-labs/beginnerCheckScenes";
 import TopicExperiment from '../components/learning/TopicExperiment';
 import {experimentKind} from '../components/learning/conceptModels.mjs';
@@ -738,6 +739,7 @@ export default function LessonPlayer() {
 
   const step = lesson.steps[currentStep];
   const animatedQuiz = import.meta.env.VITE_ENABLE_ANIMATED_QUIZZES === "true" && Object.prototype.hasOwnProperty.call(beginnerQuizBindings,lessonSlug) && matchesLearningBinding(lesson,beginnerQuizBindings[lessonSlug]) && currentStep === 0 && step.step_type === "explain";
+  const gameMission = import.meta.env.VITE_ENABLE_GAME_MISSIONS === "true" && Object.prototype.hasOwnProperty.call(missionBatch01,lessonSlug) && matchesLearningBinding(lesson,missionBatch01[lessonSlug]) && currentStep === 0 && step.step_type === "explain";
   const contrastBinding = contrastBindingFor(lessonSlug);
   const enableContrast = contrastAllowed(import.meta.env.VITE_ENABLE_CONTRAST_LABS === "true",phase,lesson,contrastBinding);
   const repairTeachingStep = lesson.steps.slice(0, currentStep).reverse().find(candidate =>
@@ -917,7 +919,7 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {animatedQuiz&&<Suspense fallback={<p role="status">Loading your interactive mission…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage} animatedQuiz/></Suspense>}
+          {(animatedQuiz||gameMission)&&<Suspense fallback={<p role="status">Loading your interactive mission…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage} animatedQuiz={animatedQuiz} gameMission={gameMission}/></Suspense>}
           {step.content && !animatedQuiz && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
