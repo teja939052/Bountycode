@@ -26,3 +26,15 @@ CaptainConcept: optional Kestrel in explanation, larger dark teaching text.
 MemoryCell: opt-in progressive detail; existing behavior retained.
 HashTableLab: local depth selector, clear definition, string-hash explanation and real GSAP route primitive; get actually compares stored keys within computed bucket. Logical simulation only; not Java or native memory execution.
 Remaining: shared persisted mode and diagnostic, explicit mode-aware call sites, richer domain animations, full language-aware deep-dive traces, fresh advanced assessments, runtime wiring of all 100 drafts and all checkpoint assessments, browser/CI verification. Do not publish or deploy merely because the authoring batch exists.
+
+## Founder release requirement — production readiness, not draft volume
+
+Stop expanding the draft backlog until existing batches are implemented and verified. Authoring IDs, storyboards, formative previews and structural checks do not establish release readiness. Track each concept separately through implementation, canonical binding, assessment, review, and release; no count may combine draft and released lessons.
+
+For a release candidate, run the existing canonical package validator with explicit registry and strict inputs from the backend directory:
+```sh
+python -m app.tools.validate_curriculum app/content/lesson_packages --skills app/content/skill_contract.json --release-check
+```
+This command is a structural gate only. It must not substitute for content trust/publication checks, private assessment resolution, question-family independence, real compiler execution, frontend build, mobile/desktop browser tests or learning-effectiveness review. Failures block release. Never mark a missing or unexecuted test as passing.
+
+Prioritize completing a small end-to-end vertical slice using existing lesson/assessment/planner contracts, then convert the remaining authored records in verified batches. Retain the existing branch workflow; do not merge or deploy solely on the basis of authored volume. 
