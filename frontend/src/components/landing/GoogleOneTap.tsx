@@ -3,9 +3,8 @@ import { Link, useNavigate } from "react-router-dom";
 import useAuthStore from "../../store/authStore";
 import {
   isSupabaseGoogle, hasSupabaseSession, signInWithGoogleIdToken,
-  syncAppProfile, signOutSupabase,
+  prepareAuthBackend,
 } from "../../services/auth/supabaseClient";
-import { destinationAfterLogin } from "../../utils/ownerRouting";
 
 type GoogleIdentity = {
   initialize: (options: {
@@ -77,24 +76,12 @@ export default function GoogleOneTap() {
         callback: ({ credential }) => {
           if (!active || handled || !credential || useAuthStore.getState().user || hasSupabaseSession()) return;
           handled = true;
+          prepareAuthBackend();
           void (async () => {
-            let exchanged = false;
             try {
               await signInWithGoogleIdToken(credential, nonce, abort.signal);
-              exchanged = true;
-              const result = await syncAppProfile();
-              if (!active) {
-                await signOutSupabase();
-                return;
-              }
-              useAuthStore.getState().setAuth(result.user, result.token);
-              navigate(destinationAfterLogin(result.user), { replace: true });
-            } catch (error) {
-              if (active && exchanged && error instanceof Error && error.message === "LEGACY_CLAIM_REQUIRED") {
-                navigate("/auth/link-account", { replace: true });
-                return;
-              }
-              if (exchanged) await signOutSupabase();
+              if (active) navigate("/auth/callback", { replace: true, state: { oneTap: true } });
+            } catch {
               if (active) setFailed(true);
             }
           })();
