@@ -39,7 +39,7 @@ export default function SchedulerTrack({id,values:v,before,after,phase}:Props){
  const a1=id.endsWith("-aging")?num(after,"A effective")??a0:feedback?num(after,"Remaining")??a0:a0;
  const aBefore=id.endsWith("-aging")?num(before,"A effective")??a0:feedback?num(before,"Remaining")??a0:a0;
  const aNow=aBefore+(a1-aBefore)*p,scale=w/Math.max(1,a0,a1,b0),winner=outcome==="A"?"A":outcome==="B"?"B":undefined;
- const moving=selection(after)?"translate(0 "+(-14*p)+")":"translate(0 0)";
+ const moving=selection(after)&&!selection(before)?"translate(0 "+(14*(1-p))+")":"translate(0 0)";
  return <div ref={ref} className="bc-vp-root"><svg viewBox={"0 0 "+width+" 230"} data-primitive="scheduler-track" role="img" aria-label="Scheduling decision and process state">
  <text x="16" y="24" fill="#c2410c" fontSize="12" fontWeight="750">{feedback?"FEEDBACK QUEUE":"COMPARE READY TASKS"}</text>
  {([{name:"A",value:aNow,color:colors.A},{name:"B",value:b0,color:colors.B}]).filter(x=>!feedback||x.name==="A").map((x,i)=><g key={x.name} transform={"translate(16 "+(67+i*70)+")"}><text y="-10" fontSize="12" fontWeight="700" fill="#334155">Task {x.name} · {Number(x.value.toFixed(2))}</text><rect width={w} height="29" rx="6" fill="#e2e8f0"/><rect width={w} height="29" rx="6" fill={x.color} transform={"scale("+clamp01(x.value*scale/w)+" 1)"}/></g>)}
