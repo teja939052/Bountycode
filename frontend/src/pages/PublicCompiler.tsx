@@ -7,7 +7,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
+import { prepareBrowserRuntime, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = { title: string; description: string; code: string; stdin: string };
@@ -74,6 +74,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const draftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [plainEditor, setPlainEditor] = useState(() => typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
   const executionRef = useRef(0);
+  useEffect(() => { void prepareBrowserRuntime(language).catch(() => {}); }, [language]);
 
   const updateCode = (value: string) => {
     latestDraft.current = value;

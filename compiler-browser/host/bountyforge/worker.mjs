@@ -119,7 +119,17 @@ async function installChunkedRuntimeFetch() {
   })();
   return chunkRuntimePromise;
 }
-self.onmessage = async ({data:{language,code,stdin}}) => {
+self.onmessage = async ({data:{type,language,code,stdin}}) => {
+  if (type === "prefetch" && (language === "c" || language === "cpp")) {
+    try {
+      await installChunkedRuntimeFetch();
+      browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
+      wasiPromise ||= import("./vendor/wasi/dist/index.js");
+      await Promise.all([browserCcPromise, wasiPromise]);
+      send({type:"prefetch-ready", language});
+    } catch { send({type:"prefetch-failed", language}); }
+    return;
+  }
   if (active) return;
   active = true;
   const start = performance.now();

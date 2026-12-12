@@ -3,12 +3,13 @@ import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
-const repetitions=Math.min(100,Math.max(1,Number(process.env.BOUNTYFORGE_REPETITIONS||1)));
+const repetitions=Math.min(100,Math.max(1,Number(process.env.BOUNTYFORGE_REPETITIONS||20)));
 const browserName=(process.env.BOUNTYFORGE_BROWSER||"chromium").toLowerCase();
-const browserType={chromium,chrome:chromium,firefox,webkit}[browserName];
+const browserType={chromium,chrome:chromium,firefox,webkit,msedge:chromium}[browserName];
 if(!browserType) throw new Error(`Unsupported BOUNTYFORGE_BROWSER: ${browserName}`);
 const launchOptions={headless:true,args:process.env.BROWSER_IGNORE_CERT_ERRORS==="true"?["--ignore-certificate-errors"]:[]};
 if(process.env.BOUNTYFORGE_EXECUTABLE_PATH) launchOptions.executablePath=process.env.BOUNTYFORGE_EXECUTABLE_PATH;
+if(browserName==="msedge") launchOptions.channel="msedge";
 const browser=await browserType.launch(launchOptions);
 const page=await browser.newPage();
 const programs=[

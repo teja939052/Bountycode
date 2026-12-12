@@ -14,6 +14,7 @@ export function patchBrowserCc(path) {
     sysroot: null,
     clangModule: null,
     lldModule: null,
+    moduleCacheHits: 0,
 };
 const bountyForgeFetchArrayBuffer = async (url) => {
     const response = await fetch(url);
@@ -30,11 +31,52 @@ const bountyForgeMemoize = (key, loader) => {
     }
     return bountyForgeRuntimeCache[key];
 };
+const bountyForgeOpenModuleDb = () => new Promise((resolve) => {
+    try {
+        if (typeof indexedDB === "undefined") return resolve(null);
+        const request = indexedDB.open("bountyforge-browsercc-0.1.1", 1);
+        request.onupgradeneeded = () => request.result.createObjectStore("modules");
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => resolve(null);
+    } catch { resolve(null); }
+});
+const bountyForgeStoredModule = async (key) => {
+    const db = await bountyForgeOpenModuleDb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+        try {
+            const request = db.transaction("modules", "readonly").objectStore("modules").get(key);
+            request.onsuccess = () => resolve(request.result || null);
+            request.onerror = () => resolve(null);
+        } catch { resolve(null); }
+    });
+};
+const bountyForgeStoreModule = async (key, module) => {
+    const db = await bountyForgeOpenModuleDb();
+    if (!db) return;
+    await new Promise((resolve) => {
+        try {
+            const request = db.transaction("modules", "readwrite").objectStore("modules").put(module, key);
+            request.onsuccess = request.onerror = () => resolve(null);
+        } catch { resolve(null); }
+    });
+};
+const bountyForgeLoadModule = async (name) => {
+    const key = "browsercc-0.1.1-" + name;
+    const stored = await bountyForgeStoredModule(key);
+    if (stored instanceof WebAssembly.Module) {
+        bountyForgeRuntimeCache.moduleCacheHits += 1;
+        return stored;
+    }
+    const module = await bountyForgeFetchArrayBuffer(new URL(name, import.meta.url).href).then(WebAssembly.compile);
+    void bountyForgeStoreModule(key, module).catch(() => {});
+    return module;
+};
 const bountyForgeRuntime = async () => {
     const started = performance.now();
     bountyForgeMemoize("sysroot", () => bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href));
-    bountyForgeMemoize("clangModule", () => bountyForgeFetchArrayBuffer(new URL("clang.wasm", import.meta.url).href).then(WebAssembly.compile));
-    bountyForgeMemoize("lldModule", () => bountyForgeFetchArrayBuffer(new URL("lld.wasm", import.meta.url).href).then(WebAssembly.compile));
+    bountyForgeMemoize("clangModule", () => bountyForgeLoadModule("clang.wasm"));
+    bountyForgeMemoize("lldModule", () => bountyForgeLoadModule("lld.wasm"));
     const [sysroot, clangModule, lldModule] = await Promise.all([
         bountyForgeRuntimeCache.sysroot,
         bountyForgeRuntimeCache.clangModule,
@@ -45,6 +87,7 @@ const bountyForgeRuntime = async () => {
         clangModule,
         lldModule,
         preparationMs: Math.round(performance.now() - started),
+        moduleCacheHits: bountyForgeRuntimeCache.moduleCacheHits,
     };
 };
 const bountyForgeFactoryOptions = (wasmModule, thisProgram, printErr) => ({
@@ -88,6 +131,7 @@ export async function compile({ source, fileName, flags, extraFiles, }) {
     const runtimeStart = performance.now();
     const runtime = await bountyForgeRuntime();
     profile.runtimePreparationMs = Math.round(performance.now() - runtimeStart);
+    profile.wasmModuleCacheHits = runtime.moduleCacheHits;
     let stderr = "";
     const clangStart = performance.now();
     const clangPromise = Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", (data) => {

@@ -17,6 +17,19 @@ addEventListener("message", (event) => {
     send(event.origin, {type:"ready"});
     return;
   }
+  if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "prefetch" && ["c","cpp"].includes(m.language) && typeof m.id === "string") {
+    const origin = event.origin;
+    try {
+      if (!worker) worker = new Worker(new URL("./worker.mjs", import.meta.url), {type:"module"});
+      worker.onmessage = ({data}) => {
+        if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") send(origin, {id:m.id, ...data});
+        else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
+      };
+      worker.onerror = () => { worker = undefined; send(origin, {id:m.id, type:"prefetch-failed"}); };
+      worker.postMessage({type:"prefetch", language:m.language});
+    } catch { send(origin, {id:m.id, type:"prefetch-failed"}); }
+    return;
+  }
   if (active || event.source !== parent || !isAllowedParent(event.origin) ||
       m?.protocol !== protocol || m.type !== "run" || !["c","cpp","python"].includes(m.language) ||
       typeof m.id !== "string" || typeof m.code !== "string" || typeof m.stdin !== "string" ||

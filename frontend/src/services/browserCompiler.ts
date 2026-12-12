@@ -92,6 +92,34 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
     entry!.waiters.push(waiter);
   });
 }
+export function prepareBrowserRuntime(language: string, signal?: AbortSignal): Promise<void> {
+  if (language !== "c" && language !== "cpp") return Promise.resolve();
+  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const id = crypto.randomUUID();
+  return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
+    let settled = false;
+    const timer = window.setTimeout(() => finish(new Error("Browser runtime preparation timed out.")), 240000);
+    const finish = (error?: Error) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      window.removeEventListener("message", receive);
+      lease.release(Boolean(error));
+      if (error) reject(error); else resolve();
+    };
+    const receive = (event: MessageEvent) => {
+      if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1" || event.data.id !== id) return;
+      if (event.data.type === "ready") lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language}, origin);
+      else if (event.data.type === "prefetch-ready") finish();
+      else if (event.data.type === "prefetch-failed") finish(new Error("Browser runtime preparation failed."));
+    };
+    window.addEventListener("message", receive);
+    if (lease.created) lease.frame.addEventListener("load", () => lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"}, origin), {once:true});
+    if (!lease.frame.isConnected) document.body.appendChild(lease.frame);
+    lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"}, origin);
+    if (signal?.aborted) finish(new Error("Run cancelled."));
+  }));
+}
 export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!value || typeof value !== "object") throw new Error("Invalid compiler response");
   const r = value as Record<string, unknown>;
