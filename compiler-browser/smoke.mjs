@@ -63,7 +63,7 @@ async function run(language,code,stdin) {
     let phases=[];
     const started=performance.now();
     const cleanup=(discard=false)=>{clearTimeout(timer);clearTimeout(handshake);clearInterval(helloRetry);removeEventListener("message",receive);if(!reuse||discard)frame.remove();};
-    const fail=(error)=>{cleanup(true);resolve({error,profile,progress,phases});};
+    const fail=(error,result)=>{cleanup(true);resolve({error,result,profile,progress,phases});};
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
@@ -73,7 +73,7 @@ async function run(language,code,stdin) {
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
       if(e.data.type==="phase") phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
       if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124);resolve({result:e.data.result,profile,progress,phases});}
-      if(e.data.type==="unavailable"){fail("runtime unavailable");}
+      if(e.data.type==="unavailable"){fail("runtime unavailable",e.data.result);}
     };
     const timer=setTimeout(()=>fail("host deadline exceeded"),315000);
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
@@ -101,12 +101,14 @@ try {
       let result, runEvidence;
       const startedAt=performance.now();
       try{
-        // Change the source and input on each repeated Java run, so reuse is not a result cache.
-        const variant=language==="java"&&label==="stdin and standard libraries"&&repetition>1?source+"\n// certification "+repetition:source;
-        runEvidence=await run(language,variant,input);
+        // Exercise actual distinct source and stdin; comment-only changes cannot detect stale output.
+        const varied=language==="java"&&label==="stdin and standard libraries"&&repetition>1;
+        const variant=varied?source.replace("q.add(42)","q.add("+(repetition+100)+")"):source;
+        const runInput=varied?String(repetition+99)+"\n":input;
+        runEvidence=await run(language,variant,runInput);
         result=runEvidence.result;
         if(runEvidence.error)throw Error(runEvidence.error);
-        check(result);
+        if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result);
         if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
         if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) assert.equal(runEvidence.profile?.compilerReused,1,"Isolation test must actually reuse the compiler");
         const durationMs=Math.round(performance.now()-startedAt);

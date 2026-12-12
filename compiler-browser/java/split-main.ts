@@ -55,7 +55,7 @@ addEventListener("message", async (event: MessageEvent) => {
     const now=performance.now();
     profile[phase+"Ms"]=(profile[phase+"Ms"]||0)+Math.round(now-phaseAt);
     phaseAt=now; phase=next;
-    if(publicPhase) send(origin,{type:"phase",id:m.id,phase:publicPhase});
+    if(publicPhase) { send(origin,{type:"phase",id:m.id,phase:publicPhase}); send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:{...profile}}); }
   }
   function finish(type: "result"|"unavailable", exit=1, diagnostic?: string, keep=false) {
     if(finished)return;
@@ -63,7 +63,11 @@ addEventListener("message", async (event: MessageEvent) => {
     clearTimeout(timer);
     execution?.terminate();
     if(!keep) discardCompiler();
-    if(compiler) { compiler.onmessage=null; compiler.onerror=null; compiler.onmessageerror=null; }
+    if(compiler) {
+      const retainedCompiler=compiler;
+      compiler.onmessage=null;
+      compiler.onerror=compiler.onmessageerror=()=>{if(compiler===retainedCompiler)discardCompiler();};
+    }
     phaseChange("finished");
     busy=false;
     idle=setTimeout(()=>{discardCompiler();retained=undefined;},60000);
@@ -83,7 +87,7 @@ addEventListener("message", async (event: MessageEvent) => {
     if(stream==="stdout")stdout+=text;else stderr+=text;
   }
   function wire(worker: Worker, id: number, handle: (e: Event)=>void) {
-    worker.onerror=worker.onmessageerror=()=>{if(!finished)finish("unavailable");};
+    worker.onerror=worker.onmessageerror=(event)=>{if(!finished){stderr=(stderr+"\nJava worker failed during "+phase+("message" in event?": "+String(event.message):"")).slice(0,65536);finish("unavailable");}};
     worker.onmessage=({data:e}:MessageEvent<Event>)=>{
       if(finished||e.id!==id)return;
       if(e.type==="guest-profile") {

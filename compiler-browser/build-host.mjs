@@ -70,7 +70,7 @@ try {
     run("git",["checkout","--detach","FETCH_HEAD"],upstream);
     // The checkout is persistent for Cargo/npm caches, but generated bridge files
     // and prior patch edits must not become patch anchors on the next run.
-    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/engine.ts","web/scripts/install-jdks.mjs","web/scripts/build-runtime.mjs","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
+    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/engine.ts","web/shared/assets.ts","web/scripts/install-jdks.mjs","web/scripts/build-runtime.mjs","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
     rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
@@ -100,6 +100,20 @@ try {
       "        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)");
     if(splitJava){
       cpSync(join(root,"java/wasm-cache.ts"),join(web,"shared/bountyforge-wasm-cache.ts"));
+      cpSync(join(root,"java/storage-budget.mjs"),join(web,"shared/storage-budget.mjs"));
+      cpSync(join(root,"java/storage-budget.d.mts"),join(web,"shared/storage-budget.d.mts"));
+      const assetLoader=join(web,"shared/assets.ts");
+      replaceOnce(assetLoader,"import type { JavaVersion, Target } from './protocol';","import type { JavaVersion, Target } from './protocol';\nimport { withinStorageBudget } from './storage-budget.mjs';");
+      replaceOnce(assetLoader,"cache = await storage?.open(cacheName);","cache = await withinStorageBudget(() => storage?.open(cacheName));");
+      replaceOnce(assetLoader,"response = await cache?.match(url);","response = await withinStorageBudget(() => cache?.match(url));");
+      replaceOnce(assetLoader,"await cache?.delete(url);","await withinStorageBudget(() => cache?.delete(url));");
+      replaceOnce(assetLoader,"await cache?.put(url, new Response(bytes));","if (cache) void withinStorageBudget(() => cache?.put(url, new Response(bytes)));");
+      // Allocate only the manifest-declared size, rather than retaining chunks
+      // and then duplicating the entire asset during assembly.
+      replaceOnce(assetLoader,"const chunks: Uint8Array[] = [];","const bytes = new Uint8Array(entry.size);");
+      replaceOnce(assetLoader,"      chunks.push(value);\n      size += value.byteLength;","      if (size + value.byteLength > bytes.length) { void reader.cancel().catch(() => {}); throw new Error('Runtime asset exceeds its verified size'); }\n      bytes.set(value, size);\n      size += value.byteLength;");
+      replaceOnce(assetLoader,"    const bytes = new Uint8Array(size);\n    let offset = 0;\n    for (const chunk of chunks) {\n      bytes.set(chunk, offset);\n      offset += chunk.length;\n    }\n","");
+
       cpSync(join(root,"java/guest-scheduler.mjs"),join(web,"shared/guest-scheduler.mjs"));
       cpSync(join(root,"java/guest-scheduler.d.mts"),join(web,"shared/guest-scheduler.d.mts"));
       replaceOnce(engine,"import { filesystem, http } from '@bytecodealliance/preview2-shim';","import { filesystem, http } from '@bytecodealliance/preview2-shim';\nimport { driveGuest } from './guest-scheduler.mjs';");
