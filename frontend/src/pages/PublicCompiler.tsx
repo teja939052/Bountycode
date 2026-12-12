@@ -7,7 +7,8 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { prepareBrowserRuntime, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
+import { compilerApi } from "../services/api/coding";
+import { runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = { title: string; description: string; code: string; stdin: string };
@@ -60,6 +61,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [output, setOutput] = useState("");
   const [error, setError] = useState("");
   const [running, setRunning] = useState(false);
+  const [fallbackRunning, setFallbackRunning] = useState(false);
   const [progress, setProgress] = useState<RuntimeProgress | null>(null);
   const [phase, setPhase] = useState<RuntimePhase>("connecting");
   const [runtimeMetrics, setRuntimeMetrics] = useState<RuntimeMetrics | null>(null);
@@ -74,7 +76,6 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const draftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [plainEditor, setPlainEditor] = useState(() => typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
   const executionRef = useRef(0);
-  useEffect(() => { void prepareBrowserRuntime(language).catch(() => {}); }, [language]);
 
   const updateCode = (value: string) => {
     latestDraft.current = value;
@@ -119,6 +120,21 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     finally { if (!controller.signal.aborted && executionId === executionRef.current) setRunning(false); }
   };
   const stop = () => { executionRef.current += 1; abortRef.current?.abort(); setRunning(false); setProgress(null); setPhase("cancelled"); };
+  const runServerFallback = async () => {
+    if (fallbackRunning) return;
+    setFallbackRunning(true); setError("");
+    try {
+      const result = await compilerApi.executeCode({code, language, stdin, timeout: 10});
+      const stdout = result.stdout ?? result.output ?? "";
+      const stderr = result.stderr ?? result.error ?? "";
+      setOutput(stdout || "(program completed with no output)");
+      if (!result.success || stderr) setError(stderr || "Server compiler reported a failure.");
+      setPhase("completed");
+    } catch (err) {
+      setPhase("failed");
+      setError(err instanceof Error ? err.message : "Server compiler fallback failed.");
+    } finally { setFallbackRunning(false); }
+  };
   const reset = () => { stop(); updateCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };
   const upload = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; event.target.value = ""; if (file.size > 120000) { setError("Source file exceeds the 120 KB upload limit."); return; } const reader = new FileReader(); reader.onerror = () => setError("Could not read the source file."); reader.onload = () => updateCode(String(reader.result || "")); reader.readAsText(file); };
@@ -133,6 +149,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   }, [code, stdin, running, storageKey]);
 
   return <div className="min-h-screen bg-[#f7faf7] text-[#17211b]">
+    {error && !running && <div className="mx-auto mt-4 max-w-7xl rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><p>Browser practice failed. Your source and input stay here unless you choose the server fallback.</p><button onClick={() => void runServerFallback()} disabled={fallbackRunning} className="mt-2 rounded-lg border border-amber-700 px-3 py-2 font-bold">{fallbackRunning ? "Running server fallback…" : "Use server compiler fallback"}</button></div>}
     <div className="sr-only" aria-live="polite">Runtime phase: {phase}{runtimeMetrics ? `; runtime initialization ${runtimeMetrics.reused ? "reused" : "cold"}` : ""}{runtimeProfile ? `; profile ${Object.entries(runtimeProfile.phases).map(([name, ms]) => `${name} ${ms}ms`).join(", ")}` : ""}</div>
     <header className="border-b border-[#dfe9e2] bg-white/90 backdrop-blur sticky top-0 z-30"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6"><a href="/" className="flex items-center gap-3" aria-label="BountyCode home"><img src="/assets/logo/bountycode-icon.svg" className="h-9 w-9" alt="" /><span className="font-display text-lg font-extrabold tracking-tight">bounty<span className="text-[#1f7a5c]">code</span><i className="text-[#d6a553]">.</i></span></a><nav className="hidden items-center gap-6 text-sm font-semibold text-[#526158] md:flex"><a href="/#learning" className="hover:text-[#1f7a5c]">Learn</a><a href="/prepare" className="hover:text-[#1f7a5c]">Prepare</a><span className="text-[#1f7a5c]">Online Compiler</span></nav><div className="flex items-center gap-2"><a href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[#526158] hover:bg-[#eef6f0] sm:inline-flex">Sign in</a><a href="/register" className="rounded-full bg-[#1f7a5c] px-4 py-2 text-sm font-bold text-white hover:bg-[#185d46]">Start learning</a></div></div></header>
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12">

@@ -48,6 +48,10 @@ addEventListener("message", async (event: MessageEvent) => {
   function deadline(ms: number) {
     clearTimeout(timer);
     timer = setTimeout(() => {
+      if (phase === "compiling") {
+        finish("result", 1, "Java compilation timed out before diagnostics were returned.");
+        return;
+      }
       stderr += "Time Limit: Java browser runtime exceeded its deadline";
       finish("result",124);
     },ms);
@@ -67,6 +71,7 @@ addEventListener("message", async (event: MessageEvent) => {
       if(e.type==="phase") {
         if (phase !== e.phase) recordPhase(e.phase);
         parent.postMessage({protocol, type:"phase", id:m.id, phase:e.phase},event.origin);
+        if(phase==="compiling" && !executionStarted) deadline(90000);
         if(phase==="running" && !executionStarted) { executionStarted = true; deadline(10000); }
       } else if(e.type==="output") {
         if(stdout.length+stderr.length+e.text.length>65536) {
