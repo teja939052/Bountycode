@@ -135,7 +135,7 @@ export async function compile({ source, fileName, flags, extraFiles, }) {
     if (!factorySource.includes(anchor) || factorySource.includes('Module["bountyForgeWasmModule"]')) {
       throw new Error(`BrowserCC Emscripten ${sibling} patch anchor changed or patch already applied`);
     }
-    const hook = 'if(Module["bountyForgeWasmModule"]){return new Promise((resolve,reject)=>{WebAssembly.instantiate(Module["bountyForgeWasmModule"],info).then(receiveInstantiationResult).then(resolve).catch(reason=>{readyPromiseReject(reason);reject(reason)})})}';
+    const hook = 'if(Module["bountyForgeWasmModule"]){return new Promise((resolve,reject)=>{WebAssembly.instantiate(Module["bountyForgeWasmModule"],info).then(instance=>resolve(receiveInstance(instance))).catch(reason=>{readyPromiseReject(reason);reject(reason)})})}';
     writeFileSync(factoryPath, factorySource.replace(anchor, hook + anchor));
   }
 }
