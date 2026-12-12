@@ -167,6 +167,8 @@ export default function LessonPlayer() {
   const [currentStep, setCurrentStep] = useState(0);
   const [phase, setPhase] = useState<"learn" | "assessment">("learn");
   const [assessmentIndex, setAssessmentIndex] = useState(0);
+  const assessmentEpoch = useRef(0);
+  const assessmentInFlight = useRef(false);
   const [assessmentAnswers, setAssessmentAnswers] = useState<Record<string, number>>({});
   const [assessmentResult, setAssessmentResult] = useState<any>(null);
   const [assessmentError, setAssessmentError] = useState("");
@@ -210,6 +212,9 @@ export default function LessonPlayer() {
   useEffect(() => {
     let cancelled = false;
     progressLoaded.current = false;
+    assessmentEpoch.current++;
+    assessmentInFlight.current = false;
+    setSaving(false);
     setLoading(true);
     setLesson(null);
     lessonStartedAt.current = Date.now();
@@ -258,6 +263,8 @@ export default function LessonPlayer() {
 
     return () => {
       cancelled = true;
+      assessmentEpoch.current++;
+      assessmentInFlight.current = false;
       progressLoaded.current = false;
     };
   }, [lessonSlug, trackId, moduleId, topicId]);
@@ -480,9 +487,11 @@ export default function LessonPlayer() {
   }, [currentStep, phase, saving]);
 
   const handleComplete = useCallback(async () => {
-    if (!lesson || saving || assessmentResult) return;
+    if (!lesson || saving || assessmentResult || assessmentInFlight.current) return;
     const questions = lesson.assessment?.questions ?? [];
     if (!questions.length || !questions.every((_, i) => Number.isInteger(assessmentAnswers[String(i)]))) return;
+    const epoch = assessmentEpoch.current;
+    assessmentInFlight.current = true;
     setSaving(true);
     setAssessmentError("");
     try {
@@ -490,14 +499,18 @@ export default function LessonPlayer() {
         lesson_id: lessonSlug,
         answers: assessmentAnswers,
       });
+      if (epoch !== assessmentEpoch.current) return;
       setAssessmentResult(result);
       setAssessmentError(result.passed
         ? ""
         : "Review the explanations and retry the knowledge check.");
     } catch (error: any) {
-      setAssessmentError(error?.message || "Unable to check answers.");
+      if (epoch === assessmentEpoch.current) setAssessmentError(error?.message || "Unable to check answers.");
     } finally {
-      setSaving(false);
+      if (epoch === assessmentEpoch.current) {
+        assessmentInFlight.current = false;
+        setSaving(false);
+      }
     }
   }, [lesson, lessonSlug, assessmentAnswers, saving, assessmentResult]);
 

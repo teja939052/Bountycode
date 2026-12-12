@@ -93,6 +93,7 @@ async def test_targeted_repair_roundtrip(monkeypatch):
                     assert correct["result"]["formative_only"] is True
                     assert correct["result"]["mastery_level"] is None
                     assert not correct["result"].get("xp_awarded", 0)
+                    assert "reward_receipt" not in correct["result"]
                     assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 2
                     assert (await checks.targeted_repair_catalog(db,user.id))[0]["phase"] == "transfer"
 

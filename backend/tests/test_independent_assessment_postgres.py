@@ -12,6 +12,7 @@ from sqlalchemy import select, func, text
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 from app.models import Base
 from app.models.identity import User
+from app.models.gamification import Badge, GamificationProfile, XPEventLedger, UserBadge
 from app.models.learning import Skill, LearningAttempt, LearningEvidence, LearnerSkillState, BKTObservation, ReviewCard, RepairMission, LearningSession
 from app.models.content import QuestionMetadata
 from app.services.question_release import digest
@@ -46,7 +47,7 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     user=User(email="learner@example.invalid",name="Learner",password_hash="fixture")
                     other=User(email="other@example.invalid",name="Other",password_hash="fixture")
                     skill=Skill(name="coding.variables",topic="coding",difficulty="medium")
-                    db.add_all([user,other,skill])
+                    db.add_all([user,other,skill,Badge(badge_id='fixture_first_check',name='First verified check',criteria={'type':'first_attempt'},is_active=True)])
                     await db.flush()
                     fixtures={}
                     for i in range(3):
@@ -200,7 +201,18 @@ async def test_independent_assessment_roundtrip(monkeypatch):
                     verdict=await checks.answer(db,user.id,sid,op,"0","v1")
                     assert verdict["result"]["correct"] is True
                     assert verdict["result"]["mastery_level"]=="level_1"
+                    receipt = verdict["result"]["reward_receipt"]
+                    assert verdict["result"]["xp_awarded"] > 0
+                    assert receipt["new_badges"] == ["fixture_first_check"]
+                    profile = await db.get(GamificationProfile, user.id)
+                    assert profile.xp == verdict["result"]["xp_awarded"]
+                    assert profile.level == receipt["new_level"]
+                    assert profile.badges == ["fixture_first_check"]
                     assert await checks.answer(db,user.id,sid,op,"0","v1")==verdict
+                    await db.refresh(profile)
+                    assert profile.xp == verdict["result"]["xp_awarded"]
+                    assert (await db.execute(select(func.count()).select_from(XPEventLedger))).scalar_one() == 1
+                    assert (await db.execute(select(func.count()).select_from(UserBadge))).scalar_one() == 1
                     second=await checks.start(db,user.id,skill.name)
                     assert second["question"]["id"]!=first["question"]["id"]
                     await checks.answer(db,user.id,__import__("uuid").UUID(second["session_id"]),uuid4(),"1","v1")
