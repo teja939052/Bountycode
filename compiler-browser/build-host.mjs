@@ -64,7 +64,7 @@ try {
     run("git",["checkout","--detach","FETCH_HEAD"],upstream);
     // The checkout is persistent for Cargo/npm caches, but generated bridge files
     // and prior patch edits must not become patch anchors on the next run.
-    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
+    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/engine.ts","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
     rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
@@ -73,6 +73,14 @@ try {
     // archives. Keep the upstream manifest type while making that scope explicit
     // instead of fabricating downloadable language entries.
     replaceOnce(join(web,"shared/runtime.ts"),"import manifest from '../generated/runtime-manifest.json';","import manifestJson from '../generated/runtime-manifest.json';\nimport type { RuntimeManifest } from './manifest';\n\nconst manifest = manifestJson as unknown as RuntimeManifest;");
+    // BountyForge uses disposable Java workers. Forward a decoded terminal error
+    // immediately instead of waiting for component polling / stream shutdown.
+    // Never synthesize a diagnostic: if javac emits none, the watchdog remains a failure.
+    const engine=join(web,"shared/engine.ts");
+    replaceOnce(engine,"  let terminal: Event | undefined;","  let terminal: Event | undefined;\n  let terminalForwarded = false;");
+    replaceOnce(engine,"      terminal = event;\n      notifyTerminal?.();","      terminal = event;\n      if (event.type === 'error') {\n        terminalForwarded = true;\n        emit(stopped ? { ...event, fatal: true } : event);\n      }\n      notifyTerminal?.();");
+    replaceOnce(engine,"      terminal = undefined;","      terminal = undefined;\n      terminalForwarded = false;");
+    replaceOnce(engine,"      if (finalEvent) {","      if (finalEvent && !terminalForwarded) {");
     // Stock playground sets stdin to io::empty(); supply bytes at the actual JVM boundary.
     const rustSource=readFileSync(rust,"utf8");
     if(!rustSource.includes("stdin: String")) replaceOnce(rust,"    source: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,",

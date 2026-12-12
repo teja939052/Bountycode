@@ -30,6 +30,7 @@ addEventListener("message", async (event: MessageEvent) => {
   const profile: Record<string, number> = {};
   let phaseStarted = start;
   let executionStarted = false;
+  let compilationStarted = false;
   function recordPhase(next: string) {
     const now = performance.now();
     profile[phase + "Ms"] = (profile[phase + "Ms"] || 0) + Math.round(now - phaseStarted);
@@ -49,7 +50,8 @@ addEventListener("message", async (event: MessageEvent) => {
     clearTimeout(timer);
     timer = setTimeout(() => {
       if (phase === "compiling") {
-        finish("result", 1, "Java compilation timed out before diagnostics were returned.");
+        stderr = (stderr + "\nJava compilation timed out before diagnostics were returned.").slice(0,65536);
+        finish("result", 124);
         return;
       }
       stderr += "Time Limit: Java browser runtime exceeded its deadline";
@@ -71,7 +73,7 @@ addEventListener("message", async (event: MessageEvent) => {
       if(e.type==="phase") {
         if (phase !== e.phase) recordPhase(e.phase);
         parent.postMessage({protocol, type:"phase", id:m.id, phase:e.phase},event.origin);
-        if(phase==="compiling" && !executionStarted) deadline(90000);
+        if(phase==="compiling" && !compilationStarted && !executionStarted) { compilationStarted = true; deadline(90000); }
         if(phase==="running" && !executionStarted) { executionStarted = true; deadline(10000); }
       } else if(e.type==="output") {
         if(stdout.length+stderr.length+e.text.length>65536) {
@@ -82,7 +84,8 @@ addEventListener("message", async (event: MessageEvent) => {
         finish("result",e.exitCode??0);
       } else if(e.type==="error") {
         if(!e.reported) stderr=(stderr+"\n"+e.message).slice(0,65536);
-        if(phase==="compiling") finish("result",1,stderr||"Compilation failed");
+        if(phase==="compiling" && !e.fatal) finish("result",1,stderr||"Compilation failed");
+        else if(e.fatal) finish("unavailable");
         else if(phase==="loading") finish("unavailable");
         else finish("result",1);
       }
@@ -90,7 +93,9 @@ addEventListener("message", async (event: MessageEvent) => {
     // Standard Main.java contract, same as BountyCode's existing Java starter.
     const request: Request = {id:1,action:"run",language:"java",javaVersion:21,
       className:"Main",source:m.code,stdin:m.stdin,includeBytecode:false};
-    worker.postMessage({request,assets});
+    // Each iframe owns a fresh worker; transfer, rather than duplicate, the runtime archives.
+    const transfer = [...new Set(assets.map(([,bytes]) => bytes.buffer))];
+    worker.postMessage({request,assets}, transfer);
   } catch { finish("unavailable"); }
 });
 for(const origin of allowedParents) parent.postMessage({protocol,type:"ready"},origin);
