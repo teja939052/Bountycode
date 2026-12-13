@@ -6,6 +6,7 @@ import {join, resolve, dirname} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
 import {patchBrowserCc} from "./browsercc-patch.mjs";
+import {patchJavaFileManager} from "./java/file-manager-patch.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
@@ -13,6 +14,8 @@ const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="t
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
+const reuseJavaFileManager=process.env.BOUNTYFORGE_JAVA_REUSE_FILE_MANAGER==="true";
+if(reuseJavaFileManager && (!splitJava || freshJava || skipJava)) throw Error("Java file-manager reuse requires persistent split compiler workers");
 if(freshJava && !splitJava) throw Error("Fresh Java reactors require split workers");
 if(batchJavaPolls && !splitJava) throw Error("Java poll batching requires split workers");
 const reuseJdkImage=process.env.BOUNTYFORGE_REUSE_JDK_IMAGE==="true";
@@ -76,6 +79,18 @@ try {
     rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
+    // Restore only the embedded bridge files this experiment owns. The upstream
+    // directory must be an isolated, disposable BountyForge build checkout.
+    const bridgeRelative="ristretto_javac/src/bridge";
+    const bridge=join(upstream,bridgeRelative);
+    run("git",["restore","--source=HEAD","--",bridgeRelative+"/java",bridgeRelative+"/classes"],upstream);
+    const bridgeSource=join(bridge,"java/org/ristretto/compiler/CompilerBridge.java");
+    if(reuseJavaFileManager){
+      if(!/^[a-f0-9]{40}$/.test(RISTRETTO_REF) || RISTRETTO_REF!=="bbdaa31e1c0761cb10c019d67e80d3484429f4e0") throw Error("File-manager experiment is pinned to bbdaa31");
+      const original=readFileSync(bridgeSource,"utf8").replace(/\r\n/g,"\n");
+      writeFileSync(bridgeSource,patchJavaFileManager(original));
+      run(process.env.BOUNTYFORGE_BRIDGE_JAVAC||"javac",["--release","8","-d",join(bridge,"classes"),bridgeSource],upstream);
+    }
     replaceOnce(join(web,"shared/protocol.ts"),"  source: string;\n  files?: SourceFile[];","  source: string;\n  stdin?: string;\n  files?: SourceFile[];");
     // The Java-only package intentionally carries no Kotlin/Groovy/Scala/Clojure
     // archives. Keep the upstream manifest type while making that scope explicit
@@ -258,7 +273,14 @@ try {
       ].join("\n"));
     }
     const runtimeStamp=join(web,"generated/bountyforge-runtime-build.sha256");
-    const runtimeKey=createHash("sha256").update(RISTRETTO_REF).update(readFileSync(rust)).digest("hex");
+    const runtimeHash=createHash("sha256").update(RISTRETTO_REF).update(readFileSync(rust));
+    if(reuseJavaFileManager){
+      runtimeHash.update("java-file-manager-reuse-v1");
+      runtimeHash.update(readFileSync(bridgeSource));
+      const classes=join(bridge,"classes/org/ristretto/compiler");
+      for(const name of readdirSync(classes).sort()) if(name.endsWith(".class")) runtimeHash.update(name).update(readFileSync(join(classes,name)));
+    }
+    const runtimeKey=runtimeHash.digest("hex");
     if(reuseRistrettoRuntime && (splitJava || existsSync(runtimeStamp)) && (!existsSync(runtimeStamp)||readFileSync(runtimeStamp,"utf8").trim()!==runtimeKey)) throw Error("Java runtime build mismatch: rebuild without BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME");
     try {
       if(!reuseRistrettoRuntime){
