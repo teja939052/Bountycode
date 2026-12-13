@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BountyTriquetra } from "../components/brand/BountyTriquetra";
 import useAuthStore from "../store/authStore";
+import GoogleOneTap from "../components/landing/GoogleOneTap";
 import { compare, initialSearch, shelf } from "../components/landing/launchModel";
 import { sampleSession, languages, examples } from "../components/landing/studioModel";
 import CaptainConcept from "../components/learning/CaptainConcept";
@@ -24,7 +25,12 @@ const areas = [
   ["04", "Core computer science", "SQL, DBMS, operating systems and networks."],
 ];
 function Brand() {
-  return <Link to="/" className="bs-brand" aria-label="BountyCode home"><BountyTriquetra size={38} color="#163e35"/><span>bounty<strong>code</strong><i>.</i></span></Link>;
+  return (
+    <Link to="/" className="bs-brand" aria-label="BountyCode home">
+      <img className="bs-brand-mark" src="/bountycode-knot.png" width={112} height={103} alt="" />
+      <span className="bs-wordmark" aria-hidden="true"><span className="bs-element">Bo</span>unty<span className="bs-element">Co</span>de</span>
+    </Link>
+  );
 }
 function useFeedback<T extends HTMLElement>(value: unknown) {
   const ref = useRef<T>(null);
@@ -117,7 +123,8 @@ export default function LaunchLanding() {
   const nav=[["Learning","#learning"],["Company prep","#companies"],["Daily plan","#planner"]];
   return <div className="bs-shell" ref={root}>
     <a className="bs-skip" href="#bs-main">Skip to content</a>
-    <header className="bs-header"><nav aria-label="Main navigation" className="bs-bound bs-nav"><Brand/><div className={"bs-nav-links "+(menu?"is-open":"")}>{nav.map(([label,url])=><a key={url} href={url} onClick={()=>setMenu(false)}>{label}</a>)}</div><div className="bs-nav-actions">{!user&&<Link className="bs-signin" to="/login">Sign in</Link>}<Link className="bs-primary" to={start}>{user?"Dashboard":"Get started"} <ArrowUpRight size={16}/></Link><button className="bs-menu" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div></nav></header>
+    <GoogleOneTap/>
+    <header className="bs-header"><nav aria-label="Main navigation" className="bs-bound bs-nav"><Brand/><div className={"bs-nav-links "+(menu?"is-open":"")}>{nav.map(([label,url])=><a key={url} href={url} onClick={()=>setMenu(false)}>{label}</a>)}{!user&&<Link className="bs-mobile-signin" to="/login" onClick={()=>setMenu(false)}>Sign in</Link>}</div><div className="bs-nav-actions">{!user&&<Link className="bs-signin" to="/login">Sign in</Link>}<Link className="bs-primary" to={start}>{user?"Dashboard":"Get started"} <ArrowUpRight size={16}/></Link><button className="bs-menu" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div></nav></header>
     <main id="bs-main">
       <section className="bs-hero bs-bound">
         <div className="bs-hero-copy"><span className="bs-tag" data-bs-intro><i/> THE PLACEMENT LEARNING STUDIO</span><h1 data-bs-intro>Learn to think.<br/><em>Not just code.</em></h1><p data-bs-intro>From your first line of code to company-focused preparation. Understand the ideas, practise the patterns, and know what to work on next.</p><div className="bs-hero-actions" data-bs-intro><Link to={start} className="bs-primary">{user?"Continue learning":"Start learning"} <ArrowRight size={20}/></Link><Link to={start} className="bs-secondary"><Play size={17}/> Explore the curriculum</Link></div><div className="bs-hero-meta" data-bs-intro><span>01 — LEARN</span><span>02 — PRACTICE</span><span>03 — PREPARE</span></div></div>

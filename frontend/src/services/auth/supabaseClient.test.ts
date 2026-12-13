@@ -86,6 +86,67 @@ describe("Supabase Auth REST client", () => {
     expect(await client.getSupabaseAccessToken()).toBe("test-access");
   });
 
+  it("exchanges a Google One Tap credential and raw nonce via GoTrue, without premature auth notification", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => session() });
+    vi.stubGlobal("fetch", fetchMock);
+    const notify = vi.spyOn(window, "dispatchEvent");
+    const client = await import("./supabaseClient");
+    await client.signInWithGoogleIdToken("google-id-token", "raw-nonce");
+    const [url, options] = fetchMock.mock.calls[0];
+    expect(url).toBe("https://test.supabase.co/auth/v1/token?grant_type=id_token");
+    expect(JSON.parse(options.body)).toEqual({ provider: "google", id_token: "google-id-token", nonce: "raw-nonce" });
+    expect(client.hasSupabaseSession()).toBe(true);
+    expect(notify).not.toHaveBeenCalled();
+  });
+
+  it("rejects rejected Google credentials without creating a local session", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: async () => ({ msg: "Invalid nonce" }) }));
+    const client = await import("./supabaseClient");
+    await expect(client.signInWithGoogleIdToken("token", "wrong-nonce")).rejects.toThrow("Invalid nonce");
+    expect(client.hasSupabaseSession()).toBe(false);
+  });
+
+  it("does not save incomplete or aborted Google sessions", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => ({ access_token: "incomplete" }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => session() });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await expect(client.signInWithGoogleIdToken("token", "nonce")).rejects.toThrow("did not return a session");
+    const controller = new AbortController();
+    controller.abort();
+    await expect(client.signInWithGoogleIdToken("token", "nonce", controller.signal)).rejects.toThrow("cancelled");
+    expect(client.hasSupabaseSession()).toBe(false);
+  });
+
+  it("deduplicates concurrent profile requests for the same session", async () => {
+    const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => session() })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ user: { id: "app-user" } }) });
+    vi.stubGlobal("fetch", fetchMock);
+    const client = await import("./supabaseClient");
+    await client.signInWithGoogleIdToken("credential", "nonce");
+    const results = await Promise.all([client.syncAppProfile(), client.syncAppProfile()]);
+    expect(results[0].user.id).toBe("app-user");
+    expect(results[1]).toEqual(results[0]);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("retries startup HTML but not an account linking conflict", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchMock = vi.fn().mockResolvedValueOnce({ ok: true, json: async () => session() })
+        .mockResolvedValueOnce(new Response("<html>Starting</html>", { status: 200, headers: { "Content-Type": "text/html" } }))
+        .mockResolvedValueOnce(new Response(JSON.stringify({ detail: "LEGACY_CLAIM_REQUIRED" }), { status: 409 }));
+      vi.stubGlobal("fetch", fetchMock);
+      const client = await import("./supabaseClient");
+      await client.signInWithGoogleIdToken("credential", "nonce");
+      const expectation = expect(client.syncAppProfile()).rejects.toThrow("LEGACY_CLAIM_REQUIRED");
+      await vi.advanceTimersByTimeAsync(1000);
+      await expectation;
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+      expect(client.hasSupabaseSession()).toBe(true);
+    } finally { vi.useRealTimers(); }
+  });
+
   it("requests a real recovery email through GoTrue", async () => {
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true, json: async () => ({}),

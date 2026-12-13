@@ -35,3 +35,20 @@ test("network failures return structured 502",async(t)=>{
  const res=await onRequest({request:new Request("https://pages.example.test/api/v1/auth/me"),env});
  assert.equal(res.status,502);
 });
+
+test("Render startup HTML becomes retryable JSON",async(t)=>{
+ t.mock.method(globalThis,"fetch",async(url,init)=>{
+  assert.equal(init.headers.get("accept"),"application/json");
+  return new Response("<html>Render starting</html>",{status:200,headers:{"Content-Type":"text/html"}});
+ });
+ const res=await onRequest({request:new Request("https://pages.example.test/api/v1/auth/supabase/session",{method:"POST",headers:{Authorization:"Bearer test"}}),env});
+ assert.equal(res.status,503);
+ assert.equal(res.headers.get("retry-after"),"2");
+ assert.equal((await res.json()).code,"BACKEND_STARTING");
+});
+test("auth API suppresses upstream navigation redirects",async(t)=>{
+ t.mock.method(globalThis,"fetch",async()=>new Response(null,{status:302,headers:{Location:"https://api.example.test/loading"}}));
+ const res=await onRequest({request:new Request("https://pages.example.test/api/v1/auth/me"),env});
+ assert.equal(res.status,503);
+ assert.equal(res.headers.get("location"),null);
+});

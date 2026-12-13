@@ -43,7 +43,7 @@ function readSession(): SupabaseSession | null {
   } catch { return null; }
 }
 
-function saveSession(value: Record<string, unknown> | null) {
+function saveSession(value: Record<string, unknown> | null, notify = true) {
   const access_token = typeof value?.access_token === "string" ? value.access_token : "";
   const refresh_token = typeof value?.refresh_token === "string" ? value.refresh_token : "";
   const expires_in = Number(value?.expires_in ?? 3600);
@@ -55,7 +55,7 @@ function saveSession(value: Record<string, unknown> | null) {
     if (cached) localStorage.setItem(storageKey, JSON.stringify(cached));
     else localStorage.removeItem(storageKey);
   } catch { /* private browsing may disallow persistence */ }
-  window.dispatchEvent(new CustomEvent("bounty-auth-session"));
+  if (notify) window.dispatchEvent(new CustomEvent("bounty-auth-session"));
 }
 
 export function clearSupabaseSession() { saveSession(null); }
@@ -111,6 +111,21 @@ export async function getSupabaseAccessToken(forceRefresh = false): Promise<stri
   return (await refreshPending)?.access_token || null;
 }
 
+/** GIS returns a Google ID token; GoTrue verifies the signature, audience and nonce. */
+export async function signInWithGoogleIdToken(idToken: string, nonce: string, signal?: AbortSignal): Promise<void> {
+  if (!idToken || !nonce) throw new Error("Google sign-in is incomplete");
+  const data = await authRequest("/token?grant_type=id_token", {
+    method: "POST", body: JSON.stringify({ provider: "google", id_token: idToken, nonce }), signal,
+  });
+  if (signal?.aborted) throw new Error("Google sign-in was cancelled");
+  if (typeof data.access_token !== "string" || !data.access_token ||
+      typeof data.refresh_token !== "string" || !data.refresh_token) {
+    throw new Error("Google sign-in did not return a session");
+  }
+  // The caller synchronizes the application profile before publishing auth state.
+  saveSession(data, false);
+}
+
 export async function signInWithPassword(email: string, password: string): Promise<string> {
   const data = await authRequest("/token?grant_type=password", {
     method: "POST", body: JSON.stringify({ email, password }),
@@ -143,8 +158,20 @@ function base64Url(bytes: Uint8Array) {
   return btoa(text).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+let lastWarmAttempt = 0;
+/** One request on real sign-in intent, never a periodic keepalive. */
+export function prepareAuthBackend() {
+  if (Date.now() - lastWarmAttempt < 30000) return;
+  lastWarmAttempt = Date.now();
+  void fetch(`${import.meta.env.VITE_API_URL || ""}/api/v1/health/live`, {
+    headers: { Accept: "application/json" }, cache: "no-store",
+    redirect: "error", credentials: "omit",
+  }).then(response => { void response.body?.cancel().catch(() => {}); }).catch(() => {});
+}
+
 export async function beginGoogleLogin() {
   assertConfigured();
+  prepareAuthBackend();
   const random = new Uint8Array(48);
   crypto.getRandomValues(random);
   const verifier = base64Url(random);
@@ -242,22 +269,58 @@ export async function signOutSupabase() {
   saveSession(null);
 }
 
-export async function syncAppProfile(): Promise<{ user: import("../api/types").AuthUser; token: string }> {
+type SyncedProfile = { user: import("../api/types").AuthUser; token: string };
+let profilePending: { token: string; promise: Promise<SyncedProfile> } | undefined;
+const transientProfileStatuses = new Set([408, 425, 502, 503, 504]);
+
+async function requestAppProfile(token: string): Promise<SyncedProfile> {
+  const deadline = Date.now() + 75000;
+  let attempt = 0;
+  while (Date.now() < deadline) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), Math.min(deadline - Date.now(), 20000));
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/v1/auth/supabase/session`, {
+        method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+        cache: "no-store", redirect: "error", signal: controller.signal,
+      });
+      const contentType = response.headers?.get("content-type") || "";
+      if (!transientProfileStatuses.has(response.status) && !/text\/html|application\/xhtml\+xml/i.test(contentType)) {
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const message = typeof body.detail === "string" ? body.detail
+            : typeof body.error?.message === "string" ? body.error.message
+            : typeof body.message === "string" ? body.message : "Account setup failed";
+          const error = new Error(message) as Error & { status?: number };
+          error.status = response.status;
+          throw error;
+        }
+        if (!body.user || typeof body.user.id !== "string") throw new Error("Account setup returned an invalid profile");
+        if (readSession()?.access_token !== token) throw new Error("Session changed. Please sign in again.");
+        return { user: body.user, token };
+      }
+      void response.body?.cancel().catch(() => {});
+    } catch (error) {
+      if (!(error instanceof TypeError) && !(error instanceof Error && error.name === "AbortError")) throw error;
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (readSession()?.access_token !== token) throw new Error("Session changed. Please sign in again.");
+    const delay = Math.min(1000 * 2 ** Math.min(attempt++, 2), Math.max(0, deadline - Date.now()));
+    if (delay <= 0) break;
+    await new Promise<void>(resolve => setTimeout(resolve, delay));
+  }
+  throw new Error("BountyCode is taking longer than usual to start. Your sign-in is saved. Please retry.");
+}
+
+export async function syncAppProfile(): Promise<SyncedProfile> {
   const token = await getSupabaseAccessToken();
   if (!token) throw new Error("Session expired");
-  const response = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/v1/auth/supabase/session`, {
-    method: "POST", headers: { Authorization: `Bearer ${token}` },
-  });
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const message = typeof body.detail === "string" ? body.detail
-      : typeof body.error?.message === "string" ? body.error.message
-      : typeof body.message === "string" ? body.message : "Account setup failed";
-    const error = new Error(message) as Error & { status?: number };
-    error.status = response.status;
-    throw error;
-  }
-  return { user: body.user, token };
+  if (profilePending?.token === token) return profilePending.promise;
+  const promise = requestAppProfile(token);
+  profilePending = { token, promise };
+  try { return await promise; }
+  finally { if (profilePending?.promise === promise) profilePending = undefined; }
 }
 
 export async function claimLegacyProfile(password: string): Promise<{ user: import("../api/types").AuthUser; token: string }> {

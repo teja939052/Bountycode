@@ -35,6 +35,8 @@ export async function onRequest({request, env}) {
   for (const key of ["host","connection","content-length","x-forwarded-host","x-forwarded-proto","x-forwarded-for","forwarded"]) headers.delete(key);
   headers.set("X-Forwarded-Host",incoming.host);
   headers.set("X-Forwarded-Proto","https");
+  const jsonOnly = /^\/api\/v1\/(auth\/(?:supabase\/(?:session|claim)|me|refresh|login|register)\/?$|health\/(?:live|ready|ping)\/?$)/.test(incoming.pathname);
+  if (jsonOnly) headers.set("Accept", "application/json");
   const init = {method:request.method,headers,redirect:"manual"};
   if (!["GET","HEAD"].includes(request.method)) {
     init.body = request.body;
@@ -42,6 +44,12 @@ export async function onRequest({request, env}) {
   }
   try {
     const response = await fetch(upstream.toString(),init);
+    if (jsonOnly && (/text\/html|application\/xhtml\+xml/i.test(response.headers.get("content-type") || "") ||
+        (response.status >= 300 && response.status < 400))) {
+      void response.body?.cancel().catch(() => {});
+      return Response.json({detail:"BountyCode service is starting",code:"BACKEND_STARTING"},
+        {status:503,headers:{"Cache-Control":"no-store","Retry-After":"2"}});
+    }
     const result = new Response(response.body,response);
     result.headers.set("Cache-Control","private, no-store");
     return result;
