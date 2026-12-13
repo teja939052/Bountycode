@@ -34,3 +34,32 @@ Repeat on Firefox and WebKit. The probe compiles in disposable browser workers, 
 3. Keep source compilation and untrusted bytecode execution isolated. Verify strict CSP, no network during execution, cancellation, output cap, filesystem isolation, 100-run stress, mobile.
 4. Confirm all artifact sizes obey Pages limits (split with verified hashes if needed). Include license notices and source distribution plan.
 5. Keep current staging runtime as fallback baseline; no production rollout or automatic retry.
+
+## Follow-up after first probe
+The pinned compiler's setSdk reads gzip records (big-endian short UTF-8 path
+length, path, int class length, class bytes); FileManagerImpl exposes one
+platform module, java.base. Generate a complete real Java 21 java.base SDK
+from the verified Corretto JMOD, rather than patching Scanner signatures.
+This is a candidate, not a claim of API parity. Other modules are not supported
+by this file manager. Full module metadata and internal classes may expose
+additional compiler incompatibilities.
+
+```sh
+python3 compiler-browser/alternatives/build-java21-sdk.py "$JAVA_HOME" /tmp/bountyforge-java21-sdk.bin
+export BOUNTYFORGE_TEAVM_SDK=/tmp/bountyforge-java21-sdk.bin
+export BOUNTYFORGE_JAVA21="$JAVA_HOME/bin/java"
+# Run Node/Playwright and native Java in the same OS filesystem namespace.
+node compiler-browser/alternatives/teavm-probe.mjs
+```
+
+Use BOUNTYFORGE_TEAVM_COMPILE_ONLY=true only to isolate compilation when
+native Java cannot launch. Reports explicitly mark nativeVerified=false.
+Do not treat this as end-to-end certification.
+
+CSP is a separate mandatory gate. Capture the generated runtime stack and
+securitypolicyviolation diagnostics. Upstream TeaVM GC runtime constructs
+JavaScript wrappers, including createFunctionN imports. Investigate static
+build-time wrappers for the *pinned* generated loader, or GraalVM Web Image
+javac if arbitrary JS generation cannot be removed. Do not add unsafe-eval
+to BountyForge, do not disable browser CSP, and do not use user code to
+generate or collect JavaScript wrappers. The SDK experiment does not fix CSP.

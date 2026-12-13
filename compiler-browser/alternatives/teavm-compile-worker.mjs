@@ -1,12 +1,15 @@
 // Experimental Java 21 compile-only adapter for upstream TeaVM javac.
 // Does not execute student bytecode or expose a JVM to the application origin.
 let used=false;
+let activeId;
+self.addEventListener("securitypolicyviolation", event=>{self.postMessage({id:activeId,type:"phase",name:"csp-violation",directive:event.effectiveDirective,blockedURI:event.blockedURI});});
 self.onmessage=async({data})=>{
  const {id,source}=data??{};
  if(used || typeof id!=="string" || typeof source!=="string" || !source.trim() || source.length>120000){
    self.postMessage({id,type:"unavailable",message:"Invalid or repeated compile request"});return;
  }
  used=true;
+ activeId=id;
  const start=performance.now();
  const stage=name=>self.postMessage({id,type:"phase",name,ms:Math.round(performance.now()-start)});
  try{
@@ -43,5 +46,5 @@ self.onmessage=async({data})=>{
    }
    if(!files.some(f=>f.name==="Main.class"))throw Error("Main.class missing");
    self.postMessage({id,type:"class-files",files,diagnostics,elapsedMs:Math.round(performance.now()-start)},files.map(f=>f.bytes.buffer));
- }catch(error){self.postMessage({id,type:"unavailable",message:String(error).slice(0,4000)});}
+ }catch(error){self.postMessage({id,type:"unavailable",message:String(error).slice(0,4000),stack:String(error?.stack??"").slice(0,8000)});}
 };

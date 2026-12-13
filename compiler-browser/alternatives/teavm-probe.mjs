@@ -12,8 +12,11 @@ const dir=dirname(fileURLToPath(import.meta.url));
 const vendor=realpathSync(process.env.BOUNTYFORGE_TEAVM_DIST||join(dir,"vendor"));
 for(const file of ["compiler.wasm","compiler.wasm-runtime.js","compile-classlib-teavm.bin"])assert.ok(statSync(join(vendor,file)).size>0,file);
 const java=process.env.BOUNTYFORGE_JAVA21||"java";
+const sdkOverride=process.env.BOUNTYFORGE_TEAVM_SDK?realpathSync(process.env.BOUNTYFORGE_TEAVM_SDK):null;
+const compileOnly=process.env.BOUNTYFORGE_TEAVM_COMPILE_ONLY==="true";
 const version=spawnSync(java,["-version"],{encoding:"utf8",timeout:10000});
-assert.equal(version.status,0);assert.match(version.stderr,/version "21\./);
+if(!compileOnly){assert.equal(version.status,0,JSON.stringify({status:version.status,error:String(version.error??""),stderr:version.stderr}));assert.match(version.stderr,/version "21\./);}
+if(compileOnly)console.warn("Compile-only evaluation: native execution is NOT verified.");
 const server=createServer((req,res)=>{
  try{
   const path=new URL(req.url,"http://localhost").pathname;
@@ -21,6 +24,7 @@ const server=createServer((req,res)=>{
   if(path==="/"){res.setHeader("Content-Type","text/html");res.end("<!doctype html><title>Java compile probe</title>");return;}
   const root=path.startsWith("/vendor/")?vendor:dir;
   if(root===dir&&path!=="/teavm-compile-worker.mjs")throw Error("not found");
+  if(path==="/vendor/compile-classlib-teavm.bin"&&sdkOverride){res.setHeader("Content-Type","application/octet-stream");res.end(readFileSync(sdkOverride));return;}
   const f=realpathSync(resolve(root,"."+ (root===vendor?path.slice(7):path)));
   if(!f.startsWith(root+sep)||!statSync(f).isFile())throw Error("not found");
   res.setHeader("Content-Type",f.endsWith(".wasm")?"application/wasm":/\.(mjs|js)$/.test(f)?"text/javascript":"application/octet-stream");
@@ -62,15 +66,15 @@ try{
      else{
        assert.equal(result.type,"class-files");
        for(const f of result.files){const path=resolve(temp,f.name);assert.ok(path.startsWith(temp+sep));mkdirSync(dirname(path),{recursive:true});writeFileSync(path,Buffer.from(f.bytes));}
-       const run=spawnSync(java,["-cp",temp,"Main"],{input:fixture.input,encoding:"utf8",timeout:10000,maxBuffer:65536});
-       assert.equal(run.status,0,run.stderr);assert.equal(run.stdout.trim(),fixture.expected);
+       if(!compileOnly){const run=spawnSync(java,["-cp",temp,"Main"],{input:fixture.input,encoding:"utf8",timeout:10000,maxBuffer:65536});
+       assert.equal(run.status,0,JSON.stringify({status:run.status,error:String(run.error??""),stderr:run.stderr}));assert.equal(run.stdout.trim(),fixture.expected);}
      }
      pass=true;
    }catch(e){error=String(e);failed++;}
    finally{rmSync(temp,{recursive:true,force:true});}
    const {files,...summary}=result;
-   evidence.push({case:fixture.name,round:n+1,pass,error,...summary});
-   console.log(pass?"PASS":"FAIL",fixture.name,n+1,result.elapsedMs??"",error??result.message??"");
+   evidence.push({case:fixture.name,round:n+1,pass,error,nativeVerified:pass&&!fixture.invalid&&!compileOnly,...summary});
+   console.log(pass?(compileOnly?"COMPILE-ONLY PASS":"PASS"):"FAIL",fixture.name,n+1,result.elapsedMs??"",error??result.message??"");
    writeFileSync("teavm-probe-"+browserName+".json",JSON.stringify(evidence,null,2));
  }
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
