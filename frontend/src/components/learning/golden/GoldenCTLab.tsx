@@ -1,5 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState, useId } from "react";
 import gsap from "gsap";
+import {transferTask, TRANSFER_TASKS} from "./ctTransfer";
+import LessonLearningHandoff from "../LessonLearningHandoff";
 import { initialControls, matchingConcepts, type Concept, type Controls, type Frame, type Node } from "./ctModel";
 
 const ink: Record<Node["kind"],string> = {source:"#2563eb",process:"#7c3aed",decision:"#b45309",result:"#047857",discard:"#64748b"};
@@ -52,50 +54,88 @@ export function TraceScene({frame,speed,replay,paused}:{frame:Frame;speed:number
    <g ref={token} opacity="0"><circle r="5" fill="#f59e0b" stroke="white" strokeWidth="1.2"/></g>
  </svg>;
 }
-function Lesson({concept}:{concept:Concept}){
- const [controls,setControls]=useState<Controls>(()=>initialControls(concept));
+const STAGES = [
+ ["Feel","Why it matters"],["Discover","Watch the rule"],["Predict","Think before running"],
+ ["Build","Change the system"],["Break","Find the mistake"],["Transfer","Use it somewhere new"],
+ ["Return","Independent practice and revision"]
+] as const;
+
+function ExperimentControls({concept,controls,change}:{concept:Concept;controls:Controls;change:(c:Controls)=>void}){
+ function move(i:number,delta:number){
+  const order=[...controls.order],j=i+delta;if(j<0||j>=order.length)return;
+  [order[i],order[j]]=[order[j],order[i]];change({...controls,order});
+ }
+ return <div className="space-y-3 rounded-xl border border-slate-200 p-3">
+  <label className="block font-semibold text-sm">{concept.input.label}: <output>{controls.n}</output><input type="range" className="mt-3 block w-full accent-emerald-700" min={concept.input.min} max={concept.input.max} value={controls.n} onChange={e=>change({...controls,n:Number(e.target.value)})}/></label>
+  <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={controls.alternate} onChange={e=>change({...controls,alternate:e.target.checked})}/>{concept.toggle}</label>
+  {controls.order.length>0&&<div className="space-y-2"><p className="text-sm font-semibold">Arrange the instructions</p>{controls.order.map((a,i)=><div key={a} className="flex items-center gap-2"><span className="flex-1 text-sm">{i+1}. {a}</span><button type="button" className={btn} aria-label={"Move "+a+" earlier"} disabled={i===0} onClick={()=>move(i,-1)}>↑</button><button type="button" className={btn} aria-label={"Move "+a+" later"} disabled={i===controls.order.length-1} onClick={()=>move(i,1)}>↓</button></div>)}</div>}
+  <button type="button" className={btn} onClick={()=>change(initialControls(concept))}>Reset experiment</button>
+ </div>;
+}
+
+function Playback({frames,label}:{frames:Frame[];label:string}){
+ const [step,setStep]=useState(0),[speed,setSpeed]=useState(1),[replay,setReplay]=useState(0),[paused,setPaused]=useState(false);
+ const index=Math.min(step,frames.length-1),current=frames[index];
+ function jump(i:number){setStep(Math.max(0,Math.min(frames.length-1,i)));setPaused(false);}
+ return <section aria-label={label} className="rounded-xl border border-slate-200 p-3 sm:p-5">
+  <div className="flex items-center justify-between gap-3"><h3 className="text-lg font-semibold">{current.title}</h3><span className="text-xs tabular-nums">{index+1}/{frames.length}</span></div>
+  <TraceScene frame={current} speed={speed} replay={replay} paused={paused}/>
+  <p className="min-h-14 text-base leading-7" aria-live="polite">{current.explanation}</p>
+  <div className="mt-3 flex flex-wrap items-center gap-2"><button type="button" className={btn} disabled={index===0} onClick={()=>jump(index-1)}>Previous step</button><button type="button" className={primary} disabled={index===frames.length-1} onClick={()=>jump(index+1)}>Next step</button><button type="button" className={btn} onClick={()=>{setPaused(false);setReplay(r=>r+1);}}>Replay</button><button type="button" className={btn} onClick={()=>setPaused(v=>!v)}>{paused?"Resume":"Pause"}</button><label className="flex items-center gap-2 text-sm">Speed<select className={btn} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[.5,1,1.5,2].map(v=><option key={v} value={v}>{v}×</option>)}</select></label></div>
+  <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Jump to step">{frames.map((f,i)=><button key={i} type="button" className={index===i?primary:btn} aria-current={index===i?"step":undefined} aria-label={"Step "+(i+1)+": "+f.title} onClick={()=>jump(i)}>{i+1}</button>)}</div>
+ </section>;
+}
+
+function Transfer({concept}:{concept:Concept}){
+ const [attempt,setAttempt]=useState(0),[answer,setAnswer]=useState<string|null>(null),[checked,setChecked]=useState(false);
+ const q=transferTask(concept.id,attempt), last=attempt===TRANSFER_TASKS[concept.id].length-1;
+ return <section className="space-y-4">
+  <p className="text-base leading-7">Use the same idea in a different situation. This is a formative exercise, not a mastery test.</p>
+  <fieldset className="space-y-2"><legend className="mb-3 text-lg font-semibold">{q.prompt}</legend>{q.options.map(o=><label key={o} className="flex min-h-11 items-center gap-3 rounded-lg border border-slate-200 p-3 text-sm"><input type="radio" name={concept.id+"-transfer"} checked={answer===o} disabled={checked} onChange={()=>setAnswer(o)}/>{o}</label>)}</fieldset>
+  <button type="button" className={primary} disabled={answer===null||checked} onClick={()=>setChecked(true)}>Check reasoning</button>
+  {checked&&<div className="rounded-lg bg-slate-50 p-4" role="status"><p className="font-semibold">{answer===q.answer?"Correct application":"Review the reasoning"}</p><p className="mt-2 leading-7">{q.reason}</p><p className="mt-2 text-sm">Correct answer: {q.answer}</p></div>}
+  {checked&&!last&&<button type="button" className={btn} onClick={()=>{setAttempt(n=>n+1);setAnswer(null);setChecked(false);}}>Try a different scenario</button>}
+  {checked&&last&&<p className="text-sm text-slate-600">These examples are now familiar. Use the independent check when available to demonstrate understanding on unseen material.</p>}
+ </section>;
+}
+
+function Lesson({concept,lessonSlug}:{concept:Concept;lessonSlug:string}){
+ const [stage,setStage]=useState(0);
  const [mode,setMode]=useState<"basic"|"deep"|"revision">("basic");
- const [step,setStep]=useState(0);
- const [demoStep,setDemoStep]=useState(0);
- const [replay,setReplay]=useState(0);
- const [paused,setPaused]=useState(false);
- const [speed,setSpeed]=useState(1);
+ const [controls,setControls]=useState<Controls>(()=>initialControls(concept));
  const [guess,setGuess]=useState<string|null>(null);
  const [revealed,setRevealed]=useState(false);
+ const [runId,setRunId]=useState(0);
  const frames=useMemo(()=>concept.build(controls),[concept,controls]);
- const demoFrames=useMemo(()=>{const baseline=initialControls(concept);return concept.build({...baseline,n:baseline.n===concept.input.min?baseline.n+1:baseline.n-1,alternate:true});},[concept]);
- const demo=demoFrames[Math.min(demoStep,demoFrames.length-1)];
  const question=useMemo(()=>concept.predict(controls),[concept,controls]);
  const options=useMemo(()=>[...new Set(question.options)].sort((a,b)=>a.localeCompare(b)),[question]);
- const current=frames[Math.min(step,frames.length-1)];
- function change(next:Controls){setControls(next);setStep(0);setGuess(null);setRevealed(false);setPaused(false);}
- function move(index:number,dir:number){const order=[...controls.order],other=index+dir;if(other<0||other>=order.length)return;[order[index],order[other]]=[order[other],order[index]];change({...controls,order});}
- function jump(i:number){setStep(Math.max(0,Math.min(frames.length-1,i)));setPaused(false);}
- return <section aria-label={concept.title+" formative preview"} className="my-5 space-y-5 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 sm:p-6">
-  <header><p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Golden learning · developer preview · formative only</p><h2 className="mt-1 text-2xl font-bold">{concept.title}</h2><p className="mt-2 text-base leading-7">{concept.why}</p></header>
-  <div role="group" aria-label="Learning depth" className="flex flex-wrap gap-2">{(["basic","deep","revision"] as const).map(m=><button key={m} type="button" className={mode===m?primary:btn} aria-pressed={m===mode} onClick={()=>setMode(m)}>{m==="basic"?"Learn from zero":m==="deep"?"Deep dive":"Quick revision"}</button>)}</div>
-  <div className="rounded-lg border-l-4 border-emerald-700 bg-slate-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Interview definition</p><p className="mt-2 text-base font-semibold leading-7">{concept.definition}</p></div>
-  {mode==="basic"&&<p className="text-base leading-7"><strong>First, know this.</strong> {concept.prerequisite}</p>}
-  {mode==="deep"&&<p className="text-base leading-7"><strong>Under the hood.</strong> {concept.deep}</p>}
-  {mode==="revision"&&<p className="text-base leading-7"><strong>Recall without looking.</strong> {concept.revision}</p>}
-  {mode!=="revision"&&<div className="rounded-xl border border-slate-200 p-3 sm:p-4"><p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Worked example — before your turn</p><h3 className="mt-2 font-semibold">{demo.title}</h3><TraceScene frame={demo} speed={speed} replay={demoStep} paused={false}/><p className="text-base leading-7">{demo.explanation}</p><div className="mt-3 flex flex-wrap gap-2"><button type="button" className={btn} disabled={demoStep===0} onClick={()=>setDemoStep(i=>i-1)}>Previous example step</button><button type="button" className={btn} disabled={demoStep===demoFrames.length-1} onClick={()=>setDemoStep(i=>i+1)}>Next example step</button><span className="self-center text-sm text-slate-600">{demoStep+1}/{demoFrames.length}</span></div></div>}
-  <div className="space-y-3 rounded-lg border border-slate-200 p-3">
-   <label className="block text-sm font-semibold">{concept.input.label}: <output>{controls.n}</output><input className="mt-2 block w-full accent-emerald-700" type="range" min={concept.input.min} max={concept.input.max} value={controls.n} onChange={e=>change({...controls,n:Number(e.target.value)})}/></label>
-   <label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={controls.alternate} onChange={e=>change({...controls,alternate:e.target.checked})}/>{concept.toggle}</label>
-   {controls.order.length>0&&<div className="space-y-2"><p className="text-sm font-semibold">Arrange the instructions</p>{controls.order.map((a,i)=><div key={a} className="flex items-center gap-2"><span className="flex-1 text-sm">{i+1}. {a}</span><button type="button" className={btn} aria-label={"Move "+a+" earlier"} disabled={i===0} onClick={()=>move(i,-1)}>↑</button><button type="button" className={btn} aria-label={"Move "+a+" later"} disabled={i===controls.order.length-1} onClick={()=>move(i,1)}>↓</button></div>)}</div>}
-   <button type="button" className={btn} onClick={()=>change(initialControls(concept))}>Reset experiment</button>
-  </div>
-  <fieldset className="space-y-2"><legend className="mb-2 text-base font-semibold">Predict: {question.prompt}</legend>{options.map(o=><label key={o} className="flex min-h-11 items-center gap-3 rounded-lg border border-slate-200 px-3 text-sm"><input type="radio" name={concept.id+"-prediction"} checked={guess===o} onChange={()=>{setGuess(o);setRevealed(false);setStep(0);setPaused(false);}}/>{o}</label>)}
-   <button type="button" className={primary} disabled={guess===null||revealed} onClick={()=>{setRevealed(true);setStep(0);}}>Reveal and explore</button>
-  </fieldset>
-  {revealed&&<><div className="rounded-lg bg-slate-50 px-3 py-4" aria-live="polite"><p className="font-semibold">{guess===question.correct?"Prediction matched.":"Compare with the rule."}</p><p className="mt-1 text-sm leading-6">{question.explanation}</p></div>
-   <div className="overflow-hidden rounded-xl border border-slate-200 p-2 sm:p-4"><div className="flex items-center justify-between gap-2"><h3 className="text-base font-semibold">{current.title}</h3><span className="text-xs tabular-nums">{step+1}/{frames.length}</span></div>
-    <TraceScene frame={current} speed={speed} replay={replay} paused={paused}/>
-    <p className="min-h-14 text-base leading-7" aria-live="polite">{current.explanation}</p>
-    <div className="mt-3 flex flex-wrap items-center gap-2"><button type="button" className={btn} disabled={step===0} onClick={()=>jump(step-1)}>Previous</button><button type="button" className={primary} disabled={step===frames.length-1} onClick={()=>jump(step+1)}>Next step</button><button type="button" className={btn} onClick={()=>{setPaused(false);setReplay(r=>r+1);}}>Replay</button><button type="button" className={btn} onClick={()=>setPaused(p=>!p)}>{paused?"Resume":"Pause"}</button><label className="flex items-center gap-2 text-sm">Speed<select className={btn} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[.5,1,1.5,2].map(s=><option key={s} value={s}>{s}×</option>)}</select></label></div>
-    <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Jump to step">{frames.map((f,i)=><button key={i} type="button" className={step===i?primary:btn} aria-current={step===i?"step":undefined} aria-label={"Step "+(i+1)+": "+f.title} onClick={()=>jump(i)}>{i+1}</button>)}</div>
-   </div><p className="text-sm leading-6"><strong>Common mistake:</strong> {concept.misconception}</p></>}
-  <p className="text-xs leading-5 text-slate-600">This experiment is a teaching simulation. Answers and mode selection do not change mastery, XP or assessment eligibility. Independent checks remain server-owned.</p>
+ const demoFrames=useMemo(()=>{const c=initialControls(concept);return concept.build({...c,n:c.n===concept.input.min?c.n+1:c.n-1});},[concept]);
+ const contrast=useMemo(()=>{
+  const c=initialControls(concept);
+  if(c.order.length>1)return {...c,order:[...c.order].reverse()};
+  if(concept.id==="GL-001-008")return {...c,n:40,alternate:true};
+  if(concept.id==="GL-001-009")return {...c,n:0,alternate:false};
+  return {...c,alternate:true};
+ },[concept]);
+ const contrastFrames=useMemo(()=>concept.build(contrast),[concept,contrast]);
+ function change(next:Controls){setControls(next);setGuess(null);setRevealed(false);}
+ function reveal(){if(guess===null)return;setRevealed(true);setRunId(n=>n+1);}
+ const prediction=<fieldset className="space-y-2"><legend className="mb-2 text-lg font-semibold">{question.prompt}</legend>{options.map(o=><label key={o} className="flex min-h-11 items-center gap-3 rounded-lg border border-slate-200 px-3 text-sm"><input type="radio" name={concept.id+"-prediction"} checked={guess===o} onChange={()=>{setGuess(o);setRevealed(false);}}/>{o}</label>)}<button type="button" className={primary} disabled={guess===null||revealed} onClick={reveal}>Run and compare</button></fieldset>;
+ const result=revealed?<div className="space-y-3"><div className="rounded-lg bg-slate-50 p-4" role="status"><p className="font-semibold">{guess===question.correct?"Prediction matched":"Compare your prediction with the rule"}</p><p className="mt-2 leading-7">{question.explanation}</p></div><Playback key={runId} frames={frames} label="Your execution trace"/></div>:null;
+ return <section aria-label={concept.title+" seven-stage formative lesson"} className="my-5 space-y-5 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 sm:p-6">
+  <header><p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Golden learning · developer preview</p><h2 className="mt-1 text-2xl font-bold">{concept.title}</h2></header>
+  <div role="group" aria-label="Learning depth" className="flex flex-wrap gap-2">{(["basic","deep","revision"] as const).map(m=><button key={m} type="button" className={mode===m?primary:btn} aria-pressed={m===mode} onClick={()=>{setMode(m);setStage(m==="revision"?2:0);}}>{m==="basic"?"Learn from zero":m==="deep"?"Deep dive":"Quick revision"}</button>)}</div>
+  <nav aria-label="Learning stages" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">{STAGES.map(([name],i)=><button key={name} type="button" className={stage===i?primary:btn} aria-current={stage===i?"step":undefined} onClick={()=>setStage(i)}>{i+1}. {name}</button>)}</nav>
+  <div className="border-b border-slate-200 pb-3"><p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Stage {stage+1} of 7 · {STAGES[stage][0]}</p><h3 className="mt-1 text-xl font-bold">{STAGES[stage][1]}</h3></div>
+  {stage===0&&<div className="space-y-4"><p className="text-lg leading-8">{concept.why}</p><div className="rounded-lg border-l-4 border-emerald-700 bg-slate-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Interview definition</p><p className="mt-2 text-base font-semibold leading-7">{concept.definition}</p></div><p className="text-base leading-7"><strong>First, know this.</strong> {concept.prerequisite}</p>{mode==="deep"&&<p className="text-base leading-7"><strong>Under the hood.</strong> {concept.deep}</p>}</div>}
+  {stage===1&&<div className="space-y-4"><p className="text-base leading-7">Follow the explanation one step at a time. Notice the cause of each state change.</p><Playback key="demo" frames={demoFrames} label="Worked example"/>{mode==="deep"&&<p className="text-base leading-7">{concept.deep}</p>}</div>}
+  {stage===2&&<div className="space-y-4">{mode==="revision"&&<p className="text-base leading-7">{concept.revision}</p>}<p className="text-base leading-7">Predict the outcome before seeing the execution. Use Build to change the inputs.</p><div className="rounded-lg bg-slate-50 p-3 text-sm"><p>{concept.input.label}: {controls.n}</p><p>{concept.toggle}: {controls.alternate?"On":"Off"}</p>{controls.order.length>0&&<p>Order: {controls.order.join(" → ")}</p>}</div>{prediction}{result}</div>}
+  {stage===3&&<div className="space-y-4"><p className="text-base leading-7">Change the inputs or instruction order. Each change clears the old prediction and recomputes the trace.</p><ExperimentControls concept={concept} controls={controls} change={change}/>{prediction}{result}</div>}
+  {stage===4&&<div className="space-y-4"><p className="text-base leading-7"><strong>Common mistake:</strong> {concept.misconception}</p><p className="text-base leading-7">Compare a boundary or alternative case. {concept.input.label}: {contrast.n}. {concept.toggle}: {contrast.alternate?"On":"Off"}.{contrast.order.length>0?" Order: "+contrast.order.join(" → "):""}</p><Playback key="contrast" frames={contrastFrames} label="Boundary or changed-rule trace"/><button type="button" className={btn} onClick={()=>{change(contrast);setStage(3);}}>Try changing this case yourself</button></div>}
+  {stage===5&&<Transfer concept={concept}/>}
+  {stage===6&&<><p className="text-base leading-7">Understanding the example is only the beginning. Apply the skill to an unused, released assessment when one is available. Follow your updated study plan for review and repair.</p><LessonLearningHandoff lessonSlug={lessonSlug} entry="teaching"/></>}
+  <div className="flex flex-wrap justify-between gap-2 border-t border-slate-200 pt-4"><button type="button" className={btn} disabled={stage===0} onClick={()=>setStage(n=>n-1)}>Previous stage</button><button type="button" className={primary} disabled={stage===6} onClick={()=>setStage(n=>n+1)}>Next stage</button></div>
+  <p className="text-xs leading-5 text-slate-600">The seven teaching stages do not award mastery, XP or completion. Only the existing server-owned learning services can record independent evidence.</p>
  </section>;
 }
 export default function GoldenCTLab({skill,lesson}:{skill:string;lesson:string}){
@@ -103,5 +143,5 @@ export default function GoldenCTLab({skill,lesson}:{skill:string;lesson:string})
  const [selected,setSelected]=useState(0);
  if(!concepts.length)return null;
  const current=concepts[Math.min(selected,concepts.length-1)];
- return <div>{concepts.length>1&&<label className="block text-sm font-medium">Preview concept<select className="mt-1 block w-full rounded-lg border p-2" value={selected} onChange={e=>setSelected(Number(e.target.value))}>{concepts.map((c,i)=><option key={c.id} value={i}>{c.title}</option>)}</select></label>}<Lesson key={current.id} concept={current}/></div>;
+ return <div>{concepts.length>1&&<label className="block text-sm font-medium">Preview concept<select className="mt-1 block w-full rounded-lg border p-2" value={selected} onChange={e=>setSelected(Number(e.target.value))}>{concepts.map((c,i)=><option key={c.id} value={i}>{c.title}</option>)}</select></label>}<Lesson key={current.id} concept={current} lessonSlug={lesson}/></div>;
 }
