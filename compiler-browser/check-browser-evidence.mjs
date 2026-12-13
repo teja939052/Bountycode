@@ -37,7 +37,8 @@ function smoke(r){
  assert.equal(r.splitJava,true,r.name+": not split Java");
  assert.equal(r.resourceLimits,true,r.name+": no bounded Java");
  assert.equal(r.expectMethodProfile,false,r.name+": diagnostic runtime");
- const flags=JSON.stringify([r.sharedJavaModules,r.resourceLimits]);
+ assert.equal(typeof r.staticJava,"boolean",r.name+": missing compiler mode");
+ const flags=JSON.stringify([r.sharedJavaModules,r.resourceLimits,r.staticJava]);
  if(featureMode===undefined)featureMode=flags;else assert.equal(flags,featureMode,"Runtime mode mismatch");
  for(const e of r.evidence)assert.ok(Number.isFinite(e.durationMs)&&e.durationMs>=0,r.name+": invalid duration");
 }
@@ -70,6 +71,7 @@ for(const browser of browsers){
      assert.equal(e.result?.success,true,e.label);
      assert.equal(e.result?.exit_code,0,e.label);
      assert.equal(e.result?.class_cache_hit,0,e.label);
+     if(r.staticJava)assert.ok(Number.isFinite(e.profile?.staticCompileMs)&&e.profile.staticCompileMs>=0,e.label+": missing static compiler telemetry");
      assert.equal(e.result?.stdout?.replace(/\r\n/g,"\n"),ref.expected,e.label);
    }
  }

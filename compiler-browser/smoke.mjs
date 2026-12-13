@@ -21,6 +21,8 @@ if(!Number.isSafeInteger(nodeDeadlineMs)||nodeDeadlineMs<15000||nodeDeadlineMs>6
 let activeWatchdog;
 let watchdogFailed=false;
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
+const staticJava=process.env.BOUNTYFORGE_EXPECT_STATIC_JAVA==="true";
+if(staticJava&&!splitJava)throw Error("Static compiler requires split Java");
 const resourceLimits=process.env.BOUNTYFORGE_JAVA_RESOURCE_LIMITS==="true";
 if(mode==="java-security"&&(!resourceLimits||!splitJava||languages.length!==1||languages[0]!=="java"))throw Error("Security suite requires bounded split Java");
 if(mode==="java-stress"&&(languages.length!==1||languages[0]!=="java"||!splitJava))throw Error("Java stress requires Java-only split workers");
@@ -50,7 +52,7 @@ function saveReport(complete=false) {
     const q=p=>times.length?times[Math.ceil(times.length*p)-1]:null;
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
-  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,sharedJavaModules,resourceLimits,expectMethodProfile,complete,oracleSha256,inventorySha256,ignoredCertificateErrors,
+  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,staticJava,sharedJavaModules,resourceLimits,expectMethodProfile,complete,oracleSha256,inventorySha256,ignoredCertificateErrors,
     parity:mode==="java-parity"?{selected:parityCases.map(c=>({id:c.id,sha256:c.sha256})),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:parityCases.length===250&&evidence.length===250&&evidence.every(r=>r.pass)}:null,stress:mode==="java-stress"?{scheduled:100,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===100&&evidence.every(r=>r.pass)}:null,security:mode==="java-security"?{scheduled:5,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===5&&evidence.every(r=>r.pass)}:null,summary,evidence},null,2));
   renameSync(report+".tmp",report);
 }
@@ -108,7 +110,7 @@ async function run(language,code,stdin) {
   activeWatchdog=state;
   state.arm(nodeDeadlineMs);
   try {
-    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits})=>new Promise((resolve,reject)=>{
+    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuse=language==="java"&&splitJava;
     const existing=reuse?document.querySelector("iframe[data-java-certification]"):null;
@@ -130,7 +132,7 @@ async function run(language,code,stdin) {
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if(reuse&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
+      if(e.data.type==="ready"&&!sent){if(reuse&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits||Boolean(e.data.javaStaticCompiler)!==staticJava)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
@@ -146,7 +148,7 @@ async function run(language,code,stdin) {
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits})]);
+  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava})]);
   } finally {
     clearTimeout(timer);
     activeWatchdog=undefined;
@@ -245,6 +247,12 @@ try {
         result=runEvidence.result;
         if(runEvidence.error)throw Error(runEvidence.error);
         if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result);
+        if(staticJava&&language==="java"&&result.success&&result.class_cache_hit===0){
+          assert.ok(Number.isFinite(runEvidence.profile?.staticCompileMs)&&runEvidence.profile.staticCompileMs>=0,"Missing static Java compiler timing on cache miss");
+        }
+        if(staticJava&&language==="java"&&result.class_cache_hit===1){
+          assert.equal(runEvidence.profile?.staticCompileMs,undefined,"Cache hit must not invoke static Java compiler");
+        }
         if(sharedJavaModules&&language==="java"&&result.success){
           assert.ok(Number.isInteger(runEvidence.profile?.executionModuleHits)&&runEvidence.profile.executionModuleHits>0,"Expected immutable module handoff into fresh execution worker");
         }
