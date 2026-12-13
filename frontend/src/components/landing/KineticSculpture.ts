@@ -34,12 +34,12 @@ function ribbonGeometry(phase:number){
 }
 function seeded(i:number){const n=Math.sin(i*127.1+311.7)*43758.5453123;return n-Math.floor(n)}
 
-export function createSculpture(host:HTMLElement,state:SculptureState,onFailure:()=>void){
+export function createSculpture(host:HTMLElement,state:SculptureState,onFailure:()=>void,onReady:()=>void){
  const resources:Resource[]=[];
  const own=<U extends Resource>(v:U)=>{resources.push(v);return v};
  let renderer:InstanceType<typeof T.WebGLRenderer>|undefined;
  let ro:ResizeObserver|undefined,io:IntersectionObserver|undefined,raf=0,disposed=false,visible=true,dirty=true;
- let dpr=Math.min(window.devicePixelRatio||1,1.5),lastFrame=0,slowFrames=0,lowered=false,contextLost=false;
+ let dpr=Math.min(window.devicePixelRatio||1,1.5),lastFrame=0,slowFrames=0,lowered=false,contextLost=false,firstFrame=true;
  let resize=()=>{},request=()=>{};
  const lost=(e:Event)=>{e.preventDefault();contextLost=true;cancelAnimationFrame(raf);raf=0;onFailure()};
  const onVisibility=()=>{if(!document.hidden)request();else{cancelAnimationFrame(raf);raf=0;lastFrame=0}};
@@ -97,7 +97,7 @@ export function createSculpture(host:HTMLElement,state:SculptureState,onFailure:
    dial.rotation.set(.13+p*.13,-.24+p*.24,p*.22);dust.rotation.y=p*.18;
    orbs.forEach((orb,i)=>{const a=p*2.6+i*TAU/3;orb.position.set(Math.cos(a)*3.33,Math.sin(a)*3.33,.12*Math.sin(a*2))});
    rim.position.set(3*Math.cos(p),1,3*Math.sin(p)-2);rose.intensity=32+pose.light*9;
-   try{renderer.render(scene,camera)}catch{onFailure();dispose();return}
+   try{renderer.render(scene,camera);if(firstFrame){firstFrame=false;onReady()}}catch{onFailure();dispose();return}
    // Only use consecutive active frames for adaptive resolution, not idle gaps.
    const dt=now-lastFrame;lastFrame=now;
    if(dt>26&&dt<100)slowFrames++;else slowFrames=Math.max(0,slowFrames-1);
