@@ -14,6 +14,8 @@ const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="t
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
+const limitJava=process.env.BOUNTYFORGE_JAVA_RESOURCE_LIMITS==="true";
+if(limitJava && (!splitJava || skipJava)) throw Error("Java resource-limit experiment requires split workers");
 const shareJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
 if(shareJavaModules && (!splitJava || freshJava || skipJava)) throw Error("Module handoff requires persistent split compiler workers");
 const reuseJavaFileManager=process.env.BOUNTYFORGE_JAVA_REUSE_FILE_MANAGER==="true";
@@ -236,6 +238,17 @@ try {
       ].join("\n"));
     }
     if(profileJava) replaceOnce(rust,"    let classes = match session\n        .compiler\n        .compile_sources(&sources, &[\"-proc:none\", \"-g\"])\n        .await\n    {","    // Diagnostic only: per-request method-entry deltas, not CPU attribution.\n    let vm = session.compiler.vm();\n    let checkpoint = vm.execution_profile_checkpoint(\"bountyforge-javac\");\n    let gc_before = vm.garbage_collector().statistics().ok();\n    let compile_result = session.compiler.compile_sources(&sources, &[\"-proc:none\", \"-g\"]).await;\n    let gc_after = vm.garbage_collector().statistics().ok();\n    let snapshot = vm.execution_profile_since(checkpoint);\n    match snapshot {\n        Ok(mut interval) => {\n            let recorded = interval.methods.len();\n            let interpreter_entries: u64 = interval.methods.iter().map(|m| m.activity.interpreter_entries).sum();\n            let intrinsic_entries: u64 = interval.methods.iter().map(|m| m.activity.intrinsic_entries).sum();\n            interval.methods.sort_unstable_by_key(|m| std::cmp::Reverse(m.activity.interpreter_entries.saturating_add(m.activity.intrinsic_entries)));\n            let top: Vec<_> = interval.methods.iter().take(24).filter(|m| m.activity.interpreter_entries > 0 || m.activity.intrinsic_entries > 0).map(|m| {\n                let a = &m.activity;\n                json!({\"class\": a.class.chars().take(160).collect::<String>(), \"name\": a.name.chars().take(96).collect::<String>(), \"descriptor\": a.descriptor.chars().take(160).collect::<String>(),\n                    \"interpreterEntries\": a.interpreter_entries, \"intrinsicEntries\": a.intrinsic_entries})\n            }).collect();\n            let gc = match (gc_before, gc_after) {\n                (Some(a), Some(b)) => json!({\"collectionsBefore\": a.collections_completed, \"collectionsAfter\": b.collections_completed,\n                    \"liveBytesBefore\": a.bytes_live, \"liveBytesAfter\": b.bytes_live, \"bytesFreedBefore\": a.bytes_freed, \"bytesFreedAfter\": b.bytes_freed}),\n                _ => serde_json::Value::Null,\n            };\n            emit(&json!({\"id\": id, \"type\": \"compiler-method-profile\", \"diagnosticOnly\": true, \"qualification\": false,\n                \"recordedMethods\": recorded, \"recordCap\": 8192, \"possiblyTruncated\": recorded >= 8192, \"interpreterEntries\": interpreter_entries,\n                \"intrinsicEntries\": intrinsic_entries, \"gc\": gc, \"top\": top}))?;\n        }\n        Err(_) => emit(&json!({\"id\": id, \"type\": \"compiler-method-profile\", \"diagnosticOnly\": true, \"qualification\": false, \"profileError\": true}))?,\n    }\n    let classes = match compile_result {");
+    if(limitJava){
+      if(RISTRETTO_REF!=="bbdaa31e1c0761cb10c019d67e80d3484429f4e0")throw Error("Java resource-limit experiment requires pinned bbdaa31");
+      // The compiler and disposable execution VM have separate managed budgets.
+      // These do not cap all browser allocations or WASM linear memory.
+      replaceOnce(rust,"let config = configuration(&id, &written, paths).build()?;",
+        "let config = configuration(&id, &written, paths).max_heap_size(256 * 1024 * 1024).max_metaspace_size(128 * 1024 * 1024).build()?;");
+      const boundary='        let config = configuration(&output_id, &written, paths)\n            .stdin(Arc::new(Mutex::new(io::Cursor::new(request.stdin.as_bytes().to_vec()))))\n            .main_class(&request.class_name)\n            .class_path(ClassPath::new(vec![ClassPathEntry::Memory(memory)]))';
+      // The split branch has a unique preceding class-byte loading loop.
+      replaceOnce(rust,'        for bytecode in &request.class_bytes { memory.add_class(bytecode).await?; }\n'+boundary,
+        '        for bytecode in &request.class_bytes { memory.add_class(bytecode).await?; }\n'+boundary+'\n            .max_heap_size(64 * 1024 * 1024)\n            .max_metaspace_size(32 * 1024 * 1024)');
+    }
     // Trusted phase markers for Java performance analysis. These are emitted by
     // the Rust runner, never by student code, and are surfaced in the existing
     // worker-stage telemetry path.
@@ -257,7 +270,7 @@ try {
       "        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-complete\"}))?;\n        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;");
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)));
+    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,"node_modules/.bin/tsc.cmd"))) run(npmCommand,[...npmPrefix,"ci"],web);

@@ -8,17 +8,19 @@ const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split("
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
 if(!Number.isInteger(repetitions)||repetitions<1||repetitions>100) throw Error("Repetitions must be 1–100");
 const mode=process.env.BOUNTYFORGE_MODE||"correctness";
-if(!["correctness","repeat","both","java-parity","java-stress"].includes(mode)) throw Error("Unknown certification mode");
+if(!["correctness","repeat","both","java-parity","java-stress","java-security"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
 const selectedCase=process.env.BOUNTYFORGE_CASE;
 const selectedCases=(process.env.BOUNTYFORGE_CASES||"").split("|").filter(Boolean);
-if((mode==="java-parity"||mode==="java-stress")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
+if((mode==="java-parity"||mode==="java-stress"||mode==="java-security")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
 const nodeDeadlineMs=Number(process.env.BOUNTYFORGE_NODE_DEADLINE_MS||330000);
 if(!Number.isSafeInteger(nodeDeadlineMs)||nodeDeadlineMs<15000||nodeDeadlineMs>600000) throw Error("Invalid independent watchdog deadline");
 let activeWatchdog;
 let watchdogFailed=false;
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
+const resourceLimits=process.env.BOUNTYFORGE_JAVA_RESOURCE_LIMITS==="true";
+if(mode==="java-security"&&(!resourceLimits||!splitJava||languages.length!==1||languages[0]!=="java"))throw Error("Security suite requires bounded split Java");
 if(mode==="java-stress"&&(languages.length!==1||languages[0]!=="java"||!splitJava))throw Error("Java stress requires Java-only split workers");
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 const sharedJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
@@ -46,8 +48,8 @@ function saveReport(complete=false) {
     const q=p=>times.length?times[Math.ceil(times.length*p)-1]:null;
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
-  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,sharedJavaModules,expectMethodProfile,complete,oracleSha256,
-    parity:mode==="java-parity"?{selected:parityCases.map(c=>({id:c.id,sha256:c.sha256})),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:parityCases.length===250&&evidence.length===250&&evidence.every(r=>r.pass)}:null,stress:mode==="java-stress"?{scheduled:100,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===100&&evidence.every(r=>r.pass)}:null,summary,evidence},null,2));
+  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,sharedJavaModules,resourceLimits,expectMethodProfile,complete,oracleSha256,
+    parity:mode==="java-parity"?{selected:parityCases.map(c=>({id:c.id,sha256:c.sha256})),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:parityCases.length===250&&evidence.length===250&&evidence.every(r=>r.pass)}:null,stress:mode==="java-stress"?{scheduled:100,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===100&&evidence.every(r=>r.pass)}:null,security:mode==="java-security"?{scheduled:5,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===5&&evidence.every(r=>r.pass)}:null,summary,evidence},null,2));
   renameSync(report+".tmp",report);
 }
 const browserName=(process.env.BOUNTYFORGE_BROWSER||"chromium").toLowerCase();
@@ -104,7 +106,7 @@ async function run(language,code,stdin) {
   activeWatchdog=state;
   state.arm(nodeDeadlineMs);
   try {
-    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules})=>new Promise((resolve,reject)=>{
+    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuse=language==="java"&&splitJava;
     const existing=reuse?document.querySelector("iframe[data-java-certification]"):null;
@@ -126,7 +128,7 @@ async function run(language,code,stdin) {
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if(reuse&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
+      if(e.data.type==="ready"&&!sent){if(reuse&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules||Boolean(e.data.javaResourceLimits)!==resourceLimits)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
@@ -142,7 +144,7 @@ async function run(language,code,stdin) {
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules})]);
+  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits})]);
   } finally {
     clearTimeout(timer);
     activeWatchdog=undefined;
@@ -157,7 +159,7 @@ try {
       ["compile error",errors[language],"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.ok(r.compile_error);assert.doesNotMatch(r.compile_error,/timed out|deadline exceeded|runtime unavailable/i);}],
       ["infinite loop",loops[language],"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}]
     ];
-    if(language==="java"&&splitJava&&mode!=="java-parity"&&mode!=="java-stress") {
+    if(language==="java"&&splitJava&&mode!=="java-parity"&&mode!=="java-stress"&&mode!=="java-security") {
       cases.push(["static state and filesystem isolation",`import java.nio.file.*; public class Main { static int x=0; public static void main(String[] args) throws Exception { Path p=Path.of("/tmp/bountyforge-state"); System.out.println(++x + ":" + Files.exists(p)); Files.writeString(p,"private"); } }`,"",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"1:false");}]);
       cases.push(cases[cases.length-1]);
       const cachedSource=`import java.util.*; public class Main { public static void main(String[] args) { Scanner s=new Scanner(System.in); System.out.println(s.nextInt()+1); } }`;
@@ -184,6 +186,16 @@ try {
         assert.equal(r.class_cache_hit,0,"Distinct source must compile");
         assert.equal(r.stdout.replace(/\r\n/g,"\n"),c.expected,"Native Java output mismatch");
       }],repetition:1});
+    }else if(mode==="java-security"){
+      const good=(expected)=>r=>{assert.equal(r.success,true);assert.equal(r.exit_code,0);assert.equal(r.stdout.trim(),expected);};
+      const tests=[
+        ["security:managed heap exhaustion",'public class Main{public static void main(String[] args){byte[][] blocks=new byte[80][];try{for(int i=0;i<blocks.length;i++)blocks[i]=new byte[1024*1024];System.out.println("LIMIT NOT ENFORCED");}catch(OutOfMemoryError e){System.out.println("OOM");}}}',"",good("OOM")],
+        ["security:heap recovery",'public class Main{public static void main(String[] args){System.out.println(42);}}',"",good("42")],
+        ["security:output bound",'public class Main{public static void main(String[] args){for(int i=0;i<200;i++)System.out.println("x".repeat(1024));}}',"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.match(r.stderr,/output.*(?:limit|exceed)/i);assert.ok(r.stdout.length+r.stderr.length<=65536);}],
+        ["security:output recovery",'public class Main{public static void main(String[] args){System.out.println(43);}}',"",good("43")],
+        ["security:execution timeout",loops.java,"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}]
+      ];
+      for(const test of tests)schedule.push({test,repetition:1});
     }else if(mode==="java-stress"){
       // Ten deterministic cycles. Each includes cold/uncached work, cache hits,
       // failed compilation, recovery, isolated execution and verified timeout.
@@ -239,7 +251,7 @@ try {
             assert.ok(Array.isArray(p.top)&&p.top.length>0&&p.top.length<=24);
           }
         }
-        if(label==="infinite loop"||label.endsWith(":infinite loop")) assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
+        if(label==="infinite loop"||label.endsWith(":infinite loop")||label==="security:execution timeout") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
         if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) {assert.equal(result.class_cache_hit,1,"Second isolation run must exercise cached classes in a fresh execution worker");assert.equal(runEvidence.profile?.compilerReused,0,"Cache hit must not invoke the compiler");}
         const durationMs=Math.round(performance.now()-startedAt);
         evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,compilerProfile:runEvidence.compilerProfile,progress:runEvidence.progress,phases:runEvidence.phases});
@@ -257,6 +269,7 @@ try {
   if(!evidence.length)throw Error("No certification cases selected");
   if(mode==="java-parity"&&evidence.length!==parityCases.length)throw Error("Incomplete parity shard");
   if(mode==="java-stress"&&evidence.length!==100)throw Error("Incomplete stress suite");
+  if(mode==="java-security"&&evidence.length!==5)throw Error("Incomplete resource-limit suite");
   saveReport(true);
 }finally{
   if(watchdogFailed){

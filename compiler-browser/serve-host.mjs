@@ -18,8 +18,13 @@ const handle=(req,res)=>{
   try{
     const path=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
     if(!path.startsWith("/bountyforge/")&&!path.startsWith("/ristretto/")&&path!=="/runtime-inventory.json"){res.writeHead(404);res.end();return;}
+    // Decode before checking segments: encoded slashes must not allow an
+    // approved URL prefix to escape into another package directory.
+    if(path.includes("\\")||path.split("/").some(s=>s===".."||s==="."))throw Error("not found");
     file=realpathSync(resolve(root,"."+path));
-    if(!file.startsWith(root+sep)||!statSync(file).isFile()) throw Error("not found");
+    const allowedFile=path==="/runtime-inventory.json"?file===resolve(root,"runtime-inventory.json"):
+      file.startsWith(resolve(root,path.startsWith("/bountyforge/")?"bountyforge":"ristretto")+sep);
+    if(!allowedFile||!file.startsWith(root+sep)||!statSync(file).isFile()) throw Error("not found");
   }catch{res.writeHead(404);res.end();return;}
   const stat=statSync(file);
   res.setHeader("Content-Type",types[extname(file)]||"application/octet-stream");

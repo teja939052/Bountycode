@@ -7,6 +7,7 @@ const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
 const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
 const shareModules: boolean = __BOUNTYFORGE_SHARE_MODULES__;
+const resourceLimits: boolean = __BOUNTYFORGE_RESOURCE_LIMITS__;
 const immutableModules = new Map<string, WebAssembly.Module>();
 const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21";
 const MAX_CLASS_CACHE_ENTRIES = 8;
@@ -73,7 +74,7 @@ addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
   const origin=event.origin;
-  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules}); return; }
+  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits}); return; }
   const prefetch=m.type==="prefetch";
   if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && (m.type!=="run" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
   if(busy) { send(origin,{type:prefetch?"prefetch-failed":"unavailable",id:m.id}); return; }
@@ -121,7 +122,7 @@ addEventListener("message", async (event: MessageEvent) => {
     },Math.max(0,preparation?Math.min(ms,prepEnd-performance.now()):ms));
   }
   function append(stream: "stdout"|"stderr", text: string) {
-    if(stdout.length+stderr.length+text.length>65536) { stderr=(stderr+"\nOutput limit exceeded").slice(0,65536);finish("result");return; }
+    if(stdout.length+stderr.length+text.length>65536) { const message="\nOutput limit exceeded"; stdout=stdout.slice(0,65536-message.length); stderr=stderr.slice(0,65536-stdout.length-message.length)+message;finish("result");return; }
     if(stream==="stdout")stdout+=text;else stderr+=text;
   }
   function wire(worker: Worker, id: number, handle: (e: Event)=>void) {
@@ -238,4 +239,4 @@ addEventListener("message", async (event: MessageEvent) => {
     post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source:prefetch?"public class Main { public static void main(String[] args) {} }":m.code,stdin:"",emitClassFiles:true},fresh?assets:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });
-for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules});
+for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits});
