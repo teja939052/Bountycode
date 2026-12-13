@@ -150,24 +150,23 @@ addEventListener("message", async (event: MessageEvent) => {
   try {
     send(origin,{type:"phase",id:m.id,phase:"initializing"});
     deadline(240000);
-    if(freshReactor||compilerRuns>=20)discardCompiler();
+    if(freshReactor)discardCompiler();
     const reused=Boolean(compiler);
-    if(prefetch && reused){profile.compilerReused=1;finish("result",0,undefined,true);return;}
+    if(prefetch && reused && compilerRuns<20){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
     const [url,assets]=await retained;
     if(finished)return;
     profile.immutableModuleCount=immutableModules.size;
     if(freshReactor&&prefetch){finish("result",0);return;}
     profile.assetsMs=Math.round(performance.now()-started);
-    profile.compilerReused=reused?1:0;
     const cacheKey = prefetch ? "" : await classCacheKey(m.code);
+    if(finished)return;
     const cached = cacheKey ? classCache.get(cacheKey) : undefined;
     if (cached) {
       cached.lastUsed = performance.now();
       profile.classCacheHit = 1;
       profile.classCacheBytes = cached.bytes;
     } else if (!prefetch) profile.classCacheHit = 0;
-    const fresh=!compiler;
     const compileId=++nextId;
     let compiled: number[][] | undefined;
     let compiling=false;
@@ -186,7 +185,10 @@ addEventListener("message", async (event: MessageEvent) => {
       });
       post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},assets);
     };
-    if (cached) { runExecution(cached.files); return; }
+    if (cached) { profile.compilerReused=0; runExecution(cached.files); return; }
+    if(compilerRuns>=20)discardCompiler();
+    const fresh=!compiler;
+    profile.compilerReused=fresh?0:1;
     compiler??=startWorker(url);
     phaseChange("compilerLoading","initializing");
     wire(compiler,compileId,e=>{
@@ -197,7 +199,7 @@ addEventListener("message", async (event: MessageEvent) => {
         append("stderr",e.text);
       } else if(e.type==="class-files") {
         const files=e.classes;
-        if(!Array.isArray(files)||!files.length||files.length>256||files.some(b=>!Array.isArray(b)||b.length<4||b[0]!==202||b[1]!==254||b[2]!==186||b[3]!==190||b.some(x=>!Number.isInteger(x)||x<0||x>255))||files.reduce((n,b)=>n+b.length,0)>262144) {
+        if(!Array.isArray(files)||!files.length||files.length>256||files.some(b=>!Array.isArray(b)||b.length<10||b[0]!==202||b[1]!==254||b[2]!==186||b[3]!==190||b[4]!==0||b[5]!==0||b[6]!==0||b[7]!==65||b.some(x=>!Number.isInteger(x)||x<0||x>255))||files.reduce((n,b)=>n+b.length,0)>262144) {
           finish("unavailable");return;
         }
         compiled=files;

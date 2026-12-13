@@ -18,7 +18,7 @@ let watchdogFailed=false;
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
-const {writeFileSync,renameSync}=await import("node:fs");
+const {writeFileSync,renameSync,readFileSync}=await import("node:fs");
 function saveReport(complete=false) {
   const summary=languages.map(language=>{
     const runs=evidence.filter(r=>r.language===language&&r.label==="stdin and standard libraries");
@@ -140,6 +140,19 @@ try {
       const cachedSource=`import java.util.*; public class Main { public static void main(String[] args) { Scanner s=new Scanner(System.in); System.out.println(s.nextInt()+1); } }`;
       cases.push(["compile-once execute-many (miss)",cachedSource,"10\n",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"11");assert.equal(r.class_cache_hit,0,"first compile must miss the class cache");}]);
       cases.push(["compile-once execute-many (hit)",cachedSource,"41\n",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"42");assert.equal(r.class_cache_hit,1,"second execution must reuse compiled class files");}]);
+      // Use the actual application generator, not a hand-written equivalent.
+      // Node's type stripping is test-only; no dynamic JavaScript in the runner.
+      const {stripTypeScriptTypes}=await import("node:module");
+      const harnessSource=readFileSync(new URL("../frontend/src/services/browserFunctionHarness.ts",import.meta.url),"utf8");
+      const harnessJs=stripTypeScriptTypes(harnessSource,{mode:"strip"});
+      const {buildFunctionProgram}=await import("data:text/javascript;base64,"+Buffer.from(harnessJs).toString("base64"));
+      const solution="public class Solution {static int[] mix(int x,boolean b,int[] a,int[] c){return new int[]{x,b?1:0,a.length,c.length};}}";
+      const contract={name:"mix",parameters:["int","bool","int[]","int[]"],returns:"int[]",receiver:"static"};
+      const first=buildFunctionProgram("java",solution,contract,"[-2147483648,true,[1,2],[]]");
+      const second=buildFunctionProgram("java",solution,contract,"[2147483647,false,[],[-3]]");
+      assert.equal(first.code,second.code,"Function samples must compile identical source");
+      cases.push(["Java function harness (miss)",first.code,first.stdin,r=>{assert.equal(r.success,true);assert.deepEqual(JSON.parse(r.stdout),[-2147483648,1,2,0]);assert.equal(r.class_cache_hit,0);}]);
+      cases.push(["Java function harness (hit)",second.code,second.stdin,r=>{assert.equal(r.success,true);assert.deepEqual(JSON.parse(r.stdout),[2147483647,0,0,1]);assert.equal(r.class_cache_hit,1);}]);
     }
     const schedule=[];
     if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
@@ -157,7 +170,7 @@ try {
         if(runEvidence.error)throw Error(runEvidence.error);
         if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result);
         if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
-        if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) assert.equal(runEvidence.profile?.compilerReused,freshJava?0:1,"Isolation test must use the requested compiler lifecycle");
+        if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) {assert.equal(result.class_cache_hit,1,"Second isolation run must exercise cached classes in a fresh execution worker");assert.equal(runEvidence.profile?.compilerReused,0,"Cache hit must not invoke the compiler");}
         const durationMs=Math.round(performance.now()-startedAt);
         evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,progress:runEvidence.progress,phases:runEvidence.phases});
         console.log("PASS",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`);
