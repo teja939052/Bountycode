@@ -296,14 +296,18 @@ def ship(root, run, providers, journal):
     providers.upload(package, "bountycode-staging", "staging", commit)
     current = providers.snapshot()
     unchanged_production(previous, current)
-    require(current["staging"]["commit"] == commit, "Staging commit mismatch")
+    require(current["staging"]["commit"] == commit
+            and current["staging"]["id"] != previous["staging"]["id"], "New staging deployment not verified")
+    verify_package(package, digest, functions)
     journal.record("STAGING_UPLOADED", staging=current["staging"])
     journal.record("STAGING_PASSED", staging_checks=smoke(providers.client, STAGING))
     approve("RELEASE " + commit[:8])
     require(verify_gate(root, run) == gate_digest and remote_main(root) == main,
             "Gate or main changed after staging")
     verify_package(package, digest, functions)
-    unchanged_production(previous, providers.snapshot())
+    current = providers.snapshot()
+    unchanged_production(previous, current)
+    require(current["staging"] == journal.data["staging"], "Staging changed after smoke")
     journal.record("MAIN_PROMOTION_INTENT")
     if main != commit:
         git(root, "push", "origin", commit + ":refs/heads/main")
@@ -323,12 +327,16 @@ def ship(root, run, providers, journal):
     require(current["render"] == new_backend and current["frontend"] == previous["frontend"],
             "Production changed before frontend deploy")
     require(remote_main(root) == commit, "Main changed during release")
+    require(verify_gate(root, run) == gate_digest, "Local gate changed during release")
+    require(current["staging"] == journal.data["staging"], "Staging changed during release")
     journal.record("FRONTEND_INTENT", frontend_intent=True)
     providers.upload(package, "bountycode", "main", commit)
     current = providers.snapshot()
-    require(current["render"] == new_backend and current["frontend"]["commit"] == commit,
-            "Production commit mismatch")
+    require(current["render"] == new_backend and current["frontend"]["commit"] == commit
+            and current["frontend"]["id"] != previous["frontend"]["id"],
+            "New production deployment not verified")
     journal.record("FRONTEND_UPLOADED", new_frontend=current["frontend"])
+    verify_package(package, digest, functions)
     checks = smoke(providers.client, SITE)
     final = providers.snapshot()
     require(final == current and remote_main(root) == commit, "Release changed during smoke")
@@ -355,6 +363,19 @@ def recover(providers, journal):
     recovery_guard(data, now)
     require(old["render"]["commit"] == old["frontend"]["commit"],
             "Previous deployment pair not aligned")
+    if now["frontend"] != old["frontend"]:
+        target = providers.pages("bountycode", suffix="/deployments/" + old["frontend"]["id"])
+        require(deployment_id(target) == old["frontend"]["id"]
+                and target["environment"] == "production"
+                and target["latest_stage"]["status"] == "success"
+                and target["deployment_trigger"]["metadata"]["commit_hash"] == old["frontend"]["commit"],
+                "Previous Pages target not verified")
+    if now["render"] != old["render"]:
+        target = providers.render(suffix="/deploys/" + old["render"]["id"])
+        require(deployment_id(target) == old["render"]["id"]
+                and target["status"] in ("deactivated", "live")
+                and target["commit"]["id"] == old["render"]["commit"],
+                "Previous Render target not verified")
     # Provider rollback does not restore database contents or Git main.
     approve("NO MIGRATIONS ROLLBACK " + data["commit"][:8])
     require(providers.snapshot() == now, "Deployment changed during approval")
