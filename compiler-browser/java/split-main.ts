@@ -8,8 +8,9 @@ const protocol = "bountyforge-v1";
 const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
 const shareModules: boolean = __BOUNTYFORGE_SHARE_MODULES__;
 const resourceLimits: boolean = __BOUNTYFORGE_RESOURCE_LIMITS__;
+const staticCompilerPath: string | null = __BOUNTYFORGE_STATIC_COMPILER__;
 const immutableModules = new Map<string, WebAssembly.Module>();
-const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21";
+const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21:"+ (staticCompilerPath??"legacy");
 const MAX_CLASS_CACHE_ENTRIES = 8;
 const MAX_CLASS_CACHE_BYTES = 2 * 1024 * 1024;
 type ClassFiles = number[][];
@@ -74,7 +75,7 @@ addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
   const origin=event.origin;
-  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits}); return; }
+  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null}); return; }
   const prefetch=m.type==="prefetch";
   if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && (m.type!=="run" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
   if(busy) { send(origin,{type:prefetch?"prefetch-failed":"unavailable",id:m.id}); return; }
@@ -130,7 +131,36 @@ addEventListener("message", async (event: MessageEvent) => {
     worker.onerror=failWorker;
     worker.onmessageerror=failWorker;
     worker.onmessage=({data:raw}:MessageEvent)=>{
-      if(finished||raw?.id!==id)return;
+      const staticEvent=worker===compiler&&staticCompilerPath!==null;
+      if(finished||raw?.id!==(staticEvent?String(id):id))return;
+      if(staticEvent){
+        try {
+          if(raw.type==="phase"){
+            if(raw.name==="csp-violation"){finish("unavailable");return;}
+            if(typeof raw.name==="string"&&raw.name.length<=80){profile["staticStage_"+raw.name]=Math.round(performance.now()-started);}
+            if(raw.name==="compile")handle({id,type:"phase",phase:"compiling"} as Event);
+            return;
+          }
+          if(raw.type==="compile-error"){
+            const diagnostic=Array.isArray(raw.diagnostics)?raw.diagnostics.slice(0,100).map((d:{severity?:unknown;line?:unknown;message?:unknown})=>String(d.severity)+": "+String(d.line)+": "+String(d.message).slice(0,2000)).join("\n").slice(0,60000):"";
+            handle({id,type:"error",message:diagnostic||"Compilation failed",fatal:false,reported:false} as Event);return;
+          }
+          if(raw.type==="unavailable"){handle({id,type:"error",message:String(raw.message??"Static compiler unavailable").slice(0,16000),fatal:true,reported:false} as Event);return;}
+          if(raw.type!=="class-files"||!Array.isArray(raw.files)||raw.files.length<1||raw.files.length>256)throw Error("Invalid static compiler response");
+          const names=new Set<string>();let bytes=0;const classes:ClassFiles=[];
+          for(const f of raw.files){
+            if(typeof f?.name!=="string"||!/^([A-Za-z_$][\\w$]*\\/)*[A-Za-z_$][\\w$]*\\.class$/.test(f.name)||names.has(f.name)||!(f.bytes instanceof Uint8Array))throw Error("Invalid static compiler class");
+            names.add(f.name);bytes+=f.bytes.length;if(bytes>262144)throw Error("Class output bound exceeded");
+            classes.push(Array.from(f.bytes));
+          }
+          if(!names.has("Main.class"))throw Error("Main.class missing");
+          if(typeof raw.elapsedMs==="number"&&Number.isFinite(raw.elapsedMs)&&raw.elapsedMs>=0)profile.staticCompileMs=raw.elapsedMs;
+          profile.staticSessionReused=raw.sessionReused===true?1:0;
+          handle({id,type:"class-files",classes} as Event);
+          if(!finished)handle({id,type:"done",exitCode:0} as Event);
+        }catch{finish("unavailable");}
+        return;
+      }
       if(raw.type==="wasm-module"){
         if((freshReactor||shareModules)&&worker===compiler&&typeof raw.name==="string"&&raw.name.endsWith(".wasm")&&raw.module instanceof WebAssembly.Module&&immutableModules.size<32)immutableModules.set(raw.name,raw.module);
         return;
@@ -210,7 +240,7 @@ addEventListener("message", async (event: MessageEvent) => {
     if(compilerRuns>=20)discardCompiler();
     const fresh=!compiler;
     profile.compilerReused=fresh?0:1;
-    compiler??=startWorker(url);
+    compiler??=startWorker(staticCompilerPath?new URL(staticCompilerPath,location.href).href:url);
     phaseChange("compilerLoading","initializing");
     wire(compiler,compileId,e=>{
       if(e.type==="phase"&&e.phase==="compiling"&&!compiling) {
@@ -236,7 +266,9 @@ addEventListener("message", async (event: MessageEvent) => {
         compiled=undefined;
       }
     });
-    post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source:prefetch?"public class Main { public static void main(String[] args) {} }":m.code,stdin:"",emitClassFiles:true},fresh?assets:undefined);
+    const source=prefetch?"public class Main { public static void main(String[] args) {} }":m.code;
+    if(staticCompilerPath)compiler.postMessage({id:String(compileId),source,backend:"js",reuse:true});
+    else post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source,stdin:"",emitClassFiles:true},fresh?assets:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });
-for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits});
+for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules,javaResourceLimits:resourceLimits,javaStaticCompiler:staticCompilerPath!==null});

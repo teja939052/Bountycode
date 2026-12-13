@@ -7,6 +7,7 @@ import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
 import {patchBrowserCc} from "./browsercc-patch.mjs";
 import {patchJavaFileManager} from "./java/file-manager-patch.mjs";
+import {loadCertifiedCompiler,installCertifiedCompiler} from "./java/certified-static-compiler.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
@@ -27,6 +28,10 @@ if(batchJavaPolls && !splitJava) throw Error("Java poll batching requires split 
 const reuseJdkImage=process.env.BOUNTYFORGE_REUSE_JDK_IMAGE==="true";
 if(reuseJdkImage && reuseRistrettoRuntime) throw Error("JDK-only reuse requires rebuilding the WASM runtime");
 if(splitJava && skipJava) throw Error("Split Java requires Java runtime");
+const staticCertDir=process.env.BOUNTYFORGE_TEAVM_CERT_DIR;
+if(staticCertDir&&(!splitJava||skipJava||freshJava||shareJavaModules||profileJava||reuseJavaFileManager))throw Error("Static compiler requires persistent split Java without legacy compiler experiments");
+const staticCandidate=staticCertDir?loadCertifiedCompiler(staticCertDir,process.env.BOUNTYFORGE_NATIVE_ORACLE,process.env.BOUNTYFORGE_TEAVM_SDK_SHA256):null;
+const staticCompilerPath=staticCandidate?"./teavm-"+staticCandidate.inventorySha256+"/worker.mjs":null;
 const npmCommand=process.platform==="win32"?(process.env.ComSpec||"cmd.exe"):"npm";
 const npmPrefix=process.platform==="win32"?["/d","/s","/c","npm.cmd"]:[];
 const MAX_CHUNK_BYTES=16*1024*1024;
@@ -270,7 +275,7 @@ try {
       "        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-complete\"}))?;\n        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;");
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)));
+    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,"node_modules/.bin/tsc.cmd"))) run(npmCommand,[...npmPrefix,"ci"],web);
@@ -352,6 +357,7 @@ try {
       writeFileSync(languagesPath,fullLanguages);
     }
     cpSync(join(web,"dist"),join(out,"ristretto"),{recursive:true});
+    if(staticCandidate)installCertifiedCompiler(staticCandidate,join(out,"ristretto/bountyforge"),join(root,"alternatives/teavm-compile-worker.mjs"));
     cpSync(rust,join(out,"ristretto","BOUNTYFORGE-modified-runner.rs"));
     required.push("ristretto/bountyforge/index.html");
   }
