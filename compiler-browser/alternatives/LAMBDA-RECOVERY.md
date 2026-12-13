@@ -16,3 +16,15 @@ Optional no-rebuild live receiver diagnostic (Chromium/CDP):
     node compiler-browser/alternatives/debug-teavm-lambda.mjs EXISTING_CANDIDATE /tmp/lambda-receiver.json
 
 This imports the verified compiler into a synthetic localhost page with strict CSP, pauses at thrown TypeErrors, and records generated stack frames, bounded local variable descriptors, receiver constructor/TeaVM metadata and virtual dispatch slot presence. It uses one fixed fixture and does not execute student bytecode. The debug evaluation inspects state, not a patch. Main-frame diagnosis is not worker qualification; if the error does not reproduce here, retain the existing worker failure report and use the named diagnostic build instead. No external network or production changes.
+
+## Confirmed CompoundScope dispatch failure; no-dedupe rejected
+
+The subsequent local experiment ruled out disabling javac lambda deduplication. The receiver was identified as com.sun.tools.javac.code.Scope$CompoundScope, missing generated JS slot SG. The corresponding Java method has not been supplied. Do not add a prototype alias or return a placeholder scope. The upstream Scope/Types classes rely on overloaded methods, virtual overrides, scope listeners, inherited member iteration and change marks; a guessed alias can corrupt overload resolution or silently accept invalid Java.
+
+Use the existing candidate + inspect-teavm-exception.mjs first. If it does not resolve the slot, build the new readable profile (baseline optimization, no deduplication change, original strictness; only readable names and debug/source maps). Run just the 18-case lambda diagnostic on the result, not the entire 250-case suite yet. If readable reproduces, provide the complete named call stack and the Java method called on CompoundScope. If readable passes, the failure is sensitive to generated naming/debug configuration; verify original 250 cases and strict CSP before considering it as a candidate. If readable fails, the existing diagnostic profile provides a separate lower-optimization/strict experiment. This is not a confirmed source-level fix. No deployment.
+
+    BOUNTYFORGE_TEAVM_JS_PROFILE=readable node compiler-browser/alternatives/build-teavm-js-probe.mjs PINNED_CHECKOUT VERIFIED_SDK NEW_OUTPUT_DIR
+
+    BOUNTYFORGE_TEAVM_DIST=NEW_OUTPUT_DIR BOUNTYFORGE_TEAVM_BACKEND=js BOUNTYFORGE_TEAVM_LAMBDA_DIAGNOSTIC=true BOUNTYFORGE_TEAVM_REUSE=false BOUNTYFORGE_REPORT=/tmp/readable-lambda.json node compiler-browser/alternatives/teavm-probe.mjs
+
+Preserve the original candidate and report; the SDK digest and Gradle memory prerequisites remain unchanged. Unset BOUNTYFORGE_NATIVE_ORACLE and BOUNTYFORGE_TEAVM_SDK before the focused run. Report the complete failing named stack and/or attach compiler.js plus probe-inventory.json and lambda report for offline inspection.

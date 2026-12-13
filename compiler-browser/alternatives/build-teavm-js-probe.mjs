@@ -32,14 +32,18 @@ if(process.platform==="linux"){
  console.log("Linux available MiB:",Math.floor(available),"Gradle heap MiB:",heapMiB);
 }
 const profile=process.env.BOUNTYFORGE_TEAVM_JS_PROFILE||"baseline";
-assert.ok(["baseline","no-dedupe","diagnostic","diagnostic-no-dedupe"].includes(profile),"Invalid JS build profile");
+assert.ok(["baseline","no-dedupe","readable","diagnostic","diagnostic-no-dedupe"].includes(profile),"Invalid JS build profile");
 const disableLambdaDeduplication=profile==="no-dedupe"||profile==="diagnostic-no-dedupe";
 const diagnostic=profile.startsWith("diagnostic");
+const readable=diagnostic||profile==="readable";
 const started=Date.now();
 const jvmArgs="-Xmx"+heapMiB+"m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8";
 const gradleArgs=[":compiler:generateJavaScript","-Pteavm.js.moduleType=ES2015","-Pteavm.js.targetFileName=compiler.js",
  "-Dorg.gradle.jvmargs="+jvmArgs,"--max-workers=1","--no-parallel","--no-daemon","--console=plain","--stacktrace","--rerun-tasks"];
-if(diagnostic)gradleArgs.push("-Pteavm.js.optimization=NONE","-Pteavm.js.obfuscated=false","-Pteavm.js.sourceMap=true","-Pteavm.js.strict=true");
+// Readable preserves baseline optimization and runtime checks; diagnostic
+// additionally changes optimization and strictness. Do not conflate them.
+if(readable)gradleArgs.push("-Pteavm.js.obfuscated=false","-Pteavm.js.sourceMap=true","-Pteavm.debugInformation=true");
+if(diagnostic)gradleArgs.push("-Pteavm.js.optimization=NONE","-Pteavm.js.strict=true");
 console.log("JavaScript build profile:",profile,"Gradle JS build arguments:",JSON.stringify(gradleArgs));
 // Patch only the clean pinned research checkout and restore the exact bytes,
 // even after an ordinary Gradle failure. Never change an existing user edit.
@@ -98,5 +102,5 @@ function copy(dir){
 }
 copy(sourceDir);
 copyFileSync(sdk,join(out,"compile-classlib-teavm.bin"));record("compile-classlib-teavm.bin");
-writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",profile,disableLambdaDeduplication,diagnostic,projectionEvidence,assets},null,2));
+writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",profile,disableLambdaDeduplication,diagnostic,readable,projectionEvidence,assets},null,2));
 console.log("Built candidate assets only. Strict-CSP native parity probe is still required:",out);
