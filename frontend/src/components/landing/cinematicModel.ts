@@ -1,6 +1,6 @@
 /** Pure, deterministic camera choreography. A scroll position is a frame, not a command. */
 export const FILM_DURATION=3.2;
-export const DESKTOP_MOTION="(min-width: 1000px) and (min-height: 700px) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+export const DESKTOP_MOTION="(min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (pointer: fine), (min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) and (pointer: none)";
 export const FINE_MOTION="(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
 export const clamp=(v:number,lo=0,hi=1)=>Math.min(hi,Math.max(lo,Number.isFinite(v)?v:lo));
 const lerp=(a:number,b:number,t:number)=>a+(b-a)*t;
