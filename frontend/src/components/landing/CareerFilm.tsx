@@ -1,6 +1,6 @@
-import {useLayoutEffect,useRef} from "react";
+import {useLayoutEffect,useRef,type CSSProperties} from "react";
 import {Link} from "react-router-dom";
-import {ArrowDown,ArrowRight,ArrowUpRight} from "lucide-react";
+import {ArrowDown,ArrowRight} from "lucide-react";
 import {gsap} from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import CareerWorld,{type FilmDriver} from "./CareerWorld";
@@ -89,7 +89,7 @@ export default function CareerFilm({start,cta}:{start:string;cta:string}){
   <div ref={stage} className="cf-stage">
    <div className="cf-grid" aria-hidden="true"/>
    <div className="cf-shell">
-    <div className="cf-scenes">{scenes.map((scene,i)=><article className={"cf-panel cf-panel-"+i} key={scene.index} style={{"--scene-accent":scene.accent} as React.CSSProperties}>
+    <div className="cf-scenes">{scenes.map((scene,i)=><article className={"cf-panel cf-panel-"+i} key={scene.index} style={{"--scene-accent":scene.accent} as CSSProperties}>
      <p className="cf-kicker"><span>{scene.index} / 03</span>{scene.eyebrow}</p>
      {i===0?<h1>{scene.lines.map((line,j)=><span key={line} className={j===1?"cf-accent":""}>{line}</span>)}</h1>:<h2>{scene.lines.map((line,j)=><span key={line} className={j===1?"cf-accent":""}>{line}</span>)}</h2>}
      <p className="cf-description">{scene.description}</p><div className="cf-tags">{scene.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
