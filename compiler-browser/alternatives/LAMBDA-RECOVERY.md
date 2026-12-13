@@ -50,3 +50,13 @@ The replacement plugin uses only the APIs present in the earlier upstream WeakRe
     BOUNTYFORGE_TEAVM_JS_PROFILE=weak-reference-dependency BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB=2048 bash compiler-browser/alternatives/run-static-js-candidate.sh PINNED_CHECKOUT VERIFIED_SDK NATIVE_ORACLE NEW_RESULTS_DIR
 
 Use the existing verified SDK SHA256 environment value. The workflow fails before full parity unless smoke and both lambda matrices pass. Check exact 250/250 parity and actual compile timing; then independently certify Ristretto execution. Do not claim this is built or production-approved based on the source patch alone. If the dependency markers are absent or the original bug remains, inspect the installed core JAR with javap and capture the complete readable stack before attempting another repair. Preserve the last working candidate and do not deploy incomplete Java.
+
+## Stable backend alternative (no custom dependency plugin)
+
+TeaVM 0.13.0, released 2025-11-03, includes upstream WeakReference fix ada75600db93719f4c29c1fd5db54d04bebefe43 (verified GitHub compare: 43 commits ahead, 0 behind). The new stable-0.13.0 profile replaces only the pinned TeaVM version in gradle/libs.versions.toml for the existing compile-only projection. It does not apply the supplemental dependency plugin or change OpenJDK's pinned Java 21 revision, compiler input, SDK, or accepted class-file major version. The later upstream javac project's Java 25 upgrade is not used. The original upstream project used a later Gradle wrapper when switching versions, so compatibility of stable 0.13.0 with this Java 21 project and Gradle 8.14 is unverified. The version catalog is restored on normal exit with the other patched files. The inventory records the selected TeaVM version and patch hashes.
+
+If the existing weak-reference-dependency profile is not successful, try exactly one stable backend build in a new results directory:
+
+    BOUNTYFORGE_TEAVM_JS_PROFILE=stable-0.13.0 BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB=2048 bash compiler-browser/alternatives/run-static-js-candidate.sh PINNED_CHECKOUT VERIFIED_SDK NATIVE_ORACLE NEW_RESULTS_DIR
+
+No automatic fallback, production rollout, or Java source rewrites. Require both lambda matrices, all 250 parity cases, strict CSP and measured timing; then Ristretto execution certification. If both candidates fail, retain evidence and do not initiate another speculative series of custom plugins. The build environment must supply actual execution evidence; the source patch alone cannot qualify production.

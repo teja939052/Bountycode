@@ -32,13 +32,15 @@ if(process.platform==="linux"){
  console.log("Linux available MiB:",Math.floor(available),"Gradle heap MiB:",heapMiB);
 }
 const profile=process.env.BOUNTYFORGE_TEAVM_JS_PROFILE||"baseline";
-assert.ok(["baseline","no-dedupe","readable","diagnostic","diagnostic-no-dedupe","scope-listener-retention","weak-reference-dependency"].includes(profile),"Invalid JS build profile");
+assert.ok(["baseline","no-dedupe","readable","diagnostic","diagnostic-no-dedupe","scope-listener-retention","weak-reference-dependency","stable-0.13.0"].includes(profile),"Invalid JS build profile");
 const disableLambdaDeduplication=profile==="no-dedupe"||profile==="diagnostic-no-dedupe";
 const diagnostic=profile.startsWith("diagnostic");
 // Retain the previous profile name as an alias for the replacement repair.
 const scopeListenerRetention=profile==="scope-listener-retention"||profile==="weak-reference-dependency";
 const readable=diagnostic||profile==="readable"||scopeListenerRetention;
-const patchedPaths=scopeListenerRetention?[...projectionFiles,scopeListenerPath]:projectionFiles;
+const stableBackend=profile==="stable-0.13.0";
+const versionPath="gradle/libs.versions.toml";
+const patchedPaths=[...projectionFiles,...(scopeListenerRetention?[scopeListenerPath]:[]),...(stableBackend?[versionPath]:[])];
 const started=Date.now();
 const jvmArgs="-Xmx"+heapMiB+"m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8";
 const gradleArgs=[":compiler:generateJavaScript","-Pteavm.js.moduleType=ES2015","-Pteavm.js.targetFileName=compiler.js",
@@ -59,6 +61,13 @@ for(const path of patchedPaths){
 }
 const projected=projectCompileOnly(Object.fromEntries(projectionFiles.map(path=>[path,snapshots[path].toString("utf8").replace(/\r\n/g,"\n")])),{disableLambdaDeduplication});
 if(scopeListenerRetention)projected[scopeListenerPath]=repairWeakReferenceDependencies(snapshots[scopeListenerPath].toString("utf8").replace(/\r\n/g,"\n"));
+if(stableBackend){
+ const original=snapshots[versionPath].toString("utf8");
+ const anchor='teavm = "0.13.0-dev-2"';
+ assert.equal(original.split(anchor).length,2,"Pinned version catalog changed");
+ projected[versionPath]=original.replace(anchor,'teavm = "0.13.0"');
+ console.log("Stable TeaVM 0.13.0 backend; upstream WeakReference fix included; OpenJDK 21 revision unchanged");
+}
 const projectionEvidence=Object.fromEntries(patchedPaths.map(path=>[path,{
  originalSha256:createHash("sha256").update(snapshots[path]).digest("hex"),
  modifiedSha256:createHash("sha256").update(projected[path]).digest("hex")
@@ -106,5 +115,5 @@ function copy(dir){
 }
 copy(sourceDir);
 copyFileSync(sdk,join(out,"compile-classlib-teavm.bin"));record("compile-classlib-teavm.bin");
-writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",profile,disableLambdaDeduplication,diagnostic,readable,scopeListenerRetention,weakReferenceDependencyRepair:scopeListenerRetention?"referent-edge-v1":null,projectionEvidence,assets},null,2));
+writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",profile,teavmVersion:stableBackend?"0.13.0":"0.13.0-dev-2",disableLambdaDeduplication,diagnostic,readable,scopeListenerRetention,weakReferenceDependencyRepair:scopeListenerRetention?"referent-edge-v1":null,projectionEvidence,assets},null,2));
 console.log("Built candidate assets only. Strict-CSP native parity probe is still required:",out);
