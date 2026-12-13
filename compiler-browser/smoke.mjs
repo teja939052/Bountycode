@@ -17,6 +17,8 @@ let activeWatchdog;
 let watchdogFailed=false;
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
+const sharedJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
+if(sharedJavaModules&&(!splitJava||freshJava||!languages.includes("java")))throw Error("Module handoff requires persistent split Java");
 const expectMethodProfile=process.env.BOUNTYFORGE_EXPECT_METHOD_PROFILE==="true";
 if(expectMethodProfile && (!splitJava||!languages.includes("java"))) throw Error("Method profile verification requires split Java");
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
@@ -85,7 +87,7 @@ async function run(language,code,stdin) {
   activeWatchdog=state;
   state.arm(nodeDeadlineMs);
   try {
-    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava})=>new Promise((resolve,reject)=>{
+    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava,sharedJavaModules})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuse=language==="java"&&splitJava;
     const existing=reuse?document.querySelector("iframe[data-java-certification]"):null;
@@ -107,7 +109,7 @@ async function run(language,code,stdin) {
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if(reuse&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
+      if(e.data.type==="ready"&&!sent){if(reuse&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava||Boolean(e.data.javaSharedModules)!==sharedJavaModules)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
@@ -123,7 +125,7 @@ async function run(language,code,stdin) {
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava})]);
+  }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules})]);
   } finally {
     clearTimeout(timer);
     activeWatchdog=undefined;
@@ -173,6 +175,9 @@ try {
         result=runEvidence.result;
         if(runEvidence.error)throw Error(runEvidence.error);
         if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result);
+        if(sharedJavaModules&&language==="java"&&result.success){
+          assert.ok(Number.isInteger(runEvidence.profile?.executionModuleHits)&&runEvidence.profile.executionModuleHits>0,"Expected immutable module handoff into fresh execution worker");
+        }
         if(expectMethodProfile&&language==="java"&&result.success){
           if(result.class_cache_hit===1)assert.equal(runEvidence.compilerProfile,null,"Cache hits must not claim compiler activity");
           else {

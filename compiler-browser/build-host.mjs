@@ -14,6 +14,8 @@ const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="t
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
+const shareJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
+if(shareJavaModules && (!splitJava || freshJava || skipJava)) throw Error("Module handoff requires persistent split compiler workers");
 const reuseJavaFileManager=process.env.BOUNTYFORGE_JAVA_REUSE_FILE_MANAGER==="true";
 const profileJava=process.env.BOUNTYFORGE_JAVA_PROFILE_METHODS==="true";
 if(profileJava && (!splitJava || freshJava || skipJava)) throw Error("Java method profiling requires persistent split compiler workers");
@@ -167,6 +169,15 @@ try {
       ].join("\n"));
       replaceOnce(engine,"import { filesystem, http } from '@bytecodealliance/preview2-shim';","import { filesystem, http } from '@bytecodealliance/preview2-shim';\nimport { compileCachedModule } from './bountyforge-wasm-cache';");
       replaceOnce(engine,"    return WebAssembly.compile(bytes);",freshJava?"    return getModule ? getModule(name, bytes) : WebAssembly.compile(bytes);":"    return compileCachedModule(name, bytes);");
+      if(shareJavaModules){
+        replaceOnce(engine,"export async function createEngine(assets: Assets, emit: (event: Event) => void) {",
+          "export async function createEngine(assets: Assets, emit: (event: Event) => void, getModule?: (name:string, bytes:Uint8Array<ArrayBuffer>) => Promise<WebAssembly.Module>) {");
+        replaceOnce(engine,"    return compileCachedModule(name, bytes);",
+          "    return getModule ? getModule(name, bytes) : compileCachedModule(name, bytes);");
+        cpSync(join(root,"java/module-sharing-worker.ts"),join(web,"shared/runner.worker.ts"));
+        cpSync(join(root,"java/module-handoff.mjs"),join(web,"shared/module-handoff.mjs"));
+        cpSync(join(root,"java/module-handoff.d.mts"),join(web,"shared/module-handoff.d.mts"));
+      }
       if(freshJava){
         replaceOnce(engine,"export async function createEngine(assets: Assets, emit: (event: Event) => void) {","export async function createEngine(assets: Assets, emit: (event: Event) => void, getModule?: (name:string, bytes:Uint8Array<ArrayBuffer>) => Promise<WebAssembly.Module>, reportStage?: (stage:string) => void) {");
         replaceOnce(engine,"  const root: Tree = {","  reportStage?.('archive-extraction');\n  const root: Tree = {");
@@ -246,7 +257,7 @@ try {
       "        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-complete\"}))?;\n        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;");
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)));
+    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,"node_modules/.bin/tsc.cmd"))) run(npmCommand,[...npmPrefix,"ci"],web);

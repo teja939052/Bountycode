@@ -6,6 +6,7 @@ const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
 const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
 const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
+const shareModules: boolean = __BOUNTYFORGE_SHARE_MODULES__;
 const immutableModules = new Map<string, WebAssembly.Module>();
 const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21";
 const MAX_CLASS_CACHE_ENTRIES = 8;
@@ -57,7 +58,7 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   // and the execution worker cannot mutate the compiler's assets or filesystem.
   const copies = assets?.map(([name, bytes]) => [name, bytes.slice()] as [string, Uint8Array<ArrayBuffer>]);
   const transfers=copies?.map(([,bytes])=>bytes.buffer) ?? [];
-  if(freshReactor && immutableModules.size){
+  if((freshReactor || shareModules) && immutableModules.size){
     try {worker.postMessage({request,assets:copies,modules:[...immutableModules]},transfers);return;}catch{
       // Never rely on the state of transfer buffers after a cloning exception.
       const retry=assets?.map(([name,bytes])=>[name,bytes.slice()] as [string,Uint8Array<ArrayBuffer>]);
@@ -72,7 +73,7 @@ addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
   const origin=event.origin;
-  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor}); return; }
+  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules}); return; }
   const prefetch=m.type==="prefetch";
   if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && (m.type!=="run" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
   if(busy) { send(origin,{type:prefetch?"prefetch-failed":"unavailable",id:m.id}); return; }
@@ -98,6 +99,7 @@ addEventListener("message", async (event: MessageEvent) => {
     finished=true;
     clearTimeout(timer);
     execution?.terminate();
+    if(shareModules) profile.immutableModuleCount=immutableModules.size;
     if(!keep) discardCompiler();
     if(compiler) {
       const retainedCompiler=compiler;
@@ -129,7 +131,16 @@ addEventListener("message", async (event: MessageEvent) => {
     worker.onmessage=({data:raw}:MessageEvent)=>{
       if(finished||raw?.id!==id)return;
       if(raw.type==="wasm-module"){
-        if(freshReactor&&worker===compiler&&typeof raw.name==="string"&&raw.name.endsWith(".wasm")&&raw.module instanceof WebAssembly.Module&&immutableModules.size<32)immutableModules.set(raw.name,raw.module);
+        if((freshReactor||shareModules)&&worker===compiler&&typeof raw.name==="string"&&raw.name.endsWith(".wasm")&&raw.module instanceof WebAssembly.Module&&immutableModules.size<32)immutableModules.set(raw.name,raw.module);
+        return;
+      }
+      if(raw.type==="module-handoff-profile"){
+        if(shareModules && Number.isSafeInteger(raw.hits) && raw.hits>=0 && raw.hits<=32 &&
+           Number.isSafeInteger(raw.misses) && raw.misses>=0 && raw.misses<=32){
+          const prefix=worker===compiler?"compiler":"execution";
+          profile[prefix+"ModuleHits"]=raw.hits;
+          profile[prefix+"ModuleMisses"]=raw.misses;
+        }
         return;
       }
       if(raw.type==="worker-stage"){
@@ -227,4 +238,4 @@ addEventListener("message", async (event: MessageEvent) => {
     post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source:prefetch?"public class Main { public static void main(String[] args) {} }":m.code,stdin:"",emitClassFiles:true},fresh?assets:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });
-for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor});
+for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor,javaSharedModules:shareModules});
