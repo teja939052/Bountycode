@@ -91,3 +91,9 @@ Use the pinned clean upstream checkout, native Java 21, a verified real SDK, and
     BOUNTYFORGE_TEAVM_DIST=/tmp/teavm-js-probe BOUNTYFORGE_TEAVM_BACKEND=js BOUNTYFORGE_REPETITIONS=1 node compiler-browser/alternatives/teavm-probe.mjs
 
 This helper has not built the pinned Gradle backend in the current environment (no upstream checkout/dependency access). Stop if Gradle or strict CSP fails; do not relax policy. The Ristretto compiler remains the baseline, and any candidate must emit verified Java 21 class bytes and pass the existing native and browser gates before integration.
+
+### Static JavaScript warm compiler and differential test
+
+The probe can now retain a compile-only worker for up to 20 successful requests. The pinned upstream Compiler.clearSourceFiles, clearInputClassFiles and clearOutputFiles APIs are called before/after each compile; invalid source or infrastructure failure discards the session. The SDK is loaded once per session. Use BOUNTYFORGE_TEAVM_REUSE=true for the candidate and false for fresh-worker measurements. Compare elapsedMs (worker compilation including preparation), phases and wallMs (includes native verification), not wallMs as browser-only latency.
+
+Static JS requires the generated probe-inventory.json with pinned revision and exact SDK hash. Optional BOUNTYFORGE_NATIVE_ORACLE points to the existing 250-case Java 21 oracle; BOUNTYFORGE_PARITY_OFFSET and BOUNTYFORGE_PARITY_COUNT select a shard. Reports include fixture and artifact hashes, exact native stdout verification, and an independent Node watchdog. Start with the four-case smoke before running parity. No actual static JS output or browser speedup is established by this implementation.

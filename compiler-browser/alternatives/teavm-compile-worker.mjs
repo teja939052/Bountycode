@@ -1,18 +1,28 @@
 // Experimental Java 21 compile-only adapter for upstream TeaVM javac.
 // Does not execute student bytecode or expose a JVM to the application origin.
-let used=false;
-let activeId;
+let runs=0, busy=false, activeId, compiler, loadedBackend;
+let diagnostics=[];
+const MAX_RUNS=20;
+function clearRequest(){
+ compiler.clearSourceFiles();
+ compiler.clearInputClassFiles();
+ compiler.clearOutputFiles();
+}
 self.addEventListener("securitypolicyviolation", event=>{self.postMessage({id:activeId,type:"phase",name:"csp-violation",directive:event.effectiveDirective,blockedURI:event.blockedURI});});
 self.onmessage=async({data})=>{
- const {id,source,backend="wasm"}=data??{};
- if(used || !["wasm","js"].includes(backend) || typeof id!=="string" || typeof source!=="string" || !source.trim() || source.length>120000){
+ const {id,source,backend="wasm",reuse=false}=data??{};
+ if(busy || runs>=MAX_RUNS || (runs>0&&(!reuse||!compiler||loadedBackend!==backend)) || !["wasm","js"].includes(backend) || typeof id!=="string" || typeof source!=="string" || !source.trim() || source.length>120000){
    self.postMessage({id,type:"unavailable",message:"Invalid or repeated compile request"});return;
  }
- used=true;
+ busy=true;
+ runs++;
  activeId=id;
+ diagnostics=[];
  const start=performance.now();
  const stage=name=>self.postMessage({id,type:"phase",name,ms:Math.round(performance.now()-start)});
  try{
+   const sessionReused=Boolean(compiler);
+   if(!compiler){
    stage("load-compiler");
    let compilerLib;
    if(backend==="js") compilerLib=await import("./vendor/compiler.js");
@@ -24,16 +34,19 @@ self.onmessage=async({data})=>{
    stage("load-sdk");
    const response=await fetch(new URL("./vendor/compile-classlib-teavm.bin",import.meta.url));
    if(!response.ok)throw Error("Missing pinned compiler SDK: "+response.status);
-   const compiler=compilerLib.createCompiler();
+   compiler=compilerLib.createCompiler();
+   loadedBackend=backend;
    compiler.setSdk(new Int8Array(await response.arrayBuffer()));
-   const diagnostics=[];
    compiler.onDiagnostic(d=>{
      if(diagnostics.length<100)diagnostics.push({severity:String(d.severity),message:String(d.message).slice(0,2000),line:Number(d.lineNumber)});
    });
+   }
+   clearRequest();
+   stage(sessionReused?"sdk-reused":"sdk-ready");
    compiler.addSourceFile("Main.java",source);
    stage("compile");
    const ok=compiler.compile();
-   if(!ok){self.postMessage({id,type:diagnostics.some(d=>d.severity==="error")?"compile-error":"unavailable",diagnostics});return;}
+   if(!ok){const record={id,type:diagnostics.some(d=>d.severity==="error")?"compile-error":"unavailable",diagnostics,sessionReused,elapsedMs:Math.round(performance.now()-start)};clearRequest();compiler=undefined;self.postMessage(record);return;}
    const names=compiler.listOutputFiles();
    if(!Array.isArray(names)||names.length===0||names.length>256)throw Error("Invalid class output count");
    let size=0;
@@ -50,6 +63,8 @@ self.onmessage=async({data})=>{
      files.push({name,bytes});
    }
    if(!files.some(f=>f.name==="Main.class"))throw Error("Main.class missing");
-   self.postMessage({id,type:"class-files",files,diagnostics,elapsedMs:Math.round(performance.now()-start)},files.map(f=>f.bytes.buffer));
- }catch(error){self.postMessage({id,type:"unavailable",message:String(error).slice(0,4000),stack:String(error?.stack??"").slice(0,8000)});}
+   clearRequest();
+   self.postMessage({id,type:"class-files",files,diagnostics,sessionReused,elapsedMs:Math.round(performance.now()-start)},files.map(f=>f.bytes.buffer));
+ }catch(error){compiler=undefined;self.postMessage({id,type:"unavailable",message:String(error).slice(0,4000),stack:String(error?.stack??"").slice(0,8000)});}
+ finally{busy=false;}
 };
