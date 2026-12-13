@@ -96,11 +96,12 @@ async function run(language,code,stdin) {
     let handshake;
     let helloRetry;
     let profile=null;
+    let compilerProfile=null;
     let progress=[];
     let phases=[];
     const started=performance.now();
     const cleanup=(discard=false)=>{clearTimeout(timer);clearTimeout(handshake);clearInterval(helloRetry);removeEventListener("message",receive);if(!reuse||discard)frame.remove();};
-    const fail=(error,result)=>{cleanup(true);resolve({error,result,profile,progress,phases});};
+    const fail=(error,result)=>{cleanup(true);resolve({error,result,profile,compilerProfile,progress,phases});};
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
@@ -108,11 +109,12 @@ async function run(language,code,stdin) {
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
+      if(e.data.type==="runtime-compiler-profile" && e.data.record?.diagnosticOnly===true && e.data.record?.qualification===false) compilerProfile=e.data.record;
       if(e.data.type==="phase") {
         phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
         console.log("BOUNTYFORGE_PHASE "+JSON.stringify({phase:e.data.phase}));
       }
-      if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124);resolve({result:e.data.result,profile,progress,phases});}
+      if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124);resolve({result:e.data.result,profile,compilerProfile,progress,phases});}
       if(e.data.type==="unavailable"){fail("runtime unavailable",e.data.result);}
     };
     const timer=setTimeout(()=>fail("host deadline exceeded"),315000);
@@ -172,12 +174,12 @@ try {
         if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
         if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) {assert.equal(result.class_cache_hit,1,"Second isolation run must exercise cached classes in a fresh execution worker");assert.equal(runEvidence.profile?.compilerReused,0,"Cache hit must not invoke the compiler");}
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,progress:runEvidence.progress,phases:runEvidence.phases});
+        evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,compilerProfile:runEvidence.compilerProfile,progress:runEvidence.progress,phases:runEvidence.phases});
         console.log("PASS",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`);
       } catch(error){
         failures++;
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,error:String(error),result,profile:runEvidence?.profile,phases:runEvidence?.phases,progress:runEvidence?.progress});
+        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,error:String(error),result,profile:runEvidence?.profile,compilerProfile:runEvidence?.compilerProfile,phases:runEvidence?.phases,progress:runEvidence?.progress});
         console.error("FAIL",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`,String(error),result?JSON.stringify(result):"");
       }
       saveReport();

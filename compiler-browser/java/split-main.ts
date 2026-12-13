@@ -137,6 +137,15 @@ addEventListener("message", async (event: MessageEvent) => {
         if(typeof raw.stage==="string"){profile[prefix+"Stage_"+raw.stage]=Math.round(performance.now()-started);send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:{...profile}});}
         return;
       }
+      if(raw.type==="compiler-method-profile"){
+        // Only the trusted compile-only worker can emit this record. The
+        // execution worker's output must never be treated as compiler evidence.
+        if(worker===compiler && raw.diagnosticOnly===true && raw.qualification===false){
+          const {id: _id, type: _type, ...record}=raw;
+          if(JSON.stringify(record).length<=65536) send(origin,{type:"runtime-compiler-profile",id:m.id,record});
+        }
+        return;
+      }
       const e=raw as Event;
       if(e.type==="guest-profile") {
         const prefix=worker===compiler?"compilerGuest":"executionGuest";

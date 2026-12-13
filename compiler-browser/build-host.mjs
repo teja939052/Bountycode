@@ -15,6 +15,8 @@ const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 const reuseJavaFileManager=process.env.BOUNTYFORGE_JAVA_REUSE_FILE_MANAGER==="true";
+const profileJava=process.env.BOUNTYFORGE_JAVA_PROFILE_METHODS==="true";
+if(profileJava && (!splitJava || freshJava || skipJava)) throw Error("Java method profiling requires persistent split compiler workers");
 if(reuseJavaFileManager && (!splitJava || freshJava || skipJava)) throw Error("Java file-manager reuse requires persistent split compiler workers");
 if(freshJava && !splitJava) throw Error("Fresh Java reactors require split workers");
 if(batchJavaPolls && !splitJava) throw Error("Java poll batching requires split workers");
@@ -79,6 +81,20 @@ try {
     rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
+    const profileSource="ristretto_vm/src/execution_profile.rs";
+    const runnerCargo="web/runner/Cargo.toml";
+    run("git",["restore","--source=HEAD","--",profileSource,runnerCargo],upstream);
+    if(profileJava){
+      if(RISTRETTO_REF!=="bbdaa31e1c0761cb10c019d67e80d3484429f4e0") throw Error("Method profiling requires pinned bbdaa31");
+      replaceOnce(join(upstream,runnerCargo),
+        'ristretto_vm = { path = "../../ristretto_vm", default-features = false }',
+        'ristretto_vm = { path = "../../ristretto_vm", default-features = false, features = ["execution-profile"] }');
+      // The upstream recorder retains method metadata. Bound the number of
+      // retained records and explicitly report when the cap may omit activity.
+      replaceOnce(join(upstream,profileSource),
+        '        let mut records = self.records.lock();\n        #[cfg(all(feature = "execution-measurement", target_has_atomic = "64"))]',
+        '        let mut records = self.records.lock();\n        if records.len() >= 8192 && !records.contains_key(&(Arc::as_ptr(method) as usize)) { return; }\n        #[cfg(all(feature = "execution-measurement", target_has_atomic = "64"))]');
+    }
     // Restore only the embedded bridge files this experiment owns. The upstream
     // directory must be an isolated, disposable BountyForge build checkout.
     const bridgeRelative="ristretto_javac/src/bridge";
@@ -208,6 +224,7 @@ try {
         '    if request.include_bytecode {'
       ].join("\n"));
     }
+    if(profileJava) replaceOnce(rust,"    let classes = match session\n        .compiler\n        .compile_sources(&sources, &[\"-proc:none\", \"-g\"])\n        .await\n    {","    // Diagnostic only: per-request method-entry deltas, not CPU attribution.\n    let vm = session.compiler.vm();\n    let checkpoint = vm.execution_profile_checkpoint(\"bountyforge-javac\");\n    let gc_before = vm.garbage_collector().statistics().ok();\n    let compile_result = session.compiler.compile_sources(&sources, &[\"-proc:none\", \"-g\"]).await;\n    let gc_after = vm.garbage_collector().statistics().ok();\n    let snapshot = vm.execution_profile_since(checkpoint);\n    match snapshot {\n        Ok(mut interval) => {\n            let recorded = interval.methods.len();\n            let interpreter_entries: u64 = interval.methods.iter().map(|m| m.activity.interpreter_entries).sum();\n            let intrinsic_entries: u64 = interval.methods.iter().map(|m| m.activity.intrinsic_entries).sum();\n            interval.methods.sort_unstable_by_key(|m| std::cmp::Reverse(m.activity.interpreter_entries.saturating_add(m.activity.intrinsic_entries)));\n            let top: Vec<_> = interval.methods.iter().take(24).filter(|m| m.activity.interpreter_entries > 0 || m.activity.intrinsic_entries > 0).map(|m| {\n                let a = &m.activity;\n                json!({\"class\": a.class.chars().take(160).collect::<String>(), \"name\": a.name.chars().take(96).collect::<String>(), \"descriptor\": a.descriptor.chars().take(160).collect::<String>(),\n                    \"interpreterEntries\": a.interpreter_entries, \"intrinsicEntries\": a.intrinsic_entries})\n            }).collect();\n            let gc = match (gc_before, gc_after) {\n                (Some(a), Some(b)) => json!({\"collectionsBefore\": a.collections_completed, \"collectionsAfter\": b.collections_completed,\n                    \"liveBytesBefore\": a.bytes_live, \"liveBytesAfter\": b.bytes_live, \"bytesFreedBefore\": a.bytes_freed, \"bytesFreedAfter\": b.bytes_freed}),\n                _ => serde_json::Value::Null,\n            };\n            emit(&json!({\"id\": id, \"type\": \"compiler-method-profile\", \"diagnosticOnly\": true, \"qualification\": false,\n                \"recordedMethods\": recorded, \"recordCap\": 8192, \"possiblyTruncated\": recorded >= 8192, \"interpreterEntries\": interpreter_entries,\n                \"intrinsicEntries\": intrinsic_entries, \"gc\": gc, \"top\": top}))?;\n        }\n        Err(_) => emit(&json!({\"id\": id, \"type\": \"compiler-method-profile\", \"diagnosticOnly\": true, \"qualification\": false, \"profileError\": true}))?,\n    }\n    let classes = match compile_result {");
     // Trusted phase markers for Java performance analysis. These are emitted by
     // the Rust runner, never by student code, and are surfaced in the existing
     // worker-stage telemetry path.
@@ -279,6 +296,11 @@ try {
       runtimeHash.update(readFileSync(bridgeSource));
       const classes=join(bridge,"classes/org/ristretto/compiler");
       for(const name of readdirSync(classes).sort()) if(name.endsWith(".class")) runtimeHash.update(name).update(readFileSync(join(classes,name)));
+    }
+    if(profileJava){
+      runtimeHash.update("java-method-profile-v1");
+      runtimeHash.update(readFileSync(join(upstream,profileSource)));
+      runtimeHash.update(readFileSync(join(upstream,runnerCargo)));
     }
     const runtimeKey=runtimeHash.digest("hex");
     if(reuseRistrettoRuntime && (splitJava || existsSync(runtimeStamp)) && (!existsSync(runtimeStamp)||readFileSync(runtimeStamp,"utf8").trim()!==runtimeKey)) throw Error("Java runtime build mismatch: rebuild without BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME");
