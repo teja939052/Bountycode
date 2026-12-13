@@ -1,0 +1,36 @@
+# Alternate Java frontend: bounded evaluation (not production)
+
+## Why
+Ristretto's browser build interprets javac inside a WASI JVM. Replace the compilation stage with an ahead-of-time compiled OpenJDK compiler, not the working C/C++/Python engines. Reuse BountyForge's existing class-bytes execution protocol only after parity and isolation are established. No source upload or paid compilation service.
+
+## Source and license
+- TeaVM javac: https://github.com/konsoletyper/teavm-javac/tree/87a3a42e47e593bf8f2e8dd5aea341df157a04df (Java 21 revision immediately before upstream's Java 25 upgrade).
+- Apache-2.0 project, incorporates OpenJDK GPLv2 with Classpath Exception. Preserve required notices and source obligations before distributing binaries; the probe does not vendor upstream binaries.
+- Current upstream Java 25 output is not interchangeable with the Java 21 runtime. Reject preview and non-65 classfile versions.
+- SDK uses TeaVM's definitions; this is NOT guaranteed complete OpenJDK API parity. Validate imports, generics, collections, Scanner, exceptions, recursion, lambdas, IO and actual question-bank coverage.
+- BrowserCode (https://github.com/leaningtech/browsercode) uses CheerpJ; its Apache UI license does not cover CheerpJ runtime. Commercial licensing and network/sandbox restrictions need separate approval. Do not copy proprietary artifacts.
+- GraalVM Web Image javac (https://github.com/graalvm/graalvm-demos/tree/master/web-image/javac) is an alternate AOT route if TeaVM SDK parity fails. Investigate toolchain and runtime license before distributing.
+- Doppio is MIT but Java 8; 199xVM GPL-2.0 and partial Java compatibility; java-web AGPL-3.0 and Java 25. Not first choices.
+
+## Local proof
+Build upstream in a separate directory using Java 21:
+```sh
+git clone https://github.com/konsoletyper/teavm-javac.git
+cd teavm-javac
+git checkout --detach 87a3a42e47e593bf8f2e8dd5aea341df157a04df
+./gradlew :compiler:createDist
+```
+Extract compiler/build/distributions/dist.zip (or dist-*.zip) to a local directory. Do not use unversioned live playground assets. Record upstream revision and SHA-256 inventory of every runtime asset. Use no remote runtime URLs. Run from BountyCode:
+```sh
+export BOUNTYFORGE_TEAVM_DIST=/absolute/path/to/extracted-dist
+export BOUNTYFORGE_JAVA21=/absolute/path/to/java21/bin/java
+BOUNTYFORGE_BROWSER=chromium BOUNTYFORGE_REPETITIONS=3 node compiler-browser/alternatives/teavm-probe.mjs
+```
+Repeat on Firefox and WebKit. The probe compiles in disposable browser workers, checks actual class bytes and Java 21 version, then runs only fixed certification fixtures on native Java 21 to independently verify expected outputs. Invalid source must produce actual diagnostic. Native execution here is test-only, not a web execution service.
+
+## Gates before integration
+1. Confirm compile-only latency and reliability, compare against Ristretto interpreted javac with same source/device/network. No performance claims until measured.
+2. Feed validated class bytes to the existing disposable Ristretto execution worker using classBytes; don't use TeaVM-generated executable output or allow Java-to-JS interop.
+3. Keep source compilation and untrusted bytecode execution isolated. Verify strict CSP, no network during execution, cancellation, output cap, filesystem isolation, 100-run stress, mobile.
+4. Confirm all artifact sizes obey Pages limits (split with verified hashes if needed). Include license notices and source distribution plan.
+5. Keep current staging runtime as fallback baseline; no production rollout or automatic retry.
