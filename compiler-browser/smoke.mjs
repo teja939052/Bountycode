@@ -17,6 +17,8 @@ let activeWatchdog;
 let watchdogFailed=false;
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
+const expectMethodProfile=process.env.BOUNTYFORGE_EXPECT_METHOD_PROFILE==="true";
+if(expectMethodProfile && (!splitJava||!languages.includes("java"))) throw Error("Method profile verification requires split Java");
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
 const {writeFileSync,renameSync,readFileSync}=await import("node:fs");
 function saveReport(complete=false) {
@@ -171,6 +173,18 @@ try {
         result=runEvidence.result;
         if(runEvidence.error)throw Error(runEvidence.error);
         if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result);
+        if(expectMethodProfile&&language==="java"&&result.success){
+          if(result.class_cache_hit===1)assert.equal(runEvidence.compilerProfile,null,"Cache hits must not claim compiler activity");
+          else {
+            const p=runEvidence.compilerProfile;
+            assert.ok(p&&p.diagnosticOnly===true&&p.qualification===false&&!p.profileError,"Missing or failed compiler diagnostic");
+            assert.ok(Number.isInteger(p.recordedMethods)&&p.recordedMethods>0&&p.recordedMethods<=8192);
+            assert.equal(p.recordCap,8192);
+            assert.equal(p.possiblyTruncated,p.recordedMethods>=8192);
+            assert.ok(Number.isSafeInteger(p.interpreterEntries)&&p.interpreterEntries>0);
+            assert.ok(Array.isArray(p.top)&&p.top.length>0&&p.top.length<=24);
+          }
+        }
         if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
         if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) {assert.equal(result.class_cache_hit,1,"Second isolation run must exercise cached classes in a fresh execution worker");assert.equal(runEvidence.profile?.compilerReused,0,"Cache hit must not invoke the compiler");}
         const durationMs=Math.round(performance.now()-startedAt);
