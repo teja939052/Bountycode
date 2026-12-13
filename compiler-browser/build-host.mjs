@@ -12,6 +12,8 @@ const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
 const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="true";
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
+const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
+if(freshJava && !splitJava) throw Error("Fresh Java reactors require split workers");
 if(batchJavaPolls && !splitJava) throw Error("Java poll batching requires split workers");
 const reuseJdkImage=process.env.BOUNTYFORGE_REUSE_JDK_IMAGE==="true";
 if(reuseJdkImage && reuseRistrettoRuntime) throw Error("JDK-only reuse requires rebuilding the WASM runtime");
@@ -70,7 +72,7 @@ try {
     run("git",["checkout","--detach","FETCH_HEAD"],upstream);
     // The checkout is persistent for Cargo/npm caches, but generated bridge files
     // and prior patch edits must not become patch anchors on the next run.
-    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/engine.ts","web/shared/assets.ts","web/scripts/install-jdks.mjs","web/scripts/build-runtime.mjs","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
+    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/engine.ts","web/shared/runner.worker.ts","web/shared/assets.ts","web/scripts/install-jdks.mjs","web/scripts/build-runtime.mjs","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
     rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
@@ -133,7 +135,17 @@ try {
         "              report: (profile) => emit({id: request.id, type: 'guest-profile', profile})});"
       ].join("\n"));
       replaceOnce(engine,"import { filesystem, http } from '@bytecodealliance/preview2-shim';","import { filesystem, http } from '@bytecodealliance/preview2-shim';\nimport { compileCachedModule } from './bountyforge-wasm-cache';");
-      replaceOnce(engine,"    return WebAssembly.compile(bytes);","    return compileCachedModule(name, bytes);");
+      replaceOnce(engine,"    return WebAssembly.compile(bytes);",freshJava?"    return getModule ? getModule(name, bytes) : WebAssembly.compile(bytes);":"    return compileCachedModule(name, bytes);");
+      if(freshJava){
+        replaceOnce(engine,"export async function createEngine(assets: Assets, emit: (event: Event) => void) {","export async function createEngine(assets: Assets, emit: (event: Event) => void, getModule?: (name:string, bytes:Uint8Array<ArrayBuffer>) => Promise<WebAssembly.Module>, reportStage?: (stage:string) => void) {");
+        replaceOnce(engine,"  const root: Tree = {","  reportStage?.('archive-extraction');\n  const root: Tree = {");
+        replaceOnce(engine,"  const component = await instantiate(async (name) => {","  reportStage?.('wasm-instantiation');\n  const component = await instantiate(async (name) => {");
+        replaceOnce(engine,"  stopComponent = () =>","  reportStage?.('wasm-ready');\n  stopComponent = () =>");
+        // The only reusable objects are immutable WebAssembly.Module instances.
+        // A fresh worker uses the trusted parent-supplied modules rather than
+        // IndexedDB structured cloning on every request.
+        cpSync(join(root,"java/fresh-worker.ts"),join(web,"shared/runner.worker.ts"));
+      }
       // Compile-only workers never execute student bytecode. A disposable second
       // worker loads verified class bytes into a fresh VM and virtual filesystem.
       const protocolPath=join(web,"shared/protocol.ts");
@@ -177,7 +189,7 @@ try {
     }
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)));
+    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,"node_modules/.bin/tsc.cmd"))) run(npmCommand,[...npmPrefix,"ci"],web);

@@ -10,6 +10,7 @@ if(!["correctness","repeat","both"].includes(mode)) throw Error("Unknown certifi
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
+const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
 const {writeFileSync,renameSync}=await import("node:fs");
 function saveReport(complete=false) {
@@ -46,7 +47,7 @@ const empty={
 };
 let failures=0;
 async function run(language,code,stdin) {
-  return page.evaluate(({host,language,code,stdin,splitJava})=>new Promise((resolve,reject)=>{
+  return page.evaluate(({host,language,code,stdin,splitJava,freshJava})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuse=language==="java"&&splitJava;
     const existing=reuse?document.querySelector("iframe[data-java-certification]"):null;
@@ -67,7 +68,7 @@ async function run(language,code,stdin) {
     const sendHello=()=>frame.contentWindow?.postMessage({protocol,type:"hello"},host);
     const receive=e=>{
       if(e.source!==frame.contentWindow||e.origin!==host||e.data?.protocol!==protocol)return;
-      if(e.data.type==="ready"&&!sent){if(reuse&&e.data.javaSplitWorkers!==true){fail("Split Java runtime not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
+      if(e.data.type==="ready"&&!sent){if(reuse&&(e.data.javaSplitWorkers!==true||Boolean(e.data.javaFreshReactor)!==freshJava)){fail("Requested Java runtime mode not deployed");return;}sent=true;clearTimeout(handshake);clearInterval(helloRetry);phases.push({phase:"handshake",ms:Math.round(performance.now()-started)});frame.contentWindow.postMessage({protocol,type:"run",id,language,code,stdin},host);}
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
@@ -79,7 +80,7 @@ async function run(language,code,stdin) {
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava});
+  }),{host,language,code,stdin,splitJava,freshJava});
 }
 try {
   await page.goto(app,{waitUntil:"domcontentloaded"});
@@ -110,7 +111,7 @@ try {
         if(runEvidence.error)throw Error(runEvidence.error);
         if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result);
         if(label==="infinite loop") assert.ok(runEvidence.phases.some(p=>p.phase==="running"||p.phase==="executing"),"Timeout during preparation is not execution cancellation");
-        if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) assert.equal(runEvidence.profile?.compilerReused,1,"Isolation test must actually reuse the compiler");
+        if(splitJava&&language==="java"&&label==="static state and filesystem isolation"&&evidence.some(r=>r.language===language&&r.label===label&&r.pass)) assert.equal(runEvidence.profile?.compilerReused,freshJava?0:1,"Isolation test must use the requested compiler lifecycle");
         const durationMs=Math.round(performance.now()-startedAt);
         evidence.push({browser:browserName,language,label,repetition,pass:true,durationMs,result,profile:runEvidence.profile,progress:runEvidence.progress,phases:runEvidence.phases});
         console.log("PASS",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`);

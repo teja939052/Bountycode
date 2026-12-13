@@ -5,6 +5,8 @@ import type { Event, Request } from "../shared/protocol";
 const allowedParents: string[] = __BOUNTYFORGE_PARENTS__;
 const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
+const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
+const immutableModules = new Map<string, WebAssembly.Module>();
 type Assets = Awaited<ReturnType<typeof loadRuntime>>;
 let busy = false;
 let compiler: Worker | undefined;
@@ -29,14 +31,18 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   // Do not transfer the retained original. Each worker receives its own buffers,
   // and the execution worker cannot mutate the compiler's assets or filesystem.
   const copies = assets?.map(([name, bytes]) => [name, bytes.slice()] as [string, Uint8Array<ArrayBuffer>]);
-  worker.postMessage({request, assets:copies}, copies?.map(([,bytes])=>bytes.buffer) ?? []);
+  const transfers=copies?.map(([,bytes])=>bytes.buffer) ?? [];
+  if(freshReactor && immutableModules.size){
+    try {worker.postMessage({request,assets:copies,modules:[...immutableModules]},transfers);return;}catch{/* No cloning support: compile verified bytes in the fresh worker. */}
+  }
+  worker.postMessage({request, assets:copies}, transfers);
 }
 addEventListener("pagehide", () => { discardCompiler(); retained=undefined; });
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
   const origin=event.origin;
-  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true}); return; }
+  if (m.type==="hello" && !busy) { send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor}); return; }
   const prefetch=m.type==="prefetch";
   if (m.language!=="java" || typeof m.id!=="string" || (!prefetch && (m.type!=="run" || typeof m.code!=="string" || typeof m.stdin!=="string" || m.code.length>120000 || m.stdin.length>50000))) return;
   if(busy) { send(origin,{type:prefetch?"prefetch-failed":"unavailable",id:m.id}); return; }
@@ -70,7 +76,7 @@ addEventListener("message", async (event: MessageEvent) => {
     }
     phaseChange("finished");
     busy=false;
-    idle=setTimeout(()=>{discardCompiler();retained=undefined;},60000);
+    idle=setTimeout(()=>{discardCompiler();retained=undefined;immutableModules.clear();},60000);
     send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
     if(prefetch) send(origin,{type:type==="result"&&exit===0?"prefetch-ready":"prefetch-failed",id:m.id});
     else send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000}});
@@ -90,8 +96,18 @@ addEventListener("message", async (event: MessageEvent) => {
     const failWorker=(event: ErrorEvent|MessageEvent)=>{if(!finished){stderr=(stderr+"\nJava worker failed during "+phase+("message" in event?": "+String(event.message):"")).slice(0,65536);finish("unavailable");}};
     worker.onerror=failWorker;
     worker.onmessageerror=failWorker;
-    worker.onmessage=({data:e}:MessageEvent<Event>)=>{
-      if(finished||e.id!==id)return;
+    worker.onmessage=({data:raw}:MessageEvent)=>{
+      if(finished||raw?.id!==id)return;
+      if(raw.type==="wasm-module"){
+        if(freshReactor&&worker===compiler&&typeof raw.name==="string"&&raw.name.endsWith(".wasm")&&raw.module instanceof WebAssembly.Module&&immutableModules.size<32)immutableModules.set(raw.name,raw.module);
+        return;
+      }
+      if(raw.type==="worker-stage"){
+        const prefix=worker===compiler?"compiler":"execution";
+        if(typeof raw.stage==="string"){profile[prefix+"Stage_"+raw.stage]=Math.round(performance.now()-started);send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:{...profile}});}
+        return;
+      }
+      const e=raw as Event;
       if(e.type==="guest-profile") {
         const prefix=worker===compiler?"compilerGuest":"executionGuest";
         for(const [key,value] of Object.entries(e.profile)) if(typeof value==="number"&&Number.isFinite(value)) profile[prefix+key[0].toUpperCase()+key.slice(1)]=value;
@@ -104,12 +120,14 @@ addEventListener("message", async (event: MessageEvent) => {
   try {
     send(origin,{type:"phase",id:m.id,phase:"initializing"});
     deadline(240000);
-    if(compilerRuns>=20)discardCompiler();
+    if(freshReactor||compilerRuns>=20)discardCompiler();
     const reused=Boolean(compiler);
     if(prefetch && reused){profile.compilerReused=1;finish("result",0,undefined,true);return;}
     if(!retained) retained=Promise.all([loadWorker(),loadRuntime(21,({loaded,total})=>{if(!finished)send(origin,{type:"runtime-progress",id:m.id,loaded,total});},"java")]).catch(e=>{retained=undefined;throw e;});
     const [url,assets]=await retained;
     if(finished)return;
+    profile.immutableModuleCount=immutableModules.size;
+    if(freshReactor&&prefetch){finish("result",0);return;}
     profile.assetsMs=Math.round(performance.now()-started);
     profile.compilerReused=reused?1:0;
     const fresh=!compiler;
@@ -139,6 +157,7 @@ addEventListener("message", async (event: MessageEvent) => {
         if(prefetch){finish("result",0,undefined,true);return;}
         // No student execution has taken place in this worker.
         compiler!.onmessage=null;
+        if(freshReactor)discardCompiler();
         phaseChange("executionLoading","initializing");deadline(240000);
         execution=startWorker(url);
         const runId=++nextId;
@@ -156,4 +175,4 @@ addEventListener("message", async (event: MessageEvent) => {
     post(compiler,{id:compileId,action:"compile",language:"java",javaVersion:21,className:"Main",source:prefetch?"public class Main { public static void main(String[] args) {} }":m.code,stdin:"",emitClassFiles:true},fresh?assets:undefined);
   } catch(e) { if(!finished){stderr=String(e).slice(0,65536);finish("unavailable");} }
 });
-for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true});
+for(const origin of allowedParents)send(origin,{type:"ready",javaSplitWorkers:true,javaFreshReactor:freshReactor});
