@@ -10,6 +10,7 @@ import {chromium,firefox,webkit} from "playwright";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {validateOracle} from "../java/java-parity-fixtures.mjs";
+import {lambdaCases} from "./lambda-fixtures.mjs";
 const dir=dirname(fileURLToPath(import.meta.url));
 const vendor=realpathSync(process.env.BOUNTYFORGE_TEAVM_DIST||join(dir,"vendor"));
 const backend=process.env.BOUNTYFORGE_TEAVM_BACKEND||"wasm";
@@ -36,7 +37,10 @@ if(backend==="js"){
  }
  assert.ok(seen.has("compiler.js")&&seen.has("compile-classlib-teavm.bin"));
 }
+const focused=process.env.BOUNTYFORGE_TEAVM_LAMBDA_DIAGNOSTIC==="true";
 const oraclePath=process.env.BOUNTYFORGE_NATIVE_ORACLE;
+if(focused&&oraclePath)throw Error("Unset native oracle for focused lambda diagnostics");
+if(focused&&compileOnly)throw Error("Focused lambda diagnostics require native verification");
 let oracleSha256=null, parity=[];
 if(oraclePath){
  assert.ok(!compileOnly,"Native parity requires execution");
@@ -88,11 +92,11 @@ const smokeCases=[
  {name:"nested-generics",source:"import java.util.*; public class Main { static class Box<T>{ T value; Box(T v){value=v;} } public static void main(String[] a){ System.out.println(new Box<>(List.of(1,2,3)).value.size()); }}",input:"",expected:"3"},
  {name:"invalid",source:"public class Main { broken }",invalid:true}
 ];
-const cases=parity.length?parity:smokeCases;
-const rounds=parity.length?1:count;
+const cases=focused?lambdaCases:parity.length?parity:smokeCases;
+const rounds=focused||parity.length?1:count;
 let browser,failed=0,watchdogFailed=false;
 const evidence=[];
-const report=process.env.BOUNTYFORGE_REPORT||("teavm-probe-"+browserName+"-"+backend+"-"+(reuse?"reuse":"fresh")+(compileOnly?"-compile-only":"")+".json");
+const report=process.env.BOUNTYFORGE_REPORT||("teavm-probe-"+browserName+"-"+backend+"-"+(reuse?"reuse":"fresh")+(focused?"-lambda":"")+(compileOnly?"-compile-only":"")+".json");
 function save(complete=false){
  writeFileSync(report,JSON.stringify({browser:browserName,backend,reuse,strictCsp:true,compileOnly,inventorySha256,sdkSha256,oracleSha256,selected:cases.length,rounds,complete,evidence},null,2));
 }
@@ -117,7 +121,7 @@ try{
      worker.onmessage=({data:d})=>{if(d.id!==id)return;if(d.type==="phase"){phases.push(d);return;}finish({...d,files:d.files?.map(f=>({name:f.name,bytes:Array.from(f.bytes)}))});};
      worker.postMessage({id,source,backend,reuse});
    }),{source:fixture.source,backend,reuse})]).finally(()=>clearTimeout(watchdog));
-   let pass=false,error;
+   let pass=false,error,nativeStdout,nativeStderr;
    const temp=mkdtempSync(join(tmpdir(),"bountyforge-teavm-"));
    try{
      assert.ok(!result.phases?.some(p=>p.name==="csp-violation"),"CSP violation during compilation");
@@ -126,15 +130,17 @@ try{
        assert.equal(result.type,"class-files");
        for(const f of result.files){const path=resolve(temp,f.name);assert.ok(path.startsWith(temp+sep));mkdirSync(dirname(path),{recursive:true});writeFileSync(path,Buffer.from(f.bytes));}
        if(!compileOnly){const run=spawnSync(java,["-cp",temp,"Main"],{input:fixture.input,encoding:"utf8",timeout:10000,maxBuffer:65536});
+       nativeStdout=run.stdout;nativeStderr=run.stderr;
        assert.equal(run.status,0,JSON.stringify({status:run.status,error:String(run.error??""),stderr:run.stderr}));assert.equal(fixture.exact?run.stdout.replace(/\r\n/g,"\n"):run.stdout.trim(),fixture.expected);}
      }
      pass=true;
    }catch(e){error=String(e);failed++;}
    finally{rmSync(temp,{recursive:true,force:true});}
    const {files,...summary}=result;
-   evidence.push({case:fixture.name,fixtureSha256:fixture.fixtureSha256,round:n+1,pass,error,wallMs:Math.round(performance.now()-started),nativeVerified:pass&&!fixture.invalid&&!compileOnly,...summary});
+   evidence.push({case:fixture.name,fixtureSha256:fixture.fixtureSha256,round:n+1,pass,error,nativeStdout,nativeStderr,wallMs:Math.round(performance.now()-started),nativeVerified:pass&&!fixture.invalid&&!compileOnly,...summary});
    console.log(pass?(compileOnly?"COMPILE-ONLY PASS":"PASS"):"FAIL",fixture.name,n+1,result.elapsedMs??"",error??result.message??"");
    save();
+   if(focused&&!pass)console.error(JSON.stringify({fixture:fixture.name,type:result.type,message:result.message,stack:result.stack,diagnostics:result.diagnostics,phases:result.phases,error},null,2));
    if(watchdogFailed)throw Error("Independent watchdog failure; partial evidence saved");
  }
  save(true);

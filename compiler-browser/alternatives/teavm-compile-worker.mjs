@@ -47,6 +47,7 @@ self.onmessage=async({data})=>{
    stage("compile");
    const ok=compiler.compile();
    if(!ok){const record={id,type:diagnostics.some(d=>d.severity==="error")?"compile-error":"unavailable",diagnostics,sessionReused,elapsedMs:Math.round(performance.now()-start)};clearRequest();compiler=undefined;self.postMessage(record);return;}
+   stage("collect-class-files");
    const names=compiler.listOutputFiles();
    if(!Array.isArray(names)||names.length===0||names.length>256)throw Error("Invalid class output count");
    let size=0;
@@ -63,8 +64,9 @@ self.onmessage=async({data})=>{
      files.push({name,bytes});
    }
    if(!files.some(f=>f.name==="Main.class"))throw Error("Main.class missing");
+   stage("clear-compiled-request");
    clearRequest();
    self.postMessage({id,type:"class-files",files,diagnostics,sessionReused,elapsedMs:Math.round(performance.now()-start)},files.map(f=>f.bytes.buffer));
- }catch(error){compiler=undefined;self.postMessage({id,type:"unavailable",message:String(error).slice(0,4000),stack:String(error?.stack??"").slice(0,8000)});}
+ }catch(error){compiler=undefined;self.postMessage({id,type:"unavailable",message:String(error).slice(0,16000),stack:String(error?.stack??"").slice(0,48000),diagnostics});}
  finally{busy=false;}
 };
