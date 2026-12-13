@@ -11,10 +11,11 @@ afterEach(cleanup);
 describe("public campaign",()=>{
  it("leads with placement preparation and a working registration route",()=>{
   render(<MemoryRouter><LaunchLanding/></MemoryRouter>);
-  expect(screen.getByRole("heading",{level:1}).textContent).toContain("Your next move");
+  expect(screen.getByRole("heading",{level:1}).textContent).toContain("beginning");
   expect(screen.getAllByRole("link",{name:"Start for free"}).every(link=>link.getAttribute("href")==="/register")).toBe(true);
   expect(screen.getByRole("main").querySelector("input, select, textarea")).toBeNull();
   expect(screen.queryByRole("button",{name:"Left half"})).toBeNull();
+  expect(screen.getByRole("region",{name:"The BountyCode experience"}).querySelectorAll("article")).toHaveLength(3);
   expect(screen.getByText("Preparation targets, not hiring partners or placement guarantees.")).toBeTruthy();
  });
  it("preserves sign-in and pricing navigation and accessible menu state",()=>{
