@@ -51,6 +51,37 @@ export function buildFunctionProgram(language: Language, code: string, contract:
   const args = parseArguments(input,checked);
   const receiver = checked.receiver ?? (language === "java" ? "solution" : "free");
   if (language === "python") return {code:code + "\n\nimport json as __bf_json\nimport sys as __bf_sys\nprint(__bf_json.dumps(" + checked.name + "(*__bf_json.loads(__bf_sys.stdin.read())), separators=(',', ':')))\n",stdin:JSON.stringify(args)};
+  // Java class bytes can be reused across samples only when generated source
+  // is independent of the input. Use a bounded line protocol, not Java literals.
+  if (language === "java") {
+    const java=code.replace(/\bpublic\s+class\s+Solution\b/,"class Solution");
+    if(/\bpackage\s+|\bclass\s+Main\b/.test(java)) throw new Error("Java function practice requires a Solution class without a package.");
+    const lines:string[]=[], declarations:string[]=[], calls:string[]=[];
+    checked.parameters.forEach((type,i)=>{
+      const name="__bf_arg_"+i, value=args[i];
+      if(type==="int[]"){
+        const array=value as number[];
+        lines.push(String(array.length),...array.map(String));
+        declarations.push("int[] "+name+"=new int[__bf_int(__bf_in)];",
+          "for(int __bf_i=0;__bf_i<"+name+".length;__bf_i++) "+name+"[__bf_i]=__bf_int(__bf_in);");
+      } else {
+        lines.push(String(value));
+        declarations.push(type==="int"?"int "+name+"=__bf_int(__bf_in);":
+          "boolean "+name+"=java.lang.Boolean.parseBoolean(__bf_in.readLine());");
+      }
+      calls.push(name);
+    });
+    const stdin=lines.length?lines.join("\n")+"\n":"";
+    if(stdin.length>50000) throw new Error("Encoded sample input is too large.");
+    const invoke=(receiver==="static"?"Solution.":"new Solution().")+checked.name+"("+calls.join(",")+")";
+    const print=checked.returns==="int[]"?
+      "System.out.println(java.util.Arrays.toString("+invoke+"));":"System.out.println("+invoke+");";
+    return {code:java+"\npublic class Main{\n"+
+      "private static int __bf_int(java.io.BufferedReader in) throws java.io.IOException {return java.lang.Integer.parseInt(in.readLine());}\n"+
+      "public static void main(String[] args) throws java.io.IOException {\n"+
+      "java.io.BufferedReader __bf_in=new java.io.BufferedReader(new java.io.InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8));\n"+
+      declarations.join("\n")+"\n"+print+"\n}}\n",stdin};
+  }
   const declarations:string[] = [], calls:string[] = [];
   args.forEach((v,i)=>{
     const t=checked.parameters[i], n="__bf_arg_"+i;
@@ -62,9 +93,6 @@ export function buildFunctionProgram(language: Language, code: string, contract:
       calls.push(n,String(a.length));
     } else if(language==="cpp"){
       declarations.push("std::vector<int> "+n+"={"+values+"};");
-      calls.push(n);
-    } else {
-      declarations.push("int[] "+n+"=new int[]{"+values+"};");
       calls.push(n);
     }
   });
@@ -82,14 +110,7 @@ export function buildFunctionProgram(language: Language, code: string, contract:
       'std::cout<<std::boolalpha<<('+invoke+')<<"\\n";';
     return {code:"#include <iostream>\n#include <vector>\n"+code+"\nint main(){\n"+pre+"\n"+print+"\nreturn 0;}\n",stdin:""};
   }
-  // Java expects a Solution class, not an existing Main class or package declaration.
-  // Convert only the conventional public Solution declaration to package-private.
-  const java=code.replace(/\bpublic\s+class\s+Solution\b/,"class Solution");
-  if(/\bpackage\s+|\bclass\s+Main\b/.test(java)) throw new Error("Java function practice requires a Solution class without a package.");
-  invoke=(receiver==="static"?"Solution.":"new Solution().")+invoke;
-  const print=checked.returns==="int[]"?
-    'System.out.println(java.util.Arrays.toString('+invoke+'));':'System.out.println('+invoke+');';
-  return {code:java+"\npublic class Main{public static void main(String[] args){\n"+pre+"\n"+print+"\n}}\n",stdin:""};
+  throw new Error("Unsupported browser harness language.");
 }
 export function functionOutputMatches(actual: string, expected: string, contract: FunctionContract): boolean {
   try {

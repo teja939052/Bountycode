@@ -32,6 +32,27 @@ try{
       console.log("PASS",lang,input,expected);
     }
   }
+  // Compile each effective Java source only once; different cases must
+  // produce the same source and fresh native processes must give exact output.
+  const javaGroups=[
+    [samples.java,sig,[["[[10,20,12]]","42"],["[[]]","0"],["[[-5,3]]","-2"],["[[-2147483648]]","-2147483648"]]],
+    ["public class Solution {static int[] mix(int x,boolean b,int[] a,int[] c){return new int[]{x,b?1:0,a.length,c.length};}}",
+      {name:"mix",parameters:["int","bool","int[]","int[]"],returns:"int[]",receiver:"static"},
+      [["[-2147483648,true,[1,2],[]]","[-2147483648,1,2,0]"],["[2147483647,false,[],[-3]]","[2147483647,0,0,1]"]]],
+    ["class Solution {boolean ready(){return true;}}",{name:"ready",parameters:[],returns:"bool"},[["[]","true"]]]
+  ];
+  for(const [source,contract,cases] of javaGroups){
+    const baseline=buildFunctionProgram("java",source,contract,cases[0][0]);
+    writeFileSync(join(temp,"Main.java"),baseline.code);
+    run("javac",["--release","21","Main.java"]);
+    for(const [input,expected] of cases){
+      const program=buildFunctionProgram("java",source,contract,input);
+      assert.equal(program.code,baseline.code,"Java source must be independent of sample input");
+      const output=run("java",["-cp",temp,"Main"],program.stdin);
+      assert.equal(functionOutputMatches(output,expected,contract),true,output);
+      console.log("PASS java compile-once",input,expected);
+    }
+  }
   assert.equal(parseFunctionContract({...sig,name:"x();bad"}),null);
   assert.throws(()=>buildFunctionProgram("c",samples.c,sig,'[["not an int"]]'));
   assert.equal(functionOutputMatches("debug\n42","42",sig),false);
