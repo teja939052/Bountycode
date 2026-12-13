@@ -1,0 +1,11 @@
+# Recovery after 512 MiB Gradle OOM / JVM SIGBUS / WSL E_FAIL
+
+Observed at commit 8be03ec2: native oracle 250/250, pinned TeaVM and SDK verified, generateJavaScript reached, Gradle heap exhaustion, ClassFormatError, JVM SIGBUS, WSL subsequently unavailable. No browser candidate was produced. These may be separate failures; memory exhaustion is established but the cause of SIGBUS/ClassFormatError is not.
+
+1. Save open work. From Windows PowerShell run wsl --shutdown, then wsl --status and wsl -l -v. If launching still fails, reboot Windows. Do not unregister, reset, delete the distro or VHDX. Preserve logs and existing source/cache data.
+2. Once Linux is accessible, check free -h, df -h / "$HOME" /tmp, df -i / "$HOME" /tmp, java -version and ./gradlew --version in the pinned checkout. Check dmesg for OOM or I/O errors if permitted. Preserve hs_err_pid*.log, the Gradle daemon log and full ClassFormatError stack (including class name). Do not upload private environment variables or credentials.
+3. Use an isolated clean checkout on the Linux filesystem (not /mnt/d) for the next build if feasible. Keep the previous checkout and SDK. Verify free space and SDK hash. If a class-format/cache error recurs, investigate the exact offending class/JAR, validate its archive/hash, and rebuild with a separate GRADLE_USER_HOME if needed rather than erase the previous cache.
+4. Retry the existing run-static-js-candidate.sh with a new output directory and BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB=2048. The build helper explicitly sets Gradle's heap, one worker, no parallel projects and stack traces, and requires Linux MemAvailable >= heap + 768 MiB. This is a conservative preflight, not a hard process-memory guarantee. Do not increase to 4096 on an 8 GiB Windows host without checking available memory and swap. If the bounded build still exhausts heap or WSL crashes, stop and move the offline build to a healthy larger Linux machine. No automatic retries.
+5. Only after a real static JS artifact exists, run strict-CSP smoke, reuse and native differential tests. No production changes, relaxed CSP, external practice compiler or server execution.
+
+The memory configuration patch is an experimental build repair, not a certified compiler fix. The JVM crash log is needed to attribute SIGBUS and ClassFormatError.

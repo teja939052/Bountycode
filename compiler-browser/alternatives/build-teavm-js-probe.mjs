@@ -18,9 +18,24 @@ const sdkBytes=readFileSync(sdk);
 const sdkHash=createHash("sha256").update(sdkBytes).digest("hex");
 assert.match(process.env.BOUNTYFORGE_TEAVM_SDK_SHA256||"",/^[a-f0-9]{64}$/,"Supply independently verified SDK hash");
 assert.equal(sdkHash,process.env.BOUNTYFORGE_TEAVM_SDK_SHA256,"SDK hash mismatch");
+// The pinned JS target has no explicit process memory setting. Gradle's
+// default 512 MiB heap exhausted in the first real build. Keep one JVM for
+// generation and one Gradle worker; do not blindly retry a crashed JVM.
+const heapMiB=Number(process.env.BOUNTYFORGE_TEAVM_BUILD_HEAP_MIB||2048);
+assert.ok(Number.isInteger(heapMiB)&&heapMiB>=1024&&heapMiB<=4096,"Build heap must be 1024–4096 MiB");
+if(process.platform==="linux"){
+ const mem=readFileSync("/proc/meminfo","utf8");
+ const available=Number(mem.match(/^MemAvailable:\s+(\d+) kB/m)?.[1])/1024;
+ assert.ok(Number.isFinite(available)&&available>=heapMiB+768,
+   "Insufficient available Linux memory for the selected Gradle heap plus 768 MiB headroom. Recover WSL or use a larger build machine.");
+ console.log("Linux available MiB:",Math.floor(available),"Gradle heap MiB:",heapMiB);
+}
 const started=Date.now();
-// Properties documented by TeaVM; never change CSP or upstream tracked sources.
-execFileSync("./gradlew",[":compiler:generateJavaScript","-Pteavm.js.moduleType=ES2015","-Pteavm.js.targetFileName=compiler.js","--rerun-tasks","--no-daemon"],{cwd:root,stdio:"inherit",timeout:1800000});
+const jvmArgs="-Xmx"+heapMiB+"m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8";
+const gradleArgs=[":compiler:generateJavaScript","-Pteavm.js.moduleType=ES2015","-Pteavm.js.targetFileName=compiler.js",
+ "-Dorg.gradle.jvmargs="+jvmArgs,"--max-workers=1","--no-parallel","--no-daemon","--console=plain","--stacktrace","--rerun-tasks"];
+console.log("Gradle JS build arguments:",JSON.stringify(gradleArgs));
+execFileSync("./gradlew",gradleArgs,{cwd:root,stdio:"inherit",timeout:1800000});
 const matches=[];
 function find(dir){
  for(const e of readdirSync(dir,{withFileTypes:true})){
