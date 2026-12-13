@@ -1,12 +1,14 @@
 // Requires Playwright and a deployed runner with an allowlisted application origin.
 import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {validateOracle} from "./java/java-parity-fixtures.mjs";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
 if(!Number.isInteger(repetitions)||repetitions<1||repetitions>100) throw Error("Repetitions must be 1–100");
 const mode=process.env.BOUNTYFORGE_MODE||"correctness";
-if(!["correctness","repeat","both"].includes(mode)) throw Error("Unknown certification mode");
+if(!["correctness","repeat","both","java-parity"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
 const selectedCase=process.env.BOUNTYFORGE_CASE;
@@ -23,6 +25,18 @@ const expectMethodProfile=process.env.BOUNTYFORGE_EXPECT_METHOD_PROFILE==="true"
 if(expectMethodProfile && (!splitJava||!languages.includes("java"))) throw Error("Method profile verification requires split Java");
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
 const {writeFileSync,renameSync,readFileSync}=await import("node:fs");
+let parityCases=[],oracleSha256=null;
+if(mode==="java-parity"){
+  if(languages.length!==1||languages[0]!=="java"||!splitJava)throw Error("Java parity requires Java-only split workers");
+  if(!process.env.BOUNTYFORGE_NATIVE_ORACLE)throw Error("Set BOUNTYFORGE_NATIVE_ORACLE to a completed native oracle");
+  const bytes=readFileSync(process.env.BOUNTYFORGE_NATIVE_ORACLE);
+  oracleSha256=createHash("sha256").update(bytes).digest("hex");
+  parityCases=validateOracle(JSON.parse(bytes.toString("utf8")));
+  const offset=Number(process.env.BOUNTYFORGE_PARITY_OFFSET||0);
+  const count=Number(process.env.BOUNTYFORGE_PARITY_COUNT||250);
+  if(!Number.isInteger(offset)||!Number.isInteger(count)||offset<0||count<1||offset+count>250)throw Error("Invalid parity shard");
+  parityCases=parityCases.slice(offset,offset+count);
+}
 function saveReport(complete=false) {
   const summary=languages.map(language=>{
     const runs=evidence.filter(r=>r.language===language&&r.label==="stdin and standard libraries");
@@ -30,7 +44,8 @@ function saveReport(complete=false) {
     const q=p=>times.length?times[Math.ceil(times.length*p)-1]:null;
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
-  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,complete,summary,evidence},null,2));
+  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,sharedJavaModules,expectMethodProfile,complete,oracleSha256,
+    parity:mode==="java-parity"?{selected:parityCases.map(c=>({id:c.id,sha256:c.sha256})),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:parityCases.length===250&&evidence.length===250&&evidence.every(r=>r.pass)}:null,summary,evidence},null,2));
   renameSync(report+".tmp",report);
 }
 const browserName=(process.env.BOUNTYFORGE_BROWSER||"chromium").toLowerCase();
@@ -140,7 +155,7 @@ try {
       ["compile error",errors[language],"",r=>{assert.equal(r.success,false);assert.notEqual(r.exit_code,124);assert.ok(r.compile_error);assert.doesNotMatch(r.compile_error,/timed out|deadline exceeded|runtime unavailable/i);}],
       ["infinite loop",loops[language],"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}]
     ];
-    if(language==="java"&&splitJava) {
+    if(language==="java"&&splitJava&&mode!=="java-parity") {
       cases.push(["static state and filesystem isolation",`import java.nio.file.*; public class Main { static int x=0; public static void main(String[] args) throws Exception { Path p=Path.of("/tmp/bountyforge-state"); System.out.println(++x + ":" + Files.exists(p)); Files.writeString(p,"private"); } }`,"",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"1:false");}]);
       cases.push(cases[cases.length-1]);
       const cachedSource=`import java.util.*; public class Main { public static void main(String[] args) { Scanner s=new Scanner(System.in); System.out.println(s.nextInt()+1); } }`;
@@ -161,8 +176,16 @@ try {
       cases.push(["Java function harness (hit)",second.code,second.stdin,r=>{assert.equal(r.success,true);assert.deepEqual(JSON.parse(r.stdout),[2147483647,0,0,1]);assert.equal(r.class_cache_hit,1);}]);
     }
     const schedule=[];
-    if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
-    if(mode!=="correctness") for(let repetition=mode==="both"?2:1;repetition<=repetitions;repetition++) schedule.push({test:cases[0],repetition});
+    if(mode==="java-parity"){
+      for(const c of parityCases)schedule.push({test:["parity:"+c.id,c.source,c.stdin,r=>{
+        assert.equal(r.success,true);assert.equal(r.exit_code,0);
+        assert.equal(r.class_cache_hit,0,"Distinct source must compile");
+        assert.equal(r.stdout.replace(/\r\n/g,"\n"),c.expected,"Native Java output mismatch");
+      }],repetition:1});
+    }else{
+      if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
+      if(mode!=="correctness") for(let repetition=mode==="both"?2:1;repetition<=repetitions;repetition++) schedule.push({test:cases[0],repetition});
+    }
     for(const {test:[label,source,input,check],repetition} of schedule.filter(item=>(!selectedCase||item.test[0]===selectedCase)&&(!selectedCases.length||selectedCases.includes(item.test[0])))){
       let result, runEvidence;
       const startedAt=performance.now();
@@ -206,6 +229,7 @@ try {
     }
   }
   if(!evidence.length)throw Error("No certification cases selected");
+  if(mode==="java-parity"&&evidence.length!==parityCases.length)throw Error("Incomplete parity shard");
   saveReport(true);
 }finally{
   if(watchdogFailed){
