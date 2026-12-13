@@ -22,8 +22,16 @@ export function compilerOrigin(raw: string | undefined, appOrigin: string): stri
   }
   return url.origin;
 }
+// Java remains research-only until independently certified. Guest and signed-in
+// entrypoints share this fail-closed runtime policy.
+export function browserRuntimeAllowed(language: string, javaOptIn: unknown): boolean {
+  return supportsBrowserLanguage(language) && (language !== "java" || javaOptIn === "true");
+}
+export function browserRuntimeEnabled(language: string): boolean {
+  return browserRuntimeAllowed(language, import.meta.env.VITE_BROWSER_JAVA_ENABLED);
+}
 export function browserCompilerEnabled(language: string) {
-  return supportsBrowserLanguage(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
+  return browserRuntimeEnabled(language) && import.meta.env.VITE_BROWSER_COMPILER_ENABLED === "true";
 }
 // Conservative entrypoint check for LeetCode-style function-only templates.
 export function isStandaloneProgram(language: string, code: string): boolean {
@@ -93,6 +101,7 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
   });
 }
 export function prepareBrowserRuntime(language: string, signal?: AbortSignal): Promise<void> {
+  if (!browserRuntimeEnabled(language)) return Promise.reject(new Error("This browser runtime is not enabled."));
   if (language !== "c" && language !== "cpp" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
@@ -147,7 +156,7 @@ export function normalizePracticeResult(value: unknown): PracticeResult {
     source: "browser-practice", verified: false };
 }
 export async function runBrowserCode(language: string, code: string, stdin = "", signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void, onPhase?: (phase: RuntimePhase) => void, onMetrics?: (metrics: RuntimeMetrics) => void, onProfile?: (profile: RuntimeProfile) => void): Promise<PracticeResult> {
-  if (!supportsBrowserLanguage(language)) throw new Error("Language is not available in the browser compiler.");
+  if (!supportsBrowserLanguage(language) || !browserRuntimeEnabled(language)) throw new Error("Language is not available in the browser compiler.");
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
