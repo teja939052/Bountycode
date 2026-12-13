@@ -4,8 +4,8 @@ let used=false;
 let activeId;
 self.addEventListener("securitypolicyviolation", event=>{self.postMessage({id:activeId,type:"phase",name:"csp-violation",directive:event.effectiveDirective,blockedURI:event.blockedURI});});
 self.onmessage=async({data})=>{
- const {id,source}=data??{};
- if(used || typeof id!=="string" || typeof source!=="string" || !source.trim() || source.length>120000){
+ const {id,source,backend="wasm"}=data??{};
+ if(used || !["wasm","js"].includes(backend) || typeof id!=="string" || typeof source!=="string" || !source.trim() || source.length>120000){
    self.postMessage({id,type:"unavailable",message:"Invalid or repeated compile request"});return;
  }
  used=true;
@@ -14,12 +14,17 @@ self.onmessage=async({data})=>{
  const stage=name=>self.postMessage({id,type:"phase",name,ms:Math.round(performance.now()-start)});
  try{
    stage("load-compiler");
-   const {load}=await import("./vendor/compiler.wasm-runtime.js");
-   const runtime=await load(new URL("./vendor/compiler.wasm",import.meta.url).href);
+   let compilerLib;
+   if(backend==="js") compilerLib=await import("./vendor/compiler.js");
+   else {
+     const {load}=await import("./vendor/compiler.wasm-runtime.js");
+     compilerLib=(await load(new URL("./vendor/compiler.wasm",import.meta.url).href)).exports;
+   }
+   if(typeof compilerLib.createCompiler!=="function")throw Error("Compiler export missing");
    stage("load-sdk");
    const response=await fetch(new URL("./vendor/compile-classlib-teavm.bin",import.meta.url));
    if(!response.ok)throw Error("Missing pinned compiler SDK: "+response.status);
-   const compiler=runtime.exports.createCompiler();
+   const compiler=compilerLib.createCompiler();
    compiler.setSdk(new Int8Array(await response.arrayBuffer()));
    const diagnostics=[];
    compiler.onDiagnostic(d=>{

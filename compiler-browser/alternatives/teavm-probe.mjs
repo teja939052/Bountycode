@@ -10,13 +10,25 @@ import {chromium,firefox,webkit} from "playwright";
 import assert from "node:assert/strict";
 const dir=dirname(fileURLToPath(import.meta.url));
 const vendor=realpathSync(process.env.BOUNTYFORGE_TEAVM_DIST||join(dir,"vendor"));
-for(const file of ["compiler.wasm","compiler.wasm-runtime.js","compile-classlib-teavm.bin"])assert.ok(statSync(join(vendor,file)).size>0,file);
+const backend=process.env.BOUNTYFORGE_TEAVM_BACKEND||"wasm";
+assert.ok(["wasm","js"].includes(backend));
+for(const file of [...(backend==="js"?["compiler.js"]:["compiler.wasm","compiler.wasm-runtime.js"]),...(!process.env.BOUNTYFORGE_TEAVM_SDK?["compile-classlib-teavm.bin"]:[])])assert.ok(statSync(join(vendor,file)).size>0,file);
 const java=process.env.BOUNTYFORGE_JAVA21||"java";
 const sdkOverride=process.env.BOUNTYFORGE_TEAVM_SDK?realpathSync(process.env.BOUNTYFORGE_TEAVM_SDK):null;
 const compileOnly=process.env.BOUNTYFORGE_TEAVM_COMPILE_ONLY==="true";
 const version=spawnSync(java,["-version"],{encoding:"utf8",timeout:10000});
 if(!compileOnly){assert.equal(version.status,0,JSON.stringify({status:version.status,error:String(version.error??""),stderr:version.stderr}));assert.match(version.stderr,/version "21\./);}
 if(compileOnly)console.warn("Compile-only evaluation: native execution is NOT verified.");
+else {
+ const preflight=mkdtempSync(join(tmpdir(),"bountyforge-java-preflight-"));
+ try {
+  const source=join(preflight,"Main.java");
+  writeFileSync(source,'public class Main { public static void main(String[] args){System.out.println("native-ok");}}');
+  const native=spawnSync(java,[source],{encoding:"utf8",timeout:20000,maxBuffer:65536});
+  assert.equal(native.status,0,JSON.stringify({error:String(native.error??""),stderr:native.stderr}));
+  assert.equal(native.stdout.trim(),"native-ok");
+ } finally {rmSync(preflight,{recursive:true,force:true});}
+}
 const server=createServer((req,res)=>{
  try{
   const path=new URL(req.url,"http://localhost").pathname;
@@ -50,15 +62,15 @@ try{
  await page.route("**/*",route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
  await page.goto(origin);
  for(let n=0;n<count;n++)for(const fixture of cases){
-   const result=await page.evaluate(({source})=>new Promise(resolve=>{
+   const result=await page.evaluate(({source,backend})=>new Promise(resolve=>{
      const id=crypto.randomUUID(), phases=[];
      const worker=new Worker("/teavm-compile-worker.mjs",{type:"module"});
      const finish=r=>{clearTimeout(timer);worker.terminate();resolve({...r,phases});};
      const timer=setTimeout(()=>finish({type:"timeout"}),120000);
      worker.onerror=e=>finish({type:"unavailable",message:e.message});
      worker.onmessage=({data:d})=>{if(d.id!==id)return;if(d.type==="phase"){phases.push(d);return;}finish({...d,files:d.files?.map(f=>({name:f.name,bytes:Array.from(f.bytes)}))});};
-     worker.postMessage({id,source});
-   }),{source:fixture.source});
+     worker.postMessage({id,source,backend});
+   }),{source:fixture.source,backend});
    let pass=false,error;
    const temp=mkdtempSync(join(tmpdir(),"bountyforge-teavm-"));
    try{
@@ -75,7 +87,7 @@ try{
    const {files,...summary}=result;
    evidence.push({case:fixture.name,round:n+1,pass,error,nativeVerified:pass&&!fixture.invalid&&!compileOnly,...summary});
    console.log(pass?(compileOnly?"COMPILE-ONLY PASS":"PASS"):"FAIL",fixture.name,n+1,result.elapsedMs??"",error??result.message??"");
-   writeFileSync("teavm-probe-"+browserName+".json",JSON.stringify(evidence,null,2));
+   writeFileSync("teavm-probe-"+browserName+"-"+backend+"-"+(sdkOverride?"custom-sdk":"default-sdk")+(compileOnly?"-compile-only":"")+".json",JSON.stringify({browser:browserName,backend,sdk:sdkOverride,strictCsp:true,compileOnly,evidence},null,2));
  }
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
 if(failed)process.exitCode=1;

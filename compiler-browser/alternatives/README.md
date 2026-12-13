@@ -63,3 +63,22 @@ build-time wrappers for the *pinned* generated loader, or GraalVM Web Image
 javac if arbitrary JS generation cannot be removed. Do not add unsafe-eval
 to BountyForge, do not disable browser CSP, and do not use user code to
 generate or collect JavaScript wrappers. The SDK experiment does not fix CSP.
+
+## Static JavaScript AOT backend as a separate CSP experiment
+
+TeaVM also emits static JavaScript, which is not the same as evaluating
+student Java as JavaScript. Use this backend only for the trusted javac
+implementation. In the pinned TeaVM checkout configure the JS Gradle DSL
+with moduleType ES2015 and targetFileName compiler.js, retaining CompilerLib
+as mainClass. Run :compiler:generateJavaScript and copy the generated module
+and any required static files to BOUNTYFORGE_TEAVM_DIST. Verify actual export
+createCompiler. No eval or CSP relaxation is allowed.
+
+```sh
+BOUNTYFORGE_TEAVM_BACKEND=js node compiler-browser/alternatives/teavm-probe.mjs
+```
+Use the real SDK override above. Run the native preflight with Linux Node,
+Playwright and Corretto on the same WSL filesystem. The probe now separates
+backend/SDK/compile-only reports and checks native source launch before
+browser certification. If the pinned JS backend cannot build or passes only
+with relaxed CSP, stop this experiment and evaluate GraalVM instead.
