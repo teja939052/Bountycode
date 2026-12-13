@@ -33,11 +33,16 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   const copies = assets?.map(([name, bytes]) => [name, bytes.slice()] as [string, Uint8Array<ArrayBuffer>]);
   const transfers=copies?.map(([,bytes])=>bytes.buffer) ?? [];
   if(freshReactor && immutableModules.size){
-    try {worker.postMessage({request,assets:copies,modules:[...immutableModules]},transfers);return;}catch{/* No cloning support: compile verified bytes in the fresh worker. */}
+    try {worker.postMessage({request,assets:copies,modules:[...immutableModules]},transfers);return;}catch{
+      // Never rely on the state of transfer buffers after a cloning exception.
+      const retry=assets?.map(([name,bytes])=>[name,bytes.slice()] as [string,Uint8Array<ArrayBuffer>]);
+      worker.postMessage({request,assets:retry},retry?.map(([,bytes])=>bytes.buffer)??[]);
+      return;
+    }
   }
   worker.postMessage({request, assets:copies}, transfers);
 }
-addEventListener("pagehide", () => { discardCompiler(); retained=undefined; });
+addEventListener("pagehide", () => { discardCompiler(); retained=undefined; immutableModules.clear(); });
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;

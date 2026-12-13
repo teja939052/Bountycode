@@ -141,6 +141,12 @@ try {
         replaceOnce(engine,"  const root: Tree = {","  reportStage?.('archive-extraction');\n  const root: Tree = {");
         replaceOnce(engine,"  const component = await instantiate(async (name) => {","  reportStage?.('wasm-instantiation');\n  const component = await instantiate(async (name) => {");
         replaceOnce(engine,"  stopComponent = () =>","  reportStage?.('wasm-ready');\n  stopComponent = () =>");
+        // The runner emits ordered NDJSON and EventDecoder flushes both Java
+        // output streams before the terminal event. For single-use workers only,
+        // deliver that actual terminal event without waiting for a potentially
+        // stalled WASI stream shutdown. The parent immediately destroys the
+        // worker; persistent sessions still require full request cleanup.
+        replaceOnce(engine,"      if (event.type === 'error') {","      if (event.type === 'error' || (event.type === 'done' && request.language === 'java' && (request.action === 'compile' && request.emitClassFiles || request.action === 'run' && request.classBytes?.length))) {");
         // The only reusable objects are immutable WebAssembly.Module instances.
         // A fresh worker uses the trusted parent-supplied modules rather than
         // IndexedDB structured cloning on every request.

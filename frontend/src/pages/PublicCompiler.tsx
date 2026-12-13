@@ -113,7 +113,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     const executionId = ++executionRef.current;
     abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
     setPreparing(true); setPrepareMessage("Preparing Java locally. You can keep editing.");
-    try { await prepareBrowserRuntime("java", controller.signal); if (executionId === executionRef.current) setPrepareMessage("Java compiler prepared. Run when ready."); }
+    try { await prepareBrowserRuntime("java", controller.signal); if (executionId === executionRef.current) setPrepareMessage("Java runtime preparation complete. Run when ready."); }
     catch { if (executionId === executionRef.current) setPrepareMessage("Preparation did not finish. Run code to retry."); }
     finally { if (executionId === executionRef.current) setPreparing(false); }
   };
