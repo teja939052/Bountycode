@@ -22,13 +22,14 @@ const compileOnly=process.env.BOUNTYFORGE_TEAVM_COMPILE_ONLY==="true";
 const reuse=process.env.BOUNTYFORGE_TEAVM_REUSE==="true";
 const sha=b=>createHash("sha256").update(b).digest("hex");
 const sdkSha256=sha(readFileSync(sdkOverride||join(vendor,"compile-classlib-teavm.bin")));
-let inventorySha256=null;
+let inventorySha256=null,buildProfile=null;
 if(backend==="js"){
  const bytes=readFileSync(join(vendor,"probe-inventory.json"));
  inventorySha256=sha(bytes);
  const manifest=JSON.parse(bytes);
  assert.equal(manifest.ref,"87a3a42e47e593bf8f2e8dd5aea341df157a04df");
  assert.equal(manifest.backend,"js");assert.equal(manifest.sdkHash,sdkSha256);
+ buildProfile=manifest.profile||"baseline";
  const seen=new Set();
  for(const e of manifest.assets){
    assert.ok(typeof e.path==="string"&&!e.path.includes("\\")&&!e.path.split("/").some(s=>!s||s==="."||s==="..")&&!seen.has(e.path));
@@ -98,7 +99,7 @@ let browser,failed=0,watchdogFailed=false;
 const evidence=[];
 const report=process.env.BOUNTYFORGE_REPORT||("teavm-probe-"+browserName+"-"+backend+"-"+(reuse?"reuse":"fresh")+(focused?"-lambda":"")+(compileOnly?"-compile-only":"")+".json");
 function save(complete=false){
- writeFileSync(report,JSON.stringify({browser:browserName,backend,reuse,strictCsp:true,compileOnly,inventorySha256,sdkSha256,oracleSha256,selected:cases.length,rounds,complete,evidence},null,2));
+ writeFileSync(report,JSON.stringify({browser:browserName,backend,reuse,strictCsp:true,compileOnly,inventorySha256,buildProfile,sdkSha256,oracleSha256,selected:cases.length,rounds,complete,evidence},null,2));
 }
 try{
  const options={};

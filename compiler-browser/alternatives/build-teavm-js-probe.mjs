@@ -31,11 +31,16 @@ if(process.platform==="linux"){
    "Insufficient available Linux memory for the selected Gradle heap plus 768 MiB headroom. Recover WSL or use a larger build machine.");
  console.log("Linux available MiB:",Math.floor(available),"Gradle heap MiB:",heapMiB);
 }
+const profile=process.env.BOUNTYFORGE_TEAVM_JS_PROFILE||"baseline";
+assert.ok(["baseline","no-dedupe","diagnostic","diagnostic-no-dedupe"].includes(profile),"Invalid JS build profile");
+const disableLambdaDeduplication=profile==="no-dedupe"||profile==="diagnostic-no-dedupe";
+const diagnostic=profile.startsWith("diagnostic");
 const started=Date.now();
 const jvmArgs="-Xmx"+heapMiB+"m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8";
 const gradleArgs=[":compiler:generateJavaScript","-Pteavm.js.moduleType=ES2015","-Pteavm.js.targetFileName=compiler.js",
  "-Dorg.gradle.jvmargs="+jvmArgs,"--max-workers=1","--no-parallel","--no-daemon","--console=plain","--stacktrace","--rerun-tasks"];
-console.log("Gradle JS build arguments:",JSON.stringify(gradleArgs));
+if(diagnostic)gradleArgs.push("-Pteavm.js.optimization=NONE","-Pteavm.js.obfuscated=false","-Pteavm.js.sourceMap=true","-Pteavm.js.strict=true");
+console.log("JavaScript build profile:",profile,"Gradle JS build arguments:",JSON.stringify(gradleArgs));
 // Patch only the clean pinned research checkout and restore the exact bytes,
 // even after an ordinary Gradle failure. Never change an existing user edit.
 // A machine-level crash can interrupt finally; preserve the patch evidence.
@@ -45,7 +50,7 @@ for(const path of projectionFiles){
  const actual=git(["hash-object",path]);
  assert.equal(actual,expected,"Pinned source differs: "+path);
 }
-const projected=projectCompileOnly(Object.fromEntries(projectionFiles.map(path=>[path,snapshots[path].toString("utf8").replace(/\r\n/g,"\n")])));
+const projected=projectCompileOnly(Object.fromEntries(projectionFiles.map(path=>[path,snapshots[path].toString("utf8").replace(/\r\n/g,"\n")])),{disableLambdaDeduplication});
 const projectionEvidence=Object.fromEntries(projectionFiles.map(path=>[path,{
  originalSha256:createHash("sha256").update(snapshots[path]).digest("hex"),
  modifiedSha256:createHash("sha256").update(projected[path]).digest("hex")
@@ -93,5 +98,5 @@ function copy(dir){
 }
 copy(sourceDir);
 copyFileSync(sdk,join(out,"compile-classlib-teavm.bin"));record("compile-classlib-teavm.bin");
-writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",projectionEvidence,assets},null,2));
+writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",profile,disableLambdaDeduplication,diagnostic,projectionEvidence,assets},null,2));
 console.log("Built candidate assets only. Strict-CSP native parity probe is still required:",out);

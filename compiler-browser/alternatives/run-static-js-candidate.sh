@@ -42,6 +42,13 @@ assert.ok(a.evidence.every(e=>e.sessionReused!==true));
 assert.ok(b.evidence.some(e=>e.nativeVerified&&e.sessionReused===true),"No actual compiler reuse");
 console.log("Strict-CSP smoke and reuse gates passed");
 ' "$out/fresh-smoke.json" "$out/reuse-smoke.json"
+# Fail quickly on the known regression family before the full differential run.
+export BOUNTYFORGE_TEAVM_LAMBDA_DIAGNOSTIC=true
+export BOUNTYFORGE_TEAVM_REUSE=false BOUNTYFORGE_REPORT="$out/lambda-fresh.json"
+node compiler-browser/alternatives/teavm-probe.mjs
+export BOUNTYFORGE_TEAVM_REUSE=true BOUNTYFORGE_REPORT="$out/lambda-reuse.json"
+node compiler-browser/alternatives/teavm-probe.mjs
+unset BOUNTYFORGE_TEAVM_LAMBDA_DIAGNOSTIC
 export BOUNTYFORGE_NATIVE_ORACLE="$oracle" BOUNTYFORGE_PARITY_OFFSET=0 BOUNTYFORGE_PARITY_COUNT=250 BOUNTYFORGE_REPORT="$out/parity.json"
 node compiler-browser/alternatives/teavm-probe.mjs
 node --input-type=module -e '

@@ -12,7 +12,7 @@ function removeBetween(source,first,next){
  if(a<0||b<0||source.indexOf(first,a+1)!==-1||source.indexOf(next,b+1)!==-1)throw Error("TeaVM method boundary changed: "+first);
  return source.slice(0,a)+source.slice(b);
 }
-export function projectCompileOnly(input){
+export function projectCompileOnly(input,{disableLambdaDeduplication=false}={}){
  let compiler=input[files[0]],lib=input[files[1]],gradle=input[files[2]];
  compiler=removeBetween(compiler,"    @JSExport\n    public boolean generateWebAssembly(","    @JSExport\n    public ListenerRegistration onDiagnostic(");
  compiler=removeBetween(compiler,"    @JSExport\n    public Int8Array getWebAssemblyOutputFile(","    private FileData addFile(Map<String, FileData> files, String name, Int8Array content)");
@@ -24,6 +24,11 @@ export function projectCompileOnly(input){
   "    private ClassHolderSource classSource;\n"
  ])compiler=once(compiler,field);
  for(const name of ["org.teavm.backend.wasm.WasmDebugInfoLocation","org.teavm.backend.wasm.WasmGCTarget","org.teavm.classlib.impl.JCLPlugin","org.teavm.jso.core.JSObjects","org.teavm.jso.impl.JSOPlugin","org.teavm.model.ClassHolderSource","org.teavm.model.ReferenceCache","org.teavm.parsing.ClasspathClassHolderSource","org.teavm.parsing.CompositeClassHolderSource","org.teavm.parsing.resource.CompositeResourceProvider","org.teavm.parsing.resource.ResourceProvider","org.teavm.platform.plugin.PlatformPlugin","org.teavm.vm.TeaVMBuilder","org.teavm.vm.TeaVMOptimizationLevel"])compiler=once(compiler,"import "+name+";\n");
+ // The pinned OpenJDK 21 LambdaToMethod recognizes this internal option.
+ // Disable only optional lambda body deduplication, not translation or metadata.
+ if(disableLambdaDeduplication)compiler=once(compiler,
+  "        var context = new Context();\n",
+  "        var context = new Context();\n        com.sun.tools.javac.util.Options.instance(context).put(\"deduplicateLambdas\", \"false\");\n");
  lib=once(lib,"\n    @JSExport\n    public static void installWorker() {\n        new Worker(new Compiler());\n    }\n");
  // The original playground Worker directly invokes the deleted nested compiler.
  // It is not used by the BountyForge adapter, so exclude it at Java compile time.
