@@ -1,0 +1,56 @@
+// Bounded, build-time-only alternate frontend experiment. No student code.
+import {execFileSync} from "node:child_process";
+import {existsSync,realpathSync,mkdirSync,readdirSync,lstatSync,readFileSync,writeFileSync,copyFileSync} from "node:fs";
+import {join,resolve,dirname,relative,sep} from "node:path";
+import {createHash} from "node:crypto";
+import assert from "node:assert/strict";
+const [checkout,verifiedSdk,output]=process.argv.slice(2);
+if(!checkout||!verifiedSdk||!output)throw Error("Usage: node build-teavm-js-probe.mjs PINNED_TEAVM_CHECKOUT VERIFIED_JAVA21_SDK NEW_OUTPUT_DIR");
+if(process.platform==="win32")throw Error("Use WSL/Linux with native Java 21 and Node in the same filesystem namespace");
+const root=realpathSync(checkout), sdk=realpathSync(verifiedSdk),out=resolve(output);
+const ref="87a3a42e47e593bf8f2e8dd5aea341df157a04df";
+const git=args=>execFileSync("git",args,{cwd:root,encoding:"utf8"}).trim();
+assert.equal(git(["rev-parse","HEAD"]),ref);
+assert.equal(git(["status","--porcelain","--untracked-files=no"]),"","Use an isolated checkout with no tracked edits");
+assert.ok(!existsSync(out),"Output must be new");
+assert.match(execFileSync("java",["--version"],{encoding:"utf8"}),/^(openjdk|java) 21([.\s]|$)/);
+const sdkBytes=readFileSync(sdk);
+const sdkHash=createHash("sha256").update(sdkBytes).digest("hex");
+assert.match(process.env.BOUNTYFORGE_TEAVM_SDK_SHA256||"",/^[a-f0-9]{64}$/,"Supply independently verified SDK hash");
+assert.equal(sdkHash,process.env.BOUNTYFORGE_TEAVM_SDK_SHA256,"SDK hash mismatch");
+const started=Date.now();
+// Properties documented by TeaVM; never change CSP or upstream tracked sources.
+execFileSync("./gradlew",[":compiler:generateJavaScript","-Pteavm.js.moduleType=ES2015","-Pteavm.js.targetFileName=compiler.js","--rerun-tasks","--no-daemon"],{cwd:root,stdio:"inherit",timeout:1800000});
+const matches=[];
+function find(dir){
+ for(const e of readdirSync(dir,{withFileTypes:true})){
+   const p=join(dir,e.name);
+   if(e.isDirectory())find(p);
+   else if(e.isFile()&&e.name==="compiler.js"&&lstatSync(p).mtimeMs>=started-2000)matches.push(p);
+ }
+}
+find(join(root,"compiler","build"));
+assert.equal(matches.length,1,"Expected exactly one newly generated compiler.js");
+const sourceDir=dirname(matches[0]);
+mkdirSync(out,{recursive:true});
+const assets=[];
+function record(path){
+ const b=readFileSync(join(out,path));
+ assets.push({path,size:b.length,sha256:createHash("sha256").update(b).digest("hex")});
+}
+function copy(dir){
+ for(const e of readdirSync(dir,{withFileTypes:true})){
+   const p=join(dir,e.name);
+   if(e.isDirectory())copy(p);
+   else if(e.isFile()){
+     const rel=relative(sourceDir,p);
+     if(rel==="compile-classlib-teavm.bin"||rel==="probe-inventory.json")continue;
+     if(!/\.(js|mjs|wasm|json|bin|map)$/.test(rel))continue;
+     const dest=join(out,rel);mkdirSync(dirname(dest),{recursive:true});copyFileSync(p,dest);record(rel.split(sep).join("/"));
+   }else throw Error("Unexpected generated entry: "+p);
+ }
+}
+copy(sourceDir);
+copyFileSync(sdk,join(out,"compile-classlib-teavm.bin"));record("compile-classlib-teavm.bin");
+writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,assets},null,2));
+console.log("Built candidate assets only. Strict-CSP native parity probe is still required:",out);

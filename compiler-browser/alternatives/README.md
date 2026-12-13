@@ -82,3 +82,12 @@ Playwright and Corretto on the same WSL filesystem. The probe now separates
 backend/SDK/compile-only reports and checks native source launch before
 browser certification. If the pinned JS backend cannot build or passes only
 with relaxed CSP, stop this experiment and evaluate GraalVM instead.
+
+### Repeatable static-JS build
+
+Use the pinned clean upstream checkout, native Java 21, a verified real SDK, and a new output directory. The helper invokes the documented TeaVM JS Gradle properties, inventories generated files, and checks the exact SDK digest. It does not alter CSP or integrate the alternate frontend.
+
+    BOUNTYFORGE_TEAVM_SDK_SHA256=<verified-digest> node compiler-browser/alternatives/build-teavm-js-probe.mjs /path/to/teavm /path/to/verified-sdk.bin /tmp/teavm-js-probe
+    BOUNTYFORGE_TEAVM_DIST=/tmp/teavm-js-probe BOUNTYFORGE_TEAVM_BACKEND=js BOUNTYFORGE_REPETITIONS=1 node compiler-browser/alternatives/teavm-probe.mjs
+
+This helper has not built the pinned Gradle backend in the current environment (no upstream checkout/dependency access). Stop if Gradle or strict CSP fails; do not relax policy. The Ristretto compiler remains the baseline, and any candidate must emit verified Java 21 class bytes and pass the existing native and browser gates before integration.

@@ -1,0 +1,97 @@
+{
+  "scope": "native-hotspot-Xint-only",
+  "qualification": false,
+  "javaVersion": "OpenJDK 21.0.12.1",
+  "flags": [
+    "-Xint",
+    "-Xmx512m"
+  ],
+  "order": [
+    "baseline",
+    "candidate",
+    "candidate",
+    "baseline"
+  ],
+  "upstreamBlob": "c9d5fbe7d0f2287c331333ef8a1cd1eec60260ea",
+  "patchBlob": "ea326a62fa8383193bdcdd4d59eefc865ea3ba77",
+  "bytecodeParity": "48/48 matching hashes across corresponding fixtures",
+  "baseline": {
+    "coldMs": [
+      1530,
+      1046
+    ],
+    "warmP50Ms": 337.5,
+    "warmP95Ms": 409,
+    "warmSamples": 22,
+    "rounds": [
+      [
+        1530,
+        359,
+        409,
+        353,
+        347,
+        318,
+        358,
+        410,
+        358,
+        324,
+        331,
+        354
+      ],
+      [
+        1046,
+        344,
+        304,
+        325,
+        350,
+        353,
+        309,
+        321,
+        313,
+        320,
+        314,
+        304
+      ]
+    ]
+  },
+  "candidate": {
+    "coldMs": [
+      1397,
+      1192
+    ],
+    "warmP50Ms": 344,
+    "warmP95Ms": 406,
+    "warmSamples": 22,
+    "rounds": [
+      [
+        1397,
+        393,
+        347,
+        362,
+        406,
+        464,
+        360,
+        341,
+        360,
+        355,
+        362,
+        379
+      ],
+      [
+        1192,
+        341,
+        329,
+        331,
+        339,
+        376,
+        320,
+        324,
+        322,
+        322,
+        318,
+        320
+      ]
+    ]
+  },
+  "conclusion": "No demonstrated improvement in native warm median. Keep opt-in. WASM performance remains unmeasured."
+}
