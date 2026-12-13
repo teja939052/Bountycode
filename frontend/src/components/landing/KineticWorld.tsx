@@ -19,11 +19,11 @@ export default function KineticWorld({driver,enabled}:{driver:MutableRefObject<C
     const {createSculpture}=await import("./KineticSculpture");
     if(id!==generation||!query.matches)return;
     let tween:ReturnType<typeof gsap.to>|undefined;
-    const world=createSculpture(el!,driver.current,()=>{if(id===generation)setReady(false)});
+    const world=createSculpture(el!,driver.current,()=>{if(id===generation){release();setReady(false)}},()=>{if(id===generation)setReady(true)});
     driver.current.draw=world.request;
     release=()=>{tween?.kill();if(driver.current.draw===world.request)delete driver.current.draw;world.dispose()};
     driver.current.arrival=driver.current.progress<.02?0:1;
-    world.request();setReady(true);
+    world.request();
     if(driver.current.arrival===0)tween=gsap.to(driver.current,{arrival:1,duration:1.55,ease:"power3.out",onUpdate:world.request});
    }catch{if(id===generation)setReady(false)}
   }
