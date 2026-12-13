@@ -4,11 +4,12 @@ import {existsSync,realpathSync,mkdirSync,readdirSync,lstatSync,readFileSync,wri
 import {join,resolve,dirname,relative,sep} from "node:path";
 import {createHash} from "node:crypto";
 import assert from "node:assert/strict";
+import {projectCompileOnly,files as projectionFiles,PIN} from "./teavm-compile-only-patch.mjs";
 const [checkout,verifiedSdk,output]=process.argv.slice(2);
 if(!checkout||!verifiedSdk||!output)throw Error("Usage: node build-teavm-js-probe.mjs PINNED_TEAVM_CHECKOUT VERIFIED_JAVA21_SDK NEW_OUTPUT_DIR");
 if(process.platform==="win32")throw Error("Use WSL/Linux with native Java 21 and Node in the same filesystem namespace");
 const root=realpathSync(checkout), sdk=realpathSync(verifiedSdk),out=resolve(output);
-const ref="87a3a42e47e593bf8f2e8dd5aea341df157a04df";
+const ref=PIN;
 const git=args=>execFileSync("git",args,{cwd:root,encoding:"utf8"}).trim();
 assert.equal(git(["rev-parse","HEAD"]),ref);
 assert.equal(git(["status","--porcelain","--untracked-files=no"]),"","Use an isolated checkout with no tracked edits");
@@ -35,7 +36,32 @@ const jvmArgs="-Xmx"+heapMiB+"m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8"
 const gradleArgs=[":compiler:generateJavaScript","-Pteavm.js.moduleType=ES2015","-Pteavm.js.targetFileName=compiler.js",
  "-Dorg.gradle.jvmargs="+jvmArgs,"--max-workers=1","--no-parallel","--no-daemon","--console=plain","--stacktrace","--rerun-tasks"];
 console.log("Gradle JS build arguments:",JSON.stringify(gradleArgs));
-execFileSync("./gradlew",gradleArgs,{cwd:root,stdio:"inherit",timeout:1800000});
+// Patch only the clean pinned research checkout and restore the exact bytes,
+// even after an ordinary Gradle failure. Never change an existing user edit.
+// A machine-level crash can interrupt finally; preserve the patch evidence.
+const snapshots=Object.fromEntries(projectionFiles.map(path=>[path,readFileSync(join(root,path))]));
+for(const path of projectionFiles){
+ const expected=git(["rev-parse",ref+":"+path]);
+ const actual=git(["hash-object",path]);
+ assert.equal(actual,expected,"Pinned source differs: "+path);
+}
+const projected=projectCompileOnly(Object.fromEntries(projectionFiles.map(path=>[path,snapshots[path].toString("utf8").replace(/\r\n/g,"\n")])));
+const projectionEvidence=Object.fromEntries(projectionFiles.map(path=>[path,{
+ originalSha256:createHash("sha256").update(snapshots[path]).digest("hex"),
+ modifiedSha256:createHash("sha256").update(projected[path]).digest("hex")
+}]));
+const patchPath=out+".compile-only.patch";
+assert.ok(!existsSync(patchPath),"Projection evidence already exists; use a new output directory");
+mkdirSync(dirname(out),{recursive:true});
+try{
+ for(const path of projectionFiles)writeFileSync(join(root,path),projected[path]);
+ writeFileSync(patchPath,execFileSync("git",["diff","--",...projectionFiles],{cwd:root,encoding:"utf8"}));
+ console.log("Compiling Java-to-class-file-only projection; nested WASM generator removed.");
+ execFileSync("./gradlew",gradleArgs,{cwd:root,stdio:"inherit",timeout:1800000});
+}finally{
+ for(const path of projectionFiles)writeFileSync(join(root,path),snapshots[path]);
+}
+assert.equal(git(["status","--porcelain","--untracked-files=no"]),"","Research source restoration failed");
 const matches=[];
 function find(dir){
  for(const e of readdirSync(dir,{withFileTypes:true})){
@@ -67,5 +93,5 @@ function copy(dir){
 }
 copy(sourceDir);
 copyFileSync(sdk,join(out,"compile-classlib-teavm.bin"));record("compile-classlib-teavm.bin");
-writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,assets},null,2));
+writeFileSync(join(out,"probe-inventory.json"),JSON.stringify({scope:"research-only",backend:"js",ref,sdkHash,projection:"javac-class-files-only-v1",projectionEvidence,assets},null,2));
 console.log("Built candidate assets only. Strict-CSP native parity probe is still required:",out);
