@@ -48,3 +48,5 @@
 @media(prefers-reduced-motion:reduce){.cf-film *{transition:none!important;scroll-behavior:auto!important}.cf-film .cf-cta:hover{transform:none}}
 
 @media(max-width:899px){.cf-shell{display:flex;flex-direction:column}.cf-scenes{display:contents}.cf-panel-0{order:0}.cf-actions{order:1}.cf-visual{order:2;width:100%}.cf-panel-1{order:3}.cf-panel-2{order:4}}
+
+@media(max-width:899px) and (min-height:650px){.cf-mobile-motion .cf-stage{overflow:clip}.cf-mobile-motion .cf-visual{position:sticky;top:0;z-index:3;background:#151b2e;max-height:36svh;min-height:190px;border-bottom:1px solid #aebedc33}.cf-mobile-motion .cf-panel-1,.cf-mobile-motion .cf-panel-2{min-height:42svh;display:flex;flex-direction:column;justify-content:center}.cf-mobile-motion .cf-fallback{max-width:100%;max-height:100%}}
