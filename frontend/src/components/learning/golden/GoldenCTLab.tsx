@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, useId } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, useId } from "react";
 import gsap from "gsap";
 import {transferTask, TRANSFER_TASKS} from "./ctTransfer";
 import LessonLearningHandoff from "../LessonLearningHandoff";
@@ -57,7 +57,7 @@ export function TraceScene({frame,speed,replay,paused}:{frame:Frame;speed:number
 const STAGES = [
  ["Feel","Why it matters"],["Discover","Watch the rule"],["Predict","Think before running"],
  ["Build","Change the system"],["Break","Find the mistake"],["Transfer","Use it somewhere new"],
- ["Return","Independent practice and revision"]
+ ["Return","Independent practice and revision"],["Revision map","Replay and recall the whole idea"]
 ] as const;
 
 function ExperimentControls({concept,controls,change}:{concept:Concept;controls:Controls;change:(c:Controls)=>void}){
@@ -73,15 +73,26 @@ function ExperimentControls({concept,controls,change}:{concept:Concept;controls:
  </div>;
 }
 
-function Playback({frames,label}:{frames:Frame[];label:string}){
+function Playback({frames,label,recap=false}:{frames:Frame[];label:string;recap?:boolean}){
  const [step,setStep]=useState(0),[speed,setSpeed]=useState(1),[replay,setReplay]=useState(0),[paused,setPaused]=useState(false);
+ const [playing,setPlaying]=useState(false);
  const index=Math.min(step,frames.length-1),current=frames[index];
- function jump(i:number){setStep(Math.max(0,Math.min(frames.length-1,i)));setPaused(false);}
+ useEffect(()=>{
+  if(!playing||paused)return;
+  const delay=Math.max(1000,Math.min(5500,18000/frames.length))/speed;
+  const timer=window.setTimeout(()=>{
+   if(index>=frames.length-1){setPlaying(false);return;}
+   setStep(index+1);
+  },delay);
+  return()=>window.clearTimeout(timer);
+ },[playing,paused,index,speed,frames.length]);
+ function jump(i:number){setPlaying(false);setStep(Math.max(0,Math.min(frames.length-1,i)));setPaused(false);}
+ function playRecap(){if(playing){setPlaying(false);setPaused(true);return;}if(index===frames.length-1)setStep(0);setPaused(false);setPlaying(true);}
  return <section aria-label={label} className="rounded-xl border border-slate-200 p-3 sm:p-5">
   <div className="flex items-center justify-between gap-3"><h3 className="text-lg font-semibold">{current.title}</h3><span className="text-xs tabular-nums">{index+1}/{frames.length}</span></div>
   <TraceScene frame={current} speed={speed} replay={replay} paused={paused}/>
   <p className="min-h-14 text-base leading-7" aria-live="polite">{current.explanation}</p>
-  <div className="mt-3 flex flex-wrap items-center gap-2"><button type="button" className={btn} disabled={index===0} onClick={()=>jump(index-1)}>Previous step</button><button type="button" className={primary} disabled={index===frames.length-1} onClick={()=>jump(index+1)}>Next step</button><button type="button" className={btn} onClick={()=>{setPaused(false);setReplay(r=>r+1);}}>Replay</button><button type="button" className={btn} onClick={()=>setPaused(v=>!v)}>{paused?"Resume":"Pause"}</button><label className="flex items-center gap-2 text-sm">Speed<select className={btn} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[.5,1,1.5,2].map(v=><option key={v} value={v}>{v}×</option>)}</select></label></div>
+  <div className="mt-3 flex flex-wrap items-center gap-2">{recap&&<button type="button" className={primary} onClick={playRecap}>{playing?"Pause recap":"Play recap"}</button>}<button type="button" className={btn} disabled={index===0} onClick={()=>jump(index-1)}>Previous step</button><button type="button" className={primary} disabled={index===frames.length-1} onClick={()=>jump(index+1)}>Next step</button><button type="button" className={btn} onClick={()=>{setPaused(false);setReplay(r=>r+1);if(recap){setStep(0);setPlaying(true);}}}>Replay</button><button type="button" className={btn} onClick={()=>setPaused(v=>!v)}>{paused?"Resume motion":"Pause motion"}</button><label className="flex items-center gap-2 text-sm">Speed<select className={btn} value={speed} onChange={e=>setSpeed(Number(e.target.value))}>{[.5,1,1.5,2].map(v=><option key={v} value={v}>{v}×</option>)}</select></label></div>
   <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Jump to step">{frames.map((f,i)=><button key={i} type="button" className={index===i?primary:btn} aria-current={index===i?"step":undefined} aria-label={"Step "+(i+1)+": "+f.title} onClick={()=>jump(i)}>{i+1}</button>)}</div>
  </section>;
 }
@@ -96,6 +107,35 @@ function Transfer({concept}:{concept:Concept}){
   {checked&&<div className="rounded-lg bg-slate-50 p-4" role="status"><p className="font-semibold">{answer===q.answer?"Correct application":"Review the reasoning"}</p><p className="mt-2 leading-7">{q.reason}</p><p className="mt-2 text-sm">Correct answer: {q.answer}</p></div>}
   {checked&&!last&&<button type="button" className={btn} onClick={()=>{setAttempt(n=>n+1);setAnswer(null);setChecked(false);}}>Try a different scenario</button>}
   {checked&&last&&<p className="text-sm text-slate-600">These examples are now familiar. Use the independent check when available to demonstrate understanding on unseen material.</p>}
+ </section>;
+}
+
+function RevisionMap({concept,frames,contrast}:{concept:Concept;frames:Frame[];contrast:Frame[]}){
+ const summary=useMemo(()=>{
+  const first=frames[0],middle=frames[Math.floor((frames.length-1)/2)],last=frames[frames.length-1],other=contrast[contrast.length-1];
+  return [first,...(middle!==first&&middle!==last?[middle]:[]),last,{...other,title:"Boundary or changed rule"},{...last,title:"Remember the rule",explanation:concept.definition+" Avoid this mistake: "+concept.misconception}];
+ },[concept,frames,contrast]);
+ const branches=[
+  {title:"Definition",value:concept.definition,color:"#326bb5",x:89,y:45},
+  {title:"Purpose",value:concept.why,color:"#047857",x:431,y:45},
+  {title:"Prerequisite",value:concept.prerequisite,color:"#b45309",x:89,y:135},
+  {title:"Common mistake",value:concept.misconception,color:"#b91c1c",x:431,y:135},
+  {title:"Under the hood",value:concept.deep,color:"#7c3aed",x:89,y:225},
+  {title:"Recall challenge",value:concept.revision,color:"#0f766e",x:431,y:225},
+ ];
+ const [opened,setOpened]=useState<number|null>(null);
+ return <section className="space-y-4" aria-label="Final revision">
+  <p className="text-base leading-7">Watch the normal execution, compare the changed rule, then recall the takeaway. The recap is an animated sequence of the actual teaching snapshots, not a separate decorative video.</p>
+  <Playback frames={summary} label="Animated revision recap" recap/>
+  <h3 className="text-lg font-bold">Revision mind map</h3>
+  <svg viewBox="0 0 520 270" className="w-full max-h-72 rounded-xl bg-slate-50" role="img" aria-label={"Mind map of "+concept.title}>
+   {branches.map(b=><path key={b.title} d={`M260 135 C ${b.x<260?180:340} 135,${b.x<260?180:340} ${b.y},${b.x} ${b.y}`} stroke={b.color} strokeWidth="1.4" fill="none"/>)}
+   <circle cx="260" cy="135" r="45" fill="#163e32"/><text x="260" y="132" fontSize="14" textAnchor="middle" fill="white">Core</text><text x="260" y="150" fontSize="13" textAnchor="middle" fill="#a7e7c5">concept</text>
+   {branches.map(b=><g key={b.title}><rect x={b.x-73} y={b.y-19} width="146" height="38" rx="19" fill="white" stroke={b.color} strokeWidth="1.3"/><text x={b.x} y={b.y+4} textAnchor="middle" fontSize="12" fontWeight="600" fill={b.color}>{b.title}</text></g>)}
+  </svg>
+  <p className="text-base font-semibold">{concept.title}</p>
+  <div className="grid gap-2 sm:grid-cols-2">{branches.map((b,i)=><div key={b.title} className="rounded-lg border border-slate-200 p-3"><button type="button" className="min-h-11 w-full text-left font-semibold" style={{color:b.color}} aria-expanded={opened===i} onClick={()=>setOpened(opened===i?null:i)}>{b.title} {opened===i?"−":"+"}</button>{opened===i&&<p className="text-sm leading-6">{b.value}</p>}</div>)}</div>
+  <p className="text-sm leading-6 text-slate-700">Try recalling each answer before expanding it. Review does not award mastery.</p>
  </section>;
 }
 
@@ -122,11 +162,11 @@ function Lesson({concept,lessonSlug}:{concept:Concept;lessonSlug:string}){
  function reveal(){if(guess===null)return;setRevealed(true);setRunId(n=>n+1);}
  const prediction=<fieldset className="space-y-2"><legend className="mb-2 text-lg font-semibold">{question.prompt}</legend>{options.map(o=><label key={o} className="flex min-h-11 items-center gap-3 rounded-lg border border-slate-200 px-3 text-sm"><input type="radio" name={concept.id+"-prediction"} checked={guess===o} onChange={()=>{setGuess(o);setRevealed(false);}}/>{o}</label>)}<button type="button" className={primary} disabled={guess===null||revealed} onClick={reveal}>Run and compare</button></fieldset>;
  const result=revealed?<div className="space-y-3"><div className="rounded-lg bg-slate-50 p-4" role="status"><p className="font-semibold">{guess===question.correct?"Prediction matched":"Compare your prediction with the rule"}</p><p className="mt-2 leading-7">{question.explanation}</p></div><Playback key={runId} frames={frames} label="Your execution trace"/></div>:null;
- return <section aria-label={concept.title+" seven-stage formative lesson"} className="my-5 space-y-5 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 sm:p-6">
+ return <section aria-label={concept.title+" eight-stage formative lesson"} className="my-5 space-y-5 rounded-xl border border-slate-200 bg-white p-3 text-slate-900 sm:p-6">
   <header><p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Golden learning · developer preview</p><h2 className="mt-1 text-2xl font-bold">{concept.title}</h2></header>
   <div role="group" aria-label="Learning depth" className="flex flex-wrap gap-2">{(["basic","deep","revision"] as const).map(m=><button key={m} type="button" className={mode===m?primary:btn} aria-pressed={m===mode} onClick={()=>{setMode(m);setStage(m==="revision"?2:0);}}>{m==="basic"?"Learn from zero":m==="deep"?"Deep dive":"Quick revision"}</button>)}</div>
-  <nav aria-label="Learning stages" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">{STAGES.map(([name],i)=><button key={name} type="button" className={stage===i?primary:btn} aria-current={stage===i?"step":undefined} onClick={()=>setStage(i)}>{i+1}. {name}</button>)}</nav>
-  <div className="border-b border-slate-200 pb-3"><p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Stage {stage+1} of 7 · {STAGES[stage][0]}</p><h3 className="mt-1 text-xl font-bold">{STAGES[stage][1]}</h3></div>
+  <nav aria-label="Learning stages" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">{STAGES.map(([name],i)=><button key={name} type="button" className={stage===i?primary:btn} aria-current={stage===i?"step":undefined} onClick={()=>setStage(i)}>{i+1}. {name}</button>)}</nav>
+  <div className="border-b border-slate-200 pb-3"><p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">Stage {stage+1} of 8 · {STAGES[stage][0]}</p><h3 className="mt-1 text-xl font-bold">{STAGES[stage][1]}</h3></div>
   {stage===0&&<div className="space-y-4"><p className="text-lg leading-8">{concept.why}</p><div className="rounded-lg border-l-4 border-emerald-700 bg-slate-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-600">Interview definition</p><p className="mt-2 text-base font-semibold leading-7">{concept.definition}</p></div><p className="text-base leading-7"><strong>First, know this.</strong> {concept.prerequisite}</p>{mode==="deep"&&<p className="text-base leading-7"><strong>Under the hood.</strong> {concept.deep}</p>}</div>}
   {stage===1&&<div className="space-y-4"><p className="text-base leading-7">Follow the explanation one step at a time. Notice the cause of each state change.</p><Playback key="demo" frames={demoFrames} label="Worked example"/>{mode==="deep"&&<p className="text-base leading-7">{concept.deep}</p>}</div>}
   {stage===2&&<div className="space-y-4">{mode==="revision"&&<p className="text-base leading-7">{concept.revision}</p>}<p className="text-base leading-7">Predict the outcome before seeing the execution. Use Build to change the inputs.</p><div className="rounded-lg bg-slate-50 p-3 text-sm"><p>{concept.input.label}: {controls.n}</p><p>{concept.toggle}: {controls.alternate?"On":"Off"}</p>{controls.order.length>0&&<p>Order: {controls.order.join(" → ")}</p>}</div>{prediction}{result}</div>}
@@ -134,8 +174,9 @@ function Lesson({concept,lessonSlug}:{concept:Concept;lessonSlug:string}){
   {stage===4&&<div className="space-y-4"><p className="text-base leading-7"><strong>Common mistake:</strong> {concept.misconception}</p><p className="text-base leading-7">Compare a boundary or alternative case. {concept.input.label}: {contrast.n}. {concept.toggle}: {contrast.alternate?"On":"Off"}.{contrast.order.length>0?" Order: "+contrast.order.join(" → "):""}</p><Playback key="contrast" frames={contrastFrames} label="Boundary or changed-rule trace"/><button type="button" className={btn} onClick={()=>{change(contrast);setStage(3);}}>Try changing this case yourself</button></div>}
   {stage===5&&<Transfer concept={concept}/>}
   {stage===6&&<><p className="text-base leading-7">Understanding the example is only the beginning. Apply the skill to an unused, released assessment when one is available. Follow your updated study plan for review and repair.</p><LessonLearningHandoff lessonSlug={lessonSlug} entry="teaching"/></>}
-  <div className="flex flex-wrap justify-between gap-2 border-t border-slate-200 pt-4"><button type="button" className={btn} disabled={stage===0} onClick={()=>setStage(n=>n-1)}>Previous stage</button><button type="button" className={primary} disabled={stage===6} onClick={()=>setStage(n=>n+1)}>Next stage</button></div>
-  <p className="text-xs leading-5 text-slate-600">The seven teaching stages do not award mastery, XP or completion. Only the existing server-owned learning services can record independent evidence.</p>
+  {stage===7&&<RevisionMap concept={concept} frames={demoFrames} contrast={contrastFrames}/>}
+  <div className="flex flex-wrap justify-between gap-2 border-t border-slate-200 pt-4"><button type="button" className={btn} disabled={stage===0} onClick={()=>setStage(n=>n-1)}>Previous stage</button><button type="button" className={primary} disabled={stage===7} onClick={()=>setStage(n=>n+1)}>Next stage</button></div>
+  <p className="text-xs leading-5 text-slate-600">The eight teaching stages do not award mastery, XP or completion. Only the existing server-owned learning services can record independent evidence.</p>
  </section>;
 }
 export default function GoldenCTLab({skill,lesson}:{skill:string;lesson:string}){
