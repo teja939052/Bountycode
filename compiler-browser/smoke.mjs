@@ -9,6 +9,11 @@ const mode=process.env.BOUNTYFORGE_MODE||"correctness";
 if(!["correctness","repeat","both"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
+const selectedCase=process.env.BOUNTYFORGE_CASE;
+const nodeDeadlineMs=Number(process.env.BOUNTYFORGE_NODE_DEADLINE_MS||330000);
+if(!Number.isSafeInteger(nodeDeadlineMs)||nodeDeadlineMs<15000||nodeDeadlineMs>600000) throw Error("Invalid independent watchdog deadline");
+let activeWatchdog;
+let watchdogFailed=false;
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
 const report=process.env.BOUNTYFORGE_REPORT||`bountyforge-${process.env.BOUNTYFORGE_BROWSER||"chromium"}-${languages.join("-")}.json`;
@@ -31,6 +36,22 @@ if(process.env.BOUNTYFORGE_EXECUTABLE_PATH) launchOptions.executablePath=process
 if(browserName==="msedge"||browserName==="chrome") launchOptions.channel=browserName;
 const browser=await browserType.launch(launchOptions);
 const page=await browser.newPage();
+// Independent Node clock: renderer timers and page.evaluate may stall together.
+// This watchdog is certification infrastructure, NOT evidence of guest cancellation.
+page.on("console",msg=>{
+  const prefix="BOUNTYFORGE_PHASE ";
+  const line=msg.text();
+  if(!activeWatchdog||!line.startsWith(prefix))return;
+  try{
+    const event=JSON.parse(line.slice(prefix.length));
+    if(typeof event.phase!=="string")return;
+    activeWatchdog.phases.push({phase:event.phase,ms:Math.round(performance.now()-activeWatchdog.started)});
+    if((event.phase==="running"||event.phase==="executing")&&!activeWatchdog.running){
+      activeWatchdog.running=true;
+      activeWatchdog.arm(15000);
+    }
+  }catch{/* diagnostic logging must never prevent the watchdog */}
+});
 const programs=[
   ["c", '#include <stdio.h>\nint main(){int x;scanf("%d",&x);int *p=&x;printf("%d\\n",*p+1);}',"41\n","42"],
   ["cpp", '#include <iostream>\n#include <vector>\n#include <algorithm>\nint main(){int x;std::cin>>x;std::vector<int> a={x,42};std::sort(a.begin(),a.end());std::cout<<a.back();}',"41\n","42"],
@@ -47,7 +68,21 @@ const empty={
 };
 let failures=0;
 async function run(language,code,stdin) {
-  return page.evaluate(({host,language,code,stdin,splitJava,freshJava})=>new Promise((resolve,reject)=>{
+  const started=performance.now();
+  let timer;
+  let resolveDeadline;
+  const timeout=new Promise(resolve=>{resolveDeadline=resolve;});
+  const state={started,phases:[],running:false,arm(ms){
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      watchdogFailed=true;
+      resolveDeadline({error:"Independent Node watchdog expired; browser cancellation NOT verified",watchdog:true,phases:[...state.phases]});
+    },Math.max(0,Math.min(ms,nodeDeadlineMs-(performance.now()-started))));
+  }};
+  activeWatchdog=state;
+  state.arm(nodeDeadlineMs);
+  try {
+    return await Promise.race([timeout,page.evaluate(({host,language,code,stdin,splitJava,freshJava})=>new Promise((resolve,reject)=>{
     const id=crypto.randomUUID(), protocol="bountyforge-v1";
     const reuse=language==="java"&&splitJava;
     const existing=reuse?document.querySelector("iframe[data-java-certification]"):null;
@@ -72,7 +107,10 @@ async function run(language,code,stdin) {
       if(e.data.id!==id)return;
       if(e.data.type==="runtime-progress") { progress.push({loaded:e.data.loaded,total:e.data.total,cached:Boolean(e.data.cached)}); console.log("PROGRESS",language,e.data.loaded,"/",e.data.total,e.data.cached?"cached":"network"); }
       if(e.data.type==="runtime-profile") profile=e.data.phases||null;
-      if(e.data.type==="phase") phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
+      if(e.data.type==="phase") {
+        phases.push({phase:e.data.phase,ms:Math.round(performance.now()-started)});
+        console.log("BOUNTYFORGE_PHASE "+JSON.stringify({phase:e.data.phase}));
+      }
       if(e.data.type==="result"){cleanup(e.data.result?.exit_code===124);resolve({result:e.data.result,profile,progress,phases});}
       if(e.data.type==="unavailable"){fail("runtime unavailable",e.data.result);}
     };
@@ -80,7 +118,11 @@ async function run(language,code,stdin) {
     handshake=setTimeout(()=>fail("runtime handshake deadline exceeded"),60000);
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
-  }),{host,language,code,stdin,splitJava,freshJava});
+  }),{host,language,code,stdin,splitJava,freshJava})]);
+  } finally {
+    clearTimeout(timer);
+    activeWatchdog=undefined;
+  }
 }
 try {
   await page.goto(app,{waitUntil:"domcontentloaded"});
@@ -98,7 +140,7 @@ try {
     const schedule=[];
     if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
     if(mode!=="correctness") for(let repetition=mode==="both"?2:1;repetition<=repetitions;repetition++) schedule.push({test:cases[0],repetition});
-    for(const {test:[label,source,input,check],repetition} of schedule){
+    for(const {test:[label,source,input,check],repetition} of schedule.filter(item=>!selectedCase||item.test[0]===selectedCase)){
       let result, runEvidence;
       const startedAt=performance.now();
       try{
@@ -122,8 +164,20 @@ try {
         console.error("FAIL",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`,String(error),result?JSON.stringify(result):"");
       }
       saveReport();
+      if(watchdogFailed)throw Error("Browser watchdog failure: report saved; aborting remaining certification cases");
     }
   }
+  if(!evidence.length)throw Error("No certification cases selected");
   saveReport(true);
-}finally{await browser.close();}
+}finally{
+  if(watchdogFailed){
+    let closeTimer;
+    const closed=await Promise.race([
+      browser.close().then(()=>true,()=>false),
+      new Promise(resolve=>{closeTimer=setTimeout(()=>resolve(false),5000);})
+    ]);
+    clearTimeout(closeTimer);
+    if(!closed){console.error("Browser close stalled after watchdog failure; exiting test process");process.exit(1);}
+  }else await browser.close();
+}
 if(failures)process.exitCode=1;
