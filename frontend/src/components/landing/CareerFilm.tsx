@@ -83,6 +83,20 @@ export default function CareerFilm({start,cta}:{start:string;cta:string}){
    },section);
    return()=>{ctx.revert();section.classList.remove("cf-cinematic");driver.current.progress=0;driver.current.draw?.()};
   });
+  mm.add("(max-width: 899px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)",()=>{
+   section.classList.add("cf-mobile-motion");
+   const ctx=gsap.context(()=>{
+    const graphics=gsap.utils.toArray<SVGGElement>(".cf-fallback-scene");
+    const panels=gsap.utils.toArray<HTMLElement>(".cf-panel");
+    for(let i=1;i<3;i++){
+     const tl=gsap.timeline({defaults:{ease:"none"},scrollTrigger:{trigger:panels[i],start:"top 80%",end:"top 45%",scrub:.25}});
+     tl.fromTo(graphics[i-1],{opacity:1,x:0,scale:1},{opacity:0,x:-42,scale:1.09,transformOrigin:"50% 50%",immediateRender:false},0)
+       .fromTo(graphics[i],{opacity:0,x:42,scale:.9},{opacity:1,x:0,scale:1,transformOrigin:"50% 50%",immediateRender:false},.15);
+    }
+    gsap.fromTo(panels[0].querySelectorAll("h1 span"),{y:18,opacity:.55},{y:0,opacity:1,duration:.6,stagger:.08,clearProps:"transform,opacity"});
+   },section);
+   return()=>{ctx.revert();section.classList.remove("cf-mobile-motion")};
+  });
   return()=>mm.revert();
  },[]);
  return <section ref={root} className="cf-film" id="career-film" aria-label="From campus to career">
