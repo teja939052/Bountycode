@@ -10,3 +10,9 @@ Reported f95e33fe: 230/250 reference tests, 7/18 lambda diagnostics; 11 explicit
 4. The runner now requires both 18-case lambda matrices before 250-case parity. Each build inventory/report records the profile. No promotion based on native-only parity, no fallback to external APIs, no rewriting student source, no main merge or production deployment. A passing frontend must still be connected to Ristretto browser execution and tested across all four languages.
 
 The source patch and build profile are unverified in actual TeaVM until a local build runs. Do not conflate this with a completed fix.
+
+Optional no-rebuild live receiver diagnostic (Chromium/CDP):
+
+    node compiler-browser/alternatives/debug-teavm-lambda.mjs EXISTING_CANDIDATE /tmp/lambda-receiver.json
+
+This imports the verified compiler into a synthetic localhost page with strict CSP, pauses at thrown TypeErrors, and records generated stack frames, bounded local variable descriptors, receiver constructor/TeaVM metadata and virtual dispatch slot presence. It uses one fixed fixture and does not execute student bytecode. The debug evaluation inspects state, not a patch. Main-frame diagnosis is not worker qualification; if the error does not reproduce here, retain the existing worker failure report and use the named diagnostic build instead. No external network or production changes.
