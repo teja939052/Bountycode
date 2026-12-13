@@ -10,6 +10,7 @@ if(!["correctness","repeat","both"].includes(mode)) throw Error("Unknown certifi
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
 const selectedCase=process.env.BOUNTYFORGE_CASE;
+const selectedCases=(process.env.BOUNTYFORGE_CASES||"").split("|").filter(Boolean);
 const nodeDeadlineMs=Number(process.env.BOUNTYFORGE_NODE_DEADLINE_MS||330000);
 if(!Number.isSafeInteger(nodeDeadlineMs)||nodeDeadlineMs<15000||nodeDeadlineMs>600000) throw Error("Invalid independent watchdog deadline");
 let activeWatchdog;
@@ -136,11 +137,14 @@ try {
     if(language==="java"&&splitJava) {
       cases.push(["static state and filesystem isolation",`import java.nio.file.*; public class Main { static int x=0; public static void main(String[] args) throws Exception { Path p=Path.of("/tmp/bountyforge-state"); System.out.println(++x + ":" + Files.exists(p)); Files.writeString(p,"private"); } }`,"",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"1:false");}]);
       cases.push(cases[cases.length-1]);
+      const cachedSource=`import java.util.*; public class Main { public static void main(String[] args) { Scanner s=new Scanner(System.in); System.out.println(s.nextInt()+1); } }`;
+      cases.push(["compile-once execute-many (miss)",cachedSource,"10\n",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"11");assert.equal(r.class_cache_hit,0,"first compile must miss the class cache");}]);
+      cases.push(["compile-once execute-many (hit)",cachedSource,"41\n",r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),"42");assert.equal(r.class_cache_hit,1,"second execution must reuse compiled class files");}]);
     }
     const schedule=[];
     if(mode!=="repeat") for(const test of cases) schedule.push({test,repetition:1});
     if(mode!=="correctness") for(let repetition=mode==="both"?2:1;repetition<=repetitions;repetition++) schedule.push({test:cases[0],repetition});
-    for(const {test:[label,source,input,check],repetition} of schedule.filter(item=>!selectedCase||item.test[0]===selectedCase)){
+    for(const {test:[label,source,input,check],repetition} of schedule.filter(item=>(!selectedCase||item.test[0]===selectedCase)&&(!selectedCases.length||selectedCases.includes(item.test[0])))){
       let result, runEvidence;
       const startedAt=performance.now();
       try{

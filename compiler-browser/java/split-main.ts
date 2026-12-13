@@ -7,6 +7,12 @@ const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
 const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
 const immutableModules = new Map<string, WebAssembly.Module>();
+const JAVA_RUNTIME_CACHE_VERSION = "ristretto-bbdaa31-config-b-java21";
+const MAX_CLASS_CACHE_ENTRIES = 8;
+const MAX_CLASS_CACHE_BYTES = 2 * 1024 * 1024;
+type ClassFiles = number[][];
+type ClassCacheEntry = { files: ClassFiles; bytes: number; lastUsed: number };
+const classCache = new Map<string, ClassCacheEntry>();
 type Assets = Awaited<ReturnType<typeof loadRuntime>>;
 let busy = false;
 let compiler: Worker | undefined;
@@ -25,6 +31,25 @@ function discardCompiler() {
   compiler = undefined;
   compilerRuns = 0;
 }
+function clearClassCache() { classCache.clear(); }
+function cloneClassFiles(files: ClassFiles): ClassFiles { return files.map(file => file.slice()); }
+function classFileBytes(files: ClassFiles) { return files.reduce((total, file) => total + file.length, 0); }
+async function classCacheKey(source: string) {
+  const input = new TextEncoder().encode(`${JAVA_RUNTIME_CACHE_VERSION}\u0000Main\u000021\u0000${source}`);
+  const digest = await crypto.subtle.digest("SHA-256", input);
+  return [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+}
+function rememberClassFiles(key: string, files: ClassFiles) {
+  const bytes = classFileBytes(files);
+  if (!bytes || bytes > MAX_CLASS_CACHE_BYTES) return;
+  classCache.delete(key);
+  classCache.set(key, {files: cloneClassFiles(files), bytes, lastUsed: performance.now()});
+  while (classCache.size > MAX_CLASS_CACHE_ENTRIES || [...classCache.values()].reduce((n, item) => n + item.bytes, 0) > MAX_CLASS_CACHE_BYTES) {
+    const oldest = [...classCache.entries()].sort((a, b) => a[1].lastUsed - b[1].lastUsed)[0];
+    if (!oldest) break;
+    classCache.delete(oldest[0]);
+  }
+}
 function send(origin: string, message: object) { parent.postMessage({protocol, ...message}, origin); }
 function startWorker(url: string) { return new Worker(url, {type:"module"}); }
 function post(worker: Worker, request: Request, assets?: Assets) {
@@ -42,7 +67,7 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   }
   worker.postMessage({request, assets:copies}, transfers);
 }
-addEventListener("pagehide", () => { discardCompiler(); retained=undefined; immutableModules.clear(); });
+addEventListener("pagehide", () => { discardCompiler(); retained=undefined; immutableModules.clear(); clearClassCache(); });
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
@@ -81,10 +106,10 @@ addEventListener("message", async (event: MessageEvent) => {
     }
     phaseChange("finished");
     busy=false;
-    idle=setTimeout(()=>{discardCompiler();retained=undefined;immutableModules.clear();},60000);
+    idle=setTimeout(()=>{discardCompiler();retained=undefined;immutableModules.clear();clearClassCache();},60000);
     send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
     if(prefetch) send(origin,{type:type==="result"&&exit===0?"prefetch-ready":"prefetch-failed",id:m.id});
-    else send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000}});
+    else send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes}});
   }
   function deadline(ms: number, preparation=true) {
     clearTimeout(timer);
@@ -135,11 +160,34 @@ addEventListener("message", async (event: MessageEvent) => {
     if(freshReactor&&prefetch){finish("result",0);return;}
     profile.assetsMs=Math.round(performance.now()-started);
     profile.compilerReused=reused?1:0;
+    const cacheKey = prefetch ? "" : await classCacheKey(m.code);
+    const cached = cacheKey ? classCache.get(cacheKey) : undefined;
+    if (cached) {
+      cached.lastUsed = performance.now();
+      profile.classCacheHit = 1;
+      profile.classCacheBytes = cached.bytes;
+    } else if (!prefetch) profile.classCacheHit = 0;
     const fresh=!compiler;
-    compiler??=startWorker(url);
     const compileId=++nextId;
     let compiled: number[][] | undefined;
     let compiling=false;
+    const runExecution = (classFiles: ClassFiles) => {
+      if (compiler) compiler.onmessage=null;
+      if (freshReactor) discardCompiler();
+      phaseChange("executionLoading","initializing"); deadline(240000);
+      execution=startWorker(url);
+      const runId=++nextId;
+      let running=false;
+      wire(execution,runId,r=>{
+        if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
+        else if(r.type==="output")append(r.stream,r.text);
+        else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
+        else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
+      });
+      post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},assets);
+    };
+    if (cached) { runExecution(cached.files); return; }
+    compiler??=startWorker(url);
     phaseChange("compilerLoading","initializing");
     wire(compiler,compileId,e=>{
       if(e.type==="phase"&&e.phase==="compiling"&&!compiling) {
@@ -159,21 +207,9 @@ addEventListener("message", async (event: MessageEvent) => {
       } else if(e.type==="done") {
         if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
         compilerRuns++;
+        if (cacheKey) rememberClassFiles(cacheKey, compiled);
         if(prefetch){finish("result",0,undefined,true);return;}
-        // No student execution has taken place in this worker.
-        compiler!.onmessage=null;
-        if(freshReactor)discardCompiler();
-        phaseChange("executionLoading","initializing");deadline(240000);
-        execution=startWorker(url);
-        const runId=++nextId;
-        let running=false;
-        wire(execution,runId,r=>{
-          if(r.type==="phase"&&r.phase==="running"&&!running){running=true;phaseChange("running","running");deadline(10000,false);}
-          else if(r.type==="output")append(r.stream,r.text);
-          else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
-          else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
-        });
-        post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:compiled},assets);
+        runExecution(compiled);
         compiled=undefined;
       }
     });
