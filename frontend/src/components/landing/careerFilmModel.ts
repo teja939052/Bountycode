@@ -20,5 +20,5 @@ export function sampleCamera(progress:number,aspect=1,intro=1){
 }
 export function sampleTraveller(progress:number){
  const p=clampProgress(progress);
- return {x:-10+10*p,y:.22,z:2.2-Math.sin(p*Math.PI)*.45,rotation:p*Math.PI*.55};
+ return {x:-10+10*p,y:.22+Math.abs(Math.sin(p*Math.PI*12))*.065,z:2.2*Math.cos(p*Math.PI)**2,rotation:p*Math.PI*.55};
 }
