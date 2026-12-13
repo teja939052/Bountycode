@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
+import { browserRuntimeAllowed, compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
 describe("browser compiler trust boundary", () => {
+  it("keeps Java disabled unless explicitly opted in", () => {
+    for (const setting of [undefined, null, false, true, "", "false", "TRUE", "1"]) {
+      expect(browserRuntimeAllowed("java", setting)).toBe(false);
+      for (const language of ["c", "cpp", "python"]) expect(browserRuntimeAllowed(language, setting)).toBe(true);
+    }
+    expect(browserRuntimeAllowed("java", "true")).toBe(true);
+    expect(browserRuntimeAllowed("javascript", "true")).toBe(false);
+  });
   it("admits exactly the four curriculum languages", () => {
     for (const lang of ["c","cpp","java","python"]) expect(supportsBrowserLanguage(lang)).toBe(true);
     expect(supportsBrowserLanguage("javascript")).toBe(false);
