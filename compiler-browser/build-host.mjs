@@ -193,6 +193,25 @@ try {
         '    if request.include_bytecode {'
       ].join("\n"));
     }
+    // Trusted phase markers for Java performance analysis. These are emitted by
+    // the Rust runner, never by student code, and are surfaced in the existing
+    // worker-stage telemetry path.
+    replaceOnce(rust,"use std::sync::Arc;","use std::sync::Arc;");
+    replaceOnce(rust,
+      "    let previous = COMPILER.with(|cell| cell.borrow_mut().take());",
+      "    emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"compiler-session\"}))?;\n    let previous = COMPILER.with(|cell| cell.borrow_mut().take());");
+    replaceOnce(rust,
+      "    let session = match previous {\n        Some(session) if session.version == request.java_version => session,\n        _ => new_compiler(request, paths).await?,\n    };",
+      "    let session = match previous {\n        Some(session) if session.version == request.java_version => {\n            emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"compiler-reused\"}))?;\n            session\n        }\n        _ => {\n            emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"compiler-created\"}))?;\n            new_compiler(request, paths).await?\n        }\n    };\n    emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"compiler-ready\"}))?;");
+    replaceOnce(rust,
+      "    emit(&json!({\"id\": id, \"type\": \"compiled\", \"classes\": classes.len()}))?;",
+      "    emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"javac-complete\"}))?;\n    emit(&json!({\"id\": id, \"type\": \"compiled\", \"classes\": classes.len()}))?;");
+    replaceOnce(rust,
+      "        let vm = VM::new(config).await?;\n        emit(&json!({\"id\": id, \"type\": \"phase\", \"phase\": \"running\"}))?;",
+      "        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-vm-init\"}))?;\n        let vm = VM::new(config).await?;\n        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-vm-ready\"}))?;\n        emit(&json!({\"id\": id, \"type\": \"phase\", \"phase\": \"running\"}))?;");
+    replaceOnce(rust,
+      "        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;",
+      "        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-complete\"}))?;\n        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;");
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
     writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)));
@@ -219,7 +238,9 @@ try {
         "if (previousJdk.length !== entry.size || createHash('sha256').update(previousJdk).digest('hex') !== entry.sha256 || !entry.file.startsWith(entry.sha256.slice(0,16)+'-')) throw new Error('Cached Java 21 image failed integrity verification');",
         "const cachedJdkFiles = unzipSync(previousJdk);",
         // BrowserJShell is used only by the removed JShell entrypoint, never javac or Main.
-        "if (!cachedJdkFiles.release || !Buffer.from(cachedJdkFiles.release).toString('utf8').includes(pinned.version) || !cachedJdkFiles['lib/modules'] || cachedJdkFiles['lib/modules'].length < 4 || !Object.keys(cachedJdkFiles).some(name=>name.startsWith('legal/') && cachedJdkFiles[name].length > 0)) throw new Error('Cached Java 21 image failed version or required-file verification');",
+        "const release = cachedJdkFiles.release ? Buffer.from(cachedJdkFiles.release).toString('utf8') : '';",
+        "const exactCorrettoRelease = release.includes(pinned.version) || (pinned.version === '21.0.12.12.1' && release.includes('JAVA_VERSION=\\\"21.0.12.1\\\"'));",
+        "if (!exactCorrettoRelease || !cachedJdkFiles['lib/modules'] || cachedJdkFiles['lib/modules'].length < 4 || !Object.keys(cachedJdkFiles).some(name=>name.startsWith('legal/') && cachedJdkFiles[name].length > 0)) throw new Error('Cached Java 21 image failed version or required-file verification');",
         "if (!cachedJdkFiles['browser-jshell.jar']) console.log('Cached JDK has no JShell bridge; compile/run only.');",
         "console.log('Reusing verified exact-version JDK image; rebuilding the WASM engine.');",
         "if (!process.argv.includes('--skip-rust')) {"
