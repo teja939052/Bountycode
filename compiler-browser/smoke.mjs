@@ -11,6 +11,8 @@ const mode=process.env.BOUNTYFORGE_MODE||"correctness";
 if(!["correctness","repeat","both","java-parity","java-stress","java-security"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
+let inventorySha256=null;
+const ignoredCertificateErrors=process.env.BROWSER_IGNORE_CERT_ERRORS==="true";
 const selectedCase=process.env.BOUNTYFORGE_CASE;
 const selectedCases=(process.env.BOUNTYFORGE_CASES||"").split("|").filter(Boolean);
 if((mode==="java-parity"||mode==="java-stress"||mode==="java-security")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
@@ -48,7 +50,7 @@ function saveReport(complete=false) {
     const q=p=>times.length?times[Math.ceil(times.length*p)-1]:null;
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
-  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,sharedJavaModules,resourceLimits,expectMethodProfile,complete,oracleSha256,
+  writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,splitJava,sharedJavaModules,resourceLimits,expectMethodProfile,complete,oracleSha256,inventorySha256,ignoredCertificateErrors,
     parity:mode==="java-parity"?{selected:parityCases.map(c=>({id:c.id,sha256:c.sha256})),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:parityCases.length===250&&evidence.length===250&&evidence.every(r=>r.pass)}:null,stress:mode==="java-stress"?{scheduled:100,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===100&&evidence.every(r=>r.pass)}:null,security:mode==="java-security"?{scheduled:5,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===5&&evidence.every(r=>r.pass)}:null,summary,evidence},null,2));
   renameSync(report+".tmp",report);
 }
@@ -151,6 +153,13 @@ async function run(language,code,stdin) {
   }
 }
 try {
+  const inventory=await page.request.get(host+"/runtime-inventory.json",{timeout:15000,ignoreHTTPSErrors:ignoredCertificateErrors,maxRedirects:0});
+  assert.equal(inventory.status(),200,"Cannot bind report to runtime inventory");
+  const bytes=await inventory.body();
+  const listed=JSON.parse(bytes.toString("utf8"));
+  assert.ok(Array.isArray(listed)&&listed.length>0,"Invalid runtime inventory");
+  inventorySha256=createHash("sha256").update(bytes).digest("hex");
+  saveReport();
   await page.goto(app,{waitUntil:"domcontentloaded"});
   for(const [language,code,stdin,expected] of programs.filter(([language])=>languages.includes(language))){
     const cases=[
