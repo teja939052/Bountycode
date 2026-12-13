@@ -47,7 +47,7 @@ try{
  browser=await chromium.launch(options);
  const page=await browser.newPage();
  await page.route("**/*",r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
- await page.goto(origin,{timeout:60000});await page.waitForFunction("typeof window.__bfRun === 'function'",null,{timeout:60000});
+ await page.goto(origin,{timeout:60000});await page.waitForFunction(()=>typeof window.__bfRun === "function",null,{timeout:60000});
  const cdp=await page.context().newCDPSession(page);
  const sources=new Map();
  cdp.on("Debugger.scriptParsed",e=>sources.set(e.scriptId,e.url));
