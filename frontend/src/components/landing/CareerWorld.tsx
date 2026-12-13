@@ -1,14 +1,9 @@
 import {useEffect,useRef,useState,type MutableRefObject} from "react";
-import type * as Three from "three";
+import {gsap} from "gsap";
+import {clampProgress,sampleCamera,sampleTraveller} from "./careerFilmModel";
 
-export type FilmDriver={progress:number;draw?:()=>void};
+export type FilmDriver={progress:number;intro?:number;draw?:()=>void};
 const centers=[-10,0,10];
-const cameraKeys=[
- {x:-6.2,y:6.4,z:12.8,tx:-10,ty:1.9,tz:0},
- {x:4.5,y:5.2,z:10.6,tx:0,ty:2.1,tz:0},
- {x:13.3,y:6.7,z:11.4,tx:10,ty:2.6,tz:0},
-];
-function interpolate(a:number,b:number,t:number){return a+(b-a)*t}
 export default function CareerWorld({driver}:{driver:MutableRefObject<FilmDriver>}){
  const host=useRef<HTMLDivElement>(null);
  const [ready,setReady]=useState(false);
@@ -25,7 +20,8 @@ export default function CareerWorld({driver}:{driver:MutableRefObject<FilmDriver
    try{
     const T=await import("three");if(id!==generation||!desktop.matches)return;
     const resources:{dispose:()=>void}[]=[];
-    let renderer:Three.WebGLRenderer|undefined;
+    let renderer:InstanceType<typeof T.WebGLRenderer>|undefined;
+    let introTween:ReturnType<typeof gsap.to>|undefined;
     let resizeObserver:ResizeObserver|undefined;
     let intersection:IntersectionObserver|undefined;
     let visible=true,lost=false;
@@ -41,6 +37,7 @@ export default function CareerWorld({driver}:{driver:MutableRefObject<FilmDriver
     const scene=new T.Scene();
     const camera=new T.PerspectiveCamera(40,1,.1,110);
     stop=()=>{
+     introTween?.kill();driver.current.intro=1;
      resizeObserver?.disconnect();intersection?.disconnect();
      document.removeEventListener("visibilitychange",onVisibility);window.removeEventListener("resize",onResize);
      if(driver.current.draw===render)delete driver.current.draw;
@@ -57,17 +54,17 @@ export default function CareerWorld({driver}:{driver:MutableRefObject<FilmDriver
      const key=new T.DirectionalLight(0xffead6,3.6);key.position.set(-5,12,8);scene.add(key);
      const rim=new T.DirectionalLight(0xb3dcff,2.2);rim.position.set(8,4,-9);scene.add(rim);
      const palette={navy:0x222f4b,ink:0x1a2135,cream:0xffe6bc,teal:0x32c7b5,rose:0xf36eaa,gold:0xffbc50,lavender:0xb9a8ff,white:0xfff8ef};
-     const mats=new Map<number,Three.MeshStandardMaterial>();
+     const mats=new Map<number,InstanceType<typeof T.MeshStandardMaterial>>();
      function mat(color:number){
       if(!mats.has(color)){const m=new T.MeshStandardMaterial({color,roughness:.56,metalness:.05});mats.set(color,m);resources.push(m)}
       return mats.get(color)!;
      }
      const cube=new T.BoxGeometry(1,1,1),cylinder=new T.CylinderGeometry(1,1,1,28),sphere=new T.SphereGeometry(1,20,14),ring=new T.TorusGeometry(1,.14,10,64);resources.push(cube,cylinder,sphere,ring);
-     function mesh(parent:Three.Object3D,geo:Three.BufferGeometry,c:number,x:number,y:number,z:number,sx=1,sy=1,sz=1){
+     function mesh(parent:InstanceType<typeof T.Object3D>,geo:InstanceType<typeof T.BufferGeometry>,c:number,x:number,y:number,z:number,sx=1,sy=1,sz=1){
       const m=new T.Mesh(geo,mat(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
      }
-     function box(parent:Three.Object3D,c:number,x:number,y:number,z:number,w:number,h:number,d:number){return mesh(parent,cube,c,x,y,z,w,h,d)}
-     function pole(parent:Three.Object3D,c:number,x:number,y:number,z:number,r:number,h:number){return mesh(parent,cylinder,c,x,y,z,r,h,r)}
+     function box(parent:InstanceType<typeof T.Object3D>,c:number,x:number,y:number,z:number,w:number,h:number,d:number){return mesh(parent,cube,c,x,y,z,w,h,d)}
+     function pole(parent:InstanceType<typeof T.Object3D>,c:number,x:number,y:number,z:number,r:number,h:number){return mesh(parent,cylinder,c,x,y,z,r,h,r)}
      const world=new T.Group();scene.add(world);
      const zones=centers.map((x,i)=>{
       const g=new T.Group();g.position.x=x;world.add(g);
@@ -122,12 +119,11 @@ export default function CareerWorld({driver}:{driver:MutableRefObject<FilmDriver
      renderer.domElement.className="cf-webgl";renderer.domElement.setAttribute("aria-hidden","true");el!.appendChild(renderer.domElement);
      render=()=>{
       if(id!==generation||lost||!visible||document.hidden||!renderer)return;
-      const p=Math.max(0,Math.min(2,driver.current.progress)),i=Math.min(1,Math.floor(p)),t=p-i;
-      const a=cameraKeys[i],b=cameraKeys[i+1];
-      camera.position.set(interpolate(a.x,b.x,t),interpolate(a.y,b.y,t),interpolate(a.z,b.z,t));
-      camera.lookAt(interpolate(a.tx,b.tx,t),interpolate(a.ty,b.ty,t),interpolate(a.tz,b.tz,t));
-      traveller.position.set(-10+10*p,.22,2.2-Math.sin(p*Math.PI)*.45);
-      traveller.rotation.y=p*Math.PI*.55;
+      const p=clampProgress(driver.current.progress);
+      const pose=sampleCamera(p,camera.aspect,driver.current.intro??1);
+      camera.position.set(pose.x,pose.y,pose.z);camera.lookAt(pose.tx,pose.ty,pose.tz);
+      const position=sampleTraveller(p);
+      traveller.position.set(position.x,position.y,position.z);traveller.rotation.y=position.rotation;
       cap.rotation.y=p*.65;gateA.rotation.z=p*.25;gateB.rotation.z=-p*.25;
       renderer.render(scene,camera);
      };
@@ -136,7 +132,9 @@ export default function CareerWorld({driver}:{driver:MutableRefObject<FilmDriver
      if(typeof ResizeObserver!=="undefined"){resizeObserver=new ResizeObserver(resize);resizeObserver.observe(el!)}
      if(typeof IntersectionObserver!=="undefined"){intersection=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;if(visible)render()});intersection.observe(el!)}
      window.addEventListener("resize",onResize);document.addEventListener("visibilitychange",onVisibility);
+     driver.current.intro=driver.current.progress<.04?0:1;
      resize();setReady(true);
+     if(driver.current.intro===0)introTween=gsap.to(driver.current,{intro:1,duration:1.65,ease:"power3.out",onUpdate:render});
     }catch{stop();stop=()=>{};setReady(false)}
    }catch{if(id===generation)setReady(false)}
   }
