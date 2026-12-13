@@ -58,7 +58,7 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   // and the execution worker cannot mutate the compiler's assets or filesystem.
   const copies = assets?.map(([name, bytes]) => [name, bytes.slice()] as [string, Uint8Array<ArrayBuffer>]);
   const transfers=copies?.map(([,bytes])=>bytes.buffer) ?? [];
-  if((freshReactor || shareModules) && immutableModules.size){
+  if(assets && (freshReactor || shareModules) && immutableModules.size){
     try {worker.postMessage({request,assets:copies,modules:[...immutableModules]},transfers);return;}catch{
       // Never rely on the state of transfer buffers after a cloning exception.
       const retry=assets?.map(([name,bytes])=>[name,bytes.slice()] as [string,Uint8Array<ArrayBuffer>]);
