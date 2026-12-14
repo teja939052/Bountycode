@@ -10,10 +10,22 @@ describe("public function practice harness",()=>{
     expect(parseArguments("[[1,2]]",sum)).toEqual([[1,2]]);
   });
   it("builds C pointer/length, C++ vector, Java array and Python JSON calls",()=>{
-    expect(buildFunctionProgram("c","int sum(int*a,int n){return n;}",sum,"[[1,2]]").code).toContain("sum(__bf_arg_0,2)");
+    expect(buildFunctionProgram("c","int sum(int*a,int n){return n;}",sum,"[[1,2]]").code).toContain("sum(__bf_arg_0,__bf_arg_0_length)");
     expect(buildFunctionProgram("cpp","int sum(std::vector<int> a){return a.size();}",sum,"[[1,2]]").code).toContain("sum(__bf_arg_0)");
     expect(buildFunctionProgram("java","public class Solution {int sum(int[] a){return a.length;}}",sum,"[[1,2]]").code).toContain("new Solution().sum(__bf_arg_0)");
     expect(buildFunctionProgram("python","def sum(a): return len(a)",sum,"[[1,2]]").stdin).toBe("[[1,2]]");
+  });
+  it("generates identical C/C++ source for changed sample values",()=>{
+    const contract:FunctionContract={name:"mix",parameters:["int","bool","int[]","int[]"],returns:"int",receiver:"free"};
+    for(const [lang,source] of [["c","int mix(int x,bool b,int*a,int n,int*c,int m){return x;}"],["cpp","int mix(int x,bool b,std::vector<int>a,std::vector<int>c){return x;}"]] as const){
+      const first=buildFunctionProgram(lang,source,contract,"[-2147483648,true,[1,2],[]]");
+      const second=buildFunctionProgram(lang,source,contract,"[2147483647,false,[],[-3]]");
+      expect(first.code).toBe(second.code);
+      expect(first.stdin).toBe("-2147483648\n1\n2\n1\n2\n0\n");
+      expect(second.stdin).toBe("2147483647\n0\n0\n1\n-3\n");
+      expect(first.code).not.toContain("2147483648");
+      expect(()=>buildFunctionProgram(lang,source,contract,'[0,true,["bad"],[]]')).toThrow();
+    }
   });
   it("generates identical Java source for different validated arguments",()=>{
     const contract:FunctionContract={name:"mix",parameters:["int","bool","int[]","int[]"],returns:"int[]",receiver:"static"};

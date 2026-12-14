@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CodingWorkspace } from "@/components/practice-universal";
 import api from "@/services/api";
+import {parseFunctionContract} from "@/services/browserFunctionHarness";
 
 type WorkshopTestCase = { input: unknown; expected: unknown };
 
@@ -52,8 +53,9 @@ function serializeExpected(output: unknown): string {
 export function CodingWorkshopPage({ language, lessonId, exerciseData, onComplete }: CodingWorkshopPageProps) {
   const [attempts, setAttempts] = useState(0);
   const [hintsUsed, setHintsUsed] = useState(0);
+  const contract=parseFunctionContract(exerciseData.browserFunction);
   const testCases = exerciseData.testCases.map((test) => ({
-    input: serializeInput(test.input),
+    input: contract&&Array.isArray(test.input)?JSON.stringify(test.input):serializeInput(test.input),
     expected: serializeExpected(test.expected),
   }));
 

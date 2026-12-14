@@ -41,10 +41,6 @@ export function parseArguments(input: string, contract: FunctionContract): unkno
       !contract.parameters.every((t,i) => valid(t,args[i]))) throw new Error("Sample arguments do not match the function signature.");
   return args;
 }
-function scalar(value: unknown, lang: Language): string {
-  if (typeof value === "boolean") return lang === "c" ? (value ? "1" : "0") : String(value);
-  return value === -2147483648 ? "(-2147483647-1)" : String(value);
-}
 export function buildFunctionProgram(language: Language, code: string, contract: FunctionContract, input: string): {code:string;stdin:string} {
   const checked = parseFunctionContract(contract);
   if (!checked || !supportsFunctionContract(language,checked)) throw new Error("This function signature is not supported by the browser harness.");
@@ -82,33 +78,47 @@ export function buildFunctionProgram(language: Language, code: string, contract:
       "java.io.BufferedReader __bf_in=new java.io.BufferedReader(new java.io.InputStreamReader(System.in,java.nio.charset.StandardCharsets.UTF_8));\n"+
       declarations.join("\n")+"\n"+print+"\n}}\n",stdin};
   }
-  const declarations:string[] = [], calls:string[] = [];
-  args.forEach((v,i)=>{
-    const t=checked.parameters[i], n="__bf_arg_"+i;
-    if (t!=="int[]") {calls.push(scalar(v,language));return;}
-    const a=v as number[], values=a.map(x=>scalar(x,language)).join(",");
-    if(language==="c"){
-      // Explicit C convention: each array expands to (int *data, int length).
-      declarations.push("int "+n+"["+Math.max(1,a.length)+"]={"+(values||"0")+"};");
-      calls.push(n,String(a.length));
-    } else if(language==="cpp"){
-      declarations.push("std::vector<int> "+n+"={"+values+"};");
-      calls.push(n);
+  // Stable source across public samples enables the bounded program cache.
+  const lines:string[]=[], declarations:string[]=[], calls:string[]=[], cleanup:string[]=[];
+  checked.parameters.forEach((type,i)=>{
+    const name="__bf_arg_"+i,value=args[i],length=name+"_length",raw=name+"_raw",index=name+"_index";
+    if(type==="int[]"){
+      const array=value as number[];
+      lines.push(String(array.length),...array.map(String));
+      if(language==="c"){
+        declarations.push("int "+length+"; if(scanf(\"%d\", &"+length+")!=1 || "+length+"<0 || "+length+">10000) return 2;",
+          "int *"+name+"=malloc(sizeof(int)*(size_t)("+length+" ? "+length+" : 1)); if(!"+name+") return 2;",
+          "for(int "+index+"=0; "+index+"<"+length+"; ++"+index+") if(scanf(\"%d\", &"+name+"["+index+"])!=1) return 2;");
+        calls.push(name,length);cleanup.push("free("+name+");");
+      }else{
+        declarations.push("int "+length+"; if(!(std::cin>>"+length+") || "+length+"<0 || "+length+">10000) return 2;",
+          "std::vector<int> "+name+"(static_cast<std::size_t>("+length+"));",
+          "for(int &__bf_item : "+name+") if(!(std::cin>>__bf_item)) return 2;");
+        calls.push(name);
+      }
+    }else{
+      lines.push(type==="bool"?(value?"1":"0"):String(value));
+      declarations.push(language==="c"?"int "+raw+"; if(scanf(\"%d\", &"+raw+")!=1) return 2;":"int "+raw+"; if(!(std::cin>>"+raw+")) return 2;");
+      if(type==="bool")declarations.push("if("+raw+"!=0 && "+raw+"!=1) return 2; bool "+name+"=("+raw+"!=0);");
+      else declarations.push("int "+name+"="+raw+";");
+      calls.push(name);
     }
   });
+  const stdin=lines.length?lines.join("\n")+"\n":"";
+  if(stdin.length>50000)throw new Error("Encoded sample input is too large.");
   const pre=declarations.join("\n");
   let invoke=checked.name+"("+calls.join(",")+")";
-  if (language==="c") {
+  if(language==="c"){
     const format=checked.returns==="bool"?'printf("%s\\n", ('+invoke+')?"true":"false");':'printf("%d\\n",(int)('+invoke+'));';
-    return {code:"#include <stdio.h>\n#include <stdbool.h>\n"+code+"\nint main(void){\n"+pre+"\n"+format+"\nreturn 0;}\n",stdin:""};
+    return {code:"#include <stdio.h>\n#include <stdbool.h>\n#include <stdlib.h>\n"+code+"\nint main(void){\n"+pre+"\n"+format+"\n"+cleanup.join("\n")+"\nreturn 0;}\n",stdin};
   }
-  if (language==="cpp") {
-    if(receiver==="solution") invoke="Solution()."+invoke;
-    if(receiver==="static") invoke="Solution::"+invoke;
+  if(language==="cpp"){
+    if(receiver==="solution")invoke="Solution()."+invoke;
+    if(receiver==="static")invoke="Solution::"+invoke;
     const print=checked.returns==="int[]"?
-      'auto __bf_r='+invoke+';std::cout<<"[";for(size_t i=0;i<__bf_r.size();++i){if(i)std::cout<<",";std::cout<<__bf_r[i];}std::cout<<"]\\n";':
+      'auto __bf_r='+invoke+';std::cout<<"[";for(std::size_t i=0;i<__bf_r.size();++i){if(i)std::cout<<",";std::cout<<__bf_r[i];}std::cout<<"]\\n";':
       'std::cout<<std::boolalpha<<('+invoke+')<<"\\n";';
-    return {code:"#include <iostream>\n#include <vector>\n"+code+"\nint main(){\n"+pre+"\n"+print+"\nreturn 0;}\n",stdin:""};
+    return {code:"#include <iostream>\n#include <vector>\n#include <cstddef>\n"+code+"\nint main(){\n"+pre+"\n"+print+"\nreturn 0;}\n",stdin};
   }
   throw new Error("Unsupported browser harness language.");
 }
