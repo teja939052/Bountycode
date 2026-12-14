@@ -229,13 +229,14 @@ export function visiblePracticeCases(cases: VisibleCase[]): VisibleCase[] {
   return cases;
 }
 const compare = (s: string) => s.replace(/\r\n/g, "\n").trim();
-export async function runBrowserTests(language: string, code: string, cases: VisibleCase[], signal?: AbortSignal, contract?: FunctionContract) {
+export async function runBrowserTests(language: string, code: string, cases: VisibleCase[], signal?: AbortSignal, contract?: FunctionContract,onPhase?: (phase:RuntimePhase,index:number,total:number)=>void) {
   const results = [];
   if (!supportsBrowserLanguage(language)) throw new Error("Unsupported browser language.");
   if (contract && (!parseFunctionContract(contract) || !supportsFunctionContract(language, contract))) throw new Error("Unsupported function contract.");
-  for (const test of visiblePracticeCases(cases)) {
+  for (const [index,test] of visiblePracticeCases(cases).entries()) {
     const program = contract ? buildFunctionProgram(language, code, contract, test.input) : {code, stdin:test.input};
-    const result = await runBrowserCode(language, program.code, program.stdin, signal);
+    onPhase?.("connecting",index+1,cases.length);
+    const result = await runBrowserCode(language, program.code, program.stdin, signal,undefined,phase=>onPhase?.(phase,index+1,cases.length));
     results.push({ input: test.input, expected: test.expected, actual: result.stdout,
       passed: result.success && (contract ? functionOutputMatches(result.stdout,test.expected,contract) : compare(result.stdout) === compare(test.expected)),
       error: result.compile_error || result.stderr, execution_time: result.execution_time, is_hidden: false });

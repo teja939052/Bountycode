@@ -25,7 +25,7 @@ describe("coding workspace state boundaries", () => {
     const result = normalizeVerifiedSubmission({
       score: 80,
       passed: true,
-      results: [{ passed: true, input: "1", expected: "1", actual: "1" }],
+      results: [{ passed: true, input: "1", expected: "1", actual: "1" },{passed:false,input:"secret",is_hidden:true}],
       hidden_results: [{ passed: false, input: "secret", expected: "secret", actual: "wrong" }],
     });
     expect(result.results).toHaveLength(1);

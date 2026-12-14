@@ -18,7 +18,7 @@ export function readDrafts(userId?: string, questionId?: string): Record<string,
   if (!key || typeof window === "undefined") return {};
   try {
     const parsed = JSON.parse(window.localStorage.getItem(key) || "{}");
-    return parsed && typeof parsed === "object" ? parsed : {};
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? Object.fromEntries(Object.entries(parsed).filter(([key,value])=>Object.prototype.hasOwnProperty.call(LANGUAGE_STARTERS,key)&&typeof value==="string")) as Record<string,string> : {};
   } catch {
     return {};
   }
@@ -54,7 +54,11 @@ export function normalizeVerifiedSubmission(raw: unknown): VerifiedSubmissionRes
   const rawResults = Array.isArray(value.test_results)
     ? value.test_results
     : Array.isArray(value.results) ? value.results : [];
-  const results = rawResults.map((item) => {
+  const results = rawResults.filter(item=>{
+    if(!item||typeof item!=="object")return false;
+    const r=item as Record<string,unknown>;
+    return !r.is_hidden&&!r.isHidden&&!r.hidden;
+  }).map((item) => {
     const result = item && typeof item === "object" ? item as Record<string, unknown> : {};
     return {
       passed: Boolean(result.passed ?? result.is_correct ?? false),

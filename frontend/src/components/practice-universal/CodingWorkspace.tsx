@@ -233,7 +233,14 @@ interface CodingWorkspaceProps {
   onComplete: (result: { score: number; passed: boolean; evidence: Record<string, any> }) => void;
 }
 
-export default function CodingWorkspace({
+export default function CodingWorkspace(props: CodingWorkspaceProps) {
+  const userId=useAuthStore(state=>state.user?.id);
+  const c=props.configuration;
+  const identity=JSON.stringify([userId??null,c.questionId??c.draftId??c.problemTitle,c.language,functionStarter(c.language,c.browserFunction)??c.starterCode]);
+  return <CodingWorkspaceSession key={identity} {...props} />;
+}
+
+function CodingWorkspaceSession({
   configuration,
   studentState,
   onSubmit,
@@ -246,10 +253,11 @@ export default function CodingWorkspace({
   const draftIdentity = configuration.questionId ?? configuration.draftId;
   const contractStarter = functionStarter(language, configuration.browserFunction);
   const initialStarter = contractStarter ?? starterCode;
-  const [code, setCode] = useState(initialStarter);
+  const [code, setCode] = useState(()=>readDrafts(userId,draftIdentity)[language]??initialStarter);
   const [currentLanguage, setCurrentLanguage] = useState(language);
   const [drafts, setDrafts] = useState<Record<string, string>>(() => ({ ...readDrafts(userId, draftIdentity), [language]: readDrafts(userId, draftIdentity)[language] ?? initialStarter }));
   const [running, setRunning] = useState(false);
+  const [runtimeStatus,setRuntimeStatus]=useState("");
   const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
   const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
   const [attemptCount, setAttemptCount] = useState(studentState?.attempts ?? 0);
@@ -261,44 +269,25 @@ export default function CodingWorkspace({
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const executionVersionRef = useRef(0);
-  const hydratedDraftKeyRef = useRef<string | null>(null);
   const submissionInFlightRef = useRef(false);
 
-  useEffect(() => {
-    const key = draftKey(userId, draftIdentity);
-    abortRef.current?.abort();
-    executionVersionRef.current += 1;
-    hydratedDraftKeyRef.current = key;
-    const stored = readDrafts(userId, draftIdentity);
-    const nextStarter = functionStarter(language, configuration.browserFunction) ?? starterCode;
-    const nextDrafts = { ...stored, [language]: stored[language] ?? nextStarter };
-    setDrafts(nextDrafts);
-    setCurrentLanguage(language);
-    setCode(nextDrafts[language]);
-    setResults([]);
-    setSubmissionResult(null);
-    setAttemptCount(studentState?.attempts ?? 0);
-    setHintLevel(studentState?.hintsUsed ?? 0);
-    submissionInFlightRef.current = false;
-    setCustomOutput(null);
-    setRunError("");
-  }, [userId, draftIdentity, language, starterCode, configuration.browserFunction, studentState?.attempts, studentState?.hintsUsed]);
-
-  useEffect(() => {
-    const key = draftKey(userId, draftIdentity);
-    if (!key || hydratedDraftKeyRef.current !== key || typeof window === "undefined") return;
-    try {
-      window.localStorage.setItem(key, JSON.stringify(drafts));
-    } catch {
-      // Draft persistence is best-effort and must never block coding.
-    }
-  }, [userId, draftIdentity, drafts]);
-
-  useEffect(() => {
-    setDrafts((previous) => previous[currentLanguage] === code
-      ? previous
-      : { ...previous, [currentLanguage]: code });
-  }, [code, currentLanguage]);
+  // Identity changes remount this session. Old async work cannot mutate a new
+  // question or write an old draft into a different user's storage key.
+  useEffect(()=>()=>{executionVersionRef.current+=1;abortRef.current?.abort();abortRef.current=null;},[]);
+  const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
+  useEffect(()=>{
+    if(externalAttempts!==undefined)setAttemptCount(n=>Math.max(n,externalAttempts));
+    if(externalHints!==undefined)setHintLevel(n=>Math.max(n,externalHints));
+  },[externalAttempts,externalHints]);
+  const draftRef=useRef(drafts);
+  const saveDraft=useCallback((next:Record<string,string>)=>{
+    draftRef.current=next;setDrafts(next);
+    const key=draftKey(userId,draftIdentity);
+    if(key){try{window.localStorage.setItem(key,JSON.stringify(next));}catch{}}
+  },[userId,draftIdentity]);
+  const editCode=(next:string)=>{
+    setCode(next);saveDraft({...draftRef.current,[currentLanguage]:next});
+  };
 
   const handleRun = useCallback(async () => {
     if (!timeStarted.current) timeStarted.current = Date.now();
@@ -311,10 +300,12 @@ export default function CodingWorkspace({
       setRunError("");
       setResults([]);
       const contract = parseFunctionContract(configuration.browserFunction);
-      const local = browserCompilerEnabled(currentLanguage) && (!functionName || (contract !== null && contract.name === functionName && supportsFunctionContract(currentLanguage, contract)));
+      const local = browserCompilerEnabled(currentLanguage);
+      if(local&&functionName&&(!contract||contract.name!==functionName||!supportsFunctionContract(currentLanguage,contract)))throw new Error("This signature is not supported by browser practice. Verified submission remains available.");
       setLocalPractice(local);
+      setRuntimeStatus(local?"Preparing browser compiler…":"Running practice tests…");
       const data: any = local
-        ? await runBrowserTests(currentLanguage, code, testCases, controller.signal, functionName ? contract! : undefined)
+        ? await runBrowserTests(currentLanguage, code, testCases, controller.signal, functionName ? contract! : undefined,(phase,index,total)=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(`Test ${index}/${total}: ${phase}`);})
         : await api.executeCompilerTestCases({
         code,
         language: currentLanguage,
@@ -328,8 +319,8 @@ export default function CodingWorkspace({
         setRunError(err?.message || "Practice execution failed");
       }
     } finally {
-      abortRef.current = null;
-      if (isCurrentExecution(version, executionVersionRef.current)) setRunning(false);
+      if(abortRef.current===controller)abortRef.current=null;
+      if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
     }
   }, [code, currentLanguage, testCases, functionName, configuration.browserFunction]);
 
@@ -340,9 +331,9 @@ export default function CodingWorkspace({
     const controller = new AbortController();
     abortRef.current = controller;
     try {
-      setCustomOutput(null);
+      setCustomOutput(null);setRuntimeStatus("Preparing execution…");
       const result = browserCompilerEnabled(currentLanguage)
-        ? await runBrowserCode(currentLanguage, code, customInput, controller.signal)
+        ? await runBrowserCode(currentLanguage, code, customInput, controller.signal,undefined,phase=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(phase);})
         : await api.compiler.executeCode({ code, language: currentLanguage, stdin: customInput, timeout: 10 });
       if (!isCurrentExecution(version, executionVersionRef.current)) return;
       const output = result as any;
@@ -352,32 +343,37 @@ export default function CodingWorkspace({
         setCustomOutput({ stdout: "", stderr: "", error: err?.message || "Custom run failed" });
       }
     } finally {
-      abortRef.current = null;
-      if (isCurrentExecution(version, executionVersionRef.current)) setRunning(false);
+      if(abortRef.current===controller)abortRef.current=null;
+      if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
     }
   }, [code, currentLanguage, customInput]);
 
   const handleCancel = useCallback(() => {
-    abortRef.current?.abort();
+    if(!abortRef.current)return;
+    executionVersionRef.current+=1;
+    abortRef.current.abort();abortRef.current=null;
+    setRunning(false);setRuntimeStatus("");setRunError("Practice run cancelled.");
   }, []);
 
   const handleLanguageChange = useCallback((nextLanguage: string) => {
-    abortRef.current?.abort();
+    if(submissionInFlightRef.current||nextLanguage===currentLanguage)return;
+    abortRef.current?.abort();abortRef.current=null;
     executionVersionRef.current += 1;
-    setDrafts((previous) => ({ ...previous, [currentLanguage]: code }));
+    setRunning(false);setRuntimeStatus("");setRunError("");
+    saveDraft({...draftRef.current,[currentLanguage]:code});
     setCurrentLanguage(nextLanguage);
     setCode(drafts[nextLanguage] ?? (nextLanguage === language ? initialStarter : functionStarter(nextLanguage, configuration.browserFunction) ?? LANGUAGE_STARTERS[nextLanguage] ?? ""));
     setResults([]);
     setSubmissionResult(null);
     setCustomOutput(null);
-  }, [code, currentLanguage, drafts, language, initialStarter, configuration.browserFunction]);
+  }, [code, currentLanguage, drafts, language, initialStarter, configuration.browserFunction,saveDraft]);
 
   const handleSubmit = useCallback(async () => {
-    if (configuration.allowVerifiedSubmit === false) return;
+    if (configuration.allowVerifiedSubmit === false || abortRef.current) return;
     if (submissionInFlightRef.current || submissionResult?.passed || (configuration.maxAttempts !== undefined && attemptCount >= configuration.maxAttempts)) return;
     submissionInFlightRef.current = true;
     setRunning(true);
-    const version = executionVersionRef.current;
+    const version = ++executionVersionRef.current;
     try {
       const data = onVerifiedSubmit
         ? await onVerifiedSubmit({ code, language: currentLanguage })
@@ -420,6 +416,7 @@ export default function CodingWorkspace({
 
   return (
     <div className="flex flex-col h-full gap-3 rounded-2xl border border-brand-primary/10 bg-white shadow-soft-lg overflow-hidden">
+      {runtimeStatus && <p role="status" aria-live="polite" className="text-xs text-text-muted px-4">{runtimeStatus}</p>}
       {runError && <p role="alert" className="text-xs text-brand-coral px-4">{runError}</p>}
       {localPractice && <p className="text-xs text-text-muted px-4">Local practice only — Submit for verified grading.</p>}
       {/* Problem header */}
@@ -468,8 +465,8 @@ export default function CodingWorkspace({
           <CodeEditor
             code={code}
             language={currentLanguage}
-            onCodeChange={setCode}
-            onLanguageChange={configuration.lockLanguage ? undefined : handleLanguageChange}
+            onCodeChange={editCode}
+            onLanguageChange={configuration.lockLanguage || submissionInFlightRef.current ? undefined : handleLanguageChange}
             fontSize={14}
             wrapLines
             showLineNumbers
@@ -490,7 +487,7 @@ export default function CodingWorkspace({
           <label htmlFor="custom-stdin" className="text-xs font-bold uppercase tracking-wider text-text-muted">Custom stdin</label>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={handleCustomRun} disabled={running}>Run input</Button>
-            {running && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-1" />Cancel</Button>}
+            {running && abortRef.current && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-1" />Cancel</Button>}
           </div>
         </div>
         <textarea id="custom-stdin" value={customInput} onChange={(e) => setCustomInput(e.target.value)} placeholder="Enter stdin for your complete program" className="mt-2 min-h-16 w-full rounded-lg border border-brand-primary/10 bg-white p-2 font-mono text-xs text-text-primary" />
@@ -506,11 +503,11 @@ export default function CodingWorkspace({
             <span>Time: {timeSpent}s</span>
           </div>
           <div className="flex items-center gap-3">
-            <Button variant="outline" size="sm" onClick={() => setCode(starterCode)} disabled={running}>
+            <Button variant="outline" size="sm" onClick={() => editCode(currentLanguage===language?initialStarter:functionStarter(currentLanguage,configuration.browserFunction)??LANGUAGE_STARTERS[currentLanguage]??"")} disabled={running}>
               <RotateCcw size={14} />
               Reset
             </Button>
-            {running && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-2" />Cancel</Button>}
+            {running && abortRef.current && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-2" />Cancel</Button>}
             <Button variant="outline" size="sm" disabled={running || hintLevel >= (configuration.hints?.length ?? 0)} onClick={() => handleHint(hintLevel + 1)}>
               Hint
             </Button>
