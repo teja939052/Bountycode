@@ -6,6 +6,7 @@ import {join, resolve, dirname} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
 import {patchBrowserCc} from "./browsercc-patch.mjs";
+import {packSysroot} from "./sysroot-pack.mjs";
 import {patchJavaFileManager} from "./java/file-manager-patch.mjs";
 import {loadCertifiedCompiler,installCertifiedCompiler} from "./java/certified-static-compiler.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
@@ -70,7 +71,12 @@ try {
   pack("browsercc@0.1.1","browsercc");
   // BrowserCC hardcodes the clang++ driver even for .c input. Select driver mode explicitly.
   const cc=join(host,"vendor/browsercc/dist/index.js");
-  patchBrowserCc(cc,{serialInit:process.env.BOUNTYFORGE_BROWSERCC_SERIAL_INIT==="true"});
+  const serialInit=process.env.BOUNTYFORGE_BROWSERCC_SERIAL_INIT==="true";
+  const gzipSysroot=process.env.BOUNTYFORGE_BROWSERCC_GZIP_SYSROOT==="true";
+  if(serialInit&&gzipSysroot)throw Error("Evaluate gzip sysroot with the parallel control, not serial initialization");
+  const sysrootDescriptor=gzipSysroot?packSysroot(dirname(cc)):null;
+  cpSync(join(root,"sysroot-reader.mjs"),join(dirname(cc),"bountyforge-sysroot.mjs"));
+  patchBrowserCc(cc,{serialInit,sysrootDescriptor});
   const patched=readFileSync(cc,"utf8").replace(/clang\.callMain\(\[inputName,\s*\.\.\.flags,\s*["\']-###["\']\]\)/,'clang.callMain(["-x", inputName.endsWith(".c") ? "c" : "c++", inputName, ...flags, "-###"])');
   if(patched===readFileSync(cc,"utf8")) throw new Error("BrowserCC driver patch anchor changed");
   writeFileSync(cc,patched);

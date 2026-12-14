@@ -3,7 +3,7 @@ import {readFileSync, writeFileSync} from "node:fs";
 // BrowserCC 0.1.1 patch. Keep this deliberately narrow: immutable WASM
 // modules and sysroot bytes are shared; every compile still receives fresh
 // Emscripten instances and fresh virtual filesystems.
-export function patchBrowserCc(path, {serialInit = false} = {}) {
+export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = null} = {}) {
   const source = readFileSync(path, "utf8");
   const start = source.indexOf("export async function getCompilerInvocation");
   const end = source.indexOf("const compatibleWithPCH", start);
@@ -93,7 +93,7 @@ const bountyForgeRuntime = async (stage) => {
     const started = performance.now();
     bountyForgeMemoize("sysroot", async () => {
         stage("sysroot:fetch");
-        const bytes = await bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
+        const bytes = BOUNTYFORGE_SYSROOT ? await bountyForgeReadSysroot(await fetch(new URL(BOUNTYFORGE_SYSROOT.file, import.meta.url).href),BOUNTYFORGE_SYSROOT,stage) : await bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
         stage("sysroot:ready");
         return bytes;
     });
@@ -217,7 +217,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, })
     return { compileOutput: stderr, module, profile };
 }
 `;
-  writeFileSync(path, source.slice(0, start) + "const BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\n" + replacement + source.slice(end));
+  writeFileSync(path, source.slice(0, start) + "import {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\n" + replacement + source.slice(end));
   for (const sibling of ["clang.js", "lld.js"]) {
     const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
     const factorySource = readFileSync(factoryPath, "utf8");
