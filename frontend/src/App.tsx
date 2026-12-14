@@ -16,27 +16,27 @@ import {
   lazy,
 } from "react";
 import useAuthStore from "./store/authStore";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+const Navbar=lazy(()=>import("./components/Navbar"));
+const Footer=lazy(()=>import("./components/Footer"));
 import ErrorBoundary from "./components/ErrorBoundary";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import FeatureErrorBoundary from "./components/FeatureErrorBoundary";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminGuard from "./components/AdminGuard";
 import SupabaseAuthCallback from "./pages/SupabaseAuthCallback";
-import LinkLegacyAccount from "./pages/LinkLegacyAccount";
-import SecurityMFA from "./pages/SecurityMFA";
+const LinkLegacyAccount=lazy(()=>import("./pages/LinkLegacyAccount"));
+const SecurityMFA=lazy(()=>import("./pages/SecurityMFA"));
 import { isSupabaseAuth, isSupabaseGoogle, hasSupabaseSession, getSupabaseAccessToken } from "./services/auth/supabaseClient";
 import { API_BASE } from "./services/api/request";
 import OnboardingGuard from "./components/OnboardingGuard";
-import CustomCursor from "./components/CustomCursor";
+const CustomCursor=lazy(()=>import("./components/CustomCursor"));
 import { DashboardSkeleton } from "./components/ui/Skeleton";
 import { ToastProvider } from "./components/Toast";
 import { ThemeProvider } from "./components/ThemeProvider";
 import { JuiceProvider, useJuice } from "./juice/JuiceProvider";
 import CookieBanner from "./components/CookieBanner";
-import LaunchLanding from "./pages/LaunchLanding";
-import LaunchAuth from "./pages/LaunchAuth";
+const LaunchLanding=lazy(()=>import("./pages/LaunchLanding"));
+const LaunchAuth=lazy(()=>import("./pages/LaunchAuth"));
 const LaunchDashboard = lazy(() => import("./pages/DashboardOverview"));
 const PreviewOnboarding = lazy(() => import("./pages/LaunchDashboard").then(m => ({ default: m.PreviewOnboarding })));
 
@@ -176,7 +176,7 @@ function AnimatedRoutes() {
     // Send only the normalized route; no search parameters, emails or user IDs.
     // In Supabase mode the verified bearer allows owner analytics to count
     // registered activity, without trusting a client-provided user_id.
-    void (async () => {
+    const track = async () => {
       const token = (isSupabaseAuth || hasSupabaseSession()) ? await getSupabaseAccessToken().catch(() => null) : null;
       await fetch(`${API_BASE}/api/v1/analytics/track`, {
         method: "POST",
@@ -187,7 +187,9 @@ function AnimatedRoutes() {
         },
         body: JSON.stringify({ event: "page_view", path: location.pathname }),
       }).catch(() => {});
-    })();
+    };
+    const timer=window.setTimeout(()=>{void track()},1500);
+    return ()=>{window.clearTimeout(timer);lastTrackedPath.current=null};
   }, [location.pathname]);
 
   return (
@@ -884,9 +886,9 @@ function AppContent() {
   return (
     <>
       <div className="min-h-screen flex flex-col relative">
-        {!focusedLaunch && <CustomCursor />}
+        {!focusedLaunch && <Suspense fallback={null}><CustomCursor /></Suspense>}
         <div className="relative z-10 flex flex-col min-h-screen">
-          {!focusedLaunch && <Navbar />}
+          {!focusedLaunch && <Suspense fallback={null}><Navbar /></Suspense>}
           <main className="flex-1" id="main-content" role="main">
             <PageSuspense>
               <RouteErrorBoundary>
@@ -894,7 +896,7 @@ function AppContent() {
               </RouteErrorBoundary>
             </PageSuspense>
           </main>
-          {!focusedLaunch && <Footer />}
+          {!focusedLaunch && <Suspense fallback={null}><Footer /></Suspense>}
           <CookieBanner />
           <Suspense fallback={null}>
             {!focusedLaunch && <Onboarding />}

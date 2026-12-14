@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useCallback, useRef, useState } from 'react';
 import soundEngine from './SoundEngine';
-import ScreenJuiceOverlay from './ScreenJuiceOverlay';
-import FloatingTextOverlay from './FloatingTextOverlay';
-import CelebrationOverlay from '../components/CelebrationOverlay';
+const ScreenJuiceOverlay=React.lazy(()=>import('./ScreenJuiceOverlay'));
+const FloatingTextOverlay=React.lazy(()=>import('./FloatingTextOverlay'));
+const CelebrationOverlay=React.lazy(()=>import('../components/CelebrationOverlay'));
 
 export interface JuiceContextValue {
   play: (soundName: string) => void;
@@ -249,16 +249,18 @@ export function JuiceProvider({ children }: { children: React.ReactNode }) {
   return (
     <JuiceContext.Provider value={value}>
       {children}
-      <ScreenJuiceOverlay juice={screenJuice} />
-      <FloatingTextOverlay texts={floatingTexts} />
-      <CelebrationOverlay
+      <React.Suspense fallback={null}>
+      {screenJuice && <ScreenJuiceOverlay juice={screenJuice} />}
+      {floatingTexts.length>0 && <FloatingTextOverlay texts={floatingTexts} />}
+      {activeCeremonies.length>0 && <CelebrationOverlay
         show={activeCeremonies.length > 0}
         type={activeCeremonies[activeCeremonies.length - 1]?.type || "confetti"}
         title={(activeCeremonies[activeCeremonies.length - 1]?.data as { title?: string })?.title}
         subtitle={(activeCeremonies[activeCeremonies.length - 1]?.data as { subtitle?: string })?.subtitle}
         diamonds={(activeCeremonies[activeCeremonies.length - 1]?.data as { diamonds?: number })?.diamonds}
         onClose={dismissCeremony.bind(null, activeCeremonies[activeCeremonies.length - 1]?.id)}
-      />
+      />}
+      </React.Suspense>
     </JuiceContext.Provider>
   );
 }

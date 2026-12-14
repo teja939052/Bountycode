@@ -10,6 +10,7 @@ export interface AuthUser {
   name: string;
   plan: "free" | "pro" | "lifetime" | string;
   email_verified?: boolean;
+  onboarding_completed?: boolean;
   is_admin?: boolean;
   role?: string;
   onboarding?: Record<string, unknown>;

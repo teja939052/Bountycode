@@ -81,6 +81,7 @@ def _finalize_user(user: User) -> Dict[str, Any]:
         "id": str(user.id),
         "email": user.email,
         "name": user.name,
+        "onboarding_completed": (getattr(user, "onboarding", None) or {}).get("completed") is True,
         "plan": user.plan,
         "uid": user.uid,
         "honor": user.honor,

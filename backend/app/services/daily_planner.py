@@ -454,13 +454,15 @@ class DailyPlanner:
             )).all()}
             installed = set(skill_names.values())
             records = [r for r in records if r.skill_id in installed]
-            history_rows = (await session.execute(select(LearningSession).where(
-                LearningSession.user_id == UUID(user_id), LearningSession.completed.is_(True),
-                LearningSession.state.in_([FORMATIVE_LESSON_STATE, "formative_practice"])
-            ))).scalars().all()
-            assessment_history = (await session.execute(select(LearningSession).where(
-                LearningSession.user_id == UUID(user_id), LearningSession.state.in_(["independent_assessment","cognitive_repair_protocol"])
-            ))).scalars().all()
+            from sqlalchemy import or_, and_
+            formative_states = [FORMATIVE_LESSON_STATE, "formative_practice"]
+            assessment_states = ["independent_assessment", "cognitive_repair_protocol"]
+            history = (await session.execute(select(LearningSession).where(
+                LearningSession.user_id == UUID(user_id), or_(
+                    and_(LearningSession.completed.is_(True), LearningSession.state.in_(formative_states)),
+                    LearningSession.state.in_(assessment_states))))).scalars().all()
+            history_rows = [row for row in history if row.state in formative_states]
+            assessment_history = [row for row in history if row.state in assessment_states]
             review_rows = (await session.execute(select(ReviewCard.problem_id, ReviewCard.next_review).where(
                 ReviewCard.user_id == UUID(user_id)
             ))).all()
@@ -477,7 +479,7 @@ class DailyPlanner:
             questions = await released_questions(session=session)
             checks = await assessment_catalog(session, UUID(user_id))
             from app.services.cognitive_repair_runtime import available_repair_steps
-            repair_steps = await available_repair_steps(session, UUID(user_id))
+            repair_steps = await available_repair_steps(session, UUID(user_id)) if repair_skills else []
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
         from app.services.curated_revision import inventory
         try:
