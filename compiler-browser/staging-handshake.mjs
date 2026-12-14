@@ -47,7 +47,7 @@ try{
  assert.ok(allowedParent(policy,actual),"Runtime allowlist rejects "+actual+"; exact staging origin must be configured");
  const expected=expectedPolicySources(policy);
  const config=await verifyAsset("bountyforge/config.mjs");
- const array=name=>{const m=config.match(new RegExp("export const "+name+" = ([^;]+);"));assert.ok(m,"Missing config export "+name);return JSON.parse(m[1]);};
+ const array=name=>{const m=config.match(new RegExp("export const "+name+" = ([^;]+);"));assert.ok(m,"Missing config export "+name);return JSON.parse(m[1].replaceAll("'",'"'));};
  assert.deepEqual(array("allowedParents"),policy.parents,"Native bridge allowlist differs from host-policy.json");
  assert.deepEqual(array("allowedParentSuffixes"),policy.parentSuffixes,"Native bridge suffix allowlist differs from host-policy.json");
  await verifyAsset("bountyforge/frame.mjs");await verifyAsset("bountyforge/cc-program-cache.mjs");
