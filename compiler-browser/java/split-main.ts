@@ -149,7 +149,7 @@ addEventListener("message", async (event: MessageEvent) => {
           if(raw.type!=="class-files"||!Array.isArray(raw.files)||raw.files.length<1||raw.files.length>256)throw Error("Invalid static compiler response");
           const names=new Set<string>();let bytes=0;const classes:ClassFiles=[];
           for(const f of raw.files){
-            if(typeof f?.name!=="string"||!/^([A-Za-z_$][\\w$]*\\/)*[A-Za-z_$][\\w$]*\\.class$/.test(f.name)||names.has(f.name)||!(f.bytes instanceof Uint8Array))throw Error("Invalid static compiler class");
+            if(typeof f?.name!=="string"||!/^([A-Za-z_$][\w$]*\/)*[A-Za-z_$][\w$]*\.class$/.test(f.name)||names.has(f.name)||!(f.bytes instanceof Uint8Array))throw Error("Invalid static compiler class");
             names.add(f.name);bytes+=f.bytes.length;if(bytes>262144)throw Error("Class output bound exceeded");
             classes.push(Array.from(f.bytes));
           }
