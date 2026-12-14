@@ -102,3 +102,15 @@ async def test_unknown_learner_never_forced_into_assessment():
     result=dp.serialize_daily_plan(await dp.daily_planner.generate_daily_plan("student",60,date(2026,12,7),snapshot=snapshot))
     assert result["status"]=="no_eligible_activity"
     assert result["excluded_counts"]["independent_evidence_missing"]==1
+
+
+def test_earliest_due_review_is_not_overwritten_by_later_row():
+    from app.services.daily_planner import earliest_due_by_skill
+    from datetime import datetime, timezone
+    from uuid import UUID
+    key = UUID("00000000-0000-0000-0000-000000000001")
+    early = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    late = datetime(2026, 12, 20, tzinfo=timezone.utc)
+    rows = [(key, early), (str(key), late), ("unknown", early)]
+    assert earliest_due_by_skill(rows, {str(key): "coding.variables"}) == {"coding.variables": early}
+    assert earliest_due_by_skill(reversed(rows), {str(key): "coding.variables"}) == {"coding.variables": early}

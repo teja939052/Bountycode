@@ -37,7 +37,8 @@ import { JuiceProvider, useJuice } from "./juice/JuiceProvider";
 import CookieBanner from "./components/CookieBanner";
 import LaunchLanding from "./pages/LaunchLanding";
 import LaunchAuth from "./pages/LaunchAuth";
-import LaunchDashboard, { PreviewOnboarding } from "./pages/LaunchDashboard";
+const LaunchDashboard = lazy(() => import("./pages/DashboardOverview"));
+const PreviewOnboarding = lazy(() => import("./pages/LaunchDashboard").then(m => ({ default: m.PreviewOnboarding })));
 
 const AuthLayout = lazy(() => import("./components/AuthLayout"));
 const Onboarding = lazy(() => import("./components/Onboarding"));
@@ -47,9 +48,9 @@ const CelebrationOverlay = lazy(
 );
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
-import ReleasedPracticePage from "./pages/ReleasedPracticePage";
-import IndependentAssessmentPage from "./pages/IndependentAssessmentPage";
-import { StudentExperience } from "@/components/learning/experience/StudentExperience";
+const ReleasedPracticePage = lazy(() => import("./pages/ReleasedPracticePage"));
+const IndependentAssessmentPage = lazy(() => import("./pages/IndependentAssessmentPage"));
+const StudentExperience = lazy(() => import("@/components/learning/experience/StudentExperience").then(m => ({ default: m.StudentExperience })));
 import { experienceApi } from "@/services/api/experience";
 import type { Area } from "@/components/learning/experience/contracts";
 

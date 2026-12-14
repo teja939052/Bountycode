@@ -160,6 +160,16 @@ class _Signal:
         self.independent_count = independent_count
 
 
+def earliest_due_by_skill(review_rows, skill_names):
+    """Use the earliest owned review for each skill, independent of row order."""
+    due_by_skill = {}
+    for key, due in review_rows:
+        name = skill_names.get(str(key))
+        if name is not None and due is not None and (name not in due_by_skill or due < due_by_skill[name]):
+            due_by_skill[name] = due
+    return due_by_skill
+
+
 class DailyPlanner:
     """Generates daily study plans using the adaptive scheduling kernel."""
 
@@ -357,7 +367,10 @@ class DailyPlanner:
         records = self._build_catalog_records(skills, preferences=preferences)
         # One release snapshot per request, not per forecast day. Only installed skills can collect evidence.
         async with get_session_factory()() as session:
-            installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
+            skill_names = {str(sid): name for sid, name in (await session.execute(
+                select(Skill.id, Skill.name).where(Skill.is_active.is_(True))
+            )).all()}
+            installed = set(skill_names.values())
             records = [r for r in records if r.skill_id in installed]
             history_rows = (await session.execute(select(LearningSession).where(
                 LearningSession.user_id == UUID(user_id), LearningSession.completed.is_(True),
@@ -369,8 +382,7 @@ class DailyPlanner:
             review_rows = (await session.execute(select(ReviewCard.problem_id, ReviewCard.next_review).where(
                 ReviewCard.user_id == UUID(user_id)
             ))).all()
-            skill_names = {str(sid): name for sid,name in (await session.execute(select(Skill.id, Skill.name).where(Skill.is_active.is_(True)))).all()}
-            due_by_skill = {skill_names[key]: due for key,due in review_rows if key in skill_names}
+            due_by_skill = earliest_due_by_skill(review_rows, skill_names)
             repair_skills = set((await session.execute(select(Skill.name).join(RepairMission, RepairMission.skill_id == Skill.id).where(
                 RepairMission.user_id == UUID(user_id), RepairMission.status.in_(["open", "in_progress"]), Skill.is_active.is_(True)
             ))).scalars().all())

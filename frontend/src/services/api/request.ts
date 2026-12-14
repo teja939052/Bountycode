@@ -20,6 +20,8 @@ export interface ApiErrorBody {
 export interface ApiRequestOptions extends RequestInit {
   headers?: Record<string, string>;
   skipAuthRefresh?: boolean;
+  /** Total request deadline, including retries; defaults to 20s for safe reads. */
+  timeoutMs?: number;
 }
 
 const MEMORY_CACHE_TTL = 60000;
@@ -237,6 +239,38 @@ export async function requestWithRetry<T = any>(
   options: ApiRequestOptions = {},
   maxRetries = 3
 ): Promise<T> {
+  const { timeoutMs, ...requestOptions } = options;
+  const method = (options.method || "GET").toUpperCase();
+  const deadline = timeoutMs ?? (["GET", "HEAD", "OPTIONS"].includes(method) ? 20_000 : undefined);
+  if (deadline === undefined) return performRequest<T>(endpoint, requestOptions, maxRetries);
+  const controller = new AbortController();
+  const caller = options.signal;
+  const cancel = () => controller.abort();
+  if (caller?.aborted) cancel();
+  else caller?.addEventListener("abort", cancel, { once: true });
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, deadline);
+  try {
+    return await performRequest<T>(endpoint, { ...requestOptions, signal: controller.signal }, maxRetries);
+  } catch (error) {
+    if (timedOut && !caller?.aborted) {
+      const err = new Error("The API is taking longer than expected. Your connection or the server may be starting; please retry.") as ApiError;
+      err.status = 408;
+      throw err;
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    caller?.removeEventListener("abort", cancel);
+  }
+}
+
+async function performRequest<T>(
+  endpoint: string,
+  options: ApiRequestOptions,
+  maxRetries: number
+): Promise<T> {
+  if (options.signal?.aborted) throw new DOMException("Request aborted", "AbortError");
   // Do not cache or share authenticated learner data across requests or accounts.
   if (isSupabaseAuth || hasSupabaseSession()) setAuthToken(await getSupabaseAccessToken());
   const method = (options.method || "GET").toUpperCase();
@@ -253,9 +287,12 @@ export async function requestWithRetry<T = any>(
   const run = (async () => {
     let lastError: unknown;
     let refreshed = false;
+    // A retry must never silently switch the identity of an in-flight request.
+    let requestToken = getAuthToken();
     for (let attempt = 0; attempt <= maxRetries; attempt++) {
       if (options.signal?.aborted) throw new DOMException("Request aborted", "AbortError");
-      if (getAuthToken()) headers.Authorization = `Bearer ${getAuthToken()}`;
+      if (getAuthToken() !== requestToken) throw new Error("Session changed; retry the request.");
+      if (requestToken) headers.Authorization = `Bearer ${requestToken}`;
       else delete headers.Authorization;
       try {
         const response = await fetch(`${API_BASE}${endpoint}`, {
@@ -269,6 +306,7 @@ export async function requestWithRetry<T = any>(
           try {
             refreshed = true;
             await ensureAuth();
+            requestToken = getAuthToken();
             attempt--;
             continue;
           } catch {
@@ -288,6 +326,8 @@ export async function requestWithRetry<T = any>(
         }
 
         const raw: T = await response.json();
+        if (options.signal?.aborted) throw new DOMException("Request aborted", "AbortError");
+        if (getAuthToken() !== requestToken) throw new Error("Session changed; retry the request.");
         const data =
           raw &&
           typeof raw === "object" &&

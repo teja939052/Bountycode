@@ -21,7 +21,7 @@ function mapSkill(row: EvidenceRow): Skill {
 const fresh = { cache: "no-store" as const };
 async function today(minutes?: number): Promise<Screen> {
   const query = minutes === undefined ? "" : "?budget_minutes=" + encodeURIComponent(String(minutes));
-  const plan = await request<DailyPlan>("/api/v1/study/today" + query, fresh);
+  const plan = await request<DailyPlan>("/api/v1/study/today" + query, { ...fresh, timeoutMs: 70_000 }, 0);
   if (!Array.isArray(plan.missions) || !Array.isArray(plan.targets)) throw new Error("Invalid daily plan response");
   return { kind: "today", plan };
 }
@@ -70,7 +70,7 @@ export const experienceApi: ExperiencePort = {
   async execute(command: Command, _operationId: string): Promise<Screen> {
     switch (command.kind) {
       case "budget": {
-        const plan=await request<DailyPlan>("/api/v1/study/today/budget",{method:"PUT",cache:"no-store",body:JSON.stringify({date:command.date,revision:command.revision,minutes:command.minutes})},0);
+        const plan=await request<DailyPlan>("/api/v1/study/today/budget",{method:"PUT",cache:"no-store",timeoutMs:25_000,body:JSON.stringify({date:command.date,revision:command.revision,minutes:command.minutes})},0);
         if(!Array.isArray(plan.missions)||!Array.isArray(plan.targets))throw Error("Invalid daily plan response");
         return {kind:"today",plan};
       }

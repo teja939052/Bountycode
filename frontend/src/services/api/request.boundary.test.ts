@@ -18,6 +18,24 @@ describe("request isolation",()=>{
   await expect(requestWithRetry("/api/v1/study/preferences",{method:"PUT",body:"{}"})).rejects.toThrow();
   expect(fetcher).toHaveBeenCalledTimes(1);
  });
+ it("bounds a stalled read and does not retry an expired deadline",async()=>{
+  const fetcher=vi.fn((_url:unknown,init:RequestInit)=>new Promise<Response>((_resolve,reject)=>{
+   init.signal?.addEventListener("abort",()=>reject(new DOMException("Aborted","AbortError")),{once:true});
+  }));
+  vi.stubGlobal("fetch",fetcher);
+  await expect(requestWithRetry("/api/v1/study/today",{timeoutMs:10})).rejects.toMatchObject({status:408});
+  expect(fetcher).toHaveBeenCalledTimes(1);
+ });
+ it("does not return data after the auth token changes",async()=>{
+  let finish!: (r:Response)=>void;
+  const fetcher=vi.fn(()=>new Promise<Response>(resolve=>{finish=resolve}));
+  vi.stubGlobal("fetch",fetcher);
+  setAuthToken("a");
+  const pending=requestWithRetry("/api/v1/study/today");
+  setAuthToken("b");
+  finish(response({owner:"A"}));
+  await expect(pending).rejects.toThrow("Session changed");
+ });
  it("does not make network requests after abort",async()=>{
   const fetcher=vi.fn();vi.stubGlobal("fetch",fetcher);
   const controller=new AbortController();controller.abort();
