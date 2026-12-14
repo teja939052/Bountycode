@@ -73,6 +73,10 @@ if(browserName==="msedge"||browserName==="chrome") launchOptions.channel=browser
 const browser=await browserType.launch(launchOptions);
 const context=await browser.newContext({ignoreHTTPSErrors:ignoredCertificateErrors});
 const page=await context.newPage();
+page.on("requestfailed",r=>{if(r.url().startsWith(host+"/"))console.error("RUNTIME_REQUEST_FAILED",r.url(),r.failure()?.errorText);});
+page.on("response",r=>{if(r.url().startsWith(host+"/")&&r.status()>=400)console.error("RUNTIME_HTTP_ERROR",r.status(),r.url());});
+page.on("pageerror",e=>console.error("PAGE_ERROR",String(e)));
+page.on("console",m=>{if(m.type()==="error")console.error("BROWSER_CONSOLE",m.text().slice(0,1000));});
 // Independent Node clock: renderer timers and page.evaluate may stall together.
 // This watchdog is certification infrastructure, NOT evidence of guest cancellation.
 page.on("console",msg=>{
@@ -135,7 +139,7 @@ async function run(language,code,stdin) {
     else if(reuse)frame.dataset.ccCertification=language;
     frame.sandbox.add("allow-scripts","allow-same-origin");
     frame.hidden=true;
-    if(!existing)frame.src=host+(language==="java"?"/ristretto/bountyforge/index.html":"/bountyforge/index.html");
+    if(!existing)frame.src=host+(language==="java"?"/ristretto/bountyforge/":"/bountyforge/");
     let sent=false;
     let handshake;
     let helloRetry;
@@ -182,6 +186,7 @@ try {
   inventorySha256=createHash("sha256").update(bytes).digest("hex");
   saveReport();
   await page.goto(app,{waitUntil:"domcontentloaded"});
+  assert.equal(new URL(page.url()).origin,app,"Frontend redirected to a different origin");
   for(const [language,code,stdin,expected] of programs.filter(([language])=>languages.includes(language))){
     const cases=[
       ["stdin and standard libraries",code,stdin,r=>{assert.equal(r.success,true);assert.equal(r.stdout.trim(),expected);}],

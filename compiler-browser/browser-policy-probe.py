@@ -131,7 +131,7 @@ def main():
             inventory=context.request.get(host+"/runtime-inventory.json",timeout=15000)
             assert inventory.ok,"Missing runtime inventory"
             report["inventorySha256"]=hashlib.sha256(inventory.body()).hexdigest()
-            for lane,path in [("native","/bountyforge/index.html"),("java","/ristretto/bountyforge/index.html")]:
+            for lane,path in [("native","/bountyforge/"),("java","/ristretto/bountyforge/")]:
                 url=host+path
                 def policy():
                     response=context.request.get(url,timeout=15000,max_redirects=0)

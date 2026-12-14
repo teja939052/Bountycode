@@ -17,12 +17,13 @@ const handle=(req,res)=>{
   let file;
   try{
     const path=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
-    if(!path.startsWith("/bountyforge/")&&!path.startsWith("/ristretto/")&&path!=="/runtime-inventory.json"){res.writeHead(404);res.end();return;}
+    if(!path.startsWith("/bountyforge/")&&!path.startsWith("/ristretto/")&&path!=="/runtime-inventory.json"&&path!=="/host-policy.json"){res.writeHead(404);res.end();return;}
     // Decode before checking segments: encoded slashes must not allow an
     // approved URL prefix to escape into another package directory.
     if(path.includes("\\")||path.split("/").some(s=>s===".."||s==="."))throw Error("not found");
-    file=realpathSync(resolve(root,"."+path));
-    const allowedFile=path==="/runtime-inventory.json"?file===resolve(root,"runtime-inventory.json"):
+    const entry=path==="/bountyforge/"||path==="/ristretto/bountyforge/"?path+"index.html":path;
+    file=realpathSync(resolve(root,"."+entry));
+    const allowedFile=path==="/runtime-inventory.json"||path==="/host-policy.json"?file===resolve(root,"."+path):
       file.startsWith(resolve(root,path.startsWith("/bountyforge/")?"bountyforge":"ristretto")+sep);
     if(!allowedFile||!file.startsWith(root+sep)||!statSync(file).isFile()) throw Error("not found");
   }catch{res.writeHead(404);res.end();return;}

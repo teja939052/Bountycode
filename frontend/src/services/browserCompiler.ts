@@ -40,7 +40,7 @@ const framePool = new Map<string, FramePoolEntry>();
 function newFrame(origin: string, language: BrowserLanguage) {
   const frame = document.createElement("iframe");
   frame.sandbox.add("allow-scripts", "allow-same-origin");
-  frame.src = origin + (language === "java" ? "/ristretto/bountyforge/index.html" : "/bountyforge/index.html");
+  frame.src = origin + (language === "java" ? "/ristretto/bountyforge/" : "/bountyforge/");
   frame.referrerPolicy = "no-referrer";
   frame.title = "Isolated practice compiler";
   frame.hidden = true;
@@ -100,12 +100,15 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal): P
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
     let settled = false;
     let sent = false;
+    const hello=()=>{if(!sent&&!settled)lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
+    const retry=window.setInterval(hello,1000);
     const timer = window.setTimeout(() => finish(new Error("Browser runtime preparation timed out.")), 240000);
     const cancel = () => finish(new Error("Run cancelled."));
     const finish = (error?: Error) => {
       if (settled) return;
       settled = true;
       window.clearTimeout(timer);
+      window.clearInterval(retry);
       window.removeEventListener("message", receive);
       signal?.removeEventListener("abort", cancel);
       lease.release(Boolean(error));
@@ -116,6 +119,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal): P
       if (event.data.type === "ready" && !sent) {
         if (language === "java" && event.data.javaSplitWorkers !== true) { finish(new Error("Java preparation requires the split runtime.")); return; }
         sent = true;
+        window.clearInterval(retry);
         lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"prefetch",id,language}, origin);
         return;
       }
@@ -125,9 +129,9 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal): P
     };
     window.addEventListener("message", receive);
     signal?.addEventListener("abort", cancel, {once:true});
-    if (lease.created) lease.frame.addEventListener("load", () => lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"}, origin), {once:true});
+    if (lease.created) lease.frame.addEventListener("load",hello,{once:true});
     if (!lease.frame.isConnected) document.body.appendChild(lease.frame);
-    lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"}, origin);
+    hello();
     if (signal?.aborted) finish(new Error("Run cancelled."));
   }));
 }
@@ -158,12 +162,15 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let sent = false;
     let settled = false;
     let handshakeTimer: number | undefined;
+    let helloRetry: number | undefined;
+    const hello=()=>{if(!sent&&!settled)frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
     let lifecycleTimer: number | undefined;
     let executionTimer: number | undefined;
     let executionPhaseStarted = false;
     let ccSplitWorkers = false;
     const cleanup = (removeFrame = false) => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
+      if (helloRetry !== undefined) clearInterval(helloRetry);
       if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
       if (executionTimer !== undefined) clearTimeout(executionTimer);
       window.removeEventListener("message", receive);
@@ -185,6 +192,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         sent = true;
         ccSplitWorkers = (language === "c" || language === "cpp") && message.ccSplitWorkers === true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
+        if (helloRetry !== undefined) clearInterval(helloRetry);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin }, origin);
       } else if (sent && message.id === id && message.type === "result") {
@@ -214,12 +222,11 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize. Check connectivity or try again.")), 60000);
     window.addEventListener("message", receive);
     signal?.addEventListener("abort", cancel, { once: true });
-    if (lease.created) frame.addEventListener("load", () => {
-      frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "hello" }, origin);
-    }, { once: true });
+    helloRetry=window.setInterval(hello,1000);
+    if (lease.created) frame.addEventListener("load",hello,{once:true});
     if (!frame.isConnected) document.body.appendChild(frame);
     // Re-handshake on every run so pooled frames work with dynamic preview origins.
-    frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "hello" }, origin);
+    hello();
     if (signal?.aborted) cancel();
   });
 }
