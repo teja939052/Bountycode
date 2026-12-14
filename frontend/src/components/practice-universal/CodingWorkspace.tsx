@@ -8,8 +8,8 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
-import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "@/services/browserCompiler";
-import { parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
+import { browserCompilerEnabled, runBrowserCode, runBrowserTests, supportsBrowserLanguage } from "@/services/browserCompiler";
+import { buildFunctionProgram, parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
 import CaptainBytePanel from "@/components/captain-byte/CaptainBytePanel";
@@ -290,6 +290,7 @@ function CodingWorkspaceSession({
   };
 
   const handleRun = useCallback(async () => {
+    if (submissionInFlightRef.current || abortRef.current) return;
     if (!timeStarted.current) timeStarted.current = Date.now();
     setRunning(true);
     const version = ++executionVersionRef.current;
@@ -301,11 +302,12 @@ function CodingWorkspaceSession({
       setResults([]);
       const contract = parseFunctionContract(configuration.browserFunction);
       const local = browserCompilerEnabled(currentLanguage);
-      if(local&&functionName&&(!contract||contract.name!==functionName||!supportsFunctionContract(currentLanguage,contract)))throw new Error("This signature is not supported by browser practice. Verified submission remains available.");
+      const functionMode = Boolean(functionName || configuration.browserFunction != null);
+      if(local&&functionMode&&(!contract||(functionName&&contract.name!==functionName)||!supportsFunctionContract(currentLanguage,contract)))throw new Error("This signature is not supported by browser practice. Verified submission remains available.");
       setLocalPractice(local);
       setRuntimeStatus(local?"Preparing browser compiler…":"Running practice tests…");
       const data: any = local
-        ? await runBrowserTests(currentLanguage, code, testCases, controller.signal, functionName ? contract! : undefined,(phase,index,total)=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(`Test ${index}/${total}: ${phase}`);})
+        ? await runBrowserTests(currentLanguage, code, testCases, controller.signal, functionMode ? contract! : undefined,(phase,index,total)=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(`Test ${index}/${total}: ${phase}`);})
         : await api.executeCompilerTestCases({
         code,
         language: currentLanguage,
@@ -325,15 +327,26 @@ function CodingWorkspaceSession({
   }, [code, currentLanguage, testCases, functionName, configuration.browserFunction]);
 
   const handleCustomRun = useCallback(async () => {
+    if (submissionInFlightRef.current || abortRef.current) return;
     setRunning(true);
     const version = ++executionVersionRef.current;
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
     try {
-      setCustomOutput(null);setRuntimeStatus("Preparing execution…");
-      const result = browserCompilerEnabled(currentLanguage)
-        ? await runBrowserCode(currentLanguage, code, customInput, controller.signal,undefined,phase=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(phase);})
+      setCustomOutput(null);setRunError("");setRuntimeStatus("Preparing execution…");
+      const local = browserCompilerEnabled(currentLanguage);
+      setLocalPractice(local);
+      let program = {code, stdin: customInput};
+      if (functionName || configuration.browserFunction != null) {
+        const contract = parseFunctionContract(configuration.browserFunction);
+        if (!local || !supportsBrowserLanguage(currentLanguage) || !contract || (functionName && contract.name !== functionName) || !supportsFunctionContract(currentLanguage, contract)) {
+          throw new Error("Custom function input requires a supported browser function contract. Use visible tests or verified submission instead.");
+        }
+        program = buildFunctionProgram(currentLanguage, code, contract, customInput);
+      }
+      const result = local
+        ? await runBrowserCode(currentLanguage, program.code, program.stdin, controller.signal,undefined,phase=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(phase);})
         : await api.compiler.executeCode({ code, language: currentLanguage, stdin: customInput, timeout: 10 });
       if (!isCurrentExecution(version, executionVersionRef.current)) return;
       const output = result as any;
@@ -346,7 +359,7 @@ function CodingWorkspaceSession({
       if(abortRef.current===controller)abortRef.current=null;
       if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
     }
-  }, [code, currentLanguage, customInput]);
+  }, [code, currentLanguage, customInput, functionName, configuration.browserFunction]);
 
   const handleCancel = useCallback(() => {
     if(!abortRef.current)return;
@@ -466,6 +479,7 @@ function CodingWorkspaceSession({
             code={code}
             language={currentLanguage}
             onCodeChange={editCode}
+            readOnly={submissionInFlightRef.current}
             onLanguageChange={configuration.lockLanguage || submissionInFlightRef.current ? undefined : handleLanguageChange}
             fontSize={14}
             wrapLines
@@ -484,13 +498,13 @@ function CodingWorkspaceSession({
 
       <div className="mx-4 mb-1 rounded-xl border border-brand-primary/10 bg-brand-bg/40 p-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <label htmlFor="custom-stdin" className="text-xs font-bold uppercase tracking-wider text-text-muted">Custom stdin</label>
+          <label htmlFor="custom-stdin" className="text-xs font-bold uppercase tracking-wider text-text-muted">{functionName || configuration.browserFunction != null ? "Custom JSON arguments" : "Custom stdin"}</label>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={handleCustomRun} disabled={running}>Run input</Button>
             {running && abortRef.current && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-1" />Cancel</Button>}
           </div>
         </div>
-        <textarea id="custom-stdin" value={customInput} onChange={(e) => setCustomInput(e.target.value)} placeholder="Enter stdin for your complete program" className="mt-2 min-h-16 w-full rounded-lg border border-brand-primary/10 bg-white p-2 font-mono text-xs text-text-primary" />
+        <textarea id="custom-stdin" value={customInput} onChange={(e) => setCustomInput(e.target.value)} placeholder={functionName || configuration.browserFunction != null ? "Enter a JSON argument array, e.g. [[1,2,3]]" : "Enter stdin for your complete program"} className="mt-2 min-h-16 w-full rounded-lg border border-brand-primary/10 bg-white p-2 font-mono text-xs text-text-primary" />
         {customOutput && <pre className="mt-2 max-h-32 overflow-auto rounded-lg bg-white p-2 font-mono text-xs text-text-primary">{customOutput.error ? `Error: ${customOutput.error}\n` : ""}{customOutput.stdout}{customOutput.stderr ? `\n${customOutput.stderr}` : ""}</pre>}
       </div>
 
