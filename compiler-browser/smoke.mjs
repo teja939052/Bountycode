@@ -3,12 +3,13 @@ import { chromium, firefox, webkit } from "playwright";
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {validateOracle} from "./java/java-parity-fixtures.mjs";
+import {groups as ccFunctions,functionLabels,loadHarness} from "./cc-function-fixtures.mjs";
 const [app,host]=process.argv.slice(2).map(s=>new URL(s).origin);
 const languages=(process.env.BOUNTYFORGE_LANGUAGES||"c,cpp,python,java").split(",").map(s=>s.trim()).filter(Boolean);
 const repetitions=Number(process.env.BOUNTYFORGE_REPETITIONS||1);
 if(!Number.isInteger(repetitions)||repetitions<1||repetitions>100) throw Error("Repetitions must be 1–100");
 const mode=process.env.BOUNTYFORGE_MODE||"correctness";
-if(!["correctness","repeat","both","java-parity","java-stress","java-security","cc-warm"].includes(mode)) throw Error("Unknown certification mode");
+if(!["correctness","repeat","both","java-parity","java-stress","java-security","cc-warm","cc-function"].includes(mode)) throw Error("Unknown certification mode");
 if(!languages.length||languages.some(l=>!["c","cpp","python","java"].includes(l))) throw Error("Invalid language selection");
 const evidence=[];
 let inventorySha256=null;
@@ -16,8 +17,11 @@ const ignoredCertificateErrors=process.env.BROWSER_IGNORE_CERT_ERRORS==="true";
 const selectedCase=process.env.BOUNTYFORGE_CASE;
 const selectedCases=(process.env.BOUNTYFORGE_CASES||"").split("|").filter(Boolean);
 if((mode==="java-parity"||mode==="java-stress"||mode==="java-security"||mode==="cc-warm")&&(selectedCase||selectedCases.length))throw Error("Do not filter certification schedules; use parity shards instead");
-const ccWarm=mode==="cc-warm";
+const ccFunction=mode==="cc-function";
+const ccWarm=mode==="cc-warm"||ccFunction;
 const expectCcSplit=process.env.BOUNTYFORGE_EXPECT_CC_SPLIT==="true";
+if(ccFunction&&!expectCcSplit)throw Error("C/C++ function certification requires split runtime");
+if(ccFunction&&(selectedCase||selectedCases.length))throw Error("Do not filter function certification");
 if(ccWarm&&(languages.some(l=>l!=="c"&&l!=="cpp")||new Set(languages).size!==languages.length||repetitions!==1))throw Error("cc-warm requires unique C/C++ languages and one schedule per browser");
 const nodeDeadlineMs=Number(process.env.BOUNTYFORGE_NODE_DEADLINE_MS||330000);
 if(!Number.isSafeInteger(nodeDeadlineMs)||nodeDeadlineMs<15000||nodeDeadlineMs>600000) throw Error("Invalid independent watchdog deadline");
@@ -56,7 +60,7 @@ function saveReport(complete=false) {
     return {language,attempted:runs.length,passed:runs.filter(r=>r.pass).length,firstMs:runs[0]?.durationMs??null,repeatP50Ms:q(.5),repeatP95Ms:q(.95)};
   });
   writeFileSync(report+".tmp",JSON.stringify({app,host,browser:browserName,repetitions,languages,mode,expectCcSplit,splitJava,staticJava,sharedJavaModules,resourceLimits,expectMethodProfile,complete,oracleSha256,inventorySha256,ignoredCertificateErrors,
-    ccWarm:ccWarm?{scheduled:languages.length*10,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===languages.length*10&&evidence.every(r=>r.pass)}:null,
+    ccWarm:mode==="cc-warm"?{scheduled:languages.length*10,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===languages.length*10&&evidence.every(r=>r.pass)}:null,
     parity:mode==="java-parity"?{selected:parityCases.map(c=>({id:c.id,sha256:c.sha256})),attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:parityCases.length===250&&evidence.length===250&&evidence.every(r=>r.pass)}:null,stress:mode==="java-stress"?{scheduled:100,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===100&&evidence.every(r=>r.pass)}:null,security:mode==="java-security"?{scheduled:5,attempted:evidence.length,passed:evidence.filter(r=>r.pass).length,fullSuite:evidence.length===5&&evidence.every(r=>r.pass)}:null,summary,evidence},null,2));
   renameSync(report+".tmp",report);
 }
@@ -206,7 +210,18 @@ try {
       cases.push(["Java function harness (hit)",second.code,second.stdin,r=>{assert.equal(r.success,true);assert.deepEqual(JSON.parse(r.stdout),[2147483647,0,0,1]);assert.equal(r.class_cache_hit,1);}]);
     }
     const schedule=[];
-    if(ccWarm){
+    if(ccFunction){
+      const {buildFunctionProgram}=await loadHarness();
+      for(const fixture of ccFunctions[language]){
+        let previous;
+        for(const [i,[input,expected]] of fixture.samples.entries()){
+          const program=buildFunctionProgram(language,fixture.source,fixture.contract,input);
+          if(i>0)assert.equal(program.code,previous,"Sample source must remain invariant");
+          previous=program.code;
+          schedule.push({test:["cc-function:"+fixture.name+":"+(i+1),program.code,program.stdin,r=>{assert.equal(r.success,true);assert.equal(r.exit_code,0);assert.equal(r.stdout.trim(),expected);}],repetition:i+1});
+        }
+      }
+    }else if(ccWarm){
       const good=expected=>r=>{assert.equal(r.success,true);assert.equal(r.exit_code,0);assert.equal(r.stdout.trim(),expected);};
       const edited=language==="c"?code.replace("*p+1","*p+2"):code.replace("{x,42}","{x,43}");
       assert.notEqual(edited,code);
@@ -280,7 +295,8 @@ try {
         result=runEvidence.result;
         if(runEvidence.error)throw Error(runEvidence.error);
         if(varied){assert.equal(result.success,true);assert.equal(result.stdout.trim(),String(repetition+100));}else check(result);
-        if(ccWarm&&expectCcSplit){
+        if(ccFunction){assert.equal(runEvidence.profile?.programCacheHit,repetition===1?0:1,"Function cache miss/hit mismatch");if(repetition>1)assert.equal(runEvidence.profile?.browserccCompileAndLinkMs,undefined,"Cached program recompiled");}
+        if(mode==="cc-warm"&&expectCcSplit){
           if(label==="cc:warm-infinite loop")assert.equal(result.cc_guest_timeout,true,"Expected isolated guest timeout");
           if(["cc:warm-changed-stdin","cc:warm-isolation-repeat","cc:warm-after-timeout"].includes(label))assert.equal(runEvidence.profile?.programCacheHit,1,"Expected cached program bytecode");
           if(label==="cc:warm-edited-source"||label==="cc:warm-replacement"){assert.equal(runEvidence.profile?.programCacheHit,0,"Edited source must compile");assert.ok(Number.isFinite(runEvidence.profile?.browserccCompileAndLinkMs),"Missing actual compiler timing");}
@@ -330,7 +346,8 @@ try {
   if(mode==="java-parity"&&evidence.length!==parityCases.length)throw Error("Incomplete parity shard");
   if(mode==="java-stress"&&evidence.length!==100)throw Error("Incomplete stress suite");
   if(mode==="java-security"&&evidence.length!==5)throw Error("Incomplete resource-limit suite");
-  if(ccWarm&&evidence.length!==languages.length*10)throw Error("Incomplete C/C++ warm session suite");
+  if(mode==="cc-warm"&&evidence.length!==languages.length*10)throw Error("Incomplete C/C++ warm session suite");
+  if(ccFunction&&evidence.length!==languages.reduce((n,l)=>n+functionLabels(l).length,0))throw Error("Incomplete C/C++ function suite");
   saveReport(true);
 }finally{
   if(watchdogFailed){

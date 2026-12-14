@@ -6,6 +6,7 @@ import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import assert from "node:assert/strict";
 import {validateOracle} from "./java/java-parity-fixtures.mjs";
+import {functionLabels} from "./cc-function-fixtures.mjs";
 const [packageDir,oracleFile,reportDir]=process.argv.slice(2);
 if(!packageDir||!oracleFile||!reportDir)throw Error("Usage: node check-browser-evidence.mjs PACKAGE_DIR NATIVE_ORACLE REPORT_DIR");
 const sha=bytes=>createHash("sha256").update(bytes).digest("hex");
@@ -37,7 +38,7 @@ function smoke(r){
  assert.equal(r.splitJava,true,r.name+": not split Java");
  assert.equal(r.resourceLimits,true,r.name+": no bounded Java");
  assert.equal(r.expectMethodProfile,false,r.name+": diagnostic runtime");
- assert.equal(typeof r.staticJava,"boolean",r.name+": missing compiler mode");
+ assert.equal(r.staticJava,true,r.name+": release requires certified static Java compiler");
  const flags=JSON.stringify([r.sharedJavaModules,r.resourceLimits,r.staticJava]);
  if(featureMode===undefined)featureMode=flags;else assert.equal(flags,featureMode,"Runtime mode mismatch");
  for(const e of r.evidence)assert.ok(Number.isFinite(e.durationMs)&&e.durationMs>=0,r.name+": invalid duration");
@@ -88,7 +89,20 @@ for(const browser of browsers){
  const overflow=security.evidence.find(e=>e.label==="security:output bound");
  assert.equal(overflow.result?.success,false);assert.notEqual(overflow.result?.exit_code,124);
  assert.ok(overflow.result.stdout.length+overflow.result.stderr.length<=65536);
- const basic=single(browser,"correctness");smoke(basic);
+ const warm=single(browser,"cc-warm");common(warm);assert.equal(warm.expectCcSplit,true,"Split worker required");
+ const functionReport=single(browser,"cc-function");common(functionReport);assert.equal(functionReport.expectCcSplit,true,"Split worker required");
+ assert.equal(warm.evidence.length,20,"Incomplete warm suite");
+ assert.equal(functionReport.evidence.length,["c","cpp"].reduce((n,l)=>n+functionLabels(l).length,0),"Incomplete function suite");
+ for(const lang of ["c","cpp"]){
+  const cases=warm.evidence.filter(e=>e.language===lang);
+  labels({...warm,evidence:cases},["cc:cold-session","cc:warm-changed-stdin","cc:warm-edited-source","cc:warm-isolation-first","cc:warm-isolation-repeat","cc:warm-invalid-syntax","cc:warm-error-recovery","cc:warm-infinite loop","cc:warm-after-timeout","cc:warm-replacement"]);
+  const timeout=cases.find(e=>e.label==="cc:warm-infinite loop");assert.equal(timeout.result?.cc_guest_timeout,true);assert.equal(timeout.result?.exit_code,124);assert.ok(timeout.phases?.some(p=>p.phase==="executing"));
+  for(const label of ["cc:warm-changed-stdin","cc:warm-isolation-repeat","cc:warm-after-timeout"]){const e=cases.find(e=>e.label===label);assert.equal(e.result?.success,true);assert.equal(e.profile?.programCacheHit,1);assert.equal(e.profile?.browserccCompileAndLinkMs,undefined);}
+  for(const label of ["cc:warm-edited-source","cc:warm-replacement"]){const e=cases.find(e=>e.label===label);assert.equal(e.result?.success,true);assert.equal(e.profile?.programCacheHit,0);assert.ok(Number.isFinite(e.profile?.browserccCompileAndLinkMs));}
+  const funcs=functionReport.evidence.filter(e=>e.language===lang);labels({...functionReport,evidence:funcs},functionLabels(lang));
+  for(const e of funcs){assert.equal(e.result?.success,true);assert.equal(e.profile?.programCacheHit,e.label.endsWith(":1")?0:1);}
+ }
+ const basic=single(browser,"correctness");smoke(basic);assert.equal(basic.expectCcSplit,true,"Four-language report must use split C/C++");
  for(const lang of ["c","cpp","python","java"]){
    for(const label of ["stdin and standard libraries","empty input EOF","compile error","infinite loop"]){
      const hits=basic.evidence.filter(e=>e.language===lang&&e.label===label);
