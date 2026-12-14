@@ -111,11 +111,13 @@ async def get_user_skills(
         if not user:
             return []
 
-        observations = await _skill_observations(session, user.id)
         state_repo = LearnerSkillStateRepository(session)
         skill_repo = SkillRepository(session)
 
         states = await state_repo.get_by_user(user.id)
+        if not states:
+            return []
+        observations = await _skill_observations(session, user.id)
         # One query for all referenced skills rather than a network round trip per state.
         skill_by_id = {skill.id: skill for skill in await skill_repo.get_by_ids([state.skill_id for state in states])}
         skills = []

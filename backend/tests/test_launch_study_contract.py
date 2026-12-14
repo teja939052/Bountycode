@@ -114,3 +114,28 @@ def test_earliest_due_review_is_not_overwritten_by_later_row():
     rows = [(key, early), (str(key), late), ("unknown", early)]
     assert earliest_due_by_skill(rows, {str(key): "coding.variables"}) == {"coding.variables": early}
     assert earliest_due_by_skill(reversed(rows), {str(key): "coding.variables"}) == {"coding.variables": early}
+
+
+@pytest.mark.asyncio
+async def test_reference_missions_do_not_fabricate_mastery(monkeypatch):
+    from app.services import daily_planner as dp, curated_revision as cr
+    from datetime import datetime, timezone
+    item={"id":"curated-01:test","title":"Read an expression","domain":"coding",
+          "topic":"variables","canonical_skill":"coding.variables","languages":[],
+          "companies":[],"difficulty":"easy"}
+    inventory={item["id"]:(item,{}, {})}
+    monkeypatch.setattr(cr,"answer",lambda *args: {"explanation":"Example"})
+    monkeypatch.setattr(cr,"revision_version",lambda *_:"v1")
+    day=date(2026,12,14)
+    snapshot={"preferences":{},"skills":[],"signals":[],"legacy_target":None,
+              "records":[],"question_titles":{},"reference_inventory":inventory}
+    result=dp.serialize_daily_plan(await dp.daily_planner.generate_daily_plan("student",10,day,snapshot=snapshot))
+    assert result["status"]=="ready"
+    assert result["missions"][0]["kind"]=="reference_review"
+    assert result["scheduled_minutes"]==5 and result["accounted_minutes"]==0
+    snapshot["reference_history"]=[("curated-revision:"+item["id"],"v1",datetime(2026,12,14,6,tzinfo=timezone.utc))]
+    done=dp.serialize_daily_plan(await dp.daily_planner.generate_daily_plan("student",10,day,snapshot=snapshot))
+    assert done["missions"][0]["status"]=="completed" and done["accounted_minutes"]==5
+    assert done["next_action_id"] is None
+    assert not dp.reference_fallback(inventory,set(),scope=set(),language="python",companies=set(),excluded=set(),remaining=10)
+    assert not dp.reference_fallback(inventory,set(),scope=None,language="python",companies=set(),excluded={"reference:"+item["id"]},remaining=10)

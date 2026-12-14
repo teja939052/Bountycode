@@ -2,9 +2,11 @@ import {useEffect,useState} from "react";
 import {Navigate,useLocation} from "react-router-dom";
 import {returnState} from "../utils/returnTo";
 import Spinner from "./ui/Spinner";
+import useAuthStore from "../store/authStore";
 import {requestWithRetry} from "../services/api/request.ts";
 export default function OnboardingGuard({children}){
  const location=useLocation();
+ const userId=useAuthStore(s=>s.user?.id);
  const [status,setStatus]=useState<"loading"|"completed"|"required"|"error">("loading");
  const [retry,setRetry]=useState(0);
  useEffect(()=>{
@@ -14,7 +16,7 @@ export default function OnboardingGuard({children}){
    .then(data=>{if(!controller.signal.aborted)setStatus(data.completed===true?"completed":data.completed===false?"required":"error")})
    .catch(()=>{if(!controller.signal.aborted)setStatus("error")});
   return()=>controller.abort();
- },[retry]);
+ },[retry,userId]);
  if(status==="loading")return <div className="min-h-screen flex items-center justify-center"><Spinner size="lg"/></div>;
  if(status==="required")return <Navigate to="/onboarding" replace state={returnState(location)}/>;
  if(status==="error")return <div role="alert" className="mx-auto max-w-lg p-8 text-center"><h1 className="text-xl font-bold">Could not load your learning profile</h1><p className="mt-2 text-slate-600">Check your connection and try again. Your saved preferences are not changed.</p><button onClick={()=>setRetry(n=>n+1)} className="mt-5 rounded-xl bg-blue-700 px-5 py-3 text-white">Try again</button></div>;

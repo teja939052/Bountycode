@@ -49,6 +49,7 @@ const CelebrationOverlay = lazy(
 const BottomNav = lazy(() => import("./components/BottomNav"));
 
 const ReleasedPracticePage = lazy(() => import("./pages/ReleasedPracticePage"));
+const ReferenceMissionPage = lazy(() => import("./pages/ReferenceMissionPage"));
 const IndependentAssessmentPage = lazy(() => import("./pages/IndependentAssessmentPage"));
 const StudentExperience = lazy(() => import("@/components/learning/experience/StudentExperience").then(m => ({ default: m.StudentExperience })));
 import { experienceApi } from "@/services/api/experience";
@@ -190,7 +191,7 @@ function AnimatedRoutes() {
   }, [location.pathname]);
 
   return (
-    <Routes location={location} key={location.pathname}>
+    <Routes location={location}>
       <Route path="/" element={<LaunchLanding />} />
       <Route path="/demo/journey" element={<Navigate to="/prepare?area=journey" replace />} />
       <Route path="/login" element={<LaunchAuth key="login" mode="login" />} />
@@ -257,6 +258,7 @@ function AnimatedRoutes() {
         <Route path="/career" element={<Career />} />
         <Route path="/lessons" element={<Lessons />} />
         <Route path="/prepare/practice/:questionId" element={<ReleasedPracticePage />} />
+        <Route path="/prepare/reference/:itemId" element={<ReferenceMissionPage />} />
         <Route path="/prepare/assessment/:skillId" element={<IndependentAssessmentPage />} />
         <Route path="/lessons/:lessonId" element={<LessonPlayer />} />
         <Route path="/skills" element={<SkillMap />} />
@@ -896,15 +898,15 @@ function AppContent() {
           <CookieBanner />
           <Suspense fallback={null}>
             {!focusedLaunch && <Onboarding />}
-            <XPPopup
+            {xpPopup.show && <XPPopup
               show={xpPopup.show}
               xpGained={xpPopup.xp}
               level={xpPopup.level}
               streak={xpPopup.streak}
               newBadges={xpPopup.badges}
               onClose={() => setXpPopup((prev) => ({ ...prev, show: false }))}
-            />
-            <CelebrationOverlay
+            />}
+            {celebration.show && <CelebrationOverlay
               show={celebration.show}
               type={celebration.type}
               title={celebration.title}
@@ -913,7 +915,7 @@ function AppContent() {
               onClose={() =>
                 setCelebration((prev) => ({ ...prev, show: false }))
               }
-            />
+            />}
           </Suspense>
           <Suspense fallback={null}>
             {!focusedLaunch && <BottomNav />}

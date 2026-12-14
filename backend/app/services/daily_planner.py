@@ -21,6 +21,7 @@ from collections import Counter
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 import logging
+import asyncio
 
 from app.database import get_session_factory, AsyncSession
 from app.repositories.identity import UserRepository, UserProfileRepository
@@ -170,6 +171,71 @@ def earliest_due_by_skill(review_rows, skill_names):
     return due_by_skill
 
 
+REFERENCE_MINUTES = 5
+
+def reference_task(item, version, *, completed=False):
+    return DailyTask(id="reference:" + item["id"], type="reference_review",
+        title="Reference study: " + item["title"], description=item["id"],
+        reason=("Recorded reference review; estimated time only." if completed else
+                "Founder-authorized guided revision. Compare your reasoning with the source explanation; no independent grade or mastery."),
+        estimated_minutes=REFERENCE_MINUTES, skill_id=item.get("canonical_skill"),
+        content_id=item["id"], content_version=version, domain=item["domain"],
+        status="completed" if completed else "planned")
+
+
+def reference_history_tasks(rows, inventory, day):
+    from app.services.curated_revision import REVISION_PREFIX, revision_version
+    reviewed, completed = set(), []
+    for key, version, finished in rows:
+        if not key.startswith(REVISION_PREFIX):
+            continue
+        item_id = key[len(REVISION_PREFIX):]
+        if item_id not in inventory or not version or revision_version(item_id) != version or item_id in reviewed:
+            continue
+        reviewed.add(item_id)
+        if finished and finished.astimezone(ZoneInfo("Asia/Kolkata")).date() == day:
+            completed.append(reference_task(inventory[item_id][0], version, completed=True))
+    return reviewed, completed
+
+
+def reference_fallback(inventory, reviewed, *, scope, language, companies, excluded, remaining):
+    """Separate non-graded reference activity; no release or prerequisite override."""
+    from app.services.curated_revision import answer, revision_version
+    if remaining < REFERENCE_MINUTES:
+        return []
+    pool = []
+    for item, _, _ in inventory.values():
+        sid = item.get("canonical_skill")
+        if not sid or (scope is not None and sid not in scope):
+            continue
+        if item["id"] in reviewed or "reference:" + item["id"] in excluded:
+            continue
+        if item["languages"] and language not in item["languages"] and item["languages"] != ["sql"]:
+            continue
+        if item["difficulty"] not in {"easy", "beginner", "basic"} or len(item["id"]) > 220 or "/" in item["id"]:
+            continue
+        pool.append(item)
+    pool.sort(key=lambda item: (not bool(set(item["companies"]) & companies),
+                               item["domain"], item["topic"], item["id"]))
+    selected, domains, used = [], set(), set()
+    limit = min(MAX_DAILY_TASKS, remaining // REFERENCE_MINUTES)
+    for diversify in (True, False):
+        for item in pool:
+            if len(selected) >= limit:
+                return selected
+            if item["id"] in used or (diversify and item["domain"] in domains):
+                continue
+            ref = answer(item["id"], language)
+            if not ref or not any(ref.get(k) for k in ("answer", "explanation", "answer_key", "reference_code", "reference_implementations")):
+                continue
+            version = revision_version(item["id"])
+            if version:
+                selected.append(reference_task(item, version))
+                domains.add(item["domain"])
+                used.add(item["id"])
+    return selected
+
+
 class DailyPlanner:
     """Generates daily study plans using the adaptive scheduling kernel."""
 
@@ -228,6 +294,11 @@ class DailyPlanner:
         override, revision = saved_budget(snapshot.get("onboarding"), target_date)
         budget = (default_budget if override is None else override) if study_budget_minutes is None else study_budget_minutes
 
+        reference_inventory = snapshot.get("reference_inventory", {})
+        reviewed, reference_completed = reference_history_tasks(
+            snapshot.get("reference_history", ()), reference_inventory, target_date)
+        reference_minutes = sum(t.estimated_minutes for t in reference_completed)
+
         # Due reviews and repair steps use the current owned snapshot.
 
         # ── Language ───────────────────────────────────────────────────
@@ -269,7 +340,7 @@ class DailyPlanner:
         # ── Schedule via package adapter ───────────────────────────────
         schedule = plan_from_snapshot(
             day=target_date,
-            budget_minutes=budget,
+            budget_minutes=max(0, budget - reference_minutes),
             language=language,
             signals=signals,
             targets=targets,
@@ -316,17 +387,28 @@ class DailyPlanner:
                     next_action = t
                     break
 
+        tasks = reference_completed + tasks
+        fallback = []
+        if next_action is None:
+            fallback = reference_fallback(reference_inventory, reviewed, scope=scope,
+                language=language, companies={item["company_id"] for item in selected},
+                excluded=forecast_excluded,
+                remaining=max(0, budget-reference_minutes-schedule.accounted_minutes-schedule.scheduled_minutes))
+            if fallback:
+                tasks.extend(fallback)
+                next_action = fallback[0]
+
         return DailyPlan(
             user_id=user_id,
             date=target_date.isoformat(),
-            total_estimated_minutes=schedule.scheduled_minutes,
+            total_estimated_minutes=schedule.scheduled_minutes + sum(t.estimated_minutes for t in fallback),
             tasks=tasks,
-            study_budget_minutes=schedule.budget_minutes,
+            study_budget_minutes=budget,
             balance_applied={},
             next_action=next_action,
             missed_days=0,
             catch_up_note=None,
-            accounted_minutes=schedule.accounted_minutes,
+            accounted_minutes=schedule.accounted_minutes + reference_minutes,
             targets=display_targets,
             excluded=dict(schedule.excluded),
             eligible_catalog_count=len(records),
@@ -386,12 +468,24 @@ class DailyPlanner:
             repair_skills = set((await session.execute(select(Skill.name).join(RepairMission, RepairMission.skill_id == Skill.id).where(
                 RepairMission.user_id == UUID(user_id), RepairMission.status.in_(["open", "in_progress"]), Skill.is_active.is_(True)
             ))).scalars().all())
+            from app.services.curated_revision import REVISION_STATE
+            reference_history = (await session.execute(select(
+                LearningSession.lesson_id, LearningSession.content_version, LearningSession.completed_at
+            ).where(LearningSession.user_id == UUID(user_id),
+                    LearningSession.state == REVISION_STATE,
+                    LearningSession.completed.is_(True)))).all()
             questions = await released_questions(session=session)
             checks = await assessment_catalog(session, UUID(user_id))
             from app.services.cognitive_repair_runtime import available_repair_steps
             repair_steps = await available_repair_steps(session, UUID(user_id))
         records.extend(self._build_question_records(questions, checks, installed, skills, preferences))
-        return {"onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
+        from app.services.curated_revision import inventory
+        try:
+            reference_inventory, _ = await asyncio.to_thread(inventory)
+        except (OSError, ValueError, TypeError, KeyError):
+            logger.exception("Authorized reference inventory unavailable")
+            reference_inventory = {}
+        return {"reference_inventory": reference_inventory, "reference_history": reference_history, "onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
 
     # ── Helpers ────────────────────────────────────────────────────────
 

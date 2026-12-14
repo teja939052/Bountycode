@@ -1,10 +1,10 @@
-import EvidenceCoverage from './EvidenceCoverage';
-import PracticeLibrary from './PracticeLibrary';
-import AdventureJourney from './AdventureJourney';
-import RewardHud from './RewardHud';
+const EvidenceCoverage=React.lazy(()=>import('./EvidenceCoverage'));
+const PracticeLibrary=React.lazy(()=>import('./PracticeLibrary'));
+const AdventureJourney=React.lazy(()=>import('./AdventureJourney'));
+const RewardHud=React.lazy(()=>import('./RewardHud'));
 import React,{useState} from 'react';
 import {useNavigate} from 'react-router-dom';
-import CompanyPreparation from './CompanyPreparation';
+const CompanyPreparation=React.lazy(()=>import('./CompanyPreparation'));
 import {PreparationWorkspace,missionDestination} from '../PreparationWorkspace';
 import type {Screen,Command,ActivityCard,Skill} from './contracts';
 import {ProfileSetup} from './ProfileSetup';
@@ -14,7 +14,7 @@ function ActivityList({activities,execute,busy}:{activities:ActivityCard[];execu
 function SkillList({skills,execute,busy}:{skills:Skill[];execute?:Execute;busy:boolean}){return <div className="space-y-3">{skills.map(s=><article key={s.id} className={`${panel} flex flex-wrap items-center gap-4`}><div className="min-w-52 flex-1"><p className="text-xs uppercase tracking-wide text-slate-500">{s.domain} · {s.status}</p><h3 className="mt-1 font-semibold">{s.title}</h3><p className="mt-1 text-sm text-slate-500">{s.reason}</p></div><div className="w-40"><p className="text-xs text-slate-500">{s.mastery===null?'Not measured':`Mastery level ${s.mastery}/5`}</p><div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-500/15"><div className="h-full rounded-full bg-[#146b43] transition-all motion-reduce:transition-none" style={{width:`${s.mastery===null?0:Math.min(100,Math.max(0,s.mastery*20))}%`}}/></div><p className="mt-1 text-xs text-slate-500">{s.independent_count} distinct observed questions</p></div>{execute&&s.activity_id&&s.status!=='locked'&&<button className={primary} disabled={busy} onClick={()=>void execute({kind:'launch_skill',skill_id:s.id,activity_id:s.activity_id!}).catch(()=>{})}>Study</button>}</article>)}{!skills.length&&<p className={panel}>No skill evidence available yet.</p>}</div>}
 export function PreparationPages({screen,execute,busy}:{screen:Exclude<Screen,{kind:'session'|'exam'|'interview_session'}>;execute:Execute;busy:boolean}){const navigate=useNavigate();const [filter,setFilter]=useState('');const matches=(text:string)=>text.toLowerCase().includes(filter.trim().toLowerCase());const search=<label className="mb-5 block max-w-md text-sm font-medium">Filter this view<input value={filter} onChange={e=>setFilter(e.target.value)} placeholder="Search topics or activities" className="mt-2 w-full rounded-xl border border-slate-300 bg-transparent px-4 py-3 "/></label>;
 if(screen.kind==='profile')return <ProfileSetup key={screen.profile.revision} profile={screen.profile} execute={execute} busy={busy}/>;
-if(screen.kind==='today')return <><Heading eyebrow="Your next move" title="Make today count." description="Your schedule is built from your target, available time and current evidence. Only released, eligible activities can appear in your plan."/><div className={panel}><PreparationWorkspace key={screen.plan.revision} plan={screen.plan} onBudget={(minutes,revision)=>execute({kind:'budget',minutes,revision,date:screen.plan.date})} onLaunch={async(mission)=>{const destination=missionDestination(mission);if(!destination)throw Error('This activity does not have a connected learning session.');navigate(destination);}}/></div></>;
+if(screen.kind==='today')return <><Heading eyebrow="Your next move" title="Make today count." description="Your schedule is built from your target, available time and current evidence. Released learning is prioritized. Authorized guided reference study fills gaps without awarding mastery."/><div className={panel}><PreparationWorkspace key={screen.plan.revision} plan={screen.plan} onBudget={(minutes,revision)=>execute({kind:'budget',minutes,revision,date:screen.plan.date})} onLaunch={async(mission)=>{const destination=missionDestination(mission);if(!destination)throw Error('This activity does not have a connected learning session.');navigate(destination);}}/></div></>;
 if(screen.kind==='practice')return <PracticeLibrary/>;
 if(screen.kind==='journey')return <AdventureJourney skills={screen.skills}/>;
 if(screen.kind==='companies')return <CompanyPreparation initialCompany={screen.targets[0]?.id.split(':')[0]} initialRole={screen.targets[0]?.id.split(':')[1]}/>;

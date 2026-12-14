@@ -46,6 +46,9 @@ async def _seen_families(session, uid, assessment_rows):
 
 
 async def catalog(session, uid, skill_id=None):
+    items = await reserved_assessment_items(session, skill_id)
+    if not items:
+        return []
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
     families = await _seen_families(session, uid, rows)
@@ -53,7 +56,6 @@ async def catalog(session, uid, skill_id=None):
               for r in rows if not r.completed}
     installed = set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
     groups = {}
-    items = await reserved_assessment_items(session, skill_id)
     history = await check_history(session, uid) if any("cognitive_check" in q for q in items) else []
     now = datetime.now(timezone.utc)
     for q in items:

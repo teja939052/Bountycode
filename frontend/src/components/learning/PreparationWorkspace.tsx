@@ -14,6 +14,7 @@ export function planEmptyMessage(plan:DailyPlan):string {
 }
 export function missionDestination(mission:Mission):string|null {
   if(!mission.content_id||!mission.version)return null;
+  if(mission.kind==="reference_review")return "/prepare/reference/"+encodeURIComponent(mission.content_id);
   if(mission.kind==="lesson")return "/lessons/"+encodeURIComponent(mission.content_id);
   if(mission.kind==="practice")return "/prepare/practice/"+encodeURIComponent(mission.content_id);
   if(mission.kind==="assessment"&&mission.skill_id)return "/prepare/assessment/"+encodeURIComponent(mission.skill_id);
