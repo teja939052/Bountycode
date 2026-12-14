@@ -5,6 +5,10 @@ import "./styles/candy.css";
 import { registerServiceWorker } from "./pwa";
 import { installGlobalErrorTracker } from "./services/errorTracker";
 import { initSentry } from "./observability/sentry";
+import App, { preloadInitialRoute } from "./App";
+import { QueryProvider } from "./providers/QueryProvider";
+const PwaInstallPrompt=React.lazy(()=>import("./components/PwaInstallPrompt"));
+const DebugPanel=import.meta.env.DEV?React.lazy(()=>import("./components/DebugPanel")):null;
 
 function renderBootShell(rootEl: HTMLElement) {
   rootEl.innerHTML = `
@@ -31,6 +35,16 @@ function renderFatalBootError(rootEl: HTMLElement, error: unknown) {
   `;
 }
 
+function AfterFirstPaint(){
+  const [ready,setReady]=React.useState(false);
+  React.useEffect(()=>{
+    // Never make first paint depend on an install prompt or its chunk.
+    const timer=window.setTimeout(()=>setReady(true),1500);
+    return ()=>window.clearTimeout(timer);
+  },[]);
+  return ready?<React.Suspense fallback={null}><PwaInstallPrompt/></React.Suspense>:null;
+}
+
 async function bootstrap() {
   const rootEl = document.getElementById("root");
   if (!rootEl) {
@@ -47,7 +61,7 @@ async function bootstrap() {
   }
 
   try {
-    initSentry();
+    void initSentry();
   } catch (error) {
     console.error("Sentry failed to initialize:", error);
   }
@@ -59,38 +73,12 @@ async function bootstrap() {
   }
 
   try {
-    const [{ default: App }, queryProviderModule] = await Promise.all([
-      import("./App"),
-      import("./providers/QueryProvider"),
-    ]);
-
-    const QueryProvider = queryProviderModule.QueryProvider;
-
-    let PwaInstallPrompt: React.ComponentType | null = null;
-    try {
-      const pwaModule = await import("./components/PwaInstallPrompt");
-      PwaInstallPrompt = pwaModule.default;
-    } catch (error) {
-      console.warn("PWA install prompt unavailable:", error);
-    }
-
-    let DebugPanel: React.ComponentType | null = null;
-    if (import.meta.env.DEV) {
-      try {
-        const debugModule = await import("./components/DebugPanel");
-        DebugPanel = debugModule.default;
-      } catch (error) {
-        console.warn("Debug panel unavailable:", error);
-      }
-    }
-
+    preloadInitialRoute();
     root.render(
       <React.StrictMode>
-        <QueryProvider>
-          <App />
-        </QueryProvider>
-        {DebugPanel ? <DebugPanel /> : null}
-        {PwaInstallPrompt ? <PwaInstallPrompt /> : null}
+        <QueryProvider><App /></QueryProvider>
+        <React.Suspense fallback={null}>{DebugPanel && <DebugPanel/>}</React.Suspense>
+        <AfterFirstPaint/>
       </React.StrictMode>
     );
   } catch (error) {

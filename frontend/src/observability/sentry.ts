@@ -6,8 +6,9 @@
  * Scrubs sensitive data before transmission.
  */
 
-import * as Sentry from "@sentry/react";
-import { browserTracingIntegration } from "@sentry/react";
+import type * as SentryTypes from "@sentry/react";
+let sdk:typeof import("@sentry/react")|undefined;
+let initializing=false;
 
 const dsn = import.meta.env.VITE_SENTRY_DSN;
 const environment = import.meta.env.VITE_SENTRY_ENVIRONMENT || "development";
@@ -55,20 +56,21 @@ function scrubValue(value: unknown): unknown {
   return value;
 }
 
-export function initSentry() {
-  if (installed) return;
+export async function initSentry() {
+  if (installed||initializing) return;
   if (!dsn) {
     // Sentry is optional — local development works without it
     return;
   }
-  installed = true;
-
+  initializing=true;
   try {
+    const Sentry=await import("@sentry/react");
+    sdk=Sentry;
     Sentry.init({
       dsn,
       environment,
       tracesSampleRate,
-      integrations: [browserTracingIntegration()],
+      integrations: [Sentry.browserTracingIntegration()],
       // Never send PII or sensitive data
       sendDefaultPii: false,
       // Scrub sensitive data before transmission
@@ -162,9 +164,11 @@ export function initSentry() {
         return breadcrumb;
       },
     });
+    installed=true;
   } catch {
+    sdk=undefined;
     // Sentry failures must never crash the app
-  }
+  } finally { initializing=false; }
 }
 
 export function captureException(error: Error, context?: Record<string, unknown>) {
@@ -179,17 +183,17 @@ export function captureException(error: Error, context?: Record<string, unknown>
           scrubbed[key] = scrubValue(value);
         }
       }
-      Sentry.captureException(error, { extra: scrubbed });
+      sdk?.captureException(error, { extra: scrubbed });
     } else {
-      Sentry.captureException(error);
+      sdk?.captureException(error);
     }
   } catch {}
 }
 
-export function captureMessage(message: string, level?: Sentry.SeverityLevel) {
+export function captureMessage(message: string, level?: SentryTypes.SeverityLevel) {
   if (!installed) return;
   try {
-    Sentry.captureMessage(message, level);
+    sdk?.captureMessage(message, level);
   } catch {}
 }
 
@@ -197,9 +201,9 @@ export function setUser(user: { id?: string } | null) {
   if (!installed) return;
   try {
     if (user) {
-      Sentry.setUser({ id: user.id }); // Only opaque ID, never email
+      sdk?.setUser({ id: user.id }); // Only opaque ID, never email
     } else {
-      Sentry.setUser(null);
+      sdk?.setUser(null);
     }
   } catch {}
 }

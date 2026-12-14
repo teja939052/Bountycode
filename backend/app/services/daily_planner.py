@@ -22,9 +22,10 @@ from typing import Any, Dict, List, Optional
 from uuid import UUID
 import logging
 import asyncio
+import time
 
 from app.database import get_session_factory, AsyncSession
-from app.repositories.identity import UserRepository, UserProfileRepository
+from app.models.identity import User, UserProfile
 from app.services.skill_assessment import get_user_skills
 from app.services.candidate_catalog import (
     CatalogRecord,
@@ -418,19 +419,20 @@ class DailyPlanner:
     async def load_snapshot(self, user_id: str) -> dict:
         """One database/evidence snapshot for all seven forecast days."""
         # ── Server-owned user context ──────────────────────────────────
+        started = time.perf_counter()
+        uid = UUID(user_id)
         async with get_session_factory()() as session:
-            user_repo = UserRepository(session)
-            profile_repo = UserProfileRepository(session)
-            user = await user_repo.get_by_id(UUID(user_id))
-            if not user:
+            row = (await session.execute(select(User.onboarding, UserProfile.target_company, UserProfile.target_role)
+                .outerjoin(UserProfile, UserProfile.user_id == User.id).where(User.id == uid))).one_or_none()
+            if row is None:
                 raise ValueError(f"user_not_found: {user_id}")
-            profile = await profile_repo.get_by_user_id(user.id)
-            onboarding = dict(user.onboarding or {})
+            onboarding = dict(row[0] or {})
             preferences = onboarding.get("preparation_preferences_v1") or {}
-            legacy_target = (profile.target_company, profile.target_role) if profile and profile.target_company else None
+            legacy_target = (row[1], row[2]) if row[1] else None
+            # The user was resolved above; reuse the same DB connection.
+            skills = await get_user_skills(user_id, session=session)
 
         # ── Evidence: BKT skill mastery from PostgreSQL ────────────────
-        skills = await get_user_skills(user_id)
         # Use the canonical skill name, not its PostgreSQL UUID, for the graph.
         skills = [{**s, "skill_id": s["name"], "domain": s["name"].split(".", 1)[0]}
                   for s in skills if is_canonical(s.get("name", ""))]
@@ -455,13 +457,15 @@ class DailyPlanner:
             installed = set(skill_names.values())
             records = [r for r in records if r.skill_id in installed]
             from sqlalchemy import or_, and_
-            formative_states = [FORMATIVE_LESSON_STATE, "formative_practice"]
+            from app.services.curated_revision import REVISION_STATE
+            formative_states = [FORMATIVE_LESSON_STATE, "formative_practice", REVISION_STATE]
             assessment_states = ["independent_assessment", "cognitive_repair_protocol"]
             history = (await session.execute(select(LearningSession).where(
                 LearningSession.user_id == UUID(user_id), or_(
                     and_(LearningSession.completed.is_(True), LearningSession.state.in_(formative_states)),
                     LearningSession.state.in_(assessment_states))))).scalars().all()
-            history_rows = [row for row in history if row.state in formative_states]
+            history_rows = [row for row in history if row.state in formative_states and row.state != REVISION_STATE]
+            reference_history = [(row.lesson_id,row.content_version,row.completed_at) for row in history if row.state == REVISION_STATE]
             assessment_history = [row for row in history if row.state in assessment_states]
             review_rows = (await session.execute(select(ReviewCard.problem_id, ReviewCard.next_review).where(
                 ReviewCard.user_id == UUID(user_id)
@@ -470,12 +474,6 @@ class DailyPlanner:
             repair_skills = set((await session.execute(select(Skill.name).join(RepairMission, RepairMission.skill_id == Skill.id).where(
                 RepairMission.user_id == UUID(user_id), RepairMission.status.in_(["open", "in_progress"]), Skill.is_active.is_(True)
             ))).scalars().all())
-            from app.services.curated_revision import REVISION_STATE
-            reference_history = (await session.execute(select(
-                LearningSession.lesson_id, LearningSession.content_version, LearningSession.completed_at
-            ).where(LearningSession.user_id == UUID(user_id),
-                    LearningSession.state == REVISION_STATE,
-                    LearningSession.completed.is_(True)))).all()
             questions = await released_questions(session=session)
             checks = await assessment_catalog(session, UUID(user_id))
             from app.services.cognitive_repair_runtime import available_repair_steps
@@ -487,6 +485,7 @@ class DailyPlanner:
         except (OSError, ValueError, TypeError, KeyError):
             logger.exception("Authorized reference inventory unavailable")
             reference_inventory = {}
+        logger.info("planner.snapshot duration_ms=%.2f records=%d reference_records=%d", (time.perf_counter()-started)*1000, len(records), len(reference_inventory))
         return {"reference_inventory": reference_inventory, "reference_history": reference_history, "onboarding": onboarding, "preferences": preferences, "legacy_target": legacy_target, "skills": skills, "signals": signals, "records": records, "question_titles": {q["id"]: q["title"] for q in questions}, "questions": questions, "history": history_rows, "assessment_history": assessment_history, "due_by_skill": due_by_skill, "repair_skills": repair_skills, "repair_steps": repair_steps}
 
     # ── Helpers ────────────────────────────────────────────────────────

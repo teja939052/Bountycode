@@ -273,7 +273,7 @@ type SyncedProfile = { user: import("../api/types").AuthUser; token: string };
 let profilePending: { token: string; promise: Promise<SyncedProfile> } | undefined;
 const transientProfileStatuses = new Set([408, 425, 502, 503, 504]);
 
-async function requestAppProfile(token: string): Promise<SyncedProfile> {
+async function requestAppProfile(token: string, restore=false): Promise<SyncedProfile> {
   const deadline = Date.now() + 75000;
   let attempt = 0;
   while (Date.now() < deadline) {
@@ -281,13 +281,18 @@ async function requestAppProfile(token: string): Promise<SyncedProfile> {
     const timeout = setTimeout(() => controller.abort(), Math.min(deadline - Date.now(), 20000));
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/v1/auth/supabase/session`, {
-        method: "POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+        method: restore?"GET":"POST", headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
         cache: "no-store", redirect: "error", signal: controller.signal,
       });
       const contentType = response.headers?.get("content-type") || "";
       if (!transientProfileStatuses.has(response.status) && !/text\/html|application\/xhtml\+xml/i.test(contentType)) {
         const body = await response.json().catch(() => ({}));
         if (!response.ok) {
+          // Older backend or a genuinely unlinked/unconfirmed account requires the existing setup flow.
+          if(restore&&(response.status===404||response.status===405||(response.status===409&&body.detail==="ACCOUNT_SETUP_REQUIRED"))){
+            if(readSession()?.access_token!==token)throw Error("Session changed. Please sign in again.");
+            return requestAppProfile(token,false);
+          }
           const message = typeof body.detail === "string" ? body.detail
             : typeof body.error?.message === "string" ? body.error.message
             : typeof body.message === "string" ? body.message : "Account setup failed";
@@ -313,11 +318,11 @@ async function requestAppProfile(token: string): Promise<SyncedProfile> {
   throw new Error("BountyCode is taking longer than usual to start. Your sign-in is saved. Please retry.");
 }
 
-export async function syncAppProfile(): Promise<SyncedProfile> {
+export async function syncAppProfile(restore=false): Promise<SyncedProfile> {
   const token = await getSupabaseAccessToken();
   if (!token) throw new Error("Session expired");
   if (profilePending?.token === token) return profilePending.promise;
-  const promise = requestAppProfile(token);
+  const promise = requestAppProfile(token,restore);
   profilePending = { token, promise };
   try { return await promise; }
   finally { if (profilePending?.promise === promise) profilePending = undefined; }

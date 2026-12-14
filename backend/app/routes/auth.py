@@ -551,6 +551,18 @@ def _supabase_bearer(request: Request) -> str:
     return auth_header[7:].strip()
 
 
+@router.get("/supabase/session")
+async def restore_supabase_session(request: Request, session: AsyncSession = Depends(get_session_no_commit)):
+    """Read-only bootstrap for an already linked, verified account.
+    First login and account linking still require the full POST verification.
+    """
+    from app.services.supabase_identity import current_app_user
+    user = await current_app_user(session, _supabase_bearer(request))
+    if not user.email_verified:
+        raise HTTPException(409, "ACCOUNT_SETUP_REQUIRED")
+    return {"user": _finalize_user(user)}
+
+
 @router.post("/supabase/session")
 async def establish_supabase_session(
     request: Request,

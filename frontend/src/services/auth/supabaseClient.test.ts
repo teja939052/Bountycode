@@ -318,3 +318,13 @@ describe("Supabase Auth REST client", () => {
 
 
 });
+
+// Returning sessions must not need a second account-establishment call.
+describe("fast verified profile restoration",()=>{
+ it("uses GET and only falls back for an unlinked account",async()=>{
+  vi.stubEnv("VITE_AUTH_PROVIDER","supabase");vi.stubEnv("VITE_SUPABASE_URL","https://test.supabase.co");vi.stubEnv("VITE_SUPABASE_PUBLISHABLE_KEY","test");vi.resetModules();localStorage.clear();
+  const f=vi.fn().mockResolvedValueOnce({ok:true,json:async()=>session()}).mockResolvedValueOnce({ok:false,status:409,json:async()=>({detail:"ACCOUNT_SETUP_REQUIRED"})}).mockResolvedValueOnce({ok:true,status:200,json:async()=>({user:{id:"existing"}})});
+  vi.stubGlobal("fetch",f);
+  try{const c=await import("./supabaseClient");await c.signInWithPassword("test@example.com","pass");expect((await c.syncAppProfile(true)).user.id).toBe("existing");expect(f.mock.calls[1][1].method).toBe("GET");expect(f.mock.calls[2][1].method).toBe("POST");}finally{vi.unstubAllGlobals();vi.unstubAllEnvs();localStorage.clear();}
+ });
+});

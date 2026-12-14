@@ -140,13 +140,17 @@ for _draft_slug, _draft in load_kinetic_intake().items():
     LESSON_REGISTRY[_draft_slug] = _draft
 
 
+# Immutable authored registry index; preserves first-match semantics.
+# Availability/quarantine is still checked by callers on every read.
+_WORLD_LEVEL_INDEX = {}
+for _world in WORLD_REGISTRY.values():
+    for _town in _world.towns:
+        for _level in _town.levels:
+            _WORLD_LEVEL_INDEX.setdefault(_level.id, _level)
+
 def _world1_for_slug(slug: str) -> Optional[Dict[str, Any]]:
-    for world in WORLD_REGISTRY.values():
-        for town in world.towns:
-            for lvl in town.levels:
-                if lvl.id == slug:
-                    return lvl.model_dump()
-    return None
+    level = _WORLD_LEVEL_INDEX.get(slug)
+    return level.model_dump() if level is not None else None
 
 
 def _world2_for_slug(slug: str) -> Optional[Dict[str, Any]]:

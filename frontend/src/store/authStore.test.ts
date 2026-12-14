@@ -78,3 +78,11 @@ describe("authStore", () => {
     expect(useAuthStore.getState().user).toBeNull();
   });
 });
+
+it("coalesces simultaneous initial session restoration",async()=>{
+ vi.clearAllMocks();useAuthStore.setState({user:null,loading:true});
+ vi.mocked(authApi.getMe).mockResolvedValue({id:"one",name:"One",email:"one@example.com",plan:"free"});
+ await Promise.all([useAuthStore.getState().loadUser(),useAuthStore.getState().loadUser()]);
+ expect(authApi.getMe).toHaveBeenCalledTimes(1);
+ expect(useAuthStore.getState().user?.id).toBe("one");
+});

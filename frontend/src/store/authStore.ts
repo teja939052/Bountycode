@@ -13,11 +13,14 @@ export interface AuthState {
   refreshToken: () => Promise<void>;
 }
 
+let pendingLoad:Promise<void>|null=null;
+let authEpoch=0;
 const useAuthStore = create<AuthState>((set) => ({
   user: null,
   loading: true,
 
   setAuth: (user, token) => {
+    authEpoch++;pendingLoad=null;
     set({ user, loading: false });
     if (token) {
       setAuthToken(token);
@@ -25,6 +28,7 @@ const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: async () => {
+    authEpoch++;pendingLoad=null;
     try {
       await authApi.logout();
     } catch {
@@ -34,34 +38,40 @@ const useAuthStore = create<AuthState>((set) => ({
     setAuthToken(null);
   },
 
-  loadUser: async () => {
-    if (isSupabaseAuth || hasSupabaseSession()) {
-      try {
-        const { user, token } = await syncAppProfile();
-        setAuthToken(token);
-        set({ user, loading: false });
-      } catch {
-        setAuthToken(null);
-        set({ user: null, loading: false });
-      }
-      return;
-    }
-    try {
-      const user = await authApi.getMe();
-      set({ user: user as AuthUser, loading: false });
-    } catch (err) {
-      if ((err as Error).message === "Session expired") {
-        try {
-          await useAuthStore.getState().refreshToken();
-          const user = await authApi.getMe();
-          set({ user: user as AuthUser, loading: false });
-          return;
-        } catch {
-          // refresh failed, continue to logout
+  loadUser: () => {
+    if(pendingLoad)return pendingLoad;
+    const epoch=authEpoch;
+    const current=()=>epoch===authEpoch;
+    const run=async()=>{
+      if(isSupabaseAuth||hasSupabaseSession()){
+        try{
+          const {user,token}=await syncAppProfile(true);
+          if(current()){setAuthToken(token);set({user,loading:false});}
+        }catch{
+          if(current()){setAuthToken(null);set({user:null,loading:false});}
         }
+        return;
       }
-      set({ user: null, loading: false });
-    }
+      try{
+        const user=await authApi.getMe();
+        if(current())set({user:user as AuthUser,loading:false});
+      }catch(err){
+        if(!current())return;
+        if((err as Error).message==="Session expired"){
+          try{
+            await useAuthStore.getState().refreshToken();
+            if(!current())return;
+            const user=await authApi.getMe();
+            if(current())set({user:user as AuthUser,loading:false});
+            return;
+          }catch{/* expired */}
+        }
+        if(current())set({user:null,loading:false});
+      }
+    };
+    const promise=run().finally(()=>{if(pendingLoad===promise)pendingLoad=null});
+    pendingLoad=promise;
+    return promise;
   },
 
   refreshToken: async () => {

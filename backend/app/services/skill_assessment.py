@@ -102,58 +102,58 @@ async def assess_skill(
         }
 
 
-async def get_user_skills(
-    user_id: str,
-) -> list:
-    """Get user's skills with BKT mastery estimates."""
-    async with get_session_factory()() as session:
-        user = await _get_user(session, user_id)
-        if not user:
-            return []
+async def get_user_skills(user_id: str, *, session=None) -> list:
+    """Get BKT estimates; caller-owned session only for an already resolved user."""
+    if session is None:
+        async with get_session_factory()() as owned:
+            user = await _get_user(owned, user_id)
+            if not user:
+                return []
+            return await get_user_skills(str(user.id), session=owned)
+    uid = UUID(user_id)
+    state_repo = LearnerSkillStateRepository(session)
+    skill_repo = SkillRepository(session)
 
-        state_repo = LearnerSkillStateRepository(session)
-        skill_repo = SkillRepository(session)
+    states = await state_repo.get_by_user(uid)
+    if not states:
+        return []
+    observations = await _skill_observations(session, uid)
+    # One query for all referenced skills rather than a network round trip per state.
+    skill_by_id = {skill.id: skill for skill in await skill_repo.get_by_ids([state.skill_id for state in states])}
+    skills = []
+    for state in states:
+        skill = skill_by_id.get(state.skill_id)
+        if not skill:
+            continue
+        skill_key = str(skill.id)
+        obs = observations.get(skill_key, [])
+        estimate = estimate_skill_state(
+            skill_id=skill_key,
+            observations=obs,
+            parameters=DEFAULT_BKT_PARAMETERS,
+        )
+        skills.append({
+            "id": skill_key,
+            "skill_id": skill_key,
+            "name": skill.name,
+            "domain": skill.topic,
+            "topic": skill.topic,
+            "sub_topic": skill.sub_topic,
+            "difficulty": skill.difficulty,
+            "score": round(state.score, 1),
+            "mastery_level": state.mastery_level,
+            "mastery_probability": estimate["mastery_probability"],
+            "status": estimate["status"],
+            "distinct_questions": estimate["distinct_questions"],
+            "evidence_coverage": estimate["evidence_coverage"],
+            "total_attempts": state.total_attempts,
+            "last_practiced": (
+                state.last_practiced.isoformat() if state.last_practiced else None
+            ),
+        })
 
-        states = await state_repo.get_by_user(user.id)
-        if not states:
-            return []
-        observations = await _skill_observations(session, user.id)
-        # One query for all referenced skills rather than a network round trip per state.
-        skill_by_id = {skill.id: skill for skill in await skill_repo.get_by_ids([state.skill_id for state in states])}
-        skills = []
-        for state in states:
-            skill = skill_by_id.get(state.skill_id)
-            if not skill:
-                continue
-            skill_key = str(skill.id)
-            obs = observations.get(skill_key, [])
-            estimate = estimate_skill_state(
-                skill_id=skill_key,
-                observations=obs,
-                parameters=DEFAULT_BKT_PARAMETERS,
-            )
-            skills.append({
-                "id": skill_key,
-                "skill_id": skill_key,
-                "name": skill.name,
-                "domain": skill.topic,
-                "topic": skill.topic,
-                "sub_topic": skill.sub_topic,
-                "difficulty": skill.difficulty,
-                "score": round(state.score, 1),
-                "mastery_level": state.mastery_level,
-                "mastery_probability": estimate["mastery_probability"],
-                "status": estimate["status"],
-                "distinct_questions": estimate["distinct_questions"],
-                "evidence_coverage": estimate["evidence_coverage"],
-                "total_attempts": state.total_attempts,
-                "last_practiced": (
-                    state.last_practiced.isoformat() if state.last_practiced else None
-                ),
-            })
-
-        skills.sort(key=lambda s: s["mastery_probability"])
-        return skills
+    skills.sort(key=lambda s: s["mastery_probability"])
+    return skills
 
 
 async def get_readiness_score(user_id: str) -> dict:

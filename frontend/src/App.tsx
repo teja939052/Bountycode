@@ -37,10 +37,12 @@ import { JuiceProvider, useJuice } from "./juice/JuiceProvider";
 import CookieBanner from "./components/CookieBanner";
 const LaunchLanding=lazy(()=>import("./pages/LaunchLanding"));
 const LaunchAuth=lazy(()=>import("./pages/LaunchAuth"));
-const LaunchDashboard = lazy(() => import("./pages/DashboardOverview"));
+const loadDashboard=()=>import("./pages/DashboardOverview");
+const LaunchDashboard = lazy(loadDashboard);
 const PreviewOnboarding = lazy(() => import("./pages/LaunchDashboard").then(m => ({ default: m.PreviewOnboarding })));
 
-const AuthLayout = lazy(() => import("./components/AuthLayout"));
+const loadAuthLayout=()=>import("./components/AuthLayout");
+const AuthLayout = lazy(loadAuthLayout);
 const Onboarding = lazy(() => import("./components/Onboarding"));
 const XPPopup = lazy(() => import("./components/XPPopup"));
 const CelebrationOverlay = lazy(
@@ -51,7 +53,15 @@ const BottomNav = lazy(() => import("./components/BottomNav"));
 const ReleasedPracticePage = lazy(() => import("./pages/ReleasedPracticePage"));
 const ReferenceMissionPage = lazy(() => import("./pages/ReferenceMissionPage"));
 const IndependentAssessmentPage = lazy(() => import("./pages/IndependentAssessmentPage"));
-const StudentExperience = lazy(() => import("@/components/learning/experience/StudentExperience").then(m => ({ default: m.StudentExperience })));
+const loadStudentExperience=()=>import("@/components/learning/experience/StudentExperience");
+const StudentExperience = lazy(() => loadStudentExperience().then(m => ({ default: m.StudentExperience })));
+export function preloadInitialRoute(){
+  const path=window.location.pathname;
+  if(path==="/dashboard"||path==="/prepare"){
+    void loadAuthLayout().catch(()=>{});
+    void (path==="/dashboard"?loadDashboard():loadStudentExperience()).catch(()=>{});
+  }
+}
 import { experienceApi } from "@/services/api/experience";
 import type { Area } from "@/components/learning/experience/contracts";
 
