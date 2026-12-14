@@ -12,6 +12,7 @@ import {loadCertifiedCompiler,installCertifiedCompiler} from "./java/certified-s
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
+const splitCc=process.env.BOUNTYFORGE_CC_SPLIT_WORKERS==="true";
 const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="true";
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
@@ -52,7 +53,7 @@ if (existsSync(out) && readdirSync(out).length) throw new Error("Build into a ne
 mkdirSync(out,{recursive:true});
 cpSync(join(root,"host"),out,{recursive:true});
 const host=join(out,"bountyforge");
-writeFileSync(join(host,"config.mjs"),"export const allowedParents = "+JSON.stringify(parents)+";\nexport const allowedParentSuffixes = "+JSON.stringify(parentSuffixes)+";\n");
+writeFileSync(join(host,"config.mjs"),"export const allowedParents = "+JSON.stringify(parents)+";\nexport const allowedParentSuffixes = "+JSON.stringify(parentSuffixes)+";\nexport const splitCc = "+JSON.stringify(splitCc)+";\n");
 const tmp=mkdtempSync(join(tmpdir(),"bountyforge-"));
 function run(cmd,args,cwd=tmp){return execFileSync(cmd,args,{cwd,stdio:"inherit"});}
 function pack(spec,folder){

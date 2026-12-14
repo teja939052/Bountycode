@@ -212,6 +212,14 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
       if (build.profile && typeof build.profile === "object") Object.assign(profile.phases, build.profile);
       if (!build.module) { result(1,build.compileOutput||"Compilation failed"); return; }
+      if (type==="compile-only") {
+        const bytes=build.outputBytes;
+        if(!(bytes instanceof Uint8Array)||bytes.length<8||bytes.length>8*1024*1024)throw Error("Compiled program exceeds browser practice bounds");
+        active=false;
+        send({type:"runtime-profile",language,phases:profile.phases});
+        send({type:"compiled-program",bytes},[bytes.buffer]);
+        return;
+      }
       const out = new TextDecoder(), err = new TextDecoder();
       const fds = [new OpenFile(new File(new TextEncoder().encode(stdin))),
         new ConsoleStdout(b=>append("stdout",out.decode(b,{stream:true}))),

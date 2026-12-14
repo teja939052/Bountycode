@@ -214,7 +214,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, })
     const module = await WebAssembly.compile(output);
     stage("output:wasm-ready");
     profile.outputWasmCompileMs = Math.round(performance.now() - wasmCompileStart);
-    return { compileOutput: stderr, module, profile };
+    return { compileOutput: stderr, module, profile, outputBytes: output.slice() };
 }
 `;
   writeFileSync(path, source.slice(0, start) + "import {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\n" + replacement + source.slice(end));

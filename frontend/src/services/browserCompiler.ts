@@ -161,6 +161,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let lifecycleTimer: number | undefined;
     let executionTimer: number | undefined;
     let executionPhaseStarted = false;
+    let ccSplitWorkers = false;
     const cleanup = (removeFrame = false) => {
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
       if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
@@ -182,6 +183,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
       if (!message || message.protocol !== "bountyforge-v1") return;
       if (message.type === "ready" && !sent) {
         sent = true;
+        ccSplitWorkers = (language === "c" || language === "cpp") && message.ccSplitWorkers === true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         lifecycleTimer = window.setTimeout(() => finish(new Error("The browser runtime exceeded its preparation deadline. Your code is saved; try again.")), 240000);
         frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "run", id, language, code, stdin }, origin);
@@ -190,14 +192,14 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
         catch (error) { finish(error instanceof Error ? error : new Error("Invalid compiler result")); }
       } else if (sent && message.id === id && message.type === "unavailable") {
         onPhase?.("failed");
-        finish(new Error("Browser runtime unavailable. Your code is saved; try again or use an external compiler."));
+        finish(new Error("Browser runtime unavailable. Your code is saved; try again."));
       } else if (sent && message.id === id && message.type === "phase") {
         onPhase?.(message.phase as RuntimePhase);
         if ((message.phase === "executing" || message.phase === "running") && !executionPhaseStarted) {
           executionPhaseStarted = true;
           if (lifecycleTimer !== undefined) clearTimeout(lifecycleTimer);
           if (executionTimer !== undefined) clearTimeout(executionTimer);
-          executionTimer = window.setTimeout(() => finish(new Error("Program execution timed out. Stop the run and try a smaller program.")), 10000);
+          executionTimer = window.setTimeout(() => finish(new Error("Program execution timed out. Stop the run and try a smaller program.")), ccSplitWorkers ? 12000 : 10000);
         }
       } else if (sent && message.id === id && message.type === "runtime-progress" &&
           Number.isInteger(message.loaded) && Number.isInteger(message.total) && message.loaded >= 0 && message.loaded <= message.total) {
