@@ -55,6 +55,7 @@ addEventListener("message", (event) => {
       else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
       else if (data?.type === "runtime-metrics") send(origin, {id:m.id, ...data});
       else if (data?.type === "runtime-profile") send(origin, {id:m.id, ...data});
+      else if (data?.type === "runtime-stage" && typeof data.stage==="string" && data.stage.length<=100 && Number.isFinite(data.elapsedMs)) send(origin, {id:m.id, ...data});
       else if (data?.type === "phase") send(origin, {id:m.id, type:"phase", phase:data.phase});
       else if (data?.type === "running") {
         clearTimeout(timer);

@@ -150,6 +150,7 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
     }});
   };
   let running = false;
+  const stage = name => send({type:"runtime-stage",language,stage:name,elapsedMs:Math.round(performance.now()-start)});
   try {
     send({type:"phase", phase:"initializing"});
     if (language === "python") {
@@ -191,18 +192,22 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
     } else if (language === "c" || language === "cpp") {
       send({type:"phase", phase:"downloading"});
       const chunkStart = performance.now();
+      stage("chunk-manifest:fetch");
       await installChunkedRuntimeFetch();
+      stage("chunk-manifest:ready");
       profile.phases.chunkAndIntegrityMs = Math.round(performance.now() - chunkStart);
       send({type:"phase", phase:"compiling"});
       const reused = Boolean(browserCcPromise && wasiPromise);
       const moduleStart = performance.now();
       browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
       wasiPromise ||= import("./vendor/wasi/dist/index.js");
+      stage("modules:import");
       const [{compile},{WASI,File,OpenFile,ConsoleStdout}] = await Promise.all([browserCcPromise, wasiPromise]);
+      stage("modules:ready");
       profile.phases.moduleInitializationMs = Math.round(performance.now() - moduleStart);
       send({type:"runtime-metrics", language, reused, initializationCount:reused ? 0 : 1});
       const compileStart = performance.now();
-      const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",
+      const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,
         flags:language==="c"?["-std=c17","-O0","-Wl,--max-memory=67108864"]:["-std=c++17","-O0","-fno-exceptions","-Wl,--max-memory=67108864"]});
       profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
       if (build.profile && typeof build.profile === "object") Object.assign(profile.phases, build.profile);
@@ -212,7 +217,9 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
         new ConsoleStdout(b=>append("stdout",out.decode(b,{stream:true}))),
         new ConsoleStdout(b=>append("stderr",err.decode(b,{stream:true})))];
       const wasi = new WASI([],[],fds);
+      stage("guest:instantiate");
       const instance = await WebAssembly.instantiate(build.module,{wasi_snapshot_preview1:wasi.wasiImport});
+      stage("guest:ready");
       running = true; send({type:"phase", phase:"executing"}); send({type:"running"});
       const status = wasi.start(instance);
       append("stdout",out.decode()); append("stderr",err.decode());

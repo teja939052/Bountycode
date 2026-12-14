@@ -70,7 +70,7 @@ try {
   pack("browsercc@0.1.1","browsercc");
   // BrowserCC hardcodes the clang++ driver even for .c input. Select driver mode explicitly.
   const cc=join(host,"vendor/browsercc/dist/index.js");
-  patchBrowserCc(cc);
+  patchBrowserCc(cc,{serialInit:process.env.BOUNTYFORGE_BROWSERCC_SERIAL_INIT==="true"});
   const patched=readFileSync(cc,"utf8").replace(/clang\.callMain\(\[inputName,\s*\.\.\.flags,\s*["\']-###["\']\]\)/,'clang.callMain(["-x", inputName.endsWith(".c") ? "c" : "c++", inputName, ...flags, "-###"])');
   if(patched===readFileSync(cc,"utf8")) throw new Error("BrowserCC driver patch anchor changed");
   writeFileSync(cc,patched);
