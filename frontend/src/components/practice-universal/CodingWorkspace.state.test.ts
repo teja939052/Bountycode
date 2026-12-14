@@ -17,6 +17,16 @@ describe("coding workspace state boundaries", () => {
     expect(starter).not.toContain("public class Main");
   });
 
+  it("generates templates matching free and static receiver contracts",()=>{
+    const contract={name:"values",parameters:["int[]"],returns:"int[]",receiver:"free"};
+    const cpp=functionStarter("cpp",contract);
+    expect(cpp).toContain("std::vector<int> values(");
+    expect(cpp).not.toContain("class Solution");
+    expect(functionStarter("cpp",{...contract,receiver:"static"})).toContain("static std::vector<int> values(");
+    expect(functionStarter("java",{...contract,receiver:"static"})).toContain("public static int[] values(");
+    expect(functionStarter("java",{...contract,receiver:"static"})).toContain("return new int[0];");
+    expect(functionStarter("c",contract)).toBeNull();
+  });
   it("rejects results from an older execution generation", () => {
     expect(isCurrentExecution(3, 3)).toBe(true);
     expect(isCurrentExecution(2, 3)).toBe(false);
