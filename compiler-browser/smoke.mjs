@@ -221,7 +221,7 @@ try {
         ["cc:warm-error-recovery",code,stdin,good(expected)],
         ["cc:warm-infinite loop",loops[language],"",r=>{assert.equal(r.success,false);assert.equal(r.exit_code,124);}],
         [expectCcSplit?"cc:warm-after-timeout":"cc:replacement-after-timeout",code,stdin,good(expected)],
-        ["cc:warm-replacement",edited,"41\n",good("43")]
+        ["cc:warm-replacement",expectCcSplit?(language==="c"?code.replace("*p+1","*p+3"):code.replace("{x,42}","{x,44}")):edited,"41\n",good(expectCcSplit?"44":"43")]
       ];
       for(const test of cases)schedule.push({test,repetition:1});
     }else if(mode==="java-parity"){
@@ -283,7 +283,7 @@ try {
         if(ccWarm&&expectCcSplit){
           if(label==="cc:warm-infinite loop")assert.equal(result.cc_guest_timeout,true,"Expected isolated guest timeout");
           if(["cc:warm-changed-stdin","cc:warm-isolation-repeat","cc:warm-after-timeout"].includes(label))assert.equal(runEvidence.profile?.programCacheHit,1,"Expected cached program bytecode");
-          if(label==="cc:warm-edited-source")assert.equal(runEvidence.profile?.programCacheHit,0,"Edited source must compile");
+          if(label==="cc:warm-edited-source"||label==="cc:warm-replacement"){assert.equal(runEvidence.profile?.programCacheHit,0,"Edited source must compile");assert.ok(Number.isFinite(runEvidence.profile?.browserccCompileAndLinkMs),"Missing actual compiler timing");}
           if(result.success&&runEvidence.profile?.programCacheHit===1)assert.equal(runEvidence.profile?.browserccCompileAndLinkMs,undefined,"Cached program must bypass toolchain");
         }
         if(ccWarm&&label.startsWith("cc:warm-")&&result.success){

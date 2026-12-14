@@ -24,17 +24,21 @@ addEventListener("message", (event) => {
   }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "prefetch" && ["c","cpp"].includes(m.language) && typeof m.id === "string") {
     const origin = event.origin;
+    active=true;
+    let target,settled=false,timer;
+    const complete=ok=>{if(settled)return;settled=true;clearTimeout(timer);active=false;if(target){target.onmessage=null;target.onerror=target.onmessageerror=null;}if(!ok){if(splitCc)discardCcCompiler();else{worker?.terminate();worker=undefined;}}send(origin,{id:m.id,type:ok?"prefetch-ready":"prefetch-failed",language:m.language});};
     try {
       if (splitCc) ccCompiler??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
       else worker??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
-      const target=splitCc?ccCompiler:worker;
+      target=splitCc?ccCompiler:worker;
+      timer=setTimeout(()=>complete(false),240000);
       target.onmessage = ({data}) => {
-        if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") send(origin, {id:m.id, ...data});
+        if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") complete(data.type==="prefetch-ready");
         else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
       };
-      target.onerror = () => { if(splitCc)discardCcCompiler();else{worker?.terminate();worker=undefined;} send(origin, {id:m.id, type:"prefetch-failed"}); };
+      target.onerror=target.onmessageerror=()=>complete(false);
       target.postMessage({type:"prefetch", language:m.language});
-    } catch { send(origin, {id:m.id, type:"prefetch-failed"}); }
+    } catch { complete(false); }
     return;
   }
   if (active || event.source !== parent || !isAllowedParent(event.origin) ||

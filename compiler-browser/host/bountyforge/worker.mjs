@@ -235,6 +235,7 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
     } else { active = false; send({type:"unavailable"}); }
   } catch(error) {
     if (running) { stderr=(stderr+"\n"+String(error)).slice(0,CAP); result(1); }
+    else if (type==="compile-only") {active=false;send({type:"unavailable"});}
     else if (language === "c" || language === "cpp") result(1,String(error));
     else { active = false; send({type:"unavailable"}); }
   }
