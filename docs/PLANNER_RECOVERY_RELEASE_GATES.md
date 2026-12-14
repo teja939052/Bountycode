@@ -23,3 +23,10 @@ Run `python -m scripts.release_preflight --output question-release-preflight.jso
 
 ## Required before production cutover
 Green focused and full backend/frontend CI; verify installed identities, release inventory, authenticated Today and Week, beginner lesson handoff, independent check and prerequisite unlock, practice launch, review and repair; measure actual live latency. Do not report working daily plans merely because a request returns HTTP 200. No draft publication, no forced upfront diagnostic, and no simulated mastery.
+
+
+## 2026-12-14 production recovery follow-up
+- Read-only production inspection: 470 active skill identities, zero question_metadata, zero learner_skill_state, zero repair_missions. Main's Kinetic approval manifest has zero entries. These are separate release prerequisites, not scheduler bugs. Do not promote drafts or create synthetic evidence to hide the gap.
+- Render was serving fe6b1aeb while main was 1173bfdc; auto deploy disabled, free Singapore instance. Verify the exact tested release commit and distinguish cold-start latency from warm service latency.
+- Dashboard priority: Today first, then secondary requests; Week requested on disclosure; deadline-bound reads and explicit errors; no automatic mutation replay. Regression tests cover cancellation, response envelopes, account transitions and earliest due-review ordering.
+- Remaining release gate: independently review and approve a small cross-language beginner lesson cohort; reconcile skill identities; use the existing per-item question release operator for guided practice and six distinct reserved checks per prerequisite skill. Validate actual authenticated launch/submit/replan, not just 200. Measure mobile LCP/INP and warm/cold endpoint p50/p95 under concurrent load before production cutover.

@@ -52,6 +52,12 @@ class SkillRepository(RepositoryBase):
         result = await self.session.execute(select(Skill).where(Skill.id == skill_id))
         return result.scalar_one_or_none()
 
+    async def get_by_ids(self, skill_ids: List[UUID]) -> List[Skill]:
+        if not skill_ids:
+            return []
+        result = await self.session.execute(select(Skill).where(Skill.id.in_(set(skill_ids))))
+        return result.scalars().all()
+
     async def get_by_name(self, name: str) -> Optional[Skill]:
         result = await self.session.execute(select(Skill).where(Skill.name == name))
         return result.scalar_one_or_none()

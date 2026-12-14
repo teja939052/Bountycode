@@ -26,6 +26,16 @@ describe("request isolation",()=>{
   await expect(requestWithRetry("/api/v1/study/today",{timeoutMs:10})).rejects.toMatchObject({status:408});
   expect(fetcher).toHaveBeenCalledTimes(1);
  });
+ it("does not treat an HTTP 200 failure envelope as successful data",async()=>{
+  vi.stubGlobal("fetch",vi.fn().mockResolvedValue(response({success:false,data:null,error:{message:"Plan unavailable"}})));
+  await expect(requestWithRetry("/api/v1/study/today")).rejects.toThrow("Plan unavailable");
+ });
+ it("returns at the deadline even if a transport ignores cancellation",async()=>{
+  const fetcher=vi.fn(()=>new Promise<Response>(()=>{}));
+  vi.stubGlobal("fetch",fetcher);
+  await expect(requestWithRetry("/api/v1/study/today",{timeoutMs:10})).rejects.toMatchObject({status:408});
+  expect(fetcher).toHaveBeenCalledTimes(1);
+ });
  it("does not return data after the auth token changes",async()=>{
   let finish!: (r:Response)=>void;
   const fetcher=vi.fn(()=>new Promise<Response>(resolve=>{finish=resolve}));

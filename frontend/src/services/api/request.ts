@@ -250,8 +250,17 @@ export async function requestWithRetry<T = any>(
   else caller?.addEventListener("abort", cancel, { once: true });
   let timedOut = false;
   const timer = setTimeout(() => { timedOut = true; controller.abort(); }, deadline);
+  let rejectAbort: (() => void) | undefined;
+  const aborted = new Promise<never>((_resolve, reject) => {
+    rejectAbort = () => reject(new DOMException("Request aborted", "AbortError"));
+    if (controller.signal.aborted) rejectAbort();
+    else controller.signal.addEventListener("abort", rejectAbort, { once: true });
+  });
   try {
-    return await performRequest<T>(endpoint, { ...requestOptions, signal: controller.signal }, maxRetries);
+    return await Promise.race([
+      aborted,
+      performRequest<T>(endpoint, { ...requestOptions, signal: controller.signal }, maxRetries),
+    ]);
   } catch (error) {
     if (timedOut && !caller?.aborted) {
       const err = new Error("The API is taking longer than expected. Your connection or the server may be starting; please retry.") as ApiError;
@@ -261,6 +270,7 @@ export async function requestWithRetry<T = any>(
     throw error;
   } finally {
     clearTimeout(timer);
+    if (rejectAbort) controller.signal.removeEventListener("abort", rejectAbort);
     caller?.removeEventListener("abort", cancel);
   }
 }
@@ -328,6 +338,12 @@ async function performRequest<T>(
         const raw: T = await response.json();
         if (options.signal?.aborted) throw new DOMException("Request aborted", "AbortError");
         if (getAuthToken() !== requestToken) throw new Error("Session changed; retry the request.");
+        if (raw && typeof raw === "object" && "success" in raw && raw.success === false) {
+          const envelope = raw as { error?: { message?: unknown }; detail?: unknown };
+          const err = new Error(normalizeDetail(envelope.error?.message) || normalizeDetail(envelope.detail) || "The API reported a failed operation.") as ApiError;
+          err.status = response.status;
+          throw err;
+        }
         const data =
           raw &&
           typeof raw === "object" &&
