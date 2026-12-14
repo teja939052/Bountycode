@@ -63,7 +63,8 @@ const launchOptions={headless:true,args:process.env.BROWSER_IGNORE_CERT_ERRORS==
 if(process.env.BOUNTYFORGE_EXECUTABLE_PATH) launchOptions.executablePath=process.env.BOUNTYFORGE_EXECUTABLE_PATH;
 if(browserName==="msedge"||browserName==="chrome") launchOptions.channel=browserName;
 const browser=await browserType.launch(launchOptions);
-const page=await browser.newPage();
+const context=await browser.newContext({ignoreHTTPSErrors:ignoredCertificateErrors});
+const page=await context.newPage();
 // Independent Node clock: renderer timers and page.evaluate may stall together.
 // This watchdog is certification infrastructure, NOT evidence of guest cancellation.
 page.on("console",msg=>{
