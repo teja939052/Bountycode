@@ -99,7 +99,7 @@ import {
   ApplicationTracker,
   Analytics,
   Enterprise,
-  Compiler,
+  PublicCompiler,
   SolveProblem,
   ForgotPassword,
   ResetPassword,
@@ -211,6 +211,9 @@ function AnimatedRoutes() {
       <Route path="/auth/callback" element={<SupabaseAuthCallback />} />
       <Route path="/auth/link-account" element={<LinkLegacyAccount />} />
        <Route path="/security/mfa" element={<ProtectedRoute><SecurityMFA /></ProtectedRoute>} />
+      <Route path="/compiler" element={<PublicCompiler />} />
+      <Route path="/compiler/:language" element={<PublicCompiler />} />
+      <Route path="/compiler/:language/examples" element={<PublicCompiler />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 <Route path="/pricing" element={<Pricing />} />
@@ -566,14 +569,6 @@ function AnimatedRoutes() {
           }
         />
         <Route
-          path="/compiler"
-          element={
-            <FeatureErrorBoundary featureName="Compiler">
-              <Compiler />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
           path="/playground"
           element={
             <FeatureErrorBoundary featureName="Compiler">
@@ -802,7 +797,7 @@ function PageSuspense({ children }) {
 function AppContent() {
   const launchLocation = useLocation();
   const signedIn = useAuthStore(s => Boolean(s.user));
-  const focusedLaunch = signedIn || ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname) || launchLocation.pathname.startsWith("/prepare");
+  const focusedLaunch = signedIn || ["/", "/login", "/register", "/onboarding", "/demo/journey", "/dashboard"].includes(launchLocation.pathname) || launchLocation.pathname.startsWith("/prepare") || launchLocation.pathname === "/compiler" || launchLocation.pathname.startsWith("/compiler/");
   const { showXP, showLevelUp, showStreakCeremony, showBadgeUnlock, play } =
     useJuice();
   const [xpPopup, setXpPopup] = useState({

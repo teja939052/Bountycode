@@ -35,7 +35,7 @@ import {
   PlacementDrives,
   CareerProfile,
   ApplicationTracker,
-  Compiler,
+  PublicCompiler,
   SolveProblem,
   ForgotPassword,
   ResetPassword,
@@ -117,6 +117,9 @@ export function AnimatedRoutes() {
       <Route path="/" element={<Landing />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/compiler" element={<PublicCompiler />} />
+      <Route path="/compiler/:language" element={<PublicCompiler />} />
+      <Route path="/compiler/:language/examples" element={<PublicCompiler />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/pricing" element={<Pricing />} />
@@ -457,14 +460,6 @@ export function AnimatedRoutes() {
           element={
             <FeatureErrorBoundary featureName="Question Bank">
               <SolveProblem />
-            </FeatureErrorBoundary>
-          }
-        />
-        <Route
-          path="/compiler"
-          element={
-            <FeatureErrorBoundary featureName="Compiler">
-              <Compiler />
             </FeatureErrorBoundary>
           }
         />

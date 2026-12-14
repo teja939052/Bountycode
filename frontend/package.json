@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender-compiler.mjs",
     "preview": "vite preview",
     "smoke": "node scripts/smoke.mjs",
     "check:ts": "tsc --noEmit",

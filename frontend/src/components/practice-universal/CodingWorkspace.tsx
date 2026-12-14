@@ -8,9 +8,13 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
+import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "@/services/browserCompiler";
+import { parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
 import CaptainBytePanel from "@/components/captain-byte/CaptainBytePanel";
+import useAuthStore from "@/store/authStore";
+import { draftKey, functionStarter, isCurrentExecution, LANGUAGE_STARTERS, normalizeVerifiedSubmission, readDrafts } from "./workspaceState";
 
 // ─── Code Editor Component ─────────────────────────────────────────────
 
@@ -63,23 +67,28 @@ export function CodeEditor({
           <div className="w-2 h-2 rounded-full bg-brand-green/80"></div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-[10px] font-mono text-brand-muted uppercase">{language.toUpperCase()}</span>
+          {onLanguageChange ? <select aria-label="Programming language" value={language} onChange={(e) => onLanguageChange(e.target.value)} className="rounded border border-brand-primary/15 bg-white px-2 py-1 text-[10px] font-mono text-brand-muted uppercase">
+            {languages.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select> : <span className="text-[10px] font-mono text-brand-muted uppercase">{language.toUpperCase()}</span>}
         </div>
       </div>
 
-      {/* Editor area */}
-      <div className="flex-1 p-3 font-mono text-sm text-text-primary bg-white overflow-auto" style={{ fontSize }}>
-        {code.split("\n").map((line, i) => (
-          <div key={i} className="flex" style={{ lineHeight: "1.5" }}>
-            {showLineNumbers && (
-              <span className="w-5 text-right pr-2 text-brand-muted select-none">{i + 1}</span>
-            )}
-            <span onChange={handleChange} contentEditable={!readOnly} className="block">
-              {line === "" ? <span className="text-transparent"> </span> : line}
-            </span>
-          </div>
-        ))}
-        {code.split("\n").length === 0 && <div className="text-brand-muted text-xs italic">Start typing your code here...</div>}
+      {/* A controlled textarea is intentional: contentEditable spans do not emit
+          React change events reliably and used to lose student edits on rerender. */}
+      <div className="flex-1 flex min-h-0 bg-white">
+        {showLineNumbers && <pre aria-hidden="true" className="select-none overflow-hidden border-r border-brand-primary/5 px-2 py-3 text-right font-mono text-xs leading-6 text-brand-muted">{code.split("\n").map((_, i) => `${i + 1}\n`)}</pre>}
+        <textarea
+          ref={editorRef}
+          aria-label={`${language} source code`}
+          value={code}
+          onChange={handleChange}
+          readOnly={readOnly}
+          spellCheck={false}
+          wrap={wrapLines ? "soft" : "off"}
+          placeholder="Start typing your code here..."
+          className="min-h-[18rem] flex-1 resize-none overflow-auto bg-white p-3 font-mono text-sm leading-6 text-text-primary outline-none"
+          style={{ fontSize }}
+        />
       </div>
     </div>
   );
@@ -203,9 +212,15 @@ interface CodingWorkspaceProps {
     constraints: string[];
     examples: Array<{ input: string; output: string }>;
     functionName?: string;
+    browserFunction?: unknown;
     difficulty?: string;
     canonicalSkillId?: string;
     questionId?: string;
+    draftId?: string;
+    maxAttempts?: number;
+    hints?: Array<{ level: number; text: string }>;
+    lockLanguage?: boolean;
+    allowVerifiedSubmit?: boolean;
   };
   studentState?: {
     attempts: number;
@@ -213,52 +228,161 @@ interface CodingWorkspaceProps {
     timeSpentSeconds: number;
   };
   onSubmit: (result: { code: string; language: string; score: number; passed: boolean; results: any[] }) => void;
+  onVerifiedSubmit?: (result: { code: string; language: string }) => Promise<{ score: number; passed: boolean; results: any[] }>;
   onHint: (level: number) => void;
   onComplete: (result: { score: number; passed: boolean; evidence: Record<string, any> }) => void;
 }
 
-export default function CodingWorkspace({
+export default function CodingWorkspace(props: CodingWorkspaceProps) {
+  const userId=useAuthStore(state=>state.user?.id);
+  const c=props.configuration;
+  const identity=JSON.stringify([userId??null,c.questionId??c.draftId??c.problemTitle,c.language,functionStarter(c.language,c.browserFunction)??c.starterCode]);
+  return <CodingWorkspaceSession key={identity} {...props} />;
+}
+
+function CodingWorkspaceSession({
   configuration,
   studentState,
   onSubmit,
+  onVerifiedSubmit,
   onHint,
   onComplete,
 }: CodingWorkspaceProps) {
   const { starterCode, language, testCases, problemTitle, problemStatement, constraints, examples, functionName } = configuration;
-  const [code, setCode] = useState(starterCode);
+  const userId = useAuthStore((state) => state.user?.id);
+  const draftIdentity = configuration.questionId ?? configuration.draftId;
+  const contractStarter = functionStarter(language, configuration.browserFunction);
+  const initialStarter = contractStarter ?? starterCode;
+  const [code, setCode] = useState(()=>readDrafts(userId,draftIdentity)[language]??initialStarter);
   const [currentLanguage, setCurrentLanguage] = useState(language);
+  const [drafts, setDrafts] = useState<Record<string, string>>(() => ({ ...readDrafts(userId, draftIdentity), [language]: readDrafts(userId, draftIdentity)[language] ?? initialStarter }));
   const [running, setRunning] = useState(false);
+  const [runtimeStatus,setRuntimeStatus]=useState("");
   const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
   const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
+  const [attemptCount, setAttemptCount] = useState(studentState?.attempts ?? 0);
+  const [hintLevel, setHintLevel] = useState(studentState?.hintsUsed ?? 0);
   const timeStarted = useRef<number | null>(null);
+  const [runError, setRunError] = useState("");
+  const [localPractice, setLocalPractice] = useState(false);
+  const [customInput, setCustomInput] = useState("");
+  const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const executionVersionRef = useRef(0);
+  const submissionInFlightRef = useRef(false);
+
+  // Identity changes remount this session. Old async work cannot mutate a new
+  // question or write an old draft into a different user's storage key.
+  useEffect(()=>()=>{executionVersionRef.current+=1;abortRef.current?.abort();abortRef.current=null;},[]);
+  const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
+  useEffect(()=>{
+    if(externalAttempts!==undefined)setAttemptCount(n=>Math.max(n,externalAttempts));
+    if(externalHints!==undefined)setHintLevel(n=>Math.max(n,externalHints));
+  },[externalAttempts,externalHints]);
+  const draftRef=useRef(drafts);
+  const saveDraft=useCallback((next:Record<string,string>)=>{
+    draftRef.current=next;setDrafts(next);
+    const key=draftKey(userId,draftIdentity);
+    if(key){try{window.localStorage.setItem(key,JSON.stringify(next));}catch{}}
+  },[userId,draftIdentity]);
+  const editCode=(next:string)=>{
+    setCode(next);saveDraft({...draftRef.current,[currentLanguage]:next});
+  };
 
   const handleRun = useCallback(async () => {
     if (!timeStarted.current) timeStarted.current = Date.now();
     setRunning(true);
+    const version = ++executionVersionRef.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
-      const data = await api.executeCompilerTestCases({
+      setRunError("");
+      setResults([]);
+      const contract = parseFunctionContract(configuration.browserFunction);
+      const local = browserCompilerEnabled(currentLanguage);
+      if(local&&functionName&&(!contract||contract.name!==functionName||!supportsFunctionContract(currentLanguage,contract)))throw new Error("This signature is not supported by browser practice. Verified submission remains available.");
+      setLocalPractice(local);
+      setRuntimeStatus(local?"Preparing browser compiler…":"Running practice tests…");
+      const data: any = local
+        ? await runBrowserTests(currentLanguage, code, testCases, controller.signal, functionName ? contract! : undefined,(phase,index,total)=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(`Test ${index}/${total}: ${phase}`);})
+        : await api.executeCompilerTestCases({
         code,
         language: currentLanguage,
         test_cases: testCases.map((tc) => ({ input: tc.input, expected: tc.expected })),
         timeout: 10,
       });
-      setResults(data.results || []);
+      if (!isCurrentExecution(version, executionVersionRef.current)) return;
+      setResults((data.results || []).map((r: any) => ({...r, executionTime:Number(r.executionTime ?? r.execution_time ?? 0)})));
     } catch (err: any) {
-      console.error(err);
+      if (isCurrentExecution(version, executionVersionRef.current)) {
+        setRunError(err?.message || "Practice execution failed");
+      }
     } finally {
-      setRunning(false);
+      if(abortRef.current===controller)abortRef.current=null;
+      if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
     }
-  }, [code, currentLanguage, testCases]);
+  }, [code, currentLanguage, testCases, functionName, configuration.browserFunction]);
+
+  const handleCustomRun = useCallback(async () => {
+    setRunning(true);
+    const version = ++executionVersionRef.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    try {
+      setCustomOutput(null);setRuntimeStatus("Preparing execution…");
+      const result = browserCompilerEnabled(currentLanguage)
+        ? await runBrowserCode(currentLanguage, code, customInput, controller.signal,undefined,phase=>{if(isCurrentExecution(version,executionVersionRef.current))setRuntimeStatus(phase);})
+        : await api.compiler.executeCode({ code, language: currentLanguage, stdin: customInput, timeout: 10 });
+      if (!isCurrentExecution(version, executionVersionRef.current)) return;
+      const output = result as any;
+      setCustomOutput({ stdout: output.stdout || "", stderr: output.stderr || "", error: output.compile_error });
+    } catch (err: any) {
+      if (isCurrentExecution(version, executionVersionRef.current)) {
+        setCustomOutput({ stdout: "", stderr: "", error: err?.message || "Custom run failed" });
+      }
+    } finally {
+      if(abortRef.current===controller)abortRef.current=null;
+      if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
+    }
+  }, [code, currentLanguage, customInput]);
+
+  const handleCancel = useCallback(() => {
+    if(!abortRef.current)return;
+    executionVersionRef.current+=1;
+    abortRef.current.abort();abortRef.current=null;
+    setRunning(false);setRuntimeStatus("");setRunError("Practice run cancelled.");
+  }, []);
+
+  const handleLanguageChange = useCallback((nextLanguage: string) => {
+    if(submissionInFlightRef.current||nextLanguage===currentLanguage)return;
+    abortRef.current?.abort();abortRef.current=null;
+    executionVersionRef.current += 1;
+    setRunning(false);setRuntimeStatus("");setRunError("");
+    saveDraft({...draftRef.current,[currentLanguage]:code});
+    setCurrentLanguage(nextLanguage);
+    setCode(drafts[nextLanguage] ?? (nextLanguage === language ? initialStarter : functionStarter(nextLanguage, configuration.browserFunction) ?? LANGUAGE_STARTERS[nextLanguage] ?? ""));
+    setResults([]);
+    setSubmissionResult(null);
+    setCustomOutput(null);
+  }, [code, currentLanguage, drafts, language, initialStarter, configuration.browserFunction,saveDraft]);
 
   const handleSubmit = useCallback(async () => {
+    if (configuration.allowVerifiedSubmit === false || abortRef.current) return;
+    if (submissionInFlightRef.current || submissionResult?.passed || (configuration.maxAttempts !== undefined && attemptCount >= configuration.maxAttempts)) return;
+    submissionInFlightRef.current = true;
     setRunning(true);
+    const version = ++executionVersionRef.current;
     try {
-      const data = await api.questions.submitCode("current-problem", { code, language: currentLanguage });
-      const result = {
-        score: data.score ?? 0,
-        passed: data.passed ?? false,
-        results: data.test_results || [],
-      };
+      const data = onVerifiedSubmit
+        ? await onVerifiedSubmit({ code, language: currentLanguage })
+        : configuration.questionId
+          ? await api.questions.submitCode(configuration.questionId, { code, language: currentLanguage })
+          : (() => { throw new Error("This practice item has no canonical question ID or verified submit handler."); })();
+      if (!isCurrentExecution(version, executionVersionRef.current)) return;
+      const result = normalizeVerifiedSubmission(data);
+      setAttemptCount((count) => count + 1);
       setSubmissionResult(result);
       onSubmit?.({ code, language: currentLanguage, score: result.score, passed: result.passed, results: result.results });
       onComplete?.({
@@ -269,18 +393,22 @@ export default function CodingWorkspace({
           language: currentLanguage,
           testResults: result.results,
           timeSpent: timeStarted.current ? Math.floor((Date.now() - timeStarted.current) / 1000) : 0,
-          attempts: studentState?.attempts ?? 1,
-          hintsUsed: studentState?.hintsUsed ?? 0,
+          attempts: attemptCount + 1,
+          hintsUsed: hintLevel,
         },
       });
     } catch (err: any) {
-      console.error(err);
+      if (isCurrentExecution(version, executionVersionRef.current)) {
+        setRunError(err?.detail || err?.message || "Verified submission failed. Your draft is saved; try again.");
+      }
     } finally {
-      setRunning(false);
+      submissionInFlightRef.current = false;
+      if (isCurrentExecution(version, executionVersionRef.current)) setRunning(false);
     }
-  }, [code, currentLanguage, studentState, onSubmit, onComplete]);
+  }, [code, currentLanguage, configuration.allowVerifiedSubmit, configuration.questionId, configuration.maxAttempts, attemptCount, hintLevel, submissionResult?.passed, studentState, onSubmit, onComplete, onVerifiedSubmit]);
 
   const handleHint = useCallback((level: number) => {
+    setHintLevel((current) => Math.max(current, level));
     onHint?.(level);
   }, [onHint]);
 
@@ -288,6 +416,9 @@ export default function CodingWorkspace({
 
   return (
     <div className="flex flex-col h-full gap-3 rounded-2xl border border-brand-primary/10 bg-white shadow-soft-lg overflow-hidden">
+      {runtimeStatus && <p role="status" aria-live="polite" className="text-xs text-text-muted px-4">{runtimeStatus}</p>}
+      {runError && <p role="alert" className="text-xs text-brand-coral px-4">{runError}</p>}
+      {localPractice && <p className="text-xs text-text-muted px-4">Local practice only — Submit for verified grading.</p>}
       {/* Problem header */}
       <div className="p-4 border-b border-brand-primary/10 bg-gradient-to-r from-white to-brand-gold-pale">
         <div className="flex items-start justify-between gap-4">
@@ -334,7 +465,8 @@ export default function CodingWorkspace({
           <CodeEditor
             code={code}
             language={currentLanguage}
-            onCodeChange={setCode}
+            onCodeChange={editCode}
+            onLanguageChange={configuration.lockLanguage || submissionInFlightRef.current ? undefined : handleLanguageChange}
             fontSize={14}
             wrapLines
             showLineNumbers
@@ -350,22 +482,38 @@ export default function CodingWorkspace({
         />
       </div>
 
+      <div className="mx-4 mb-1 rounded-xl border border-brand-primary/10 bg-brand-bg/40 p-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <label htmlFor="custom-stdin" className="text-xs font-bold uppercase tracking-wider text-text-muted">Custom stdin</label>
+          <div className="flex gap-2">
+            <Button variant="outline" size="sm" onClick={handleCustomRun} disabled={running}>Run input</Button>
+            {running && abortRef.current && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-1" />Cancel</Button>}
+          </div>
+        </div>
+        <textarea id="custom-stdin" value={customInput} onChange={(e) => setCustomInput(e.target.value)} placeholder="Enter stdin for your complete program" className="mt-2 min-h-16 w-full rounded-lg border border-brand-primary/10 bg-white p-2 font-mono text-xs text-text-primary" />
+        {customOutput && <pre className="mt-2 max-h-32 overflow-auto rounded-lg bg-white p-2 font-mono text-xs text-text-primary">{customOutput.error ? `Error: ${customOutput.error}\n` : ""}{customOutput.stdout}{customOutput.stderr ? `\n${customOutput.stderr}` : ""}</pre>}
+      </div>
+
       {/* Action bar */}
       <div className="border-t border-brand-primary/10 bg-white px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-4 text-xs text-brand-muted">
-            <span>Attempts: {studentState?.attempts ?? 1}</span>
-            <span>Hints: {studentState?.hintsUsed ?? 0}</span>
+            <span>Attempts: {attemptCount}{configuration.maxAttempts !== undefined ? `/${configuration.maxAttempts}` : ""}</span>
+            <span>Hints: {hintLevel}</span>
             <span>Time: {timeSpent}s</span>
           </div>
           <div className="flex items-center gap-3">
-            <Button variant="outline" size="sm" onClick={() => setCode(starterCode)} disabled={running}>
+            <Button variant="outline" size="sm" onClick={() => editCode(currentLanguage===language?initialStarter:functionStarter(currentLanguage,configuration.browserFunction)??LANGUAGE_STARTERS[currentLanguage]??"")} disabled={running}>
               <RotateCcw size={14} />
               Reset
             </Button>
-            <Button variant="primary" size="sm" disabled={running || submissionResult?.passed} onClick={handleSubmit}>
+            {running && abortRef.current && <Button variant="outline" size="sm" onClick={handleCancel}><StopCircle size={14} className="mr-2" />Cancel</Button>}
+            <Button variant="outline" size="sm" disabled={running || hintLevel >= (configuration.hints?.length ?? 0)} onClick={() => handleHint(hintLevel + 1)}>
+              Hint
+            </Button>
+            <Button variant="primary" size="sm" disabled={configuration.allowVerifiedSubmit === false || running || submissionResult?.passed || (configuration.maxAttempts !== undefined && attemptCount >= configuration.maxAttempts)} onClick={handleSubmit}>
               {submissionResult?.passed ? <CheckCircle2 size={14} className="mr-2" /> : <ArrowRight size={14} className="mr-2" />}
-              {submissionResult?.passed ? "Solved!" : "Submit Solution"}
+              {submissionResult?.passed ? "Solved!" : configuration.allowVerifiedSubmit === false ? "Practice Only" : "Submit Solution"}
             </Button>
           </div>
         </div>
@@ -385,6 +533,12 @@ export default function CodingWorkspace({
             </span>
             <span className="text-[10px] font-mono text-brand-muted ml-auto">Score: {submissionResult.score}%</span>
           </div>
+        </div>
+      )}
+
+      {configuration.hints && hintLevel > 0 && (
+        <div className="mx-4 mb-3 rounded-xl border border-brand-primary/10 bg-brand-bg p-3 text-sm text-text-muted">
+          {configuration.hints.slice(0, hintLevel).map((hint) => <p key={hint.level}>Hint {hint.level}: {hint.text}</p>)}
         </div>
       )}
 

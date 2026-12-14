@@ -4,6 +4,7 @@ import { CheckCircle, XCircle, Terminal, Play, RefreshCw } from "lucide-react";
 import { Button } from "@/components/design-system/Button";
 import { Card } from "@/components/design-system/Card";
 import api from "@/services/api";
+import { browserCompilerEnabled, runBrowserCode } from "@/services/browserCompiler";
 
 /**
  * CodeSandbox — Code construction laboratory.
@@ -54,6 +55,8 @@ export default function CodeSandbox({
     testResults?: Array<{ passed: boolean; expected: unknown; actual: unknown }>;
   } | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [practiceRunning, setPracticeRunning] = useState(false);
+  const [practiceOutput, setPracticeOutput] = useState("");
   const [attempts, setAttempts] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [sessionIdFromProp, setSessionId] = useState<string | null>(null);
@@ -177,9 +180,17 @@ export default function CodeSandbox({
           </p>
         )}
 
+        {practiceOutput && <pre className="whitespace-pre-wrap text-xs mb-3" role="status">Local practice (ungraded):{"\n"}{practiceOutput}</pre>}
         <div className="flex gap-3">
-          <Button variant="outline" size="sm" onClick={() => {
-            setResult({ success: true, passed: true, stdout: "Code executed successfully", stderr: "", testResults: [] });
+          <Button variant="outline" size="sm" disabled={practiceRunning} onClick={async () => {
+            setPracticeRunning(true);
+            setPracticeOutput("");
+            try {
+              if (!browserCompilerEnabled(language)) throw new Error("Local practice runtime is not enabled. Submit to grade on the server.");
+              const run = await runBrowserCode(language, code);
+              setPracticeOutput((run.stdout + "\n" + (run.compile_error || run.stderr)).trim() || (run.success ? "Program finished (no output)" : "Execution failed"));
+            } catch (error) { setPracticeOutput(error instanceof Error ? error.message : "Practice unavailable"); }
+            finally { setPracticeRunning(false); }
           }}>
             <Play size={14} /> Run
           </Button>

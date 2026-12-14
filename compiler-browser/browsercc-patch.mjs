@@ -1,0 +1,231 @@
+import {readFileSync, writeFileSync} from "node:fs";
+
+// BrowserCC 0.1.1 patch. Keep this deliberately narrow: immutable WASM
+// modules and sysroot bytes are shared; every compile still receives fresh
+// Emscripten instances and fresh virtual filesystems.
+export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = null} = {}) {
+  const source = readFileSync(path, "utf8");
+  const start = source.indexOf("export async function getCompilerInvocation");
+  const end = source.indexOf("const compatibleWithPCH", start);
+  if (start < 0 || end < 0 || source.includes("const bountyForgeRuntimeCache")) {
+    throw new Error("BrowserCC 0.1.1 patch anchors changed or patch already applied");
+  }
+  const replacement = String.raw`const bountyForgeRuntimeCache = {
+    sysroot: null,
+    clangModule: null,
+    lldModule: null,
+    moduleCacheHits: 0,
+};
+const bountyForgeFetchArrayBuffer = async (url) => {
+    const response = await fetch(url);
+    if (!response.ok)
+        throw new Error("BrowserCC runtime asset unavailable: " + response.status);
+    return response.arrayBuffer();
+};
+const bountyForgeMemoize = (key, loader) => {
+    if (!bountyForgeRuntimeCache[key]) {
+        bountyForgeRuntimeCache[key] = loader().catch((error) => {
+            bountyForgeRuntimeCache[key] = null;
+            throw error;
+        });
+    }
+    return bountyForgeRuntimeCache[key];
+};
+const bountyForgeOpenModuleDb = () => new Promise((resolve) => {
+    let settled = false;
+    const finish = (db = null) => {
+        if (settled) { if (db) db.close(); return; }
+        settled = true; clearTimeout(timer); resolve(db);
+    };
+    const timer = setTimeout(() => finish(), 800);
+    try {
+        if (typeof indexedDB === "undefined") return finish();
+        const request = indexedDB.open("bountyforge-browsercc-0.1.1", 1);
+        request.onupgradeneeded = () => {
+            if (!request.result.objectStoreNames.contains("modules")) request.result.createObjectStore("modules");
+        };
+        request.onsuccess = () => finish(request.result);
+        request.onerror = request.onblocked = () => finish();
+    } catch { finish(); }
+});
+const bountyForgeModuleTransaction = async (mode, operation) => {
+    const db = await bountyForgeOpenModuleDb();
+    if (!db) return null;
+    return new Promise(resolve => {
+        let settled = false, tx, value = null;
+        const finish = (result = null) => {
+            if (settled) return;
+            settled = true; clearTimeout(timer); db.close(); resolve(result);
+        };
+        const timer = setTimeout(() => {
+            try { tx?.abort(); } catch {}
+            finish();
+        }, 800);
+        try {
+            tx = db.transaction("modules", mode);
+            const request = operation(tx.objectStore("modules"));
+            request.onsuccess = () => { value = request.result; };
+            tx.oncomplete = () => finish(value);
+            tx.onerror = tx.onabort = () => finish();
+        } catch { finish(); }
+    });
+};
+const bountyForgeStoredModule = key => bountyForgeModuleTransaction("readonly", store => store.get(key));
+const bountyForgeStoreModule = (key, module) => bountyForgeModuleTransaction("readwrite", store => store.put(module, key));
+const bountyForgeLoadModule = async (name, stage) => {
+    stage(name + ":cache-lookup");
+    const key = "browsercc-0.1.1-" + name;
+    const stored = await bountyForgeStoredModule(key);
+    if (stored instanceof WebAssembly.Module) {
+        bountyForgeRuntimeCache.moduleCacheHits += 1;
+        stage(name + ":cache-hit");
+        return stored;
+    }
+    stage(name + ":fetch");
+    const bytes = await bountyForgeFetchArrayBuffer(new URL(name, import.meta.url).href);
+    stage(name + ":wasm-compile");
+    const module = await WebAssembly.compile(bytes);
+    stage(name + ":wasm-ready");
+    void bountyForgeStoreModule(key, module).catch(() => {});
+    return module;
+};
+const bountyForgeRuntime = async (stage) => {
+    const started = performance.now();
+    bountyForgeMemoize("sysroot", async () => {
+        stage("sysroot:fetch");
+        const bytes = BOUNTYFORGE_SYSROOT ? await bountyForgeReadSysroot(await fetch(new URL(BOUNTYFORGE_SYSROOT.file, import.meta.url).href),BOUNTYFORGE_SYSROOT,stage) : await bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
+        stage("sysroot:ready");
+        return bytes;
+    });
+    if (BOUNTYFORGE_SERIAL_INIT) await bountyForgeRuntimeCache.sysroot;
+    bountyForgeMemoize("clangModule", () => bountyForgeLoadModule("clang.wasm", stage));
+    if (BOUNTYFORGE_SERIAL_INIT) await bountyForgeRuntimeCache.clangModule;
+    bountyForgeMemoize("lldModule", () => bountyForgeLoadModule("lld.wasm", stage));
+    const [sysroot, clangModule, lldModule] = await Promise.all([
+        bountyForgeRuntimeCache.sysroot,
+        bountyForgeRuntimeCache.clangModule,
+        bountyForgeRuntimeCache.lldModule,
+    ]);
+    return {
+        sysroot,
+        clangModule,
+        lldModule,
+        preparationMs: Math.round(performance.now() - started),
+        moduleCacheHits: bountyForgeRuntimeCache.moduleCacheHits,
+    };
+};
+const bountyForgeFactoryOptions = (wasmModule, thisProgram, printErr) => ({
+    thisProgram,
+    printErr,
+    bountyForgeWasmModule: wasmModule,
+});
+export async function getCompilerInvocation(inputName, inputFile, flags, runtime, stage = () => {}) {
+    stage("driver:instantiate");
+    let stderr = "";
+    const clang = await Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", (data) => {
+        stderr += data + "\n";
+    }));
+    stage("driver:ready");
+    clang.FS.writeFile(inputName, inputFile);
+    clang.FS.mkdirTree("/lib/wasm32-wasi");
+    clang.FS.mkdirTree("/include/c++/v1");
+    clang.FS.writeFile("/lib/wasm32-wasi/crt1-command.o", new Uint8Array(0));
+    clang.FS.writeFile("/lib/wasm32-wasi/crt1-reactor.o", new Uint8Array(0));
+    stage("driver:call");
+    const ret = clang.callMain([inputName, ...flags, "-###"]);
+    stage("driver:returned");
+    if (ret !== 0) {
+        console.error(stderr);
+        throw new Error("Clang driver failed with code " + ret);
+    }
+    const lines = stderr.split("\n");
+    const getArgs = (key) => {
+        const line = lines.find((line) => line.includes(key)) ?? "";
+        const args = line.match(/"([^"]*)"/g).map((s) => s.slice(1, -1)).slice(1);
+        const oIndex = args.findIndex((arg) => arg === "-o");
+        return { args, outputFileName: args[oIndex + 1] };
+    };
+    const cc1line = getArgs("-cc1");
+    const linkerLine = getArgs("wasm-ld");
+    return {
+        compilerArgs: cc1line.args,
+        compilerArtifact: cc1line.outputFileName,
+        linkerArgs: linkerLine.args,
+        linerArtifact: linkerLine.outputFileName,
+    };
+}
+export async function compile({ source, fileName, flags, extraFiles, onStage, }) {
+    const stage = name => { try { onStage?.(name); } catch {} };
+    stage(BOUNTYFORGE_SERIAL_INIT ? "startup:serial" : "startup:parallel");
+    const profile = {};
+    const runtimeStart = performance.now();
+    const runtime = await bountyForgeRuntime(stage);
+    stage("runtime:ready");
+    profile.runtimePreparationMs = Math.round(performance.now() - runtimeStart);
+    profile.wasmModuleCacheHits = runtime.moduleCacheHits;
+    let stderr = "";
+    const clangStart = performance.now();
+    const makeClang = () => { stage("clang:instantiate"); return Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", data => { stderr += data + "\n"; })).then(value => {stage("clang:ready"); return value;}); };
+    const makeLld = () => { stage("lld:instantiate"); return LLD(bountyForgeFactoryOptions(runtime.lldModule, "wasm-ld", data => { stderr += data + "\n"; })).then(value => {stage("lld:ready"); return value;}); };
+    let clangPromise, lldPromise;
+    if (!BOUNTYFORGE_SERIAL_INIT) {
+        clangPromise = makeClang(); lldPromise = makeLld();
+        // Observe early rejection even while the driver is still initializing.
+        void clangPromise.catch(() => {}); void lldPromise.catch(() => {});
+    }
+    const invocationStart = performance.now();
+    const invocation = await getCompilerInvocation(fileName, source, flags, runtime, stage);
+    profile.driverMs = Math.round(performance.now() - invocationStart);
+    let clang = await (clangPromise ?? makeClang());
+    clangPromise = null;
+    clang.FS.writeFile(fileName, source);
+    const clangSysrootStart = performance.now();
+    stage("clang:sysroot");
+    setUpSysroot(clang, runtime.sysroot, extraFiles);
+    stage("clang:sysroot-ready");
+    profile.clangSysrootMs = Math.round(performance.now() - clangSysrootStart);
+    const clangCompileStart = performance.now();
+    stage("clang:compile");
+    let exitCode = clang.callMain(invocation.compilerArgs);
+    stage("clang:compiled");
+    profile.clangCompileMs = Math.round(performance.now() - clangCompileStart);
+    if (exitCode !== 0)
+        return { compileOutput: stderr, module: null, profile };
+    const binary = clang.FS.readFile(invocation.compilerArtifact, { encoding: "binary" }).slice();
+    clang = null;
+    const lld = await (lldPromise ?? makeLld());
+    lldPromise = null;
+    lld.FS.writeFile(invocation.compilerArtifact, binary);
+    const lldSysrootStart = performance.now();
+    stage("lld:sysroot");
+    setUpSysroot(lld, runtime.sysroot, extraFiles);
+    stage("lld:sysroot-ready");
+    profile.lldSysrootMs = Math.round(performance.now() - lldSysrootStart);
+    const lldLinkStart = performance.now();
+    stage("lld:link");
+    exitCode = lld.callMain(invocation.linkerArgs);
+    stage("lld:linked");
+    profile.lldLinkMs = Math.round(performance.now() - lldLinkStart);
+    if (exitCode !== 0)
+        return { compileOutput: stderr, module: null, profile };
+    const output = lld.FS.readFile(invocation.linerArtifact, { encoding: "binary" });
+    const wasmCompileStart = performance.now();
+    stage("output:wasm-compile");
+    const module = await WebAssembly.compile(output);
+    stage("output:wasm-ready");
+    profile.outputWasmCompileMs = Math.round(performance.now() - wasmCompileStart);
+    return { compileOutput: stderr, module, profile, outputBytes: output.slice() };
+}
+`;
+  writeFileSync(path, source.slice(0, start) + "import {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\n" + replacement + source.slice(end));
+  for (const sibling of ["clang.js", "lld.js"]) {
+    const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
+    const factorySource = readFileSync(factoryPath, "utf8");
+    const anchor = 'if(Module["instantiateWasm"])';
+    if (!factorySource.includes(anchor) || factorySource.includes('Module["bountyForgeWasmModule"]')) {
+      throw new Error(`BrowserCC Emscripten ${sibling} patch anchor changed or patch already applied`);
+    }
+    const hook = 'if(Module["bountyForgeWasmModule"]){return new Promise((resolve,reject)=>{WebAssembly.instantiate(Module["bountyForgeWasmModule"],info).then(instance=>resolve(receiveInstance(instance))).catch(reason=>{readyPromiseReject(reason);reject(reason)})})}';
+    writeFileSync(factoryPath, factorySource.replace(anchor, hook + anchor));
+  }
+}

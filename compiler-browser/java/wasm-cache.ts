@@ -1,0 +1,51 @@
+// Only immutable, content-addressed WebAssembly.Module objects are retained.
+const DB = "bountyforge-java-wasm-v1";
+const BUDGET = 800;
+function open(): Promise<IDBDatabase | null> {
+  return new Promise(resolve=>{
+    let settled=false;
+    const finish=(db: IDBDatabase|null=null)=>{
+      if(settled){db?.close();return;}
+      settled=true;clearTimeout(timer);resolve(db);
+    };
+    const timer=setTimeout(()=>finish(),BUDGET);
+    try {
+      if(typeof indexedDB==="undefined"){finish();return;}
+      const req=indexedDB.open(DB,1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("modules"))req.result.createObjectStore("modules");};
+      req.onsuccess=()=>finish(req.result);
+      req.onerror=req.onblocked=()=>finish();
+    }catch{finish();}
+  });
+}
+async function transaction(mode: IDBTransactionMode, op: (store: IDBObjectStore)=>IDBRequest): Promise<unknown> {
+  const db=await open();
+  if(!db)return null;
+  return new Promise(resolve=>{
+    let settled=false, tx: IDBTransaction|undefined, value: unknown=null;
+    const finish=(result: unknown=null)=>{
+      if(settled)return;
+      settled=true;clearTimeout(timer);db.close();resolve(result);
+    };
+    const timer=setTimeout(()=>{try{tx?.abort();}catch{}finish();},BUDGET);
+    try {
+      tx=db.transaction("modules",mode);
+      const req=op(tx.objectStore("modules"));
+      req.onsuccess=()=>{value=req.result;};
+      tx.oncomplete=()=>finish(value);
+      tx.onerror=tx.onabort=()=>finish();
+    }catch{finish();}
+  });
+}
+export async function compileCachedModule(name: string, bytes: Uint8Array<ArrayBuffer>): Promise<WebAssembly.Module> {
+  let key: string|undefined;
+  try {
+    const hash=await crypto.subtle.digest("SHA-256",bytes);
+    key=name+":"+Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+    const cached=await transaction("readonly",store=>store.get(key!));
+    if(cached instanceof WebAssembly.Module)return cached;
+  }catch{/* Storage is an optimization, not a dependency. */}
+  const module=await WebAssembly.compile(bytes);
+  if(key)void transaction("readwrite",store=>store.put(module,key!)).catch(()=>{});
+  return module;
+}

@@ -47,6 +47,7 @@ import { adminContentApi, assignmentsApi } from "./adminContent.ts";
 import { metricsApi } from "./metrics.ts";
 import { flatApi } from "./flat.ts";
 import { lessonsApi } from "./lessons.ts";
+import lessonApi from "./lesson.ts";
 import { lessonRuntimeApi } from "./lessonRuntime.ts";
 import { journeyApi } from "./journey.ts";
 import { flatOverrides } from "./flatOverrides.ts";
@@ -136,6 +137,7 @@ const api = {
   ...flatApi,
   ...flatOverrides,
   lessons: lessonsApi,
+  lesson: lessonApi,
   lessonRuntime: lessonRuntimeApi,
   journey: journeyApi,
   experience: experienceApi,

@@ -5,6 +5,7 @@ import { Card, Button } from "@/components/design-system";
 import { PageShell } from "@/components/design-system/PageShell";
 import { Target, Play, RefreshCw } from "lucide-react";
 import api from "@/services/api";
+import { CodingWorkspace } from "@/components/practice-universal";
 
 /**
  * IndependentPracticePage — Page type 7: Independent practice
@@ -21,6 +22,16 @@ export interface IndependentPracticePageProps {
     expectedOutput?: string;
     starterCode?: string;
     hints: string[];
+    questionId?: string;
+    executionMode?: "standard_io" | "function";
+    functionName?: string;
+    stepId?: string;
+    stepIndex?: number;
+    browserFunction?: unknown;
+    testCases?: Array<{ input: string; expected: string }>;
+    constraints?: string[];
+    examples?: Array<{ input: string; output: string }>;
+    maxAttempts?: number;
   };
   onComplete: (correct: boolean) => void;
 }
@@ -37,10 +48,71 @@ export function IndependentPracticePage({
   const [hintLevel, setHintLevel] = useState(0);
   const [result, setResult] = useState<{ correct: boolean; explanation: string } | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [attempts, setAttempts] = useState(0);
+  const [hintsUsed, setHintsUsed] = useState(0);
 
   const isMCQ = practiceData.options && practiceData.options.length > 0;
-  const isCode = practiceData.starterCode && !isMCQ;
+  const isExecutable = Boolean(practiceData.executionMode || practiceData.questionId || practiceData.stepId || practiceData.browserFunction);
+  const isCode = isExecutable && !isMCQ;
+  const unsupportedCode = Boolean(practiceData.starterCode) && !isMCQ && !isExecutable;
   const isOutput = practiceData.expectedOutput && !isMCQ && !isCode;
+
+  if (isCode) {
+    const testCases = practiceData.testCases?.length
+      ? practiceData.testCases
+      : [{ input: "", expected: practiceData.expectedOutput || "" }];
+    const submitVerified = async ({ code: submittedCode, language: submittedLanguage }: { code: string; language: string }) => {
+      if (practiceData.questionId) {
+        const result = await api.questions.submitCode(practiceData.questionId, { code: submittedCode, language: submittedLanguage });
+        return { score: Number(result.score ?? 0), passed: Boolean(result.passed), results: result.test_results || [] };
+      }
+      if (!practiceData.stepId && !Number.isInteger(practiceData.stepIndex)) {
+        throw new Error("This independent exercise has no canonical server grading identity.");
+      }
+      if (!practiceData.functionName) {
+        throw new Error("This independent exercise has no server-owned function name.");
+      }
+      const result = await api.lesson.submitBuild(lessonId, {
+        code: submittedCode,
+        function_name: practiceData.functionName,
+        language: submittedLanguage,
+        step_id: practiceData.stepId,
+        step_index: practiceData.stepIndex,
+      });
+      return { score: Number(result.score ?? result.hidden_pass_rate ?? 0), passed: Boolean(result.passed ?? result.all_passed), results: result.results || [] };
+    };
+    return (
+      <div className="mx-auto min-h-[640px] max-w-6xl py-6">
+        <CodingWorkspace
+          configuration={{
+            questionId: practiceData.questionId,
+            draftId: `${lessonId}:${practiceData.stepId ?? practiceData.stepIndex ?? "independent"}`,
+            starterCode: practiceData.starterCode || "",
+            language,
+            testCases,
+            problemTitle: practiceData.title,
+            problemStatement: practiceData.question,
+            constraints: practiceData.constraints || [],
+            examples: practiceData.examples || [],
+            browserFunction: practiceData.browserFunction,
+            functionName: practiceData.functionName,
+            difficulty: "independent",
+            maxAttempts: practiceData.maxAttempts,
+            hints: practiceData.hints.map((text, index) => ({ level: index + 1, text })),
+          }}
+          studentState={{ attempts, hintsUsed, timeSpentSeconds: 0 }}
+          onSubmit={() => setAttempts((current) => current + 1)}
+          onVerifiedSubmit={submitVerified}
+          onHint={(level) => setHintsUsed((current) => Math.max(current, level))}
+          onComplete={(result) => onComplete(result.passed)}
+        />
+      </div>
+    );
+  }
+
+  if (unsupportedCode) {
+    return <p role="alert" className="mx-auto max-w-3xl p-6 text-sm text-brand-coral">This executable activity is missing its canonical execution contract and cannot be graded safely.</p>;
+  }
 
   const handleSubmit = async () => {
     setSubmitted(true);
@@ -55,19 +127,6 @@ export function IndependentPracticePage({
       explanation = correct
         ? "Correct output."
         : `Incorrect. Expected output: ${practiceData.expectedOutput}`;
-    } else if (isCode) {
-      try {
-        const res = await api.compiler.executeCode({
-          language,
-          code,
-        });
-        const data: any = res;
-        correct = !data.error;
-        explanation = correct ? "Code runs successfully." : data.error || "Code has errors.";
-      } catch (err: any) {
-        correct = false;
-        explanation = err?.detail || "Execution failed.";
-      }
     }
 
     setResult({ correct, explanation });

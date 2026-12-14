@@ -37,6 +37,7 @@ class BuildSubmitRequest(BaseModel):
     function_name: str = Field(..., min_length=1, max_length=64)
     language: str = Field(default="python", min_length=2, max_length=32)
     step_index: Optional[int] = None
+    step_id: Optional[str] = Field(default=None, min_length=1, max_length=128)
 
 
 class PredictRequest(BaseModel):
@@ -51,6 +52,19 @@ class AssessRequest(BaseModel):
 class CompleteRequest(BaseModel):
     score: float = Field(..., ge=0, le=100)
     time_spent_seconds: int = Field(default=0, ge=0)
+
+
+def _public_hidden_verdict(result: dict, hidden_result: dict | None, hidden_count: int) -> dict:
+    """Return visible diagnostics plus aggregate hidden-test evidence only."""
+    public = dict(result)
+    public.pop("hidden_results", None)
+    if hidden_result is not None:
+        public["hidden_test_count"] = hidden_count
+        public["hidden_passed"] = bool(hidden_result.get("all_passed", False))
+        public["hidden_pass_rate"] = float(hidden_result.get("score", 0) or 0)
+        public["all_passed"] = public["hidden_passed"]
+        public["passed"] = public["all_passed"]
+    return public
 
 
 def _service(slug: str) -> LessonService:
@@ -94,10 +108,16 @@ async def submit_build(slug: str, req: BuildSubmitRequest, user=Depends(get_curr
     lesson = svc.get_lesson()
     steps = lesson["guided_build"]["steps"]
 
-    if req.step_index is not None:
+    if req.step_id is not None:
+        step = next((candidate for candidate in steps if str(candidate.get("step_id", candidate.get("id", ""))) == req.step_id), None)
+        if step is None:
+            raise HTTPException(status_code=422, detail="Unknown lesson build step")
+    elif req.step_index is not None:
+        if req.step_index < 0 or req.step_index >= len(steps):
+            raise HTTPException(status_code=422, detail="Invalid lesson build step index")
         step = steps[req.step_index]
     else:
-        step = steps[-1]
+        raise HTTPException(status_code=422, detail="A canonical lesson build step is required")
 
     result = await svc.submit_build_step(
         user_code=req.code,
@@ -118,10 +138,7 @@ async def submit_build(slug: str, req: BuildSubmitRequest, user=Depends(get_curr
                 test_cases=step.get("hidden_test_cases", []),
                 language=req.language,
             )
-            result["hidden_pass_rate"] = hidden_result.get("score", 0)
-            result["hidden_results"] = hidden_result.get("results", [])
-            result["all_passed"] = hidden_result.get("all_passed", False)
-            result["passed"] = result["all_passed"]
+            result = _public_hidden_verdict(result, hidden_result, hidden_count)
 
     return result
 
@@ -151,10 +168,7 @@ async def submit_transfer(slug: str, req: BuildSubmitRequest, user=Depends(get_c
                 test_cases=transfer.get("hidden_test_cases", []),
                 language=req.language,
             )
-            result["hidden_pass_rate"] = hidden_result.get("score", 0)
-            result["hidden_results"] = hidden_result.get("results", [])
-            result["all_passed"] = hidden_result.get("all_passed", False)
-            result["passed"] = result["all_passed"]
+            result = _public_hidden_verdict(result, hidden_result, hidden_count)
 
     return result
 
