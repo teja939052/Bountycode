@@ -103,7 +103,11 @@ async function installChunkedRuntimeFetch() {
       if (requestUrl.origin !== self.location.origin || method !== "GET") return originalFetch(input, init);
       const assetPath = requestUrl.pathname.replace(/^\/bountyforge\//, "");
       const asset = assets.get(assetPath);
-      if (!asset) return originalFetch(input, init);
+      if (!asset) {
+        if (init?.bountyforgeExpectedSha256 !== undefined) throw Error("Compiler asset missing from verified chunk manifest");
+        return originalFetch(input, init);
+      }
+      if (init?.bountyforgeExpectedSha256 !== undefined && init.bountyforgeExpectedSha256 !== asset.sha256) throw Error("Compiler asset manifest hash differs from toolchain build");
       const conservative = conservativeNativeSchedule(globalThis.navigator);
       // Avoid materializing a second large assembled response in low-memory
       // browsers. Content-addressed chunks still use the browser HTTP cache.

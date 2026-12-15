@@ -92,10 +92,12 @@ const bountyForgeLoadModule = async (name, stage) => {
     let module;
     if (streaming) {
         stage(name + ":wasm-streaming");
-        const response = await fetch(url, {bountyforgeStreaming:true});
+        const response = await fetch(url, {bountyforgeStreaming:true,bountyforgeExpectedSha256:BOUNTYFORGE_MODULE_HASHES[name]});
         module = await WebAssembly.compileStreaming(response);
     } else {
-        const bytes = await bountyForgeFetchArrayBuffer(url);
+        const response = await fetch(url,{bountyforgeExpectedSha256:BOUNTYFORGE_MODULE_HASHES[name]});
+        if (!response.ok) throw Error("BrowserCC runtime asset unavailable: "+response.status);
+        const bytes = await response.arrayBuffer();
         stage(name + ":wasm-compile");
         module = await WebAssembly.compile(bytes);
     }

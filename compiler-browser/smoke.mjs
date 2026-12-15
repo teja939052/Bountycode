@@ -322,7 +322,7 @@ try {
         }
         if(ccWarm&&label.startsWith("cc:warm-")&&result.success){
           assert.ok(Number.isFinite(runEvidence.profile?.runtimePreparationMs),"Missing runtime preparation timing");
-          assert.ok(!runEvidence.stages.some(s=>/^(sysroot:fetch|(?:clang|lld)\.wasm:wasm-compile)$/.test(s.stage)),"Unexpected runtime initialization in retained session");
+          assert.ok(!runEvidence.stages.some(s=>/^(sysroot:fetch|(?:clang|lld)\.wasm:wasm-(?:compile|streaming))$/.test(s.stage)),"Unexpected runtime initialization in retained session");
         }
         if(staticJava&&language==="java"&&result.success&&result.class_cache_hit===0){
           assert.ok(Number.isFinite(runEvidence.profile?.staticCompileMs)&&runEvidence.profile.staticCompileMs>=0,"Missing static Java compiler timing on cache miss");

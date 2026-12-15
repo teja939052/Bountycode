@@ -15,6 +15,10 @@ const inventory = JSON.parse(readFileSync(join(input,"runtime-inventory.json")))
 const manifestPath = "bountyforge/runtime-chunks.json";
 const manifest = JSON.parse(readFileSync(join(input,manifestPath)));
 assert.equal(manifest.version,1);
+const workerSource=readFileSync(new URL("./host/bountyforge/worker.mjs",import.meta.url),"utf8");
+for(const path of ["bountyforge/native-stream.mjs","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs"]){
+  assert(inventory.some(e=>e.path===path),"Rebuild the host bridge with the current source before compression; missing "+path);
+}
 const chunks = new Map();
 for (const asset of manifest.assets.filter(a => /\/(clang|lld)\.wasm$/.test(a.asset))) {
   const digest = createHash("sha256");
@@ -42,7 +46,7 @@ for (const entry of inventory) {
   let bytes;
   if (chunk) { entry.path = chunk.path; bytes = chunk.packed; }
   else if (entry.path === manifestPath) bytes = Buffer.from(JSON.stringify(manifest,null,2));
-  else if (entry.path === "bountyforge/worker.mjs") bytes = readFileSync(new URL("./host/bountyforge/worker.mjs",import.meta.url));
+  else if (entry.path === "bountyforge/worker.mjs") bytes = Buffer.from(workerSource);
   else {
     bytes = readFileSync(join(input,entry.path));
     assert.equal(hash(bytes),entry.sha256);
