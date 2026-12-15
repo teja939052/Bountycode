@@ -256,7 +256,8 @@ addEventListener("message", async (event: MessageEvent) => {
         compiled=files;
       } else if(e.type==="error") {
         if(!e.reported)append("stderr",e.message);
-        if(!finished)finish(e.fatal||!compiling?"unavailable":"result",1,e.fatal||!compiling?undefined:stderr||"Compilation failed");
+        const diagnosticFailure=!e.fatal&&compiling;
+        if(!finished)finish(e.fatal||!compiling?"unavailable":"result",1,diagnosticFailure?stderr||"Compilation failed":undefined,diagnosticFailure);
       } else if(e.type==="done") {
         if(e.fatal||e.exitCode!==undefined&&e.exitCode!==0||!compiled){finish("unavailable");return;}
         compilerRuns++;
