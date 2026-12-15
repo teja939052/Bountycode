@@ -5,14 +5,25 @@ import {dirname,join} from "node:path";
 // BrowserCC 0.1.1 patch. Keep this deliberately narrow: immutable WASM
 // modules and sysroot bytes are shared; every compile still receives fresh
 // Emscripten instances and fresh virtual filesystems.
-export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = null} = {}) {
+export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = null, refreshModuleHashes = null} = {}) {
   const source = readFileSync(path, "utf8");
-  const start = source.indexOf("export async function getCompilerInvocation");
-  const end = source.indexOf("const compatibleWithPCH", start);
-  if (start < 0 || end < 0 || source.includes("const bountyForgeRuntimeCache")) {
-    throw new Error("BrowserCC 0.1.1 patch anchors changed or patch already applied");
+  const refresh=refreshModuleHashes!==null;
+  const refreshAnchor='import {createDriverInvocationCache} from "./bountyforge-driver-cache.mjs";';
+  const start = source.indexOf(refresh?'import {createSysrootInstaller} from "./bountyforge-sysroot-index.mjs";':"export async function getCompilerInvocation");
+  const replaceStart=refresh&&start<0?source.indexOf(refreshAnchor):start;
+  const end = source.indexOf("const compatibleWithPCH", replaceStart);
+  if (replaceStart < 0 || end < 0 || source.includes("const bountyForgeRuntimeCache")!==refresh) {
+    throw new Error("BrowserCC 0.1.1 patch anchors changed or unexpected patch state");
   }
-  const moduleHashes=Object.fromEntries(["clang.wasm","lld.wasm"].map(name=>[name,createHash("sha256").update(readFileSync(join(dirname(path),name))).digest("hex")]));
+  if(refresh){
+    const serial=source.match(/^const BOUNTYFORGE_SERIAL_INIT = (true|false);$/m);
+    const sysroot=source.match(/^const BOUNTYFORGE_SYSROOT = (.+);$/m);
+    if(!serial||!sysroot)throw Error("Missing previous build configuration");
+    serialInit=serial[1]==="true";
+    sysrootDescriptor=JSON.parse(sysroot[1]);
+  }
+  const moduleHashes=refresh?refreshModuleHashes:Object.fromEntries(["clang.wasm","lld.wasm"].map(name=>[name,createHash("sha256").update(readFileSync(join(dirname(path),name))).digest("hex")]));
+  for(const name of ["clang.wasm","lld.wasm"])if(!/^[a-f0-9]{64}$/.test(moduleHashes[name]||""))throw Error("Invalid verified module hash");
   const replacement = String.raw`const bountyForgeRuntimeCache = {
     sysroot: null,
     clangModule: null,
@@ -248,11 +259,15 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     return { compileOutput: stderr, module, profile, outputBytes: output.slice() };
 }
 `;
-  writeFileSync(path, source.slice(0, start) + "import {createSysrootInstaller} from \"./bountyforge-sysroot-index.mjs\";\nimport {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\nconst BOUNTYFORGE_MODULE_HASHES = "+JSON.stringify(moduleHashes)+";\n" + replacement + source.slice(end));
+  writeFileSync(path, source.slice(0, replaceStart) + "import {createSysrootInstaller} from \"./bountyforge-sysroot-index.mjs\";\nimport {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\nconst BOUNTYFORGE_MODULE_HASHES = "+JSON.stringify(moduleHashes)+";\n" + replacement + source.slice(end));
   for (const sibling of ["clang.js", "lld.js"]) {
     const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
     const factorySource = readFileSync(factoryPath, "utf8");
     const anchor = 'if(Module["instantiateWasm"])';
+    if(refresh){
+      if(!factorySource.includes('Module["bountyForgeWasmModule"]')||!factorySource.includes(anchor))throw Error("Previous factory patch missing: "+sibling);
+      continue;
+    }
     if (!factorySource.includes(anchor) || factorySource.includes('Module["bountyForgeWasmModule"]')) {
       throw new Error(`BrowserCC Emscripten ${sibling} patch anchor changed or patch already applied`);
     }
