@@ -9,6 +9,7 @@ import {patchBrowserCc} from "./browsercc-patch.mjs";
 import {packSysroot} from "./sysroot-pack.mjs";
 import {patchJavaFileManager} from "./java/file-manager-patch.mjs";
 import {loadCertifiedCompiler,installCertifiedCompiler} from "./java/certified-static-compiler.mjs";
+import {matchCachedRunner, addNoJshellGuard} from "./java/runtime-stamp.mjs";
 const root=dirname(fileURLToPath(import.meta.url));
 const out=resolve(process.argv[2]||join(root,"dist"));
 const skipJava=process.env.BOUNTYFORGE_SKIP_JAVA==="true";
@@ -28,6 +29,7 @@ if(reuseJavaFileManager && (!splitJava || freshJava || skipJava)) throw Error("J
 if(freshJava && !splitJava) throw Error("Fresh Java reactors require split workers");
 if(batchJavaPolls && !splitJava) throw Error("Java poll batching requires split workers");
 const reuseJdkImage=process.env.BOUNTYFORGE_REUSE_JDK_IMAGE==="true";
+const noJshellGuard=reuseJdkImage || process.env.BOUNTYFORGE_JAVA_NO_JSHELL==="true";
 if(reuseJdkImage && reuseRistrettoRuntime) throw Error("JDK-only reuse requires rebuilding the WASM runtime");
 if(splitJava && skipJava) throw Error("Split Java requires Java runtime");
 const staticCertDir=process.env.BOUNTYFORGE_TEAVM_CERT_DIR;
@@ -138,9 +140,7 @@ try {
     replaceOnce(engine,"      if (finalEvent) {","      if (finalEvent && !terminalForwarded) {");
     // BountyForge only exposes compile/run. Explicitly reject the optional JShell
     // action in Rust when reusing the compile/run JDK image.
-    if(reuseJdkImage) replaceOnce(rust,
-      "    if request.action == Action::Jshell {\n        if request.language != Language::Java {",
-      "    if request.action == Action::Jshell && !std::path::Path::new(\"/jdk/browser-jshell.jar\").is_file() {\n        return Err(\"JShell is not included in this BountyForge runtime\".into());\n    }\n    if request.action == Action::Jshell {\n        if request.language != Language::Java {");
+    if(noJshellGuard) writeFileSync(rust,addNoJshellGuard(readFileSync(rust,"utf8")));
     // Stock playground sets stdin to io::empty(); supply bytes at the actual JVM boundary.
     const rustSource=readFileSync(rust,"utf8");
     if(!rustSource.includes("stdin: String")) replaceOnce(rust,"    source: String,\n    #[serde(default)]\n    files: Vec<SourceFile>,",
@@ -285,7 +285,7 @@ try {
     writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
-    if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,"node_modules/.bin/tsc.cmd"))) run(npmCommand,[...npmPrefix,"ci"],web);
+    if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,process.platform==="win32"?"node_modules/.bin/tsc.cmd":"node_modules/.bin/tsc"))) run(npmCommand,[...npmPrefix,"ci"],web);
     const jdksPath=join(web,"jdks.json"), languagesPath=join(web,"languages.json");
     const fullJdks=readFileSync(jdksPath,"utf8"), fullLanguages=readFileSync(languagesPath,"utf8");
     // Preserve the exact pinned archive checksum even for an offline/local download.
@@ -326,19 +326,31 @@ try {
       ].join("\n"));
     }
     const runtimeStamp=join(web,"generated/bountyforge-runtime-build.sha256");
-    const runtimeHash=createHash("sha256").update(RISTRETTO_REF).update(readFileSync(rust));
+    const runtimeHashParts=[];
     if(reuseJavaFileManager){
-      runtimeHash.update("java-file-manager-reuse-v1");
-      runtimeHash.update(readFileSync(bridgeSource));
+      runtimeHashParts.push("java-file-manager-reuse-v1");
+      runtimeHashParts.push(readFileSync(bridgeSource));
       const classes=join(bridge,"classes/org/ristretto/compiler");
-      for(const name of readdirSync(classes).sort()) if(name.endsWith(".class")) runtimeHash.update(name).update(readFileSync(join(classes,name)));
+      for(const name of readdirSync(classes).sort()) if(name.endsWith(".class")) runtimeHashParts.push(name,readFileSync(join(classes,name)));
     }
     if(profileJava){
-      runtimeHash.update("java-method-profile-v1");
-      runtimeHash.update(readFileSync(join(upstream,profileSource)));
-      runtimeHash.update(readFileSync(join(upstream,runnerCargo)));
+      runtimeHashParts.push("java-method-profile-v1");
+      runtimeHashParts.push(readFileSync(join(upstream,profileSource)));
+      runtimeHashParts.push(readFileSync(join(upstream,runnerCargo)));
     }
-    const runtimeKey=runtimeHash.digest("hex");
+    const hashRunner=bytes=>{const h=createHash("sha256").update(RISTRETTO_REF).update(bytes);for(const part of runtimeHashParts)h.update(part);return h.digest("hex");};
+    let runtimeKey=hashRunner(readFileSync(rust));
+    if(reuseRistrettoRuntime && existsSync(runtimeStamp)) {
+      const cached=readFileSync(runtimeStamp,"utf8").trim();
+      if(cached!==runtimeKey) {
+        const match=matchCachedRunner(readFileSync(rust),cached,hashRunner,{allowGuard:!noJshellGuard});
+        if(match) {
+          writeFileSync(rust,match.bytes);
+          runtimeKey=hashRunner(readFileSync(rust));
+          console.log("Matched existing runtime stamp exactly using "+match.variant+"; no Rust rebuild or stamp modification.");
+        }
+      }
+    }
     if(reuseRistrettoRuntime && (splitJava || existsSync(runtimeStamp)) && (!existsSync(runtimeStamp)||readFileSync(runtimeStamp,"utf8").trim()!==runtimeKey)) {
       const cached=existsSync(runtimeStamp)?readFileSync(runtimeStamp,"utf8").trim():"missing";
       const runnerBytes=readFileSync(rust);
