@@ -339,7 +339,19 @@ try {
       runtimeHash.update(readFileSync(join(upstream,runnerCargo)));
     }
     const runtimeKey=runtimeHash.digest("hex");
-    if(reuseRistrettoRuntime && (splitJava || existsSync(runtimeStamp)) && (!existsSync(runtimeStamp)||readFileSync(runtimeStamp,"utf8").trim()!==runtimeKey)) throw Error("Java runtime build mismatch: rebuild without BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME");
+    if(reuseRistrettoRuntime && (splitJava || existsSync(runtimeStamp)) && (!existsSync(runtimeStamp)||readFileSync(runtimeStamp,"utf8").trim()!==runtimeKey)) {
+      const cached=existsSync(runtimeStamp)?readFileSync(runtimeStamp,"utf8").trim():"missing";
+      const runnerBytes=readFileSync(rust);
+      const runnerLf=runnerBytes.toString("utf8").replace(/\r\n/g,"\n");
+      const simpleStamp=!reuseJavaFileManager&&!profileJava;
+      console.error(JSON.stringify({reason:"Java runtime build mismatch",cached,expected:runtimeKey,
+        upstream:RISTRETTO_REF,root:RISTRETTO_ROOT,splitJava,limitJava,reuseJdkImage,reuseJavaFileManager,profileJava,
+        runnerSha256:createHash("sha256").update(runnerBytes).digest("hex"),
+        ...(simpleStamp?{lfCandidate:createHash("sha256").update(RISTRETTO_REF).update(runnerLf).digest("hex"),
+          crlfCandidate:createHash("sha256").update(RISTRETTO_REF).update(runnerLf.replace(/\n/g,"\r\n")).digest("hex")}:{})
+      },null,2));
+      throw Error("Java runtime build mismatch: select the exact matching certified cache/configuration or rebuild; never overwrite the stamp to force reuse");
+    }
     try {
       if(!reuseRistrettoRuntime){
         const jdks=JSON.parse(fullJdks);
