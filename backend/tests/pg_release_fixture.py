@@ -37,7 +37,12 @@ async def release_pg():
                 await conn.execute(text("SET LOCAL search_path TO " + schema))
                 assert (await conn.execute(text("SELECT current_schema()"))).scalar_one() == schema
                 assert (await conn.execute(text("SELECT current_schemas(false)"))).scalar_one() == [schema]
-                await conn.run_sync(Base.metadata.create_all)
+                assert all(table.schema is None for table in Base.metadata.tables.values())
+                await conn.run_sync(lambda sync: Base.metadata.create_all(sync, checkfirst=False))
+                actual = set((await conn.execute(text(
+                    "SELECT tablename FROM pg_catalog.pg_tables WHERE schemaname = :schema"
+                ), {"schema": schema})).scalars().all())
+                assert {table.name for table in Base.metadata.tables.values()} <= actual
                 factory = async_sessionmaker(bind=conn, expire_on_commit=False, join_transaction_mode="create_savepoint")
                 async with factory.begin() as db:
                     user = User(email=uuid4().hex + "@example.invalid", name="Release fixture", password_hash="fixture")

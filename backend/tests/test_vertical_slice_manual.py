@@ -1,147 +1,37 @@
-"""Manual submission test for new vertical-slice content."""
-from __future__ import annotations
-
+"""Current formative coding/debug boundary replacing removed worlds endpoints."""
 import pytest
-from fastapi.testclient import TestClient
-
-from app.main import app
-from app.database import users_collection, gamification_collection
-
-client = TestClient(app)
-
-FOUNDATIONS_CODES = {
-    "things-1": "apples = 5",
-    "things-2": "apples = 5\nbread = 3\nprint(apples)",
-    "things-3": "apples = 5\napples = 10\nprint(apples)",
-    "things-4": "apples = 5\nbread = 3\ncoins = 20",
-    "things-5": "apples = 5\nbread = 3\ntotal = apples + bread\nprint(total)",
-    "things-boss": "apples = 12\nbread = 4\ncoins = 30\ntotal = apples + bread\nprint(total)",
-}
-
-SEARCHLANDS_CODES = {
-    "s-1": "for c in cards:\n    x = range(5)\n    if cards:\n        print(c)",
-    "s-2": "count = 0\nfor item in items:\n    if item == target:\n        count += 1",
-    "s-3": "n items = len(items)\nall n = all(checks)\nn checks = sum(checks)",
-    "s-boss": "for i in range(10):\n    if i == 5:\n        break",
-}
+from fastapi import FastAPI
+from httpx import ASGITransport, AsyncClient
+from app.middleware.auth import get_current_user
+from app.routes import lessons
+from app.services import lesson_service
 
 
-def _complete_foundations_via_db(user_id: str):
-    """Mark all 37 foundations levels as completed directly in MongoDB."""
-    from app.data.worlds_data import WORLD_REGISTRY
-    world = WORLD_REGISTRY["foundations"]
-    comps = {}
-    for town in world.towns:
-        for lvl in town.levels:
-            comps[f"foundations:{lvl.id}"] = {
-                "level_id": lvl.id,
-                "world_id": "foundations",
-                "completed": True,
-                "xp_awarded": 20,
-                "completed_at": "2026-01-01T00:00:00Z",
-            }
-    gamification_collection().update_one(
-        {"user_id": user_id},
-        {"$set": {"completed_competencies": comps}},
-        upsert=True,
-    )
-
-
-@pytest.fixture
-async def test_user():
-    email = "manual-b1@example.com"
-    user_id = "manual-b1-user"
-    try:
-        await users_collection().delete_many({"email": email})
-    except Exception:
-        pass
-    try:
-        await gamification_collection().delete_many({"user_id": user_id})
-    except Exception:
-        pass
-
-    r = client.post(
-        "/api/v1/auth/register",
-        json={"email": email, "name": "Manual B1 Test", "password": "SecurePass123!"},
-    )
-    assert r.status_code == 200, f"Register failed: {r.text}"
-    body = r.json()
-    token = body["token"]
-    user_id = body["user"]["id"]
-
-    yield {"token": token, "user_id": user_id}
-
-    try:
-        await users_collection().delete_many({"email": email})
-    except Exception:
-        pass
-    try:
-        await gamification_collection().delete_many({"user_id": user_id})
-    except Exception:
-        pass
-
-
-def test_b1_code_step_submission(test_user):
-    # Complete foundations via DB to unlock searchlands
-    _complete_foundations_via_db(test_user["user_id"])
-
-    # Complete searchlands linear town to unlock binary town
-    for lvl_id, code in SEARCHLANDS_CODES.items():
-        r = client.post(
-            f"/api/v1/worlds/searchlands/levels/{lvl_id}/complete",
-            headers={"Authorization": f"Bearer {test_user['token']}"},
-            json={"code": code, "language": "python", "time_spent_seconds": 0},
-        )
-        assert r.status_code == 200, f"Complete searchlands/{lvl_id} failed: {r.text}"
-
-    code = """books = ['Ant','Bear','Cat','Dragon','Eagle','Fox','Goat','Hawk']
-target = 'Dragon'
-lo, hi = 0, len(books)-1
-while lo <= hi:
-    mid = (lo+hi)//2
-    if books[mid] == target: print(mid); break
-    elif books[mid] < target: lo = mid+1
-    else: hi = mid-1
-"""
-    r = client.post(
-        "/api/v1/worlds/searchlands/levels/b-1/attempt",
-        headers={"Authorization": f"Bearer {test_user['token']}"},
-        json={"code": code, "language": "python", "time_spent_seconds": 0, "step_type": "code"},
-    )
-    print("B1 code status:", r.status_code)
-    print("B1 code body:", r.json())
-    assert r.status_code == 200
-    body = r.json()
-    assert "passed" in body
-
-
-def test_b1_debug_step_submission(test_user):
-    # Complete foundations via DB to unlock searchlands
-    _complete_foundations_via_db(test_user["user_id"])
-
-    for lvl_id, code in SEARCHLANDS_CODES.items():
-        r = client.post(
-            f"/api/v1/worlds/searchlands/levels/{lvl_id}/complete",
-            headers={"Authorization": f"Bearer {test_user['token']}"},
-            json={"code": code, "language": "python", "time_spent_seconds": 0},
-        )
-        assert r.status_code == 200, f"Complete searchlands/{lvl_id} failed: {r.text}"
-
-    answer = """lo, hi = 0, len(books)-1
-while lo <= hi:
-    mid = (lo+hi)//2
-    if books[mid] == target: return mid
-    elif books[mid] < target: lo = mid+1
-    else: hi = mid
-return -1
-"""
-    r = client.post(
-        "/api/v1/worlds/searchlands/levels/b-1/attempt",
-        headers={"Authorization": f"Bearer {test_user['token']}"},
-        json={"code": answer, "language": "python", "time_spent_seconds": 0, "step_type": "debug"},
-    )
-    print("B1 debug status:", r.status_code)
-    print("B1 debug body:", r.json())
-    assert r.status_code == 200
-    body = r.json()
-    assert "passed" in body
+@pytest.mark.asyncio
+@pytest.mark.parametrize("step_kind", ["code_lab", "debug"])
+async def test_code_or_debug_practice_never_self_certifies(monkeypatch, step_kind):
+    raw = {"slug":"fixture-binary-search", "title":"Binary search fixture",
+           "domain":"coding", "steps":[{"step_id":"binary", "step_type":step_kind,
+                 "solution":"print(3)", "test_cases":[{"input":"3","expected":"3"}]}]}
+    monkeypatch.setattr(lesson_service, "preview_enabled", lambda: True)
+    monkeypatch.setattr(lesson_service, "get_lesson_dict", lambda slug: raw if slug == raw["slug"] else None)
+    monkeypatch.setattr(lessons, "is_servable", lambda slug: slug == raw["slug"])
+    async def forbidden(*args, **kwargs):
+        pytest.fail("Formative coding cannot mint verified progress")
+    monkeypatch.setattr(lesson_service, "_run", forbidden)
+    app = FastAPI()
+    app.include_router(lessons.router)
+    async def owned():
+        return {"id":"fixture-student"}
+    app.dependency_overrides[get_current_user] = owned
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        public = await client.get("/api/v1/lessons/" + raw["slug"])
+        assert public.status_code == 200
+        assert "solution" not in public.json()["steps"][0]
+        assert "test_cases" not in public.json()["steps"][0]
+        result = await client.post("/api/v1/lessons/exercise", json={
+            "lesson_id":raw["slug"], "step_id":"binary", "code":"print(3)"})
+        assert result.status_code == 200, result.text
+        assert result.json()["verified"] is False
+        assert result.json()["xp_earned"] == 0
+        assert result.json()["lesson_complete"] is False

@@ -14,7 +14,7 @@ import pytest
 from sqlalchemy import select, func
 from app.models.gamification import GamificationProfile, XPEventLedger
 from app.services.postgres_gamification import PostgresGamificationService
-from pg_release_fixture import release_pg
+from tests.pg_release_fixture import release_pg
 from app.services.gamification_core import (
     normalize_badge_ids,
     calculate_stars,

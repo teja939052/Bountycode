@@ -13,7 +13,7 @@ from app.database import get_session
 from app.middleware.auth import get_current_user
 from app.models.gamification import GamificationProfile, Badge
 from app.routes.gamification import router
-from pg_release_fixture import release_pg
+from tests.pg_release_fixture import release_pg
 from app.services.gamification_core import VOYAGE_RANKS, voyage_rank_for_level
 
 
@@ -44,7 +44,7 @@ def test_six_tiers_escalating():
 
 
 @pytest.mark.asyncio
-async def test_badge_catalog_is_authenticated_and_read_only(release_pg):
+async def test_badge_catalog_is_read_only(release_pg):
     factory, uid = release_pg
     async with factory.begin() as db:
         db.add(Badge(badge_id="first_steps", name="First Steps", criteria={"type": "first_attempt"}))

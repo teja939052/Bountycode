@@ -8,7 +8,7 @@ from app.middleware.auth import get_current_user
 from app.models.gamification import GamificationProfile, XPEventLedger
 from app.routes.gamification import router
 from app.services.postgres_gamification import PostgresGamificationService
-from pg_release_fixture import release_pg
+from tests.pg_release_fixture import release_pg
 
 
 @pytest.mark.asyncio
