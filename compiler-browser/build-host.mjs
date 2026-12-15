@@ -179,12 +179,6 @@ try {
         "    return bytes;"
       ].join("\n");
       writeFileSync(assetLoader,"import { readVerifiedRuntimeAsset } from './bountyforge-runtime-asset-read.mjs';\n"+assetSource.slice(0,assetStart)+readReplacement+assetSource.slice(assetEnd+"    return bytes;".length));
-      // Allocate only the manifest-declared size, rather than retaining chunks
-      // and then duplicating the entire asset during assembly.
-      replaceOnce(assetLoader,"const chunks: Uint8Array[] = [];","const bytes = new Uint8Array(entry.size);");
-      replaceOnce(assetLoader,"      chunks.push(value);\n      size += value.byteLength;","      if (size + value.byteLength > bytes.length) { void reader.cancel().catch(() => {}); throw new Error('Runtime asset exceeds its verified size'); }\n      bytes.set(value, size);\n      size += value.byteLength;");
-      replaceOnce(assetLoader,"    const bytes = new Uint8Array(size);\n    let offset = 0;\n    for (const chunk of chunks) {\n      bytes.set(chunk, offset);\n      offset += chunk.length;\n    }\n","");
-
       cpSync(join(root,"java/guest-scheduler.mjs"),join(web,"shared/guest-scheduler.mjs"));
       cpSync(join(root,"java/guest-scheduler.d.mts"),join(web,"shared/guest-scheduler.d.mts"));
       replaceOnce(engine,"import { filesystem, http } from '@bytecodealliance/preview2-shim';","import { filesystem, http } from '@bytecodealliance/preview2-shim';\nimport { driveGuest } from './guest-scheduler.mjs';");
