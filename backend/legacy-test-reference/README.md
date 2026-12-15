@@ -1,0 +1,3 @@
+# Retired MongoDB test contracts
+
+These source snapshots are retained as migration evidence. They are not active tests and are not counted as passing. Current replacements cover PostgreSQL reward ledger reconciliation, score validation, rollback, streak handling, read-after-write, and badge normalization. Retired contracts (Mongo weekly league snapshots, public SVG badge, unauthenticated legacy leaderboard, old worlds rewards_pending response) are not certified by these replacements. The current learner journey and production migration schema still require independent full release verification. Do not use this archive to claim full regression parity.

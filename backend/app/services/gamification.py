@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from typing import Dict, List, Optional
 from uuid import UUID
 from app.database import get_session_factory
+from app.services.gamification_core import normalize_badge_ids
 
 
 def _calculate_level(xp: int) -> int:
@@ -119,5 +120,5 @@ async def get_gamification_profile(user_id: str) -> dict:
         "coins": profile.coins,
         "stars": profile.stars,
         "streak": profile.streak,
-        "badges": profile.badges or [],
+        "badges": normalize_badge_ids(profile.badges),
     }

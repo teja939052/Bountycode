@@ -5,6 +5,7 @@ from app.database import get_session
 from sqlalchemy import select
 from uuid import UUID
 from app.models.gamification import Badge, GamificationProfile
+from app.services.gamification_core import normalize_badge_ids
 
 router = APIRouter(prefix="/api/v1/gamification", tags=["gamification"])
 
@@ -16,7 +17,7 @@ async def get_gamification_profile(user=Depends(get_current_user), session=Depen
     if profile is None:
         return {"user_id": user["id"], "xp": 0, "level": 1, "coins": 0, "stars": 0, "streak": 0, "badges": [], "has_profile": False}
     return {"user_id":user["id"],"xp":profile.xp,"level":profile.level,"coins":profile.coins,
-            "stars":profile.stars,"streak":profile.streak,"badges":profile.badges or [],"has_profile":True}
+            "stars":profile.stars,"streak":profile.streak,"badges":normalize_badge_ids(profile.badges),"has_profile":True}
 
 
 @router.get("/leaderboard")
@@ -28,7 +29,7 @@ async def get_leaderboard(user=Depends(get_current_user)):
 async def get_badges(user=Depends(get_current_user), session=Depends(get_session)):
     """Read the active catalogue and the canonical profile's earned badge IDs."""
     profile = await session.get(GamificationProfile, UUID(user["id"]))
-    earned = set(profile.badges or []) if profile else set()
+    earned = set(normalize_badge_ids(profile.badges)) if profile else set()
     rows = (await session.execute(select(Badge).where(Badge.is_active.is_(True)).order_by(Badge.badge_id))).scalars().all()
     badges = [{"id": row.badge_id, "name": row.name, "description": row.description,
                "earned": row.badge_id in earned} for row in rows]
