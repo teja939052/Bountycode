@@ -2,7 +2,7 @@
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 from uuid import UUID
-from app.database import get_session
+from app.database import get_session_factory
 
 
 def _calculate_level(xp: int) -> int:
@@ -81,7 +81,7 @@ async def record_practice(
     from app.services.postgres_gamification import PostgresGamificationService
     from app.database import get_session
 
-    async with get_session() as session:
+    async with get_session_factory().begin() as session:
         service = PostgresGamificationService(session)
         return await service.record_practice(
             user_id=UUID(user_id),
@@ -95,11 +95,11 @@ async def record_practice(
 
 async def get_gamification_profile(user_id: str) -> dict:
     """Get user's gamification profile."""
-    async with get_session() as session:
+    async with get_session_factory().begin() as session:
         from app.models.gamification import GamificationProfile
         from sqlalchemy import select
         result = await session.execute(
-            select(GamificationProfile).where(GamificationProfile.user_id == user_id)
+            select(GamificationProfile).where(GamificationProfile.user_id == UUID(str(user_id)))
         )
         profile = result.scalar_one_or_none()
     if not profile:
