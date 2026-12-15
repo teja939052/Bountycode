@@ -5,7 +5,8 @@ import { lazy } from "react";
 import PracticeArena from "../pages/PracticeArena";
 import MockArena from "../pages/MockArena";
 import MistakeNotebook from "../pages/MistakeNotebook";
-import Landing from "../pages/Landing";
+import LaunchLanding from "../pages/LaunchLanding";
+import JourneyTeaching from "../components/learning/experience/JourneyTeaching";
 import {
   Login,
   Register,
@@ -114,7 +115,8 @@ export function AnimatedRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={<Landing />} />
+      <Route path="/" element={<LaunchLanding />} />
+      <Route path="/demo/journey" element={<div className="min-h-screen bg-[#f5f7f4] p-4 sm:p-8"><div className="mx-auto max-w-[1400px]"><JourneyTeaching demoOnly /></div></div>} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
