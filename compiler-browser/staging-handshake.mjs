@@ -10,7 +10,9 @@ assert.equal(app.protocol,"https:");assert.ok(host.startsWith("https:")&&app.ori
 const browserName=process.env.BOUNTYFORGE_BROWSER||"chromium";
 const engine={chromium,firefox,webkit}[browserName];
 if(!engine)throw Error("Unknown browser "+browserName);
-const browser=await engine.launch({headless:true});
+const launchOptions={headless:true};
+if(process.env.BOUNTYFORGE_EXECUTABLE_PATH)launchOptions.executablePath=process.env.BOUNTYFORGE_EXECUTABLE_PATH;
+const browser=await engine.launch(launchOptions);
 const diagnostics=[];
 try{
  const context=await browser.newContext({serviceWorkers:"block"});
