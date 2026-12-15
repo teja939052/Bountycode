@@ -103,9 +103,17 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     prewarmRef.current = controller;
     const executionId = ++executionRef.current;
     setPrepareMessage(`Preparing ${meta.name} locally while you edit…`);
-    void prepareBrowserRuntime(language, controller.signal)
-      .then(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage(`${meta.name} runtime ready. Run when you are ready.`); })
-      .catch(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage("Preparation did not finish. Run code to retry."); })
+    void prepareBrowserRuntime(language, controller.signal, ({loaded,total}) => {
+      if (controller.signal.aborted || !total) return;
+      setPrepareMessage(loaded === total ? `Initializing ${meta.name}…` :
+        `Loading ${meta.name} compiler modules · ${Math.floor(100 * loaded / total)}%`);
+    })
+      .then(() => {
+        if (!controller.signal.aborted) setPrepareMessage(executionId === executionRef.current ? `${meta.name} compiler ready.` : "");
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setPrepareMessage(executionId === executionRef.current ? "Preparation failed. Run code to retry." : "");
+      })
       .finally(() => { if (prewarmRef.current === controller) prewarmRef.current = null; });
     return () => controller.abort();
   }, [language, meta.name]);
@@ -133,8 +141,8 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     finally { if (executionId === executionRef.current) setPreparing(false); }
   };
   const run = async () => {
-    if (preparing) return;
-    setPrepareMessage("");
+    if (preparing || running) return;
+    if (!prewarmRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
     abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
     setRunning(true); setOutput(""); setError(""); setProgress(null); setPhase("connecting");
@@ -161,6 +169,10 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   }, [code, stdin, running, preparing, storageKey]);
 
   return <div className="min-h-screen bg-[#f7faf7] text-[#17211b]">
+    {(language === "c" || language === "cpp") && prepareMessage &&
+      <p role="status" className="mx-auto max-w-7xl px-4 py-2 text-sm font-semibold text-[#1f7a5c]">
+        {prepareMessage} {running && "Your run will start automatically."}
+      </p>}
     {error && !running && <div className="mx-auto mt-4 max-w-7xl rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Browser practice failed. Your source and input remain on this device. Server fallback is disabled for guest compiler sessions until its authentication and isolation guarantees are certified.</div>}
     <div className="sr-only" aria-live="polite">Runtime phase: {phase}{runtimeMetrics ? `; runtime initialization ${runtimeMetrics.reused ? "reused" : "cold"}` : ""}{runtimeProfile ? `; profile ${Object.entries(runtimeProfile.phases).map(([name, ms]) => `${name} ${ms}ms`).join(", ")}` : ""}</div>
     <header className="border-b border-[#dfe9e2] bg-white/90 backdrop-blur sticky top-0 z-30"><div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6"><a href="/" className="flex items-center gap-3" aria-label="BountyCode home"><img src="/assets/logo/bountycode-icon.svg" className="h-9 w-9" alt="" /><span className="font-display text-lg font-extrabold tracking-tight">bounty<span className="text-[#1f7a5c]">code</span><i className="text-[#d6a553]">.</i></span></a><nav className="hidden items-center gap-6 text-sm font-semibold text-[#526158] md:flex"><a href="/#learning" className="hover:text-[#1f7a5c]">Learn</a><a href="/prepare" className="hover:text-[#1f7a5c]">Prepare</a><span className="text-[#1f7a5c]">Online Compiler</span></nav><div className="flex items-center gap-2"><a href="/login" className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[#526158] hover:bg-[#eef6f0] sm:inline-flex">Sign in</a><a href="/register" className="rounded-full bg-[#1f7a5c] px-4 py-2 text-sm font-bold text-white hover:bg-[#185d46]">Start learning</a></div></div></header>

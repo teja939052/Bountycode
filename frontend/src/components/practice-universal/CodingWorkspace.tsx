@@ -270,7 +270,6 @@ function CodingWorkspaceSession({
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const prewarmAbortRef = useRef<AbortController | null>(null);
-  const runningRef = useRef(false);
   const executionVersionRef = useRef(0);
   const submissionInFlightRef = useRef(false);
 
@@ -290,19 +289,22 @@ function CodingWorkspaceSession({
 
     const controller = new AbortController();
     prewarmAbortRef.current = controller;
-    const label = currentLanguage.toUpperCase();
+    const label = currentLanguage === "cpp" ? "C++" : "C";
     setRuntimeStatus(`Preparing ${label} compiler while you edit…`);
     void prepareBrowserRuntime(currentLanguage, controller.signal, (progress) => {
       if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
-      setRuntimeProgress(progress);
+      if (progress.loaded === progress.total) {
+        setRuntimeProgress(null);
+        setRuntimeStatus(`Initializing ${label} compiler…`);
+      } else setRuntimeProgress(progress);
     }).then(() => {
       if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
       setRuntimeProgress(null);
-      if (!runningRef.current) setRuntimeStatus(`${label} compiler ready — Run is ready.`);
+      setRuntimeStatus(abortRef.current ? "Starting practice run…" : `${label} compiler ready.`);
     }).catch(() => {
       if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
       setRuntimeProgress(null);
-      if (!runningRef.current) setRuntimeStatus("Compiler will finish preparing when you run.");
+      setRuntimeStatus(abortRef.current ? "Starting practice run…" : "Preparation failed. Run to retry.");
     }).finally(() => {
       if (prewarmAbortRef.current === controller) prewarmAbortRef.current = null;
     });
@@ -326,7 +328,6 @@ function CodingWorkspaceSession({
   const handleRun = useCallback(async () => {
     if (submissionInFlightRef.current || abortRef.current) return;
     if (!timeStarted.current) timeStarted.current = Date.now();
-    runningRef.current = true;
     setRunning(true);
     const version = ++executionVersionRef.current;
     abortRef.current?.abort();
@@ -357,14 +358,12 @@ function CodingWorkspaceSession({
       }
     } finally {
       if(abortRef.current===controller)abortRef.current=null;
-      runningRef.current = false;
       if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
     }
   }, [code, currentLanguage, testCases, functionName, configuration.browserFunction]);
 
   const handleCustomRun = useCallback(async () => {
     if (submissionInFlightRef.current || abortRef.current) return;
-    runningRef.current = true;
     setRunning(true);
     const version = ++executionVersionRef.current;
     abortRef.current?.abort();
@@ -394,7 +393,6 @@ function CodingWorkspaceSession({
       }
     } finally {
       if(abortRef.current===controller)abortRef.current=null;
-      runningRef.current = false;
       if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
     }
   }, [code, currentLanguage, customInput, functionName, configuration.browserFunction]);
@@ -403,7 +401,6 @@ function CodingWorkspaceSession({
     if(!abortRef.current)return;
     executionVersionRef.current+=1;
     abortRef.current.abort();abortRef.current=null;
-    runningRef.current = false;
     setRunning(false);setRuntimeStatus("");setRunError("Practice run cancelled.");
   }, []);
 
@@ -472,7 +469,7 @@ function CodingWorkspaceSession({
         <p>{runtimeStatus}</p>
         {runtimeProgress && runtimeProgress.total > 0 && <div className="mt-1 flex items-center gap-2" aria-label={`${Math.round((runtimeProgress.loaded / runtimeProgress.total) * 100)}% runtime prepared`}>
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-brand-primary/10"><div className="h-full rounded-full bg-brand-secondary transition-[width]" style={{ width: `${Math.min(100, Math.round((runtimeProgress.loaded / runtimeProgress.total) * 100))}%` }} /></div>
-          <span className="shrink-0 font-mono text-[10px]">{Math.round((runtimeProgress.loaded / runtimeProgress.total) * 100)}%</span>
+          <span className="shrink-0 font-mono text-[10px]">Compiler modules {Math.floor((runtimeProgress.loaded / runtimeProgress.total) * 100)}%</span>
         </div>}
       </div>}
       {runError && <p role="alert" className="text-xs text-brand-coral px-4">{runError}</p>}

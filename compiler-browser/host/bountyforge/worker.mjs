@@ -43,7 +43,7 @@ async function installChunkedRuntimeFetch() {
     const response = await originalFetch("./runtime-chunks.json", {cache: "no-store"});
     if (!response.ok) throw new Error("Runtime chunk manifest unavailable");
     const manifest = await response.json();
-    if (!manifest || manifest.version !== 1 || manifest.max_chunk_bytes !== 16 * 1024 * 1024 || !Array.isArray(manifest.assets)) throw new Error("Invalid runtime chunk manifest");
+    if (!manifest || ![1,2].includes(manifest.version) || manifest.max_chunk_bytes !== 16 * 1024 * 1024 || !Array.isArray(manifest.assets)) throw new Error("Invalid runtime chunk manifest");
     for (const asset of manifest.assets) {
       if (!asset || typeof asset.asset !== "string" || !/^vendor\/[A-Za-z0-9._+/-]+$/.test(asset.asset) || asset.asset.includes("..") ||
           !Number.isSafeInteger(asset.size) || asset.size <= 0 || !/^[a-f0-9]{64}$/.test(asset.sha256) || !Array.isArray(asset.chunks) || !asset.chunks.length) throw new Error("Invalid runtime asset manifest entry");
@@ -51,15 +51,19 @@ async function installChunkedRuntimeFetch() {
       for (const chunk of asset.chunks) {
         if (!chunk || typeof chunk.path !== "string" || !/^vendor\/[A-Za-z0-9._+/-]+$/.test(chunk.path) || chunk.path.includes("..") ||
             !Number.isSafeInteger(chunk.size) || chunk.size <= 0 || chunk.size > manifest.max_chunk_bytes || !/^[a-f0-9]{64}$/.test(chunk.sha256)) throw new Error("Invalid runtime chunk manifest entry");
+        if (chunk.gzipSize !== undefined && (manifest.version !== 2 || !Number.isSafeInteger(chunk.gzipSize) ||
+            chunk.gzipSize <= 0 || chunk.gzipSize >= chunk.size || !/^[a-f0-9]{64}$/.test(chunk.gzipSha256))) throw Error("Invalid gzip chunk");
         total += chunk.size;
       }
       if (total !== asset.size) throw new Error("Runtime chunk lengths do not match manifest");
     }
     const assets = new Map(manifest.assets.map(asset => [asset.asset, asset]));
     runtimeCachePromise = null;
-    const runtimeTotal = manifest.assets.reduce((sum, asset) => sum + asset.size, 0);
+    const required = manifest.assets.filter(a => /\/(clang|lld)\.wasm$/.test(a.asset));
+    const runtimeTotal = required.reduce((sum, asset) => sum + asset.size, 0);
     const assetProgress = new Map();
     const reportProgress = (asset, loaded, cached = false) => {
+      if (!required.includes(asset)) return;
       assetProgress.set(asset.asset, loaded);
       const totalLoaded = Array.from(assetProgress.values()).reduce((sum, value) => sum + value, 0);
       send({type: "runtime-progress", loaded: totalLoaded, total: runtimeTotal, cached});
@@ -116,8 +120,12 @@ async function installChunkedRuntimeFetch() {
           if (init?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
           const chunkResponse = await originalFetch(new URL("./" + chunk.path, self.location.href), {cache: "force-cache", signal: init?.signal});
           if (!chunkResponse.ok) throw new Error(`Runtime chunk ${index + 1} unavailable`);
-          const bytes = new Uint8Array(await chunkResponse.arrayBuffer());
-          if (bytes.byteLength !== chunk.size || await digest(bytes) !== chunk.sha256) throw new Error(`Runtime chunk ${index + 1} failed integrity verification`);
+          let bytes = new Uint8Array(await chunkResponse.arrayBuffer());
+          if (chunk.gzipSize !== undefined) {
+            if (bytes.length !== chunk.gzipSize || await digest(bytes) !== chunk.gzipSha256) throw Error("Compressed compiler chunk failed integrity verification");
+            const {readSysroot} = await import("./vendor/browsercc/dist/bountyforge-sysroot.mjs");
+            bytes = new Uint8Array(await readSysroot(new Response(bytes), {rawBytes:chunk.size, rawSha256:chunk.sha256}));
+          } else if (bytes.byteLength !== chunk.size || await digest(bytes) !== chunk.sha256) throw new Error(`Runtime chunk ${index + 1} failed integrity verification`);
           target.set(bytes, index * manifest.max_chunk_bytes);
           loaded += bytes.byteLength;
           reportProgress(asset, loaded);
