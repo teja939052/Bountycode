@@ -7,7 +7,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { prepareBrowserRuntime, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
+import { browserCompilerEnabled, prepareBrowserRuntime, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = { title: string; description: string; code: string; stdin: string };
@@ -71,6 +71,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [editor, setEditor] = useState<any>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const prewarmRef = useRef<AbortController | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const latestDraft = useRef(code);
@@ -92,8 +93,22 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       flush();
       executionRef.current += 1;
       abortRef.current?.abort();
+      prewarmRef.current?.abort();
     };
   }, [storageKey]);
+  useEffect(() => {
+    if (!browserCompilerEnabled(language) || (language !== "c" && language !== "cpp")) return;
+    const controller = new AbortController();
+    prewarmRef.current?.abort();
+    prewarmRef.current = controller;
+    const executionId = ++executionRef.current;
+    setPrepareMessage(`Preparing ${meta.name} locally while you edit…`);
+    void prepareBrowserRuntime(language, controller.signal)
+      .then(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage(`${meta.name} runtime ready. Run when you are ready.`); })
+      .catch(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage("Preparation did not finish. Run code to retry."); })
+      .finally(() => { if (prewarmRef.current === controller) prewarmRef.current = null; });
+    return () => controller.abort();
+  }, [language, meta.name]);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
     const title = hasLanguage ? `${meta.name} Online Compiler${suffix} | BountyCode` : `Free Online Compiler | BountyCode`;
