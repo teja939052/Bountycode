@@ -214,11 +214,11 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       profile.phases.moduleInitializationMs = Math.round(performance.now() - moduleStart);
       send({type:"runtime-metrics", language, reused, initializationCount:reused ? 0 : 1});
       const compileStart = performance.now();
-      const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,
+      const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,compileOnly:type==="compile-only",
         flags:language==="c"?["-std=c17","-O0","-Wl,--max-memory=67108864"]:["-std=c++17","-O0","-fno-exceptions","-Wl,--max-memory=67108864"]});
       profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
       if (build.profile && typeof build.profile === "object") Object.assign(profile.phases, build.profile);
-      if (!build.module) { result(1,build.compileOutput||"Compilation failed"); return; }
+      if (!build.module && !(type==="compile-only" && build.outputBytes)) { result(1,build.compileOutput||"Compilation failed"); return; }
       if (type==="compile-only") {
         const bytes=build.outputBytes;
         if(!(bytes instanceof Uint8Array)||bytes.length<8||bytes.length>8*1024*1024)throw Error("Compiled program exceeds browser practice bounds");

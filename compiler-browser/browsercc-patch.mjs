@@ -154,7 +154,8 @@ export async function getCompilerInvocation(inputName, inputFile, flags, runtime
         linerArtifact: linkerLine.outputFileName,
     };
 }
-export async function compile({ source, fileName, flags, extraFiles, onStage, }) {
+const bountyForgeDriverCache = createDriverInvocationCache();
+export async function compile({ source, fileName, flags, extraFiles, onStage, compileOnly = false, }) {
     const stage = name => { try { onStage?.(name); } catch {} };
     const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);
     stage(serial ? "startup:serial" : "startup:parallel");
@@ -176,7 +177,11 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, })
         void clangPromise.catch(() => {}); void lldPromise.catch(() => {});
     }
     const invocationStart = performance.now();
-    const invocation = await getCompilerInvocation(fileName, source, flags, runtime, stage);
+    // The -### driver prints its plan without preprocessing or executing source.
+    // Only cache the two controlled practice profiles, never arbitrary flags.
+    const {invocation, hit} = await bountyForgeDriverCache.get(fileName, flags,
+        () => getCompilerInvocation(fileName, source, flags, runtime, stage), extraFiles == null);
+    profile.driverCacheHit = hit ? 1 : 0;
     profile.driverMs = Math.round(performance.now() - invocationStart);
     let clang = await (clangPromise ?? makeClang());
     clangPromise = null;
@@ -211,6 +216,13 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, })
     if (exitCode !== 0)
         return { compileOutput: stderr, module: null, profile };
     const output = lld.FS.readFile(invocation.linerArtifact, { encoding: "binary" });
+    if (compileOnly) {
+        // The disposable guest worker validates and compiles these bytes under
+        // its execution deadline. No redundant WASM compilation here.
+        if (!validProgram(output)) throw Error("Invalid or oversized compiled program");
+        stage("output:bytes-ready");
+        return { compileOutput: stderr, module: null, profile, outputBytes: output.slice() };
+    }
     const wasmCompileStart = performance.now();
     stage("output:wasm-compile");
     const module = await WebAssembly.compile(output);
@@ -219,7 +231,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, })
     return { compileOutput: stderr, module, profile, outputBytes: output.slice() };
 }
 `;
-  writeFileSync(path, source.slice(0, start) + "import {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\n" + replacement + source.slice(end));
+  writeFileSync(path, source.slice(0, start) + "import {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\n" + replacement + source.slice(end));
   for (const sibling of ["clang.js", "lld.js"]) {
     const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
     const factorySource = readFileSync(factoryPath, "utf8");

@@ -80,6 +80,8 @@ try {
   const sysrootDescriptor=gzipSysroot?packSysroot(dirname(cc)):null;
   cpSync(join(root,"sysroot-reader.mjs"),join(dirname(cc),"bountyforge-sysroot.mjs"));
   cpSync(join(root,"host/bountyforge/native-schedule.mjs"),join(dirname(cc),"bountyforge-native-schedule.mjs"));
+  cpSync(join(root,"host/bountyforge/cc-driver-cache.mjs"),join(dirname(cc),"bountyforge-driver-cache.mjs"));
+  cpSync(join(root,"host/bountyforge/cc-program-cache.mjs"),join(dirname(cc),"bountyforge-program-cache.mjs"));
   patchBrowserCc(cc,{serialInit,sysrootDescriptor});
   const patched=readFileSync(cc,"utf8").replace(/clang\.callMain\(\[inputName,\s*\.\.\.flags,\s*["\']-###["\']\]\)/,'clang.callMain(["-x", inputName.endsWith(".c") ? "c" : "c++", inputName, ...flags, "-###"])');
   if(patched===readFileSync(cc,"utf8")) throw new Error("BrowserCC driver patch anchor changed");
