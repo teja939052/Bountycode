@@ -95,7 +95,7 @@ try {
     run("git",["checkout","--detach","FETCH_HEAD"],upstream);
     // The checkout is persistent for Cargo/npm caches, but generated bridge files
     // and prior patch edits must not become patch anchors on the next run.
-    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/engine.ts","web/shared/runner.worker.ts","web/shared/assets.ts","web/scripts/install-jdks.mjs","web/scripts/build-runtime.mjs","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
+    run("git",["restore","--source=HEAD","--","web/runner/src/lib.rs","web/shared/protocol.ts","web/shared/manifest.ts","web/shared/runtime.ts","web/shared/worker-client.ts","web/shared/engine.ts","web/shared/runner.worker.ts","web/shared/assets.ts","web/scripts/install-jdks.mjs","web/scripts/build-runtime.mjs","web/vite.config.ts","web/tsconfig.json","web/jdks.json","web/languages.json"],upstream);
     rmSync(join(upstream,"web/bountyforge"),{recursive:true,force:true});
     const web=join(upstream,"web");
     const rust=join(web,"runner/src/lib.rs");
@@ -151,12 +151,34 @@ try {
       cpSync(join(root,"java/wasm-cache.ts"),join(web,"shared/bountyforge-wasm-cache.ts"));
       cpSync(join(root,"java/storage-budget.mjs"),join(web,"shared/storage-budget.mjs"));
       cpSync(join(root,"java/storage-budget.d.mts"),join(web,"shared/storage-budget.d.mts"));
+      cpSync(join(root,"java/runtime-asset-read.mjs"),join(web,"shared/bountyforge-runtime-asset-read.mjs"));
+      cpSync(join(root,"java/runtime-asset-read.d.mts"),join(web,"shared/bountyforge-runtime-asset-read.d.mts"));
+      // A same-origin immutable module worker avoids a redundant fetch/text/Blob
+      // conversion and browser-specific Blob worker startup behavior.
+      const workerClient=join(web,"shared/worker-client.ts");
+      if(!readFileSync(workerClient,"utf8").includes("import workerScript from './runner.worker?worker&url';")) throw Error("Upstream worker-client anchor changed");
+      writeFileSync(workerClient,[
+        "import workerScript from './runner.worker?worker&url';",
+        "export function loadWorker() {",
+        "  const url = new URL(workerScript, location.href);",
+        "  if (url.origin !== location.origin) throw new Error('Unexpected Java worker origin');",
+        "  return Promise.resolve(url.href);",
+        "}"
+      ].join("\n")+"\n");
       const assetLoader=join(web,"shared/assets.ts");
       replaceOnce(assetLoader,"import type { JavaVersion, Target } from './protocol';","import type { JavaVersion, Target } from './protocol';\nimport { withinStorageBudget } from './storage-budget.mjs';");
       replaceOnce(assetLoader,"cache = await storage?.open(cacheName);","cache = await withinStorageBudget(() => storage?.open(cacheName));");
       replaceOnce(assetLoader,"response = await cache?.match(url);","response = await withinStorageBudget(() => cache?.match(url));");
-      replaceOnce(assetLoader,"await cache?.delete(url);","await withinStorageBudget(() => cache?.delete(url));");
-      replaceOnce(assetLoader,"await cache?.put(url, new Response(bytes));","if (cache) void withinStorageBudget(() => cache?.put(url, new Response(bytes)));");
+      const assetSource=readFileSync(assetLoader,"utf8");
+      const assetStart=assetSource.indexOf("    const cached = !!response;");
+      const assetEnd=assetSource.indexOf("    return bytes;",assetStart);
+      if(assetStart<0||assetEnd<0)throw Error("Upstream runtime asset read anchor changed");
+      const readReplacement=[
+        "    const {bytes,cached} = await readVerifiedRuntimeAsset({entry,url,cachedResponse:response,fetchImpl,report});",
+        "    if (!cached && cache) void withinStorageBudget(() => cache?.put(url,new Response(bytes)));",
+        "    return bytes;"
+      ].join("\n");
+      writeFileSync(assetLoader,"import { readVerifiedRuntimeAsset } from './bountyforge-runtime-asset-read.mjs';\n"+assetSource.slice(0,assetStart)+readReplacement+assetSource.slice(assetEnd+"    return bytes;".length));
       // Allocate only the manifest-declared size, rather than retaining chunks
       // and then duplicating the entire asset during assembly.
       replaceOnce(assetLoader,"const chunks: Uint8Array[] = [];","const bytes = new Uint8Array(entry.size);");

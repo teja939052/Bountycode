@@ -6,7 +6,8 @@
     "handshake": "node staging-handshake.mjs",
     "smoke": "node smoke.mjs",
     "install:browsers": "playwright install chromium firefox webkit",
-    "test:adapter": "node --test alternatives/teavm-compile-worker.test.mjs"
+    "test:adapter": "node --test alternatives/teavm-compile-worker.test.mjs",
+    "test:runtime-recovery": "node --test java/runtime-stamp.test.mjs java/runtime-asset-read.test.mjs alternatives/teavm-compile-worker.test.mjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

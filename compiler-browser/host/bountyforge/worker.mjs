@@ -9,8 +9,9 @@ let pyodidePromise;
 let browserCcPromise;
 let wasiPromise;
 const CACHE_BUDGET_MS = 1000;
-function withinCacheBudget(promise, fallback = null) {
-  return Promise.race([promise, new Promise(resolve => setTimeout(() => resolve(fallback), CACHE_BUDGET_MS))]);
+function withinCacheBudget(promise, fallback = null, budget = CACHE_BUDGET_MS) {
+  let timer;
+  return Promise.race([promise, new Promise(resolve => {timer=setTimeout(() => resolve(fallback), budget);})]).finally(()=>clearTimeout(timer));
 }
 function digest(bytes) {
   return crypto.subtle.digest("SHA-256", bytes).then(hash => Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join(""));
@@ -60,7 +61,9 @@ async function installChunkedRuntimeFetch() {
       if (!cache) return null;
       const cached = await withinCacheBudget(cache.match(requestUrl.href));
       if (!cached) return null;
-      const bytes = new Uint8Array(await cached.arrayBuffer());
+      const buffer = await withinCacheBudget(cached.arrayBuffer(), null, 3000);
+      if (!buffer) return null;
+      const bytes = new Uint8Array(buffer);
       if (bytes.byteLength !== asset.size || await digest(bytes) !== asset.sha256) {
         void withinCacheBudget(cache.delete(requestUrl.href)).catch(() => {});
         return null;
