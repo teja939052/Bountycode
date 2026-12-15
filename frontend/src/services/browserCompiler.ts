@@ -37,6 +37,11 @@ type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discar
 type FrameWaiter = { grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
 type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
 const framePool = new Map<string, FramePoolEntry>();
+// C and C++ share a trusted compiler and a language-keyed program cache.
+// Python is deliberately never pooled: its interpreter is guest-mutable.
+export function compilerPoolKey(origin: string, language: BrowserLanguage): string {
+  return origin + ":" + (language === "c" || language === "cpp" ? "native" : language);
+}
 function newFrame(origin: string, language: BrowserLanguage) {
   const frame = document.createElement("iframe");
   frame.sandbox.add("allow-scripts", "allow-same-origin");
@@ -51,12 +56,32 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
     const frame = newFrame(origin, language);
     return Promise.resolve({frame, created: true, release: () => frame.remove()});
   }
-  const key = `${origin}:${language}`;
+  const key = compilerPoolKey(origin, language);
   let entry = framePool.get(key);
   if (!entry) { entry = {busy: false, waiters: []}; framePool.set(key, entry); }
   return new Promise((resolve, reject) => {
+    const advance = () => {
+      const next = entry!.waiters.shift();
+      if (next) {
+        window.clearTimeout(next.timer);
+        if (next.abort) next.signal?.removeEventListener("abort", next.abort);
+        next.grant();
+      } else {
+        if (entry!.idleTimer !== undefined) window.clearTimeout(entry!.idleTimer);
+        entry!.idleTimer = window.setTimeout(() => {
+          if (!entry!.busy && !entry!.waiters.length) {
+            entry!.frame?.remove();
+            framePool.delete(key);
+          }
+        }, 60_000);
+      }
+    };
     const grant = () => {
-      if (signal?.aborted) { reject(new Error("Run cancelled.")); return; }
+      if (signal?.aborted) {
+        reject(new Error("Run cancelled."));
+        advance();
+        return;
+      }
       if (entry!.idleTimer !== undefined) window.clearTimeout(entry!.idleTimer);
       const created = !entry!.frame || !entry!.frame.isConnected;
       if (created) entry!.frame = newFrame(origin, language);
@@ -67,11 +92,7 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
         released = true;
         if (discard) { entry!.frame?.remove(); entry!.frame = undefined; }
         entry!.busy = false;
-        const next = entry!.waiters.shift();
-        if (next) { window.clearTimeout(next.timer); next.abort && next.signal?.removeEventListener("abort", next.abort); next.grant(); }
-        else entry!.idleTimer = window.setTimeout(() => {
-          if (!entry!.busy && !entry!.waiters.length) { entry!.frame?.remove(); framePool.delete(key); }
-        }, 60_000);
+        advance();
       }});
     };
     if (!entry!.busy) { grant(); return; }

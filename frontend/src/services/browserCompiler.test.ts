@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
+import { compilerPoolKey, compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
 describe("browser compiler trust boundary", () => {
   it("admits exactly the four curriculum languages", () => {
     for (const lang of ["c","cpp","java","python"]) expect(supportsBrowserLanguage(lang)).toBe(true);
@@ -11,6 +11,13 @@ describe("browser compiler trust boundary", () => {
     expect(isStandaloneProgram("java", "public class Main {public static void main(String[] a){}}")).toBe(true);
     expect(isStandaloneProgram("python", "def solution(x): return x")).toBe(false);
     expect(isStandaloneProgram("python", "print(42)")).toBe(true);
+  });
+  it("shares only the native compiler pool across C and C++", () => {
+    const origin = "https://runner.example.net";
+    expect(compilerPoolKey(origin, "c")).toBe(compilerPoolKey(origin, "cpp"));
+    expect(compilerPoolKey(origin, "java")).not.toBe(compilerPoolKey(origin, "c"));
+    expect(compilerPoolKey(origin, "python")).not.toBe(compilerPoolKey(origin, "c"));
+    expect(compilerPoolKey("https://other.example.net", "c")).not.toBe(compilerPoolKey(origin, "c"));
   });
   it("requires a separate HTTPS origin", () => {
     expect(compilerOrigin("https://runner.example.net", "https://app.example.com")).toBe("https://runner.example.net");
