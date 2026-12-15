@@ -89,7 +89,7 @@ const bountyForgeLoadModule = async (name, stage) => {
     void bountyForgeStoreModule(key, module).catch(() => {});
     return module;
 };
-const bountyForgeRuntime = async (stage) => {
+const bountyForgeRuntime = async (stage, serial) => {
     const started = performance.now();
     bountyForgeMemoize("sysroot", async () => {
         stage("sysroot:fetch");
@@ -97,9 +97,9 @@ const bountyForgeRuntime = async (stage) => {
         stage("sysroot:ready");
         return bytes;
     });
-    if (BOUNTYFORGE_SERIAL_INIT) await bountyForgeRuntimeCache.sysroot;
+    if (serial) await bountyForgeRuntimeCache.sysroot;
     bountyForgeMemoize("clangModule", () => bountyForgeLoadModule("clang.wasm", stage));
-    if (BOUNTYFORGE_SERIAL_INIT) await bountyForgeRuntimeCache.clangModule;
+    if (serial) await bountyForgeRuntimeCache.clangModule;
     bountyForgeMemoize("lldModule", () => bountyForgeLoadModule("lld.wasm", stage));
     const [sysroot, clangModule, lldModule] = await Promise.all([
         bountyForgeRuntimeCache.sysroot,
@@ -156,19 +156,21 @@ export async function getCompilerInvocation(inputName, inputFile, flags, runtime
 }
 export async function compile({ source, fileName, flags, extraFiles, onStage, }) {
     const stage = name => { try { onStage?.(name); } catch {} };
-    stage(BOUNTYFORGE_SERIAL_INIT ? "startup:serial" : "startup:parallel");
+    const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);
+    stage(serial ? "startup:serial" : "startup:parallel");
     const profile = {};
     const runtimeStart = performance.now();
-    const runtime = await bountyForgeRuntime(stage);
+    const runtime = await bountyForgeRuntime(stage, serial);
     stage("runtime:ready");
     profile.runtimePreparationMs = Math.round(performance.now() - runtimeStart);
     profile.wasmModuleCacheHits = runtime.moduleCacheHits;
+    profile.conservativeNativeSchedule = serial ? 1 : 0;
     let stderr = "";
     const clangStart = performance.now();
     const makeClang = () => { stage("clang:instantiate"); return Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", data => { stderr += data + "\n"; })).then(value => {stage("clang:ready"); return value;}); };
     const makeLld = () => { stage("lld:instantiate"); return LLD(bountyForgeFactoryOptions(runtime.lldModule, "wasm-ld", data => { stderr += data + "\n"; })).then(value => {stage("lld:ready"); return value;}); };
     let clangPromise, lldPromise;
-    if (!BOUNTYFORGE_SERIAL_INIT) {
+    if (!serial) {
         clangPromise = makeClang(); lldPromise = makeLld();
         // Observe early rejection even while the driver is still initializing.
         void clangPromise.catch(() => {}); void lldPromise.catch(() => {});
@@ -217,7 +219,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, })
     return { compileOutput: stderr, module, profile, outputBytes: output.slice() };
 }
 `;
-  writeFileSync(path, source.slice(0, start) + "import {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\n" + replacement + source.slice(end));
+  writeFileSync(path, source.slice(0, start) + "import {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\n" + replacement + source.slice(end));
   for (const sibling of ["clang.js", "lld.js"]) {
     const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
     const factorySource = readFileSync(factoryPath, "utf8");

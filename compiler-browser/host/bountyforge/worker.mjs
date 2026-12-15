@@ -1,3 +1,4 @@
+import {conservativeNativeSchedule} from "./native-schedule.mjs";
 const CAP = 65536;
 const send = self.postMessage.bind(self);
 let active = false;
@@ -88,7 +89,10 @@ async function installChunkedRuntimeFetch() {
       const assetPath = requestUrl.pathname.replace(/^\/bountyforge\//, "");
       const asset = assets.get(assetPath);
       if (!asset) return originalFetch(input, init);
-      const cached = await readCachedAsset(requestUrl, asset);
+      const conservative = conservativeNativeSchedule(globalThis.navigator);
+      // Avoid materializing a second large assembled response in low-memory
+      // browsers. Content-addressed chunks still use the browser HTTP cache.
+      const cached = conservative ? null : await readCachedAsset(requestUrl, asset);
       if (cached) {
         return new Response(cached, {status: 200, headers: {"Content-Type": asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream"}});
       }
@@ -110,12 +114,12 @@ async function installChunkedRuntimeFetch() {
           reportProgress(asset, loaded);
         }
       };
-      await Promise.all(Array.from({length: Math.min(2, asset.chunks.length)}, download));
+      await Promise.all(Array.from({length: Math.min(conservative ? 1 : 2, asset.chunks.length)}, download));
       if (await digest(target) !== asset.sha256) throw new Error("Reconstructed runtime failed integrity verification");
       // Do not make a student wait for persistent storage. The bytes are already
       // integrity-verified and ready for the compiler; cache persistence is a
       // best-effort warm-start optimization for the next disposable worker.
-      void writeCachedAsset(requestUrl, asset, target).catch(() => {});
+      if (!conservative) void writeCachedAsset(requestUrl, asset, target).catch(() => {});
       const contentType = asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream";
       return new Response(target, {status: 200, headers: {"Content-Type": contentType}});
     };

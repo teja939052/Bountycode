@@ -73,6 +73,16 @@ if(browserName==="msedge"||browserName==="chrome") launchOptions.channel=browser
 const browser=await browserType.launch(launchOptions);
 const context=await browser.newContext({ignoreHTTPSErrors:ignoredCertificateErrors});
 const page=await context.newPage();
+let lifecycle=[];
+function lifecycleEvent(kind,url="") {
+  const item={kind,url,ms:Math.round(performance.now())};
+  lifecycle.push(item); if(lifecycle.length>64)lifecycle.shift();
+  console.error("PAGE_LIFECYCLE",JSON.stringify(item));
+}
+page.on("crash",()=>lifecycleEvent("crash",page.url()));
+page.on("close",()=>lifecycleEvent("close",page.url()));
+page.on("framenavigated",frame=>{if(frame===page.mainFrame())lifecycleEvent("main-navigation",frame.url());});
+browser.on("disconnected",()=>lifecycleEvent("browser-disconnected"));
 page.on("requestfailed",r=>{if(r.url().startsWith(host+"/"))console.error("RUNTIME_REQUEST_FAILED",r.url(),r.failure()?.errorText);});
 page.on("response",r=>{if(r.url().startsWith(host+"/")&&r.status()>=400)console.error("RUNTIME_HTTP_ERROR",r.status(),r.url());});
 page.on("pageerror",e=>console.error("PAGE_ERROR",String(e)));
@@ -115,6 +125,7 @@ const empty={
 let failures=0;
 async function run(language,code,stdin) {
   const started=performance.now();
+  lifecycle=[];
   let timer;
   let resolveDeadline;
   const timeout=new Promise(resolve=>{resolveDeadline=resolve;});
@@ -172,6 +183,8 @@ async function run(language,code,stdin) {
     addEventListener("message",receive); if(existing)sendHello();else {frame.addEventListener("load",sendHello,{once:true}); document.body.append(frame);}
     helloRetry=setInterval(()=>{if(!sent)sendHello();},1000);
   }),{host,language,code,stdin,splitJava,freshJava,sharedJavaModules,resourceLimits,staticJava,ccWarm,expectCcSplit})]);
+  } catch(error) {
+    return {error:String(error),phases:[...state.phases],stages:[...state.stages],lifecycle:[...lifecycle]};
   } finally {
     clearTimeout(timer);
     activeWatchdog=undefined;
@@ -340,7 +353,7 @@ try {
       } catch(error){
         failures++;
         const durationMs=Math.round(performance.now()-startedAt);
-        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,error:String(error),result,profile:runEvidence?.profile,compilerProfile:runEvidence?.compilerProfile,phases:runEvidence?.phases,progress:runEvidence?.progress,stages:runEvidence?.stages});
+        evidence.push({browser:browserName,language,label,repetition,pass:false,durationMs,error:String(error),result,profile:runEvidence?.profile,compilerProfile:runEvidence?.compilerProfile,phases:runEvidence?.phases,progress:runEvidence?.progress,stages:runEvidence?.stages,lifecycle:runEvidence?.lifecycle??[...lifecycle]});
         console.error("FAIL",language,label,`run ${repetition}/${repetitions}`,`${durationMs}ms`,String(error),result?JSON.stringify(result):"");
       }
       saveReport();

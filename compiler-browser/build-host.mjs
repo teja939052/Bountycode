@@ -79,6 +79,7 @@ try {
   if(serialInit&&gzipSysroot)throw Error("Evaluate gzip sysroot with the parallel control, not serial initialization");
   const sysrootDescriptor=gzipSysroot?packSysroot(dirname(cc)):null;
   cpSync(join(root,"sysroot-reader.mjs"),join(dirname(cc),"bountyforge-sysroot.mjs"));
+  cpSync(join(root,"host/bountyforge/native-schedule.mjs"),join(dirname(cc),"bountyforge-native-schedule.mjs"));
   patchBrowserCc(cc,{serialInit,sysrootDescriptor});
   const patched=readFileSync(cc,"utf8").replace(/clang\.callMain\(\[inputName,\s*\.\.\.flags,\s*["\']-###["\']\]\)/,'clang.callMain(["-x", inputName.endsWith(".c") ? "c" : "c++", inputName, ...flags, "-###"])');
   if(patched===readFileSync(cc,"utf8")) throw new Error("BrowserCC driver patch anchor changed");
