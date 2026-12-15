@@ -22,7 +22,7 @@ from tests.pg_release_fixture import release_pg
 async def test_verified_identity_bootstrap_and_restore_persist_same_learner(release_pg, monkeypatch):
     factory, _ = release_pg
     subject = uuid4()
-    email = "new-learner@example.invalid"
+    email = "new-learner@example.com"
     monkeypatch.setattr(auth_routes.settings, "AUTH_PROVIDER", "supabase")
     monkeypatch.setattr(supabase_identity, "verified_claims", AsyncMock(return_value={"sub": str(subject), "email": email}))
     monkeypatch.setattr(supabase_identity, "_fetch_identity", AsyncMock(return_value={
