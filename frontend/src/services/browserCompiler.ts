@@ -33,6 +33,13 @@ export function isStandaloneProgram(language: string, code: string): boolean {
   return false;
 }
 const MAX_OUTPUT = 65536;
+// A Run may arrive while the same-language prewarm is still downloading and
+// initializing the shared compiler frame. Let it join that work instead of
+// failing at the old 60-second queue boundary.
+const FRAME_QUEUE_DEADLINE_MS = 240_000;
+// Keep a prepared compiler available while a student is actively studying,
+// while still bounding retained iframe memory when a page is abandoned.
+const FRAME_IDLE_EVICTION_MS = 10 * 60_000;
 type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discard?: boolean) => void };
 type FrameWaiter = { grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
 type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
@@ -73,7 +80,7 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
             entry!.frame?.remove();
             framePool.delete(key);
           }
-        }, 60_000);
+        }, FRAME_IDLE_EVICTION_MS);
       }
     };
     const grant = () => {
@@ -102,7 +109,7 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
       if (index >= 0) entry!.waiters.splice(index, 1);
       if (waiter.abort) signal?.removeEventListener("abort", waiter.abort);
       reject(new Error("Compiler queue deadline exceeded."));
-    }, 60_000)};
+    }, FRAME_QUEUE_DEADLINE_MS)};
     waiter.abort = () => {
       const index = entry!.waiters.indexOf(waiter);
       if (index >= 0) entry!.waiters.splice(index, 1);
@@ -113,7 +120,7 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
     entry!.waiters.push(waiter);
   });
 }
-export function prepareBrowserRuntime(language: string, signal?: AbortSignal): Promise<void> {
+export function prepareBrowserRuntime(language: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
   if (language !== "c" && language !== "cpp" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
@@ -147,6 +154,15 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal): P
       if (!sent || event.data.id !== id) return;
       if (event.data.type === "prefetch-ready") finish();
       else if (event.data.type === "prefetch-failed") finish(new Error("Browser runtime preparation failed."));
+      else if (event.data.type === "runtime-progress" &&
+          Number.isInteger(event.data.loaded) && Number.isInteger(event.data.total) &&
+          event.data.loaded >= 0 && event.data.loaded <= event.data.total) {
+        onProgress?.({
+          loaded: event.data.loaded,
+          total: event.data.total,
+          cached: typeof event.data.cached === "boolean" ? event.data.cached : undefined,
+        });
+      }
     };
     window.addEventListener("message", receive);
     signal?.addEventListener("abort", cancel, {once:true});

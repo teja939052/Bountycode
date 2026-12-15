@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
-import { browserCompilerEnabled, runBrowserCode, runBrowserTests, supportsBrowserLanguage } from "@/services/browserCompiler";
+import { browserCompilerEnabled, prepareBrowserRuntime, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
 import { buildFunctionProgram, parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
@@ -258,6 +258,7 @@ function CodingWorkspaceSession({
   const [drafts, setDrafts] = useState<Record<string, string>>(() => ({ ...readDrafts(userId, draftIdentity), [language]: readDrafts(userId, draftIdentity)[language] ?? initialStarter }));
   const [running, setRunning] = useState(false);
   const [runtimeStatus,setRuntimeStatus]=useState("");
+  const [runtimeProgress,setRuntimeProgress]=useState<RuntimeProgress | null>(null);
   const [results, setResults] = useState<Array<{ passed: boolean; input: string; expected: string; actual: string; executionTime: number }>>([]);
   const [submissionResult, setSubmissionResult] = useState<{ score: number; passed: boolean; results: any[] } | null>(null);
   const [attemptCount, setAttemptCount] = useState(studentState?.attempts ?? 0);
@@ -268,12 +269,45 @@ function CodingWorkspaceSession({
   const [customInput, setCustomInput] = useState("");
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const prewarmAbortRef = useRef<AbortController | null>(null);
+  const runningRef = useRef(false);
   const executionVersionRef = useRef(0);
   const submissionInFlightRef = useRef(false);
 
   // Identity changes remount this session. Old async work cannot mutate a new
   // question or write an old draft into a different user's storage key.
   useEffect(()=>()=>{executionVersionRef.current+=1;abortRef.current?.abort();abortRef.current=null;},[]);
+  useEffect(() => {
+    prewarmAbortRef.current?.abort();
+    prewarmAbortRef.current = null;
+    setRuntimeProgress(null);
+
+    // The public compiler and the authenticated workspace share the same
+    // pooled frame. Preparing here means a student gets the same local,
+    // browser-only experience inside a real question, not just on /compiler.
+    const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
+    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage)) return;
+
+    const controller = new AbortController();
+    prewarmAbortRef.current = controller;
+    const label = currentLanguage.toUpperCase();
+    setRuntimeStatus(`Preparing ${label} compiler while you edit…`);
+    void prepareBrowserRuntime(currentLanguage, controller.signal, (progress) => {
+      if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
+      setRuntimeProgress(progress);
+    }).then(() => {
+      if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
+      setRuntimeProgress(null);
+      if (!runningRef.current) setRuntimeStatus(`${label} compiler ready — Run is ready.`);
+    }).catch(() => {
+      if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
+      setRuntimeProgress(null);
+      if (!runningRef.current) setRuntimeStatus("Compiler will finish preparing when you run.");
+    }).finally(() => {
+      if (prewarmAbortRef.current === controller) prewarmAbortRef.current = null;
+    });
+    return () => controller.abort();
+  }, [currentLanguage]);
   const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
   useEffect(()=>{
     if(externalAttempts!==undefined)setAttemptCount(n=>Math.max(n,externalAttempts));
@@ -292,6 +326,7 @@ function CodingWorkspaceSession({
   const handleRun = useCallback(async () => {
     if (submissionInFlightRef.current || abortRef.current) return;
     if (!timeStarted.current) timeStarted.current = Date.now();
+    runningRef.current = true;
     setRunning(true);
     const version = ++executionVersionRef.current;
     abortRef.current?.abort();
@@ -322,12 +357,14 @@ function CodingWorkspaceSession({
       }
     } finally {
       if(abortRef.current===controller)abortRef.current=null;
+      runningRef.current = false;
       if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
     }
   }, [code, currentLanguage, testCases, functionName, configuration.browserFunction]);
 
   const handleCustomRun = useCallback(async () => {
     if (submissionInFlightRef.current || abortRef.current) return;
+    runningRef.current = true;
     setRunning(true);
     const version = ++executionVersionRef.current;
     abortRef.current?.abort();
@@ -357,6 +394,7 @@ function CodingWorkspaceSession({
       }
     } finally {
       if(abortRef.current===controller)abortRef.current=null;
+      runningRef.current = false;
       if (isCurrentExecution(version, executionVersionRef.current)) {setRunning(false);setRuntimeStatus("");}
     }
   }, [code, currentLanguage, customInput, functionName, configuration.browserFunction]);
@@ -365,6 +403,7 @@ function CodingWorkspaceSession({
     if(!abortRef.current)return;
     executionVersionRef.current+=1;
     abortRef.current.abort();abortRef.current=null;
+    runningRef.current = false;
     setRunning(false);setRuntimeStatus("");setRunError("Practice run cancelled.");
   }, []);
 
@@ -429,7 +468,13 @@ function CodingWorkspaceSession({
 
   return (
     <div className="flex flex-col h-full gap-3 rounded-2xl border border-brand-primary/10 bg-white shadow-soft-lg overflow-hidden">
-      {runtimeStatus && <p role="status" aria-live="polite" className="text-xs text-text-muted px-4">{runtimeStatus}</p>}
+      {runtimeStatus && <div role="status" aria-live="polite" className="px-4 text-xs text-text-muted">
+        <p>{runtimeStatus}</p>
+        {runtimeProgress && runtimeProgress.total > 0 && <div className="mt-1 flex items-center gap-2" aria-label={`${Math.round((runtimeProgress.loaded / runtimeProgress.total) * 100)}% runtime prepared`}>
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-brand-primary/10"><div className="h-full rounded-full bg-brand-secondary transition-[width]" style={{ width: `${Math.min(100, Math.round((runtimeProgress.loaded / runtimeProgress.total) * 100))}%` }} /></div>
+          <span className="shrink-0 font-mono text-[10px]">{Math.round((runtimeProgress.loaded / runtimeProgress.total) * 100)}%</span>
+        </div>}
+      </div>}
       {runError && <p role="alert" className="text-xs text-brand-coral px-4">{runError}</p>}
       {localPractice && <p className="text-xs text-text-muted px-4">Local practice only — Submit for verified grading.</p>}
       {/* Problem header */}
