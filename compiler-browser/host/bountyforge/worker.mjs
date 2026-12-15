@@ -10,6 +10,15 @@ let pyodidePromise;
 let browserCcPromise;
 let wasiPromise;
 const CACHE_BUDGET_MS = 1000;
+const NATIVE_PREFETCH_SOURCE = {
+  c: "#include <stdio.h>\nint main(void) { return 0; }\n",
+  cpp: "#include <iostream>\nint main() { return 0; }\n"
+};
+function nativeFlags(language) {
+  return language === "c"
+    ? ["-std=c17", "-O0", "-Wl,--max-memory=67108864"]
+    : ["-std=c++17", "-O0", "-fno-exceptions", "-Wl,--max-memory=67108864"];
+}
 function withinCacheBudget(promise, fallback = null, budget = CACHE_BUDGET_MS) {
   let timer;
   return Promise.race([promise, new Promise(resolve => {timer=setTimeout(() => resolve(fallback), budget);})]).finally(()=>clearTimeout(timer));
@@ -129,10 +138,20 @@ async function installChunkedRuntimeFetch() {
 self.onmessage = async ({data:{type,language,code,stdin}}) => {
   if (type === "prefetch" && (language === "c" || language === "cpp")) {
     try {
+      const started = performance.now();
       await installChunkedRuntimeFetch();
       browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
       wasiPromise ||= import("./vendor/wasi/dist/index.js");
-      await Promise.all([browserCcPromise, wasiPromise]);
+      const [{compile}] = await Promise.all([browserCcPromise, wasiPromise]);
+      const probe = await compile({
+        source: NATIVE_PREFETCH_SOURCE[language],
+        fileName: language === "c" ? "main.c" : "main.cpp",
+        flags: nativeFlags(language),
+        compileOnly: true,
+        onStage: stage => send({type:"runtime-stage", language, stage, elapsedMs:Math.round(performance.now()-started)})
+      });
+      if (!(probe?.outputBytes instanceof Uint8Array) || probe.outputBytes.length < 8) throw new Error("Native compiler prewarm produced no program");
+      if (probe.profile && typeof probe.profile === "object") send({type:"runtime-profile", language, phases:probe.profile});
       send({type:"prefetch-ready", language});
     } catch { send({type:"prefetch-failed", language}); }
     return;
@@ -215,7 +234,7 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       send({type:"runtime-metrics", language, reused, initializationCount:reused ? 0 : 1});
       const compileStart = performance.now();
       const build = await compile({source:code,fileName:language==="c"?"main.c":"main.cpp",onStage:stage,compileOnly:type==="compile-only",
-        flags:language==="c"?["-std=c17","-O0","-Wl,--max-memory=67108864"]:["-std=c++17","-O0","-fno-exceptions","-Wl,--max-memory=67108864"]});
+        flags:nativeFlags(language)});
       profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
       if (build.profile && typeof build.profile === "object") Object.assign(profile.phases, build.profile);
       if (!build.module && !(type==="compile-only" && build.outputBytes)) { result(1,build.compileOutput||"Compilation failed"); return; }

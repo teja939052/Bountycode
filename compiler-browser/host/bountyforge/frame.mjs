@@ -34,7 +34,7 @@ addEventListener("message", (event) => {
       timer=setTimeout(()=>complete(false),240000);
       target.onmessage = ({data}) => {
         if (data?.type === "prefetch-ready" || data?.type === "prefetch-failed") complete(data.type==="prefetch-ready");
-        else if (data?.type === "runtime-progress") send(origin, {id:m.id, ...data});
+        else if (["runtime-progress","runtime-stage","runtime-profile"].includes(data?.type)) send(origin, {id:m.id, ...data});
       };
       target.onerror=target.onmessageerror=()=>complete(false);
       target.postMessage({type:"prefetch", language:m.language});
