@@ -1,4 +1,5 @@
 import {conservativeNativeSchedule} from "./native-schedule.mjs";
+import {verifiedNativeResponse} from "./native-stream.mjs";
 const CAP = 65536;
 const send = self.postMessage.bind(self);
 let active = false;
@@ -9,6 +10,7 @@ let runtimeProgress;
 let pyodidePromise;
 let browserCcPromise;
 let wasiPromise;
+const preparedNative = new Set();
 const CACHE_BUDGET_MS = 1000;
 const NATIVE_PREFETCH_SOURCE = {
   c: "#include <stdio.h>\nint main(void) { return 0; }\n",
@@ -109,6 +111,22 @@ async function installChunkedRuntimeFetch() {
       if (cached) {
         return new Response(cached, {status: 200, headers: {"Content-Type": asset.asset.endsWith(".wasm") ? "application/wasm" : "application/octet-stream"}});
       }
+      const loadChunk = async (chunk,index,signal) => {
+          const chunkResponse = await originalFetch(new URL("./" + chunk.path, self.location.href), {cache:"force-cache",signal});
+          if (!chunkResponse.ok) throw Error(`Runtime chunk ${index + 1} unavailable`);
+          let bytes = new Uint8Array(await chunkResponse.arrayBuffer());
+          if (chunk.gzipSize !== undefined) {
+            if (bytes.length !== chunk.gzipSize || await digest(bytes) !== chunk.gzipSha256) throw Error("Compressed compiler chunk failed integrity verification");
+            const {readSysroot} = await import("./vendor/browsercc/dist/bountyforge-sysroot.mjs");
+            bytes = new Uint8Array(await readSysroot(new Response(bytes), {rawBytes:chunk.size, rawSha256:chunk.sha256}));
+          } else if (bytes.byteLength !== chunk.size || await digest(bytes) !== chunk.sha256) throw Error(`Runtime chunk ${index + 1} failed integrity verification`);
+          return bytes;
+      };
+      if (!conservative && init?.bountyforgeStreaming === true && /\/(clang|lld)\.wasm$/.test(asset.asset)) {
+        return verifiedNativeResponse({asset,loadChunk,digest,signal:init?.signal,
+          onProgress:loaded=>reportProgress(asset,loaded),
+          onVerified:bytes=>writeCachedAsset(requestUrl,asset,bytes)});
+      }
       let next = 0;
       let loaded = 0;
       const target = new Uint8Array(asset.size);
@@ -118,14 +136,7 @@ async function installChunkedRuntimeFetch() {
           if (index >= asset.chunks.length) return;
           const chunk = asset.chunks[index];
           if (init?.signal?.aborted) throw new DOMException("Aborted", "AbortError");
-          const chunkResponse = await originalFetch(new URL("./" + chunk.path, self.location.href), {cache: "force-cache", signal: init?.signal});
-          if (!chunkResponse.ok) throw new Error(`Runtime chunk ${index + 1} unavailable`);
-          let bytes = new Uint8Array(await chunkResponse.arrayBuffer());
-          if (chunk.gzipSize !== undefined) {
-            if (bytes.length !== chunk.gzipSize || await digest(bytes) !== chunk.gzipSha256) throw Error("Compressed compiler chunk failed integrity verification");
-            const {readSysroot} = await import("./vendor/browsercc/dist/bountyforge-sysroot.mjs");
-            bytes = new Uint8Array(await readSysroot(new Response(bytes), {rawBytes:chunk.size, rawSha256:chunk.sha256}));
-          } else if (bytes.byteLength !== chunk.size || await digest(bytes) !== chunk.sha256) throw new Error(`Runtime chunk ${index + 1} failed integrity verification`);
+          const bytes = await loadChunk(chunk,index,init?.signal);
           target.set(bytes, index * manifest.max_chunk_bytes);
           loaded += bytes.byteLength;
           reportProgress(asset, loaded);
@@ -146,6 +157,7 @@ async function installChunkedRuntimeFetch() {
 self.onmessage = async ({data:{type,language,code,stdin}}) => {
   if (type === "prefetch" && (language === "c" || language === "cpp")) {
     try {
+      if (preparedNative.has(language)) { send({type:"prefetch-ready",language}); return; }
       const started = performance.now();
       await installChunkedRuntimeFetch();
       browserCcPromise ||= import("./vendor/browsercc/dist/index.js");
@@ -160,6 +172,7 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       });
       if (!(probe?.outputBytes instanceof Uint8Array) || probe.outputBytes.length < 8) throw new Error("Native compiler prewarm produced no program");
       if (probe.profile && typeof probe.profile === "object") send({type:"runtime-profile", language, phases:probe.profile});
+      preparedNative.add(language);
       send({type:"prefetch-ready", language});
     } catch { send({type:"prefetch-failed", language}); }
     return;
@@ -246,6 +259,7 @@ self.onmessage = async ({data:{type,language,code,stdin}}) => {
       profile.phases.browserccCompileAndLinkMs = Math.round(performance.now() - compileStart);
       if (build.profile && typeof build.profile === "object") Object.assign(profile.phases, build.profile);
       if (!build.module && !(type==="compile-only" && build.outputBytes)) { result(1,build.compileOutput||"Compilation failed"); return; }
+      preparedNative.add(language);
       if (type==="compile-only") {
         const bytes=build.outputBytes;
         if(!(bytes instanceof Uint8Array)||bytes.length<8||bytes.length>8*1024*1024)throw Error("Compiled program exceeds browser practice bounds");

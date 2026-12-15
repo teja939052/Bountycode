@@ -1,4 +1,6 @@
 import {readFileSync, writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {dirname,join} from "node:path";
 
 // BrowserCC 0.1.1 patch. Keep this deliberately narrow: immutable WASM
 // modules and sysroot bytes are shared; every compile still receives fresh
@@ -10,6 +12,7 @@ export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = nu
   if (start < 0 || end < 0 || source.includes("const bountyForgeRuntimeCache")) {
     throw new Error("BrowserCC 0.1.1 patch anchors changed or patch already applied");
   }
+  const moduleHashes=Object.fromEntries(["clang.wasm","lld.wasm"].map(name=>[name,createHash("sha256").update(readFileSync(join(dirname(path),name))).digest("hex")]));
   const replacement = String.raw`const bountyForgeRuntimeCache = {
     sysroot: null,
     clangModule: null,
@@ -74,7 +77,7 @@ const bountyForgeStoredModule = key => bountyForgeModuleTransaction("readonly", 
 const bountyForgeStoreModule = (key, module) => bountyForgeModuleTransaction("readwrite", store => store.put(module, key));
 const bountyForgeLoadModule = async (name, stage) => {
     stage(name + ":cache-lookup");
-    const key = "browsercc-0.1.1-" + name;
+    const key = "browsercc-0.1.1-" + name + ":" + BOUNTYFORGE_MODULE_HASHES[name];
     const stored = await bountyForgeStoredModule(key);
     if (stored instanceof WebAssembly.Module) {
         bountyForgeRuntimeCache.moduleCacheHits += 1;
@@ -82,9 +85,20 @@ const bountyForgeLoadModule = async (name, stage) => {
         return stored;
     }
     stage(name + ":fetch");
-    const bytes = await bountyForgeFetchArrayBuffer(new URL(name, import.meta.url).href);
-    stage(name + ":wasm-compile");
-    const module = await WebAssembly.compile(bytes);
+    const url = new URL(name, import.meta.url).href;
+    // Only use the new streamed path on non-conservative browsers. The worker
+    // verifies every chunk and the full asset before stream completion.
+    const streaming = !BOUNTYFORGE_SERIAL_INIT && !conservativeNativeSchedule(globalThis.navigator) && typeof WebAssembly.compileStreaming === "function";
+    let module;
+    if (streaming) {
+        stage(name + ":wasm-streaming");
+        const response = await fetch(url, {bountyforgeStreaming:true});
+        module = await WebAssembly.compileStreaming(response);
+    } else {
+        const bytes = await bountyForgeFetchArrayBuffer(url);
+        stage(name + ":wasm-compile");
+        module = await WebAssembly.compile(bytes);
+    }
     stage(name + ":wasm-ready");
     void bountyForgeStoreModule(key, module).catch(() => {});
     return module;
@@ -155,6 +169,7 @@ export async function getCompilerInvocation(inputName, inputFile, flags, runtime
     };
 }
 const bountyForgeDriverCache = createDriverInvocationCache();
+const bountyForgeInstallSysroot = createSysrootInstaller(setUpSysroot);
 export async function compile({ source, fileName, flags, extraFiles, onStage, compileOnly = false, }) {
     const stage = name => { try { onStage?.(name); } catch {} };
     const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);
@@ -188,7 +203,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     clang.FS.writeFile(fileName, source);
     const clangSysrootStart = performance.now();
     stage("clang:sysroot");
-    setUpSysroot(clang, runtime.sysroot, extraFiles);
+    bountyForgeInstallSysroot(clang, runtime.sysroot, extraFiles);
     stage("clang:sysroot-ready");
     profile.clangSysrootMs = Math.round(performance.now() - clangSysrootStart);
     const clangCompileStart = performance.now();
@@ -205,7 +220,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     lld.FS.writeFile(invocation.compilerArtifact, binary);
     const lldSysrootStart = performance.now();
     stage("lld:sysroot");
-    setUpSysroot(lld, runtime.sysroot, extraFiles);
+    bountyForgeInstallSysroot(lld, runtime.sysroot, extraFiles);
     stage("lld:sysroot-ready");
     profile.lldSysrootMs = Math.round(performance.now() - lldSysrootStart);
     const lldLinkStart = performance.now();
@@ -231,7 +246,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     return { compileOutput: stderr, module, profile, outputBytes: output.slice() };
 }
 `;
-  writeFileSync(path, source.slice(0, start) + "import {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\n" + replacement + source.slice(end));
+  writeFileSync(path, source.slice(0, start) + "import {createSysrootInstaller} from \"./bountyforge-sysroot-index.mjs\";\nimport {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\nconst BOUNTYFORGE_MODULE_HASHES = "+JSON.stringify(moduleHashes)+";\n" + replacement + source.slice(end));
   for (const sibling of ["clang.js", "lld.js"]) {
     const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
     const factorySource = readFileSync(factoryPath, "utf8");

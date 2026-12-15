@@ -79,6 +79,7 @@ try {
   if(serialInit&&gzipSysroot)throw Error("Evaluate gzip sysroot with the parallel control, not serial initialization");
   const sysrootDescriptor=gzipSysroot?packSysroot(dirname(cc)):null;
   cpSync(join(root,"sysroot-reader.mjs"),join(dirname(cc),"bountyforge-sysroot.mjs"));
+  cpSync(join(root,"sysroot-index.mjs"),join(dirname(cc),"bountyforge-sysroot-index.mjs"));
   cpSync(join(root,"host/bountyforge/native-schedule.mjs"),join(dirname(cc),"bountyforge-native-schedule.mjs"));
   cpSync(join(root,"host/bountyforge/cc-driver-cache.mjs"),join(dirname(cc),"bountyforge-driver-cache.mjs"));
   cpSync(join(root,"host/bountyforge/cc-program-cache.mjs"),join(dirname(cc),"bountyforge-program-cache.mjs"));
