@@ -19,6 +19,10 @@ passing gate, release approval, or proof of provider recovery.
   exact commit. Never disable or enable deployment settings from this script.
 - Check provider targets, auto-deploy settings, live deployment identities,
   staging identity, artifact hashes and remote main before production changes.
+  Automatic production deployments must remain disabled. Preview auto-builds
+  must be disabled or restricted to exactly the existing
+  `release/bountyforge-integration` branch (no wildcard or extra branch).
+  The controller does not push that branch or modify provider configuration.
 - Verify anonymous health, frontend routes and authentication rejection.
 - Record each mutation intent and resulting identifiers in private evidence.
 - Never automatically repeat a provider write after a timeout or ambiguous
@@ -54,6 +58,12 @@ untouched; use another worktree and the documented local test environment.
 ```bash
 python engineering/bountyops_ship.py audit
 ```
+
+A successful audit proves the anonymous health checks passed, not that a new
+release is authorized. The journal records whether production versions align.
+If the backend and frontend commit IDs differ, the audit reports a release
+blocker and shipping refuses to proceed. Reconcile the live pair under a fresh
+verified release plan before attempting a controller-managed release.
 
 Credentials are entered through hidden terminal prompts. Use authorized Render
 credentials and a scoped Cloudflare account token with Pages read/write access
