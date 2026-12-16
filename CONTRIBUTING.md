@@ -39,7 +39,7 @@ BountyCode/
 │   ├── app/
 │   │   ├── main.py           # FastAPI app, routers, middleware
 │   │   ├── config.py         # Pydantic settings (env vars)
-│   │   ├── database.py       # Motor client, collections, indexes
+│   │   ├── database.py       # PostgreSQL session and database access
 │   │   ├── models/           # Pydantic request/response models
 │   │   ├── routes/           # One route file per feature domain
 │   │   ├── services/         # Business logic, AI, execution engines
@@ -60,7 +60,6 @@ BountyCode/
 │   ├── package.json
 │   ├── vite.config.js
 │   └── tailwind.config.js
-├── docker-compose.yml        # MongoDB, Redis, backend, frontend
 ├── .pre-commit-config.yaml   # Linting, formatting hooks
 └── AGENTS.md                 # Project overview and conventions
 ```
@@ -71,7 +70,6 @@ BountyCode/
 
 - Python 3.11+
 - Node.js 18+
-- MongoDB 7+ (or Docker)
 - Redis 7+ (optional, falls back to in-memory)
 
 ### Backend
@@ -138,7 +136,6 @@ docker-compose up --build
 | TypeScript files | `PascalCase` for components, `camelCase` for utils | `AuthLayout.tsx`, `featureFlags.ts` |
 | React components | `PascalCase` | `Dashboard.tsx` |
 | API routes | `kebab-case` URL, `snake_case` function | `/api/v1/company-prep` |
-| MongoDB collections | `snake_case` plural | `users_collection`, `gamification_collection` |
 
 ## Testing
 
@@ -229,8 +226,6 @@ if (isFeatureEnabled("dsaVisualizer", user.plan)) {
 
 ## Architecture Decisions
 
-- **MongoDB**: Chosen for flexible schema with 50+ collections
-- **Motor**: Async MongoDB driver for FastAPI compatibility
 - **Redis**: Optional cache layer with in-memory fallback
 - **OpenRouter**: AI provider with 4-model fallback chain
 - **Piston API**: Code execution with Docker sandbox fallback

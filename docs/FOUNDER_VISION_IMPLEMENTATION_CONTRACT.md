@@ -1,7 +1,7 @@
-# BountyCode — Founder vision and implementation contract (December 6, 2026)
+# BountyCode — Founder vision and implementation contract (December 16, 2026)
 
 ## Authority and scope
-This companion to [Vision Lock](BOUNTYCODE_VISION_LOCK.md) and [Service-based PRD](PRD_SERVICE_BASED_V1.md) records the founder's later November 28 and December 4–6 decisions. Preserve their service-company focus, shared skill graph, trusted content and deterministic evidence. Where older wording conflicts, the explicit updates below govern implementation. The historical October launch date is not a current release promise. This document is a product contract, not a claim that the platform satisfies it.
+This is the active product authority. The October vision lock, PRD, fixed pirate UI and legacy MongoDB/PayPal architecture are historical, not active requirements. Preserve service-company focus, shared skill graph, trusted content and deterministic evidence. This contract and its current linked specifications supersede earlier plans where they conflict; no launch date is implied. It is a product contract, not a claim that the platform satisfies it.
 
 ## North star
 Transform a beginner into a student who independently understands, solves and transfers unfamiliar problems and demonstrates placement competence. One curriculum. Two preparation lenses. One intelligent learning engine. Student learning outcomes outrank lesson counts, commits, animations, or deployment status.
@@ -23,8 +23,8 @@ Computational thinking and pseudocode; language foundations (C, C++, Python, Jav
 - BKT probability, demonstrated mastery, retention and weighted company readiness are different measures. Preserve established evidence thresholds and orchestrator policies unless a documented, tested change is approved. No click-based mastery.
 - Grading and activity/encounter identity are server-authoritative; authenticated ownership, atomic/idempotent writes and replay handling are mandatory. Private answer keys and hidden test cases never enter student DTOs.
 - Serve only TRUSTED and PUBLISHED questions; follow the established content trust and release boundary for lessons. Automated checks do not substitute for human review. AI-authored drafts remain in intake until approved. No fabricated company mapping, raw copyrighted question copying or bulk trust promotion.
-- Captain Byte is an advisory, grounded teaching companion (voice-first/voice-only learner interaction per founder direction). It uses authorized public lesson context, progressive hints and deterministic assistance restrictions. It cannot grade, award mastery/rewards, choose next action, change readiness or bypass release/assessment controls. Provider failures have an authored fallback. No generic chatbot as the main learning experience.
-- Premium light UI, purposeful smooth motion, accessible controls, reduced motion, mobile responsiveness; subject-specific interactions over generic templates. Voyage map, streaks and badges reflect genuine progress. Gamification is a retention layer, not a separate economy or curriculum.
+- Cresnel is the original repository bird and an advisory, grounded storytelling guide. Use short narration, visual interaction, optional voice and separate contextual doubts. It uses authorized public lesson context, progressive hints and deterministic assistance restrictions. It cannot grade, award mastery/rewards, choose next action, change readiness or bypass release/assessment controls. Provider failures have an authored fallback. No generic chatbot as the main learning experience.
+- Purposeful motion, accessible controls, reduced motion, mobile responsiveness and subject-specific interactions over generic templates. Appearance and layout are changeable independently of content and intelligence. Streaks and badges reflect genuine progress; gamification is a retention layer, not a separate economy or curriculum.
 
 ## Initial gap register (not an exhaustive audit)
 Baseline inspected: main 194587f4f522d1455f64ac1a53cba855ec0c433a.
@@ -33,8 +33,16 @@ Baseline inspected: main 194587f4f522d1455f64ac1a53cba855ec0c433a.
 - P0 previously observed live DB gap: no PUBLISHED question_metadata rows at prior inspection; recheck live inventory and release provenance. Never auto-promote intake to fill empty views.
 - P0 release gate: CI and Learning Experience workflows reported failures. Diagnose, retain meaningful tests, verify on clean checkout and PostgreSQL. A successful deploy/authentication is not full product acceptance.
 - P1 audit needed: end-to-end year roadmap and preference influence, four-language beginner progression, subject-specific teaching depth, per-skill assessment and transfer, repair/retest/SRS, 20 company lenses, timed mocks/interviews and verified readiness; identify actual connected versus isolated functionality.
-- P1 audit needed: compiler isolation/availability, Captain Byte permitted-context/voice integration, analytics and metrics, performance, accessibility and cross-device resume.
+- P1 audit needed: compiler isolation/availability, Cresnel permitted-context/voice integration, analytics and metrics, performance, accessibility and cross-device resume.
 - Do not merge newer experimental runtime branches wholesale. Compare against production, extract useful changes, validate behavior, preserve working auth and deployments.
 
 ## Definition of done for each implementation batch
 Name the vision requirement and concrete learner outcome; identify current owners and paths; implement a vertical slice using the existing canonical services; test normal, failure, authorization, replay and content-release boundaries; verify frontend/API/database journey with real state; report evidence and remaining gaps separately. A document, compile, screenshot, fixture, branch merge, or generated lesson alone does not satisfy runtime acceptance. Do not declare a batch production-ready with failed or unrun mandatory tests. Keep main stable; work on development branches and merge reviewed compatible changes. Never invent test results or human approval.
+
+## Current architecture extensions
+- [Unified learning and intelligence](BOUNTYCODE_UNIFIED_LEARNING_BLUEPRINT_V1.md): one reusable runtime and browser/CDN/edge/backend responsibilities.
+- [Placement mastery](PLACEMENT_MASTERY_INTEGRATION_V1.md): revised 2,000-lesson and 10,000-question targets, 20 company lenses and progressive independent assessments; this allocation supersedes older targets.
+- [Modular monolith and visual engine](MODULAR_MONOLITH_VISUAL_ENGINE_V1.md): shared primitives across questions, hints, solutions, lessons and repair.
+- [Experience architecture](EXPERIENCE_ARCHITECTURE_V1.md): independent presentation manifests and scoped redesign; no permanent skin lock.
+- [Cresnel baseline](CRESNEL_V1_DESIGN_LOCK.md) and [Learning engine constitution](LEARNING_ENGINE_CONSTITUTION.md): guide, content, evidence and release invariants.
+These extensions specify intended implementation, not verified coverage or production deployment. Existing runtime and release gates must be validated before rollout.
