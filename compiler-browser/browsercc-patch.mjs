@@ -36,6 +36,19 @@ const bountyForgeFetchArrayBuffer = async (url) => {
         throw new Error("BrowserCC runtime asset unavailable: " + response.status);
     return response.arrayBuffer();
 };
+const bountyForgeHexToBase64 = hex => {
+    let binary = "";
+    for (let offset = 0; offset < hex.length; offset += 2)
+        binary += String.fromCharCode(parseInt(hex.slice(offset, offset + 2), 16));
+    return btoa(binary);
+};
+const bountyForgeFetchSysroot = async url => {
+    const integrity = BOUNTYFORGE_SYSROOT?.transferSha256
+        ? "sha256-" + bountyForgeHexToBase64(BOUNTYFORGE_SYSROOT.transferSha256)
+        : undefined;
+    const response = await fetch(url, integrity ? {integrity} : undefined);
+    return {response, transferVerified: Boolean(integrity)};
+};
 const bountyForgeMemoize = (key, loader) => {
     if (!bountyForgeRuntimeCache[key]) {
         bountyForgeRuntimeCache[key] = loader().catch((error) => {
@@ -120,7 +133,8 @@ const bountyForgeRuntime = async (stage, serial) => {
     const started = performance.now();
     bountyForgeMemoize("sysroot", async () => {
         stage("sysroot:fetch");
-        const bytes = BOUNTYFORGE_SYSROOT ? await bountyForgeReadSysroot(await fetch(new URL(BOUNTYFORGE_SYSROOT.file, import.meta.url).href),BOUNTYFORGE_SYSROOT,stage) : await bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
+        const sysroot = BOUNTYFORGE_SYSROOT ? await bountyForgeFetchSysroot(new URL(BOUNTYFORGE_SYSROOT.file, import.meta.url).href) : null;
+        const bytes = BOUNTYFORGE_SYSROOT ? await bountyForgeReadSysroot(sysroot.response,{...BOUNTYFORGE_SYSROOT,transferVerified:sysroot.transferVerified},stage) : await bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
         stage("sysroot:ready");
         return bytes;
     });
