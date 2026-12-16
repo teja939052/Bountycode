@@ -5,7 +5,7 @@ import {dirname,join} from "node:path";
 // BrowserCC 0.1.1 patch. Keep this deliberately narrow: immutable WASM
 // modules and sysroot bytes are shared; every compile still receives fresh
 // Emscripten instances and fresh virtual filesystems.
-export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = null, refreshModuleHashes = null} = {}) {
+export function patchBrowserCc(path, {serialInit = false, sysrootDescriptor = null, refreshModuleHashes = null, enablePch = false} = {}) {
   const source = readFileSync(path, "utf8");
   const refresh=refreshModuleHashes!==null;
   const refreshAnchor='import {createDriverInvocationCache} from "./bountyforge-driver-cache.mjs";';
@@ -249,6 +249,68 @@ export async function getCompilerInvocation(inputName, inputFile, flags, runtime
 }
 const bountyForgeDriverCache = createDriverInvocationCache();
 const bountyForgeInstallSysroot = createSysrootInstaller(setUpSysroot);
+const bountyForgePchCache = new Map();
+const BOUNTYFORGE_PCH_MAX_ENTRIES = 4;
+const BOUNTYFORGE_PCH_MAX_BYTES = 64 * 1024 * 1024;
+let bountyForgePchBytes = 0;
+const bountyForgePchCandidate = (source, fileName) => {
+    if (!BOUNTYFORGE_PCH || !/\.cpp$/i.test(fileName)) return null;
+    const headers = [];
+    let sawHeader = false;
+    for (const rawLine of source.replace(/\r\n/g, "\n").split("\n")) {
+        const line = rawLine.trim();
+        if (!line || line.startsWith("//")) continue;
+        const match = line.match(/^#include\s*<([^>]+)>$/);
+        if (!match) break;
+        if (match[1].startsWith("bits/") || headers.includes(match[1])) return null;
+        headers.push(match[1]);
+        sawHeader = true;
+        if (headers.length > 24) return null;
+    }
+    if (!sawHeader) return null;
+    return {key: headers.join("\n"), source: headers.map(header => "#include <" + header + ">" ).join("\n") + "\n"};
+};
+const bountyForgeGetPch = async (runtime, fileName, flags, source, stage) => {
+    const candidate = bountyForgePchCandidate(source, fileName);
+    if (!candidate) return null;
+    const key = JSON.stringify([fileName, flags, candidate.key]);
+    let entry = bountyForgePchCache.get(key);
+    const hit = Boolean(entry);
+    if (entry) {
+        bountyForgePchCache.delete(key);
+        bountyForgePchCache.set(key, entry);
+    } else {
+        const promise = (async () => {
+            stage("pch:build");
+            let stderr = "";
+            const pch = await Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", data => { stderr += data + "\\n"; }));
+            bountyForgeInstallSysroot(pch, runtime.sysroot);
+            pch.FS.writeFile("/bountyforge-pch.hpp", candidate.source);
+            const pchFlags = flags.filter(flag => !flag.startsWith("-Wl,"));
+            const exitCode = pch.callMain(["-x", "c++-header", ...pchFlags, "-Xclang", "-fno-pch-timestamp", "-o", "/bountyforge.pch", "/bountyforge-pch.hpp"]);
+            if (exitCode !== 0) return null;
+            const bytes = pch.FS.readFile("/bountyforge.pch", {encoding: "binary"}).slice();
+            return bytes.length > 16 ? bytes : null;
+        })().catch(() => null);
+        entry = {promise, bytes: 0};
+        bountyForgePchCache.set(key, entry);
+    }
+    const bytes = await entry.promise;
+    if (!bytes) {
+        bountyForgePchCache.delete(key);
+    } else if (!entry.bytes) {
+        entry.bytes = bytes.byteLength;
+        bountyForgePchBytes += entry.bytes;
+        while (bountyForgePchCache.size > BOUNTYFORGE_PCH_MAX_ENTRIES || bountyForgePchBytes > BOUNTYFORGE_PCH_MAX_BYTES) {
+            const oldestKey = bountyForgePchCache.keys().next().value;
+            const oldest = bountyForgePchCache.get(oldestKey);
+            bountyForgePchCache.delete(oldestKey);
+            bountyForgePchBytes -= oldest?.bytes || 0;
+        }
+    }
+    if (bytes) stage(hit ? "pch:cache-hit" : "pch:ready");
+    return bytes ? {bytes: bytes.slice(), source: candidate.source, hit} : null;
+};
 export async function compile({ source, fileName, flags, extraFiles, onStage, compileOnly = false, }) {
     const stage = name => { try { onStage?.(name); } catch {} };
     const serial = BOUNTYFORGE_SERIAL_INIT || conservativeNativeSchedule(globalThis.navigator);
@@ -285,9 +347,21 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     bountyForgeInstallSysroot(clang, runtime.sysroot, extraFiles);
     stage("clang:sysroot-ready");
     profile.clangSysrootMs = Math.round(performance.now() - clangSysrootStart);
+    const pchStart = performance.now();
+    const pch = await bountyForgeGetPch(runtime, fileName, flags, source, stage);
+    if (pch) {
+        clang.FS.writeFile("/bountyforge-pch.hpp", pch.source);
+        clang.FS.writeFile("/bountyforge.pch", pch.bytes);
+        profile.pchCacheHit = pch.hit ? 1 : 0;
+        profile.pchBytes = pch.bytes.length;
+        profile.pchPreparationMs = Math.round(performance.now() - pchStart);
+    }
     const clangCompileStart = performance.now();
     stage("clang:compile");
-    let exitCode = clang.callMain(invocation.compilerArgs);
+    const compilerArgs = pch && invocation.compilerArgs[0] === "-cc1"
+        ? ["-cc1", "-include-pch", "/bountyforge.pch", ...invocation.compilerArgs.slice(1)]
+        : invocation.compilerArgs;
+    let exitCode = clang.callMain(compilerArgs);
     stage("clang:compiled");
     profile.clangCompileMs = Math.round(performance.now() - clangCompileStart);
     if (exitCode !== 0)
@@ -325,7 +399,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     return { compileOutput: stderr, module, profile, outputBytes: output.slice() };
 }
 `;
-  writeFileSync(path, source.slice(0, replaceStart) + "import {createSysrootInstaller} from \"./bountyforge-sysroot-index.mjs\";\nimport {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\nconst BOUNTYFORGE_MODULE_HASHES = "+JSON.stringify(moduleHashes)+";\n" + replacement + source.slice(end));
+  writeFileSync(path, source.slice(0, replaceStart) + "import {createSysrootInstaller} from \"./bountyforge-sysroot-index.mjs\";\nimport {createDriverInvocationCache} from \"./bountyforge-driver-cache.mjs\";\nimport {validProgram} from \"./bountyforge-program-cache.mjs\";\nimport {conservativeNativeSchedule} from \"./bountyforge-native-schedule.mjs\";\nimport {readSysroot as bountyForgeReadSysroot} from \"./bountyforge-sysroot.mjs\";\nconst BOUNTYFORGE_SERIAL_INIT = "+JSON.stringify(Boolean(serialInit))+";\nconst BOUNTYFORGE_SYSROOT = "+JSON.stringify(sysrootDescriptor)+";\nconst BOUNTYFORGE_MODULE_HASHES = "+JSON.stringify(moduleHashes)+";\nconst BOUNTYFORGE_PCH = "+JSON.stringify(Boolean(enablePch))+";\n" + replacement + source.slice(end));
   for (const sibling of ["clang.js", "lld.js"]) {
     const factoryPath = path.replace(/[\\/]index\.js$/, `/${sibling}`);
     const factorySource = readFileSync(factoryPath, "utf8");

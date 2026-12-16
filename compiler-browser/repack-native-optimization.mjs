@@ -36,7 +36,7 @@ for(const entry of original){
  cpSync(join(source,entry.path),path,{errorOnExist:true,force:false});
 }
 const cc=join(out,"bountyforge/vendor/browsercc/dist/index.js");
-patchBrowserCc(cc,{refreshModuleHashes:hashes});
+patchBrowserCc(cc,{refreshModuleHashes:hashes,enablePch:process.env.BOUNTYFORGE_BROWSERCC_PCH==="true"});
 // The Ristretto bridge used to broadcast its initial `ready` message to every
 // historical staging origin. That is incorrect when an iframe is embedded by
 // only one parent and produces cross-origin postMessage errors for the others.
@@ -46,8 +46,12 @@ const javaBridgePath=join(out,javaBridgeAsset.path);
 const javaBridgeSource=readFileSync(javaBridgePath,"utf8");
 const readyBroadcast=/for\(let [A-Za-z_$][\w$]* of [A-Za-z_$][\w$]*\)[A-Za-z_$][\w$]*\([A-Za-z_$][\w$]*,\{type:`ready`,javaSplitWorkers:!0,javaFreshReactor:[A-Za-z_$][\w$]*,javaSharedModules:[A-Za-z_$][\w$]*,javaResourceLimits:[A-Za-z_$][\w$]*,javaStaticCompiler:!0\}\);/g;
 const readyBroadcastMatches=javaBridgeSource.match(readyBroadcast)||[];
-assert.equal(readyBroadcastMatches.length,1,"Expected exactly one Java eager-ready broadcast in "+javaBridgeAsset.path);
-writeFileSync(javaBridgePath,javaBridgeSource.replace(readyBroadcast,"void 0;"));
+if (readyBroadcastMatches.length === 1) {
+  writeFileSync(javaBridgePath,javaBridgeSource.replace(readyBroadcast,"void 0;"));
+} else {
+  assert.equal(readyBroadcastMatches.length,0,"Expected an unpatched or already-patched Java bridge in "+javaBridgeAsset.path);
+  assert.match(javaBridgeSource,/void 0;/,"Java bridge is neither recognized source state");
+}
 for(const [from,to] of [
  ["host/bountyforge/frame.mjs","bountyforge/frame.mjs"],
  ["host/bountyforge/worker.mjs","bountyforge/worker.mjs"],

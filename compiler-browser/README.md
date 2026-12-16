@@ -29,6 +29,18 @@ The browser path covers compiler Run and visible tests, playground, practice con
 
 Runtime preparation is optimized independently from student execution: oversized assets are reconstructed with at most two concurrent chunk downloads, each chunk and the complete asset are verified, and verified reconstructed assets are best-effort persisted in origin-scoped Cache Storage for later disposable workers. Cache operations have a one-second budget and never block execution; a stalled or unavailable cache falls back to the verified CDN chunks. Mutable compiler state is never reused between student runs.
 
+For C++-heavy practice, the packaging helpers support an opt-in, toolchain-bound
+precompiled-header cache with `BOUNTYFORGE_BROWSERCC_PCH=true`. It only applies
+when a source file begins with a bounded, unconditional list of angle-bracket
+headers; sources with macros, conditional includes, duplicate headers, or
+unsupported preambles fall back to the normal compiler path. The cache is
+worker-local, LRU-bounded to four entries/64 MiB, timestamp-independent, and
+never crosses a compiler worker or student execution boundary. The first
+distinct header set pays the PCH build cost; later edited-source compilations
+can reuse it. C, Python, Java, assessment grading, and the default disabled
+runtime are unchanged. Enable this only after running the cross-browser C/C++
+warm and function-contract suites against the resulting inventory.
+
 The pinned BrowserCC 0.1.1 build also caches immutable `WebAssembly.Module`
 objects for Clang and LLD and the validated `sysroot.tar` bytes inside each
 worker. Each compile still creates fresh Emscripten Clang/LLD instances and

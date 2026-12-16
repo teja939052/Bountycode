@@ -76,6 +76,7 @@ try {
   const cc=join(host,"vendor/browsercc/dist/index.js");
   const serialInit=process.env.BOUNTYFORGE_BROWSERCC_SERIAL_INIT==="true";
   const gzipSysroot=process.env.BOUNTYFORGE_BROWSERCC_GZIP_SYSROOT==="true";
+  const enablePch=process.env.BOUNTYFORGE_BROWSERCC_PCH==="true";
   if(serialInit&&gzipSysroot)throw Error("Evaluate gzip sysroot with the parallel control, not serial initialization");
   const sysrootDescriptor=gzipSysroot?packSysroot(dirname(cc)):null;
   cpSync(join(root,"sysroot-reader.mjs"),join(dirname(cc),"bountyforge-sysroot.mjs"));
@@ -83,7 +84,7 @@ try {
   cpSync(join(root,"host/bountyforge/native-schedule.mjs"),join(dirname(cc),"bountyforge-native-schedule.mjs"));
   cpSync(join(root,"host/bountyforge/cc-driver-cache.mjs"),join(dirname(cc),"bountyforge-driver-cache.mjs"));
   cpSync(join(root,"host/bountyforge/cc-program-cache.mjs"),join(dirname(cc),"bountyforge-program-cache.mjs"));
-  patchBrowserCc(cc,{serialInit,sysrootDescriptor});
+  patchBrowserCc(cc,{serialInit,sysrootDescriptor,enablePch});
   const patched=readFileSync(cc,"utf8").replace(/clang\.callMain\(\[inputName,\s*\.\.\.flags,\s*["\']-###["\']\]\)/,'clang.callMain(["-x", inputName.endsWith(".c") ? "c" : "c++", inputName, ...flags, "-###"])');
   if(patched===readFileSync(cc,"utf8")) throw new Error("BrowserCC driver patch anchor changed");
   writeFileSync(cc,patched);
