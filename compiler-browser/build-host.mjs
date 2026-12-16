@@ -18,6 +18,7 @@ const reuseRistrettoRuntime=process.env.BOUNTYFORGE_REUSE_RISTRETTO_RUNTIME==="t
 const splitJava=process.env.BOUNTYFORGE_JAVA_SPLIT_WORKERS==="true";
 const batchJavaPolls=process.env.BOUNTYFORGE_JAVA_BATCH_POLLS==="true";
 const freshJava=process.env.BOUNTYFORGE_JAVA_FRESH_REACTOR==="true";
+const persistentJavaAssets=process.env.BOUNTYFORGE_JAVA_PERSISTENT_ASSETS==="true";
 const limitJava=process.env.BOUNTYFORGE_JAVA_RESOURCE_LIMITS==="true";
 if(limitJava && (!splitJava || skipJava)) throw Error("Java resource-limit experiment requires split workers");
 const shareJavaModules=process.env.BOUNTYFORGE_JAVA_SHARE_MODULES==="true";
@@ -27,6 +28,7 @@ const profileJava=process.env.BOUNTYFORGE_JAVA_PROFILE_METHODS==="true";
 if(profileJava && (!splitJava || freshJava || skipJava)) throw Error("Java method profiling requires persistent split compiler workers");
 if(reuseJavaFileManager && (!splitJava || freshJava || skipJava)) throw Error("Java file-manager reuse requires persistent split compiler workers");
 if(freshJava && !splitJava) throw Error("Fresh Java reactors require split workers");
+if(persistentJavaAssets && (!splitJava || freshJava || shareJavaModules)) throw Error("Persistent Java asset workers require split Java without fresh-reactor or module-handoff experiments");
 if(batchJavaPolls && !splitJava) throw Error("Java poll batching requires split workers");
 const reuseJdkImage=process.env.BOUNTYFORGE_REUSE_JDK_IMAGE==="true";
 const noJshellGuard=reuseJdkImage || process.env.BOUNTYFORGE_JAVA_NO_JSHELL==="true";
@@ -204,6 +206,18 @@ try {
       ].join("\n"));
       replaceOnce(engine,"import { filesystem, http } from '@bytecodealliance/preview2-shim';","import { filesystem, http } from '@bytecodealliance/preview2-shim';\nimport { compileCachedModule } from './bountyforge-wasm-cache';");
       replaceOnce(engine,"    return WebAssembly.compile(bytes);",freshJava?"    return getModule ? getModule(name, bytes) : WebAssembly.compile(bytes);":"    return compileCachedModule(name, bytes);");
+      if(persistentJavaAssets){
+        replaceOnce(engine,"export async function createEngine(assets: Assets, emit: (event: Event) => void) {",
+          "export async function createEngine(assets: Assets, emit: (event: Event) => void, getModule?: (name:string, bytes:Uint8Array<ArrayBuffer>) => Promise<WebAssembly.Module>) {");
+        replaceOnce(engine,"    return compileCachedModule(name, bytes);","    return getModule ? getModule(name, bytes) : compileCachedModule(name, bytes);");
+        replaceOnce(engine,"  const root: Tree = {\n    dir: {\n      jdk: mergeArchives([jdk]),\n      languages: extractLanguageTree(assets),\n      workspace: { dir: {} },\n      tmp: { dir: {} },\n    },\n  };\n  filesystem._setFileData(root);\n  filesystem._setPreopens({ '/': root });",
+          "  const createRoot = (): Tree => ({\n    dir: {\n      jdk: mergeArchives([jdk]),\n      languages: extractLanguageTree(assets),\n      workspace: { dir: {} },\n      tmp: { dir: {} },\n    },\n  });\n  let root = createRoot();\n  filesystem._setFileData(root);\n  filesystem._setPreopens({ '/': root });");
+        replaceOnce(engine,"      outputLimitExceeded = false;\n      try {",
+          "      outputLimitExceeded = false;\n      root = createRoot();\n      filesystem._setFileData(root);\n      filesystem._setPreopens({ '/': root });\n      try {");
+        replaceOnce(engine,"      return !stopped;\n    },\n  };",
+          "      return !stopped;\n    },\n    dispose() {\n      stopped = true;\n      stopComponent?.();\n    },\n  };");
+        cpSync(join(root,"java/persistent-assets-worker.ts"),join(web,"shared/runner.worker.ts"));
+      }
       if(shareJavaModules){
         replaceOnce(engine,"export async function createEngine(assets: Assets, emit: (event: Event) => void) {",
           "export async function createEngine(assets: Assets, emit: (event: Event) => void, getModule?: (name:string, bytes:Uint8Array<ArrayBuffer>) => Promise<WebAssembly.Module>) {");
@@ -303,7 +317,7 @@ try {
       "        emit(&json!({\"id\": id, \"type\": \"worker-stage\", \"stage\": \"execution-complete\"}))?;\n        emit(&json!({\"id\": id, \"type\": \"done\", \"exitCode\": 0}))?;");
     const entry=join(web,"bountyforge");mkdirSync(entry);
     cpSync(join(root,"java/index.html"),join(entry,"index.html"));
-    writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)));
+      writeFileSync(join(entry,"main.ts"),readFileSync(join(root,splitJava?"java/split-main.ts":"java/main.ts"),"utf8").replace("__BOUNTYFORGE_PARENTS__",JSON.stringify(parents)).replace("__BOUNTYFORGE_PARENT_SUFFIXES__",JSON.stringify(parentSuffixes)).replace("__BOUNTYFORGE_FRESH_REACTOR__",JSON.stringify(freshJava)).replace("__BOUNTYFORGE_SHARE_MODULES__",JSON.stringify(shareJavaModules)).replace("__BOUNTYFORGE_PERSISTENT_ASSETS__",JSON.stringify(persistentJavaAssets)).replace("__BOUNTYFORGE_RESOURCE_LIMITS__",JSON.stringify(limitJava)).replace("__BOUNTYFORGE_STATIC_COMPILER__",JSON.stringify(staticCompilerPath)));
     replaceOnce(join(web,"vite.config.ts"),"['playground/index.html', 'jshell/index.html']","['playground/index.html', 'jshell/index.html', 'bountyforge/index.html']");
     replaceOnce(join(web,"tsconfig.json"),'"include": ["shared", "playground", "jshell", "vite.config.ts", "playwright.config.ts"]','"include": ["shared", "playground", "jshell", "bountyforge", "vite.config.ts", "playwright.config.ts"]');
     if(!existsSync(join(web,"node_modules")) || !existsSync(join(web,process.platform==="win32"?"node_modules/.bin/tsc.cmd":"node_modules/.bin/tsc"))) run(npmCommand,[...npmPrefix,"ci"],web);

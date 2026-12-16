@@ -7,6 +7,7 @@ const allowedParentSuffixes: string[] = __BOUNTYFORGE_PARENT_SUFFIXES__;
 const protocol = "bountyforge-v1";
 const freshReactor: boolean = __BOUNTYFORGE_FRESH_REACTOR__;
 const shareModules: boolean = __BOUNTYFORGE_SHARE_MODULES__;
+const persistentAssetWorker: boolean = __BOUNTYFORGE_PERSISTENT_ASSETS__;
 const resourceLimits: boolean = __BOUNTYFORGE_RESOURCE_LIMITS__;
 const staticCompilerPath: string | null = __BOUNTYFORGE_STATIC_COMPILER__;
 const immutableModules = new Map<string, WebAssembly.Module>();
@@ -20,6 +21,7 @@ type Assets = Awaited<ReturnType<typeof loadRuntime>>;
 let busy = false;
 let compiler: Worker | undefined;
 let compilerRuns = 0;
+let executionWorker: Worker | undefined;
 let nextId = 0;
 let idle: ReturnType<typeof setTimeout> | undefined;
 let retained: Promise<[string, Assets]> | undefined;
@@ -33,6 +35,10 @@ function discardCompiler() {
   compiler?.terminate();
   compiler = undefined;
   compilerRuns = 0;
+}
+function discardExecutionWorker() {
+  executionWorker?.terminate();
+  executionWorker = undefined;
 }
 function clearClassCache() { classCache.clear(); }
 function cloneClassFiles(files: ClassFiles): ClassFiles { return files.map(file => file.slice()); }
@@ -70,7 +76,7 @@ function post(worker: Worker, request: Request, assets?: Assets) {
   }
   worker.postMessage({request, assets:copies}, transfers);
 }
-addEventListener("pagehide", () => { discardCompiler(); retained=undefined; immutableModules.clear(); clearClassCache(); });
+addEventListener("pagehide", () => { discardCompiler(); discardExecutionWorker(); retained=undefined; immutableModules.clear(); clearClassCache(); });
 addEventListener("message", async (event: MessageEvent) => {
   const m=event.data;
   if (event.source!==parent || !isAllowed(event.origin) || m?.protocol!==protocol) return;
@@ -100,7 +106,15 @@ addEventListener("message", async (event: MessageEvent) => {
     if(finished)return;
     finished=true;
     clearTimeout(timer);
-    execution?.terminate();
+    if (!persistentAssetWorker || type !== "result" || exit !== 0) {
+      execution?.terminate();
+      if (execution === executionWorker) executionWorker = undefined;
+    } else if (execution) {
+      // Remove closures for the completed request before retaining the worker.
+      execution.onmessage = null;
+      execution.onerror = () => { if (execution === executionWorker) discardExecutionWorker(); };
+      execution.onmessageerror = () => { if (execution === executionWorker) discardExecutionWorker(); };
+    }
     if(shareModules) profile.immutableModuleCount=immutableModules.size;
     if(!keep) discardCompiler();
     if(compiler) {
@@ -110,7 +124,7 @@ addEventListener("message", async (event: MessageEvent) => {
     }
     phaseChange("finished");
     busy=false;
-    idle=setTimeout(()=>{discardCompiler();retained=undefined;immutableModules.clear();clearClassCache();},60000);
+    idle=setTimeout(()=>{discardCompiler();discardExecutionWorker();retained=undefined;immutableModules.clear();clearClassCache();},60000);
     send(origin,{type:"runtime-profile",id:m.id,language:"java",phases:profile});
     if(prefetch) send(origin,{type:type==="result"&&exit===0?"prefetch-ready":"prefetch-failed",id:m.id});
     else send(origin,{type,id:m.id,result:{success:type==="result"&&exit===0&&!diagnostic,stdout,stderr,exit_code:exit,compile_error:diagnostic,execution_time:(performance.now()-started)/1000,class_cache_hit:profile.classCacheHit,class_cache_bytes:profile.classCacheBytes}});
@@ -225,7 +239,8 @@ addEventListener("message", async (event: MessageEvent) => {
       if (compiler) compiler.onmessage=null;
       if (freshReactor) discardCompiler();
       phaseChange("executionLoading","initializing"); deadline(240000);
-      execution=startWorker(url);
+      const hadExecutionWorker = Boolean(executionWorker);
+      execution = persistentAssetWorker ? (executionWorker ??= startWorker(url)) : startWorker(url);
       const runId=++nextId;
       let running=false;
       wire(execution,runId,r=>{
@@ -234,7 +249,7 @@ addEventListener("message", async (event: MessageEvent) => {
         else if(r.type==="error"){if(!r.reported)append("stderr",r.message);if(!finished)finish(r.fatal||!running?"unavailable":"result",1,undefined,true);}
         else if(r.type==="done"){if(!running||r.fatal)finish("unavailable");else finish("result",r.exitCode??0,undefined,true);}
       });
-      post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},assets);
+      post(execution,{id:runId,action:"run",language:"java",javaVersion:21,className:"Main",source:"",stdin:m.stdin,classBytes:cloneClassFiles(classFiles)},hadExecutionWorker ? undefined : assets);
     };
     if (cached) { profile.compilerReused=0; runExecution(cached.files); return; }
     if(compilerRuns>=20)discardCompiler();
