@@ -11,7 +11,28 @@ ROOT = Path(__file__).resolve().parent.parent
 BATCHES = ("batch_001_java.json", "batch_002_golden_cross_domain.json")
 PHASES = ("feel", "discover", "predict", "build", "break", "transfer", "return")
 THEMES = {"rose", "iris", "marigold", "hydrangea", "camellia"}
-LAB_IDS = {"dsa.binary_search.01", "aptitude.percentage.successive.01"}
+LAB_IDS = {
+    "java.jvm.architecture.01",
+    "coding.variables.intro.01",
+    "java.types_objects.01",
+    "java.arrays.declaration.01",
+    "java.methods.01",
+    "c.pointers.dereference.01",
+    "c.loops.for.01",
+    "cpp.references.intro.01",
+    "cpp.stl.vector.01",
+    "python.aliasing.mutation.01",
+    "python.loops.for_range.01",
+    "dsa.binary_search.01",
+    "dsa.sliding_window.max_sum.01",
+    "sql.join.inner.01",
+    "os.cpu_scheduling_round_robin.01",
+    "networking.dns.01",
+    "aptitude.percentage.successive.01",
+    "aptitude.ratios.01",
+    "reasoning.syllogisms.01",
+    "verbal.vocabulary_context.01",
+}
 
 
 def git_blob_hash(raw: bytes) -> str:
