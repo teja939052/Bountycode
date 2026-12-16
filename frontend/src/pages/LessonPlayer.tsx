@@ -1,4 +1,5 @@
 import GuideCreature from "../components/learning/GuideCreature";
+import {publicContent} from "../utils/publicContent.mjs";
 import "../components/learning/cresnelReview.css";
 import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
@@ -154,6 +155,7 @@ export default function LessonPlayer() {
 
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const [lesson, setLesson] = useState<LessonContent | null>(null);
+  const [publicPreview, setPublicPreview] = useState<{slug:string;title:string;objective:string}|null>(null);
   const [loading, setLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(0);
   const [phase, setPhase] = useState<"learn" | "assessment">("learn");
@@ -202,6 +204,7 @@ export default function LessonPlayer() {
     progressLoaded.current = false;
     setLoading(true);
     setLesson(null);
+    setPublicPreview(null);
     lessonStartedAt.current = Date.now();
     setCurrentStep(0);
     setResumedFromStep(false);
@@ -221,6 +224,13 @@ export default function LessonPlayer() {
     setCodeDraft("");
     setCodeLabResult(null);
     setHintsRevealed(0);
+
+    // The approved public projection is read-only and never becomes a gradable lesson.
+    void publicContent.get("lesson", lessonSlug).then(payload => {
+      if (!cancelled && typeof payload?.title === "string" && payload.title.trim() && typeof payload?.objective === "string" && payload.objective.trim()) {
+        setPublicPreview({slug:lessonSlug,title:payload.title,objective:payload.objective});
+      }
+    }).catch(() => {});
 
     api.lessons.get(lessonSlug)
       .then((lessonResponse: any) => {
@@ -493,9 +503,15 @@ export default function LessonPlayer() {
     }, [lesson]);
 
   if (loading) {
+    const preview = publicPreview?.slug === lessonSlug ? publicPreview : null;
     return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="h-8 w-8 animate-spin text-brand-sky" />
+      <div className="mx-auto max-w-2xl space-y-4 px-4 py-10">
+        <p role="status" className="flex items-center gap-2 text-sm text-text-secondary"><Loader2 aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none text-brand-sky" /> Opening lesson…</p>
+        {preview && <section aria-label="Public lesson preview" className="space-y-3 rounded-2xl border border-slate-200 p-5">
+          <p className="text-xs text-text-secondary">Read-only public preview · awaiting server confirmation</p>
+          <h1 className="text-2xl font-semibold break-words">{preview.title}</h1>
+          <p className="whitespace-pre-wrap break-words">{preview.objective}</p>
+        </section>}
       </div>
     );
   }
@@ -549,6 +565,8 @@ export default function LessonPlayer() {
             {completionData?.passed && lesson.next_lesson_slug && !trackId ? (
               <Link
                 to={`/learn/lesson/${lesson.next_lesson_slug}`}
+                onFocus={() => void publicContent.prefetch("lesson", lesson.next_lesson_slug)}
+                onPointerEnter={event => {if(event.pointerType === "mouse") void publicContent.prefetch("lesson", lesson.next_lesson_slug)}}
                 className="inline-flex items-center gap-2 rounded-xl bg-brand-sky px-4 py-2 text-sm font-semibold text-white hover:bg-brand-sky/90"
               >
                 {lesson.next_lesson_title || "Next lesson"} <ChevronRight size={15} />
