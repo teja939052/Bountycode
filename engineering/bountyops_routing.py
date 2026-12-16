@@ -47,11 +47,21 @@ def inventory(root):
     return plan
 
 
+def vitest_command():
+    """Run the installed, lockfile-pinned runner, not the composite npm test script.
+
+    The caller runs inside frontend. Missing dependencies fail closed; no
+    npx fallback, network installation or delegation to Node's test runner.
+    """
+    return ['node', './node_modules/vitest/vitest.mjs', 'run',
+            '--maxWorkers=1', '--pool=forks']
+
+
 def frontend_steps(plan, frontend, timeout):
     """One native process per file; all other src tests remain in Vitest."""
     if plan['blocked']:
         return [('frontend-tests', [], frontend, timeout, False)]
-    argv = ['npm', 'test', '--', '--maxWorkers=1', '--pool=forks']
+    argv = vitest_command()
     for name in plan['node']:
         if name.startswith('src/'):
             argv.extend(['--exclude', name])
