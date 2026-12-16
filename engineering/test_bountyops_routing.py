@@ -38,6 +38,18 @@ class RoutingTests(unittest.TestCase):
         self.assertIn('--pool=forks', steps[-1][1])
         self.assertNotIn('scripts/pages-proxy.test.mjs', steps[-1][1])
 
+    def test_composite_npm_script_cannot_redirect_vitest(self):
+        self.write('package.json', json.dumps({'scripts': {
+            'test': 'npm run test:unit && npm run test:node',
+            'test:unit': 'vitest run',
+            'test:node': 'node --test'
+        }}))
+        steps = frontend_steps(inventory(self.root), self.frontend, 300)
+        self.assertEqual(steps[-1][1], [
+            'node', './node_modules/vitest/vitest.mjs', 'run',
+            '--maxWorkers=1', '--pool=forks'
+        ])
+
     def test_unknown_stays_in_vitest(self):
         self.write('src/unknown.spec.js', 'describe("global",()=>{})')
         self.assertIn('src/unknown.spec.js', inventory(self.root)['vitest'])
