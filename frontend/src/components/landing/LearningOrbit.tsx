@@ -16,6 +16,9 @@ export default function LearningOrbit({ mode, paused }: Props) {
   useEffect(() => {
     const el = host.current;
     if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return;
+    // The existing interactive SVG fallback is cheaper than WebGL on phones/low-memory devices.
+    const memory = (navigator as Navigator & {deviceMemory?:number}).deviceMemory;
+    if (window.matchMedia?.("(max-width: 767px)")?.matches || (memory !== undefined && memory <= 4)) return;
     let disposed = false;
     let cleanup = () => {};
     let startup: IntersectionObserver | undefined;
@@ -28,7 +31,7 @@ export default function LearningOrbit({ mode, paused }: Props) {
         const scene = new T.Scene();
         const camera = new T.PerspectiveCamera(38, 1, 0.1, 60);
         camera.position.set(0, 0, 10.7);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1));
         renderer.setClearColor(0x000000, 0);
         el!.appendChild(renderer.domElement);
         const sculpture = new T.Group();
@@ -47,7 +50,7 @@ export default function LearningOrbit({ mode, paused }: Props) {
             points.push(new T.Vector3(x, y, z));
           }
           const curve = new T.CatmullRomCurve3(points, true, "centripetal");
-          const geometry = new T.TubeGeometry(curve, 112, 0.145, 12, true);
+          const geometry = new T.TubeGeometry(curve, 80, 0.145, 10, true);
           const material = new T.MeshStandardMaterial({ color: colors[i], roughness: 0.34, metalness: 0.24 });
           resources.push(geometry, material);
           const petal = new T.Group();
@@ -76,7 +79,7 @@ export default function LearningOrbit({ mode, paused }: Props) {
         fill.position.set(-4, -2, 1);
         scene.add(fill);
 
-        let visible = true, lost = false, raf = 0, elapsed = 0, last = 0;
+        let visible = true, lost = false, raf = 0, elapsed = 0, last = 0, lastPaint = 0, lastMode = -1;
         let px = 0, py = 0;
         const resize = () => {
           const w = el!.clientWidth, h = el!.clientHeight;
@@ -106,9 +109,12 @@ export default function LearningOrbit({ mode, paused }: Props) {
         const tick = (now: number) => {
           if (disposed || lost) return;
           raf = requestAnimationFrame(tick);
+          if (!visible || document.hidden) { last=now;return; }
+          // Render at 30fps; avoid needless GPU work when paused or offscreen.
+          if(now-lastPaint<32)return;
+          if(freeze.current && lastMode===selection.current){last=now;return;}
           const dt = Math.min(0.05, (now - (last || now)) / 1000);
-          last = now;
-          if (!visible || document.hidden) return;
+          last = now;lastPaint=now;lastMode=selection.current;
           if (!freeze.current) {
             elapsed += dt;
             const assembly = Math.min(1, elapsed / 1.25);

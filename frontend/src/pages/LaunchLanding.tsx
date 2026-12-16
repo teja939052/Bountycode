@@ -1,8 +1,6 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronRight, Menu, Pause, Play, RotateCcw, X } from "lucide-react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BountyTriquetra } from "../components/brand/BountyTriquetra";
 import useAuthStore from "../store/authStore";
 import GoogleOneTap from "../components/landing/GoogleOneTap";
@@ -102,13 +100,24 @@ export default function LaunchLanding() {
   const start=user?"/dashboard":"/register";
   const [mode,setMode]=useState(0),[paused,setPaused]=useState(false),[menu,setMenu]=useState(false);
   const stageRef=useFeedback<HTMLDivElement>(mode);
-  useLayoutEffect(()=>{
-    if (!window.matchMedia) return;
+  const [introReady,setIntroReady]=useState(()=>!document.getElementById("bc-convergence"));
+  useEffect(()=>{
+    const onEnd=()=>setIntroReady(true);
+    document.addEventListener("bountycode:convergence-end",onEnd);
+    if(!document.getElementById("bc-convergence"))onEnd();
+    return ()=>document.removeEventListener("bountycode:convergence-end",onEnd);
+  },[]);
+  useEffect(()=>{
+    if (!introReady || !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let disposed=false;let cleanup=()=>{};
+    // Optional scroll effects are not dependencies of the landing first paint.
+    void Promise.all([import("gsap"),import("gsap/ScrollTrigger")]).then(([{gsap},{ScrollTrigger}])=>{
+    if(disposed)return;
     gsap.registerPlugin(ScrollTrigger);
     const mm=gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)",()=>{
       const ctx=gsap.context(()=>{
-        gsap.timeline({defaults:{ease:"power3.out",duration:.7}}).fromTo("[data-bs-intro]",{y:32,opacity:0},{y:0,opacity:1,stagger:.12,clearProps:"all"}).fromTo(".bs-hero-art",{scale:.95,opacity:0},{scale:1,opacity:1,clearProps:"all"},"<.18");
+        // Hero content stays visible immediately; do not replay a second entrance.
         gsap.utils.toArray<HTMLElement>("[data-bs-reveal]").forEach(el=>{
           gsap.fromTo(el,{y:28,opacity:.55},{y:0,opacity:1,duration:.65,ease:"power2.out",clearProps:"all",scrollTrigger:{trigger:el,start:"top 92%",once:true}});
         });
@@ -118,8 +127,10 @@ export default function LaunchLanding() {
       },root);
       return ()=>ctx.revert();
     });
-    return ()=>mm.revert();
-  },[]);
+    cleanup=()=>mm.revert();
+    }).catch(()=>{});
+    return ()=>{disposed=true;cleanup();};
+  },[introReady]);
   const nav=[["Learning","#learning"],["Company prep","#companies"],["Daily plan","#planner"]];
   return <div className="bs-shell" ref={root}>
     <a className="bs-skip" href="#bs-main">Skip to content</a>
@@ -128,7 +139,7 @@ export default function LaunchLanding() {
     <main id="bs-main">
       <section className="bs-hero bs-bound">
         <div className="bs-hero-copy"><span className="bs-tag" data-bs-intro><i/> THE PLACEMENT LEARNING STUDIO</span><h1 data-bs-intro>Learn to think.<br/><em>Not just code.</em></h1><p data-bs-intro>From your first line of code to company-focused preparation. Understand the ideas, practise the patterns, and know what to work on next.</p><div className="bs-hero-actions" data-bs-intro><Link to={start} className="bs-primary">{user?"Continue learning":"Start learning"} <ArrowRight size={20}/></Link><Link to={start} className="bs-secondary"><Play size={17}/> Explore the curriculum</Link></div><div className="bs-hero-meta" data-bs-intro><span>01 — LEARN</span><span>02 — PRACTICE</span><span>03 — PREPARE</span></div></div>
-        <div className="bs-hero-art"><div className="bs-art-top"><span>FIG. 01 / THE LEARNING ORBIT</span><button className="bs-motion" aria-pressed={paused} aria-label={paused?"Resume orbit motion":"Pause orbit motion"} onClick={()=>setPaused(p=>!p)}>{paused?<Play size={17}/>:<Pause size={17}/>}</button></div><div className="bs-orbit-stage"><div className="bs-orbit-grid"/><Suspense fallback={<div className="bs-orbit-loading"><BountyTriquetra size={150} color="#326951"/></div>}><Orbit mode={mode} paused={paused}/></Suspense><span className="bs-coordinate bs-coordinate-a">A / CONCEPT</span><span className="bs-coordinate bs-coordinate-b">B / PATTERN</span><span className="bs-coordinate bs-coordinate-c">C / GOAL</span></div><div className="bs-stage-tabs" aria-label="Learning stages">{stages.map((s,i)=><button key={s.label} aria-pressed={mode===i} onClick={()=>setMode(i)}><i style={{background:s.color}}/>{s.label}</button>)}</div><div className="bs-stage-caption" ref={stageRef}><strong>{stages[mode].title}</strong><p>{stages[mode].copy}</p></div></div>
+        <div className="bs-hero-art"><div className="bs-art-top"><span>FIG. 01 / THE LEARNING ORBIT</span><button className="bs-motion" aria-pressed={paused} aria-label={paused?"Resume orbit motion":"Pause orbit motion"} onClick={()=>setPaused(p=>!p)}>{paused?<Play size={17}/>:<Pause size={17}/>}</button></div><div className="bs-orbit-stage"><div className="bs-orbit-grid"/>{introReady?<Suspense fallback={<div className="bs-orbit-loading"><BountyTriquetra size={150} color="#326951"/></div>}><Orbit mode={mode} paused={paused}/></Suspense>:<div className="bs-orbit-loading"><BountyTriquetra size={150} color="#326951"/></div>}<span className="bs-coordinate bs-coordinate-a">A / CONCEPT</span><span className="bs-coordinate bs-coordinate-b">B / PATTERN</span><span className="bs-coordinate bs-coordinate-c">C / GOAL</span></div><div className="bs-stage-tabs" aria-label="Learning stages">{stages.map((s,i)=><button key={s.label} aria-pressed={mode===i} onClick={()=>setMode(i)}><i style={{background:s.color}}/>{s.label}</button>)}</div><div className="bs-stage-caption" ref={stageRef}><strong>{stages[mode].title}</strong><p>{stages[mode].copy}</p></div></div>
       </section>
       <div className="bs-index-strip"><div className="bs-bound"><span>THE BOUNTYCODE METHOD</span><div>Understand <ArrowRight size={15}/> Apply <ArrowRight size={15}/> Refine</div><a href="#learning">Explore the studio <ArrowDown size={16}/></a></div></div>
       <section id="learning" className="bs-section bs-bound"><div className="bs-section-index"><span>01</span> THE LEARNING STUDIO</div><div className="bs-section-head" data-bs-reveal><h2>Make the invisible<br/><em>visible.</em></h2><p>Algorithms aren't just lines on a screen. Move through an actual example, see why it works, and build intuition before independent practice.</p></div><div className="bs-learning-grid"><div data-bs-reveal><div className="bs-editorial-note"><span>01 / EXPERIMENT</span><h3>Less memorising.<br/>More discovering.</h3><p>Choose a target and work through the search. The result comes from the algorithm, not a prerecorded animation.</p><Link to={start} className="bs-text-link">Explore more concepts <ArrowUpRight size={18}/></Link></div><CaptainConcept title="Binary search" content={"Imagine finding a word in a dictionary. You open somewhere in the middle, not at page one.\n\nCompare the middle value with your target. Because the array is sorted, one side can be eliminated.\n\nRepeat on the remaining range until the target is found or the range becomes empty."}/></div><div data-bs-reveal><SearchLab/></div></div></section>
