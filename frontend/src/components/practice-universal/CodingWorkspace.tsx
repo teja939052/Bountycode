@@ -315,16 +315,29 @@ function CodingWorkspaceSession({
     precompileAbortRef.current?.abort();
     precompileAbortRef.current = null;
     const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
-    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage) || !isStandaloneProgram(currentLanguage, code)) return;
+    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage)) return;
+    let source = code;
+    if (!isStandaloneProgram(currentLanguage, source)) {
+      const contract = parseFunctionContract(configuration.browserFunction);
+      if (!contract || (functionName && contract.name !== functionName) ||
+          !supportsFunctionContract(currentLanguage, contract) || !testCases.length) return;
+      try {
+        // The harness keeps the wrapper source stable and puts each sample's
+        // values on stdin, so compiling the first visible case prewarms every
+        // later case without sharing student execution state.
+        source = buildFunctionProgram(currentLanguage, code, contract, testCases[0].input).code;
+      } catch { return; }
+    }
+    if (!isStandaloneProgram(currentLanguage, source)) return;
     const controller = new AbortController();
     precompileAbortRef.current = controller;
     const timer = window.setTimeout(() => {
-      void precompileBrowserCode(currentLanguage, code, controller.signal)
+      void precompileBrowserCode(currentLanguage, source, controller.signal)
         .catch(() => {})
         .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
     }, 1200);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [currentLanguage, code]);
+  }, [code, configuration.browserFunction, currentLanguage, functionName, testCases]);
   const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
   useEffect(()=>{
     if(externalAttempts!==undefined)setAttemptCount(n=>Math.max(n,externalAttempts));
