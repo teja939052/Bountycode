@@ -270,6 +270,7 @@ function CodingWorkspaceSession({
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const precompileAbortRef = useRef<AbortController | null>(null);
+  const precompileTimerRef = useRef<number | undefined>(undefined);
   const executionVersionRef = useRef(0);
   const submissionInFlightRef = useRef(false);
 
@@ -278,6 +279,8 @@ function CodingWorkspaceSession({
   useEffect(()=>()=>{executionVersionRef.current+=1;abortRef.current?.abort();abortRef.current=null;},[]);
   useEffect(() => {
     precompileAbortRef.current?.abort();
+    clearTimeout(precompileTimerRef.current);
+    precompileTimerRef.current = undefined;
     precompileAbortRef.current = null;
     const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
     if (!nativeLanguage || !browserCompilerEnabled(currentLanguage)) return;
@@ -300,6 +303,7 @@ function CodingWorkspaceSession({
     setRuntimeProgress(null);
     setRuntimeStatus(`Preparing this ${label} draft locally while you edit…`);
     const timer = window.setTimeout(() => {
+      precompileTimerRef.current = undefined;
       void precompileBrowserCode(currentLanguage, source, controller.signal, (progress) => {
         if (precompileAbortRef.current !== controller || controller.signal.aborted) return;
         if (progress.loaded === progress.total) {
@@ -321,7 +325,8 @@ function CodingWorkspaceSession({
         })
         .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
     }, 1200);
-    return () => { window.clearTimeout(timer); controller.abort(); };
+    precompileTimerRef.current = timer;
+    return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
   }, [code, configuration.browserFunction, currentLanguage, functionName, testCases]);
   const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
   useEffect(()=>{

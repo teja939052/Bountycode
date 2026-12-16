@@ -72,6 +72,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [editor, setEditor] = useState<any>(null);
   const abortRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
+  const precompileTimerRef = useRef<number | undefined>(undefined);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const latestDraft = useRef(code);
@@ -98,6 +99,8 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   }, [storageKey]);
   useEffect(() => {
     precompileRef.current?.abort();
+    clearTimeout(precompileTimerRef.current);
+    precompileTimerRef.current = undefined;
     precompileRef.current = null;
     if (preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || !isStandaloneProgram(language, code)) return;
     const controller = new AbortController();
@@ -105,6 +108,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     const executionId = executionRef.current;
     setPrepareMessage(`Preparing this ${meta.name} draft locally while you edit…`);
     const timer = window.setTimeout(() => {
+      precompileTimerRef.current = undefined;
       void precompileBrowserCode(language, code, controller.signal, ({loaded,total}) => {
         if (controller.signal.aborted || executionId !== executionRef.current || !total) return;
         setPrepareMessage(loaded === total ? `Compiling ${meta.name} draft…` :
@@ -114,7 +118,8 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
         .catch(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage("Preparation failed. Run code to retry."); })
         .finally(() => { if (precompileRef.current === controller) precompileRef.current = null; });
     }, 1200);
-    return () => { window.clearTimeout(timer); controller.abort(); };
+    precompileTimerRef.current = timer;
+    return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
   }, [code, language, preparing]);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
@@ -141,6 +146,8 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   };
   const run = async () => {
     if (preparing || running) return;
+    clearTimeout(precompileTimerRef.current);
+    precompileTimerRef.current = undefined;
     if (!precompileRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
     abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
