@@ -4,9 +4,11 @@ const protocol = "bountyforge-v1";
 let active = false;
 let worker;
 let ccCompiler;
+let ccGuest;
 const programs=createProgramCache();
-function discardCcCompiler(){ccCompiler?.terminate();ccCompiler=undefined;}
-addEventListener("pagehide",()=>{discardCcCompiler();programs.clear();worker?.terminate();});
+function discardCcCompiler(){ccGuest?.terminate();ccGuest=undefined;ccCompiler?.terminate();ccCompiler=undefined;}
+function disposeRuntime(){active=false;discardCcCompiler();programs.clear();worker?.terminate();worker=undefined;}
+addEventListener("pagehide",()=>disposeRuntime());
 function isAllowedParent(origin) {
   if (allowedParents.includes(origin)) return true;
   if (!origin.startsWith("https://")) return false;
@@ -18,6 +20,11 @@ function isAllowedParent(origin) {
 function send(origin, message) { parent.postMessage({protocol, ...message}, origin); }
 addEventListener("message", (event) => {
   const m = event.data;
+  if (event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "dispose") {
+    disposeRuntime();
+    send(event.origin, {id:m.id, type:"disposed"});
+    return;
+  }
   if (!active && event.source === parent && isAllowedParent(event.origin) && m?.protocol === protocol && m.type === "hello") {
     send(event.origin, {type:"ready",ccSplitWorkers:splitCc});
     return;
@@ -51,10 +58,10 @@ addEventListener("message", (event) => {
   let finished = false;
   if(splitCc&&(m.language==="c"||m.language==="cpp")){
     const started=performance.now();
-    let guest,profile={programCacheHit:0},guestStarted=false;
+    let profile={programCacheHit:0},guestStarted=false;
     const sendProfile=()=>send(origin,{id:m.id,type:"runtime-profile",language:m.language,phases:profile});
     const end=(message,dropCompiler=false)=>{
-      if(finished)return;finished=true;clearTimeout(timer);guest?.terminate();
+      if(finished)return;finished=true;clearTimeout(timer);ccGuest?.terminate();ccGuest=undefined;
       if(dropCompiler)discardCcCompiler();
       if(ccCompiler){ccCompiler.onmessage=null;ccCompiler.onerror=ccCompiler.onmessageerror=()=>discardCcCompiler();}
       active=false;sendProfile();
@@ -66,14 +73,14 @@ addEventListener("message", (event) => {
       if(finished)return;
       try{
         if(!validProgram(bytes))throw Error("Invalid compiler output");
-        guest=new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
-        guest.onerror=guest.onmessageerror=()=>end({type:"unavailable"});
-        guest.onmessage=({data})=>{
+        ccGuest=new Worker(new URL("./cc-guest.mjs",import.meta.url),{type:"module"});
+        ccGuest.onerror=ccGuest.onmessageerror=()=>end({type:"unavailable"});
+        ccGuest.onmessage=({data})=>{
           if(finished)return;
           if(data?.type==="running"&&!guestStarted){guestStarted=true;clearTimeout(timer);timer=setTimeout(()=>timeout(true),10000);send(origin,{id:m.id,type:"phase",phase:"executing"});}
           else if(data?.type==="result")end(guestStarted?data:{type:"unavailable"});
         };
-        const copy=bytes.slice();guest.postMessage({bytes:copy,stdin:m.stdin},[copy.buffer]);
+        const copy=bytes.slice();ccGuest.postMessage({bytes:copy,stdin:m.stdin},[copy.buffer]);
       }catch{end({type:"unavailable"});}
     };
     try{

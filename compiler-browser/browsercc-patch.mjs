@@ -146,10 +146,11 @@ const bountyForgeFactoryOptions = (wasmModule, thisProgram, printErr) => ({
     printErr,
     bountyForgeWasmModule: wasmModule,
 });
+const bountyForgeDriverProgram = fileName => /\.c$/i.test(fileName) ? "clang" : "clang++";
 export async function getCompilerInvocation(inputName, inputFile, flags, runtime, stage = () => {}) {
     stage("driver:instantiate");
     let stderr = "";
-    const clang = await Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", (data) => {
+    const clang = await Clang(bountyForgeFactoryOptions(runtime.clangModule, bountyForgeDriverProgram(inputName), (data) => {
         stderr += data + "\n";
     }));
     stage("driver:ready");
@@ -196,7 +197,7 @@ export async function compile({ source, fileName, flags, extraFiles, onStage, co
     profile.conservativeNativeSchedule = serial ? 1 : 0;
     let stderr = "";
     const clangStart = performance.now();
-    const makeClang = () => { stage("clang:instantiate"); return Clang(bountyForgeFactoryOptions(runtime.clangModule, "clang++", data => { stderr += data + "\n"; })).then(value => {stage("clang:ready"); return value;}); };
+    const makeClang = () => { stage("clang:instantiate"); return Clang(bountyForgeFactoryOptions(runtime.clangModule, bountyForgeDriverProgram(fileName), data => { stderr += data + "\n"; })).then(value => {stage("clang:ready"); return value;}); };
     const makeLld = () => { stage("lld:instantiate"); return LLD(bountyForgeFactoryOptions(runtime.lldModule, "wasm-ld", data => { stderr += data + "\n"; })).then(value => {stage("lld:ready"); return value;}); };
     let clangPromise, lldPromise;
     if (!serial) {

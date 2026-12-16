@@ -25,7 +25,7 @@ for(const name of ["clang.wasm","lld.wasm"]){
  hashes[name]=matches[0].sha256;
 }
 const original=JSON.parse(readFileSync(join(source,"runtime-inventory.json"),"utf8"));
-const allowed=new Set(["bountyforge/worker.mjs","bountyforge/native-stream.mjs",
+const allowed=new Set(["bountyforge/frame.mjs","bountyforge/worker.mjs","bountyforge/native-stream.mjs",
  "bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs"]);
 mkdirSync(out);
 for(const entry of original){
@@ -35,6 +35,7 @@ for(const entry of original){
 const cc=join(out,"bountyforge/vendor/browsercc/dist/index.js");
 patchBrowserCc(cc,{refreshModuleHashes:hashes});
 for(const [from,to] of [
+ ["host/bountyforge/frame.mjs","bountyforge/frame.mjs"],
  ["host/bountyforge/worker.mjs","bountyforge/worker.mjs"],
  ["host/bountyforge/native-stream.mjs","bountyforge/native-stream.mjs"],
  ["sysroot-index.mjs","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs"]

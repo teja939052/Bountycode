@@ -1,5 +1,5 @@
 import {createHash} from "node:crypto";
-import {readFileSync,writeFileSync} from "node:fs";
+import {readFileSync,readdirSync,writeFileSync} from "node:fs";
 import {join,resolve} from "node:path";
 
 const [packageArg,...parentArgs]=process.argv.slice(2);
@@ -13,7 +13,14 @@ const parents=parentArgs.map(value=>{
 const json=path=>JSON.parse(readFileSync(join(root,path),"utf8"));
 const policy=json("host-policy.json");
 const previous=policy.parents;
-const jsFile=join(root,"ristretto/assets/index-CSpJ0ig0.js");
+const javaEntryPoints=readdirSync(join(root,"ristretto/assets"))
+  .filter(name=>/^index-[^/]+\.js$/.test(name))
+  .filter(name=>{
+    const source=readFileSync(join(root,"ristretto/assets",name),"utf8");
+    return source.includes("var n=[")&&source.includes("bountyforge-v1");
+  });
+if(javaEntryPoints.length!==1)throw Error(`Expected one hashed Java bridge entrypoint, found ${javaEntryPoints.length}`);
+const jsFile=join(root,"ristretto/assets",javaEntryPoints[0]);
 let source=readFileSync(jsFile,"utf8");
 const marker="var n=[";
 const start=source.indexOf(marker);

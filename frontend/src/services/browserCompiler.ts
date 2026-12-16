@@ -58,10 +58,13 @@ function newFrame(origin: string, language: BrowserLanguage) {
   frame.hidden = true;
   return frame;
 }
+function disposeFrame(frame: HTMLIFrameElement, origin: string) {
+  frame.contentWindow?.postMessage({ protocol: "bountyforge-v1", type: "dispose", id: crypto.randomUUID() }, origin);
+}
 function acquireFrame(origin: string, language: BrowserLanguage, reusable: boolean, signal?: AbortSignal): Promise<FrameLease> {
   if (!reusable) {
     const frame = newFrame(origin, language);
-    return Promise.resolve({frame, created: true, release: () => frame.remove()});
+    return Promise.resolve({frame, created: true, release: () => { disposeFrame(frame, origin); frame.remove(); }});
   }
   const key = compilerPoolKey(origin, language);
   let entry = framePool.get(key);
@@ -77,6 +80,7 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
         if (entry!.idleTimer !== undefined) window.clearTimeout(entry!.idleTimer);
         entry!.idleTimer = window.setTimeout(() => {
           if (!entry!.busy && !entry!.waiters.length) {
+            if (entry!.frame) disposeFrame(entry!.frame, origin);
             entry!.frame?.remove();
             framePool.delete(key);
           }
@@ -97,7 +101,11 @@ function acquireFrame(origin: string, language: BrowserLanguage, reusable: boole
       resolve({frame: entry!.frame!, created, release: (discard = false) => {
         if (released) return;
         released = true;
-        if (discard) { entry!.frame?.remove(); entry!.frame = undefined; }
+        if (discard) {
+          if (entry!.frame) disposeFrame(entry!.frame, origin);
+          entry!.frame?.remove();
+          entry!.frame = undefined;
+        }
         entry!.busy = false;
         advance();
       }});
