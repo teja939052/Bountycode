@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
-import { browserCompilerEnabled, isStandaloneProgram, precompileBrowserCode, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
+import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
 import { buildFunctionProgram, parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
@@ -283,6 +283,35 @@ function CodingWorkspaceSession({
     precompileTimerRef.current = undefined;
     precompileAbortRef.current = null;
     const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
+    const javaLanguage = currentLanguage === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
+    if (javaLanguage) {
+      const controller = new AbortController();
+      precompileAbortRef.current = controller;
+      setRuntimeProgress(null);
+      setRuntimeStatus("Preparing Java locally while you edit…");
+      const timer = window.setTimeout(() => {
+        precompileTimerRef.current = undefined;
+        void prepareBrowserRuntime("java", controller.signal, progress => {
+          if (precompileAbortRef.current !== controller || controller.signal.aborted) return;
+          if (progress.total > 0) setRuntimeProgress(progress);
+        })
+          .then(() => {
+            if (precompileAbortRef.current === controller && !controller.signal.aborted) {
+              setRuntimeProgress(null);
+              setRuntimeStatus("Java runtime ready.");
+            }
+          })
+          .catch(() => {
+            if (precompileAbortRef.current === controller && !controller.signal.aborted) {
+              setRuntimeProgress(null);
+              setRuntimeStatus("Java preparation failed. Run to retry.");
+            }
+          })
+          .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
+      }, 1200);
+      precompileTimerRef.current = timer;
+      return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
+    }
     if (!nativeLanguage || !browserCompilerEnabled(currentLanguage)) return;
     let source = code;
     if (!isStandaloneProgram(currentLanguage, source)) {
