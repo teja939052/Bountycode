@@ -46,8 +46,51 @@ const bountyForgeFetchSysroot = async url => {
     const integrity = BOUNTYFORGE_SYSROOT?.transferSha256
         ? "sha256-" + bountyForgeHexToBase64(BOUNTYFORGE_SYSROOT.transferSha256)
         : undefined;
+    const cacheKey = BOUNTYFORGE_SYSROOT?.rawSha256
+        ? new Request(url + "?bountyforge-sysroot=" + BOUNTYFORGE_SYSROOT.rawSha256)
+        : null;
+    if (cacheKey && typeof caches !== "undefined") {
+        try {
+            const cache = await Promise.race([
+                caches.open("bountyforge-sysroot-v1"),
+                new Promise(resolve => setTimeout(() => resolve(null), 800)),
+            ]);
+            const cached = cache ? await Promise.race([
+                cache.match(cacheKey),
+                new Promise(resolve => setTimeout(() => resolve(null), 800)),
+            ]) : null;
+            if (cached?.ok && cached.headers.get("X-BountyForge-Verified-Transfer") === BOUNTYFORGE_SYSROOT.transferSha256)
+                return {response:cached, transferVerified:true, cached:true};
+        } catch {}
+    }
     const response = await fetch(url, integrity ? {integrity} : undefined);
-    return {response, transferVerified: Boolean(integrity)};
+    // Clone before the decoder receives the original body. Cloning later is
+    // invalid once readSysroot starts consuming response.body and silently
+    // defeated persistent sysroot caching with "body is already used".
+    const cacheResponse = cacheKey && response.ok && integrity && typeof caches !== "undefined"
+        ? response.clone()
+        : null;
+    let cacheWrite = null;
+    if (cacheKey && response.ok && integrity && typeof caches !== "undefined") {
+        // Keep this promise observable by the runtime. A fire-and-forget write
+        // can be abandoned when the disposable iframe is released, which made
+        // the cache appear healthy while never storing the 5.8 MiB transfer.
+        cacheWrite = (async () => {
+            try {
+                const cache = await Promise.race([
+                    caches.open("bountyforge-sysroot-v1"),
+                    new Promise(resolve => setTimeout(() => resolve(null), 2000)),
+                ]);
+                if (!cache) return false;
+                await cache.put(cacheKey, new Response(cacheResponse.body, {status:200, headers:{
+                    "Content-Type":"application/octet-stream",
+                    "X-BountyForge-Verified-Transfer":BOUNTYFORGE_SYSROOT.transferSha256,
+                }}));
+                return true;
+            } catch { return false; }
+        })();
+    }
+    return {response, transferVerified: Boolean(integrity), cacheWrite};
 };
 const bountyForgeMemoize = (key, loader) => {
     if (!bountyForgeRuntimeCache[key]) {
@@ -134,7 +177,15 @@ const bountyForgeRuntime = async (stage, serial) => {
     bountyForgeMemoize("sysroot", async () => {
         stage("sysroot:fetch");
         const sysroot = BOUNTYFORGE_SYSROOT ? await bountyForgeFetchSysroot(new URL(BOUNTYFORGE_SYSROOT.file, import.meta.url).href) : null;
+        if (sysroot?.cached) stage("sysroot:cache-hit");
         const bytes = BOUNTYFORGE_SYSROOT ? await bountyForgeReadSysroot(sysroot.response,{...BOUNTYFORGE_SYSROOT,transferVerified:sysroot.transferVerified},stage) : await bountyForgeFetchArrayBuffer(new URL("sysroot.tar", import.meta.url).href);
+        if (sysroot?.cacheWrite) {
+            const stored = await Promise.race([
+                sysroot.cacheWrite,
+                new Promise(resolve => setTimeout(() => resolve(false), 2000)),
+            ]);
+            stage(stored ? "sysroot:cache-stored" : "sysroot:cache-store-pending");
+        }
         stage("sysroot:ready");
         return bytes;
     });
