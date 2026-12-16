@@ -71,7 +71,6 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [editor, setEditor] = useState<any>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const prewarmRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
@@ -94,43 +93,29 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       flush();
       executionRef.current += 1;
       abortRef.current?.abort();
-      prewarmRef.current?.abort();
+      precompileRef.current?.abort();
     };
   }, [storageKey]);
   useEffect(() => {
-    if (!browserCompilerEnabled(language) || (language !== "c" && language !== "cpp")) return;
-    const controller = new AbortController();
-    prewarmRef.current?.abort();
-    prewarmRef.current = controller;
-    const executionId = ++executionRef.current;
-    setPrepareMessage(`Preparing ${meta.name} locally while you edit…`);
-    void prepareBrowserRuntime(language, controller.signal, ({loaded,total}) => {
-      if (controller.signal.aborted || !total) return;
-      setPrepareMessage(loaded === total ? `Initializing ${meta.name}…` :
-        `Loading ${meta.name} compiler modules · ${Math.floor(100 * loaded / total)}%`);
-    })
-      .then(() => {
-        if (!controller.signal.aborted) setPrepareMessage(executionId === executionRef.current ? `${meta.name} compiler ready.` : "");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setPrepareMessage(executionId === executionRef.current ? "Preparation failed. Run code to retry." : "");
-      })
-      .finally(() => { if (prewarmRef.current === controller) prewarmRef.current = null; });
-    return () => controller.abort();
-  }, [language, meta.name]);
-  useEffect(() => {
     precompileRef.current?.abort();
     precompileRef.current = null;
-    if (running || preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || !isStandaloneProgram(language, code)) return;
+    if (preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || !isStandaloneProgram(language, code)) return;
     const controller = new AbortController();
     precompileRef.current = controller;
+    const executionId = executionRef.current;
+    setPrepareMessage(`Preparing this ${meta.name} draft locally while you edit…`);
     const timer = window.setTimeout(() => {
-      void precompileBrowserCode(language, code, controller.signal)
-        .catch(() => {})
+      void precompileBrowserCode(language, code, controller.signal, ({loaded,total}) => {
+        if (controller.signal.aborted || executionId !== executionRef.current || !total) return;
+        setPrepareMessage(loaded === total ? `Compiling ${meta.name} draft…` :
+          `Loading ${meta.name} compiler modules · ${Math.floor(100 * loaded / total)}%`);
+      })
+        .then(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage(`${meta.name} draft ready.`); })
+        .catch(() => { if (!controller.signal.aborted && executionId === executionRef.current) setPrepareMessage("Preparation failed. Run code to retry."); })
         .finally(() => { if (precompileRef.current === controller) precompileRef.current = null; });
     }, 1200);
     return () => { window.clearTimeout(timer); controller.abort(); };
-  }, [code, language, preparing, running]);
+  }, [code, language, preparing]);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
     const title = hasLanguage ? `${meta.name} Online Compiler${suffix} | BountyCode` : `Free Online Compiler | BountyCode`;
@@ -156,7 +141,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   };
   const run = async () => {
     if (preparing || running) return;
-    if (!prewarmRef.current) setPrepareMessage("");
+    if (!precompileRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
     abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
     setRunning(true); setOutput(""); setError(""); setProgress(null); setPhase("connecting");

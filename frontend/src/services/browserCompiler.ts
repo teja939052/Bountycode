@@ -195,7 +195,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
 // stores only verified output bytes keyed by the exact source, so Run can skip
 // Clang/LLD when the student has paused editing. This is best-effort UX work:
 // cancellation discards the isolated frame and never changes grading state.
-export function precompileBrowserCode(language: string, code: string, signal?: AbortSignal): Promise<void> {
+export function precompileBrowserCode(language: string, code: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
   if ((language !== "c" && language !== "cpp") || !isStandaloneProgram(language, code)) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   if (code.length > 120000) return Promise.resolve();
@@ -234,6 +234,13 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
         return;
       }
       if (!sent || event.data.id !== id) return;
+      if (event.data.type === "runtime-progress" &&
+          Number.isInteger(event.data.loaded) && Number.isInteger(event.data.total) &&
+          event.data.loaded >= 0 && event.data.loaded <= event.data.total) {
+        onProgress?.({loaded: event.data.loaded, total: event.data.total,
+          cached: typeof event.data.cached === "boolean" ? event.data.cached : undefined});
+        return;
+      }
       if (event.data.type === "precompiled") finish();
       else if (event.data.type === "unavailable" || event.data.type === "result") finish(new Error("Draft precompilation failed."));
     };

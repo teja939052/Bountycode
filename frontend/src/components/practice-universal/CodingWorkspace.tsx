@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
-import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
+import { browserCompilerEnabled, isStandaloneProgram, precompileBrowserCode, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
 import { buildFunctionProgram, parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
@@ -269,7 +269,6 @@ function CodingWorkspaceSession({
   const [customInput, setCustomInput] = useState("");
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  const prewarmAbortRef = useRef<AbortController | null>(null);
   const precompileAbortRef = useRef<AbortController | null>(null);
   const executionVersionRef = useRef(0);
   const submissionInFlightRef = useRef(false);
@@ -277,40 +276,6 @@ function CodingWorkspaceSession({
   // Identity changes remount this session. Old async work cannot mutate a new
   // question or write an old draft into a different user's storage key.
   useEffect(()=>()=>{executionVersionRef.current+=1;abortRef.current?.abort();abortRef.current=null;},[]);
-  useEffect(() => {
-    prewarmAbortRef.current?.abort();
-    prewarmAbortRef.current = null;
-    setRuntimeProgress(null);
-
-    // The public compiler and the authenticated workspace share the same
-    // pooled frame. Preparing here means a student gets the same local,
-    // browser-only experience inside a real question, not just on /compiler.
-    const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
-    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage)) return;
-
-    const controller = new AbortController();
-    prewarmAbortRef.current = controller;
-    const label = currentLanguage === "cpp" ? "C++" : "C";
-    setRuntimeStatus(`Preparing ${label} compiler while you edit…`);
-    void prepareBrowserRuntime(currentLanguage, controller.signal, (progress) => {
-      if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
-      if (progress.loaded === progress.total) {
-        setRuntimeProgress(null);
-        setRuntimeStatus(`Initializing ${label} compiler…`);
-      } else setRuntimeProgress(progress);
-    }).then(() => {
-      if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
-      setRuntimeProgress(null);
-      setRuntimeStatus(abortRef.current ? "Starting practice run…" : `${label} compiler ready.`);
-    }).catch(() => {
-      if (prewarmAbortRef.current !== controller || controller.signal.aborted) return;
-      setRuntimeProgress(null);
-      setRuntimeStatus(abortRef.current ? "Starting practice run…" : "Preparation failed. Run to retry.");
-    }).finally(() => {
-      if (prewarmAbortRef.current === controller) prewarmAbortRef.current = null;
-    });
-    return () => controller.abort();
-  }, [currentLanguage]);
   useEffect(() => {
     precompileAbortRef.current?.abort();
     precompileAbortRef.current = null;
@@ -331,9 +296,29 @@ function CodingWorkspaceSession({
     if (!isStandaloneProgram(currentLanguage, source)) return;
     const controller = new AbortController();
     precompileAbortRef.current = controller;
+    const label = currentLanguage === "cpp" ? "C++" : "C";
+    setRuntimeProgress(null);
+    setRuntimeStatus(`Preparing this ${label} draft locally while you edit…`);
     const timer = window.setTimeout(() => {
-      void precompileBrowserCode(currentLanguage, source, controller.signal)
-        .catch(() => {})
+      void precompileBrowserCode(currentLanguage, source, controller.signal, (progress) => {
+        if (precompileAbortRef.current !== controller || controller.signal.aborted) return;
+        if (progress.loaded === progress.total) {
+          setRuntimeProgress(null);
+          setRuntimeStatus(`Compiling ${label} draft…`);
+        } else setRuntimeProgress(progress);
+      })
+        .then(() => {
+          if (precompileAbortRef.current === controller && !controller.signal.aborted) {
+            setRuntimeProgress(null);
+            setRuntimeStatus("Draft ready.");
+          }
+        })
+        .catch(() => {
+          if (precompileAbortRef.current === controller && !controller.signal.aborted) {
+            setRuntimeProgress(null);
+            setRuntimeStatus("Preparation failed. Run to retry.");
+          }
+        })
         .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
     }, 1200);
     return () => { window.clearTimeout(timer); controller.abort(); };
