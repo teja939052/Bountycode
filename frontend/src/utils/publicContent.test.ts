@@ -27,6 +27,20 @@ describe("public content loader",()=>{
   expect(await loader.get("lesson","demo.01")).toBeNull();
   expect(await loader.get("lesson","../private")).toBeNull();
  });
+ it("does not load objects for an empty public manifest",async()=>{
+  const f=await fixture();f.objects.set("/content/manifest.json",JSON.stringify({schema:1,count:0,shards:{}}));
+  const loader=createContentLoader({fetcher:f.fetcher,hash});
+  await loader.prefetch("question","demo.01");
+  expect(await loader.get("question","demo.01")).toBeNull();
+  expect(f.calls.map(c=>c.url)).toEqual(["/content/manifest.json"]);
+ });
+ it("does not reopen cached content when manifest refresh fails",async()=>{
+  const f=await fixture();let now=0;
+  const loader=createContentLoader({fetcher:f.fetcher,hash,now:()=>now});
+  expect(await loader.get("lesson","demo.01")).toEqual(f.payload);
+  now=60_000;f.objects.delete("/content/manifest.json");
+  expect(await loader.get("lesson","demo.01")).toBeNull();
+ });
  it("does not use stale content after manifest expiry",async()=>{
   const f=await fixture();let now=0;
   const loader=createContentLoader({fetcher:f.fetcher,hash,now:()=>now});
