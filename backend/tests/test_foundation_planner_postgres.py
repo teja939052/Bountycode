@@ -116,7 +116,7 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                         assert reference["content_id"]!=item_id
                         inventory,_=curated_revision.inventory()
                         assert reference["content_id"] in inventory
-                        assert reference["content_version"]==curated_revision.revision_version(reference["content_id"])
+                        assert reference["version"]==curated_revision.revision_version(reference["content_id"])
                         assert all(m["kind"]=="reference_review" for m in initial["missions"])
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
                         # Verify truly empty inventory still fails closed. Suppress only
