@@ -136,7 +136,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
     let settled = false;
     let sent = false;
-    const hello=()=>{if(!sent&&!settled)lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
+    const hello=()=>{if(!sent&&!settled&&(!lease.created||!lease.frame.contentDocument))lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
     const retry=window.setInterval(hello,1000);
     const timer = window.setTimeout(() => finish(new Error("Browser runtime preparation timed out.")), 240000);
     const cancel = () => finish(new Error("Run cancelled."));
@@ -208,7 +208,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
     let settled = false;
     let handshakeTimer: number | undefined;
     let helloRetry: number | undefined;
-    const hello=()=>{if(!sent&&!settled)frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
+    const hello=()=>{if(!sent&&!settled&&(!lease.created||!frame.contentDocument))frame.contentWindow?.postMessage({protocol:"bountyforge-v1",type:"hello"},origin);};
     let lifecycleTimer: number | undefined;
     let executionTimer: number | undefined;
     let executionPhaseStarted = false;

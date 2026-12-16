@@ -134,4 +134,10 @@ addEventListener("message", (event) => {
     worker.postMessage({language:m.language, code:m.code, stdin:m.stdin});
   } catch { finish({type:"unavailable"}); }
 });
-for (const origin of allowedParents) send(origin, {type:"ready",ccSplitWorkers:splitCc});
+// Do not broadcast to every configured parent. Browsers report a
+// postMessage origin error when the target is not the actual embedding page,
+// and the broad broadcast also leaks a readiness signal across staging aliases.
+// The parent sends hello retries, so a missing ancestor-origin hint remains
+// recoverable without weakening the allowlist.
+const ancestorOrigin = globalThis.location?.ancestorOrigins?.[0] || "";
+if (isAllowedParent(ancestorOrigin)) send(ancestorOrigin, {type:"ready",ccSplitWorkers:splitCc});

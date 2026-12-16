@@ -25,9 +25,11 @@ for(const name of ["clang.wasm","lld.wasm"]){
  hashes[name]=matches[0].sha256;
 }
 const original=JSON.parse(readFileSync(join(source,"runtime-inventory.json"),"utf8"));
+const javaBridgeAsset=original.find(entry=>entry.path.startsWith("ristretto/assets/")&&entry.path.endsWith(".js")&&readFileSync(join(source,entry.path),"utf8").includes("javaSplitWorkers"));
+assert.ok(javaBridgeAsset,"Could not locate the generated Java bridge bundle");
 const allowed=new Set(["bountyforge/frame.mjs","bountyforge/worker.mjs","bountyforge/native-stream.mjs",
  "bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs",
- "bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs"]);
+ "bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs",javaBridgeAsset.path]);
 mkdirSync(out);
 for(const entry of original){
  const path=join(out,entry.path);mkdirSync(dirname(path),{recursive:true});
@@ -35,6 +37,17 @@ for(const entry of original){
 }
 const cc=join(out,"bountyforge/vendor/browsercc/dist/index.js");
 patchBrowserCc(cc,{refreshModuleHashes:hashes});
+// The Ristretto bridge used to broadcast its initial `ready` message to every
+// historical staging origin. That is incorrect when an iframe is embedded by
+// only one parent and produces cross-origin postMessage errors for the others.
+// The bridge already answers an authenticated `hello` with the same payload;
+// remove only the eager broadcast and retain the request/response handshake.
+const javaBridgePath=join(out,javaBridgeAsset.path);
+const javaBridgeSource=readFileSync(javaBridgePath,"utf8");
+const readyBroadcast=/for\(let [A-Za-z_$][\w$]* of [A-Za-z_$][\w$]*\)[A-Za-z_$][\w$]*\([A-Za-z_$][\w$]*,\{type:`ready`,javaSplitWorkers:!0,javaFreshReactor:[A-Za-z_$][\w$]*,javaSharedModules:[A-Za-z_$][\w$]*,javaResourceLimits:[A-Za-z_$][\w$]*,javaStaticCompiler:!0\}\);/g;
+const readyBroadcastMatches=javaBridgeSource.match(readyBroadcast)||[];
+assert.equal(readyBroadcastMatches.length,1,"Expected exactly one Java eager-ready broadcast in "+javaBridgeAsset.path);
+writeFileSync(javaBridgePath,javaBridgeSource.replace(readyBroadcast,"void 0;"));
 for(const [from,to] of [
  ["host/bountyforge/frame.mjs","bountyforge/frame.mjs"],
  ["host/bountyforge/worker.mjs","bountyforge/worker.mjs"],
