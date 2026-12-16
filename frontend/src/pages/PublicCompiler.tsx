@@ -71,6 +71,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [editor, setEditor] = useState<any>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const javaPrepareRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -95,6 +96,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       flush();
       executionRef.current += 1;
       abortRef.current?.abort();
+      javaPrepareRef.current?.abort();
       precompileRef.current?.abort();
     };
   }, [storageKey]);
@@ -139,20 +141,20 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const prepare = async () => {
     if (!allowPrepare || running || preparing) return;
     const executionId = ++executionRef.current;
-    abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
+    javaPrepareRef.current?.abort(); const controller = new AbortController(); javaPrepareRef.current = controller;
     setPreparing(true); setPrepareMessage("Preparing Java locally. You can keep editing.");
-    try { await prepareBrowserRuntime("java", controller.signal); if (executionId === executionRef.current) setPrepareMessage("Java runtime preparation complete. Run when ready."); }
+    try { await prepareBrowserRuntime("java", controller.signal, ({loaded,total}) => { if (executionId === executionRef.current && total) setProgress({loaded,total}); }); if (executionId === executionRef.current) setPrepareMessage("Java runtime preparation complete. Run when ready."); }
     catch { if (executionId === executionRef.current) setPrepareMessage("Preparation did not finish. Run code to retry."); }
-    finally { if (executionId === executionRef.current) setPreparing(false); }
+    finally { if (javaPrepareRef.current === controller) javaPrepareRef.current = null; if (executionId === executionRef.current) { setPreparing(false); setProgress(null); } }
   };
   const run = async () => {
-    if (preparing || running) return;
+    if (running) return;
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     if (!precompileRef.current) setPrepareMessage("");
     const executionId = ++executionRef.current;
     abortRef.current?.abort(); const controller = new AbortController(); abortRef.current = controller;
-    setRunning(true); setOutput(""); setError(""); setProgress(null); setPhase("connecting");
+    setPreparing(false); setRunning(true); setOutput(""); setError(""); setProgress(null); setPhase("connecting");
     try {
       const result = await runBrowserCode(language, code, stdin, controller.signal, p => { if (executionId === executionRef.current && !controller.signal.aborted) setProgress(p); }, nextPhase => { if (executionId === executionRef.current && !controller.signal.aborted) setPhase(nextPhase); }, metrics => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeMetrics(metrics); }, profile => { if (executionId === executionRef.current && !controller.signal.aborted) setRuntimeProfile(profile); });
       if (executionId !== executionRef.current) return;
@@ -161,7 +163,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     } catch (err) { if (!controller.signal.aborted && executionId === executionRef.current) { setPhase("failed"); setError(err instanceof Error ? err.message : "The browser runtime could not execute this program."); } }
     finally { if (!controller.signal.aborted && executionId === executionRef.current) setRunning(false); }
   };
-  const stop = () => { executionRef.current += 1; abortRef.current?.abort(); setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setPhase("cancelled"); };
+  const stop = () => { executionRef.current += 1; abortRef.current?.abort(); javaPrepareRef.current?.abort(); precompileRef.current?.abort(); setRunning(false); setPreparing(false); setPrepareMessage(""); setProgress(null); setPhase("cancelled"); };
   const reset = () => { stop(); updateCode(meta.starter); setStdin(""); setOutput(""); setError(""); removeDraft(storageKey); };
   const download = () => { const url = URL.createObjectURL(new Blob([code], { type: "text/plain" })); const a = document.createElement("a"); a.href = url; a.download = meta.filename; a.click(); URL.revokeObjectURL(url); };
   const upload = (event: ChangeEvent<HTMLInputElement>) => { const file = event.target.files?.[0]; if (!file) return; event.target.value = ""; if (file.size > 120000) { setError("Source file exceeds the 120 KB upload limit."); return; } const reader = new FileReader(); reader.onerror = () => setError("Could not read the source file."); reader.onload = () => updateCode(String(reader.result || "")); reader.readAsText(file); };
