@@ -33,6 +33,8 @@ const bySlug:Readonly<Record<string,string>>={
  "c.functions.intro.02":"functions","cpp.functions.intro.01":"functions",
  "quant_percentages":"percentages","quant_percentages_01":"percentages",
  "dsa_binary_search_01":"binary-search",
+ "dsa.binary_search.01":"binary-search",
+ "aptitude.percentage.successive.01":"percentages",
  "searching_basics":"linear-search",
  "sorting_basics":"bubble-sort","arrays_basics":"arrays",
  "stacks_queues":"stack-queue","recursion_basics":"recursion","hashing_basics":"hashing",
