@@ -7,7 +7,7 @@ class EditorBoundary extends Component<{children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 import { Download, ExternalLink, FileUp, Fullscreen, Keyboard, Play, RotateCcw, ShieldCheck, Square, Terminal, Upload, X } from "lucide-react";
-import { browserCompilerEnabled, prepareBrowserRuntime, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
+import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, type RuntimeMetrics, type RuntimePhase, type RuntimeProfile, type RuntimeProgress } from "../services/browserCompiler";
 
 type LanguageId = "c" | "cpp" | "python" | "java";
 type Example = { title: string; description: string; code: string; stdin: string };
@@ -72,6 +72,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [editor, setEditor] = useState<any>(null);
   const abortRef = useRef<AbortController | null>(null);
   const prewarmRef = useRef<AbortController | null>(null);
+  const precompileRef = useRef<AbortController | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const workspaceRef = useRef<HTMLDivElement>(null);
   const latestDraft = useRef(code);
@@ -117,6 +118,19 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       .finally(() => { if (prewarmRef.current === controller) prewarmRef.current = null; });
     return () => controller.abort();
   }, [language, meta.name]);
+  useEffect(() => {
+    precompileRef.current?.abort();
+    precompileRef.current = null;
+    if (running || preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || !isStandaloneProgram(language, code)) return;
+    const controller = new AbortController();
+    precompileRef.current = controller;
+    const timer = window.setTimeout(() => {
+      void precompileBrowserCode(language, code, controller.signal)
+        .catch(() => {})
+        .finally(() => { if (precompileRef.current === controller) precompileRef.current = null; });
+    }, 1200);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [code, language, preparing, running]);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
     const title = hasLanguage ? `${meta.name} Online Compiler${suffix} | BountyCode` : `Free Online Compiler | BountyCode`;

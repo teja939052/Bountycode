@@ -48,8 +48,10 @@ addEventListener("message", (event) => {
     } catch { complete(false); }
     return;
   }
+  const precompile = m?.type === "precompile";
   if (active || event.source !== parent || !isAllowedParent(event.origin) ||
-      m?.protocol !== protocol || m.type !== "run" || !["c","cpp","python"].includes(m.language) ||
+      m?.protocol !== protocol || (!precompile && m.type !== "run") || (precompile && !splitCc) ||
+      !["c","cpp","python"].includes(m.language) ||
       typeof m.id !== "string" || typeof m.code !== "string" || typeof m.stdin !== "string" ||
       m.code.length > 120000 || m.stdin.length > 50000) return;
   active = true;
@@ -87,7 +89,11 @@ addEventListener("message", (event) => {
       send(origin,{id:m.id,type:"phase",phase:"initializing"});
       timer=setTimeout(()=>timeout(false),240000);
       const cached=programs.get(m.language,m.code);
-      if(cached){profile={programCacheHit:1,runtimePreparationMs:0};runGuest(cached);return;}
+      if(cached){
+        profile={programCacheHit:1,runtimePreparationMs:0};
+        if (precompile) { end({type:"precompiled",language:m.language}); return; }
+        runGuest(cached);return;
+      }
       ccCompiler??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
       ccCompiler.onerror=ccCompiler.onmessageerror=()=>end({type:"unavailable"},true);
       ccCompiler.onmessage=({data})=>{
@@ -95,7 +101,9 @@ addEventListener("message", (event) => {
         if(data?.type==="runtime-profile"){profile={...data.phases,programCacheHit:0};return;}
         if(data?.type==="compiled-program"){
           if(!validProgram(data.bytes)){end({type:"unavailable"},true);return;}
-          programs.put(m.language,m.code,data.bytes);ccCompiler.onmessage=null;runGuest(data.bytes);return;
+          programs.put(m.language,m.code,data.bytes);ccCompiler.onmessage=null;
+          if (precompile) { end({type:"precompiled",language:m.language}); return; }
+          runGuest(data.bytes);return;
         }
         if(data?.type==="result"){if(data.result?.success)end({type:"unavailable"},true);else end(data);return;}
         if(data?.type==="unavailable"){end(data,true);return;}

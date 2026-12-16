@@ -180,6 +180,61 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
     if (signal?.aborted) finish(new Error("Run cancelled."));
   }));
 }
+// Compile the current native draft during an editor idle window. The runtime
+// stores only verified output bytes keyed by the exact source, so Run can skip
+// Clang/LLD when the student has paused editing. This is best-effort UX work:
+// cancellation discards the isolated frame and never changes grading state.
+export function precompileBrowserCode(language: string, code: string, signal?: AbortSignal): Promise<void> {
+  if ((language !== "c" && language !== "cpp") || !isStandaloneProgram(language, code)) return Promise.resolve();
+  if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
+  if (code.length > 120000) return Promise.resolve();
+  const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  const id = crypto.randomUUID();
+  return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
+    let settled = false;
+    let sent = false;
+    let handshakeTimer: number | undefined;
+    let helloRetry: number | undefined;
+    const finish = (error?: Error) => {
+      if (settled) return;
+      settled = true;
+      if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
+      if (helloRetry !== undefined) clearInterval(helloRetry);
+      window.removeEventListener("message", receive);
+      signal?.removeEventListener("abort", cancel);
+      lease.release(Boolean(error));
+      if (error) reject(error); else resolve();
+    };
+    const cancel = () => finish(new Error("Run cancelled."));
+    const hello = () => {
+      if (!sent && !settled && (!lease.created || !lease.frame.contentDocument)) {
+        lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1", type:"hello"}, origin);
+      }
+    };
+    const receive = (event: MessageEvent) => {
+      if (event.origin !== origin || event.source !== lease.frame.contentWindow || event.data?.protocol !== "bountyforge-v1") return;
+      if (event.data.type === "ready" && !sent) {
+        if (event.data.ccSplitWorkers !== true) { finish(new Error("Native compiler split workers are unavailable.")); return; }
+        sent = true;
+        if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
+        if (helloRetry !== undefined) clearInterval(helloRetry);
+        lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1", type:"precompile", id, language, code, stdin:""}, origin);
+        return;
+      }
+      if (!sent || event.data.id !== id) return;
+      if (event.data.type === "precompiled") finish();
+      else if (event.data.type === "unavailable" || event.data.type === "result") finish(new Error("Draft precompilation failed."));
+    };
+    handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize.")), 60000);
+    window.addEventListener("message", receive);
+    signal?.addEventListener("abort", cancel, {once:true});
+    helloRetry = window.setInterval(hello, 1000);
+    if (lease.created) lease.frame.addEventListener("load", hello, {once:true});
+    if (!lease.frame.isConnected) document.body.appendChild(lease.frame);
+    hello();
+    if (signal?.aborted) finish(new Error("Run cancelled."));
+  }));
+}
 export function normalizePracticeResult(value: unknown): PracticeResult {
   if (!value || typeof value !== "object") throw new Error("Invalid compiler response");
   const r = value as Record<string, unknown>;

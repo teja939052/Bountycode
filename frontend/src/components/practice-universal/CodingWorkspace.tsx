@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { Play, RotateCcw, Copy, Terminal, Bot, Sparkles, CheckCircle2, XCircle, ArrowRight, Clock, StopCircle } from "lucide-react";
 import api from "@/services/api";
-import { browserCompilerEnabled, prepareBrowserRuntime, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
+import { browserCompilerEnabled, isStandaloneProgram, prepareBrowserRuntime, precompileBrowserCode, runBrowserCode, runBrowserTests, supportsBrowserLanguage, type RuntimeProgress } from "@/services/browserCompiler";
 import { buildFunctionProgram, parseFunctionContract, supportsFunctionContract } from "@/services/browserFunctionHarness";
 import { Button } from "@/design-system/Button";
 import { Card } from "@/design-system/Card";
@@ -270,6 +270,7 @@ function CodingWorkspaceSession({
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const prewarmAbortRef = useRef<AbortController | null>(null);
+  const precompileAbortRef = useRef<AbortController | null>(null);
   const executionVersionRef = useRef(0);
   const submissionInFlightRef = useRef(false);
 
@@ -310,6 +311,20 @@ function CodingWorkspaceSession({
     });
     return () => controller.abort();
   }, [currentLanguage]);
+  useEffect(() => {
+    precompileAbortRef.current?.abort();
+    precompileAbortRef.current = null;
+    const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
+    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage) || !isStandaloneProgram(currentLanguage, code)) return;
+    const controller = new AbortController();
+    precompileAbortRef.current = controller;
+    const timer = window.setTimeout(() => {
+      void precompileBrowserCode(currentLanguage, code, controller.signal)
+        .catch(() => {})
+        .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
+    }, 1200);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [currentLanguage, code]);
   const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
   useEffect(()=>{
     if(externalAttempts!==undefined)setAttemptCount(n=>Math.max(n,externalAttempts));
