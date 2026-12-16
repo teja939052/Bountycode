@@ -1,5 +1,6 @@
 /// <reference types="vitest" />
 import { defineConfig } from "vite";
+import { configDefaults } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
@@ -10,6 +11,8 @@ export default defineConfig({
     setupFiles: "./src/test/setup.ts",
     css: true,
     include: ["src/**/*.{test,spec}.{js,mjs,cjs,ts,mts,cts,jsx,tsx}"],
+    // Native Node test suites run separately via npm run test:node.
+    exclude: [...configDefaults.exclude, "src/components/bc2/**/*.test.mjs"],
     testTimeout: 10000,
     pool: "threads",
     coverage: {
