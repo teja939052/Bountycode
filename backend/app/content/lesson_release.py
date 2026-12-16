@@ -59,7 +59,8 @@ def approved_projection(raw, slug, approval=None):
         return raw
     if approval.get("lesson_id") != slug or approval.get("decision") != "APPROVED":
         return raw
-    if approval.get("version") != str(raw.get("content_version", raw.get("version"))) or approval.get("skill_id") != raw.get("skill_id"):
+    version = raw.get("content_version") if raw.get("authoring_schema") == "cresnel-canonical-v1" else raw.get("version")
+    if approval.get("version") != str(version) or approval.get("skill_id") != raw.get("skill_id"):
         return raw
     if any(not isinstance(approval.get(k), str) or not approval[k].strip()
            for k in ("reviewer", "review_evidence", "reviewed_at")):

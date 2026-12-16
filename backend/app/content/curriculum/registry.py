@@ -180,6 +180,6 @@ def get_lesson_dict(slug: str) -> Optional[Dict[str, Any]]:
 
 from app.content.cresnel_catalogue import candidates as _cresnel_candidates
 
-LESSON_SLUGS: List[str] = list(LESSON_REGISTRY.keys()) + list(_cresnel_candidates()) + sorted(
+LESSON_SLUGS: List[str] = list(dict.fromkeys(list(LESSON_REGISTRY.keys()) + list(_cresnel_candidates()) + sorted(
     lvl.id for w in WORLD_REGISTRY.values() for t in w.towns for lvl in t.levels
-)
+)))

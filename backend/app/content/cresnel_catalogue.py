@@ -15,12 +15,20 @@ ROOT = Path(__file__).resolve().parents[1]
 INTAKE = "data/intake/cresnel_v1"
 CHECKS = "golden_formative_checks.json"
 
+# Explicit source-specific correction; not a global skill alias. The legacy
+# vector package names a noncanonical umbrella skill. Keep the source hash
+# binding and require human approval of this mapping with the candidate.
+SKILL_CORRECTIONS = {
+    ("cpp.stl.vector.01", "ee69289309c27d757989107c2ce80b13f2d90c3d", "cpp.fundamentals"): "cpp.stl_containers",
+}
+
 
 def make_candidate(draft, package, blob_sha, check):
     story = project_draft(draft, package, blob_sha)
     if story is None or not isinstance(check, dict) or check.get("kind") != "formative_only":
         return None
-    skill = graph_skill_id(package.get("skill_id"))
+    original_skill = package.get("skill_id")
+    skill = graph_skill_id(SKILL_CORRECTIONS.get((package["lesson_id"], blob_sha, original_skill), original_skill))
     if not skill:
         return None
     options = check.get("options")
@@ -37,8 +45,13 @@ def make_candidate(draft, package, blob_sha, check):
     prereqs = package.get("prerequisites", [])
     if type(minutes) is not int or not 1 <= minutes <= 720 or not isinstance(prereqs, list):
         return None
-    prerequisites = [graph_skill_id(p) for p in prereqs]
-    if None in prerequisites or skill in prerequisites:
+    # Retain exact authored lesson prerequisites if they are not graph IDs.
+    # The existing planner resolves only released prerequisite lessons. Do not
+    # guess or erase an unresolved prerequisite to make a candidate schedulable.
+    if any(not isinstance(p, str) or not p.strip() for p in prereqs):
+        return None
+    prerequisites = [graph_skill_id(p) or p for p in prereqs]
+    if skill in prerequisites:
         return None
     slug = story["lesson_id"]
     example = story["example"]
@@ -66,10 +79,11 @@ def make_candidate(draft, package, blob_sha, check):
             step["content"] += "\n\nTransfer reference: " + story["transfer"]["expected"]
         steps.append(step)
     source = lesson_digest({"draft": draft, "package_blob": blob_sha, "check": check,
-                            "adapter": "cresnel-canonical-v1"})
+                            "adapter": "cresnel-canonical-v1", "resolved_skill": skill,
+                            "prerequisites": prerequisites})
     candidate = {"id": slug, "slug": slug, "lesson_id": slug, "skill_id": skill,
                  "authoring_schema": "cresnel-canonical-v1",
-                 "source_revision": source, "content_version": "cresnel-v1-" + source[:24],
+                 "source_revision": source, "source_skill_id": original_skill, "content_version": "cresnel-v1-" + source[:24],
                  "trust_status": "UNVERIFIED", "publication_status": "UNPUBLISHED",
                  "title": story["title"], "description": story["objective"],
                  "domain": skill.split(".", 1)[0], "difficulty": "beginner",

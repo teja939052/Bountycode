@@ -1,6 +1,3 @@
-from pathlib import Path
-import json
-
 from app.content.cresnel_catalogue import load_candidates
 from app.content.lesson_release import approved_projection, lesson_digest
 from app.content.lesson_public import public_lesson_content
@@ -35,3 +32,11 @@ def test_cresnel_approval_requires_release_and_assessment_evidence_and_exact_sou
     assert approved_projection({**raw, "title": "Changed"}, slug, approval)["trust_status"] == "UNVERIFIED"
     assert approved_projection(raw, slug, approval)["trust_status"] == "TRUSTED"
     assert raw["trust_status"] == "UNVERIFIED"
+
+
+def test_preserves_authored_prerequisites_and_reviewable_skill_correction():
+    candidates = load_candidates()
+    assert candidates["cpp.stl.vector.01"]["skill_id"] == "cpp.stl_containers"
+    assert candidates["cpp.stl.vector.01"]["source_skill_id"] == "cpp.fundamentals"
+    assert "cpp.vectors" in candidates["cpp.stl.vector.01"]["prerequisites"]
+    assert "java.classes.objects.02" in candidates["java.methods.01"]["prerequisites"]
