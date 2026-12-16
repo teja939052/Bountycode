@@ -123,7 +123,7 @@ addEventListener("message", async (event: MessageEvent) => {
     },Math.max(0,preparation?Math.min(ms,prepEnd-performance.now()):ms));
   }
   function append(stream: "stdout"|"stderr", text: string) {
-    if(stdout.length+stderr.length+text.length>65536) { const message="\nOutput limit exceeded"; stdout=stdout.slice(0,65536-message.length); stderr=stderr.slice(0,65536-stdout.length-message.length)+message;finish("result");return; }
+    if(stdout.length+stderr.length+text.length>65536) { const message="\nOutput limit exceeded"; stdout=stdout.slice(0,65536-message.length); stderr=stderr.slice(0,65536-stdout.length-message.length)+message;finish("result",1,undefined,true);return; }
     if(stream==="stdout")stdout+=text;else stderr+=text;
   }
   function wire(worker: Worker, id: number, handle: (e: Event)=>void) {
