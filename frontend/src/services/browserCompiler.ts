@@ -44,6 +44,16 @@ type FrameLease = { frame: HTMLIFrameElement; created: boolean; release: (discar
 type FrameWaiter = { grant: () => void; reject: (error: Error) => void; timer: number; signal?: AbortSignal; abort?: () => void };
 type FramePoolEntry = { frame?: HTMLIFrameElement; busy: boolean; waiters: FrameWaiter[]; idleTimer?: number };
 const framePool = new Map<string, FramePoolEntry>();
+let preconnectedOrigin = "";
+function preconnectCompiler(origin: string) {
+  if (preconnectedOrigin === origin || typeof document === "undefined") return;
+  const link = document.createElement("link");
+  link.rel = "preconnect";
+  link.href = origin;
+  link.crossOrigin = "anonymous";
+  document.head.appendChild(link);
+  preconnectedOrigin = origin;
+}
 // C and C++ share a trusted compiler and a language-keyed program cache.
 // Python is deliberately never pooled: its interpreter is guest-mutable.
 export function compilerPoolKey(origin: string, language: BrowserLanguage): string {
@@ -132,6 +142,7 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
   if (language !== "c" && language !== "cpp" && !(language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true")) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  preconnectCompiler(origin);
   const id = crypto.randomUUID();
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
     let settled = false;
@@ -189,6 +200,7 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
   if (code.length > 120000) return Promise.resolve();
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  preconnectCompiler(origin);
   const id = crypto.randomUUID();
   return acquireFrame(origin, language, true, signal).then(lease => new Promise<void>((resolve, reject) => {
     let settled = false;
@@ -255,6 +267,7 @@ export async function runBrowserCode(language: string, code: string, stdin = "",
   if (!code.trim() || code.length > 120000 || stdin.length > 50000) throw new Error("Source or input exceeds practice limits.");
   if (signal?.aborted) throw new Error("Run cancelled.");
   const origin = compilerOrigin(import.meta.env.VITE_BROWSER_COMPILER_ORIGIN, location.origin);
+  preconnectCompiler(origin);
   const id = crypto.randomUUID();
   const lease = await acquireFrame(origin, language, language === "c" || language === "cpp" || (language === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true"), signal);
   const {frame} = lease;
