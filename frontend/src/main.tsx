@@ -7,6 +7,7 @@ import { installGlobalErrorTracker } from "./services/errorTracker";
 import { initSentry } from "./observability/sentry";
 import App, { preloadInitialRoute } from "./App";
 import { QueryProvider } from "./providers/QueryProvider";
+import { startConvergence } from "./components/brand/convergence";
 const PwaInstallPrompt=React.lazy(()=>import("./components/PwaInstallPrompt"));
 const DebugPanel=import.meta.env.DEV?React.lazy(()=>import("./components/DebugPanel")):null;
 
@@ -52,6 +53,8 @@ async function bootstrap() {
   }
 
   renderBootShell(rootEl);
+  // Keep the application boot independent from the one-time cinematic overlay.
+  try { startConvergence(); } catch (error) { console.warn("Cinematic intro skipped:", error); }
   const root = ReactDOM.createRoot(rootEl);
 
   try {
