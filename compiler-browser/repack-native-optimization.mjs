@@ -25,11 +25,14 @@ for(const name of ["clang.wasm","lld.wasm"]){
  hashes[name]=matches[0].sha256;
 }
 const original=JSON.parse(readFileSync(join(source,"runtime-inventory.json"),"utf8"));
+const repackParents=(process.env.BOUNTYFORGE_REPACK_PARENTS||"").split(",").map(value=>value.trim()).filter(Boolean);
+for(const value of repackParents){const url=new URL(value);assert.equal(url.protocol,"https:");assert.equal(url.href,url.origin+"/");}
 const javaBridgeAsset=original.find(entry=>entry.path.startsWith("ristretto/assets/")&&entry.path.endsWith(".js")&&readFileSync(join(source,entry.path),"utf8").includes("javaSplitWorkers"));
 assert.ok(javaBridgeAsset,"Could not locate the generated Java bridge bundle");
 const allowed=new Set(["bountyforge/frame.mjs","bountyforge/worker.mjs","bountyforge/native-stream.mjs",
  "bountyforge/vendor/browsercc/dist/index.js","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs",
- "bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs",javaBridgeAsset.path]);
+ "bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs",javaBridgeAsset.path,
+ "bountyforge/config.mjs","host-policy.json","_headers"]);
 mkdirSync(out);
 for(const entry of original){
  const path=join(out,entry.path);mkdirSync(dirname(path),{recursive:true});
@@ -43,15 +46,25 @@ patchBrowserCc(cc,{refreshModuleHashes:hashes,enablePch:process.env.BOUNTYFORGE_
 // The bridge already answers an authenticated `hello` with the same payload;
 // remove only the eager broadcast and retain the request/response handshake.
 const javaBridgePath=join(out,javaBridgeAsset.path);
-const javaBridgeSource=readFileSync(javaBridgePath,"utf8");
+let javaBridgeSource=readFileSync(javaBridgePath,"utf8");
+if(repackParents.length){
+ const parentPattern=/var ([A-Za-z_$][\w$]*)=\[((?:`[^`]*`,?)*)\],r=\[\]/;
+ const match=javaBridgeSource.match(parentPattern);
+ assert.ok(match,"Could not locate generated Java parent allowlist");
+ const existing=[...match[2].matchAll(/`([^`]*)`/g)].map(item=>item[1]);
+ const parents=[...new Set([...existing,...repackParents])];
+ const encoded=parents.map(value=>"`"+value+"`").join(",");
+ javaBridgeSource=javaBridgeSource.replace(parentPattern,`var ${match[1]}=[${encoded}],r=[]`);
+}
 const readyBroadcast=/for\(let [A-Za-z_$][\w$]* of [A-Za-z_$][\w$]*\)[A-Za-z_$][\w$]*\([A-Za-z_$][\w$]*,\{type:`ready`,javaSplitWorkers:!0,javaFreshReactor:[A-Za-z_$][\w$]*,javaSharedModules:[A-Za-z_$][\w$]*,javaResourceLimits:[A-Za-z_$][\w$]*,javaStaticCompiler:!0\}\);/g;
 const readyBroadcastMatches=javaBridgeSource.match(readyBroadcast)||[];
 if (readyBroadcastMatches.length === 1) {
-  writeFileSync(javaBridgePath,javaBridgeSource.replace(readyBroadcast,"void 0;"));
+  javaBridgeSource=javaBridgeSource.replace(readyBroadcast,"void 0;");
 } else {
   assert.equal(readyBroadcastMatches.length,0,"Expected an unpatched or already-patched Java bridge in "+javaBridgeAsset.path);
   assert.match(javaBridgeSource,/void 0;/,"Java bridge is neither recognized source state");
 }
+writeFileSync(javaBridgePath,javaBridgeSource);
 for(const [from,to] of [
  ["host/bountyforge/frame.mjs","bountyforge/frame.mjs"],
  ["host/bountyforge/worker.mjs","bountyforge/worker.mjs"],
@@ -59,6 +72,26 @@ for(const [from,to] of [
  ["sysroot-index.mjs","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs"],
  ["sysroot-reader.mjs","bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs"]
 ])cpSync(join(root,from),join(out,to));
+if(repackParents.length){
+ const configPath=join(out,"bountyforge/config.mjs");
+ const config=readFileSync(configPath,"utf8");
+ const existing=JSON.parse(config.match(/allowedParents = (\[[^\n]+\])/)[1]);
+ const parents=[...new Set([...existing,...repackParents])];
+ writeFileSync(configPath,config.replace(/allowedParents = \[[^\n]+\]/,`allowedParents = ${JSON.stringify(parents)}`));
+ const policyPath=join(out,"host-policy.json");
+ const policy=JSON.parse(readFileSync(policyPath,"utf8"));
+ policy.parents=[...new Set([...(policy.parents||[]),...repackParents])];
+ const cspParents=[...new Set([...(policy.csp?.match(/frame-ancestors ([^;]+)/)?.[1].split(/\s+/)||[]),...policy.parents])];
+ if(policy.csp) policy.csp=policy.csp.replace(/frame-ancestors [^;]+/,`frame-ancestors ${cspParents.join(" ")}`);
+ writeFileSync(policyPath,JSON.stringify(policy,null,2));
+ const headersPath=join(out,"_headers");
+ const headers=readFileSync(headersPath,"utf8");
+ const marker=/frame-ancestors ([^;]+);/;
+ const headerMatch=headers.match(marker);
+ assert.ok(headerMatch,"Runtime headers missing frame-ancestors policy");
+ const headerParents=[...new Set([...headerMatch[1].split(/\s+/),...repackParents])];
+ writeFileSync(headersPath,headers.replace(marker,`frame-ancestors ${headerParents.join(" ")};`));
+}
 const hash=b=>createHash("sha256").update(b).digest("hex");
 const inventory=[];
 function scan(dir){
