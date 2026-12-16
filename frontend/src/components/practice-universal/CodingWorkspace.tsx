@@ -340,11 +340,15 @@ function CodingWorkspaceSession({
     if(key){try{window.localStorage.setItem(key,JSON.stringify(next));}catch{}}
   },[userId,draftIdentity]);
   const editCode=(next:string)=>{
+    if (next !== code) precompileAbortRef.current?.abort("draft-edited");
     setCode(next);saveDraft({...draftRef.current,[currentLanguage]:next});
   };
 
   const handleRun = useCallback(async () => {
     if (submissionInFlightRef.current || abortRef.current) return;
+    clearTimeout(precompileTimerRef.current);
+    precompileTimerRef.current = undefined;
+    precompileAbortRef.current = null;
     if (!timeStarted.current) timeStarted.current = Date.now();
     setRunning(true);
     const version = ++executionVersionRef.current;
@@ -382,6 +386,9 @@ function CodingWorkspaceSession({
 
   const handleCustomRun = useCallback(async () => {
     if (submissionInFlightRef.current || abortRef.current) return;
+    clearTimeout(precompileTimerRef.current);
+    precompileTimerRef.current = undefined;
+    precompileAbortRef.current = null;
     setRunning(true);
     const version = ++executionVersionRef.current;
     abortRef.current?.abort();

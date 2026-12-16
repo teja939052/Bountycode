@@ -81,6 +81,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const executionRef = useRef(0);
 
   const updateCode = (value: string) => {
+    if (value !== latestDraft.current) precompileRef.current?.abort("draft-edited");
     latestDraft.current = value;
     setCode(value);
     clearTimeout(draftTimer.current);

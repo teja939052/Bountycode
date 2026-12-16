@@ -1,4 +1,52 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { precompileBrowserCode } from "./browserCompiler";
+
+it("drains an edited draft, retains the compiler on syntax errors and discards it on failure", async () => {
+  const origin = "https://draft.example.net";
+  vi.stubEnv("VITE_BROWSER_COMPILER_ORIGIN", origin);
+  const sandbox = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, "sandbox");
+  Object.defineProperty(HTMLIFrameElement.prototype, "sandbox", {configurable:true, value:{add:vi.fn()}});
+  try {
+    const edit = new AbortController();
+    const first = precompileBrowserCode("cpp", "int main(){", edit.signal);
+    await Promise.resolve();
+    const frame = document.querySelector("iframe")!;
+    const source = frame.contentWindow!;
+    const post = vi.spyOn(source, "postMessage").mockImplementation(() => {});
+    const receive = (type:string, extra = {}) => window.dispatchEvent(new MessageEvent("message", {
+      origin, source, data:{protocol:"bountyforge-v1", type, ccSplitWorkers:true, ...extra}
+    }));
+    const start = () => {
+      receive("ready");
+      const request = post.mock.calls.at(-1)![0];
+      expect(request.type).toBe("precompile");
+      return request.id;
+    };
+    const id = start();
+    edit.abort("draft-edited");
+    const second = precompileBrowserCode("cpp", "int main(){return 2;}");
+    await Promise.resolve();
+    expect(frame.isConnected).toBe(true);
+    expect(post).toHaveBeenCalledTimes(1);
+    receive("result", {id, result:{exit_code:1, compile_error:"expected }"}});
+    await expect(first).rejects.toThrow("cancelled");
+    const next = start();
+    expect(next).not.toBe(id);
+    expect(post.mock.calls.at(-1)![0].code).toBe("int main(){return 2;}");
+    receive("precompiled", {id:next});
+    await second;
+    const third = precompileBrowserCode("c", "int main(){}");
+    await Promise.resolve();
+    receive("unavailable", {id:start()});
+    await expect(third).rejects.toThrow("failed");
+    expect(frame.isConnected).toBe(false);
+  } finally {
+    if (sandbox) Object.defineProperty(HTMLIFrameElement.prototype,"sandbox",sandbox);
+    else Reflect.deleteProperty(HTMLIFrameElement.prototype,"sandbox");
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+  }
+});
 import { compilerPoolKey, compilerOrigin, normalizePracticeResult, supportsBrowserLanguage, visiblePracticeCases, isStandaloneProgram } from "./browserCompiler";
 describe("browser compiler trust boundary", () => {
   it("admits exactly the four curriculum languages", () => {

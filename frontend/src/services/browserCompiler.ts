@@ -194,7 +194,8 @@ export function prepareBrowserRuntime(language: string, signal?: AbortSignal, on
 // Compile the current native draft during an editor idle window. The runtime
 // stores only verified output bytes keyed by the exact source, so Run can skip
 // Clang/LLD when the student has paused editing. This is best-effort UX work:
-// cancellation discards the isolated frame and never changes grading state.
+// An edit supersedes a draft. A posted compile must drain before we reuse
+// the frame, but a queued obsolete draft can be cancelled immediately.
 export function precompileBrowserCode(language: string, code: string, signal?: AbortSignal, onProgress?: (progress: RuntimeProgress) => void): Promise<void> {
   if ((language !== "c" && language !== "cpp") || !isStandaloneProgram(language, code)) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(new Error("Run cancelled."));
@@ -207,17 +208,21 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
     let sent = false;
     let handshakeTimer: number | undefined;
     let helloRetry: number | undefined;
-    const finish = (error?: Error) => {
+    const finish = (error?: Error, discard = Boolean(error)) => {
       if (settled) return;
       settled = true;
       if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
       if (helloRetry !== undefined) clearInterval(helloRetry);
       window.removeEventListener("message", receive);
       signal?.removeEventListener("abort", cancel);
-      lease.release(Boolean(error));
-      if (error) reject(error); else resolve();
+      lease.release(discard);
+      if (signal?.aborted) reject(new Error("Run cancelled."));
+      else if (error) reject(error); else resolve();
     };
-    const cancel = () => finish(new Error("Run cancelled."));
+    const cancel = () => {
+      if (sent && signal?.reason === "draft-edited") return;
+      finish(new Error("Run cancelled."));
+    };
     const hello = () => {
       if (!sent && !settled && (!lease.created || !lease.frame.contentDocument)) {
         lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1", type:"hello"}, origin);
@@ -230,6 +235,7 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
         sent = true;
         if (handshakeTimer !== undefined) clearTimeout(handshakeTimer);
         if (helloRetry !== undefined) clearInterval(helloRetry);
+        handshakeTimer = window.setTimeout(() => finish(new Error("Draft compilation timed out.")), FRAME_QUEUE_DEADLINE_MS);
         lease.frame.contentWindow?.postMessage({protocol:"bountyforge-v1", type:"precompile", id, language, code, stdin:""}, origin);
         return;
       }
@@ -242,6 +248,10 @@ export function precompileBrowserCode(language: string, code: string, signal?: A
         return;
       }
       if (event.data.type === "precompiled") finish();
+      else if (event.data.type === "result" && event.data.result?.exit_code !== 124 &&
+               typeof event.data.result?.compile_error === "string" && event.data.result.compile_error.length) {
+        finish(new Error("Draft contains compiler diagnostics."), false);
+      }
       else if (event.data.type === "unavailable" || event.data.type === "result") finish(new Error("Draft precompilation failed."));
     };
     handshakeTimer = window.setTimeout(() => finish(new Error("The browser runtime did not initialize.")), 60000);
