@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 from bountyops_diagnostics import ANSI, diagnose_run
-from bountyops_routing import inventory, native_summary
+from bountyops_routing import inventory, native_summary, vitest_command
 
 
 def isolation_plan(root, data, run, all_suites=False):
@@ -86,8 +86,7 @@ def isolated_command(runner, name, output):
         return ['node', '--test', '--test-concurrency=1', '--test-reporter=tap', name]
     if runner != 'vitest':
         raise ValueError('Unsupported runner')
-    return ['npm', 'test', '--', '--maxWorkers=1', '--pool=forks', '--reporter=json',
-            '--outputFile', str(output), name]
+    return [*vitest_command(), '--reporter=json', '--outputFile', str(output), name]
 
 
 def classify(result, evidence, raw):
