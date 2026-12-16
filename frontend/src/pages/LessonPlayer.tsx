@@ -1,3 +1,5 @@
+import GuideCreature from "../components/learning/GuideCreature";
+import "../components/learning/cresnelReview.css";
 import LessonMilestone from '../components/learning/LessonMilestone';
 import ConceptExperiment from '../components/learning/ConceptExperiment';
 import TeachingCaseLab, {type TeachingCase} from "../components/learning/TeachingCaseLab";
@@ -39,11 +41,14 @@ import { AbstractionBuilder, DecompositionBuilder, PatternMatcher, TruthTableBui
 
 import { DynamicLessonPage, PageType } from "../components/learning/DynamicLessonPage";
 
+const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const CresnelReview = lazy(() => import("../components/learning/CresnelReview"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
 
 type Step = {
   step_id?: string;
+  cresnel_phase?: string;
+  cresnel_lab?: boolean;
   step_number: number;
   step_type: "explain" | "interactive" | "practice" | "assessment" | "predict_output" | "fill_blank" | "order_steps" | "code_lab" | "sql_lab" | "debug_choice" | "api_scenario" | "ct_interactive";
   title: string;
@@ -76,6 +81,7 @@ type Step = {
 
 
 type LessonContent = {
+  cresnel_theme?: string;
   language?: string;
   teaching_mode?: "concise_explanation" | "worked_example" | "interactive_lab" | null;
   id: string;
@@ -864,12 +870,12 @@ export default function LessonPlayer() {
             )}
           </div>
 
-          {step.content && (["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
+          {step.content && (step.cresnel_phase ? <section className="cresnel-review" data-blossom={lesson.cresnel_theme}><div className="cr-narration">{step.cresnel_lab?<span aria-hidden="true"/>:<GuideCreature state={step.cresnel_phase==="predict"?"thinking":"speaking"}/>}<div><p className="cr-kicker">CRESNEL · {step.cresnel_phase.toUpperCase()}</p><p className="whitespace-pre-wrap">{step.content}</p></div></div></section> : ["explain", "discover", "intuition", "teach", "demonstrate"].includes(step.step_type as string)
             ? <CaptainConcept key={lessonSlug + ":" + currentStep} title={step.title} content={step.content}/>
             : <p className="text-sm leading-relaxed text-text-primary mb-4">{step.content}</p>)}
 
 
-          {currentStep===0&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
+          {currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
@@ -892,6 +898,7 @@ export default function LessonPlayer() {
           )}
 
           {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (

@@ -1,0 +1,121 @@
+"""Adapt Cresnel intake into the canonical formative lesson catalogue.
+
+Intake remains immutable and unpublished. Only existing human approvals can
+authorize publication. No independent assessment keys or synthetic attempts.
+"""
+from functools import lru_cache
+from pathlib import Path
+import json
+
+from app.content.cresnel_review import BATCHES, PHASES, project_draft, git_blob_hash
+from app.content.lesson_release import lesson_digest
+from app.services.skill_taxonomy import graph_skill_id
+
+ROOT = Path(__file__).resolve().parents[1]
+INTAKE = "data/intake/cresnel_v1"
+CHECKS = "golden_formative_checks.json"
+
+
+def make_candidate(draft, package, blob_sha, check):
+    story = project_draft(draft, package, blob_sha)
+    if story is None or not isinstance(check, dict) or check.get("kind") != "formative_only":
+        return None
+    skill = graph_skill_id(package.get("skill_id"))
+    if not skill:
+        return None
+    options = check.get("options")
+    key = check.get("correct_index")
+    if (not isinstance(options, list) or not 2 <= len(options) <= 6
+            or any(not isinstance(x, str) or not x.strip() for x in options)
+            or len(set(options)) != len(options)
+            or type(key) is not int or not 0 <= key < len(options)
+            or any(not isinstance(check.get(k), str) or not check[k].strip() for k in ("prompt", "explanation"))):
+        return None
+    if check["prompt"] == story["prediction"]["prompt"]:
+        return None
+    minutes = package.get("estimated_minutes")
+    prereqs = package.get("prerequisites", [])
+    if type(minutes) is not int or not 1 <= minutes <= 720 or not isinstance(prereqs, list):
+        return None
+    prerequisites = [graph_skill_id(p) for p in prereqs]
+    if None in prerequisites or skill in prerequisites:
+        return None
+    slug = story["lesson_id"]
+    example = story["example"]
+    language = example["language"]
+    steps = []
+    for i, scene in enumerate(story["scenes"]):
+        phase = scene["phase"]
+        step = {"step_id": f"{slug}:cresnel:{phase}", "step_number": i+1,
+                "step_type": "explain", "title": phase.title(),
+                "content": scene["narration"], "cresnel_phase": phase}
+        if phase == "predict":
+            p = story["prediction"]
+            step.update(step_type="practice", prompt=p["prompt"], options=p["options"],
+                        correct_index=p["correct_index"], hints=p["hints"], explanation=p["explanation"])
+        if phase == "discover" and example["code"]:
+            step.update(code=example["code"], language=language)
+        if phase == "build":
+            if example["expected"]:
+                step["content"] += "\n\nIllustrative result: " + example["expected"]
+            if story["visual_lab_available"]:
+                step["cresnel_lab"] = True
+        if phase == "transfer" and story["transfer"]["prompt"]:
+            step["content"] += "\n\n" + story["transfer"]["prompt"]
+        if phase == "return" and story["transfer"]["expected"]:
+            step["content"] += "\n\nTransfer reference: " + story["transfer"]["expected"]
+        steps.append(step)
+    source = lesson_digest({"draft": draft, "package_blob": blob_sha, "check": check,
+                            "adapter": "cresnel-canonical-v1"})
+    candidate = {"id": slug, "slug": slug, "lesson_id": slug, "skill_id": skill,
+                 "authoring_schema": "cresnel-canonical-v1",
+                 "source_revision": source, "content_version": "cresnel-v1-" + source[:24],
+                 "trust_status": "UNVERIFIED", "publication_status": "UNPUBLISHED",
+                 "title": story["title"], "description": story["objective"],
+                 "domain": skill.split(".", 1)[0], "difficulty": "beginner",
+                 "duration_min": minutes, "estimated_minutes": minutes,
+                 "learning_objectives": [story["objective"]],
+                 "prerequisites": sorted(set(prerequisites)), "steps": steps,
+                 "cresnel_theme": story["theme"], "teaching_mode": "interactive_lab" if story["visual_lab_available"] else "worked_example",
+                 "xp_reward": 0, "mode": "formative", "mastery_threshold": 1,
+                 "practice_questions": [], "srs_cards": [],
+                 "assessment": {"questions": [{"step_id": slug + ":cresnel:formative",
+                      "step_number": 1, "step_type": "practice", "title": check["prompt"],
+                      "prompt": check["prompt"], "options": options, "correct_index": key,
+                      "explanation": check["explanation"]}],
+                      "mastery_threshold": 1, "duration_sec": 0}}
+    if language in ("c", "cpp", "python", "java") and not slug.startswith("dsa."):
+        candidate["language"] = language
+    return candidate
+
+
+def load_candidates(root=ROOT):
+    """Load once at startup. Duplicate, stale or invalid entries fail closed."""
+    directory = root / INTAKE
+    try:
+        doc = json.loads((directory / CHECKS).read_text(encoding="utf-8"))
+        if doc.get("schema_version") != 1 or not isinstance(doc.get("checks"), dict):
+            return {}
+        result = {}
+        seen = set()
+        for name in BATCHES:
+            batch = json.loads((directory / name).read_text(encoding="utf-8"))
+            for draft in batch["lessons"]:
+                slug = draft["base_lesson_id"]
+                if (not isinstance(slug, str) or not slug or ".." in slug or
+                        not all(c.isascii() and (c.isalnum() or c in "._-") for c in slug)
+                        or slug in seen):
+                    return {}
+                seen.add(slug)
+                raw = (root / "content/lesson_packages" / (slug + ".json")).read_bytes()
+                candidate = make_candidate(draft, json.loads(raw), git_blob_hash(raw), doc["checks"].get(slug))
+                if candidate is not None:
+                    result[slug] = candidate
+        return result
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        return {}
+
+
+@lru_cache(maxsize=1)
+def candidates():
+    return load_candidates()

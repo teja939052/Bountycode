@@ -45,11 +45,21 @@ def approved_projection(raw, slug, approval=None):
         return raw
     if raw.get("trust_status") != "UNVERIFIED" or raw.get("publication_status") != "UNPUBLISHED":
         return raw
-    if raw.get("lesson_id") != slug or raw.get("slug") != slug or not slug.startswith("kinetic."):
+    if raw.get("lesson_id") != slug or raw.get("slug") != slug:
+        return raw
+    if raw.get("authoring_schema") == "cresnel-canonical-v1":
+        if approval.get("release_kind") != "cresnel-canonical-v1":
+            return raw
+        if approval.get("source_revision") != raw.get("source_revision"):
+            return raw
+        if any(not isinstance(approval.get(k), str) or not approval[k].strip()
+               for k in ("assessment_evidence", "runtime_evidence")):
+            return raw
+    elif not slug.startswith("kinetic."):
         return raw
     if approval.get("lesson_id") != slug or approval.get("decision") != "APPROVED":
         return raw
-    if approval.get("version") != str(raw.get("version")) or approval.get("skill_id") != raw.get("skill_id"):
+    if approval.get("version") != str(raw.get("content_version", raw.get("version"))) or approval.get("skill_id") != raw.get("skill_id"):
         return raw
     if any(not isinstance(approval.get(k), str) or not approval[k].strip()
            for k in ("reviewer", "review_evidence", "reviewed_at")):
