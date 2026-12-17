@@ -85,12 +85,15 @@ def native_summary(raw, name=None):
     subtests = re.findall(r'^# Subtest: (.+)$', raw, re.M)
     file_only = bool(name and len(subtests) == 1 and (subtests[0] == name or subtests[0].endswith('/' + name)))
     return {'counts': counts, 'complete': bool(valid), 'file_only': file_only,
-            'successful': bool(valid and not file_only and counts['pass'] > 0 and counts['fail'] == 0 and counts['cancelled'] == 0)}
+            'successful': bool(valid and not file_only and counts['pass'] > 0 and all(counts[k] == 0 for k in ('fail', 'cancelled', 'skipped', 'todo')))}
 
 
 def vitest_summary(raw, expected):
     from bountyops_diagnostics import ANSI
     text = ANSI.sub('', raw)
     files = re.findall(r'^\s*Test Files\s+(\d+) passed\s+\((\d+)\)\s*$', text, re.M)
-    tests = re.findall(r'^\s*Tests\s+(\d+) passed(?:[^\n]*)$', text, re.M)
-    return bool(files and tests and int(tests[-1]) > 0 and tuple(map(int, files[-1])) == (expected, expected))
+    tests = re.findall(r'^\s*Tests\s+(\d+) passed\s+\((\d+)\)\s*
+, text, re.M)
+    return bool(files and tests and int(tests[-1][0]) > 0
+                and tests[-1][0] == tests[-1][1]
+                and tuple(map(int, files[-1])) == (expected, expected))
