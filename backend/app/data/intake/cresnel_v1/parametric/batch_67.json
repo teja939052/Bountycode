@@ -1,0 +1,3236 @@
+{
+  "schema_version": 1,
+  "batch": 67,
+  "family": "parametric:mutex-serialized-increment",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-001",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 0. 2 threads each add 1 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "2",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "0"
+            },
+            {
+              "label": "Threads",
+              "value": "2"
+            },
+            {
+              "label": "Increment",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "0"
+              },
+              {
+                "label": "Threads",
+                "value": "2"
+              },
+              {
+                "label": "Increment",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 0. 2 threads each add 1 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A counter starts at 0. 2 threads each add 1 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "2",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 3. 3 threads each add 2 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A counter starts at 3. 3 threads each add 2 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "5",
+                    "10",
+                    "7",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-002",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 3. 3 threads each add 2 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "5",
+        "10",
+        "7",
+        "9"
+      ],
+      "correct_index": 3,
+      "correct_answer": "9",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "3"
+            },
+            {
+              "label": "Threads",
+              "value": "3"
+            },
+            {
+              "label": "Increment",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "3"
+              },
+              {
+                "label": "Threads",
+                "value": "3"
+              },
+              {
+                "label": "Increment",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 3. 3 threads each add 2 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "A counter starts at 3. 3 threads each add 2 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "5",
+                    "10",
+                    "7",
+                    "9"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 6. 4 threads each add 3 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A counter starts at 6. 4 threads each add 3 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "19",
+                    "15",
+                    "18",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-003",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 6. 4 threads each add 3 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "19",
+        "15",
+        "18",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "18",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "6"
+            },
+            {
+              "label": "Threads",
+              "value": "4"
+            },
+            {
+              "label": "Increment",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "6"
+              },
+              {
+                "label": "Threads",
+                "value": "4"
+              },
+              {
+                "label": "Increment",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 6. 4 threads each add 3 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "A counter starts at 6. 4 threads each add 3 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "19",
+                    "15",
+                    "18",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 9. 5 threads each add 4 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A counter starts at 9. 5 threads each add 4 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "25",
+                    "29",
+                    "13",
+                    "30"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-004",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 9. 5 threads each add 4 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "25",
+        "29",
+        "13",
+        "30"
+      ],
+      "correct_index": 1,
+      "correct_answer": "29",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "9"
+            },
+            {
+              "label": "Threads",
+              "value": "5"
+            },
+            {
+              "label": "Increment",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "9"
+              },
+              {
+                "label": "Threads",
+                "value": "5"
+              },
+              {
+                "label": "Increment",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 9. 5 threads each add 4 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "A counter starts at 9. 5 threads each add 4 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "25",
+                    "29",
+                    "13",
+                    "30"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 12. 6 threads each add 5 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A counter starts at 12. 6 threads each add 5 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "42",
+                    "17",
+                    "43",
+                    "37"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-005",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 12. 6 threads each add 5 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "42",
+        "17",
+        "43",
+        "37"
+      ],
+      "correct_index": 0,
+      "correct_answer": "42",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "12"
+            },
+            {
+              "label": "Threads",
+              "value": "6"
+            },
+            {
+              "label": "Increment",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "12"
+              },
+              {
+                "label": "Threads",
+                "value": "6"
+              },
+              {
+                "label": "Increment",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 12. 6 threads each add 5 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "A counter starts at 12. 6 threads each add 5 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "42",
+                    "17",
+                    "43",
+                    "37"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 15. 7 threads each add 6 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A counter starts at 15. 7 threads each add 6 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "21",
+                    "58",
+                    "51",
+                    "57"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-006",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 15. 7 threads each add 6 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "21",
+        "58",
+        "51",
+        "57"
+      ],
+      "correct_index": 3,
+      "correct_answer": "57",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "15"
+            },
+            {
+              "label": "Threads",
+              "value": "7"
+            },
+            {
+              "label": "Increment",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "15"
+              },
+              {
+                "label": "Threads",
+                "value": "7"
+              },
+              {
+                "label": "Increment",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 15. 7 threads each add 6 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "A counter starts at 15. 7 threads each add 6 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "21",
+                    "58",
+                    "51",
+                    "57"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "57"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 18. 2 threads each add 7 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A counter starts at 18. 2 threads each add 7 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "32",
+                    "25",
+                    "33"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-007",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 18. 2 threads each add 7 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "32",
+        "25",
+        "33"
+      ],
+      "correct_index": 0,
+      "correct_answer": "32",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "18"
+            },
+            {
+              "label": "Threads",
+              "value": "2"
+            },
+            {
+              "label": "Increment",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "18"
+              },
+              {
+                "label": "Threads",
+                "value": "2"
+              },
+              {
+                "label": "Increment",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 18. 2 threads each add 7 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "A counter starts at 18. 2 threads each add 7 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "32",
+                    "25",
+                    "33"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "32"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 21. 3 threads each add 8 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A counter starts at 21. 3 threads each add 8 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "37",
+                    "45",
+                    "29",
+                    "46"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-008",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 21. 3 threads each add 8 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "37",
+        "45",
+        "29",
+        "46"
+      ],
+      "correct_index": 1,
+      "correct_answer": "45",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "21"
+            },
+            {
+              "label": "Threads",
+              "value": "3"
+            },
+            {
+              "label": "Increment",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "21"
+              },
+              {
+                "label": "Threads",
+                "value": "3"
+              },
+              {
+                "label": "Increment",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 21. 3 threads each add 8 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "A counter starts at 21. 3 threads each add 8 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "37",
+                    "45",
+                    "29",
+                    "46"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 24. 4 threads each add 9 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "A counter starts at 24. 4 threads each add 9 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "60",
+                    "33",
+                    "61",
+                    "51"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-009",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 24. 4 threads each add 9 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "60",
+        "33",
+        "61",
+        "51"
+      ],
+      "correct_index": 0,
+      "correct_answer": "60",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "24"
+            },
+            {
+              "label": "Threads",
+              "value": "4"
+            },
+            {
+              "label": "Increment",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "24"
+              },
+              {
+                "label": "Threads",
+                "value": "4"
+              },
+              {
+                "label": "Increment",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 24. 4 threads each add 9 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "24"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "A counter starts at 24. 4 threads each add 9 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "60",
+                    "33",
+                    "61",
+                    "51"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "60"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 27. 5 threads each add 10 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A counter starts at 27. 5 threads each add 10 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "37",
+                    "78",
+                    "67",
+                    "77"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "77"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-010",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 27. 5 threads each add 10 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "37",
+        "78",
+        "67",
+        "77"
+      ],
+      "correct_index": 3,
+      "correct_answer": "77",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "27"
+            },
+            {
+              "label": "Threads",
+              "value": "5"
+            },
+            {
+              "label": "Increment",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "27"
+              },
+              {
+                "label": "Threads",
+                "value": "5"
+              },
+              {
+                "label": "Increment",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 27. 5 threads each add 10 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "27"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "A counter starts at 27. 5 threads each add 10 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "37",
+                    "78",
+                    "67",
+                    "77"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "77"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 30. 6 threads each add 11 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "A counter starts at 30. 6 threads each add 11 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "97",
+                    "85",
+                    "96",
+                    "41"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "96"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-011",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 30. 6 threads each add 11 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "97",
+        "85",
+        "96",
+        "41"
+      ],
+      "correct_index": 2,
+      "correct_answer": "96",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "30"
+            },
+            {
+              "label": "Threads",
+              "value": "6"
+            },
+            {
+              "label": "Increment",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "30"
+              },
+              {
+                "label": "Threads",
+                "value": "6"
+              },
+              {
+                "label": "Increment",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 30. 6 threads each add 11 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "30"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "A counter starts at 30. 6 threads each add 11 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "97",
+                    "85",
+                    "96",
+                    "41"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "96"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 33. 7 threads each add 12 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "33"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "A counter starts at 33. 7 threads each add 12 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "105",
+                    "117",
+                    "45",
+                    "118"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "117"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-012",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 33. 7 threads each add 12 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "105",
+        "117",
+        "45",
+        "118"
+      ],
+      "correct_index": 1,
+      "correct_answer": "117",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "33"
+            },
+            {
+              "label": "Threads",
+              "value": "7"
+            },
+            {
+              "label": "Increment",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "33"
+              },
+              {
+                "label": "Threads",
+                "value": "7"
+              },
+              {
+                "label": "Increment",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 33. 7 threads each add 12 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "33"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "A counter starts at 33. 7 threads each add 12 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "105",
+                    "117",
+                    "45",
+                    "118"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "117"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 36. 2 threads each add 13 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "A counter starts at 36. 2 threads each add 13 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "62",
+                    "49",
+                    "63"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "62"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-013",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 36. 2 threads each add 13 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "62",
+        "49",
+        "63"
+      ],
+      "correct_index": 0,
+      "correct_answer": "62",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "36"
+            },
+            {
+              "label": "Threads",
+              "value": "2"
+            },
+            {
+              "label": "Increment",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "36"
+              },
+              {
+                "label": "Threads",
+                "value": "2"
+              },
+              {
+                "label": "Increment",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 36. 2 threads each add 13 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "36"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "A counter starts at 36. 2 threads each add 13 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "62",
+                    "49",
+                    "63"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "62"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 39. 3 threads each add 14 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "39"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "A counter starts at 39. 3 threads each add 14 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "53",
+                    "82",
+                    "67",
+                    "81"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "81"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-014",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 39. 3 threads each add 14 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "53",
+        "82",
+        "67",
+        "81"
+      ],
+      "correct_index": 3,
+      "correct_answer": "81",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "39"
+            },
+            {
+              "label": "Threads",
+              "value": "3"
+            },
+            {
+              "label": "Increment",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "39"
+              },
+              {
+                "label": "Threads",
+                "value": "3"
+              },
+              {
+                "label": "Increment",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 39. 3 threads each add 14 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "39"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "A counter starts at 39. 3 threads each add 14 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "53",
+                    "82",
+                    "67",
+                    "81"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "81"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 42. 4 threads each add 15 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A counter starts at 42. 4 threads each add 15 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "103",
+                    "87",
+                    "102",
+                    "57"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "102"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-015",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 42. 4 threads each add 15 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "103",
+        "87",
+        "102",
+        "57"
+      ],
+      "correct_index": 2,
+      "correct_answer": "102",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "42"
+            },
+            {
+              "label": "Threads",
+              "value": "4"
+            },
+            {
+              "label": "Increment",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "42"
+              },
+              {
+                "label": "Threads",
+                "value": "4"
+              },
+              {
+                "label": "Increment",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 42. 4 threads each add 15 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "42"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "A counter starts at 42. 4 threads each add 15 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "103",
+                    "87",
+                    "102",
+                    "57"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "102"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 45. 5 threads each add 16 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "45"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "A counter starts at 45. 5 threads each add 16 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "109",
+                    "125",
+                    "61",
+                    "126"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "125"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-016",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 45. 5 threads each add 16 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "109",
+        "125",
+        "61",
+        "126"
+      ],
+      "correct_index": 1,
+      "correct_answer": "125",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "45"
+            },
+            {
+              "label": "Threads",
+              "value": "5"
+            },
+            {
+              "label": "Increment",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "45"
+              },
+              {
+                "label": "Threads",
+                "value": "5"
+              },
+              {
+                "label": "Increment",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 45. 5 threads each add 16 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "45"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "A counter starts at 45. 5 threads each add 16 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "109",
+                    "125",
+                    "61",
+                    "126"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "125"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 48. 6 threads each add 17 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "A counter starts at 48. 6 threads each add 17 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "150",
+                    "65",
+                    "151",
+                    "133"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "150"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-017",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 48. 6 threads each add 17 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "150",
+        "65",
+        "151",
+        "133"
+      ],
+      "correct_index": 0,
+      "correct_answer": "150",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "48"
+            },
+            {
+              "label": "Threads",
+              "value": "6"
+            },
+            {
+              "label": "Increment",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "48"
+              },
+              {
+                "label": "Threads",
+                "value": "6"
+              },
+              {
+                "label": "Increment",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 48. 6 threads each add 17 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "48"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "A counter starts at 48. 6 threads each add 17 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "150",
+                    "65",
+                    "151",
+                    "133"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "150"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 51. 7 threads each add 18 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "A counter starts at 51. 7 threads each add 18 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "69",
+                    "178",
+                    "159",
+                    "177"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "177"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-018",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 51. 7 threads each add 18 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "69",
+        "178",
+        "159",
+        "177"
+      ],
+      "correct_index": 3,
+      "correct_answer": "177",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "51"
+            },
+            {
+              "label": "Threads",
+              "value": "7"
+            },
+            {
+              "label": "Increment",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "51"
+              },
+              {
+                "label": "Threads",
+                "value": "7"
+              },
+              {
+                "label": "Increment",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 51. 7 threads each add 18 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "51"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "A counter starts at 51. 7 threads each add 18 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "69",
+                    "178",
+                    "159",
+                    "177"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "177"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 54. 2 threads each add 19 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "A counter starts at 54. 2 threads each add 19 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "92",
+                    "73",
+                    "93"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "92"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-019",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 54. 2 threads each add 19 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "92",
+        "73",
+        "93"
+      ],
+      "correct_index": 0,
+      "correct_answer": "92",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "54"
+            },
+            {
+              "label": "Threads",
+              "value": "2"
+            },
+            {
+              "label": "Increment",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "54"
+              },
+              {
+                "label": "Threads",
+                "value": "2"
+              },
+              {
+                "label": "Increment",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 54. 2 threads each add 19 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "A counter starts at 54. 2 threads each add 19 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "92",
+                    "73",
+                    "93"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "92"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 57. 3 threads each add 20 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "57"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A counter starts at 57. 3 threads each add 20 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "97",
+                    "117",
+                    "77",
+                    "118"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "117"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-mutex-serialized-increment-020",
+      "type": "mcq",
+      "topic": "os",
+      "sub_topic": "semaphores_mutex",
+      "difficulty": "easy",
+      "question": "A counter starts at 57. 3 threads each add 20 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+      "title": "mutex serialized increment",
+      "options": [
+        "97",
+        "117",
+        "77",
+        "118"
+      ],
+      "correct_index": 1,
+      "correct_answer": "117",
+      "explanation": "Every increment takes effect once.",
+      "hints": [
+        "The mutex serializes each full update."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "os.semaphores_mutex",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:mutex-serialized-increment",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "os.semaphores_mutex",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial",
+              "value": "57"
+            },
+            {
+              "label": "Threads",
+              "value": "3"
+            },
+            {
+              "label": "Increment",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "The mutex serializes each full update.",
+            "cells": [
+              {
+                "label": "Initial",
+                "value": "57"
+              },
+              {
+                "label": "Threads",
+                "value": "3"
+              },
+              {
+                "label": "Increment",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore mutex serialized increment",
+          "goal": "Every increment takes effect once.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A counter starts at 57. 3 threads each add 20 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "57"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "A counter starts at 57. 3 threads each add 20 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "97",
+                    "117",
+                    "77",
+                    "118"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "117"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A counter starts at 0. 2 threads each add 1 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial",
+                      "value": "0"
+                    },
+                    {
+                      "label": "Threads",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Increment",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "A counter starts at 0. 2 threads each add 1 once while holding the same mutex for the full read-modify-write. All finish. Final counter?",
+                  "options": [
+                    "3",
+                    "2",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Every increment takes effect once.",
+                  "next_state": [
+                    {
+                      "label": "Final",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -259,6 +259,85 @@ const families=[
  return model("Order these sentences using their explicit time markers: A. Finally, she submitted the "+n+". B. First, she wrote the "+n+". C. Next, she revised the "+n+".","B, C, A","Follow first, next, finally.","Writing precedes revision, which precedes submission.",[cell("A","Finally"),cell("B","First"),cell("C","Next")],[cell("Order","B, C, A")],["B","C","A"].join(", "),["A, B, C","C, A, B","B, A, C"]);
  }}
 
+ ,{key:"sql-filter-count",skill:"sql.where_filtering",layout:"array",make:i=>{
+ const a=[i,i+3,i+6,i+9,i+12],t=i+2+i%10,answer=a.filter(x=>x>=t).length;let check=0;for(const x of a)if(x>=t)check++;
+ return model("Table T contains x values "+fmt(a)+". How many rows does SELECT x FROM T WHERE x >= "+t+" return?",answer,"Apply the predicate to each row.","WHERE retains the rows satisfying the condition.",[cell("Rows",fmt(a)),cell("Threshold",t)],[cell("Rows retained",answer)],check,[answer+1,answer-1,5]);
+ }},
+ {key:"sql-left-join-count",skill:"sql.left_join",layout:"relation",make:i=>{
+ const m=i+2,n=1+i%3,left=[1,2,3],right=[...Array(m).fill(1),...Array(n).fill(2),4],answer=m+n+1;let check=0;for(const l of left)check+=Math.max(1,right.filter(v=>v===l).length);
+ return model("L has keys 1,2,3 once each. R has "+m+" rows with key 1, "+n+" with key 2, and one with key 4. How many rows does L LEFT JOIN R ON L.k=R.k return, without DISTINCT?",answer,"Include one null-extended row for unmatched left key 3.","Matched pairs contribute "+(m+n)+" rows; unmatched key 3 contributes one.",[cell("Left keys","1,2,3"),cell("Right matches",m+", "+n+", 0")],[cell("Result rows",answer)],check,[m+n,m+n+2,3]);
+ }},
+ {key:"sql-null-count",skill:"sql.group_by_aggregation",layout:"array",make:i=>{
+ const values=[i+1,null,i+3,...Array(i%4+1).fill(null),i+9],answer=values.filter(x=>x!==null).length;let check=0;for(const v of values)if(v!==null)check++;
+ return model("Column x contains "+values.map(v=>v===null?"NULL":v).join(", ")+". What does SELECT COUNT(x) FROM T return?",answer,"COUNT(x) skips NULL.","COUNT(*) counts all rows; COUNT(x) counts non-NULL expressions.",[cell("Rows",values.map(v=>v===null?"NULL":v).join(", "))],[cell("COUNT(x)",answer)],check,[values.length,values.length-answer,answer+1]);
+ }},
+ {key:"sql-cross-product",skill:"sql.cross_join",layout:"relation",make:i=>{
+ const a=i+2,b=2+i%6,answer=a*b;let check=0;for(let x=0;x<a;x++)for(let y=0;y<b;y++)check++;
+ return model("Table A contains "+a+" rows and B contains "+b+" rows. With no WHERE or DISTINCT, how many rows does A CROSS JOIN B produce?",answer,"Pair every A row with every B row.","The Cartesian product has a × b rows.",[cell("A rows",a),cell("B rows",b)],[cell("Pairs",answer)],check,[a+b,answer+1,Math.max(a,b)]);
+ }},
+ {key:"sql-unique-key-insert",skill:"sql.constraints",lesson:"sql.constraints.01",layout:"relation",make:i=>{
+ const start=100+i*5,keys=[start,start+1,start+2],newKey=start+i%4,exists=keys.includes(newKey),answer=exists?"Rejected":"Accepted";
+ return model("A table with primary key id contains "+fmt(keys)+". Insert id="+newKey+" with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",answer,"A primary key must be unique and non-NULL.","An existing key conflicts; a new non-NULL key does not.",[cell("Existing keys",fmt(keys)),cell("New key",newKey)],[cell("Result",answer)],new Set([...keys,newKey]).size===4?"Accepted":"Rejected",[exists?"Accepted":"Rejected","Accepted only if id is NULL"]);
+ }},
+ {key:"transaction-rollback",skill:"sql.acid_transactions",lesson:"sql.acid.01",layout:"timeline",make:i=>{
+ const start=100+i*17,delta=i+20,state={committed:start,pending:start+delta};state.pending=state.committed;
+ return model("A committed account balance is "+start+". In a transaction add "+delta+", then ROLLBACK before any commit. No concurrent updates. What is the committed balance?",start,"Rollback discards uncommitted changes.","The original committed value remains.",[cell("Committed",start),cell("Uncommitted",start+delta)],[cell("After rollback",start)],state.pending,[start+delta,start-delta,0]);
+ }},
+ {key:"dbms-foreign-reference",skill:"sql.constraints",lesson:"sql.constraints.01",layout:"relation",make:i=>{
+ const start=20+i*4,parents=[start,start+1],id=start+i%3,answer=parents.includes(id)?"Allowed":"Rejected";
+ return model("Parent IDs are "+fmt(parents)+". A child references parent ID "+id+" through an enforced non-null foreign key. Other fields valid. Is insertion allowed?",answer,"Check whether the parent exists.","A non-null foreign key must reference an existing valid key.",[cell("Parent keys",fmt(parents)),cell("Child reference",id)],[cell("Result",answer)],parents.some(k=>k===id)?"Allowed":"Rejected",[answer==="Allowed"?"Rejected":"Allowed","Always creates a parent automatically"]);
+ }},
+ {key:"fcfs-waiting",skill:"os.cpu_scheduling_algorithms",lesson:"os.cpu_scheduling_fcfs.01",layout:"timeline",make:i=>{
+ const a=2+i,b=1+i%5,c=3+i%4,answer=a+b;let time=0;const waits=[];for(const burst of [a,b,c]){waits.push(time);time+=burst;}
+ return model("Processes A,B,C arrive at time zero in that order, bursts "+fmt([a,b,c])+" units. FCFS, no overhead. What is C's waiting time?",answer,"Add the bursts before C.","C waits for A and B, not its own burst.",[cell("Queue","A,B,C"),cell("Bursts",fmt([a,b,c]))],[cell("C waiting",answer)],waits[2],[time,c,answer+1]);
+ }},
+ {key:"page-number",skill:"os.virtual_memory_paging",lesson:"os.virtual_memory_paging.01",layout:"array",make:i=>{
+ const size=2**(8+i%5),page=i+2,offset=17+i,address=size*page+offset;let count=0,v=address;while(v>=size){v-=size;count++;}
+ return model("Byte-addressed virtual memory uses "+size+"-byte pages. What is the zero-based virtual page number of address "+address+"?",page,"Divide by page size and discard the remainder.","The quotient selects the page; the remainder selects the byte.",[cell("Address",address),cell("Page size",size)],[cell("Page",page),cell("Offset",offset)],count,[offset,page+1,address]);
+ }},
+ {key:"fifo-page-faults",skill:"os.memory_management",layout:"timeline",make:i=>{
+ const a=i+1,b=i+2,c=i+3,d=i+4,seq=[a,b,a,c,b,d],q=[];let faults=0;for(const x of seq)if(!q.includes(x)){faults++;if(q.length===2)q.shift();q.push(x);}
+ return model("Two initially empty frames use FIFO page replacement (hits do not reorder frames). Reference sequence "+fmt(seq)+". How many page faults?",4,"On a miss evict the oldest loaded page if full.","The first two references miss; the repeated first page hits. C misses, the second page hits, and D misses.",[cell("References",fmt(seq)),cell("Frames",2)],[cell("Faults",faults)],faults,[3,5,6]);
+ }},
+ {key:"mutex-serialized-increment",skill:"os.semaphores_mutex",layout:"timeline",make:i=>{
+ const start=i*3,n=2+i%6,k=i+1,answer=start+n*k;let value=start;for(let j=0;j<n;j++)value+=k;
+ return model("A counter starts at "+start+". "+n+" threads each add "+k+" once while holding the same mutex for the full read-modify-write. All finish. Final counter?",answer,"The mutex serializes each full update.","Every increment takes effect once.",[cell("Initial",start),cell("Threads",n),cell("Increment",k)],[cell("Final",answer)],value,[start+k,answer+1,answer-k]);
+ }},
+ {key:"cidr-network-count",skill:"networking.subnetting",lesson:"networking.subnetting.01",layout:"array",make:i=>{
+ const prefix=25+i%5,answer=2**(prefix-24),size=2**(32-prefix);
+ return model("Split 10.0."+i+".0/24 into equal /"+prefix+" IPv4 subnets with no unused address blocks. How many subnets?",answer,"Count additional prefix bits.","Each extra prefix bit doubles the subnet count.",[cell("Original prefix",24),cell("New prefix",prefix)],[cell("Subnets",answer)],256/size,[size,answer+1,answer/2]);
+ }},
+ {key:"http-class",skill:"networking.http_https",lesson:"networking.http_https.01",layout:"flow",make:i=>{
+ const codes=[200,201,202,204,206,301,302,303,304,307,308,400,401,403,404,405,408,429,500,503],code=codes[i],names={2:"Success",3:"Redirection",4:"Client error",5:"Server error"},answer=names[Math.floor(code/100)];
+ return model("Which standard HTTP response status class contains code "+code+"?",answer,"Inspect the hundreds digit.","The first digit determines the class.",[cell("HTTP code",code)],[cell("Class",answer)],names[Number(String(code)[0])],Object.values(names).filter(x=>x!==answer));
+ }},
+ {key:"route-longest-prefix",skill:"networking.routing",lesson:"networking.routing.01",layout:"relation",make:i=>{
+ const octet=i+1,host=130+i,dest="10.0."+octet+"."+host,choices=["10.0.0.0/16","10.0."+octet+".0/24","10.0."+octet+".128/25","0.0.0.0/0"],answer=choices[2];
+ return model("Destination "+dest+". Matching routing entries: "+choices.join(", ")+". Which wins longest-prefix match?",answer,"Choose the matching entry with the most prefix bits.","The /25 route is more specific than /24, /16 and default.",[cell("Destination",dest),cell("Matches",choices.join(", "))],[cell("Selected",answer)],choices.slice().sort((a,b)=>Number(b.split("/")[1])-Number(a.split("/")[1]))[0],choices.filter(x=>x!==answer));
+ }},
+ {key:"cache-hit-percent",skill:"architecture.cache_memory",layout:"relation",make:i=>{
+ const total=100*(i+1),rate=50+i,hits=total*rate/100;return model("A cache handles "+total+" requests and records "+hits+" hits. Hit rate as a percentage?",rate,"Divide hits by all requests.","Multiply the fraction by 100.",[cell("Requests",total),cell("Hits",hits)],[cell("Hit rate %",rate)],hits/(total/100),[100-rate,rate+1,rate-1]);
+ }},
+ {key:"register-width",skill:"architecture.registers",layout:"array",make:i=>{
+ const bits=4+i,answer=2**bits-1;let check=0;for(let j=0;j<bits;j++)check+=2**j;
+ return model("Maximum unsigned integer representable in a "+bits+"-bit register?",answer,"Set every bit to 1.","Sum powers of two from 0 through bits-1.",[cell("Bits",bits)],[cell("Max unsigned",answer)],check,[answer+1,2**(bits-1)-1,bits]);
+ }},
+ {key:"ideal-pipeline-cycles",skill:"architecture.pipelining",layout:"timeline",make:i=>{
+ const stages=3+i%4,n=i+2,answer=stages+n-1;const finish=Array.from({length:n},(_,j)=>j+stages);
+ return model("An ideal "+stages+"-stage pipeline completes one stage per cycle, accepts one instruction per cycle, and has no stalls. Cycles from empty until "+n+" instructions complete?",answer,"Fill the pipeline, then finish one per cycle.","The first completes after stages cycles; the rest each add a cycle.",[cell("Stages",stages),cell("Instructions",n)],[cell("Cycles",answer)],finish.at(-1),[stages*n,n,answer+1]);
+ }},
+ {key:"unit-boundary-min",skill:"software_engineering.testing_unit",lesson:"software_engineering.testing_unit.01",layout:"flow",make:i=>{
+ const min=i+5,max=min+10,answer=min-1;
+ return model("A validator accepts integer x only when "+min+" <= x <= "+max+". Which nearest invalid integer lies below the lower boundary?",answer,"Move one integer below the inclusive minimum.","The lower boundary itself is valid.",[cell("Valid min",min),cell("Valid max",max)],[cell("Nearest invalid below",answer)],Array.from({length:4},(_,j)=>min-1-j).find(x=>x<min),[min,min+1,max+1]);
+ }},
+ {key:"pipeline-total-duration",skill:"software_engineering.ci_cd_pipelines",lesson:"software_engineering.ci_cd.01",layout:"timeline",make:i=>{
+ const build=i+3,test=i%6+2,deploy=1+i%4,answer=build+test+deploy;
+ return model("CI/CD stages build ("+build+" min), tests ("+test+" min), deploy ("+deploy+" min) run strictly sequentially without waiting. Total duration?",answer,"Sequential stages add rather than overlap.","Sum the three stage times.",[cell("Build",build),cell("Tests",test),cell("Deploy",deploy)],[cell("Total",answer)],sum([build,test,deploy]),[Math.max(build,test,deploy),build+test,answer+1]);
+ }},
+ {key:"replica-request-capacity",skill:"software_engineering.scalability_patterns",layout:"relation",make:i=>{
+ const replicas=2+i%5,capacity=50+i*10,answer=replicas*capacity;return model("Under ideal load balancing, "+replicas+" identical stateless replicas each sustainably handle "+capacity+" requests/s, no shared bottleneck. Combined capacity?",answer,"Add the per-replica capacities.","Ideal horizontal scaling gives replicas × capacity.",[cell("Replicas",replicas),cell("Each requests/s",capacity)],[cell("Total requests/s",answer)],sum(Array(replicas).fill(capacity)),[capacity,capacity+replicas,answer+1]);
+ }}
+
 ];
 
 function choices(m,i){

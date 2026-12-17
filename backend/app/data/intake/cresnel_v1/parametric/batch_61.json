@@ -1,0 +1,2888 @@
+{
+  "schema_version": 1,
+  "batch": 61,
+  "family": "parametric:sql-unique-key-insert",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-001",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 100, 101, 102. Insert id=100 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Rejected",
+        "Accepted",
+        "Accepted only if id is NULL"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "100, 101, 102"
+            },
+            {
+              "label": "New key",
+              "value": "100"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "100, 101, 102"
+              },
+              {
+                "label": "New key",
+                "value": "100"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 100, 101, 102. Insert id=100 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "100, 101, 102"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "100"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 100, 101, 102. Insert id=100 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 105, 106, 107. Insert id=106 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "105, 106, 107"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "106"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 105, 106, 107. Insert id=106 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-002",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 105, 106, 107. Insert id=106 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted",
+        "Accepted only if id is NULL",
+        "Rejected"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "105, 106, 107"
+            },
+            {
+              "label": "New key",
+              "value": "106"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "105, 106, 107"
+              },
+              {
+                "label": "New key",
+                "value": "106"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 105, 106, 107. Insert id=106 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "105, 106, 107"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "106"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 105, 106, 107. Insert id=106 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 110, 111, 112. Insert id=112 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "110, 111, 112"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "112"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 110, 111, 112. Insert id=112 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-003",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 110, 111, 112. Insert id=112 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted only if id is NULL",
+        "Rejected",
+        "Accepted"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "110, 111, 112"
+            },
+            {
+              "label": "New key",
+              "value": "112"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "110, 111, 112"
+              },
+              {
+                "label": "New key",
+                "value": "112"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 110, 111, 112. Insert id=112 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "110, 111, 112"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "112"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 110, 111, 112. Insert id=112 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 115, 116, 117. Insert id=118 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "115, 116, 117"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "118"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 115, 116, 117. Insert id=118 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Rejected",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-004",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 115, 116, 117. Insert id=118 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted",
+        "Rejected",
+        "Accepted only if id is NULL"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Accepted",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "115, 116, 117"
+            },
+            {
+              "label": "New key",
+              "value": "118"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "115, 116, 117"
+              },
+              {
+                "label": "New key",
+                "value": "118"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 115, 116, 117. Insert id=118 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "115, 116, 117"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "118"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 115, 116, 117. Insert id=118 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Rejected",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 120, 121, 122. Insert id=120 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "120, 121, 122"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "120"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 120, 121, 122. Insert id=120 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-005",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 120, 121, 122. Insert id=120 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted",
+        "Accepted only if id is NULL",
+        "Rejected"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "120, 121, 122"
+            },
+            {
+              "label": "New key",
+              "value": "120"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "120, 121, 122"
+              },
+              {
+                "label": "New key",
+                "value": "120"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 120, 121, 122. Insert id=120 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "120, 121, 122"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "120"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 120, 121, 122. Insert id=120 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 125, 126, 127. Insert id=126 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "125, 126, 127"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "126"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 125, 126, 127. Insert id=126 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-006",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 125, 126, 127. Insert id=126 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted only if id is NULL",
+        "Rejected",
+        "Accepted"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "125, 126, 127"
+            },
+            {
+              "label": "New key",
+              "value": "126"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "125, 126, 127"
+              },
+              {
+                "label": "New key",
+                "value": "126"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 125, 126, 127. Insert id=126 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "125, 126, 127"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "126"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 125, 126, 127. Insert id=126 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 130, 131, 132. Insert id=132 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "130, 131, 132"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "132"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 130, 131, 132. Insert id=132 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-007",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 130, 131, 132. Insert id=132 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Rejected",
+        "Accepted",
+        "Accepted only if id is NULL"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "130, 131, 132"
+            },
+            {
+              "label": "New key",
+              "value": "132"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "130, 131, 132"
+              },
+              {
+                "label": "New key",
+                "value": "132"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 130, 131, 132. Insert id=132 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "130, 131, 132"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "132"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 130, 131, 132. Insert id=132 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 135, 136, 137. Insert id=138 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "135, 136, 137"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "138"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 135, 136, 137. Insert id=138 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted only if id is NULL",
+                    "Accepted"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-008",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 135, 136, 137. Insert id=138 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Rejected",
+        "Accepted only if id is NULL",
+        "Accepted"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Accepted",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "135, 136, 137"
+            },
+            {
+              "label": "New key",
+              "value": "138"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "135, 136, 137"
+              },
+              {
+                "label": "New key",
+                "value": "138"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 135, 136, 137. Insert id=138 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "135, 136, 137"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "138"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 135, 136, 137. Insert id=138 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted only if id is NULL",
+                    "Accepted"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 140, 141, 142. Insert id=140 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "140, 141, 142"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "140"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 140, 141, 142. Insert id=140 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-009",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 140, 141, 142. Insert id=140 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted only if id is NULL",
+        "Rejected",
+        "Accepted"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "140, 141, 142"
+            },
+            {
+              "label": "New key",
+              "value": "140"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "140, 141, 142"
+              },
+              {
+                "label": "New key",
+                "value": "140"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 140, 141, 142. Insert id=140 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "140, 141, 142"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "140"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 140, 141, 142. Insert id=140 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 145, 146, 147. Insert id=146 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "145, 146, 147"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "146"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 145, 146, 147. Insert id=146 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-010",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 145, 146, 147. Insert id=146 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Rejected",
+        "Accepted",
+        "Accepted only if id is NULL"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "145, 146, 147"
+            },
+            {
+              "label": "New key",
+              "value": "146"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "145, 146, 147"
+              },
+              {
+                "label": "New key",
+                "value": "146"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 145, 146, 147. Insert id=146 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "145, 146, 147"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "146"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 145, 146, 147. Insert id=146 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 150, 151, 152. Insert id=152 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "150, 151, 152"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "152"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 150, 151, 152. Insert id=152 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-011",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 150, 151, 152. Insert id=152 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted",
+        "Accepted only if id is NULL",
+        "Rejected"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "150, 151, 152"
+            },
+            {
+              "label": "New key",
+              "value": "152"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "150, 151, 152"
+              },
+              {
+                "label": "New key",
+                "value": "152"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 150, 151, 152. Insert id=152 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "150, 151, 152"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "152"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 150, 151, 152. Insert id=152 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 155, 156, 157. Insert id=158 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "155, 156, 157"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "158"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 155, 156, 157. Insert id=158 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Accepted",
+                    "Rejected"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-012",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 155, 156, 157. Insert id=158 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted only if id is NULL",
+        "Accepted",
+        "Rejected"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Accepted",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "155, 156, 157"
+            },
+            {
+              "label": "New key",
+              "value": "158"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "155, 156, 157"
+              },
+              {
+                "label": "New key",
+                "value": "158"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 155, 156, 157. Insert id=158 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "155, 156, 157"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "158"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 155, 156, 157. Insert id=158 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Accepted",
+                    "Rejected"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 160, 161, 162. Insert id=160 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "160, 161, 162"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "160"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 160, 161, 162. Insert id=160 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-013",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 160, 161, 162. Insert id=160 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Rejected",
+        "Accepted",
+        "Accepted only if id is NULL"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "160, 161, 162"
+            },
+            {
+              "label": "New key",
+              "value": "160"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "160, 161, 162"
+              },
+              {
+                "label": "New key",
+                "value": "160"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 160, 161, 162. Insert id=160 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "160, 161, 162"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "160"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 160, 161, 162. Insert id=160 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 165, 166, 167. Insert id=166 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "165, 166, 167"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "166"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 165, 166, 167. Insert id=166 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-014",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 165, 166, 167. Insert id=166 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted",
+        "Accepted only if id is NULL",
+        "Rejected"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "165, 166, 167"
+            },
+            {
+              "label": "New key",
+              "value": "166"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "165, 166, 167"
+              },
+              {
+                "label": "New key",
+                "value": "166"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 165, 166, 167. Insert id=166 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "165, 166, 167"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "166"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 165, 166, 167. Insert id=166 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 170, 171, 172. Insert id=172 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "170, 171, 172"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "172"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 170, 171, 172. Insert id=172 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-015",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 170, 171, 172. Insert id=172 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted only if id is NULL",
+        "Rejected",
+        "Accepted"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "170, 171, 172"
+            },
+            {
+              "label": "New key",
+              "value": "172"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "170, 171, 172"
+              },
+              {
+                "label": "New key",
+                "value": "172"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 170, 171, 172. Insert id=172 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "170, 171, 172"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "172"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 170, 171, 172. Insert id=172 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 175, 176, 177. Insert id=178 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "175, 176, 177"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "178"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 175, 176, 177. Insert id=178 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Rejected",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-016",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 175, 176, 177. Insert id=178 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted",
+        "Rejected",
+        "Accepted only if id is NULL"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Accepted",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "175, 176, 177"
+            },
+            {
+              "label": "New key",
+              "value": "178"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "175, 176, 177"
+              },
+              {
+                "label": "New key",
+                "value": "178"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 175, 176, 177. Insert id=178 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "175, 176, 177"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "178"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 175, 176, 177. Insert id=178 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Rejected",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 180, 181, 182. Insert id=180 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "180, 181, 182"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "180"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 180, 181, 182. Insert id=180 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-017",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 180, 181, 182. Insert id=180 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted",
+        "Accepted only if id is NULL",
+        "Rejected"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "180, 181, 182"
+            },
+            {
+              "label": "New key",
+              "value": "180"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "180, 181, 182"
+              },
+              {
+                "label": "New key",
+                "value": "180"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 180, 181, 182. Insert id=180 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "180, 181, 182"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "180"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 180, 181, 182. Insert id=180 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted",
+                    "Accepted only if id is NULL",
+                    "Rejected"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 185, 186, 187. Insert id=186 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "185, 186, 187"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "186"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 185, 186, 187. Insert id=186 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-018",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 185, 186, 187. Insert id=186 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Accepted only if id is NULL",
+        "Rejected",
+        "Accepted"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "185, 186, 187"
+            },
+            {
+              "label": "New key",
+              "value": "186"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "185, 186, 187"
+              },
+              {
+                "label": "New key",
+                "value": "186"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 185, 186, 187. Insert id=186 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "185, 186, 187"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "186"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 185, 186, 187. Insert id=186 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 190, 191, 192. Insert id=192 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "190, 191, 192"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "192"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 190, 191, 192. Insert id=192 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-019",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 190, 191, 192. Insert id=192 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Rejected",
+        "Accepted",
+        "Accepted only if id is NULL"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Rejected",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "190, 191, 192"
+            },
+            {
+              "label": "New key",
+              "value": "192"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "190, 191, 192"
+              },
+              {
+                "label": "New key",
+                "value": "192"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 190, 191, 192. Insert id=192 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "190, 191, 192"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "192"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 190, 191, 192. Insert id=192 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted",
+                    "Accepted only if id is NULL"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 195, 196, 197. Insert id=198 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "195, 196, 197"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "198"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 195, 196, 197. Insert id=198 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted only if id is NULL",
+                    "Accepted"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-020",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "constraints",
+      "difficulty": "easy",
+      "question": "A table with primary key id contains 195, 196, 197. Insert id=198 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+      "title": "sql unique key insert",
+      "options": [
+        "Rejected",
+        "Accepted only if id is NULL",
+        "Accepted"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Accepted",
+      "explanation": "An existing key conflicts; a new non-NULL key does not.",
+      "hints": [
+        "A primary key must be unique and non-NULL."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.constraints",
+      "estimated_minutes": 3,
+      "companies": [],
+      "family": "parametric:sql-unique-key-insert",
+      "proposed_lesson_id": "sql.constraints.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.constraints",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 3
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Existing keys",
+              "value": "195, 196, 197"
+            },
+            {
+              "label": "New key",
+              "value": "198"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A primary key must be unique and non-NULL.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "195, 196, 197"
+              },
+              {
+                "label": "New key",
+                "value": "198"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql unique key insert",
+          "goal": "An existing key conflicts; a new non-NULL key does not.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "A table with primary key id contains 195, 196, 197. Insert id=198 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "195, 196, 197"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "198"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 195, 196, 197. Insert id=198 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Rejected",
+                    "Accepted only if id is NULL",
+                    "Accepted"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Accepted"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "A table with primary key id contains 100, 101, 102. Insert id=100 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Existing keys",
+                      "value": "100, 101, 102"
+                    },
+                    {
+                      "label": "New key",
+                      "value": "100"
+                    }
+                  ],
+                  "prompt": "A table with primary key id contains 100, 101, 102. Insert id=100 with all other fields valid and no conflict-handling clause. Does it pass the primary-key constraint?",
+                  "options": [
+                    "Accepted only if id is NULL",
+                    "Rejected",
+                    "Accepted"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "An existing key conflicts; a new non-NULL key does not.",
+                  "next_state": [
+                    {
+                      "label": "Result",
+                      "value": "Rejected"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
