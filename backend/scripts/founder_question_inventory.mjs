@@ -34,7 +34,7 @@ function domainFor(q,sourceDomain){
  return sourceDomain;
 }
 export function choiceStatus(q){
- if(q.options===undefined||q.options===null)return "not_choice";
+ if(q.options===undefined||q.options===null||(Array.isArray(q.options)&&q.options.length===0&&["coding_lab","coding","short_answer","exact_response","interview","behavioral","hr","coding_problem_specification"].includes(q.question_type??q.type)))return "not_choice";
  const opts=Array.isArray(q.options)?q.options:obj(q.options)?Object.entries(q.options).sort(([a],[b])=>a.localeCompare(b)).map(([id,text])=>({id,text})):null;
  if(!opts||opts.length<2||opts.length>10)return "invalid_options";
  const labels=opts.map((x,i)=>obj(x)?x.id??String.fromCharCode(65+i):String.fromCharCode(65+i));
@@ -78,7 +78,7 @@ export function audit(inputs){
    if(![q.skill_id,q.canonical_skill_id,q.canonical_skill].some(nonblank))add("missing_skill_label");
    if(choice==="consistent_key")add("choice_consistent");else if(choice==="not_choice")add("non_choice");else add("choice_blocked");
    if(obj(q.proposed_practice_visuals)||obj(q.practice_visuals))add("visual_draft_present");
-   if(["c","cpp","python","java"].every(l=>nonblank(q.reference_implementations?.[l])||nonblank(q.reference_implementations?.[l]?.code)))add("four_language_reference_present");
+   if(["c","cpp","python","java"].every(l=>nonblank(q.reference_implementations?.[l])||nonblank(q.reference_implementations?.[l]?.code)||nonblank(q.reference_implementations?.[l]?.source)))add("four_language_reference_present");
    if(nonblank(q.workbook_function_contract)&&Array.isArray(q.workbook_function_tests)&&q.workbook_function_tests.length>0)add("contract_and_tests_present");
    if([q.companies,q.company,q.company_associations,q.company_tags].some(x=>nonblank(x)||Array.isArray(x)&&x.length))add("declared_company_tags");
    const row={id,prompt,domain,summary,stats,structural:!!(id&&prompt&&explanation&&choice==="consistent_key")};rows.push(row);
