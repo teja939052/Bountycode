@@ -271,9 +271,10 @@ def fix_verified_not_executable():
 async def cognitive_protocol_items(session, skill_id):
     """Private inventory. Dedicated repair runtime only; no answer keys in public APIs."""
     from app.services.cognitive_protocol import protocol_item
-    rows = (await session.execute(_release_query().where(
-        QuestionMetadata.canonical_skill_id == skill_id
-    ).order_by(QuestionMetadata.question_id))).scalars().all()
+    stmt = _release_query().order_by(QuestionMetadata.question_id)
+    if skill_id is not None:
+        stmt = stmt.where(QuestionMetadata.canonical_skill_id == skill_id)
+    rows = (await session.execute(stmt)).scalars().all()
     result=[]
     for row in rows:
         q=_resolve(row)
