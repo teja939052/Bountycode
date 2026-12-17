@@ -147,3 +147,35 @@ def test_java_transfer_programs_survive_canonical_student_projection():
         package = json.loads(raw)
         bad = {**draft, "formative_transfer": {**draft["formative_transfer"], "scored": True}}
         assert project_draft(bad, package, git_blob_hash(raw)) is None
+
+
+def test_four_language_transfer_examples_are_unscored_and_preserved():
+    import json
+    from app.content.cresnel_catalogue import ROOT, INTAKE
+    from app.content.cresnel_review import project_draft, git_blob_hash
+    rows = load_candidates()
+    seen = set()
+    for filename in ("batch_002_golden_cross_domain.json", "batch_003_programming_foundations.json"):
+        doc = json.loads((ROOT / INTAKE / filename).read_text(encoding="utf-8"))
+        for draft in doc["lessons"]:
+            transfer = draft["formative_transfer"]
+            if not transfer.get("code"):
+                continue
+            slug = draft["base_lesson_id"]
+            language = draft["example"]["language"]
+            seen.add(slug)
+            row = rows[slug]
+            step = public_lesson_content(row)["steps"][5]
+            assert step["cresnel_phase"] == "transfer"
+            assert step["code"] == transfer["code"]
+            assert step["language"] == language
+            assert row["mode"] == "formative" and row["xp_reward"] == 0
+            assert row["publication_status"] == "UNPUBLISHED"
+            raw = (ROOT / "content/lesson_packages" / (slug + ".json")).read_bytes()
+            package = json.loads(raw)
+            for invalid in ({"scored": True}, {"code": " "}, {"code": "x" * 20001}):
+                bad = {**draft, "formative_transfer": {**transfer, **invalid}}
+                assert project_draft(bad, package, git_blob_hash(raw)) is None
+            bad = {**draft, "example": {**draft["example"], "language": "shell"}}
+            assert project_draft(bad, package, git_blob_hash(raw)) is None
+    assert len(seen) == 12
