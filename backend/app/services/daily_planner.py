@@ -42,7 +42,7 @@ from app.services.skill_taxonomy import is_canonical, all_canonical_ids, graph_s
 from app.services.question_store import find as released_questions
 from app.services.released_assessment import catalog as assessment_catalog
 from app.models.learning import Skill, LearningSession, ReviewCard, RepairMission
-from app.services.learning_continuity import completed_checks, check_priority, CHECK_VERSION, adaptive_difficulty, without_competing_checks
+from app.services.learning_continuity import completed_checks, CHECK_VERSION, adaptive_difficulty, prioritize_checks
 from app.services.formative_progress import project_history, STATE as FORMATIVE_LESSON_STATE
 from sqlalchemy import select
 from app.services.prerequisite_graph import SKILL_PREREQUISITES
@@ -328,16 +328,8 @@ class DailyPlanner:
         # Prefer actionable owned repairs over generic independent checks for that skill.
         # Retention with an explicit due priority is kept; it is a distinct obligation.
         remaining = max(0, budget - reference_minutes - sum(m.accounted_minutes for m in existing))
-        records = without_competing_checks(records, remaining=remaining)
-        # Due retrieval uses fresh reserved checks, not a repeated known answer.
-        # An open repair raises its skill priority; this does not certify repair closure.
-        prioritized = []
-        for r in records:
-            if r.kind == "assessment":
-                due, repair = check_priority(r.skill_id, snapshot.get("due_by_skill", {}), snapshot.get("repair_skills", set()), target_date)
-                r = replace(r, retention_urgency=max(due,r.retention_urgency), repair_urgency=repair)
-            prioritized.append(r)
-        records = prioritized
+        records = prioritize_checks(records, due_by_skill=snapshot.get("due_by_skill", {}),
+            repair_skills=snapshot.get("repair_skills", set()), day=target_date, remaining=remaining)
 
         # ── Canonical persisted mastery levels, distinct from BKT ───────
         mastery_levels = self._mastery_levels(skills)
