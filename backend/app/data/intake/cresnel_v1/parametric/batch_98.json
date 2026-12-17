@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "batch": 98,
+  "family": "parametric:array-product-except-self",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-array-product-except-self-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 0 (zero-based) in [2, 2, 0, 3, 2]?",
+      "title": "array product except self",
+      "options": [
+        "0",
+        "7",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "2, 2, 0, 3, 2"
+            },
+            {
+              "label": "Index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "2, 2, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 0 (zero-based) in [2, 2, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "2, 2, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 0 (zero-based) in [2, 2, 0, 3, 2]?",
+                  "options": [
+                    "0",
+                    "7",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "2, 0, 3, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 1 (zero-based) in [3, 3, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "3, 3, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 1 (zero-based) in [3, 3, 0, 4, 2]?",
+                  "options": [
+                    "9",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "3, 0, 4, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 1 (zero-based) in [3, 3, 0, 4, 2]?",
+      "title": "array product except self",
+      "options": [
+        "9",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "3, 3, 0, 4, 2"
+            },
+            {
+              "label": "Index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "3, 3, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 1 (zero-based) in [3, 3, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "3, 3, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 1 (zero-based) in [3, 3, 0, 4, 2]?",
+                  "options": [
+                    "9",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "3, 0, 4, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 2 (zero-based) in [4, 4, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "4, 4, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 2 (zero-based) in [4, 4, 0, 5, 2]?",
+                  "options": [
+                    "15",
+                    "161",
+                    "160",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "4, 4, 5, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "160"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 2 (zero-based) in [4, 4, 0, 5, 2]?",
+      "title": "array product except self",
+      "options": [
+        "15",
+        "161",
+        "160",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "160",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "4, 4, 0, 5, 2"
+            },
+            {
+              "label": "Index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "4, 4, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 2 (zero-based) in [4, 4, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "4, 4, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 2 (zero-based) in [4, 4, 0, 5, 2]?",
+                  "options": [
+                    "15",
+                    "161",
+                    "160",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "4, 4, 5, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "160"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 3 (zero-based) in [5, 2, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "5, 2, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 3 (zero-based) in [5, 2, 0, 6, 2]?",
+                  "options": [
+                    "2",
+                    "0",
+                    "9",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "5, 2, 0, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 3 (zero-based) in [5, 2, 0, 6, 2]?",
+      "title": "array product except self",
+      "options": [
+        "2",
+        "0",
+        "9",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "5, 2, 0, 6, 2"
+            },
+            {
+              "label": "Index",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "5, 2, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 3 (zero-based) in [5, 2, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "5, 2, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 3 (zero-based) in [5, 2, 0, 6, 2]?",
+                  "options": [
+                    "2",
+                    "0",
+                    "9",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "5, 2, 0, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 4 (zero-based) in [6, 3, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "6, 3, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 4 (zero-based) in [6, 3, 0, 3, 2]?",
+                  "options": [
+                    "0",
+                    "12",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "6, 3, 0, 3"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 4 (zero-based) in [6, 3, 0, 3, 2]?",
+      "title": "array product except self",
+      "options": [
+        "0",
+        "12",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "6, 3, 0, 3, 2"
+            },
+            {
+              "label": "Index",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "6, 3, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 4 (zero-based) in [6, 3, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "6, 3, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 4 (zero-based) in [6, 3, 0, 3, 2]?",
+                  "options": [
+                    "0",
+                    "12",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "6, 3, 0, 3"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 0 (zero-based) in [7, 4, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "7, 4, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 0 (zero-based) in [7, 4, 0, 4, 2]?",
+                  "options": [
+                    "10",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "4, 0, 4, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 0 (zero-based) in [7, 4, 0, 4, 2]?",
+      "title": "array product except self",
+      "options": [
+        "10",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "7, 4, 0, 4, 2"
+            },
+            {
+              "label": "Index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "7, 4, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 0 (zero-based) in [7, 4, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "7, 4, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 0 (zero-based) in [7, 4, 0, 4, 2]?",
+                  "options": [
+                    "10",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "4, 0, 4, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 1 (zero-based) in [8, 2, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "8, 2, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 1 (zero-based) in [8, 2, 0, 5, 2]?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "15"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "8, 0, 5, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 1 (zero-based) in [8, 2, 0, 5, 2]?",
+      "title": "array product except self",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "15"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "8, 2, 0, 5, 2"
+            },
+            {
+              "label": "Index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "8, 2, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 1 (zero-based) in [8, 2, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "8, 2, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 1 (zero-based) in [8, 2, 0, 5, 2]?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "15"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "8, 0, 5, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 2 (zero-based) in [9, 3, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "9, 3, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 2 (zero-based) in [9, 3, 0, 6, 2]?",
+                  "options": [
+                    "325",
+                    "324",
+                    "0",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "9, 3, 6, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "324"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 2 (zero-based) in [9, 3, 0, 6, 2]?",
+      "title": "array product except self",
+      "options": [
+        "325",
+        "324",
+        "0",
+        "20"
+      ],
+      "correct_index": 1,
+      "correct_answer": "324",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "9, 3, 0, 6, 2"
+            },
+            {
+              "label": "Index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "9, 3, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 2 (zero-based) in [9, 3, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "9, 3, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 2 (zero-based) in [9, 3, 0, 6, 2]?",
+                  "options": [
+                    "325",
+                    "324",
+                    "0",
+                    "20"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "9, 3, 6, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "324"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 3 (zero-based) in [10, 4, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "10, 4, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 3 (zero-based) in [10, 4, 0, 3, 2]?",
+                  "options": [
+                    "0",
+                    "16",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "10, 4, 0, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 3 (zero-based) in [10, 4, 0, 3, 2]?",
+      "title": "array product except self",
+      "options": [
+        "0",
+        "16",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "10, 4, 0, 3, 2"
+            },
+            {
+              "label": "Index",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "10, 4, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 3 (zero-based) in [10, 4, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "10, 4, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 3 (zero-based) in [10, 4, 0, 3, 2]?",
+                  "options": [
+                    "0",
+                    "16",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "10, 4, 0, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 4 (zero-based) in [11, 2, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "11, 2, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 4 (zero-based) in [11, 2, 0, 4, 2]?",
+                  "options": [
+                    "17",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "11, 2, 0, 4"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 4 (zero-based) in [11, 2, 0, 4, 2]?",
+      "title": "array product except self",
+      "options": [
+        "17",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "11, 2, 0, 4, 2"
+            },
+            {
+              "label": "Index",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "11, 2, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 4 (zero-based) in [11, 2, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "11, 2, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 4 (zero-based) in [11, 2, 0, 4, 2]?",
+                  "options": [
+                    "17",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "11, 2, 0, 4"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 0 (zero-based) in [12, 3, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "12, 3, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 0 (zero-based) in [12, 3, 0, 5, 2]?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "3, 0, 5, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 0 (zero-based) in [12, 3, 0, 5, 2]?",
+      "title": "array product except self",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "10"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "12, 3, 0, 5, 2"
+            },
+            {
+              "label": "Index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "12, 3, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 0 (zero-based) in [12, 3, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "12, 3, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 0 (zero-based) in [12, 3, 0, 5, 2]?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "10"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "3, 0, 5, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 1 (zero-based) in [13, 4, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "13, 4, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 1 (zero-based) in [13, 4, 0, 6, 2]?",
+                  "options": [
+                    "2",
+                    "0",
+                    "21",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "13, 0, 6, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 1 (zero-based) in [13, 4, 0, 6, 2]?",
+      "title": "array product except self",
+      "options": [
+        "2",
+        "0",
+        "21",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "13, 4, 0, 6, 2"
+            },
+            {
+              "label": "Index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "13, 4, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 1 (zero-based) in [13, 4, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "13, 4, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 1 (zero-based) in [13, 4, 0, 6, 2]?",
+                  "options": [
+                    "2",
+                    "0",
+                    "21",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "13, 0, 6, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 2 (zero-based) in [14, 2, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "14, 2, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 2 (zero-based) in [14, 2, 0, 3, 2]?",
+                  "options": [
+                    "168",
+                    "0",
+                    "21",
+                    "169"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "14, 2, 3, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "168"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 2 (zero-based) in [14, 2, 0, 3, 2]?",
+      "title": "array product except self",
+      "options": [
+        "168",
+        "0",
+        "21",
+        "169"
+      ],
+      "correct_index": 0,
+      "correct_answer": "168",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "14, 2, 0, 3, 2"
+            },
+            {
+              "label": "Index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "14, 2, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 2 (zero-based) in [14, 2, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "14, 2, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 2 (zero-based) in [14, 2, 0, 3, 2]?",
+                  "options": [
+                    "168",
+                    "0",
+                    "21",
+                    "169"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "14, 2, 3, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "168"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 3 (zero-based) in [15, 3, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "15, 3, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 3 (zero-based) in [15, 3, 0, 4, 2]?",
+                  "options": [
+                    "20",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "15, 3, 0, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 3 (zero-based) in [15, 3, 0, 4, 2]?",
+      "title": "array product except self",
+      "options": [
+        "20",
+        "1",
+        "2",
+        "0"
+      ],
+      "correct_index": 3,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "15, 3, 0, 4, 2"
+            },
+            {
+              "label": "Index",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "15, 3, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 3 (zero-based) in [15, 3, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "15, 3, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 3 (zero-based) in [15, 3, 0, 4, 2]?",
+                  "options": [
+                    "20",
+                    "1",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "15, 3, 0, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 4 (zero-based) in [16, 4, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "16, 4, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 4 (zero-based) in [16, 4, 0, 5, 2]?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "16, 4, 0, 5"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 4 (zero-based) in [16, 4, 0, 5, 2]?",
+      "title": "array product except self",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "25"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "16, 4, 0, 5, 2"
+            },
+            {
+              "label": "Index",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "16, 4, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 4 (zero-based) in [16, 4, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "16, 4, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 4 (zero-based) in [16, 4, 0, 5, 2]?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "16, 4, 0, 5"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 0 (zero-based) in [17, 2, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "17, 2, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 0 (zero-based) in [17, 2, 0, 6, 2]?",
+                  "options": [
+                    "2",
+                    "0",
+                    "10",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "2, 0, 6, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 0 (zero-based) in [17, 2, 0, 6, 2]?",
+      "title": "array product except self",
+      "options": [
+        "2",
+        "0",
+        "10",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "17, 2, 0, 6, 2"
+            },
+            {
+              "label": "Index",
+              "value": "0"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "17, 2, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "0"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 0 (zero-based) in [17, 2, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "17, 2, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 0 (zero-based) in [17, 2, 0, 6, 2]?",
+                  "options": [
+                    "2",
+                    "0",
+                    "10",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "2, 0, 6, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 1 (zero-based) in [18, 3, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "18, 3, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 1 (zero-based) in [18, 3, 0, 3, 2]?",
+                  "options": [
+                    "0",
+                    "23",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "18, 0, 3, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 1 (zero-based) in [18, 3, 0, 3, 2]?",
+      "title": "array product except self",
+      "options": [
+        "0",
+        "23",
+        "1",
+        "2"
+      ],
+      "correct_index": 0,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "18, 3, 0, 3, 2"
+            },
+            {
+              "label": "Index",
+              "value": "1"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "18, 3, 0, 3, 2"
+              },
+              {
+                "label": "Index",
+                "value": "1"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 1 (zero-based) in [18, 3, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "18, 3, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "1"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 1 (zero-based) in [18, 3, 0, 3, 2]?",
+                  "options": [
+                    "0",
+                    "23",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "18, 0, 3, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 2 (zero-based) in [19, 4, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "19, 4, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 2 (zero-based) in [19, 4, 0, 4, 2]?",
+                  "options": [
+                    "0",
+                    "29",
+                    "609",
+                    "608"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "19, 4, 4, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "608"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 2 (zero-based) in [19, 4, 0, 4, 2]?",
+      "title": "array product except self",
+      "options": [
+        "0",
+        "29",
+        "609",
+        "608"
+      ],
+      "correct_index": 3,
+      "correct_answer": "608",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "19, 4, 0, 4, 2"
+            },
+            {
+              "label": "Index",
+              "value": "2"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "19, 4, 0, 4, 2"
+              },
+              {
+                "label": "Index",
+                "value": "2"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 2 (zero-based) in [19, 4, 0, 4, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "19, 4, 0, 4, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "2"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 2 (zero-based) in [19, 4, 0, 4, 2]?",
+                  "options": [
+                    "0",
+                    "29",
+                    "609",
+                    "608"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "19, 4, 4, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "608"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 3 (zero-based) in [20, 2, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "20, 2, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 3 (zero-based) in [20, 2, 0, 5, 2]?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "24"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "20, 2, 0, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 3 (zero-based) in [20, 2, 0, 5, 2]?",
+      "title": "array product except self",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "24"
+      ],
+      "correct_index": 2,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "20, 2, 0, 5, 2"
+            },
+            {
+              "label": "Index",
+              "value": "3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "20, 2, 0, 5, 2"
+              },
+              {
+                "label": "Index",
+                "value": "3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 3 (zero-based) in [20, 2, 0, 5, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "20, 2, 0, 5, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "3"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 3 (zero-based) in [20, 2, 0, 5, 2]?",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "24"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "20, 2, 0, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 4 (zero-based) in [21, 3, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "21, 3, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 4 (zero-based) in [21, 3, 0, 6, 2]?",
+                  "options": [
+                    "2",
+                    "0",
+                    "30",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "21, 3, 0, 6"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-array-product-except-self-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "arrays",
+      "difficulty": "medium",
+      "question": "Product of all positions except index 4 (zero-based) in [21, 3, 0, 6, 2]?",
+      "title": "array product except self",
+      "options": [
+        "2",
+        "0",
+        "30",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "0",
+      "explanation": "Multiply the remaining positions.",
+      "hints": [
+        "Exclude exactly one position; consider zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.arrays",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:array-product-except-self",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.arrays",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "array",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Array",
+              "value": "21, 3, 0, 6, 2"
+            },
+            {
+              "label": "Index",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "array",
+            "caption": "Exclude exactly one position; consider zero.",
+            "cells": [
+              {
+                "label": "Array",
+                "value": "21, 3, 0, 6, 2"
+              },
+              {
+                "label": "Index",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore array product except self",
+          "goal": "Multiply the remaining positions.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Product of all positions except index 4 (zero-based) in [21, 3, 0, 6, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "21, 3, 0, 6, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 4 (zero-based) in [21, 3, 0, 6, 2]?",
+                  "options": [
+                    "2",
+                    "0",
+                    "30",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "21, 3, 0, 6"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Product of all positions except index 0 (zero-based) in [2, 2, 0, 3, 2]?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Array",
+                      "value": "2, 2, 0, 3, 2"
+                    },
+                    {
+                      "label": "Index",
+                      "value": "0"
+                    }
+                  ],
+                  "prompt": "Product of all positions except index 0 (zero-based) in [2, 2, 0, 3, 2]?",
+                  "options": [
+                    "0",
+                    "7",
+                    "1",
+                    "2"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Multiply the remaining positions.",
+                  "next_state": [
+                    {
+                      "label": "Included",
+                      "value": "2, 0, 3, 2"
+                    },
+                    {
+                      "label": "Product",
+                      "value": "0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
