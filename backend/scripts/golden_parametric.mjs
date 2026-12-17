@@ -1,4 +1,5 @@
 import {registerGapFamilies} from "./parametric_gap_families.mjs";
+import {registerQuantCompletion} from "./parametric_quant_completion.mjs";
 // Deterministic extension of the existing parametric intake workflow.
 // No LLM calls, no execution of arbitrary question source, no release authority.
 // Each family is formative only; numeric variants are NOT independent families.
@@ -477,6 +478,7 @@ add33("quant-age-ratio-future","aptitude.quantitative","timeline",i=>{const x=i+
 add33("quant-divisibility-count","aptitude.quantitative","timeline",i=>{const n=30+3*i,ans=Math.floor(n/4)+Math.floor(n/6)-Math.floor(n/12);return ["Integers 1 through "+n+" inclusive divisible by 4 or 6 or both: how many?",ans,seq(n,j=>j+1).filter(x=>x%4===0||x%6===0).length,"Subtract the overlap.","Inclusion-exclusion removes multiples of twelve counted twice.",{Limit:n},{Multiples4:Math.floor(n/4),Multiples6:Math.floor(n/6),Overlap:Math.floor(n/12),Count:ans},[Math.floor(n/4)+Math.floor(n/6),Math.floor(n/12)]];});
 
 registerGapFamilies(add33);
+registerQuantCompletion(add33);
 function choices(m,i){
  const options=[...new Set([m.answer,...m.distractors])].slice(0,4);
  if(options.length<3||m.answer!==m.check)throw Error("Oracle or distractor mismatch");
