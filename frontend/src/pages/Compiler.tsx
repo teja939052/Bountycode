@@ -3,6 +3,8 @@ import useAuthStore from "../store/authStore";
 import {createCodeCache} from "../utils/codeDraftCache.mjs";
 import { motion, AnimatePresence } from "framer-motion";
 import api from "../services/api";
+import {compilerApi} from "../services/api/coding";
+import {runIdentity,diagnoseObservation} from "../utils/runtimeEvidence.mjs";
 import Editor from "@monaco-editor/react";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
@@ -23,6 +25,7 @@ import {
 
 interface ExecutionData {
   success: boolean;
+  output_truncated?:boolean;
   stdout?: string;
   summary?: string;
   results?: any[];
@@ -232,6 +235,16 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
   const [traceData, setTraceData] = useState<TraceData | null>(null);
   const [traceLoading, setTraceLoading] = useState(false);
   const traceEpoch = useRef(0);
+  const practiceEpoch=useRef(0);
+  const practiceIdentity=runIdentity(language,code,stdin,testCases);
+  const currentPractice=useRef(practiceIdentity);
+  currentPractice.current=practiceIdentity;
+  useEffect(()=>{
+    practiceEpoch.current++;
+    localRunRef.current?.abort();
+    setResults(null);setExecutionTime(null);setMemoryUsage(null);setError(null);
+    return()=>{practiceEpoch.current++;};
+  },[practiceIdentity]);
   useEffect(() => {
     traceEpoch.current++; setTraceData(null); setTraceLoading(false);
     return () => {traceEpoch.current++};
@@ -367,6 +380,8 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
 
   const handleRun = async () => {
     if (loading || localRunRef.current) return;
+    const epoch=++practiceEpoch.current,identity=practiceIdentity;
+    const current=()=>practiceEpoch.current===epoch&&currentPractice.current===identity;
     const controller = browserCompilerEnabled(language) ? new AbortController() : null;
     localRunRef.current = controller;
     setLoading(true);
@@ -381,16 +396,18 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
         run: () => api.executeCompilerCode({ code, language, stdin, timeout: 10 }),
         submitAsync: () => api.executeCompilerCode({ code, language, stdin, timeout: 10, async_mode: true }),
       });
+      if(!current())return;
       if (data.success) {
         setResults(data);
         setExecutionTime(data.execution_time);
         setMemoryUsage(data.memory_usage);
         setActiveTab("console");
-        setStatusNote(`${data.source === "browser-practice" ? "Local practice" : "Run"} finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
+        setStatusNote(`${data.output_truncated?"Output incomplete — ": ""}${data.source === "browser-practice" ? "Local practice" : "Run"} finished in ${typeof data.execution_time === "number" ? data.execution_time.toFixed(3) : "?"}s`);
         playSound.success();
       } else {
         playSound.error();
-        const errType = detectErrorType(data.stderr, data.compile_error, data.exit_code);
+        const diagnosis=data.source==="browser-practice"?diagnoseObservation(data,language,code):null;
+        const errType = diagnosis?.kind==="timeout"?"tle":diagnosis?.kind==="compile"?"compile":diagnosis?"runtime":detectErrorType(data.stderr,data.compile_error,data.exit_code);
         setError({
           message: data.compile_error || data.stderr || data.error || "Execution failed",
           type: errType,
@@ -398,12 +415,13 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
           isRuntimeError: errType === "runtime",
           isTimeout: errType === "tle" || errType === "mle",
           stderr: data.stderr,
-          hint: data.hint,
-          line: parseErrorLine(data.compile_error || data.stderr),
+          hint: diagnosis?.hint??data.hint,
+          line: diagnosis?diagnosis.line??undefined:undefined,
         });
         setActiveTab("console");
       }
     } catch (err) {
+      if(!current())return;
       playSound.error();
       setError({
         message: err.message,
@@ -427,6 +445,8 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
       setStatusNote("Add a visible test case to run against");
       return;
     }
+    const epoch=++practiceEpoch.current,identity=practiceIdentity;
+    const current=()=>practiceEpoch.current===epoch&&currentPractice.current===identity;
     const controller = browserCompilerEnabled(language) ? new AbortController() : null;
     localRunRef.current = controller;
     setLoading(true);
@@ -441,6 +461,7 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
         run: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10 }),
         submitAsync: () => api.executeCompilerTestCases({ code, language, test_cases: valid, timeout: 10, async_mode: true }),
       });
+      if(!current())return;
       setResults(data);
       const totalTime = data.results?.reduce((a, r) => a + (r.execution_time || 0), 0) || 0;
       setExecutionTime(totalTime);
@@ -449,6 +470,7 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
       if (data.all_passed) playSound.success();
       else playSound.error();
     } catch (err) {
+      if(!current())return;
       playSound.error();
       setError({
         message: err.message,
@@ -468,7 +490,7 @@ function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|n
     setTraceLoading(true);
     setError(null);
     try {
-      const data = await api.traceCompilerCode({ code, language, stdin });
+      const data = await compilerApi.analyzeSource({code,language}) as TraceData;
       if (epoch !== traceEpoch.current) return;
       const normalized = normalizeTrace(data, code.split("\n").length);
       // The common review component handles syntax errors and static structure.
@@ -1130,6 +1152,7 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
 
             {activeTab === "console" && (
               <div className="p-3">
+                {results?.source==="browser-practice"&&<p className="mb-2 text-xs text-text-secondary">Observed browser output for this exact source and input. Not an official grade or runtime variable trace.{results.output_truncated?" Output is incomplete; comparison is unavailable.":""}</p>}
                  <div className="bg-surface-card rounded-lg p-3 font-mono text-xs min-h-[200px] max-h-[400px] overflow-y-auto">
                    {/* Loading */}
                    {loading && (
