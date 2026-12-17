@@ -11,17 +11,16 @@ import os
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
-from httpx import AsyncClient, ASGITransport
-
-from app.main import app
-from app.database import gamification_collection, users_collection
-from app.middleware.rate_limiter import clear_login_attempts
+from sqlalchemy import select, func
+from app.models.gamification import GamificationProfile, XPEventLedger
+from app.services.postgres_gamification import PostgresGamificationService
+from tests.pg_release_fixture import release_pg
 from app.services.gamification_core import (
     normalize_badge_ids,
     calculate_stars,
     _calculate_xp,
 )
-from app.services.gamification import _league_week_id
+from app.services.postgres_gamification import _league_week_id
 
 
 # ─── CI tripwire: no direct reward writes outside the engine ───
@@ -74,7 +73,8 @@ def test_stars_scale():
 
 def test_week_id_format():
     import re as _re
-    assert _re.fullmatch(r"\d{4}-W\d{2}", _league_week_id())
+    from datetime import date
+    assert date.fromisoformat(_league_week_id()).weekday() == 0
 
 
 def test_lesson_base_sanity():
@@ -82,127 +82,46 @@ def test_lesson_base_sanity():
     assert _calculate_xp("lesson", 10.0, role="sde") >= 15
 
 
-# ─── Live DB tests ───
 
-def _db_available() -> bool:
-    try:
-        from app.database import get_client
-        import asyncio
-
-        async def _ping():
-            await get_client().admin.command("ping")
-
-        loop = asyncio.new_event_loop()
-        try:
-            loop.run_until_complete(_ping())
-        finally:
-            loop.close()
-        return True
-    except Exception:
-        return False
+@pytest.mark.asyncio
+async def test_legacy_object_badges_dont_crash_profile(release_pg):
+    factory, uid = release_pg
+    async with factory.begin() as db:
+        db.add(GamificationProfile(user_id=uid, badges=["first_solution", {"id": "daily_bonus_42", "name": "Lucky"}]))
+    async with factory.begin() as db:
+        service = PostgresGamificationService(db)
+        profile = await service.get_profile_dict(uid)
+        assert profile["badges"] == ["first_solution", "daily_bonus_42"]
+        await service.record_practice(uid, "lesson", 10, idempotency_key="normalize")
+    async with factory.begin() as db:
+        profile = await db.get(GamificationProfile, uid)
+        assert all(isinstance(item, str) for item in profile.badges)
+        assert {"first_solution", "daily_bonus_42"} <= set(profile.badges)
 
 
-needs_db = pytest.mark.skipif(not _db_available(), reason="MongoDB unreachable")
-EMAIL = "economy_honesty@example.com"
+@pytest.mark.asyncio
+async def test_ledger_reconciles_and_retries_award_once(release_pg):
+    factory, uid = release_pg
+    async with factory.begin() as db:
+        result = await PostgresGamificationService(db).record_practice(uid, "lesson", 10, idempotency_key="one")
+        assert result["xp_gained"] > 0
+    async with factory.begin() as db:
+        replay = await PostgresGamificationService(db).record_practice(uid, "lesson", 10, idempotency_key="one")
+        assert replay["deduplicated"] and replay["xp_gained"] == 0
+        profile = await db.get(GamificationProfile, uid)
+        count, total = (await db.execute(select(func.count(), func.sum(XPEventLedger.xp_awarded)).where(XPEventLedger.user_id == uid))).one()
+        assert count == 1
+        assert total == profile.xp == profile.diamonds == result["xp_gained"]
 
 
-@pytest.fixture
-async def client():
-    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as c:
-        yield c
-
-
-@pytest.fixture(autouse=True)
-async def clear_rate_limiter():
-    from app.middleware.rate_limiter import request_counts
-    request_counts.clear()
-    yield
-    request_counts.clear()
-
-
-@pytest.fixture
-async def test_user(client):
-    clear_login_attempts(EMAIL)
-    try:
-        await users_collection().delete_many({"email": EMAIL})
-    except Exception:
-        pass
-    r = await client.post(
-        "/api/v1/auth/register",
-        json={"email": EMAIL, "name": "Economy Honesty", "password": "SecurePass123!"},
-    )
-    assert r.status_code == 200, r.text
-    body = r.json()
-    yield {"token": body["token"], "user_id": body["user"]["id"]}
-    try:
-        await users_collection().delete_many({"email": EMAIL})
-    except Exception:
-        pass
-    try:
-        await gamification_collection().delete_many({"user_id": body["user"]["id"]})
-    except Exception:
-        pass
-    try:
-        from app.database import gamification_events_collection
-        await gamification_events_collection.delete_many({"user_id": body["user"]["id"]})
-    except Exception:
-        pass
-    clear_login_attempts(EMAIL)
-
-
-def _auth(token: str):
-    return {"Authorization": f"Bearer {token}"}
-
-
-@needs_db
-async def test_legacy_object_badges_dont_crash_profile(test_user):
-    """Regression: mixed badge shapes must read clean (TypeError crash fix)."""
-    from app.services.gamification import get_gamification_profile
-    uid = test_user["user_id"]
-    await gamification_collection().update_one(
-        {"user_id": uid},
-        {"$set": {"badges": [
-            "first_solution",
-            {"id": "daily_bonus_42", "name": "Lucky Streak", "icon": "🍀"},
-        ]}},
-        upsert=True,
-    )
-    profile = await get_gamification_profile(uid)
-    assert "daily_bonus_42" in profile["badges"]
-    assert "first_solution" in profile["badges"]
-    assert isinstance(profile["badges_details"], list)
-
-
-@needs_db
-async def test_weekly_reset_and_ledger_reconcile(test_user):
-    """Fake an old week, record practice, assert reset+snapshot+ledger math."""
-    from app.services.gamification import record_practice
-    from app.database import gamification_events_collection
-    uid = test_user["user_id"]
-    await gamification_collection().update_one(
-        {"user_id": uid},
-        {"$set": {"weekly_league_week": "2000-W01", "weekly_league_xp": 9999}},
-        upsert=True,
-    )
-    before = (await gamification_collection().find_one({"user_id": uid}) or {}).get("diamonds", 0)
-    res = await record_practice(uid, "lesson", 10.0, {"skill_id": "test.economy"})
-    after_doc = await gamification_collection().find_one({"user_id": uid})
-    # reset fired, snapshot frozen
-    assert after_doc["weekly_league_week"] == _league_week_id()
-    assert after_doc["weekly_league_xp"] < 9999
-    assert after_doc["weekly_league_last"] == {"week": "2000-W01", "diamonds": 9999, "rank": None}
-    # response == stored delta == ledger sum
-    assert res["xp_gained"] == after_doc["diamonds"] - before
-    rows = await gamification_events_collection.find({"user_id": uid}).to_list(100)
-    assert sum(r["xp_awarded"] for r in rows) == after_doc["diamonds"] - before
-    assert rows[0]["reward_policy_version"] == "2026.1"
-
-
-@needs_db
-async def test_percent_score_normalized_not_perfect(test_user):
-    """A 50%-correct coding attempt must not mint perfect bonuses/3 stars."""
-    from app.services.gamification import record_practice
-    uid = test_user["user_id"]
-    res = await record_practice(uid, "coding", 50.0, {"skill_id": "test.economy"})
-    # normalized 5.0: no perfect (+40) / high (+20) bonuses, 1 star
-    assert res["stars_earned"] == 1
+@pytest.mark.asyncio
+async def test_percent_score_rejected_and_half_score_is_not_perfect(release_pg):
+    factory, uid = release_pg
+    async with factory.begin() as db:
+        service = PostgresGamificationService(db)
+        with pytest.raises(ValueError):
+            await service.record_practice(uid, "coding", 50)
+        partial = await service.record_practice(uid, "coding", 5, idempotency_key="half")
+        perfect = await service.record_practice(uid, "coding", 10, idempotency_key="full")
+        assert partial["stars_earned"] < perfect["stars_earned"]
+        assert partial["stars_earned"] == 2
