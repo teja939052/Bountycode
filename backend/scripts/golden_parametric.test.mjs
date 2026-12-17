@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generate} from "./golden_parametric.mjs";
-test("twenty deterministic unpublished review batches with unique prompts",()=>{
+test("twenty-six deterministic unpublished review batches with unique prompts",()=>{
  const all=generate().flatMap(b=>b.questions);
- assert.equal(all.length,400);
- assert.equal(new Set(all.map(q=>q.id)).size,400);
- assert.equal(new Set(all.map(q=>q.question)).size,400);
- assert.equal(new Set(all.map(q=>q.family)).size,20);
+ assert.equal(all.length,520);
+ assert.equal(new Set(all.map(q=>q.id)).size,520);
+ assert.equal(new Set(all.map(q=>q.question)).size,520);
+ assert.equal(new Set(all.map(q=>q.family)).size,26);
  assert.deepEqual(generate(),generate());
  for(const q of all){
   assert.equal(q.options[q.correct_index],q.correct_answer);
@@ -51,12 +51,24 @@ test("committed intake is exactly reproducible and remains quarantined",()=>{
 
 
 test("new cross-domain families remain distinct formative intake",()=>{
- const fresh=generate().slice(10);
+ const fresh=generate().slice(10,20);
  assert.equal(fresh.length,10);
  assert.equal(new Set(fresh.flatMap(b=>b.questions.map(q=>q.skill_id))).size,10);
  for(const q of fresh.flatMap(b=>b.questions)){
   assert.equal(q.assessment_only,false);
   assert.deepEqual(q.companies,[]);
   assert.ok(!("cognitive_mapping" in q));
+ }
+});
+
+
+test("programming and computational-thinking extensions remain formative",()=>{
+ const fresh=generate().slice(20);
+ assert.equal(fresh.length,6);
+ assert.equal(new Set(fresh.flatMap(b=>b.questions.map(q=>q.skill_id))).size,6);
+ for(const q of fresh.flatMap(b=>b.questions)){
+  assert.equal(q.assessment_only,false);
+  assert.equal(q.serving_status,"UNPUBLISHED");
+  assert.deepEqual(q.companies,[]);
  }
 });

@@ -106,6 +106,32 @@ const families=[
   return model("A cache sees "+total+" requests, of which "+hits+" are hits. Every request is either a hit or a miss. How many misses occur?",answer,"Subtract the hits from all requests.","Each request contributes to exactly one of the two counts.",[cell("Requests",total),cell("Hits",hits)],[cell("Misses",answer)],flags.filter(v=>!v).length,[total,hits+1,answer-1,answer+2]);
  }}
 
+ ,{key:"struct-member",language:"c",skill:"c.structs",lesson:"c.structs.definition.01",layout:"relation",make:i=>{
+ const marks=30+i,year=1+i%4,next=60+i,record={marks,year};record.marks=next;
+ return model("In C, struct Student { int marks; int year; }; struct Student s={"+marks+","+year+"}; s.marks="+next+"; What is s.year?",year,"Find the member being written.","Only marks changes; year retains its value.",[cell("marks",marks),cell("year",year)],[cell("marks",next),cell("year",year)],record.year,[marks,next,year+1]);
+ }},
+ {key:"cpp-map-replace",language:"cpp",skill:"cpp.stl_containers",lesson:"cpp.stl.map.01",layout:"relation",make:i=>{
+ const n=2+i%5,key=1+i%n,next=i+30,m=new Map(Array.from({length:n},(_,j)=>[j+1,j+5]));m.set(key,next);
+ return model("A C++ std::map<int,int> contains exactly the keys 1 through "+n+". Execute m["+key+"]="+next+". What is m.size()?",n,"The target key already exists.","Updating an existing mapping keeps the same set of keys.",[cell("Initial size",n),cell("Key to update",key)],[cell("Final size",n),cell("New value",next)],m.size,[n+1,n-1,next]);
+ }},
+ {key:"python-list-update",language:"python",skill:"coding.lists",lesson:"python.collections.lists.01",layout:"array",make:i=>{
+ const a=[i+1,i+4,i+7],j=i%3,next=i+20,b=[...a];b[j]=next;
+ return model("Python: a = ["+fmt(a)+"]; a["+j+"] = "+next+"; print(a["+((j+1)%3)+"]). What is printed?",a[(j+1)%3],"Identify which index was written and which is read.","Only the selected position changes; the printed position is different.",[cell("List",fmt(a)),cell("Write index",j)],[cell("New list",fmt(b)),cell("Read index",(j+1)%3)],b[(j+1)%3],[next,a[j],a[(j+1)%3]+1]);
+ }},
+ {key:"java-interface-dispatch",language:"java",skill:"java.interfaces",lesson:"java.interfaces.01",layout:"flow",make:i=>{
+ const v=3+i,w=v+5,selected=i%2,answer=selected?w:v;
+ const impl=[()=>v,()=>w][selected];
+ return model("Java interface Meter has int read(). Classes A and B implement it, returning "+v+" and "+w+" respectively. Meter m = new "+(selected?"B":"A")+"(); What does m.read() return?",answer,"Find the actual object assigned to m.","The call executes the concrete object's implementation.",[cell("A.read",v),cell("B.read",w),cell("Object",selected?"B":"A")],[cell("Return",answer)],impl(),[selected?v:w,0,answer+1]);
+ }},
+ {key:"pseudocode-rebinding",skill:"pseudocode.tracing",lesson:"pseudocode.tracing.01",layout:"timeline",make:i=>{
+ const start=i+2,delta=i%4+3,next=start+10,answer=start+delta,state={a:start,b:0};state.b=state.a+delta;state.a=next;
+ return model("Pseudocode: a ← "+start+"; b ← a + "+delta+"; a ← "+next+"; PRINT b. What is printed?",answer,"Evaluate b when it is assigned.","Changing a later does not recalculate b.",[cell("a",start),cell("Addend",delta)],[cell("a",next),cell("b",answer)],state.b,[next,next+delta,start]);
+ }},
+ {key:"ct-work-decomposition",skill:"computational_thinking.problem_decomposition",layout:"flow",make:i=>{
+ const groups=2+i%4,tasks=3+i,answer=groups*tasks,ids=Array.from({length:groups},(_,g)=>Array.from({length:tasks},(_,t)=>g+":"+t)).flat();
+ return model("A registration system must validate "+groups+" separate forms, each with "+tasks+" required fields. Each field needs exactly one validation and forms share no fields. After decomposing by form and field, how many field validations are needed?",answer,"Break the work into a group of checks for each form.","Each form contributes "+tasks+" independent checks; combine the group counts.",[cell("Forms",groups),cell("Fields per form",tasks)],[cell("Independent field checks",answer)],ids.length,[groups+tasks,tasks,answer+1]);
+ }}
+
 ];
 
 function choices(m,i){
