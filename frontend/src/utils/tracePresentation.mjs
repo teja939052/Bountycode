@@ -27,7 +27,7 @@ export function normalizeTrace(raw,lineCount){
  }
  const recorded=(raw.source==="ast_trace"||raw.source==="runtime_trace")&&raw.execution_verified===true;
  const illustrative=raw.source==="ai_trace"&&raw.execution_verified!==true;
- const staticAnalysis=raw.source==="static_ast"&&raw.execution_verified===false;
+ const staticAnalysis=(raw.source==="static_ast"||raw.source==="static_lexical")&&raw.execution_verified===false;
  if(!recorded&&!illustrative&&!staticAnalysis)return empty("Trace provenance is missing or unsupported.");
  if(!Array.isArray(raw.steps)||!raw.steps.length)return empty("No trace events were captured.");
  const steps=[];
@@ -36,12 +36,12 @@ export function normalizeTrace(raw,lineCount){
   const line=Number.isInteger(s.line)&&s.line>=1&&s.line<=lineCount?s.line:null;
   const vars=s.variables??s.vars;
   const cells=!staticAnalysis&&vars&&typeof vars==="object"&&!Array.isArray(vars)?Object.entries(vars).slice(0,12).map(([label,v])=>({label:label.slice(0,80),value:valueText(v)})):[];
-  const structure=staticAnalysis?sourceStructure(s.source_structure,line,lineCount):undefined;
+  const structure=raw.source==="static_ast"&&staticAnalysis?sourceStructure(s.source_structure,line,lineCount):undefined;
   steps.push({line,action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells,...(structure?{structure}:{})});
  }
  const complete=recorded&&raw.complete===true&&raw.truncated!==true&&raw.steps.length<=200;
  return {kind:recorded?"recorded":staticAnalysis?"static":"illustrative",source:raw.source,steps,
   output:recorded&&typeof (raw.stdout??raw.output)==="string"?clean(raw.stdout??raw.output,12000):null,
-  message:recorded?(complete?"Recorded execution events.":"Recorded events; completeness has not been established."):staticAnalysis?"Static source structure — not execution order or runtime values.":"Illustrative AI analysis — not measured execution, output or proof of correctness.",
+  message:recorded?(complete?"Recorded execution events.":"Recorded events; completeness has not been established."):staticAnalysis?(raw.source==="static_lexical"?"Lexical source landmarks — not an AST, execution order or runtime values.":"Static AST structure — not execution order or runtime values."):"Illustrative AI analysis — not measured execution, output or proof of correctness.",
   truncated:raw.truncated===true||raw.steps.length>200};
 }
