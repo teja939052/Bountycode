@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import {useSearchCursor} from "../components/landing/useSearchCursor";
+import Link from "../components/landing/PublicLink";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, Menu, RotateCcw, X } from "lucide-react";
 import useAuthStore from "../store/authStore";
 import GoogleOneTap from "../components/landing/GoogleOneTap";
 import { compare, initialSearch, shelf } from "../components/landing/launchModel";
 import { sampleSession, languages, examples } from "../components/landing/studioModel";
 import "./Fieldbook.css";
+import "./FirstLine.css";
+import {PaperArchitecture,DecisionMachine,useFirstLineMotion} from "../components/landing/FirstLineMotion";
 
 const companies = ["TCS", "Infosys", "Wipro", "Accenture", "Cognizant", "Capgemini", "HCLTech", "Tech Mahindra"];
 const areas = [
@@ -46,13 +49,19 @@ function ProofPress() {
 function SearchLab() {
   const [target, setTarget] = useState(77);
   const [state, setState] = useState(initialSearch);
+  const arrayRef=useRef<HTMLDivElement>(null);
+  useSearchCursor(arrayRef,state);
   const trail=Array.from({length:state.count}).reduce<ReturnType<typeof compare>[]>((steps)=>[...steps,compare(target,steps[steps.length-1]??initialSearch())],[]);
   return <div className="bs-lab">
     <div className="bs-window"><span><i/><i/><i/></span><span>EXPERIMENT 01</span><span>Binary search</span></div>
     <div className="bs-lab-body">
       <div className="bs-lab-heading"><div><span className="bs-tag">PATTERN / DIVIDE & CONQUER</span><h3>Find the number.</h3></div><label>Target <select value={target} onChange={e => { setTarget(Number(e.target.value)); setState(initialSearch()); }}>{[...shelf,17].map(n => <option key={n} value={n}>{n}</option>)}</select></label></div>
       <p>Choose a target. Each comparison cuts down the remaining search space.</p>
-      <div className="bs-array" aria-label="Sorted array">{shelf.map((n,i) => <div key={n} className={["bs-cell", i<state.lo||i>state.hi?"is-discarded":"", state.mid===i?"is-middle":"", state.found&&state.mid===i?"is-found":""].join(" ")}><small>{String(i).padStart(2,"0")}</small><b>{n}</b></div>)}</div>
+      <div ref={arrayRef} className="bs-array" aria-label="Sorted array"><div className="fb-search-cursor" hidden aria-hidden="true"><i/><i/><i/><i/></div>{shelf.map((n,i) => <div key={n} className={["bs-cell", i<state.lo||i>state.hi?"is-discarded":"", state.mid===i?"is-middle":"", state.found&&state.mid===i?"is-found":""].join(" ")}><small>{String(i).padStart(2,"0")}</small><b>{n}</b></div>)}</div>
+      <div className="fb-range-diagram" aria-label={"Remaining search space: "+(state.finished&&!state.found?0:Math.max(0,state.hi-state.lo+1))+" of "+shelf.length+" values"}>
+        <span>SEARCH SPACE</span><div className="fb-range-track" aria-hidden="true">{shelf.map((n,i)=><i key={n} className={state.finished&&!state.found||i<state.lo||i>state.hi?"excluded":state.mid===i?"current":"remaining"}/>)}</div>
+        <strong>{state.finished&&!state.found?0:Math.max(0,state.hi-state.lo+1)}/{shelf.length}</strong>
+      </div>
       <div className="bs-feedback" aria-live="polite"><span>{state.found ? "Found at index "+state.mid+"." : state.finished ? "Target not present." : state.mid === null ? "Start with the full sorted array." : "Compared "+shelf[state.mid]+". Keep indices "+state.lo+"–"+state.hi+"."}</span><strong>{state.count} comparisons</strong></div>
       <div className="fb-search-trail" aria-label="Comparison history"><span>TRACE</span>{trail.length===0?<small>Ready for first comparison</small>:trail.map((step,i)=><span className="fb-trace-value" key={i}>{step.mid===null?"—":shelf[step.mid]}{i<trail.length-1&&<ArrowRight size={12} aria-hidden="true"/>}</span>)}</div>
       <div className="bs-lab-actions"><button className="bs-primary" disabled={state.finished} onClick={()=>setState(s=>compare(target,s))}>Compare middle <ChevronRight size={18}/></button><button className="bs-secondary" onClick={()=>setState(initialSearch())}><RotateCcw size={16}/> Reset</button></div>
@@ -87,52 +96,50 @@ function PlanStudio() {
   return <div className="bs-planner">
     <div className="bs-plan-top"><div><span className="bs-tag">YOUR TIME / YOUR PACE</span><h3>Today's study session</h3></div><strong>{minutes}<small> min</small></strong></div>
     <label className="bs-range">Available study time<input type="range" min={15} max={90} step={15} value={minutes} onChange={e=>setMinutes(Number(e.target.value))}/><span><small>15 min</small><small>90 min</small></span></label>
-    <div className="bs-plan-bar" aria-hidden="true">{items.map((item,i)=><span key={item.label} style={{flex:item.minutes,background:["#216c54","#d6b264","#a9c7ef"][i]}}/>)}</div>
+    <div className="bs-plan-bar" aria-hidden="true">{items.map((item,i)=><span key={item.label} style={{flex:item.minutes,background:["#2447ce","#6cbfa4","#b7a0e9"][i]}}/>)}</div>
     <div className="bs-plan-list">{items.map((item,i)=><div key={item.label}><span>{String(i+1).padStart(2,"0")}</span><b>{item.label}</b><strong>{item.minutes} min</strong></div>)}</div>
     <small className="bs-note">Sample allocation only. Your signed-in planner uses your actual learning evidence and availability.</small>
   </div>;
 }
 
-export default function LaunchLanding() {
-  const user=useAuthStore(s=>s.user);
-  const start=user?"/dashboard":"/register";
-  const [menu,setMenu]=useState(false);
-  const [ready,setReady]=useState(()=>!document.getElementById("bc-convergence"));
-  useEffect(()=>{
-    const end=()=>setReady(true);
-    document.addEventListener("bountycode:convergence-end",end);
-    if(!document.getElementById("bc-convergence"))end();
-    return ()=>document.removeEventListener("bountycode:convergence-end",end);
-  },[]);
-  const nav=[["The method","#learning"],["Your targets","#companies"],["Daily plan","#planner"]];
-  return <div className="fieldbook bs-shell" data-fb-ready={ready?"yes":"no"}>
-    <a className="bs-skip" href="#bs-main">Skip to content</a>
-    {ready&&<GoogleOneTap/>}
-    <header className="bs-header"><div className="fb-reading-progress" aria-hidden="true"><i/></div><nav className="bs-bound bs-nav" aria-label="Main navigation">
-      <Brand/><div className={"bs-nav-links "+(menu?"is-open":"")} id="field-nav">{nav.map(([label,url])=><a key={url} href={url} onClick={()=>setMenu(false)}>{label}</a>)}{!user&&<Link className="bs-mobile-signin" to="/login">Sign in</Link>}</div>
-      <div className="bs-nav-actions">{!user&&<Link className="bs-signin" to="/login">Sign in</Link>}<Link className="bs-primary" to={start}>{user?"Dashboard":"Get started"}<ArrowUpRight size={17}/></Link><button className="bs-menu" aria-controls="field-nav" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
-    </nav></header>
-    <main id="bs-main">
-      <section className="bs-bound fb-hero">
-        <div className="fb-edition"><span>THE ENGINEER'S FIELDBOOK</span><span>01 — LEARN BY DOING</span></div>
-        <h1>Learn to think.<br/><em className="fb-title-ink">Then build.<svg viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 24C154 8 367 1 597 10" pathLength="1" fill="none" stroke="currentColor" strokeWidth="2.2" vectorEffect="non-scaling-stroke"/></svg></em></h1>
-        <div className="fb-hero-grid">
-          <div className="fb-intro"><p>Understand programming from the inside out. Practise the patterns. Prepare for the companies you want to join.</p><Link className="bs-primary" to={start}>{user?"Continue learning":"Start learning"} <ArrowRight size={21}/></Link><a className="fb-text-link" href="#learning">See how it works ↓</a>
-            <div className="fb-margin"><span className="fb-pencil" aria-hidden="true">↳</span><div><b>Not another video course.</b><p>Try the experiment. Every click performs a real comparison.</p></div></div>
-          </div>
-          <SearchLab/>
-        </div>
-      </section>
-      <div className="fb-method" aria-label="How BountyCode works"><div className="bs-bound">{["Understand","Practise","Prove","Improve"].map((s,i)=><div key={s}><small>0{i+1}</small><b>{s}</b>{i<3&&<ArrowRight size={19} aria-hidden="true"/>}</div>)}</div></div>
-      <section id="learning" className="bs-bound fb-chapter fb-ink-chapter">
-        <div className="fb-chapter-index"><span>01 / THE METHOD</span><span>FROM IDEA TO CODE</span></div>
-        <div className="fb-chapter-grid"><div><h2>One idea.<br/><em>Four languages.</em></h2><p>Learn what the program does before you worry about syntax. Switch languages, predict the output, then check your understanding.</p><Link className="fb-text-link" to={start}>Explore learning <ArrowUpRight size={16}/></Link></div><LanguageStudio/></div>
-        <ProofPress/><div className="fb-subjects">{areas.map(([num,title,copy])=><article key={num}><small>{num}</small><h3>{title}</h3><p>{copy}</p></article>)}</div>
-      </section>
-      <section id="companies" className="fb-target fb-ink-chapter"><div className="bs-bound fb-chapter"><div className="fb-chapter-index"><span>02 / THE DESTINATION</span><span>PLACEMENT PREPARATION</span></div><div className="fb-section-head"><h2>Give your ambition<br/><em>a direction.</em></h2><p>Choose a company to explore a sample pathway. Start with transferable skills, then prepare for the role.</p></div><CompanyStudio start={start}/></div></section>
-      <section id="planner" className="bs-bound fb-chapter fb-ink-chapter"><div className="fb-chapter-index"><span>03 / THE PRACTICE</span><span>MAKE TIME COUNT</span></div><div className="fb-chapter-grid"><div><h2>Small steps.<br/><em>Real progress.</em></h2><p>Adjust the time you have. See how a balanced study session might fit your day.</p><div className="fb-check"><Check size={19}/> Learn before independent assessment</div><div className="fb-check"><Check size={19}/> Review weaknesses and retest</div><Link to={start} className="fb-text-link">Open your workspace <ArrowUpRight size={16}/></Link></div><PlanStudio/></div></section>
-      <section className="fb-end fb-ink-chapter"><div className="bs-bound"><span className="fb-end-index">THE NEXT PAGE IS YOURS.</span><div className="fb-final-engraving" aria-hidden="true"><svg viewBox="0 0 360 250" fill="none"><path d="M12 236V65L126 12H348V184L234 236Z M12 65H234V236 M234 65L348 12 M126 12V184L234 236 M126 184H348" stroke="currentColor" strokeWidth="1.3"/><path d="M40 90H204V210H40Z M65 115H180V185H65Z M91 137H154V164H91Z M154 150H305V52" stroke="currentColor" strokeWidth="1.5"/><path d="M296 61L305 52L314 61" stroke="currentColor" strokeWidth="1.5"/></svg></div><h2>Make it<br/><em>make sense.</em></h2><Link className="bs-primary" to={start}>{user?"Open dashboard":"Begin your journey"} <ArrowRight size={20}/></Link></div></section>
-    </main>
-    <footer className="bs-bound bs-footer"><Brand/><span>Built for engineering students.</span><div><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link></div></footer>
-  </div>;
+
+export default function LaunchLanding(){
+ const user=useAuthStore(s=>s.user),start=user?"/dashboard":"/register";
+ const [menu,setMenu]=useState(false),root=useRef<HTMLDivElement>(null);
+ const [ready,setReady]=useState(()=>!document.getElementById("bc-convergence"));
+ useEffect(()=>{const end=()=>setReady(true);document.addEventListener("bountycode:convergence-end",end);if(!document.getElementById("bc-convergence"))end();return()=>document.removeEventListener("bountycode:convergence-end",end);},[]);
+ useFirstLineMotion(root,ready);
+ return <div ref={root} className="fieldbook first-line" data-public-route="home">
+  <a className="bs-skip" href="#fl-main">Skip to content</a>{ready&&<GoogleOneTap/>}
+  <header className="fl-header"><nav className="fl-wrap fl-nav" aria-label="Main navigation"><Brand/>
+   <div className={"fl-nav-links "+(menu?"is-open":"")} id="fl-menu"><a href="#learning" onClick={()=>setMenu(false)}>The method</a><a href="#companies" onClick={()=>setMenu(false)}>Your targets</a><a href="#planner" onClick={()=>setMenu(false)}>Daily plan</a>{!user&&<Link to="/login">Sign in</Link>}</div>
+   <div className="fl-nav-actions"><Link className="fl-action" to={start}>{user?"Dashboard":"Get started"}<ArrowUpRight size={18}/></Link><button className="fl-menu-toggle" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} aria-controls="fl-menu" onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
+  </nav></header>
+  <main id="fl-main">
+   <section className="fl-hero fl-wrap">
+    <div className="fl-kicker"><span>PROGRAMMING &amp; PLACEMENT PREPARATION</span><span>BOUNTYCODE</span></div>
+    <div className="fl-hero-composition">
+     <div className="fl-hero-copy"><h1>Learn to code.<br/><em>Learn to think.</em></h1><p>Understand programming, solve unfamiliar problems, and prepare for your next opportunity.</p><div className="fl-hero-actions"><Link className="fl-action" to={start}>{user?"Continue learning":"Start learning"} <ArrowRight size={20}/></Link><a className="fl-follow" href="#learning">Explore the method <span aria-hidden="true">↓</span></a></div></div>
+     <div className="fl-hero-art"><PaperArchitecture/></div>
+    </div>
+   </section>
+   <div className="fl-cutline fl-wrap" aria-hidden="true"><span>THOUGHT</span><i/><span>STRUCTURE</span><i/><span>UNDERSTANDING</span></div>
+   <div className="fl-story">
+    <section className="fl-chapter fl-wrap" id="learning"><i className="fl-thread-segment" aria-hidden="true"/><div className="fl-kicker"><span>02 / THE FIRST DECISION</span><span>LIVE EXPERIMENT</span></div>
+     <div className="fl-editorial"><h2>What if code<br/>could <em>move?</em></h2><p>Programming is a sequence of decisions. Give this machine a number and watch it choose the correct path. No video. You control the logic.</p></div>
+     <DecisionMachine/>
+     <div className="fl-language"><div><span className="fl-mini">SAME THOUGHT / DIFFERENT SYNTAX</span><h2>One idea.<br/><em>Four languages.</em></h2><p>Predict the output, switch languages and understand the idea behind the syntax.</p></div><LanguageStudio/></div>
+     <ProofPress/>
+    </section>
+    <section className="fl-pattern-section" id="patterns"><div className="fl-chapter fl-wrap"><i className="fl-thread-segment" aria-hidden="true"/><div className="fl-kicker"><span>03 / THE POWER OF A PATTERN</span><span>INTERACTIVE SEARCH</span></div>
+     <div className="fl-pattern-grid"><div><h2>Find more.<br/><em>Search less.</em></h2><p>Learn the reusable strategies behind algorithms. Try binary search, one comparison at a time.</p><div className="fl-pattern-drawing" aria-hidden="true"><svg viewBox="0 0 340 170"><path className="fl-architecture-line" pathLength="1" d="M10 27H330L250 66H90L155 106H185L170 145" fill="none" stroke="#e14430" strokeWidth="3"/>{[0,1,2,3].map(i=><g key={i}><circle cx={170} cy={27+i*39} r={5} fill="#fff" stroke="#284cdd" strokeWidth="2"/></g>)}</svg></div></div><SearchLab/></div>
+     <div className="fl-subject-index">{areas.map(([num,title,copy])=><article key={num}><span>{num}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+    </div></section>
+    <section className="fl-chapter fl-wrap" id="companies"><i className="fl-thread-segment" aria-hidden="true"/><div className="fl-kicker"><span>04 / THE DESTINATION</span><span>PLACEMENT PREPARATION</span></div><div className="fl-editorial"><h2>Ambition needs<br/><em>a direction.</em></h2><p>Choose a company. Build transferable skills. Then practise toward a specific role.</p></div><CompanyStudio start={start}/></section>
+    <section className="fl-chapter fl-wrap" id="planner"><i className="fl-thread-segment" aria-hidden="true"/><div className="fl-kicker"><span>05 / THE DAILY PRACTICE</span><span>YOUR OWN PACE</span></div><div className="fl-language"><div><h2>Small steps.<br/><em>Real progress.</em></h2><p>Adjust the time available. See how a balanced session fits your day.</p><div className="fl-check"><Check size={18}/> Understand, practise, review.</div></div><PlanStudio/></div></section>
+   </div>
+   <section className="fl-ending"><div className="fl-wrap"><span className="fl-mini">06 / THE LINE CONTINUES</span><div className="fl-end-composition"><div><h2>Build what<br/><em>comes next.</em></h2><Link className="fl-action" to={start}>{user?"Open dashboard":"Get started"} <ArrowUpRight size={20}/></Link></div><svg viewBox="0 0 400 300" aria-hidden="true" className="fl-end-arch">{Array.from({length:7},(_,i)=><path className="fl-architecture-line" pathLength="1" key={i} d={"M"+(8+i*25)+" 300V"+(55+i*22)+"L200 "+(8+i*25)+"L"+(392-i*25)+" "+(55+i*22)+"V300"} fill="none" stroke="#f7f7ee" strokeOpacity=".5"/>) }<path className="fl-architecture-line" pathLength="1" d="M0 280H80L200 184V15" fill="none" stroke="#ff806d" strokeWidth="3"/></svg></div></div></section>
+  </main>
+  <footer className="fl-wrap fl-footer"><Brand/><span>Built for engineering students.</span><div><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link></div></footer>
+ </div>;
 }
