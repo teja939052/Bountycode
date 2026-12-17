@@ -90,7 +90,8 @@
         "prompt": "Change 82 to 91.",
         "stdout": "91\n",
         "scored": false,
-        "verification": "PENDING_REVIEW"
+        "verification": "PENDING_REVIEW",
+        "code": "#include <stdio.h>\nstruct Student { int marks; int year; };\nint main(void) { struct Student s = {70, 1}; s.marks = 91; printf(\"%d\\n\", s.marks); return 0; }\n"
       },
       "review_state": "draft",
       "runtime_integration": "PENDING"
@@ -183,7 +184,8 @@
         "prompt": "Change m[1]=9 to m[3]=9.",
         "stdout": "3 4\n",
         "scored": false,
-        "verification": "PENDING_REVIEW"
+        "verification": "PENDING_REVIEW",
+        "code": "#include <iostream>\n#include <map>\nint main() { std::map<int,int> m{{1,4},{2,7}}; m[3]=9; std::cout << m.size() << ' ' << m.at(1) << '\\n'; }\n"
       },
       "review_state": "draft",
       "runtime_integration": "PENDING"
@@ -276,7 +278,8 @@
         "prompt": "Replace 7 with 12.",
         "stdout": "12\n",
         "scored": false,
-        "verification": "PENDING_REVIEW"
+        "verification": "PENDING_REVIEW",
+        "code": "x = 12\ny = x\nx = 'seven'\nprint(y)\n"
       },
       "review_state": "draft",
       "runtime_integration": "PENDING"
@@ -369,7 +372,8 @@
         "prompt": "Replace scores[1] = 9 with scores.append(9).",
         "stdout": "8 4\n",
         "scored": false,
-        "verification": "PENDING_REVIEW"
+        "verification": "PENDING_REVIEW",
+        "code": "scores = [4, 8, 12]\nscores.append(9)\nprint(scores[1], len(scores))\n"
       },
       "review_state": "draft",
       "runtime_integration": "PENDING"
@@ -462,7 +466,8 @@
         "prompt": "Replace stock['pen'] = 8 with stock['bag'] = 8.",
         "stdout": "3 3\n",
         "scored": false,
-        "verification": "PENDING_REVIEW"
+        "verification": "PENDING_REVIEW",
+        "code": "stock = {'pen': 3, 'book': 5}\nstock['bag'] = 8\nprint(stock['pen'], len(stock))\n"
       },
       "review_state": "draft",
       "runtime_integration": "PENDING"
@@ -555,7 +560,8 @@
         "prompt": "Change return 4 to return 9.",
         "stdout": "9\n",
         "scored": false,
-        "verification": "PENDING_REVIEW"
+        "verification": "PENDING_REVIEW",
+        "code": "interface Meter { int read(); }\nclass Fixed implements Meter { public int read() { return 9; } }\npublic class Main { public static void main(String[] args) { Meter m = new Fixed(); System.out.println(m.read()); } }\n"
       },
       "review_state": "draft",
       "runtime_integration": "PENDING"
