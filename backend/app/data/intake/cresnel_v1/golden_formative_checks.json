@@ -297,6 +297,94 @@
       "correct_index": 1,
       "explanation": "b receives 7 before a changes.",
       "kind": "formative_only"
+    },
+    "dsa.arrays.traversal.01": {
+      "prompt": "What is the sum of an empty array with total initialized to 0?",
+      "options": [
+        "1",
+        "0",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "No loop iterations occur.",
+      "kind": "formative_only"
+    },
+    "dsa.prefix_sum.01": {
+      "prompt": "For a=[4,-2,6], what is the inclusive sum of indices 1..2?",
+      "options": [
+        "8",
+        "-2",
+        "4"
+      ],
+      "correct_index": 2,
+      "explanation": "-2+6=4.",
+      "kind": "formative_only"
+    },
+    "dsa.hashing.frequency.01": {
+      "prompt": "In [2,2,5,2,5], what frequency is stored for 5?",
+      "options": [
+        "3",
+        "1",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Two occurrences of 5.",
+      "kind": "formative_only"
+    },
+    "dsa.recursion.factorial.01": {
+      "prompt": "What is fact(0) in this function?",
+      "options": [
+        "0",
+        "1",
+        "Undefined"
+      ],
+      "correct_index": 1,
+      "explanation": "The base returns 1.",
+      "kind": "formative_only"
+    },
+    "dsa.trees.traversal.01": {
+      "prompt": "Root A has left child B and right child C, both leaves. Inorder?",
+      "options": [
+        "B A C",
+        "A B C",
+        "C B A"
+      ],
+      "correct_index": 0,
+      "explanation": "Visit B, A, C.",
+      "kind": "formative_only"
+    },
+    "dsa.graph.bfs.01": {
+      "prompt": "If vertex 4 is unreachable and distances start at -1, what remains at d[4]?",
+      "options": [
+        "0",
+        "-1",
+        "4"
+      ],
+      "correct_index": 1,
+      "explanation": "Unvisited vertices retain -1.",
+      "kind": "formative_only"
+    },
+    "dsa.dp.fibonacci.01": {
+      "prompt": "What is fib(4) under bases fib(0)=0, fib(1)=1?",
+      "options": [
+        "2",
+        "3",
+        "5"
+      ],
+      "correct_index": 1,
+      "explanation": "fib(4)=fib(3)+fib(2)=2+1.",
+      "kind": "formative_only"
+    },
+    "dsa.greedy.01": {
+      "prompt": "Can [1,3) and [3,4) both be selected?",
+      "options": [
+        "Yes",
+        "No",
+        "Only with a gap"
+      ],
+      "correct_index": 0,
+      "explanation": "The half-open intervals touch but do not overlap.",
+      "kind": "formative_only"
     }
   }
 }

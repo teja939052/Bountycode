@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BATCHES = ("batch_001_java.json", "batch_002_golden_cross_domain.json", "batch_003_programming_foundations.json")
+BATCHES = ("batch_001_java.json", "batch_002_golden_cross_domain.json", "batch_003_programming_foundations.json", "batch_004_dsa_patterns.json")
 PHASES = ("feel", "discover", "predict", "build", "break", "transfer", "return")
 THEMES = {"rose", "iris", "marigold", "hydrangea", "camellia"}
 LAB_IDS = {
@@ -39,6 +39,14 @@ LAB_IDS = {
     "python.collections.dicts.01",
     "java.interfaces.01",
     "pseudocode.tracing.01",
+    "dsa.arrays.traversal.01",
+    "dsa.prefix_sum.01",
+    "dsa.hashing.frequency.01",
+    "dsa.recursion.factorial.01",
+    "dsa.trees.traversal.01",
+    "dsa.graph.bfs.01",
+    "dsa.dp.fibonacci.01",
+    "dsa.greedy.01",
 }
 
 

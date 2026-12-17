@@ -5,7 +5,7 @@ from app.content.lesson_public import public_lesson_content
 
 def test_golden_catalogue_uses_existing_ids_and_private_formative_keys():
     candidates = load_candidates()
-    assert len(candidates) == 27
+    assert len(candidates) == 35
     for slug, raw in candidates.items():
         assert raw["lesson_id"] == slug
         assert raw["trust_status"] == "UNVERIFIED"
@@ -54,4 +54,15 @@ def test_programming_foundations_are_exact_source_bound_and_formative():
             "feel", "discover", "predict", "build", "break", "transfer", "return"]
         assert raw["steps"][3]["cresnel_lab"] is True
         assert raw["steps"][2]["prompt"] != raw["assessment"]["questions"][0]["prompt"]
+        assert "correct_index" not in str(public_lesson_content(raw))
+
+
+def test_dsa_patterns_preserve_source_bound_formative_contract():
+    candidates = load_candidates()
+    for slug in ["dsa.arrays.traversal.01","dsa.prefix_sum.01","dsa.hashing.frequency.01","dsa.recursion.factorial.01","dsa.trees.traversal.01","dsa.graph.bfs.01","dsa.dp.fibonacci.01","dsa.greedy.01"]:
+        raw = candidates[slug]
+        assert raw["trust_status"] == "UNVERIFIED"
+        assert raw["publication_status"] == "UNPUBLISHED"
+        assert raw["mode"] == "formative" and raw["xp_reward"] == 0
+        assert raw["steps"][3]["cresnel_lab"] is True
         assert "correct_index" not in str(public_lesson_content(raw))
