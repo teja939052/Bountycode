@@ -2,6 +2,7 @@
 from collections import defaultdict
 from .cognitive_evidence import mapping_snapshot
 from .cognitive_protocol import protocol_item
+from .repair_route_matching import route_possible
 from .cognitive_checks import check_mapping, DELAYS
 
 def audit(items):
@@ -27,7 +28,7 @@ def audit(items):
         for target,roles in sorted(protocols.items()):
             d,i,t=(roles[role] for role in ("diagnostic","intervention","retest"))
             collision=bool((d&i)|(d&t)|(i&t))
-            ready=len(d)>=2 and len(i)>=1 and len(t)>=2 and not collision
+            ready=route_possible(roles, {"diagnostic":2,"intervention":1,"retest":2})
             routes.append({"discriminator":target,"diagnostic_families":len(d),
                 "intervention_families":len(i),"retest_families":len(t),
                 "cross_role_family_collision":collision,"minimum_inventory_present":ready})

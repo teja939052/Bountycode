@@ -57,20 +57,21 @@ def summarize(skill_ids, lessons, practice, reserved, mapping_snapshot):
 
 def domain_report(report, practice, protocol, protocol_item):
     """Count actionable formats and reviewed repair paths, never expose private payloads."""
+    from app.services.repair_route_matching import route_possible
     coverage = {row["skill_id"]: row for row in report["coverage"]}
     known = set(coverage)
     # A duplicate identity must not satisfy a coverage requirement.
-    ids = Counter(x.get("id") for x in practice if isinstance(x, dict))
+    ids = Counter(x.get("id") for x in practice if isinstance(x, dict) and isinstance(x.get("id"), str) and x["id"])
     launchable = Counter(x["skill_id"] for x in practice if isinstance(x, dict)
-                         and x.get("id") and ids[x["id"]] == 1
-                         and x.get("skill_id") in known and x.get("format") == "single")
+                         and isinstance(x.get("id"), str) and x["id"] and ids[x["id"]] == 1
+                         and isinstance(x.get("skill_id"), str) and x["skill_id"] in known and x.get("format") == "single")
     protocol_ids = Counter(x.get("id") for x in protocol if isinstance(x, dict))
     paths = defaultdict(lambda: defaultdict(set))
     for item in protocol:
-        if not isinstance(item, dict) or not item.get("id") or protocol_ids[item["id"]] != 1:
+        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"] or protocol_ids[item["id"]] != 1:
             continue
         skill = item.get("skill_id")
-        if skill not in known:
+        if not isinstance(skill, str) or skill not in known:
             continue
         mapping = protocol_item(item)
         if mapping:
@@ -78,7 +79,7 @@ def domain_report(report, practice, protocol, protocol_item):
     repair_ready = set()
     for (skill, _), roles in paths.items():
         d, i, r = (roles[k] for k in ("diagnostic", "intervention", "retest"))
-        if len(d) >= 2 and len(i) >= 1 and len(r) >= 2 and len(d | i | r) == len(d)+len(i)+len(r):
+        if route_possible(roles, {"diagnostic":2,"intervention":1,"retest":2}):
             repair_ready.add(skill)
     domains = defaultdict(lambda: {"skills": 0, "lesson_covered": 0, "launchable_practice_covered": 0,
                                     "independent_check_covered": 0, "six_families_covered": 0,

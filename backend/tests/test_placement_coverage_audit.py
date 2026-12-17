@@ -42,3 +42,16 @@ def test_domain_inventory_requires_launchable_practice_and_distinct_repair_famil
     assert domain_report(summary, practice, protocol, lambda item: item)["domains"]["coding"]["repair_path_covered"] == 0
     practice[0]["format"] = "coding"
     assert domain_report(summary, practice, protocol, lambda item: item)["domains"]["coding"]["launchable_practice_covered"] == 0
+
+
+def test_domain_audit_tolerates_malformed_ids_and_finds_feasible_subset():
+    from scripts.audit_placement_coverage import domain_report
+    skill="coding.variables"
+    summary=summarize([skill],[],[],[],lambda _:None)
+    protocol=[{"id":str(n),"skill_id":skill,"role":role,"family":family,
+               "discriminator":"copy"} for n,(role,family) in enumerate([
+                   ("diagnostic","shared"),("diagnostic","a"),("diagnostic","b"),
+                   ("intervention","shared"),("retest","c"),("retest","d")])]
+    result=domain_report(summary,[{"id":[]},{"id":"x","skill_id":[]}],
+                         protocol+[{"id":{}}],lambda x:x)
+    assert result["domains"]["coding"]["repair_path_covered"]==1
