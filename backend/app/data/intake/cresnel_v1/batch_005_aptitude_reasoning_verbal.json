@@ -1,0 +1,926 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.aptitude.percentage.fundamentals.01.v1",
+      "base_lesson_id": "aptitude.percentage.fundamentals.01",
+      "base_content_version": 2,
+      "base_blob_sha": "b7fcc6c2925016d255d468398c0fb7d2257eab12",
+      "skill_id": "aptitude.percentage_fundamentals",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Find the base first",
+      "objective": "Calculate a percentage of a stated base.",
+      "example": {
+        "language": "conceptual",
+        "expected": "30",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A full tank represents 100 percent."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Divide the base into 100 equal parts."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What is 15% of 200?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "One percent is 2; fifteen parts make 30."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not divide by 15 instead of 100."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Try 25% of 200."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Percentage always needs a specified base."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is 15% of 200?",
+        "options": [
+          "15",
+          "30",
+          "185"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Find one percent first.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "200 × 15 / 100 = 30.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "wrong_percent_base",
+          "trigger": "Learner selects a response consistent with wrong percent base",
+          "repair": "Identify the entire quantity before calculating the part."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Try 25% of 200.",
+        "expected": "50",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.profit_loss.01.v1",
+      "base_lesson_id": "aptitude.profit_loss.01",
+      "base_content_version": 2,
+      "base_blob_sha": "4b089b8efb33e0f08b24ae33946dcb721db3f996",
+      "skill_id": "aptitude.profit_loss",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Compare selling price with cost",
+      "objective": "Calculate profit percentage relative to original cost.",
+      "example": {
+        "language": "conceptual",
+        "expected": "25%",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A shopkeeper buys an item and sells it for more."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Profit equals selling price minus cost."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Cost is 200 and selling price is 250. What is profit percent?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The profit is 50; divide by cost 200 and multiply by 100."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Dividing by selling price instead computes a different measure."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the selling price to 240."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Profit percentage uses cost as its denominator."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Cost is 200 and selling price is 250. What is profit percent?",
+        "options": [
+          "20%",
+          "25%",
+          "50%"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use 200 as the denominator.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "50 / 200 × 100 = 25%.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "selling_denominator",
+          "trigger": "Learner selects a response consistent with selling denominator",
+          "repair": "Highlight cost as the reference base."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the selling price to 240.",
+        "expected": "20%",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.compound_interest.01.v1",
+      "base_lesson_id": "aptitude.compound_interest.01",
+      "base_content_version": 2,
+      "base_blob_sha": "fee0f66f2ffe11a57d82a12156d031a11c0b51f0",
+      "skill_id": "aptitude.compound_interest",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Interest grows the next base",
+      "objective": "Trace two annual compounding periods.",
+      "example": {
+        "language": "conceptual",
+        "expected": "1210",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A savings balance grows at the end of each year."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Next year's interest uses the updated balance."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "What is the final amount of 1000 at 10% annually for two years?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Year one ends at 1100; year two adds 110."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Adding 100 twice is simple interest, not compound interest."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the annual rate to 20%."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Compound growth multiplies the current balance each period."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "What is the final amount of 1000 at 10% annually for two years?",
+        "options": [
+          "1200",
+          "1210",
+          "1100"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Use 1100 for the second year's base.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "1100 × 1.1 = 1210.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "compound_fixed_base",
+          "trigger": "Learner selects a response consistent with compound fixed base",
+          "repair": "Show the changing balance beside the fixed principal."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the annual rate to 20%.",
+        "expected": "1440",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.combined_work.01.v1",
+      "base_lesson_id": "aptitude.combined_work.01",
+      "base_content_version": 1,
+      "base_blob_sha": "64496a1551446765380f54121221e2736e885d6a",
+      "skill_id": "aptitude.combined_work",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Combine rates, not times",
+      "objective": "Calculate completion time for identical workers.",
+      "example": {
+        "language": "conceptual",
+        "expected": "4",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "One person fills a fixed number of boxes."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Identical independent workers contribute equal rates."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "One worker needs 12 days. Three together need how many days?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The job needs 12 worker-days; three workers finish in four days."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Multiplying days by worker count reverses the relationship."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the worker count to four."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "With equal constant rates, time = worker-days / workers."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "One worker needs 12 days. Three together need how many days?",
+        "options": [
+          "36",
+          "4",
+          "9"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Divide 12 worker-days by three.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "12 / 3 = 4.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "add_times",
+          "trigger": "Learner selects a response consistent with add times",
+          "repair": "Compare the total work and the daily team rate."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the worker count to four.",
+        "expected": "3",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.relative_speed.01.v1",
+      "base_lesson_id": "aptitude.relative_speed.01",
+      "base_content_version": 1,
+      "base_blob_sha": "dbcf842a0f30cbde4c1ee6550cb4e423490f6e2a",
+      "skill_id": "aptitude.relative_speed",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Close the distance together",
+      "objective": "Compute meeting time for opposite-direction travel.",
+      "example": {
+        "language": "conceptual",
+        "expected": "2 hours",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Two cyclists move toward each other."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Both movements reduce the remaining gap."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "They are 120 km apart at speeds 20 and 40 km/h. When do they meet?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Closing speed is 60 km/h; divide 120 by 60."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Subtracting speeds is appropriate for same-direction pursuit, not this setup."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Increase the separation to 180 km."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "For opposing motion along a line, add speeds."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "They are 120 km apart at speeds 20 and 40 km/h. When do they meet?",
+        "options": [
+          "2 hours",
+          "6 hours",
+          "3 hours"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Add the two speeds.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "120 / (20+40) = 2 hours.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "subtract_opposite_speed",
+          "trigger": "Learner selects a response consistent with subtract opposite speed",
+          "repair": "Trace the shrinking gap from both ends."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Increase the separation to 180 km.",
+        "expected": "3 hours",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.probability.01.v1",
+      "base_lesson_id": "aptitude.probability.01",
+      "base_content_version": 2,
+      "base_blob_sha": "10a63f428dac138003d26eb32d4aba19b9f5c02b",
+      "skill_id": "aptitude.probability",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Count favorable outcomes",
+      "objective": "Calculate uniform single-draw probability.",
+      "example": {
+        "language": "conceptual",
+        "expected": "1/4",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A bag contains distinguishable balls."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Each ball is equally likely to be drawn."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "There are 3 red and 9 blue balls. Probability of red?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "There are 12 equally likely outcomes; three are favorable."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Using only blue balls in the denominator ignores favorable outcomes."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the blue count to 3."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Probability = favorable count / total count."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "There are 3 red and 9 blue balls. Probability of red?",
+        "options": [
+          "1/3",
+          "1/4",
+          "3/4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count all 12 balls.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "3/12 simplifies to 1/4.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "exclude_favorable",
+          "trigger": "Learner selects a response consistent with exclude favorable",
+          "repair": "Group every possible outcome before selecting favorable ones."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the blue count to 3.",
+        "expected": "1/2",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.aptitude.hcf_lcm.01.v1",
+      "base_lesson_id": "aptitude.hcf_lcm.01",
+      "base_content_version": 2,
+      "base_blob_sha": "0bd5b3993b093984a6c266edde96daab06398571",
+      "skill_id": "aptitude.hcf_lcm",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Find the greatest shared divisor",
+      "objective": "Use the Euclidean remainder method to calculate GCD.",
+      "example": {
+        "language": "conceptual",
+        "expected": "6",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Two ribbons need to be cut into equal largest pieces."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A common divisor divides both lengths exactly."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Find the GCD of 18 and 24."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "24 mod 18 = 6; 18 mod 6 = 0, so the GCD is 6."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "The least common multiple is a different question."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change 24 to 30."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "When the remainder is zero, the final nonzero divisor is the GCD."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Find the GCD of 18 and 24.",
+        "options": [
+          "3",
+          "6",
+          "72"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Repeat division with the remainder.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "6 divides both, and the Euclidean method yields 6.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "gcd_lcm_confusion",
+          "trigger": "Learner selects a response consistent with gcd lcm confusion",
+          "repair": "Contrast a divisor that fits both with a multiple of both."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change 24 to 30.",
+        "expected": "6",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.reasoning.number_series.01.v1",
+      "base_lesson_id": "reasoning.number_series.01",
+      "base_content_version": 2,
+      "base_blob_sha": "4c7a20115b1bbc5ca93e364d15bf884d161accdc",
+      "skill_id": "reasoning.series",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Measure the gap between terms",
+      "objective": "Extend a sequence when its constant difference is specified.",
+      "example": {
+        "language": "conceptual",
+        "expected": "16",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine stepping forward by equal distances."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Adjacent terms in an arithmetic sequence differ by the same amount."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "For 4, 7, 10, 13, what comes next under the constant-difference rule?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Every gap is 3; add 3 to 13."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A short sequence can have other rules unless the pattern is specified."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the difference to 5, starting at 4."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "An arithmetic sequence adds a fixed difference."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "For 4, 7, 10, 13, what comes next under the constant-difference rule?",
+        "options": [
+          "15",
+          "16",
+          "17"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Compute 7 − 4.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "13+3=16.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "count_terms_as_steps",
+          "trigger": "Learner selects a response consistent with count terms as steps",
+          "repair": "Count gaps rather than the number of terms."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the difference to 5, starting at 4.",
+        "expected": "24",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.reasoning.direction_sense.01.v1",
+      "base_lesson_id": "reasoning.direction_sense.01",
+      "base_content_version": 2,
+      "base_blob_sha": "bbaf980038a54aba3651095b833041ab4482e79b",
+      "skill_id": "reasoning.direction_sense",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Keep horizontal and vertical positions separate",
+      "objective": "Trace final displacement on a coordinate grid.",
+      "example": {
+        "language": "conceptual",
+        "expected": "3 m",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine walking along city blocks."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "East increases x, west decreases x, north increases y."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Walk 8 m east, 3 north, then 5 west. How far east are you?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The position becomes (8,0), (8,3), then (3,3)."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Total path length is not displacement along an axis."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the west movement to 2 m."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Combine signed steps on each axis independently."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Walk 8 m east, 3 north, then 5 west. How far east are you?",
+        "options": [
+          "16 m",
+          "3 m",
+          "8 m"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Subtract west from east.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "8−5=3 m east.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "distance_displacement",
+          "trigger": "Learner selects a response consistent with distance displacement",
+          "repair": "Display the route and net position separately."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the west movement to 2 m.",
+        "expected": "6 m",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.verbal.sentence_correction.01.v1",
+      "base_lesson_id": "verbal.sentence_correction.01",
+      "base_content_version": 2,
+      "base_blob_sha": "74c06201b165a674e716d01238478550db031a02",
+      "skill_id": "verbal.sentence_correction",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Find the actual subject",
+      "objective": "Choose the verb that agrees with the head noun.",
+      "example": {
+        "language": "conceptual",
+        "expected": "is",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A sentence may contain several nouns before the verb."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "In 'the box of pens', box is the head noun."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Choose: The box of pens ___ ready."
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Box is singular, so the verb is is."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Pens is inside the of-phrase; it does not control agreement."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Replace box with boxes."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Find the head noun before choosing the verb."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Choose: The box of pens ___ ready.",
+        "options": [
+          "are",
+          "is",
+          "am"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Ignore the intervening of-phrase.",
+          "Trace the shown quantities before choosing."
+        ],
+        "explanation": "The singular subject box takes is.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "nearest_noun_agreement",
+          "trigger": "Learner selects a response consistent with nearest noun agreement",
+          "repair": "Mark the head noun and separate the modifying phrase."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Replace box with boxes.",
+        "expected": "are",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}
