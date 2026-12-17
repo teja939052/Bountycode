@@ -5,6 +5,7 @@ import api, { companyMocksApi } from "../services/api";
 import { mapCompanyMockCatalog } from "./companyMockCatalog";
 import Spinner from "../components/ui/Spinner";
 import CelebrationOverlay from "../components/CelebrationOverlay";
+import CodingWorkspace from "../components/practice-universal/CodingWorkspace";
 import {
   Clock,
   CheckCircle,
@@ -34,6 +35,22 @@ const DURATION_OPTIONS = [
   { value: 45, label: "45 min" },
   { value: 60, label: "60 min" },
 ];
+
+const SUPPORTED_LANGUAGES = ["python", "c", "cpp", "java"];
+
+function starterForLanguage(question, selectedLanguage) {
+  const starter = question?.starter_code;
+  if (typeof starter === "string") return starter;
+  if (!starter || typeof starter !== "object") return "";
+  return starter[selectedLanguage] || starter.python || starter.c || starter.cpp || starter.java || "";
+}
+
+function visibleCases(question) {
+  return (question?.examples || []).map((example) => ({
+    input: String(example?.input ?? ""),
+    expected: String(example?.output ?? example?.expected ?? ""),
+  }));
+}
 
 function CountdownTimer({ totalSeconds, onTimeUp, isActive }) {
   const [remaining, setRemaining] = useState(totalSeconds);
@@ -677,7 +694,7 @@ export default function MockOA() {
                       disabled={submittedAnswers[currentQ] !== undefined}
                       className="rounded-lg border border-black/10 bg-white px-3 py-2 text-xs"
                     >
-                      {["python", "javascript", "typescript", "java", "cpp", "c"].map((item) => (
+                      {SUPPORTED_LANGUAGES.map((item) => (
                         <option key={item} value={item}>{item}</option>
                       ))}
                     </select>
@@ -698,25 +715,45 @@ export default function MockOA() {
                       Constraints: {Array.isArray(q.constraints) ? q.constraints.join(" · ") : q.constraints}
                     </p>
                   )}
-                  <textarea
-                    value={codeDrafts[q.id] || ""}
-                    onChange={(event) => setCodeDrafts((prev) => ({ ...prev, [q.id]: event.target.value }))}
-                    disabled={submittedAnswers[currentQ] !== undefined}
-                    spellCheck={false}
-                    rows={16}
-                    placeholder={language === "python" ? "def solve():\n    # Write your solution\n    pass" : "// Write your solution"}
-                    className="w-full rounded-xl border border-black/10 bg-slate-950 p-4 font-mono text-sm text-slate-100 focus:border-cyber-blue focus:outline-none"
+                  <CodingWorkspace
+                    configuration={{
+                      questionId: q.id,
+                      draftId: `${testId}:${q.id}`,
+                      starterCode: starterForLanguage(q, language),
+                      language,
+                      lockLanguage: true,
+                      testCases: visibleCases(q),
+                      problemTitle: q.title || "Company coding question",
+                      problemStatement: q.description || q.question || "",
+                      constraints: Array.isArray(q.constraints) ? q.constraints : q.constraints ? [q.constraints] : [],
+                      examples: (q.examples || []).map((example) => ({
+                        input: String(example?.input ?? ""),
+                        output: String(example?.output ?? example?.expected ?? ""),
+                      })),
+                      functionName: q.function_name,
+                      difficulty: q.difficulty || "medium",
+                      hints: [],
+                      maxAttempts: submittedAnswers[currentQ] !== undefined ? 0 : undefined,
+                    }}
+                    studentState={{ attempts: 0, hintsUsed: 0, timeSpentSeconds: timeTaken }}
+                    onSubmit={(submission) => {
+                      setCodeDrafts((prev) => ({ ...prev, [q.id]: submission.code }));
+                    }}
+                    onVerifiedSubmit={async ({ code, language: submittedLanguage }) => {
+                      const data = await companyMocksApi.submitAnswer(testId, {
+                        question_id: q.id,
+                        code,
+                        language: submittedLanguage,
+                        time_spent_seconds: timeTaken,
+                      });
+                      setAnswers((prev) => ({ ...prev, [currentQ]: code }));
+                      setSubmittedAnswers((prev) => ({ ...prev, [currentQ]: data }));
+                      setShowExplanation((prev) => ({ ...prev, [currentQ]: true }));
+                      return { score: data.score, passed: data.is_correct, results: [] };
+                    }}
+                    onHint={() => undefined}
+                    onComplete={() => undefined}
                   />
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                    <span className="text-[11px] text-gray-500">Submitted code is graded against server-side hidden test cases.</span>
-                    <button
-                      onClick={submitAnswer}
-                      disabled={loading || submittedAnswers[currentQ] !== undefined}
-                      className="btn-primary flex items-center gap-2"
-                    >
-                      {loading ? <Spinner size="sm" className="text-space-void" /> : <><CheckCircle size={16} /> Submit solution</>}
-                    </button>
-                  </div>
                 </div>
                 {submittedAnswers[currentQ] && (
                   <div className={`card mb-4 ${submittedAnswers[currentQ].is_correct ? "border-cyber-green/20" : "border-cyber-red/20"}`}>

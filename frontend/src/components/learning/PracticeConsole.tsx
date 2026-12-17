@@ -3,6 +3,7 @@ import Editor from "@monaco-editor/react";
 import { Play, RotateCcw, Loader2, Terminal, ExternalLink, Code2 } from "lucide-react";
 import api from "../../services/api";
 import { useBrowserRuntime } from "../../hooks/useBrowserRuntime";
+import { browserCompilerEnabled, runBrowserCode } from "../../services/browserCompiler";
 
 const LANGS = [
   { id: "c", label: "C", monaco: "c" },
@@ -71,8 +72,8 @@ export default function PracticeConsole({
     setOutput("");
     setError("");
     try {
-      if (isBrowserNative(lang)) {
-        const result = await browserExecute(lang, code, "", 10000);
+      if (browserCompilerEnabled(lang) || isBrowserNative(lang)) {
+        const result = browserCompilerEnabled(lang) ? await runBrowserCode(lang, code) : await browserExecute(lang, code, "", 10000);
         if (result.success) {
           const out = result.stdout || "(no output)";
           setOutput(out);
