@@ -15,7 +15,7 @@ export function QueryProvider({ children }: { children: ReactNode }) {
   }, [userId]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider key={userId??"anonymous"} client={queryClient}>
       {children}
       {ReactQueryDevtools && <Suspense fallback={null}><ReactQueryDevtools initialIsOpen={false}/></Suspense>}
     </QueryClientProvider>

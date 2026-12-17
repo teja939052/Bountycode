@@ -28,7 +28,7 @@ let sessionEpoch=0;
 export function getSupabaseSessionEpoch(){return sessionEpoch;}
 function advanceSession(){sessionEpoch++;refreshPending=null;}
 if(typeof window!=="undefined")window.addEventListener("storage",event=>{
-  if(event.key!==storageKey&&event.key!==null)return;
+  if(!isSupabaseGoogle||(event.key!==storageKey&&event.key!==null))return;
   cached=null;advanceSession();
   window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:true}}));
 });

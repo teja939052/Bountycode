@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import {queryClient} from "../services/queryClient";
 import { authApi } from "../services/api/auth.ts";
 import { API_BASE, setAuthToken, invalidateApiSession } from "../services/api/request.ts";
 import { isSupabaseAuth, hasSupabaseSession, getSupabaseAccessToken, syncAppProfile } from "../services/auth/supabaseClient";
@@ -20,10 +21,10 @@ const useAuthStore = create<AuthState>((set) => ({
   user: null,
   loading: true,
 
-  invalidateSession:()=>{authEpoch++;pendingLoad=null;invalidateApiSession();setAuthToken(null);set({user:null,loading:true});},
+  invalidateSession:()=>{authEpoch++;pendingLoad=null;invalidateApiSession();queryClient.clear();setAuthToken(null);set({user:null,loading:true});},
 
   setAuth: (user, token) => {
-    authEpoch++;pendingLoad=null;invalidateApiSession();
+    authEpoch++;pendingLoad=null;invalidateApiSession();queryClient.clear();
     set({ user, loading: false });
     if (token) {
       setAuthToken(token);
@@ -31,8 +32,10 @@ const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: async () => {
-    authEpoch++;pendingLoad=null;invalidateApiSession();
+    authEpoch++;pendingLoad=null;invalidateApiSession();queryClient.clear();
     const pending=authApi.logout();
+    // Sign-out may synchronously publish a session change and start hydration.
+    authEpoch++;pendingLoad=null;
     setAuthToken(null);
     set({user:null,loading:false});
     try{await pending}catch{/* local state is already cleared */}
@@ -48,7 +51,7 @@ const useAuthStore = create<AuthState>((set) => ({
           const {user,token}=await syncAppProfile(true);
           if(current()){setAuthToken(token);set({user,loading:false});}
         }catch{
-          if(current()){setAuthToken(null);set({user:null,loading:false});}
+          if(current()){queryClient.clear();setAuthToken(null);set({user:null,loading:false});}
         }
         return;
       }
