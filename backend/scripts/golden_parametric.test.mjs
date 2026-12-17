@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generate} from "./golden_parametric.mjs";
-test("seventy-six deterministic unpublished review batches with unique prompts",()=>{
+test("ninety-six deterministic unpublished review batches with unique prompts",()=>{
  const all=generate().flatMap(b=>b.questions);
- assert.equal(all.length,1520);
- assert.equal(new Set(all.map(q=>q.id)).size,1520);
- assert.equal(new Set(all.map(q=>q.question)).size,1520);
- assert.equal(new Set(all.map(q=>q.family)).size,76);
+ assert.equal(all.length,1920);
+ assert.equal(new Set(all.map(q=>q.id)).size,1920);
+ assert.equal(new Set(all.map(q=>q.question)).size,1920);
+ assert.equal(new Set(all.map(q=>q.family)).size,96);
  assert.deepEqual(generate(),generate());
  for(const q of all){
   assert.equal(q.options[q.correct_index],q.correct_answer);
@@ -98,12 +98,72 @@ test("aptitude, reasoning and verbal extensions retain distinct formative famili
 
 
 test("core CS extensions remain formative and quarantined",()=>{
- const fresh=generate().slice(56);
+ const fresh=generate().slice(56,76);
  assert.equal(fresh.length,20);
  assert.equal(fresh.flatMap(b=>b.questions).length,400);
  for(const q of fresh.flatMap(b=>b.questions)){
   assert.equal(q.assessment_only,false);
   assert.equal(q.serving_status,"UNPUBLISHED");
   assert.deepEqual(q.companies,[]);
+ }
+});
+
+
+// Independent reference calculations use displayed problem data, not the generator's oracle field.
+function referenceAnswer(q){
+ const cells=Object.fromEntries(q.proposed_practice_visuals.neutral.cells.map(c=>[c.label,c.value]));
+ const numbers=s=>s.split(", ").map(Number);
+ const n=k=>Number(cells[k]);
+ const family=q.family.replace("parametric:","");
+ switch(family){
+  case "lower-bound-first":return String(numbers(cells.Array).filter(x=>x<n("Target")).length);
+  case "bubble-inversion-swaps":{
+   const a=numbers(cells.Input);let swaps=0;
+   for(let i=1;i<a.length;i++){let j=i;while(j>0&&a[j-1]>a[j]){[a[j-1],a[j]]=[a[j],a[j-1]];j--;swaps++;}}
+   return String(swaps);
+  }
+  case "dfs-branch-order":{
+   const edges=cells.Edges.split(", ").map(e=>e.split("-").map(Number)),seen=new Set(),stack=[n("Start")];
+   while(stack.length){const v=stack.pop();if(seen.has(v))continue;seen.add(v);const next=edges.flatMap(([a,b])=>a===v?[b]:b===v?[a]:[]).sort((a,b)=>b-a);stack.push(...next);}
+   return [...seen].join(", ");
+  }
+  case "queen-diagonal-conflict":{
+   const [r,c]=cells["Queen A"].split(",").map(Number),[s,d]=cells["Queen B"].split(",").map(Number);
+   return r+c===s+d||r-c===s-d?"Diagonal conflict":"No conflict";
+  }
+  case "heap-second-minimum":{const a=numbers(cells.Inserted);a.splice(a.indexOf(Math.min(...a)),1);return String(Math.min(...a));}
+  case "linked-list-reverse-prefix":{const a=numbers(cells.List),k=n("Prefix length");for(let i=0;i<Math.floor(k/2);i++)[a[i],a[k-1-i]]=[a[k-1-i],a[i]];return a.join(", ");}
+  case "python-alias-append":{const match=q.question.match(/b\.append\((\d+)\); c\.append\((\d+)\)/);return cells["a initially"]+", "+match[1]+" | "+cells["a initially"]+", "+match[2];}
+  case "c-bit-clear":{const bits=n("x").toString(2).split("").reverse();bits[n("Bit index")]="0";return String(parseInt(bits.reverse().join(""),2));}
+  case "cpp-reference-copy":{const match=q.question.match(/r=(\d+); b=(\d+);/);return String(Number(match[1])+Number(match[2]));}
+  case "java-overload-widening":return q.question.match(/f\(long x\)\{return (\d+);\}/)[1];
+  case "pseudo-triangular-iterations":{const k=n("Outer iterations");return String(Array.from({length:k},(_,i)=>i+1).reduce((a,b)=>a+b,0));}
+  case "sql-having-threshold":return String(numbers(cells["Group sizes"]).reduce((a,b)=>a+Number(b>=n("Threshold")),0));
+  case "sql-null-three-valued":return String(cells.Values.split(", ").filter(v=>v!=="NULL"&&Number(v)!==n("Target")).length);
+  case "normalization-update-count":return cells.Customers;
+  case "index-comparison-count":{let size=n("Keys"),count=0;while(size>0){size=Math.floor(size/2);count++;}return String(count);}
+  case "weighted-group-mean":{const [a,x]=cells.A.split(" × ").map(Number),[b,y]=cells.B.split(" × ").map(Number);return String(x+(y-x)*b/(a+b));}
+  case "reasoning-contrapositive":return q.question.match(/badge\. (\w+) did not/)[1]+" did not qualify.";
+  case "verbal-qualified-inference":return cells["Survey completions"]+" participants completed the optional survey.";
+  case "sjf-nonpreemptive-wait":{const [a,...others]=numbers(cells["Bursts A,B,C"]);return String(others.filter(b=>b<a).reduce((x,y)=>x+y,0));}
+  case "direct-mapped-cache-index":{const bits=Math.log2(n("Lines"));return String(parseInt(n("Block").toString(2).slice(-bits),2));}
+  default:throw Error("Unknown depth family: "+family);
+ }
+}
+test("depth expansion has 400 reference-checked formative candidates and honest draft difficulty",()=>{
+ const fresh=generate().slice(76),questions=fresh.flatMap(b=>b.questions);
+ assert.equal(fresh.length,20);
+ assert.equal(questions.length,400);
+ assert.equal(questions.filter(q=>q.difficulty==="medium").length,280);
+ assert.equal(questions.filter(q=>q.difficulty==="easy").length,120);
+ for(const batch of fresh){
+  assert.ok(new Set(batch.questions.map(q=>q.correct_answer)).size>1);
+  for(const q of batch.questions){
+   assert.equal(q.correct_answer,referenceAnswer(q),q.id);
+   assert.equal(q.estimated_minutes,q.difficulty==="medium"?5:3);
+   assert.equal(q.candidate_binding.estimated_minutes,q.estimated_minutes);
+   assert.equal(q.proposed_practice_visuals.review_status,"UNVERIFIED");
+   assert.deepEqual(q.companies,[]);
+  }
  }
 });
