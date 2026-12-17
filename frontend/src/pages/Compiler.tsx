@@ -4,6 +4,8 @@ import api from "../services/api";
 import Editor from "@monaco-editor/react";
 import CelebrationOverlay from "../components/CelebrationOverlay";
 import AlgorithmVisualizer from "../components/AlgorithmVisualizer";
+import CodeTracer from "../components/learning/CodeTracer";
+import {normalizeTrace} from "../utils/tracePresentation.mjs";
 import { playSound } from "../utils/soundEffects";
 import { useCompilerQueue } from "../hooks/useCompilerQueue";
 import { browserCompilerEnabled, runBrowserCode, runBrowserTests } from "../services/browserCompiler";
@@ -238,6 +240,11 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   const [viewMode, setViewMode] = useState("editor"); // "editor" | "visualizer"
   const [traceData, setTraceData] = useState<TraceData | null>(null);
   const [traceLoading, setTraceLoading] = useState(false);
+  const traceEpoch = useRef(0);
+  useEffect(() => {
+    traceEpoch.current++; setTraceData(null); setTraceLoading(false);
+    return () => {traceEpoch.current++};
+  }, [code, language, stdin]);
 
   // Editor settings
   const [fontSize, setFontSize] = useState(14);
@@ -465,36 +472,31 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
   };
 
   const handleTraceCode = async () => {
+    if (traceLoading || !code.trim()) return;
+    const epoch = ++traceEpoch.current;
     setTraceLoading(true);
     setError(null);
     try {
       const data = await api.traceCompilerCode({ code, language, stdin });
-      if (data.success && (data.source === "ai_trace" || (["ast_trace","runtime_trace"].includes(data.source) && data.execution_verified === true))) {
+      if (epoch !== traceEpoch.current) return;
+      const normalized = normalizeTrace(data, code.split("\n").length);
+      // The common review component handles syntax errors and static structure.
+      if (normalized.steps.length || normalized.diagnostic) {
         setTraceData(data);
         setViewMode("visualizer");
         setActiveTab("console");
-        setStatusNote(
-          data.source === "ai_trace"
-            ? "Illustrative AI analysis — not verified execution"
-            : "Recorded execution events; completeness may be limited"
-        );
-        playSound.badge();
+        setStatusNote(normalized.message);
       } else {
-        playSound.error();
         setTraceData(null);
-        setError({ message: data.error || (data.status === "queued" ? "Trace queued; no execution result has been returned yet." : "No verified or illustrative trace available"), type: "runtime" });
+        setError({ message: normalized.message, type: "runtime" });
         setActiveTab("console");
       }
     } catch (err) {
-      playSound.error();
-      setError({
-        message: err.message,
-        type: "network",
-        explanation: err.error_explanation || null,
-      });
+      if (epoch !== traceEpoch.current) return;
+      setError({message: err instanceof Error ? err.message : "Analysis unavailable", type: "network"});
       setActiveTab("console");
     } finally {
-      setTraceLoading(false);
+      if (epoch === traceEpoch.current) setTraceLoading(false);
     }
   };
 
@@ -848,8 +850,7 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
       {/* Main Content: Resizable split or Visualizer */}
       {viewMode === "visualizer" ? (
            <div className="flex-1 overflow-y-auto p-4 bg-surface-base">
-          {traceData?.source === "ai_trace" && <p role="status" className="p-3 text-sm">Illustrative AI analysis. Values and predicted outputs are not recorded execution evidence.</p>}
-          <AlgorithmVisualizer traceData={traceData} code={code} language={language} />
+          {traceLoading?<p role="status">Opening code analysis…</p>:traceData?<><CodeTracer code={code} language={language} stdin={stdin} providedTrace={traceData}/>{normalizeTrace(traceData,code.split("\n").length).kind==="recorded"&&<AlgorithmVisualizer traceData={traceData} code={code} language={language}/>}</>:<p role="status">Request analysis to inspect the current source.</p>}
         </div>
       ) : (
         <div ref={splitRef} className="flex-1 flex flex-col md:flex-row overflow-hidden relative">

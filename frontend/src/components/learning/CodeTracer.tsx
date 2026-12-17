@@ -9,15 +9,15 @@ import "./cresnelReview.css";
 
 type Step={line:number|null;action:string;explanation:string;cells:{label:string;value:string}[]};
 type Trace={kind:string;source:string;steps:Step[];output:string|null;message:string;truncated?:boolean;diagnostic?:{line:number|null;message:string}};
-export default function CodeTracer({code,language="python",stdin="",className=""}:{code:string;language?:string;stdin?:string;className?:string}){
+export default function CodeTracer({code,language="python",stdin="",className="",providedTrace}:{code:string;language?:string;stdin?:string;className?:string;providedTrace?:unknown}){
  const [trace,setTrace]=useState<Trace|null>(null),[index,setIndex]=useState(0),[busy,setBusy]=useState(false);
  const [playing,setPlaying]=useState(false),[speed,setSpeed]=useState(1.5);
  const epoch=useRef(0);
  const lines=code.split("\n");
  useEffect(()=>{
-  epoch.current++;setTrace(null);setIndex(0);setPlaying(false);setBusy(false);
+  epoch.current++;setTrace(providedTrace===undefined?null:normalizeTrace(providedTrace,code.split("\n").length));setIndex(0);setPlaying(false);setBusy(false);
   return()=>{epoch.current++};
- },[code,language,stdin]);
+ },[code,language,stdin,providedTrace]);
  async function requestTrace(){
   const run=++epoch.current;
   setTrace(null);setIndex(0);setPlaying(false);setBusy(true);
@@ -50,6 +50,6 @@ export default function CodeTracer({code,language="python",stdin="",className=""
   <TraceControls index={index} length={steps.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={move} onReset={()=>move(0)} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setIndex(0);setPlaying(true)}}}/>
   {trace?.truncated&&<p className="cr-note">Only the first 200 events are displayed.</p>}
   {trace?.kind==="recorded"&&trace.output!==null&&<div className="cr-result"><strong>Reported runtime output</strong><pre>{trace.output||"(empty)"}</pre></div>}
-  <button type="button" disabled={busy} onClick={()=>void requestTrace()}>{trace?"Request another trace":"Request analysis"}</button>
+  {providedTrace===undefined&&<button type="button" disabled={busy||!code.trim()} onClick={()=>void requestTrace()}>{trace?"Request another trace":"Request analysis"}</button>}
  </section>
 }

@@ -29,7 +29,7 @@ export function normalizeTrace(raw,lineCount){
   const cells=!staticAnalysis&&vars&&typeof vars==="object"&&!Array.isArray(vars)?Object.entries(vars).slice(0,12).map(([label,v])=>({label:label.slice(0,80),value:valueText(v)})):[];
   steps.push({line,action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells});
  }
- const complete=recorded&&raw.complete===true&&raw.steps.length<=200;
+ const complete=recorded&&raw.complete===true&&raw.truncated!==true&&raw.steps.length<=200;
  return {kind:recorded?"recorded":staticAnalysis?"static":"illustrative",source:raw.source,steps,
   output:recorded&&typeof (raw.stdout??raw.output)==="string"?clean(raw.stdout??raw.output,12000):null,
   message:recorded?(complete?"Recorded execution events.":"Recorded events; completeness has not been established."):staticAnalysis?"Static source structure — not execution order or runtime values.":"Illustrative AI analysis — not measured execution, output or proof of correctness.",
