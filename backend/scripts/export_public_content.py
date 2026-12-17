@@ -196,7 +196,7 @@ def pack(items, output):
                 raise ValueError("Invalid or duplicate public object")
             seen.add((kind,identity))
             shard = kind + "-" + hash_bytes(identity.encode("utf-8"))[:2]
-            entry = {"id":identity,"version":item["version"],"title":item["title"][:200],"skill_id":item["skill_id"],"hash":put(item)}
+            entry = {"id":identity,"version":item["version"],"title":item["title"].strip()[:200],"skill_id":item["skill_id"],"hash":put(item)}
             shards.setdefault(shard,[]).append(entry)
             catalog_entries.append({"kind":kind, **entry})
         manifest = {"schema":1,"shards":{k:put({"schema":1,"entries":v}) for k,v in sorted(shards.items())},"count":len(items)}
