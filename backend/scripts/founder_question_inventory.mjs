@@ -34,7 +34,7 @@ function domainFor(q,sourceDomain){
  return sourceDomain;
 }
 export function choiceStatus(q){
- if(q.options===undefined||q.options===null||(Array.isArray(q.options)&&q.options.length===0&&["coding_lab","coding","short_answer","exact_response","interview","behavioral","hr","coding_problem_specification"].includes(q.question_type??q.type)))return "not_choice";
+ if(q.options===undefined||q.options===null||(Array.isArray(q.options)&&q.options.length===0&&["coding_lab","coding","short_answer","exact_response","interview","behavioral","hr","coding_problem_specification","output_prediction","code_repair","debugging"].includes(q.question_type??q.type)))return "not_choice";
  const opts=Array.isArray(q.options)?q.options:obj(q.options)?Object.entries(q.options).sort(([a],[b])=>a.localeCompare(b)).map(([id,text])=>({id,text})):null;
  if(!opts||opts.length<2||opts.length>10)return "invalid_options";
  const labels=opts.map((x,i)=>obj(x)?x.id??String.fromCharCode(65+i):String.fromCharCode(65+i));
