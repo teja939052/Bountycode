@@ -48,15 +48,25 @@ def practice_review(q, row):
     if (not isinstance(verdict, dict) or verdict.get("status") != "accepted"
             or not isinstance(submission, dict) or not text(submission.get("operation_id"), 100)):
         return None
+    return project_choice_review(q, submission.get("option_id"), verdict.get("correct"))
+
+
+def project_choice_review(q, chosen, expected_correct):
+    """Internal projection; callers must first authorize a persisted formative answer."""
+    if (not isinstance(q, dict) or q.get("format") != "single"
+            or q.get("assessment_only") is True or "cognitive_protocol" in q
+            or "cognitive_check" in q or q.get("trust_status") != "TRUSTED"
+            or q.get("serving_status") != "PUBLISHED"):
+        return None
     options, key = q.get("options"), q.get("correct_index")
     if (not isinstance(options, list) or not 2 <= len(options) <= 10
             or not all(text(o, 4000) for o in options)
             or type(key) is not int or not 0 <= key < len(options)):
         return None
-    chosen = submission.get("option_id")
+
     if not isinstance(chosen, str) or chosen not in {str(i) for i in range(len(options))}:
         return None
-    if verdict.get("correct") is not (chosen == str(key)):
+    if expected_correct is not (chosen == str(key)):
         return None
     result = {"selected": {"id": chosen, "text": options[int(chosen)]},
               "correct": {"id": str(key), "text": options[key]}}
