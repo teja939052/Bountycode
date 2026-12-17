@@ -2,13 +2,17 @@ import {useEffect,useMemo,useRef,useState} from "react";
 import GuideCreature from "../GuideCreature";
 import {useCresnelVoice,CresnelVoiceSelect} from "../useCresnelVoice";
 import VisualState from "../VisualState";
+import SnapshotChanges from "../SnapshotChanges";
 import "./foundationVisual.css";
 import {Volume2} from "lucide-react";
 import TraceControls from "../TraceControls";
 import {clampCursor} from "../../../utils/learningTimeline.mjs";
 import {type Demo,type Language,LANGUAGES,LANGUAGE_LABELS,initialValues,updateControl,selectLanguage} from "./contracts";
 
-export default function FoundationDemo({demo,preferredLanguage}:{demo:Demo;preferredLanguage:string}){
+export default function FoundationDemo(props:{demo:Demo;preferredLanguage:string}){
+ return <FoundationSession key={JSON.stringify([props.demo.id,props.preferredLanguage])} {...props}/>;
+}
+function FoundationSession({demo,preferredLanguage}:{demo:Demo;preferredLanguage:string}){
  const [values,setValues]=useState(()=>initialValues(demo));
  const [language,setLanguage]=useState<Language>(()=>selectLanguage(preferredLanguage));
  const [position,setPosition]=useState(0);
@@ -45,6 +49,7 @@ export default function FoundationDemo({demo,preferredLanguage}:{demo:Demo;prefe
   <div className="flex flex-wrap items-center gap-2 border-b border-[#ccd3e1] pb-3"><button type="button" aria-pressed={mode==="teach"} className="rounded border px-3 py-2 text-sm" onClick={()=>{reset();setValues(initialValues(demo));setMode("teach")}}>Learn the idea</button><button type="button" aria-pressed={mode==="experiment"} disabled={mode==="teach"&&!last} className="rounded border px-3 py-2 text-sm disabled:opacity-40" onClick={()=>{reset();setMode("experiment")}}>Experiment</button></div>
   <div className="flex items-center justify-between gap-2"><span className="text-xs">Frame {index+1} of {frames.length}</span><span className="text-xs">{frame.title}</span></div>
   <VisualState cells={frame.cells} layout={frame.layout} output={frame.output} label="Illustrative simulation state"/>
+  {index>0&&!playing&&<details className="text-sm"><summary className="cursor-pointer py-2">Compare with the previous frame</summary><SnapshotChanges before={frames[index-1].cells} after={frame.cells}/></details>}
   <div className="foundation-narration flex items-center gap-3 p-3 text-sm leading-relaxed"><GuideCreature state={playing?"speaking":"idle"} className="w-12 shrink-0"/><p aria-live="polite"><strong>Cresnel: </strong>{frame.narration}</p></div>
   <TraceControls index={index} length={frames.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={i=>{setPlaying(false);setPosition(clampCursor(i,frames.length))}} onReset={reset} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setPosition(0);setPlaying(true)}}}/>
   {localVoice&&<label className="flex items-center gap-2 text-xs"><Volume2 size={15}/><input type="checkbox" checked={voice} onChange={e=>setVoice(e.target.checked)}/>Local voice</label>}
