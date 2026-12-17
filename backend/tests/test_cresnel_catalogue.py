@@ -106,7 +106,7 @@ def test_depth_curriculum_uses_source_specific_skill_mappings_and_labs():
         assert row["steps"][2]["prompt"] != row["assessment"]["questions"][0]["prompt"]
 
 
-def test_application_depth_drafts_are_worked_examples_not_unimplemented_labs():
+def test_application_depth_drafts_bind_only_implemented_labs():
     expected = {"dsa.heap.ops.01":"dsa.heap", "dsa.linked_list.reversal.01":"dsa.linked_list",
         "pseudocode.nested.01":"pseudocode.nested_iteration", "sql.group_by_having.01":"sql.group_by_aggregation",
         "sql.null_three_valued.01":"sql.where_filtering", "aptitude.mixtures.01":"aptitude.mixtures_alligation",
@@ -115,8 +115,9 @@ def test_application_depth_drafts_are_worked_examples_not_unimplemented_labs():
     for slug, skill in expected.items():
         row = rows[slug]
         assert row["skill_id"] == skill
-        assert row["teaching_mode"] == "worked_example"
+        is_lab = slug != "interview.problem_solving.01"
+        assert row["teaching_mode"] == ("interactive_lab" if is_lab else "worked_example")
         assert row["trust_status"] == "UNVERIFIED"
         assert row["publication_status"] == "UNPUBLISHED"
         assert row["steps"][2]["prompt"] != row["assessment"]["questions"][0]["prompt"]
-        assert "cresnel_lab" not in row["steps"][3]
+        assert bool(row["steps"][3].get("cresnel_lab")) == is_lab
