@@ -27,7 +27,7 @@ def summarize(skill_ids, lessons, practice, reserved, mapping_snapshot):
             continue
         kind, q = entries[0]
         skill = q.get("skill_id")
-        if skill not in known:
+        if not isinstance(skill, str) or skill not in known:
             issues["unknown_question_skill"] += 1
             continue
         row = rows[skill]
@@ -65,7 +65,7 @@ def domain_report(report, practice, protocol, protocol_item):
     launchable = Counter(x["skill_id"] for x in practice if isinstance(x, dict)
                          and isinstance(x.get("id"), str) and x["id"] and ids[x["id"]] == 1
                          and isinstance(x.get("skill_id"), str) and x["skill_id"] in known and x.get("format") == "single")
-    protocol_ids = Counter(x.get("id") for x in protocol if isinstance(x, dict))
+    protocol_ids = Counter(x["id"] for x in protocol if isinstance(x, dict) and isinstance(x.get("id"), str) and x["id"])
     paths = defaultdict(lambda: defaultdict(set))
     for item in protocol:
         if not isinstance(item, dict) or not isinstance(item.get("id"), str) or not item["id"] or protocol_ids[item["id"]] != 1:

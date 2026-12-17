@@ -158,7 +158,7 @@ async def answer(session,uid,mission_id,operation_id,encounter_id,option_id,vers
         raise HTTPException(409,"Repair evidence history requires reconciliation.")
     for h in history:
         if h["operation_id"]==str(operation_id):
-            if (h["encounter"],h["option"],h["version"])!=(str(encounter_id),option_id,version):
+            if (h["encounter"],h.get("option"),h["version"])!=(str(encounter_id),option_id,version):
                 raise HTTPException(409,"Operation already used")
             # A replay must not submit or expose another question.
             return _dto(row,mission,skill)
