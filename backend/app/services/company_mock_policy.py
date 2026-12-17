@@ -8,7 +8,7 @@ from .company_lens import relevance
 
 SIZES={5:10,10:20}
 
-def select_questions(items, company, weights, language, count):
+def select_questions(items, company, weights, language, count, *, prior_use=None):
     if count not in SIZES:
         raise ValueError("Unsupported practice size")
     ids=Counter(q.get("id") for q in items if isinstance(q,dict) and isinstance(q.get("id"),str))
@@ -30,12 +30,13 @@ def select_questions(items, company, weights, language, count):
             pool.append((q,rel))
     if len(pool)<count:
         return []
+    prior_use=prior_use or {}
     chosen=[]
     domains=Counter()
     skills=Counter()
     for _ in range(count):
         q,rel=min(pool,key=lambda x:(domains[x[0]["skill_id"].split(".",1)[0]],
-            skills[x[0]["skill_id"]],-weights[x[0]["skill_id"]],
+            skills[x[0]["skill_id"]],prior_use.get(x[0]["id"],0),-weights[x[0]["skill_id"]],
             x[1]!="source_company_tag",x[0]["id"]))
         pool.remove((q,rel))
         chosen.append({"id":q["id"],"version":q["version"],"skill_id":q["skill_id"]})

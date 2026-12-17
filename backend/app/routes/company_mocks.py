@@ -6,6 +6,7 @@ server-scored formative MCQ practice only. Coding and official hiring mocks
 remain unavailable until a reviewed reserved inventory and judge are certified.
 """
 from datetime import datetime, timezone, timedelta
+from collections import Counter
 from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
@@ -137,7 +138,12 @@ async def start(company:str,request:StartPractice,round_name:str|None=Query(None
     installed=set((await session.execute(select(Skill.name).where(Skill.is_active.is_(True)))).scalars().all())
     weights={k:v for k,v in weights.items() if k in installed}
     items=await find(session=session)
-    bindings=select_questions(items,company,weights,request.language,request.count)
+    past=(await session.execute(select(LearningSession.simulation_states).where(
+        LearningSession.user_id==uid(user),LearningSession.state==STATE,
+        LearningSession.content_version==VERSION).order_by(LearningSession.created_at.desc()).limit(100))).scalars().all()
+    use=Counter(x["id"] for old in past if isinstance(old,dict)
+        for x in old.get("bindings",[]) if isinstance(x,dict) and isinstance(x.get("id"),str))
+    bindings=select_questions(items,company,weights,request.language,request.count,prior_use=use)
     if not bindings:
         raise HTTPException(409,"Not enough released single-choice practice questions for this selection.")
     exposure={}

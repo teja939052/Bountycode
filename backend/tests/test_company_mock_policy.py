@@ -28,3 +28,11 @@ def test_deadline_and_unanswered_questions():
     assert remaining_seconds("bad",now)==0
     result=score_practice([{"id":"a"},{"id":"b"}],{"a":{"correct":True},"outside":{"correct":True}})
     assert result["score"]==50 and result["answered"]==1 and not result["mastery_credit"]
+
+
+def test_repeat_practice_prefers_less_used_questions_within_domain():
+    items=[q(i) for i in range(10)]
+    weights={"aptitude.percentages":1}
+    first=select_questions(items,"unified",weights,"python",5)
+    second=select_questions(items,"unified",weights,"python",5,prior_use={x["id"]:1 for x in first})
+    assert not ({x["id"] for x in first}&{x["id"] for x in second})

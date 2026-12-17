@@ -2,6 +2,9 @@ import {useEffect,useRef,useState} from "react";
 import {Link,useSearchParams} from "react-router-dom";
 import {timedPracticeApi,type TimedCompany,type TimedSession} from "../services/api/timedPractice";
 const label=(s:string)=>s.replaceAll("_"," ");
+const sessionKey="bountycode:timed-practice:last";
+const readSaved=()=>{try{return sessionStorage.getItem(sessionKey)}catch{return null}};
+const remember=(id:string|null)=>{try{if(id)sessionStorage.setItem(sessionKey,id);else sessionStorage.removeItem(sessionKey)}catch{}};
 export default function MockOA(){
  const [params]=useSearchParams(),[companies,setCompanies]=useState<TimedCompany[]>([]);
  const [company,setCompany]=useState(params.get("company")||"unified"),[role,setRole]=useState(params.get("role")||"");
@@ -9,12 +12,13 @@ export default function MockOA(){
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(""),[choice,setChoice]=useState<number|null>(null);
  const [remaining,setRemaining]=useState(0),[confirm,setConfirm]=useState(false),[retry,setRetry]=useState(0);
  const deadline=useRef(0),lock=useRef(false),epoch=useRef(0);
- const apply=(s:TimedSession)=>{deadline.current=performance.now()+1000*s.time_remaining_seconds;setRemaining(s.time_remaining_seconds);setSession(s);setChoice(null);setConfirm(false)};
+ const apply=(s:TimedSession)=>{deadline.current=performance.now()+1000*s.time_remaining_seconds;setRemaining(s.time_remaining_seconds);setSession(s);remember(s.session_id);setChoice(null);setConfirm(false)};
  useEffect(()=>{const e=++epoch.current;setLoading(true);setError("");Promise.all([timedPracticeApi.companies(),timedPracticeApi.active()]).then(([list,active])=>{
   if(e!==epoch.current)return;setCompanies(list.companies);
   const chosen=list.companies.find(c=>c.id===company)??list.companies[0];
   if(chosen){setCompany(chosen.id);setRole(chosen.roles.includes(role)?role:chosen.roles[0]||"")}
-  if(active.session_id!==null)apply(active);
+  if("status" in active)apply(active);
+  else {const saved=readSaved();if(saved) return timedPracticeApi.status(saved).then(s=>{if(e===epoch.current)apply(s)}).catch(()=>{if(e===epoch.current)remember(null)})}
  }).catch(e2=>{if(e===epoch.current)setError(e2 instanceof Error?e2.message:"Unable to open timed practice")}).finally(()=>{if(e===epoch.current)setLoading(false)});
  return()=>{epoch.current++};},[retry]);
  async function run(fn:()=>Promise<TimedSession>){
@@ -49,7 +53,7 @@ export default function MockOA(){
     {remaining===0&&<p role="status">Time ended. Checking server results. <button disabled={busy} className="underline" onClick={()=>void run(()=>timedPracticeApi.status(session.session_id))}>Refresh</button></p>}
     {confirm?<div className="rounded-lg border p-3"><p>Finish now? Unanswered questions count as zero.</p><div className="mt-2 flex flex-wrap gap-3"><button disabled={busy} className="rounded border p-3" onClick={()=>setConfirm(false)}>Keep practicing</button><button disabled={busy} className="rounded bg-emerald-800 p-3 text-white" onClick={()=>void run(()=>timedPracticeApi.complete(session.session_id))}>Confirm finish</button></div></div>:<button type="button" disabled={busy} className="rounded-lg border px-4 py-3 text-sm" onClick={()=>setConfirm(true)}>Finish practice</button>}
    </section>}
-   {session?.status==="completed"&&session.result&&<section className="space-y-4 rounded-xl border p-5"><p className="text-sm font-semibold">Practice result</p><p className="text-4xl font-semibold tabular-nums">{session.result.score}%</p><p>{session.result.correct} correct · {session.result.answered} answered · {session.result.total} total</p>{session.message&&<p role="status">{session.message}</p>}<p className="text-sm text-text-secondary">This is a formative practice score, not mastery credit or employer-certified readiness.</p><button className="rounded-lg border px-4 py-3" onClick={()=>{setSession(null);setError("");setChoice(null)}}>Choose another practice</button></section>}
+   {session?.status==="completed"&&session.result&&<section className="space-y-4 rounded-xl border p-5"><p className="text-sm font-semibold">Practice result</p><p className="text-4xl font-semibold tabular-nums">{session.result.score}%</p><p>{session.result.correct} correct · {session.result.answered} answered · {session.result.total} total</p>{session.message&&<p role="status">{session.message}</p>}<p className="text-sm text-text-secondary">This is a formative practice score, not mastery credit or employer-certified readiness.</p><button className="rounded-lg border px-4 py-3" onClick={()=>{setSession(null);remember(null);setError("");setChoice(null)}}>Choose another practice</button></section>}
   </>}
   <Link className="inline-block py-2 text-sm underline" to="/prepare?area=companies">Return to preparation</Link>
  </main>;

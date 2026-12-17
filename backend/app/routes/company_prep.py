@@ -141,12 +141,26 @@ async def company_questions(company:str,difficulty:str|None=Query(None),limit:in
     return {"company":key,"questions":questions,"count":len(questions),"difficulty":difficulty}
 
 @router.get("/{company}/readiness")
-async def company_readiness(company:str,user=Depends(get_current_user)):
-    bp=get_company_blueprint(company)
-    if not bp:
-        raise HTTPException(404,"Company blueprint not found")
-    return {"company":company,"readiness":"Not yet assessed","blueprint":bp.get("name",company),
-            "competencies":bp.get("competencies",[]),"suggested_study_plan":"Use the company preparation lens; readiness has not been measured."}
+async def company_readiness(company:str,role:str=Query(""),user=Depends(get_current_user)):
+    key=company_id(company)
+    bp=BLUEPRINTS.get(key)
+    if key!="unified" and not bp and key not in PLANNED:
+        raise HTTPException(404,"Unknown company lens")
+    if bp and not role:
+        role=next(iter(bp.get("hiring_tracks",[])),"")
+    snapshot=await daily_planner.load_snapshot(str(UUID(str(user["id"]))))
+    language=snapshot["preferences"].get("language") or "python"
+    if language not in {"c","cpp","python","java"}:
+        language="python"
+    try:
+        weights=preparation_weights(key,role,language)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+    known={s.skill_id for s in snapshot["signals"] if s.mastery is not None}
+    levels=daily_planner._mastery_levels(snapshot["skills"])
+    return {"company":key,"role":role,"language":language,
+        "readiness":coverage_summary(weights,known,levels),
+        "note":"Measured skill coverage only; no employer-certified readiness."}
 
 @router.post("/{company}/start-assessment")
 async def start_company_assessment(company:str,ai_mode:str=Query("prohibited"),user=Depends(get_current_user)):
