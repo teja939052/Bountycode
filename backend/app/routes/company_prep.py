@@ -5,7 +5,7 @@ from app.middleware.auth import get_current_user
 from app.database import get_session
 from pydantic import BaseModel, Field
 from app.services import question_store
-from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL
+from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL, preparation_weights, coverage_summary
 from app.services.skill_taxonomy import all_canonical_ids
 from app.services.daily_planner import daily_planner
 from app.services.formative_progress import project_history
@@ -43,21 +43,17 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
     bp=BLUEPRINTS.get(key)
     if key!="unified" and not bp and key not in PLANNED:
         raise HTTPException(404,"Unknown company lens")
-    if bp:
-        if role not in bp.get("hiring_tracks",[]):
-            raise HTTPException(422,"Select a configured role")
-        weights=role_weights(bp,role,key)
-    else:
-        if role:
-            raise HTTPException(422,"Role blueprint is not configured")
-        weights={s:1.0 for s in all_canonical_ids() if s.split(".",1)[0] in GENERAL}
-    if skill and skill not in weights:
-        raise HTTPException(422,"Skill is not in this preparation lens")
     snapshot=await daily_planner.load_snapshot(str(UUID(str(user["id"]))))
     prefs=snapshot["preferences"]
     language=prefs.get("language") or "python"
     if language not in {"c","cpp","python","java"}:
         language="python"
+    try:
+        weights=preparation_weights(key,role,language)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+    if skill and skill not in weights:
+        raise HTTPException(422,"Skill is not in this preparation lens")
     levels=daily_planner._mastery_levels(snapshot["skills"])
     history=project_history(snapshot.get("history",()),snapshot["records"],
                             day=datetime.now(ZoneInfo("Asia/Kolkata")).date())
@@ -119,19 +115,19 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
         required={sid for sid in weights if sid.split(".",1)[0]==domain_key} | v["skills"]
         summaries.append({**v,"skills":len(v["skills"]),
                           "required_skills":len(required),
-                          "mastered_skills":sum(levels.get(sid,0)==5 for sid in required),
+                          "mastered_skills":sum(sid in known and levels.get(sid,0)==5 for sid in required),
                           "measured_skills":sum(sid in known for sid in required)})
     filtered=[a for a in activities if (not domain or a["domain"]==domain) and (not skill or a["skill_id"]==skill)]
     filtered.sort(key=lambda a:(not a["launchable"],levels.get(a["skill_id"],0),
                                a["relevance"]!="source_company_tag",-weights[a["skill_id"]],a["id"]))
     n=len(filtered)
-    measured=[s for s in snapshot["skills"] if s.get("skill_id") in weights and s.get("distinct_questions",0)>0]
+    coverage=coverage_summary(weights,known,levels)
     return {"company":key,"role":role,"language":language,"blueprint_status":"configured_unverified" if bp else
             "unified" if key=="unified" else "blueprint_pending",
             "sections":summaries,"activities":filtered[(page-1)*limit:page*limit],"total":n,
             "page":page,"pages":max(1,(n+limit-1)//limit),
-            "readiness":{"status":"blueprint_unverified","score":None},
-            "measured_relevant_skills":len(measured),
+            "readiness":coverage,
+            "measured_relevant_skills":coverage["measured_skills"],
             "note":"Shared evidence and role-relevant skills; no employer-certified readiness or hiring probability."}
 
 @router.get("/{company}/questions")

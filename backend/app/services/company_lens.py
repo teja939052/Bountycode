@@ -20,7 +20,7 @@ GROUPS = {
     "problem_solving":{"dsa","computational_thinking","pseudocode"},
     "programming_fundamentals":{"coding","c","cpp","python","java"},
     "coding":{"coding","dsa","c","cpp","python","java"},
-    "technical_fundamentals":{"sql","dbms","cs_fundamentals","os","networking","cn","oop","software_engineering"},
+    "technical_fundamentals":{"sql","dbms","cs_fundamentals","os","networking","cn","oop","software_engineering","architecture","computer_architecture"},
 }
 LANGUAGES = {"c","cpp","python","java"}
 GENERAL = set().union(*GROUPS.values()) | {"interview","git","hr","oop","dbms","cn"}
@@ -75,3 +75,35 @@ def ordered_questions(questions, company, weights, language, levels):
         rows.append({**q,"relevance":relation,"launchable":q.get("format")=="single"})
     return sorted(rows,key=lambda q:(not q["launchable"], q["relevance"]!="source_company_tag",
         levels.get(q["skill_id"],0),-weights[q["skill_id"]],q["id"]))
+
+
+def preparation_weights(company, role="", language="python"):
+    """Use the same language-scoped canonical lens in prep and timed practice."""
+    key = company_id(company)
+    bp = BLUEPRINTS.get(key)
+    if key != "unified" and not bp and key not in PLANNED:
+        raise ValueError("Unknown company lens")
+    if language not in LANGUAGES:
+        raise ValueError("Unsupported preparation language")
+    if bp:
+        if role not in bp.get("hiring_tracks", []):
+            raise ValueError("Select a configured role")
+        weights = role_weights(bp, role, key)
+    else:
+        if role:
+            raise ValueError("Role blueprint is not configured")
+        weights = {s:1.0 for s in all_canonical_ids() if s.split(".",1)[0] in GENERAL}
+    return {s:w for s,w in weights.items()
+            if s.split(".",1)[0] not in LANGUAGES or s.split(".",1)[0] == language}
+
+
+def coverage_summary(weights, known, levels):
+    """Tracked canonical skill coverage, never a hiring probability."""
+    required = set(weights)
+    measured = required & set(known)
+    mastered = {s for s in measured if levels.get(s,0)==5}
+    return {"status":"blueprint_unverified","score":None,
+            "required_skills":len(required),"measured_skills":len(measured),
+            "mastered_skills":len(mastered),
+            "measurement_coverage":round(len(measured)/len(required),4) if required else 0,
+            "scope":"language_scoped_canonical_skills_not_employer_certification"}

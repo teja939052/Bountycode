@@ -41,3 +41,27 @@ def test_real_merged_sources_are_staged_without_publication():
         assert resolve_release(q,meta) is None
         assert q["origin"]["attribution"]=="source_tags_not_verified_exam_claim"
         assert q["review_state"]=="unverified"
+
+
+def test_language_scoped_preparation_for_all_employers():
+    from app.services.company_lens import preparation_weights, coverage_summary, LANGUAGES
+    for row in directory()+[{"id":"unified","roles":[]}]:
+        for role in row["roles"] or [""]:
+            for language in LANGUAGES:
+                weights=preparation_weights(row["id"],role,language)
+                assert weights
+                assert all(s.split(".",1)[0] not in LANGUAGES-{language} for s in weights)
+                report=coverage_summary(weights,set(),{})
+                assert report["required_skills"]==len(weights)
+                assert report["measurement_coverage"]==0 and report["score"] is None
+    with pytest.raises(ValueError):
+        preparation_weights("unknown")
+    with pytest.raises(ValueError):
+        preparation_weights("cognizant","invented-role")
+
+
+def test_coverage_excludes_unmeasured_and_outside_language():
+    from app.services.company_lens import coverage_summary
+    report=coverage_summary({"x":1,"y":1},{"x","other"},{"x":5,"y":5,"other":5})
+    assert report["measured_skills"]==1 and report["mastered_skills"]==1
+    assert report["measurement_coverage"]==.5
