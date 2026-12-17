@@ -73,7 +73,7 @@ export function registerGapFamilies(add){
   return ["Zero-based index of the first character occurring exactly once in '"+s+"'?",ans,check,"Count globally, then scan in original order.","A first unique character is not merely the first occurrence.",{String:s},{Index:ans},[0,s.length-1]];
  });
  add("list-remove-nth-from-end","dsa.linked_list","relation",i=>{
-  const a=seq(6,j=>10*i+j+1),n=i%6+1,ans=a[a.length-n],fast=a.length-1;let k=1;while(k<n){fast--;k++;}
+  const a=seq(6,j=>10*i+j+1),n=i%6+1,ans=a[a.length-n];let fast=a.length-1,k=1;while(k<n){fast--;k++;}
   return ["Singly linked list "+a.join(" → ")+". Remove the "+n+"th node from the end (1-based). Which value is removed?",ans,a[fast],"Count the tail as position one.","The zero-based position from the front is length minus n.",{List:fmt(a),N:n},{Removed:ans},[a[0],a.at(-1)]];
  });
  add("list-middle-second-even","dsa.linked_list","relation",i=>{
@@ -170,7 +170,7 @@ export function registerGapFamilies(add){
   return ["Least common multiple of "+a+" and "+b+"?",ans,check,"Use a divided by gcd(a,b), multiplied by b.","LCM is the smallest positive integer divisible by both inputs.",{First:a,Second:b},{LCM:ans},[a*b,gcd(a,b)]];
  });
  add("recursion-binary-tree-call-count","dsa.recursion","relation",i=>{
-  const n=i%8+1;function calls(k){return k===0?1:1+2*calls(k-1);}
+  const n=i+1;function calls(k){return k===0?1:1+2*calls(k-1);}
   return ["Function F(k) returns immediately at k=0, otherwise calls F(k-1) twice. Starting F("+n+"), count all calls including the initial and base calls. Scenario "+(i+1)+".",calls(n),2**(n+1)-1,"A full binary call tree has levels 0 through n.","Add the number of calls at each depth; base calls count too.",{Depth:n,Scenario:i+1},{Calls:calls(n)},[2**n,n+1]];
  });
  // Pseudocode: explicit semantics and separately calculated oracle.
