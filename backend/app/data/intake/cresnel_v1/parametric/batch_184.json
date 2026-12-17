@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "batch": 184,
+  "family": "parametric:pseudo-euclid-remainder-iterations",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←54; b←20; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "4",
+        "2",
+        "74",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "54"
+            },
+            {
+              "label": "Initial b",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "54"
+              },
+              {
+                "label": "Initial b",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←54; b←20; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←54; b←20; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "4",
+                    "2",
+                    "74",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←61; b←21; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "61"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←61; b←21; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "82",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←61; b←21; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "1",
+        "82",
+        "5",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "61"
+            },
+            {
+              "label": "Initial b",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "61"
+              },
+              {
+                "label": "Initial b",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←61; b←21; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "61"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←61; b←21; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "82",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←68; b←22; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "68"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←68; b←22; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "3",
+                    "4",
+                    "2",
+                    "90"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←68; b←22; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "3",
+        "4",
+        "2",
+        "90"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "68"
+            },
+            {
+              "label": "Initial b",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "68"
+              },
+              {
+                "label": "Initial b",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←68; b←22; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "68"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←68; b←22; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "3",
+                    "4",
+                    "2",
+                    "90"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←75; b←23; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "75"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←75; b←23; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "5",
+                    "4",
+                    "1",
+                    "98"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←75; b←23; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "5",
+        "4",
+        "1",
+        "98"
+      ],
+      "correct_index": 1,
+      "correct_answer": "4",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "75"
+            },
+            {
+              "label": "Initial b",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "75"
+              },
+              {
+                "label": "Initial b",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←75; b←23; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "75"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←75; b←23; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "5",
+                    "4",
+                    "1",
+                    "98"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←82; b←24; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "82"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←82; b←24; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "4",
+                    "2",
+                    "106",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←82; b←24; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "4",
+        "2",
+        "106",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "4",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "82"
+            },
+            {
+              "label": "Initial b",
+              "value": "24"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "82"
+              },
+              {
+                "label": "Initial b",
+                "value": "24"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←82; b←24; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "82"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "24"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←82; b←24; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "4",
+                    "2",
+                    "106",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←89; b←25; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "89"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←89; b←25; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "114",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←89; b←25; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "1",
+        "114",
+        "7",
+        "6"
+      ],
+      "correct_index": 3,
+      "correct_answer": "6",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "89"
+            },
+            {
+              "label": "Initial b",
+              "value": "25"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "89"
+              },
+              {
+                "label": "Initial b",
+                "value": "25"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←89; b←25; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "89"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "25"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←89; b←25; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "114",
+                    "7",
+                    "6"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←96; b←26; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←96; b←26; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "122",
+                    "5",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←96; b←26; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "122",
+        "5",
+        "4",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "4",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "96"
+            },
+            {
+              "label": "Initial b",
+              "value": "26"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "96"
+              },
+              {
+                "label": "Initial b",
+                "value": "26"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←96; b←26; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "96"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "26"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←96; b←26; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "122",
+                    "5",
+                    "4",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←103; b←27; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "103"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←103; b←27; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "6",
+                    "5",
+                    "1",
+                    "130"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←103; b←27; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "6",
+        "5",
+        "1",
+        "130"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "103"
+            },
+            {
+              "label": "Initial b",
+              "value": "27"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "103"
+              },
+              {
+                "label": "Initial b",
+                "value": "27"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←103; b←27; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "103"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "27"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←103; b←27; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "6",
+                    "5",
+                    "1",
+                    "130"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←110; b←28; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "110"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←110; b←28; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "3",
+                    "2",
+                    "138",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←110; b←28; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "3",
+        "2",
+        "138",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "110"
+            },
+            {
+              "label": "Initial b",
+              "value": "28"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "110"
+              },
+              {
+                "label": "Initial b",
+                "value": "28"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←110; b←28; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "110"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "28"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←110; b←28; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "3",
+                    "2",
+                    "138",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←117; b←29; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "117"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←117; b←29; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "146",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←117; b←29; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "1",
+        "146",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "117"
+            },
+            {
+              "label": "Initial b",
+              "value": "29"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "117"
+              },
+              {
+                "label": "Initial b",
+                "value": "29"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←117; b←29; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "117"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "29"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←117; b←29; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "146",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←124; b←30; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "124"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←124; b←30; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "154",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←124; b←30; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "154",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "124"
+            },
+            {
+              "label": "Initial b",
+              "value": "30"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "124"
+              },
+              {
+                "label": "Initial b",
+                "value": "30"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←124; b←30; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "124"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "30"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←124; b←30; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "154",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←131; b←31; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "131"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←131; b←31; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "5",
+                    "4",
+                    "1",
+                    "162"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←131; b←31; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "5",
+        "4",
+        "1",
+        "162"
+      ],
+      "correct_index": 1,
+      "correct_answer": "4",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "131"
+            },
+            {
+              "label": "Initial b",
+              "value": "31"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "131"
+              },
+              {
+                "label": "Initial b",
+                "value": "31"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←131; b←31; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "131"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "31"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←131; b←31; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "5",
+                    "4",
+                    "1",
+                    "162"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←138; b←32; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "138"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "32"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←138; b←32; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "3",
+                    "2",
+                    "170",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←138; b←32; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "3",
+        "2",
+        "170",
+        "4"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "138"
+            },
+            {
+              "label": "Initial b",
+              "value": "32"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "138"
+              },
+              {
+                "label": "Initial b",
+                "value": "32"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←138; b←32; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "138"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "32"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←138; b←32; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "3",
+                    "2",
+                    "170",
+                    "4"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←145; b←33; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "145"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "33"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←145; b←33; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "178",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←145; b←33; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "1",
+        "178",
+        "6",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "145"
+            },
+            {
+              "label": "Initial b",
+              "value": "33"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "145"
+              },
+              {
+                "label": "Initial b",
+                "value": "33"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←145; b←33; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "145"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "33"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←145; b←33; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "178",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←152; b←34; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "152"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "34"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←152; b←34; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "186",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←152; b←34; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "186",
+        "4",
+        "3",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "3",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "152"
+            },
+            {
+              "label": "Initial b",
+              "value": "34"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "152"
+              },
+              {
+                "label": "Initial b",
+                "value": "34"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←152; b←34; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "152"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "34"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←152; b←34; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "186",
+                    "4",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←159; b←35; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "159"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←159; b←35; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "6",
+                    "5",
+                    "1",
+                    "194"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←159; b←35; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "6",
+        "5",
+        "1",
+        "194"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "159"
+            },
+            {
+              "label": "Initial b",
+              "value": "35"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "159"
+              },
+              {
+                "label": "Initial b",
+                "value": "35"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←159; b←35; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "159"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "35"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←159; b←35; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "6",
+                    "5",
+                    "1",
+                    "194"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←166; b←36; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "166"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "36"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←166; b←36; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "6",
+                    "2",
+                    "202",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←166; b←36; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "6",
+        "2",
+        "202",
+        "7"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "166"
+            },
+            {
+              "label": "Initial b",
+              "value": "36"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "166"
+              },
+              {
+                "label": "Initial b",
+                "value": "36"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←166; b←36; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "166"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "36"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←166; b←36; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "6",
+                    "2",
+                    "202",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←173; b←37; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "173"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "37"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←173; b←37; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "210",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←173; b←37; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "1",
+        "210",
+        "5",
+        "4"
+      ],
+      "correct_index": 3,
+      "correct_answer": "4",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "173"
+            },
+            {
+              "label": "Initial b",
+              "value": "37"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "173"
+              },
+              {
+                "label": "Initial b",
+                "value": "37"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←173; b←37; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "173"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "37"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←173; b←37; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "1",
+                    "210",
+                    "5",
+                    "4"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←180; b←38; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "180"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "38"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←180; b←38; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "218",
+                    "6",
+                    "5",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←180; b←38; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "218",
+        "6",
+        "5",
+        "2"
+      ],
+      "correct_index": 2,
+      "correct_answer": "5",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "180"
+            },
+            {
+              "label": "Initial b",
+              "value": "38"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "180"
+              },
+              {
+                "label": "Initial b",
+                "value": "38"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←180; b←38; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "180"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "38"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←180; b←38; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "218",
+                    "6",
+                    "5",
+                    "2"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←187; b←39; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "187"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "39"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←187; b←39; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "6",
+                    "5",
+                    "1",
+                    "226"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-euclid-remainder-iterations-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "euclidean_algorithm",
+      "difficulty": "medium",
+      "question": "Pseudocode: a←187; b←39; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+      "title": "pseudo euclid remainder iterations",
+      "options": [
+        "6",
+        "5",
+        "1",
+        "226"
+      ],
+      "correct_index": 1,
+      "correct_answer": "5",
+      "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+      "hints": [
+        "Count each remainder calculation, including the one that produces zero."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.euclidean_algorithm",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-euclid-remainder-iterations",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.euclidean_algorithm",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Initial a",
+              "value": "187"
+            },
+            {
+              "label": "Initial b",
+              "value": "39"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Count each remainder calculation, including the one that produces zero.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "187"
+              },
+              {
+                "label": "Initial b",
+                "value": "39"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo euclid remainder iterations",
+          "goal": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: a←187; b←39; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "187"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "39"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←187; b←39; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "6",
+                    "5",
+                    "1",
+                    "226"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: a←54; b←20; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Initial a",
+                      "value": "54"
+                    },
+                    {
+                      "label": "Initial b",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "Pseudocode: a←54; b←20; steps←0. WHILE b≠0: temp←a MOD b; a←b; b←temp; steps←steps+1. PRINT steps. Output?",
+                  "options": [
+                    "4",
+                    "2",
+                    "74",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The Euclidean loop updates the pair (a,b) to (b,a mod b) until b becomes zero.",
+                  "next_state": [
+                    {
+                      "label": "Final gcd",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Steps",
+                      "value": "4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

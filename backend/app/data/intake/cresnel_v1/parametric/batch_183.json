@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "batch": 183,
+  "family": "parametric:pseudo-binary-shift-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-001",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←7; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "3",
+        "7",
+        "4",
+        "5"
+      ],
+      "correct_index": 0,
+      "correct_answer": "3",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "7"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "7"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←7; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←7; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "111"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←20; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←20; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "20",
+                    "10",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10100"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-002",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←20; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "20",
+        "10",
+        "6",
+        "5"
+      ],
+      "correct_index": 3,
+      "correct_answer": "5",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "20"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "20"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←20; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←20; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "20",
+                    "10",
+                    "6",
+                    "5"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10100"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←33; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "33"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←33; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "16",
+                    "7",
+                    "6",
+                    "33"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "100001"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-003",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←33; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "16",
+        "7",
+        "6",
+        "33"
+      ],
+      "correct_index": 2,
+      "correct_answer": "6",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "33"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "33"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←33; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "33"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←33; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "16",
+                    "7",
+                    "6",
+                    "33"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "100001"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←46; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←46; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "7",
+                    "6",
+                    "46",
+                    "23"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "101110"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-004",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←46; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "7",
+        "6",
+        "46",
+        "23"
+      ],
+      "correct_index": 1,
+      "correct_answer": "6",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "46"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "46"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←46; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "46"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←46; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "7",
+                    "6",
+                    "46",
+                    "23"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "101110"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←59; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "59"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←59; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "6",
+                    "59",
+                    "29",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "111011"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-005",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←59; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "6",
+        "59",
+        "29",
+        "7"
+      ],
+      "correct_index": 0,
+      "correct_answer": "6",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "59"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "59"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←59; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "59"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←59; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "6",
+                    "59",
+                    "29",
+                    "7"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "111011"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←72; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←72; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "72",
+                    "36",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1001000"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-006",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←72; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "72",
+        "36",
+        "8",
+        "7"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "72"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "72"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←72; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "72"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←72; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "72",
+                    "36",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1001000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←85; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "85"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←85; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "42",
+                    "8",
+                    "7",
+                    "85"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1010101"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-007",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←85; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "42",
+        "8",
+        "7",
+        "85"
+      ],
+      "correct_index": 2,
+      "correct_answer": "7",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "85"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "85"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←85; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "85"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←85; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "42",
+                    "8",
+                    "7",
+                    "85"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1010101"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←98; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "98"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←98; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "8",
+                    "7",
+                    "98",
+                    "49"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1100010"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-008",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←98; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "8",
+        "7",
+        "98",
+        "49"
+      ],
+      "correct_index": 1,
+      "correct_answer": "7",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "98"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "98"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←98; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "98"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←98; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "8",
+                    "7",
+                    "98",
+                    "49"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1100010"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←111; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "111"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←111; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "7",
+                    "111",
+                    "55",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1101111"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-009",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←111; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "7",
+        "111",
+        "55",
+        "8"
+      ],
+      "correct_index": 0,
+      "correct_answer": "7",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "111"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "111"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←111; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "111"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←111; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "7",
+                    "111",
+                    "55",
+                    "8"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1101111"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←124; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "124"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←124; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "124",
+                    "62",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1111100"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-010",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←124; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "124",
+        "62",
+        "8",
+        "7"
+      ],
+      "correct_index": 3,
+      "correct_answer": "7",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "124"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "124"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←124; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "124"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←124; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "124",
+                    "62",
+                    "8",
+                    "7"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "1111100"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←137; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "137"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←137; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "68",
+                    "9",
+                    "8",
+                    "137"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10001001"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-011",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←137; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "68",
+        "9",
+        "8",
+        "137"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "137"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "137"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←137; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "137"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←137; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "68",
+                    "9",
+                    "8",
+                    "137"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10001001"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←150; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "150"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←150; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "9",
+                    "8",
+                    "150",
+                    "75"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10010110"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-012",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←150; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "9",
+        "8",
+        "150",
+        "75"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "150"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "150"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←150; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "150"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←150; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "9",
+                    "8",
+                    "150",
+                    "75"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10010110"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←163; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "163"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←163; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "8",
+                    "163",
+                    "81",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10100011"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-013",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←163; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "8",
+        "163",
+        "81",
+        "9"
+      ],
+      "correct_index": 0,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "163"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "163"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←163; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "163"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←163; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "8",
+                    "163",
+                    "81",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10100011"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←176; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "176"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←176; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "176",
+                    "88",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10110000"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-014",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←176; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "176",
+        "88",
+        "9",
+        "8"
+      ],
+      "correct_index": 3,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "176"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "176"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←176; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "176"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←176; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "176",
+                    "88",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10110000"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←189; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "189"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←189; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "94",
+                    "9",
+                    "8",
+                    "189"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10111101"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-015",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←189; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "94",
+        "9",
+        "8",
+        "189"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "189"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "189"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←189; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "189"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←189; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "94",
+                    "9",
+                    "8",
+                    "189"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "10111101"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←202; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "202"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←202; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "9",
+                    "8",
+                    "202",
+                    "101"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11001010"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-016",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←202; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "9",
+        "8",
+        "202",
+        "101"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "202"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "202"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←202; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "202"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←202; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "9",
+                    "8",
+                    "202",
+                    "101"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11001010"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←215; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "215"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←215; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "8",
+                    "215",
+                    "107",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11010111"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-017",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←215; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "8",
+        "215",
+        "107",
+        "9"
+      ],
+      "correct_index": 0,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "215"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "215"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←215; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "215"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←215; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "8",
+                    "215",
+                    "107",
+                    "9"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11010111"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←228; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "228"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←228; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "228",
+                    "114",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11100100"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-018",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←228; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "228",
+        "114",
+        "9",
+        "8"
+      ],
+      "correct_index": 3,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "228"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "228"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←228; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "228"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←228; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "228",
+                    "114",
+                    "9",
+                    "8"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11100100"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←241; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "241"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←241; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "120",
+                    "9",
+                    "8",
+                    "241"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11110001"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-019",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←241; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "120",
+        "9",
+        "8",
+        "241"
+      ],
+      "correct_index": 2,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "241"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "241"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←241; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "241"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←241; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "120",
+                    "9",
+                    "8",
+                    "241"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11110001"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←254; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "254"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←254; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "9",
+                    "8",
+                    "254",
+                    "127"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11111110"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-binary-shift-count-020",
+      "type": "mcq",
+      "topic": "pseudocode",
+      "sub_topic": "while_loops",
+      "difficulty": "medium",
+      "question": "Pseudocode: x←254; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+      "title": "pseudo binary shift count",
+      "options": [
+        "9",
+        "8",
+        "254",
+        "127"
+      ],
+      "correct_index": 1,
+      "correct_answer": "8",
+      "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+      "hints": [
+        "Halving a positive integer until zero counts how many binary digits it has."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "pseudocode.while_loops",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:pseudo-binary-shift-count",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "pseudocode.while_loops",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "timeline",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Start",
+              "value": "254"
+            },
+            {
+              "label": "Operation",
+              "value": "floor(x/2)"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "timeline",
+            "caption": "Halving a positive integer until zero counts how many binary digits it has.",
+            "cells": [
+              {
+                "label": "Start",
+                "value": "254"
+              },
+              {
+                "label": "Operation",
+                "value": "floor(x/2)"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore pseudo binary shift count",
+          "goal": "Each floor division by two removes one binary digit; the loop ends at zero.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Pseudocode: x←254; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "254"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←254; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "9",
+                    "8",
+                    "254",
+                    "127"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "11111110"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Pseudocode: x←7; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Start",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Operation",
+                      "value": "floor(x/2)"
+                    }
+                  ],
+                  "prompt": "Pseudocode: x←7; count←0. WHILE x>0: x←FLOOR(x/2); count←count+1. PRINT count. Output?",
+                  "options": [
+                    "3",
+                    "7",
+                    "4",
+                    "5"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Each floor division by two removes one binary digit; the loop ends at zero.",
+                  "next_state": [
+                    {
+                      "label": "Iterations",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Binary form",
+                      "value": "111"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

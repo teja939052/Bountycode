@@ -1,5 +1,6 @@
 import {registerGapFamilies} from "./parametric_gap_families.mjs";
 import {registerQuantCompletion} from "./parametric_quant_completion.mjs";
+import {registerPseudoCompletion} from "./parametric_pseudocode_completion.mjs";
 // Deterministic extension of the existing parametric intake workflow.
 // No LLM calls, no execution of arbitrary question source, no release authority.
 // Each family is formative only; numeric variants are NOT independent families.
@@ -479,6 +480,7 @@ add33("quant-divisibility-count","aptitude.quantitative","timeline",i=>{const n=
 
 registerGapFamilies(add33);
 registerQuantCompletion(add33);
+registerPseudoCompletion(add33);
 function choices(m,i){
  const options=[...new Set([m.answer,...m.distractors])].slice(0,4);
  if(options.length<3||m.answer!==m.check)throw Error("Oracle or distractor mismatch");

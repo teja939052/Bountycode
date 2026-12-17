@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generate} from "./golden_parametric.mjs";
-test("179 deterministic unpublished review batches with unique prompts",()=>{
+test("186 deterministic unpublished review batches with unique prompts",()=>{
  const all=generate().flatMap(b=>b.questions);
- assert.equal(all.length,3580);
- assert.equal(new Set(all.map(q=>q.id)).size,3580);
- assert.equal(new Set(all.map(q=>q.question)).size,3580);
- assert.equal(new Set(all.map(q=>q.family)).size,179);
+ assert.equal(all.length,3720);
+ assert.equal(new Set(all.map(q=>q.id)).size,3720);
+ assert.equal(new Set(all.map(q=>q.question)).size,3720);
+ assert.equal(new Set(all.map(q=>q.family)).size,186);
  assert.deepEqual(generate(),generate());
  for(const q of all){
   assert.equal(q.options[q.correct_index],q.correct_answer);
@@ -225,7 +225,7 @@ test("batch 6 adds 780 gap-specific candidates without changing prior families",
 
 
 test("Batch 7 quantitative gap families retain independent answer checks and private review-only state",()=>{
- const newBatches=generate().slice(175);
+ const newBatches=generate().slice(175,179);
  assert.equal(newBatches.length,4);
  assert.equal(newBatches.flatMap(b=>b.questions).length,80);
  assert.equal(new Set(newBatches.map(b=>b.family)).size,4);
@@ -240,6 +240,28 @@ test("Batch 7 quantitative gap families retain independent answer checks and pri
    assert.equal(q.correct_answer,q.options[q.correct_index]);
    assert.equal(q.candidate_binding.skill_id,q.skill_id);
    assert.ok(q.proposed_practice_visuals.solution.scenarios.length===2);
+   assert.ok(!("practice_visuals" in q));
+  }
+ }
+});
+
+
+test("Batch 7 pseudocode gap families remain deterministic and quarantined",()=>{
+ const batches=generate().slice(179);
+ assert.equal(batches.length,7);
+ assert.equal(batches.flatMap(b=>b.questions).length,140);
+ assert.equal(new Set(batches.map(b=>b.family)).size,7);
+ for(const batch of batches){
+  assert.equal(batch.release_status,"UNVERIFIED_UNPUBLISHED");
+  assert.equal(batch.questions.length,20);
+  for(const q of batch.questions){
+   assert.equal(q.topic,"pseudocode");
+   assert.equal(q.trust_status,"UNVERIFIED");
+   assert.equal(q.serving_status,"UNPUBLISHED");
+   assert.deepEqual(q.companies,[]);
+   assert.equal(q.correct_answer,q.options[q.correct_index]);
+   assert.equal(q.candidate_binding.skill_id,q.skill_id);
+   assert.equal(q.proposed_practice_visuals.solution.scenarios.length,2);
    assert.ok(!("practice_visuals" in q));
   }
  }
