@@ -16,6 +16,20 @@ export function changedCells(before,after){
  for(const c of before){const queue=prior.get(c.label)||[];queue.push(c.value);prior.set(c.label,queue);}
  return after.map(c=>({...c,active:(prior.get(c.label)||[]).shift()!==c.value}));
 }
+// Compare adjacent immutable snapshots by occurrence, not just by variable name.
+export function snapshotDelta(before,after){
+ const queues=new Map();
+ for(const c of before){const q=queues.get(c.label)||[];q.push(c.value);queues.set(c.label,q);}
+ const changes=[];
+ for(const c of after){
+  const q=queues.get(c.label);
+  if(!q||!q.length){changes.push({label:c.label,kind:"added",before:null,after:c.value});continue;}
+  const old=q.shift();
+  if(old!==c.value)changes.push({label:c.label,kind:"changed",before:old,after:c.value});
+ }
+ for(const [label,q] of queues)for(const old of q)changes.push({label,kind:"removed",before:old,after:null});
+ return changes;
+}
 export function validGuidedLab(lab){
  return !!lab&&lab.version==="guided-trace-v1"&&typeof lab.title==="string"&&typeof lab.goal==="string"&&Array.isArray(lab.scenarios)&&lab.scenarios.length>0&&lab.scenarios.length<=12&&lab.scenarios.every(s=>s&&typeof s.label==="string"&&typeof s.setup==="string"&&Array.isArray(s.steps)&&s.steps.length>0&&s.steps.length<=100&&s.steps.every(st=>st&&typeof st.prompt==="string"&&typeof st.explanation==="string"&&Array.isArray(st.options)&&st.options.length>=2&&st.options.length<=6&&st.options.every(o=>typeof o==="string")&&Number.isInteger(st.correct_index)&&st.correct_index>=0&&st.correct_index<st.options.length&&[st.state,st.next_state].every(cells=>Array.isArray(cells)&&cells.length<=100&&cells.every(c=>c&&typeof c.label==="string"&&typeof c.value==="string"))));
 }
