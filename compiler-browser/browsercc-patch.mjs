@@ -192,12 +192,7 @@ const bountyForgeLoadModule = async (name, stage) => {
         module = await WebAssembly.compile(bytes);
     }
     stage(name + ":wasm-ready");
-    // The iframe may be disposed as soon as the execution result is posted.
-    // Await the bounded IndexedDB write so a fresh iframe can reuse the
-    // compiled module on the next visit.  The transaction has its own 800ms
-    // deadline and failures intentionally fall back to normal compilation.
-    const stored = await bountyForgeStoreModule(key, module).catch(() => null);
-    stage(stored === null ? name + ":cache-store-skipped" : name + ":cache-stored");
+    void bountyForgeStoreModule(key, module).catch(() => {});
     return module;
 };
 const bountyForgeRuntime = async (stage, serial) => {
