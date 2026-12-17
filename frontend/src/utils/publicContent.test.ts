@@ -110,11 +110,16 @@ describe("paged public discovery",()=>{
   expect(validNeutral({...neutral,cells:[{...neutral.cells[0],correct_index:1}]})).toBe(false);
   expect(validNeutral({...neutral,cells:[neutral.cells[0],neutral.cells[0]]})).toBe(false);
  });
- it("rejects a hash-valid but private-field-contaminated question object",async()=>{
-  const f=await fixture(),payload={kind:"question",id:"q.01",version:"1",title:"Question",skill_id:"dsa.arrays",mode:"public_formative_read_only",prompt:"Choose",options:["one","two"],difficulty:"easy",correct_index:0};
+ it("loads a neutral public question, rejects a private-field-contaminated object and returns an independent copy",async()=>{
+  const f=await fixture(),payload={kind:"question",id:"q.01",version:"1",title:"Question",skill_id:"dsa.arrays",mode:"public_formative_read_only",prompt:"Choose",options:["one","two"],difficulty:"easy",neutral:{layout:"array",caption:"Initial",cells:[{label:"0",value:"4"}]}};
   async function put(v){const raw=JSON.stringify(v),key=await hash(raw);f.objects.set("/content/objects/"+key+".json",raw);return key;}
   const key=await put(payload),shard=await put({schema:1,entries:[{id:payload.id,version:"1",hash:key}]});
   f.objects.set("/content/manifest.json",JSON.stringify({schema:1,count:1,shards:{["question-"+(await hash(payload.id)).slice(0,2)]:shard}}));
+  const loader=createContentLoader({hash,fetcher:f.fetcher});
+  const first=await loader.get("question",payload.id);expect(first).toEqual(payload);
+  first.neutral.cells[0].value="modified";expect(await loader.get("question",payload.id)).toEqual(payload);
+  const contaminated=await put({...payload,correct_index:0}),badShard=await put({schema:1,entries:[{id:payload.id,version:"1",hash:contaminated}]});
+  f.objects.set("/content/manifest.json",JSON.stringify({schema:1,count:1,shards:{["question-"+(await hash(payload.id)).slice(0,2)]:badShard}}));
   expect(await createContentLoader({hash,fetcher:f.fetcher}).get("question",payload.id)).toBeNull();
  });
 });
