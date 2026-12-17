@@ -25,6 +25,7 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
  useEffect(()=>()=>localTrace.current?.abort(),[]);
  const lines=code.split("\n");
  useEffect(()=>{
+  localTrace.current?.abort();localTrace.current=null;
   epoch.current++;setTrace(providedTrace===undefined?null:normalizeTrace(providedTrace,code.split("\n").length));setIndex(0);setPlaying(false);setBusy(false);
   return()=>{epoch.current++};
  },[code,language,stdin,providedTrace]);
@@ -63,7 +64,7 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
  const move=(i:number)=>{setPlaying(false);setIndex(clampCursor(i,steps.length));};
  return <section className={className+" cresnel-review"} aria-label="Source and trace review">
   <header><p className="cr-kicker">CRESNEL · CODE ANALYSIS</p><h2>Understand the program</h2><p>{language.toUpperCase()} · {trace?.kind==="recorded"?"Recorded execution":trace?.kind==="observed"?"Instrumented browser observation":trace?.kind==="illustrative"?"Illustrative analysis":trace?.kind==="static"?(trace.source==="static_lexical"?"Lexical source landmarks":"Static AST structure"):"Trace availability"}</p></header>
-  {busy?<p role="status">Inspecting source…</p>:<p role="status">{trace?.message??"Request source analysis when you are ready. Runtime variable tracing requires an isolated runtime."}</p>}
+  {busy?<p role="status">{localTrace.current?"Running instrumented browser observation…":"Inspecting source…"}</p>:<p role="status">{trace?.message??"Request source analysis when you are ready. Runtime variable tracing requires an isolated runtime."}</p>}
   <div className="grid min-w-0 gap-4 lg:grid-cols-2">
    <pre className="cr-code max-h-[30rem] overflow-auto"><code>{lines.map((line,i)=><span key={i} className="block whitespace-pre" aria-current={(step?.line??trace?.diagnostic?.line)===i+1?"step":undefined} style={(step?.line??trace?.diagnostic?.line)===i+1?{background:"var(--cr-line,#c9bbd4)"}:undefined}><span className="mr-3 opacity-60">{i+1}</span>{line||" "}</span>)}</code></pre>
    {step&&<div className="min-w-0 space-y-3"><p className="text-sm">{trace?.kind==="observed"?"Observed event":trace?.kind==="illustrative"?"Suggested event":trace?.kind==="static"?(trace.source==="static_lexical"?"Source token":"Source statement"):"Recorded event"} {index+1} / {steps.length}{step.line?" · line "+step.line:""}</p>
@@ -79,7 +80,7 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
   {trace?.guestError&&<p role="alert">Guest ended with {trace.guestError}. The observed events may be partial.</p>}
   {trace?.guestStderr&&<pre className="cr-note whitespace-pre-wrap">{trace.guestStderr}</pre>}
   {(trace?.kind==="recorded"||trace?.kind==="observed")&&trace.output!==null&&<div className="cr-result"><strong>{trace.kind==="observed"?"Instrumented run output":"Reported runtime output"}</strong><pre>{trace.output||"(empty)"}</pre></div>}
-  {language==="python"&&browserCompilerEnabled(language)&&<div className="space-y-2"><p className="cr-note">Optional: run the current source in the isolated browser with line instrumentation. This can alter behavior and is not used for grading.</p><button type="button" disabled={busy||!code.trim()} onClick={()=>void observePython()}>Observe Python execution</button>{busy&&localTrace.current&&<button type="button" onClick={()=>localTrace.current?.abort()}>Stop observation</button>}</div>}
+  {language==="python"&&browserCompilerEnabled(language)&&<div className="space-y-2"><p className="cr-note">Optional: run the current source in the isolated browser with line instrumentation. Captures up to 80 events and five local values per event; instrumentation can alter behavior and is not used for grading.</p><button type="button" disabled={busy||!code.trim()} onClick={()=>void observePython()}>Observe Python execution</button>{busy&&localTrace.current&&<button type="button" onClick={()=>localTrace.current?.abort()}>Stop observation</button>}</div>}
   {providedTrace===undefined&&<button type="button" disabled={busy||!code.trim()} onClick={()=>void requestTrace()}>{trace?"Inspect source again":"Inspect source"}</button>}
  </section>
 }
