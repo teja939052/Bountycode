@@ -196,3 +196,77 @@
 @media(max-width:850px){.fieldbook.fb-spectrum .fb-hero h1{font-size:clamp(49px,11vw,86px);margin:24px 0 30px}.fieldbook.fb-spectrum .bs-lab{border-radius:8px}}
 @media(max-width:380px){.fb-range-diagram{gap:5px;font-size:9px}.fb-range-track{gap:2px}}
 @media(prefers-reduced-motion:reduce){.fieldbook .fb-reading-progress{display:none}}
+
+
+/* Motion chapter: real state transformations, never a carousel or space scene. */
+.fb-hero-mask{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.07em;margin-bottom:-.07em}
+.fb-hero-word{display:inline-block}
+.fieldbook .bs-array{position:relative}
+.fb-search-cursor{position:absolute;left:0;top:0;z-index:3;pointer-events:none;box-sizing:border-box;transition:transform .36s cubic-bezier(.22,.8,.25,1),width .25s,height .25s;color:#6444ad}
+.fb-search-cursor[hidden]{display:none!important}
+.fb-search-cursor i{position:absolute;width:12px;height:12px;border:solid currentColor;border-width:0}
+.fb-search-cursor i:nth-child(1){left:-3px;top:-3px;border-top-width:2px;border-left-width:2px}
+.fb-search-cursor i:nth-child(2){right:-3px;top:-3px;border-top-width:2px;border-right-width:2px}
+.fb-search-cursor i:nth-child(3){left:-3px;bottom:-3px;border-bottom-width:2px;border-left-width:2px}
+.fb-search-cursor i:nth-child(4){right:-3px;bottom:-3px;border-bottom-width:2px;border-right-width:2px}
+.fb-motion-story{padding-block:54px 65px;border-top:1px solid var(--fb-line)}
+.fieldbook .fb-motion-story h2{max-width:820px}
+.fb-story-lead{max-width:640px;margin:18px 0 30px!important;color:var(--fb-muted);font-size:16px;line-height:1.7}
+.fb-story-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}
+.fb-story-stage{min-width:0;background:#edf3ff;border:1px solid #a9badb;border-radius:12px;padding:clamp(12px,2vw,22px)}
+.fb-story-hud,.fb-story-readout{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#304b79;font:650 11px/1.5 ui-monospace,monospace;letter-spacing:.08em}
+.fb-story-hud{border-bottom:1px solid #b9c9e5;padding-bottom:12px}
+.fb-story-hud b{background:#2447ce;color:white;border-radius:4px;padding:6px 8px;white-space:nowrap}
+.fb-story-svg{width:100%;height:auto;display:block;margin:8px 0}
+.fb-story-caption{font:600 10px ui-monospace,monospace;letter-spacing:1.3px;fill:#4c6284}
+.fb-story-tile rect{fill:white;stroke:#9aadd3;stroke-width:1.3;transition:fill .22s,stroke .22s}
+.fb-story-tile .fb-story-number{font:700 24px ui-monospace,monospace;fill:#20385e}
+.fb-story-tile .fb-story-index{font:11px ui-monospace,monospace;fill:#4c6284}
+.fb-story-tile[data-tone=archive] rect{fill:#e1e7f2;stroke:#a4b1c8}
+.fb-story-tile[data-tone=archive] .fb-story-number{fill:#5d6c85}
+.fb-story-tile[data-tone=compared] rect{fill:#e2dcff;stroke:#7457c2;stroke-width:2}
+.fb-story-tile[data-tone=found] rect{fill:#d9f4e8;stroke:#287557;stroke-width:2}
+.fb-story-tile[data-tone=found] .fb-story-number{fill:#19533d}
+.fb-story-readout{padding:10px 0;border-top:1px solid #b9c9e5}
+.fb-story-readout strong{font-size:15px;letter-spacing:0}
+.fb-story-controls{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.fieldbook .fb-story-controls button{display:grid;place-items:center;min-width:44px;min-height:44px;background:white;border:1px solid #a9badb;border-radius:5px;color:#2346ad;font-weight:650}
+.fieldbook .fb-story-controls button[aria-pressed=true]{background:#2447ce;border-color:#2447ce;color:white}
+.fieldbook .fb-story-current{font-size:13px;line-height:1.55;color:#405678;min-height:65px;margin-top:10px}
+.fb-story-steps{display:grid;gap:0;border-top:1px solid var(--fb-line)}
+.fb-story-step{padding:21px 12px 21px 18px;border-bottom:1px solid var(--fb-line);border-left:3px solid transparent;transition:border-color .2s,background-color .2s}
+.fb-story-step[data-current=yes]{border-left-color:#2447ce;background:#edf3ff}
+.fb-story-step>span{font:650 11px ui-monospace,monospace;color:#2346ad}
+.fieldbook .fb-story-step h3{font-size:clamp(22px,2.5vw,34px);line-height:1.1;letter-spacing:-.045em;margin:10px 0}
+.fieldbook .fb-story-step p{font-size:15px;line-height:1.6;color:var(--fb-muted)}
+@media(min-width:1000px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
+ .fb-motion-story[data-story-motion=scroll] .fb-story-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,70px)}
+ .fb-motion-story[data-story-motion=scroll] .fb-story-stage{position:sticky;top:98px}
+ .fb-motion-story[data-story-motion=scroll] .fb-story-step{min-height:clamp(140px,25vh,230px);display:flex;flex-direction:column;justify-content:center}
+}
+@media(max-width:600px){.fb-motion-story{padding-block:38px}.fb-story-controls{gap:4px}.fieldbook .fb-story-controls button{min-width:38px;min-height:44px}.fb-story-step{padding:16px 12px}.fb-story-stage{border-radius:8px}}
+/* A physical page-fold on the authentication artwork, never over the form. */
+.fieldbook-auth .fb-auth-plate{position:relative;overflow:hidden;isolation:isolate}
+.fb-auth-fold{position:absolute;inset:0;z-index:2;display:grid;grid-template-rows:repeat(3,1fr);pointer-events:none}
+.fb-auth-fold i{display:block;transform:scaleX(0);transform-origin:right center;background:#dce7ff}
+.fb-auth-fold i:nth-child(2){background:#c7b8f5;transform-origin:left center}
+.fb-auth-fold i:nth-child(3){background:#83d6bc}
+.fieldbook-auth.fb-register .fb-auth-fold i:first-child{background:#d8efe8}
+@media(prefers-reduced-motion:reduce){.fb-search-cursor,.fb-story-tile rect,.fb-story-step{transition:none!important}.fb-auth-fold{display:none}}
+
+
+/* Native public-route page turn. No extra overlay, no custom scroll interception.
+   If unsupported, the ordinary React Router link works unchanged. */
+@keyframes bc-public-old{from{opacity:1}to{opacity:.45}}
+@keyframes bc-public-forward{from{clip-path:inset(0 0 0 100% round 0)}to{clip-path:inset(0 0 0 0 round 0)}}
+@keyframes bc-public-back{from{clip-path:inset(0 100% 0 0 round 0)}to{clip-path:inset(0 0 0 0 round 0)}}
+html[data-bc-public-transition]::view-transition-old(root){animation:bc-public-old .38s ease both;mix-blend-mode:normal}
+html[data-bc-public-transition]::view-transition-new(root){animation:bc-public-forward .38s cubic-bezier(.55,.08,.24,1) both;mix-blend-mode:normal}
+html[data-bc-public-transition=back]::view-transition-new(root){animation-name:bc-public-back}
+@media(max-width:850px){
+ html[data-bc-public-transition]::view-transition-old(root){animation-duration:.22s}
+ html[data-bc-public-transition]::view-transition-new(root){animation-duration:.22s}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-bc-public-transition]::view-transition-old(root),html[data-bc-public-transition]::view-transition-new(root){animation:none}
+}

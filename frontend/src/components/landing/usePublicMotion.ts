@@ -28,14 +28,21 @@ export function usePublicMotion(root:RefObject<HTMLDivElement|null>,ready:boolea
        if(desktop){
         const plate=one(".fb-auth-plate");
         const lines=all(".fb-auth-trace");
-        if(plate)gsap.fromTo(plate,{y:10},{y:0,duration:.75,ease:"power3.out",clearProps:"transform"});
-        if(lines.length)gsap.fromTo(lines,{strokeDashoffset:1},{strokeDashoffset:0,duration:.85,stagger:.13,ease:"power2.inOut"});
+        const folds=all(".fb-auth-fold i");
+        if(plate&&folds.length){
+         const tl=gsap.timeline();
+         tl.fromTo(folds,{scaleX:1},{scaleX:0,duration:.64,stagger:.08,ease:"power3.inOut"},0);
+         tl.fromTo(lines,{strokeDashoffset:1},{strokeDashoffset:0,duration:.72,stagger:.12,ease:"power2.inOut"},.28);
+        }
+
        }
        // Authentication controls are never hidden or animated into position.
        return;
       }
       const hero=one(".fb-title-ink path");
       if(hero)gsap.fromTo(hero,{strokeDashoffset:1},{strokeDashoffset:0,duration:.85,ease:"power2.inOut"});
+      const word=one(".fb-hero-word");
+      if(word&&desktop&&window.scrollY<80)gsap.fromTo(word,{yPercent:22},{yPercent:0,duration:.75,ease:"power3.out",clearProps:"transform"});
       const strip=all(".fb-spectrum-rule i");
       if(strip.length)gsap.fromTo(strip,{scaleX:.2},{scaleX:1,duration:.65,stagger:.08,ease:"power3.out",transformOrigin:"left"});
       const progress=one(".fb-reading-progress i");

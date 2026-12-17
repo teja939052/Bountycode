@@ -24,6 +24,13 @@ describe("Fieldbook public landing",()=>{
   expect(screen.getByLabelText("Comparison history").textContent).toContain("28");
   expect(screen.getByLabelText("Remaining search space: 6 of 12 values")).toBeTruthy();
  });
+ it("offers a real scroll-story trace with manual controls as the static fallback",()=>{
+  open();expect(screen.getByRole("heading",{name:/Same numbers.*Less uncertainty/})).toBeTruthy();
+  const next=screen.getByRole("button",{name:"Next story step"});
+  fireEvent.click(next);expect(screen.getByRole("button",{name:"Show story step 2"}).getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(screen.getByRole("button",{name:"Show story step 5"}));
+  expect(screen.getByRole("button",{name:"Show story step 5"}).getAttribute("aria-pressed")).toBe("true");
+ });
  it("changes programming languages, evaluates a prediction and retains company selection",()=>{
   open();fireEvent.click(screen.getByRole("button",{name:"Java"}));
   expect(screen.getByLabelText("Java sample code")).toBeTruthy();

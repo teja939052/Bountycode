@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { usePublicMotion } from "../components/landing/usePublicMotion";
-import { Link } from "react-router-dom";
+import SearchMotionStory from "../components/landing/SearchMotionStory";
+import {useSearchCursor} from "../components/landing/useSearchCursor";
+import Link from "../components/landing/PublicLink";
 import { ArrowRight, ArrowUpRight, Check, ChevronRight, Menu, RotateCcw, X } from "lucide-react";
 import useAuthStore from "../store/authStore";
 import GoogleOneTap from "../components/landing/GoogleOneTap";
@@ -47,13 +49,15 @@ function ProofPress() {
 function SearchLab() {
   const [target, setTarget] = useState(77);
   const [state, setState] = useState(initialSearch);
+  const arrayRef=useRef<HTMLDivElement>(null);
+  useSearchCursor(arrayRef,state);
   const trail=Array.from({length:state.count}).reduce<ReturnType<typeof compare>[]>((steps)=>[...steps,compare(target,steps[steps.length-1]??initialSearch())],[]);
   return <div className="bs-lab">
     <div className="bs-window"><span><i/><i/><i/></span><span>EXPERIMENT 01</span><span>Binary search</span></div>
     <div className="bs-lab-body">
       <div className="bs-lab-heading"><div><span className="bs-tag">PATTERN / DIVIDE & CONQUER</span><h3>Find the number.</h3></div><label>Target <select value={target} onChange={e => { setTarget(Number(e.target.value)); setState(initialSearch()); }}>{[...shelf,17].map(n => <option key={n} value={n}>{n}</option>)}</select></label></div>
       <p>Choose a target. Each comparison cuts down the remaining search space.</p>
-      <div className="bs-array" aria-label="Sorted array">{shelf.map((n,i) => <div key={n} className={["bs-cell", i<state.lo||i>state.hi?"is-discarded":"", state.mid===i?"is-middle":"", state.found&&state.mid===i?"is-found":""].join(" ")}><small>{String(i).padStart(2,"0")}</small><b>{n}</b></div>)}</div>
+      <div ref={arrayRef} className="bs-array" aria-label="Sorted array"><div className="fb-search-cursor" hidden aria-hidden="true"><i/><i/><i/><i/></div>{shelf.map((n,i) => <div key={n} className={["bs-cell", i<state.lo||i>state.hi?"is-discarded":"", state.mid===i?"is-middle":"", state.found&&state.mid===i?"is-found":""].join(" ")}><small>{String(i).padStart(2,"0")}</small><b>{n}</b></div>)}</div>
       <div className="fb-range-diagram" aria-label={"Remaining search space: "+(state.finished&&!state.found?0:Math.max(0,state.hi-state.lo+1))+" of "+shelf.length+" values"}>
         <span>SEARCH SPACE</span><div className="fb-range-track" aria-hidden="true">{shelf.map((n,i)=><i key={n} className={state.finished&&!state.found||i<state.lo||i>state.hi?"excluded":state.mid===i?"current":"remaining"}/>)}</div>
         <strong>{state.finished&&!state.found?0:Math.max(0,state.hi-state.lo+1)}/{shelf.length}</strong>
@@ -112,7 +116,7 @@ export default function LaunchLanding() {
   },[]);
   usePublicMotion(motionRoot,ready,"landing");
   const nav=[["The method","#learning"],["Your targets","#companies"],["Daily plan","#planner"]];
-  return <div ref={motionRoot} className="fieldbook bs-shell fb-spectrum" data-fb-ready={ready?"yes":"no"}>
+  return <div ref={motionRoot} className="fieldbook bs-shell fb-spectrum" data-public-route="home" data-fb-ready={ready?"yes":"no"}>
     <a className="bs-skip" href="#bs-main">Skip to content</a>
     {ready&&<GoogleOneTap/>}
     <header className="bs-header"><div className="fb-reading-progress" aria-hidden="true"><i/></div><nav className="bs-bound bs-nav" aria-label="Main navigation">
@@ -122,7 +126,7 @@ export default function LaunchLanding() {
     <main id="bs-main">
       <section className="bs-bound fb-hero">
         <div className="fb-edition"><span>THE ENGINEER'S FIELDBOOK</span><span>01 — LEARN BY DOING</span></div><div className="fb-spectrum-rule" aria-hidden="true">{["#2447ce","#83d6bc","#c7b8f5","#ffb49e"].map(c=><i key={c} style={{background:c}}/>)}</div>
-        <h1>Learn to think.<br/><em className="fb-title-ink">Then build.<svg viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 24C154 8 367 1 597 10" pathLength="1" fill="none" stroke="currentColor" strokeWidth="2.2" vectorEffect="non-scaling-stroke"/></svg></em></h1>
+        <h1><span className="fb-hero-mask"><span className="fb-hero-word">Learn to think.</span></span><br/><em className="fb-title-ink">Then build.<svg viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 24C154 8 367 1 597 10" pathLength="1" fill="none" stroke="currentColor" strokeWidth="2.2" vectorEffect="non-scaling-stroke"/></svg></em></h1>
         <div className="fb-hero-grid">
           <div className="fb-intro"><p>Understand programming from the inside out. Practise the patterns. Prepare for the companies you want to join.</p><Link className="bs-primary" to={start}>{user?"Continue learning":"Start learning"} <ArrowRight size={21}/></Link><a className="fb-text-link" href="#learning">See how it works ↓</a>
             <div className="fb-margin"><span className="fb-pencil" aria-hidden="true">↳</span><div><b>Not another video course.</b><p>Try the experiment. Every click performs a real comparison.</p></div></div>
@@ -131,6 +135,7 @@ export default function LaunchLanding() {
         </div>
       </section>
       <div className="fb-method" aria-label="How BountyCode works"><div className="bs-bound">{["Understand","Practise","Prove","Improve"].map((s,i)=><div key={s}><small>0{i+1}</small><b>{s}</b>{i<3&&<ArrowRight size={19} aria-hidden="true"/>}</div>)}</div></div>
+      <SearchMotionStory ready={ready}/>
       <section id="learning" className="bs-bound fb-chapter fb-ink-chapter">
         <div className="fb-chapter-index"><span>01 / THE METHOD</span><span>FROM IDEA TO CODE</span><i className="fb-chapter-rule" aria-hidden="true"/></div>
         <div className="fb-chapter-grid"><div><h2>One idea.<br/><em>Four languages.</em></h2><p>Learn what the program does before you worry about syntax. Switch languages, predict the output, then check your understanding.</p><Link className="fb-text-link" to={start}>Explore learning <ArrowUpRight size={16}/></Link></div><LanguageStudio/></div>
