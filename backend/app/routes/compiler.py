@@ -237,3 +237,15 @@ async def trace_code_execution(req: TraceCodeRequest, user=Depends(get_current_u
             stdin=req.stdin or "",
         )
 
+
+
+class SourceAnalysisRequest(BaseModel):
+    code: str = Field(..., min_length=1, max_length=20000)
+    language: str = Field(..., min_length=1, max_length=32)
+
+
+@router.post("/source-analysis")
+async def source_analysis(req: SourceAnalysisRequest, user=Depends(get_current_user)):
+    """Static source landmarks only; no queue, execution or AI fallback."""
+    from app.services.source_analysis import inspect_source
+    return inspect_source(req.code, req.language.lower())
