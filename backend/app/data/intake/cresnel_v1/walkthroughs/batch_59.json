@@ -1,0 +1,2469 @@
+{
+  "schema": 1,
+  "source_blob": "0f2f850406082198e42b3fcf4ee73a545a280553",
+  "source_batch": 59,
+  "family": "parametric:sql-null-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sql-null-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "1, NULL, 3, NULL, 9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "2, NULL, 4, NULL, NULL, 10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "3, NULL, 5, NULL, NULL, NULL, 11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "4, NULL, 6, NULL, NULL, NULL, NULL, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "5, NULL, 7, NULL, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "6, NULL, 8, NULL, NULL, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "7, NULL, 9, NULL, NULL, NULL, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "8, NULL, 10, NULL, NULL, NULL, NULL, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "9, NULL, 11, NULL, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "10, NULL, 12, NULL, NULL, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "11, NULL, 13, NULL, NULL, NULL, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "12, NULL, 14, NULL, NULL, NULL, NULL, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "13, NULL, 15, NULL, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "14, NULL, 16, NULL, NULL, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "15, NULL, 17, NULL, NULL, NULL, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "16, NULL, 18, NULL, NULL, NULL, NULL, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "17, NULL, 19, NULL, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "25"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "18, NULL, 20, NULL, NULL, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "26"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "19, NULL, 21, NULL, NULL, NULL, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "27"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-null-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql null count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Rows",
+                "value": "20, NULL, 22, NULL, NULL, NULL, NULL, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) excludes NULL.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "NULL"
+              },
+              {
+                "label": "count",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "COUNT(x) includes this non-NULL value.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "28"
+              },
+              {
+                "label": "count",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: COUNT(*) counts every row, while COUNT(x) excludes NULL but does not remove duplicates.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}
