@@ -1,0 +1,1369 @@
+{
+  "schema": 1,
+  "source_blob": "c0341c7c4487436c321e27505c4d868acfe777ac",
+  "source_batch": 90,
+  "family": "parametric:normalization-update-count",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-normalization-update-count-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "2"
+              },
+              {
+                "label": "Customers",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "1"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "2"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "1"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "3"
+              },
+              {
+                "label": "Customers",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "2"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "3"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "2"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "4"
+              },
+              {
+                "label": "Customers",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "3"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "4"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "3"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "5"
+              },
+              {
+                "label": "Customers",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "1"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "5"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "1"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "6"
+              },
+              {
+                "label": "Customers",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "2"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "6"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "2"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "7"
+              },
+              {
+                "label": "Customers",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "3"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "7"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "3"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "8"
+              },
+              {
+                "label": "Customers",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "1"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "8"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "1"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "9"
+              },
+              {
+                "label": "Customers",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "2"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "9"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "2"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "10"
+              },
+              {
+                "label": "Customers",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "3"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "10"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "3"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "11"
+              },
+              {
+                "label": "Customers",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "1"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "11"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "1"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "12"
+              },
+              {
+                "label": "Customers",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "2"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "12"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "2"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "13"
+              },
+              {
+                "label": "Customers",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "3"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "13"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "3"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "14"
+              },
+              {
+                "label": "Customers",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "1"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "14"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "1"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "15"
+              },
+              {
+                "label": "Customers",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "2"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "15"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "2"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "16"
+              },
+              {
+                "label": "Customers",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "3"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "16"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "3"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "17"
+              },
+              {
+                "label": "Customers",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "1"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "17"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "1"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "18"
+              },
+              {
+                "label": "Customers",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "2"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "18"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "2"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "19"
+              },
+              {
+                "label": "Customers",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "3"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "19"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "57"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "3"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "20"
+              },
+              {
+                "label": "Customers",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "1"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "20"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "1"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-normalization-update-count-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through normalization update count",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Orders per customer",
+                "value": "21"
+              },
+              {
+                "label": "Customers",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Before decomposition, names repeat once per order.",
+            "cells": [
+              {
+                "label": "customers",
+                "value": "2"
+              },
+              {
+                "label": "ordersPerCustomer",
+                "value": "21"
+              },
+              {
+                "label": "repeatedRows",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "After decomposition, update each customer name in its single customer row.",
+            "cells": [
+              {
+                "label": "customerRows",
+                "value": "2"
+              },
+              {
+                "label": "orderRowsChanged",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Orders reference customer IDs; changing the name is not changing the foreign key.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}
