@@ -1,0 +1,2249 @@
+{
+  "schema": 1,
+  "source_blob": "f5ff23da524253a3c131d4c1107c8cd6bf3970a5",
+  "source_batch": 125,
+  "family": "parametric:pseudo-swap-with-temp",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "20",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "2"
+              },
+              {
+                "label": "Initial b",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "2"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "temp",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "temp",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "temp",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "2"
+              },
+              {
+                "label": "result",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "20"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "3"
+              },
+              {
+                "label": "Initial b",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "3"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "temp",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "temp",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              },
+              {
+                "label": "temp",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "3"
+              },
+              {
+                "label": "result",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "4"
+              },
+              {
+                "label": "Initial b",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "4"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              },
+              {
+                "label": "temp",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              },
+              {
+                "label": "temp",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              },
+              {
+                "label": "temp",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "4"
+              },
+              {
+                "label": "result",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "5"
+              },
+              {
+                "label": "Initial b",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "5"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "temp",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "temp",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              },
+              {
+                "label": "temp",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "5"
+              },
+              {
+                "label": "result",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "6"
+              },
+              {
+                "label": "Initial b",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "6"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              },
+              {
+                "label": "temp",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              },
+              {
+                "label": "temp",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "temp",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "6"
+              },
+              {
+                "label": "result",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "7"
+              },
+              {
+                "label": "Initial b",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "7"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "temp",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "temp",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              },
+              {
+                "label": "temp",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "7"
+              },
+              {
+                "label": "result",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "8"
+              },
+              {
+                "label": "Initial b",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "8"
+              },
+              {
+                "label": "b",
+                "value": "15"
+              },
+              {
+                "label": "temp",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "15"
+              },
+              {
+                "label": "temp",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "temp",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "8"
+              },
+              {
+                "label": "result",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "41",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "9"
+              },
+              {
+                "label": "Initial b",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "9"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "temp",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "temp",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "temp",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "9"
+              },
+              {
+                "label": "result",
+                "value": "41"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "41"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "44",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "10"
+              },
+              {
+                "label": "Initial b",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "10"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              },
+              {
+                "label": "temp",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              },
+              {
+                "label": "temp",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "temp",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "10"
+              },
+              {
+                "label": "result",
+                "value": "44"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "44"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "47",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "11"
+              },
+              {
+                "label": "Initial b",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "11"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              },
+              {
+                "label": "temp",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              },
+              {
+                "label": "temp",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              },
+              {
+                "label": "temp",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "11"
+              },
+              {
+                "label": "result",
+                "value": "47"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "47"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "50",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "12"
+              },
+              {
+                "label": "Initial b",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "12"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "temp",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "temp",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "temp",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "12"
+              },
+              {
+                "label": "result",
+                "value": "50"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "50"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "53",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "13"
+              },
+              {
+                "label": "Initial b",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "13"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              },
+              {
+                "label": "temp",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              },
+              {
+                "label": "temp",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              },
+              {
+                "label": "temp",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "13"
+              },
+              {
+                "label": "result",
+                "value": "53"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "53"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "56",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "14"
+              },
+              {
+                "label": "Initial b",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "14"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "temp",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "temp",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "temp",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "14"
+              },
+              {
+                "label": "result",
+                "value": "56"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "56"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "59",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "15"
+              },
+              {
+                "label": "Initial b",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "15"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              },
+              {
+                "label": "temp",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "22"
+              },
+              {
+                "label": "temp",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "15"
+              },
+              {
+                "label": "temp",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "22"
+              },
+              {
+                "label": "b",
+                "value": "15"
+              },
+              {
+                "label": "result",
+                "value": "59"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "59"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "62",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "16"
+              },
+              {
+                "label": "Initial b",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "16"
+              },
+              {
+                "label": "b",
+                "value": "23"
+              },
+              {
+                "label": "temp",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "23"
+              },
+              {
+                "label": "b",
+                "value": "23"
+              },
+              {
+                "label": "temp",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "23"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "temp",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "23"
+              },
+              {
+                "label": "b",
+                "value": "16"
+              },
+              {
+                "label": "result",
+                "value": "62"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "62"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "65",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "17"
+              },
+              {
+                "label": "Initial b",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "17"
+              },
+              {
+                "label": "b",
+                "value": "24"
+              },
+              {
+                "label": "temp",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "24"
+              },
+              {
+                "label": "temp",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              },
+              {
+                "label": "temp",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "24"
+              },
+              {
+                "label": "b",
+                "value": "17"
+              },
+              {
+                "label": "result",
+                "value": "65"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "65"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "68",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "18"
+              },
+              {
+                "label": "Initial b",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "18"
+              },
+              {
+                "label": "b",
+                "value": "25"
+              },
+              {
+                "label": "temp",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "25"
+              },
+              {
+                "label": "b",
+                "value": "25"
+              },
+              {
+                "label": "temp",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "25"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              },
+              {
+                "label": "temp",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "25"
+              },
+              {
+                "label": "b",
+                "value": "18"
+              },
+              {
+                "label": "result",
+                "value": "68"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "68"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "71",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "19"
+              },
+              {
+                "label": "Initial b",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "19"
+              },
+              {
+                "label": "b",
+                "value": "26"
+              },
+              {
+                "label": "temp",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "26"
+              },
+              {
+                "label": "temp",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "temp",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "26"
+              },
+              {
+                "label": "b",
+                "value": "19"
+              },
+              {
+                "label": "result",
+                "value": "71"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "71"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "74",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "20"
+              },
+              {
+                "label": "Initial b",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "20"
+              },
+              {
+                "label": "b",
+                "value": "27"
+              },
+              {
+                "label": "temp",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "27"
+              },
+              {
+                "label": "b",
+                "value": "27"
+              },
+              {
+                "label": "temp",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "27"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              },
+              {
+                "label": "temp",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "27"
+              },
+              {
+                "label": "b",
+                "value": "20"
+              },
+              {
+                "label": "result",
+                "value": "74"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "74"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-pseudo-swap-with-temp-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through pseudo swap with temp",
+        "answer": "77",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Initial a",
+                "value": "21"
+              },
+              {
+                "label": "Initial b",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Save a before overwriting it.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "21"
+              },
+              {
+                "label": "b",
+                "value": "28"
+              },
+              {
+                "label": "temp",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Assign the old b to a.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "28"
+              },
+              {
+                "label": "temp",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Restore the saved old a into b.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "temp",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Evaluate the requested expression after the swap.",
+            "cells": [
+              {
+                "label": "a",
+                "value": "28"
+              },
+              {
+                "label": "b",
+                "value": "21"
+              },
+              {
+                "label": "result",
+                "value": "77"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: Without a temporary or equivalent simultaneous assignment, the original a would be lost.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "77"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1)",
+          "space": "O(1)",
+          "assumptions": "Three assignments and fixed arithmetic."
+        }
+      }
+    }
+  ]
+}
