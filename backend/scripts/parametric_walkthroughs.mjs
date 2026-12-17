@@ -4,7 +4,7 @@ const cell=(label,value)=>({label,value:String(value)});
 const fmt=a=>a.join(", ");
 const nums=s=>s.split(",").map(v=>Number(v.trim()));
 const sum=a=>a.reduce((x,y)=>x+y,0);
-export const FAMILIES=Object.freeze(["range-count","fixed-window","round-robin","pseudocode-sum","prefix-range","hash-frequency","sorted-pair-scan","dp-stairs","fifo-page-faults","lower-bound-first","bubble-inversion-swaps","dfs-branch-order","pseudo-triangular-iterations","sql-having-threshold","weighted-group-mean"]);
+export const FAMILIES=Object.freeze(["range-count","fixed-window","round-robin","pseudocode-sum","prefix-range","hash-frequency","sorted-pair-scan","dp-stairs","fifo-page-faults","lower-bound-first","bubble-inversion-swaps","dfs-branch-order","pseudo-triangular-iterations","sql-having-threshold","weighted-group-mean","array-rotation-index","array-kadane-ending","prefix-zero-sum-count","hash-complement-pair-count","two-pointer-merge-rank","window-distinct-max","monotonic-next-greater-distance","binary-upper-bound","dp-min-coin-count","dp-lis-length"]);
 export function buildWalkthrough(q){
  const family=String(q.family).replace(/^parametric:/,"");
  if(!FAMILIES.includes(family))return null;
@@ -109,6 +109,62 @@ export function buildWalkthrough(q){
   const [aCount,x]=data.A.split(" × ").map(Number),[bCount,y]=data.B.split(" × ").map(Number),ta=aCount*x,tb=bCount*y;
   push("Recover group A's total.",{count:aCount,mean:x,total:ta});push("Recover group B's total.",{count:bCount,mean:y,total:tb});
   answer=(ta+tb)/(aCount+bCount);push("Divide combined totals by the combined count.",{total:ta+tb,count:aCount+bCount,mean:answer});break;
+ }
+
+ case "array-rotation-index":{
+  const arr=a("Array"),k=n("Rotations"),j=n("Index");
+  for(let t=0;t<k;t++){const tail=arr.pop();arr.unshift(tail);push("Move the last element to the front.",{rotation:t+1,array:fmt(arr)});}
+  answer=arr[j];push("Read the requested zero-based index.",{array:fmt(arr),index:j,value:answer});cost("O(n)","O(1)","Optimal in-place reversal rotation; this small teaching model explicitly performs each rotation.");break;
+ }
+ case "array-kadane-ending":{
+  const arr=a("Array"),j=n("Index");let ending=arr[0];
+  push("Initialize the nonempty subarray at the first position.",{index:0,value:arr[0],ending});
+  for(let k=1;k<=j;k++){const previous=ending,extended=previous+arr[k];ending=Math.max(arr[k],extended);push(extended>=arr[k]?"Extend the prior ending subarray.":"Start a new nonempty subarray.",{index:k,value:arr[k],previous,extended,ending});}
+  answer=ending;cost("O(n)","O(1)","Scan through the requested endpoint; n is the number of visited elements.");break;
+ }
+ case "prefix-zero-sum-count":{
+  const arr=a("Array"),seen=new Map([[0,1]]);let p=0,count=0;
+  push("Register the empty prefix with frequency one.",{prefix:0,frequencies:"0:1",count});
+  for(let j=0;j<arr.length;j++){p+=arr[j];const added=seen.get(p)??0;count+=added;seen.set(p,added+1);push("Count earlier prefixes equal to the current prefix, then register this prefix.",{index:j,value:arr[j],prefix:p,added,count,frequencies:[...seen].map(([v,f])=>v+":"+f).join(", ")});}
+  answer=count;cost("O(n) expected","O(n)","Hash-map lookup is expected constant time; count each nonempty position range separately.");break;
+ }
+ case "hash-complement-pair-count":{
+  const arr=a("Array"),target=n("Target"),seen=new Map();let count=0;
+  for(let j=0;j<arr.length;j++){const v=arr[j],complement=target-v,added=seen.get(complement)??0;count+=added;seen.set(v,(seen.get(v)??0)+1);push("Look up only earlier complements before inserting this value.",{index:j,value:v,complement,added,count,frequencies:[...seen].map(([x,f])=>x+":"+f).join(", ")});}
+  answer=count;cost("O(n) expected","O(n)","Each index pair is counted once using expected constant-time hash-map operations.");break;
+ }
+ case "two-pointer-merge-rank":{
+  const left=a("Left"),right=a("Right"),rank=n("Rank"),out=[];let l=0,r=0;
+  while(out.length<rank){const useLeft=r===right.length||(l<left.length&&left[l]<=right[r]);const value=useLeft?left[l++]:right[r++];out.push(value);push("Consume the smaller available head from "+(useLeft?"left":"right")+".",{leftPointer:l,rightPointer:r,value,merged:fmt(out),rank:out.length});}
+  answer=out.at(-1);cost("O(k)","O(1)","Stop at rank k; only pointers and the most recent value are required when not retaining the merged output.");break;
+ }
+ case "window-distinct-max":{
+  const arr=a("Array"),k=n("Length"),seen=new Map();let best=0;
+  for(let j=0;j<arr.length;j++){const v=arr[j];seen.set(v,(seen.get(v)??0)+1);let outgoing="none";if(j>=k){outgoing=arr[j-k];const f=seen.get(outgoing)-1;if(f)seen.set(outgoing,f);else seen.delete(outgoing);}
+   if(j>=k-1)best=Math.max(best,seen.size);push(j>=k-1?"Evaluate a full window; update the best distinct count.":"Build the first window.",{index:j,incoming:v,outgoing,window:fmt(arr.slice(Math.max(0,j-k+1),j+1)),frequencies:[...seen].map(([x,f])=>x+":"+f).join(", "),distinct:seen.size,best});}
+  answer=best;cost("O(n) expected","O(k)","Fixed window length k; count only full windows and remove keys at zero frequency.");break;
+ }
+ case "monotonic-next-greater-distance":{
+  const arr=a("Array"),j=n("Index"),stack=[],out=arr.map(()=>0);
+  for(let k=0;k<arr.length;k++){while(stack.length&&arr[stack.at(-1)]<arr[k]){const p=stack.pop();out[p]=k-p;push("Resolve an earlier position using its first strictly greater value.",{index:k,value:arr[k],resolved:p,distance:out[p],stack:fmt(stack)||"empty",distances:fmt(out)});}stack.push(k);push("Keep this position waiting for a greater value.",{index:k,value:arr[k],stack:fmt(stack),distances:fmt(out)});}
+  answer=out[j];push("Read the requested distance. Unresolved positions keep zero.",{index:j,distances:fmt(out),answer});cost("O(n)","O(n)","Every index is pushed and popped at most once.");break;
+ }
+ case "binary-upper-bound":{
+  const arr=a("Array"),target=n("Target");let lo=0,hi=arr.length;
+  while(lo<hi){const mid=Math.floor((lo+hi)/2),value=arr[mid],oldLo=lo,oldHi=hi;if(value<=target)lo=mid+1;else hi=mid;push(value<=target?"Discard the midpoint and everything before it.":"Keep the midpoint as a possible answer.",{oldLo,oldHi,mid,value,target,lo,hi});}
+  answer=lo;push("The half-open search interval is empty; lo is the insertion index.",{index:answer,length:arr.length});cost("O(log n)","O(1)","Sorted array with random access.");break;
+ }
+ case "dp-min-coin-count":{
+  const amount=n("Amount"),coins=a("Coins"),dp=[0];
+  push("Zero amount requires zero coins.",{amount:0,minimum:0});
+  for(let s=1;s<=amount;s++){const options=coins.filter(c=>c<=s).map(c=>({coin:c,cost:1+dp[s-c]}));dp[s]=Math.min(...options.map(o=>o.cost));push("Compare reachable last-coin choices for this amount.",{amount:s,choices:options.map(o=>o.coin+" → "+o.cost).join(", "),minimum:dp[s],table:fmt(dp)});}
+  answer=dp[amount];cost("O(A × k)","O(A)","A is the amount, k the number of positive denominations; this family includes coin 1.");break;
+ }
+ case "dp-lis-length":{
+  const arr=a("Array"),dp=arr.map(()=>1);
+  push("Each element alone forms an increasing subsequence of length one.",{array:fmt(arr),table:fmt(dp)});
+  for(let j=1;j<arr.length;j++){for(let k=0;k<j;k++){const old=dp[j],valid=arr[k]<arr[j];if(valid)dp[j]=Math.max(dp[j],dp[k]+1);push(valid?"An earlier smaller value can extend its subsequence.":"Equal or larger values cannot extend a strictly increasing subsequence.",{index:j,earlier:k,value:arr[j],priorValue:arr[k],previous:old,current:dp[j],table:fmt(dp)});}}
+  answer=Math.max(...dp);push("Take the maximum ending length across all positions.",{table:fmt(dp),length:answer});cost("O(n²)","O(n)","Quadratic dynamic programming, not the faster tails-based algorithm.");break;
  }
  default:throw Error("Unhandled family");
  }
