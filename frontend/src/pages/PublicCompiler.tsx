@@ -71,6 +71,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const [showShortcuts, setShowShortcuts] = useState(false);
   const [editor, setEditor] = useState<any>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const runtimePrepareRef = useRef<AbortController | null>(null);
   const javaPrepareRef = useRef<AbortController | null>(null);
   const precompileRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
@@ -80,6 +81,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
   const draftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [plainEditor, setPlainEditor] = useState(() => typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches);
   const executionRef = useRef(0);
+  const [runtimeReadyLanguage, setRuntimeReadyLanguage] = useState<LanguageId | null>(null);
 
   const updateCode = (value: string) => {
     if (value !== latestDraft.current) precompileRef.current?.abort("draft-edited");
@@ -96,16 +98,50 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
       flush();
       executionRef.current += 1;
       abortRef.current?.abort();
+      runtimePrepareRef.current?.abort();
       javaPrepareRef.current?.abort();
       precompileRef.current?.abort();
     };
   }, [storageKey]);
+  // Keep runtime preparation alive while the student edits. The immutable
+  // compiler assets are much more expensive to load than a draft compile.
+  useEffect(() => {
+    runtimePrepareRef.current?.abort();
+    runtimePrepareRef.current = null;
+    setRuntimeReadyLanguage(null);
+    if ((language !== "c" && language !== "cpp") || !browserCompilerEnabled(language)) return;
+    const controller = new AbortController();
+    runtimePrepareRef.current = controller;
+    setPrepareMessage(`Preparing ${meta.name} locally while you edit…`);
+    void prepareBrowserRuntime(language, controller.signal, ({loaded,total}) => {
+      if (runtimePrepareRef.current !== controller || controller.signal.aborted || !total) return;
+      setProgress({loaded,total});
+    })
+      .then(() => {
+        if (runtimePrepareRef.current === controller && !controller.signal.aborted) {
+          setRuntimeReadyLanguage(language);
+          setProgress(null);
+          setPrepareMessage(`${meta.name} runtime ready.`);
+        }
+      })
+      .catch(() => {
+        if (runtimePrepareRef.current === controller && !controller.signal.aborted) {
+          setProgress(null);
+          setPrepareMessage("Runtime preparation failed. Run code to retry.");
+        }
+      })
+      .finally(() => { if (runtimePrepareRef.current === controller) runtimePrepareRef.current = null; });
+    return () => { controller.abort(); };
+  }, [language, meta.name]);
+
+  // Compile a draft only after the runtime is ready. A code edit now cancels
+  // just this short compile and retains the prepared runtime frame.
   useEffect(() => {
     precompileRef.current?.abort();
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     precompileRef.current = null;
-    if (preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || !isStandaloneProgram(language, code)) return;
+    if (preparing || (language !== "c" && language !== "cpp") || !browserCompilerEnabled(language) || runtimeReadyLanguage !== language || !isStandaloneProgram(language, code)) return;
     const controller = new AbortController();
     precompileRef.current = controller;
     const executionId = executionRef.current;
@@ -123,7 +159,7 @@ function CompilerWorkspace({rawLanguage}: {rawLanguage?: string}) {
     }, 1200);
     precompileTimerRef.current = timer;
     return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
-  }, [code, language, preparing]);
+  }, [code, language, preparing, runtimeReadyLanguage]);
   useEffect(() => {
     const suffix = examplesPage ? " Examples" : " — Free Online Compiler";
     const title = hasLanguage ? `${meta.name} Online Compiler${suffix} | BountyCode` : `Free Online Compiler | BountyCode`;

@@ -269,50 +269,61 @@ function CodingWorkspaceSession({
   const [customInput, setCustomInput] = useState("");
   const [customOutput, setCustomOutput] = useState<{stdout: string; stderr: string; error?: string} | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const runtimePrepareAbortRef = useRef<AbortController | null>(null);
   const precompileAbortRef = useRef<AbortController | null>(null);
   const precompileTimerRef = useRef<number | undefined>(undefined);
   const executionVersionRef = useRef(0);
   const submissionInFlightRef = useRef(false);
+  const [runtimeReadyLanguage, setRuntimeReadyLanguage] = useState<string | null>(null);
 
   // Identity changes remount this session. Old async work cannot mutate a new
   // question or write an old draft into a different user's storage key.
   useEffect(()=>()=>{executionVersionRef.current+=1;abortRef.current?.abort();abortRef.current=null;},[]);
+  // Prepare immutable runtime assets independently from the draft. Editing
+  // while a large sysroot/WASM download is in progress must not cancel and
+  // discard the only reusable compiler frame.
+  useEffect(() => {
+    runtimePrepareAbortRef.current?.abort();
+    runtimePrepareAbortRef.current = null;
+    setRuntimeReadyLanguage(null);
+    const javaPrewarmEnabled = currentLanguage === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
+    const supported = (currentLanguage === "c" || currentLanguage === "cpp" || javaPrewarmEnabled) && browserCompilerEnabled(currentLanguage);
+    if (!supported) return;
+    const controller = new AbortController();
+    runtimePrepareAbortRef.current = controller;
+    setRuntimeProgress(null);
+    setRuntimeStatus(`Preparing ${currentLanguage === "java" ? "Java" : currentLanguage === "cpp" ? "C++" : "C"} locally while you edit…`);
+    void prepareBrowserRuntime(currentLanguage, controller.signal, progress => {
+      if (runtimePrepareAbortRef.current !== controller || controller.signal.aborted) return;
+      if (progress.total > 0) setRuntimeProgress(progress);
+    })
+      .then(() => {
+        if (runtimePrepareAbortRef.current === controller && !controller.signal.aborted) {
+          setRuntimeReadyLanguage(currentLanguage);
+          setRuntimeProgress(null);
+          setRuntimeStatus(`${currentLanguage === "java" ? "Java" : currentLanguage === "cpp" ? "C++" : "C"} runtime ready.`);
+        }
+      })
+      .catch(() => {
+        if (runtimePrepareAbortRef.current === controller && !controller.signal.aborted) {
+          setRuntimeProgress(null);
+          setRuntimeStatus("Runtime preparation failed. Run to retry.");
+        }
+      })
+      .finally(() => { if (runtimePrepareAbortRef.current === controller) runtimePrepareAbortRef.current = null; });
+    return () => { controller.abort(); };
+  }, [currentLanguage]);
+
+  // Once the immutable runtime is ready, compile the current draft. Draft
+  // changes may cancel this short operation without throwing away runtime
+  // assets that took much longer to prepare.
   useEffect(() => {
     precompileAbortRef.current?.abort();
     clearTimeout(precompileTimerRef.current);
     precompileTimerRef.current = undefined;
     precompileAbortRef.current = null;
     const nativeLanguage = currentLanguage === "c" || currentLanguage === "cpp";
-    const javaLanguage = currentLanguage === "java" && import.meta.env.VITE_BROWSER_JAVA_SPLIT_WORKERS === "true" && import.meta.env.VITE_BROWSER_JAVA_PREWARM === "true";
-    if (javaLanguage) {
-      const controller = new AbortController();
-      precompileAbortRef.current = controller;
-      setRuntimeProgress(null);
-      setRuntimeStatus("Preparing Java locally while you edit…");
-      const timer = window.setTimeout(() => {
-        precompileTimerRef.current = undefined;
-        void prepareBrowserRuntime("java", controller.signal, progress => {
-          if (precompileAbortRef.current !== controller || controller.signal.aborted) return;
-          if (progress.total > 0) setRuntimeProgress(progress);
-        })
-          .then(() => {
-            if (precompileAbortRef.current === controller && !controller.signal.aborted) {
-              setRuntimeProgress(null);
-              setRuntimeStatus("Java runtime ready.");
-            }
-          })
-          .catch(() => {
-            if (precompileAbortRef.current === controller && !controller.signal.aborted) {
-              setRuntimeProgress(null);
-              setRuntimeStatus("Java preparation failed. Run to retry.");
-            }
-          })
-          .finally(() => { if (precompileAbortRef.current === controller) precompileAbortRef.current = null; });
-      }, 1200);
-      precompileTimerRef.current = timer;
-      return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
-    }
-    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage)) return;
+    if (!nativeLanguage || !browserCompilerEnabled(currentLanguage) || runtimeReadyLanguage !== currentLanguage) return;
     let source = code;
     if (!isStandaloneProgram(currentLanguage, source)) {
       const contract = parseFunctionContract(configuration.browserFunction);
@@ -356,7 +367,7 @@ function CodingWorkspaceSession({
     }, 1200);
     precompileTimerRef.current = timer;
     return () => { window.clearTimeout(timer); if (precompileTimerRef.current === timer) precompileTimerRef.current = undefined; controller.abort(); };
-  }, [code, configuration.browserFunction, currentLanguage, functionName, testCases]);
+  }, [code, configuration.browserFunction, currentLanguage, functionName, testCases, runtimeReadyLanguage]);
   const externalAttempts=studentState?.attempts,externalHints=studentState?.hintsUsed;
   useEffect(()=>{
     if(externalAttempts!==undefined)setAttemptCount(n=>Math.max(n,externalAttempts));

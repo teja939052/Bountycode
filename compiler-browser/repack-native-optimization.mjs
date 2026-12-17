@@ -72,6 +72,18 @@ for(const [from,to] of [
  ["sysroot-index.mjs","bountyforge/vendor/browsercc/dist/bountyforge-sysroot-index.mjs"],
  ["sysroot-reader.mjs","bountyforge/vendor/browsercc/dist/bountyforge-sysroot.mjs"]
 ])cpSync(join(root,from),join(out,to));
+// The runtime is deployed below /bountyforge and /ristretto on Pages. Keep
+// immutable caching aligned with the actual public URL paths; the old
+// root-relative rules silently fell back to max-age=0 for every toolchain
+// asset, defeating the browser cache after a cold run.
+const headersPath=join(out,"_headers");
+let headersSource=readFileSync(headersPath,"utf8");
+headersSource=headersSource
+  .replace(/^\/vendor\/\*/gm,"/bountyforge/vendor/*")
+  .replace(/^\/runtime\/\*/gm,"/bountyforge/runtime/*")
+  .replace(/\/bountyforge\/runtime\/\*\n  Cache-Control: public, max-age=31536000, immutable\n\n\/bountyforge\/\n/g,
+    "/bountyforge/runtime/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/ristretto/runtime/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/ristretto/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/ristretto/bountyforge/*.js\n  Cache-Control: public, max-age=31536000, immutable\n\n/ristretto/bountyforge/*.wasm\n  Cache-Control: public, max-age=31536000, immutable\n\n/bountyforge/\n");
+writeFileSync(headersPath,headersSource);
 if(repackParents.length){
  const configPath=join(out,"bountyforge/config.mjs");
  const config=readFileSync(configPath,"utf8");
@@ -84,7 +96,6 @@ if(repackParents.length){
  const cspParents=[...new Set([...(policy.csp?.match(/frame-ancestors ([^;]+)/)?.[1].split(/\s+/)||[]),...policy.parents])];
  if(policy.csp) policy.csp=policy.csp.replace(/frame-ancestors [^;]+/,`frame-ancestors ${cspParents.join(" ")}`);
  writeFileSync(policyPath,JSON.stringify(policy,null,2));
- const headersPath=join(out,"_headers");
  const headers=readFileSync(headersPath,"utf8");
  const marker=/frame-ancestors ([^;]+);/;
  const headerMatch=headers.match(marker);
