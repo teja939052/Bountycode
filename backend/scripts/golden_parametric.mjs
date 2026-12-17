@@ -6,25 +6,25 @@ const fmt=a=>a.join(", ");
 const sum=a=>a.reduce((s,x)=>s+x,0);
 const model=(prompt,answer,hint,explanation,before,after,check,distractors)=>({prompt,answer:String(answer),hint,explanation,before,after,check:String(check),distractors:distractors.map(String)});
 const families=[
- {key:"integer-copy",skill:"coding.variables",lesson:"coding.variables.intro.01",layout:"relation",make:i=>{
+ {key:"integer-copy",language:"java",skill:"coding.variables",lesson:"coding.variables.intro.01",layout:"relation",make:i=>{
   const x=11+i*3,y=x+4+i%5;
-  return model("In Java: int a = "+x+"; int b = a; a = "+y+"; What is b?",x,"Follow the integer assigned to b before a changes.","Copying an int stores a separate value. Changing a does not change b.",[cell("a before",x),cell("b",x),cell("new a",y)],[cell("a",y),cell("b",x)],Number(String(x)),[y,x+y,x-1]);
+  return model("In Java: int a = "+x+"; int b = a; a = "+y+"; What is b?",x,"Follow the integer assigned to b before a changes.","Copying an int stores a separate value. Changing a does not change b.",[cell("a before",x),cell("b","?"),cell("new a",y)],[cell("a",y),cell("b",x)],Number(String(x)),[y,x+y,x-1]);
  }},
- {key:"pointer-write",skill:"c.pointers",lesson:"c.pointers.dereference.01",layout:"relation",make:i=>{
+ {key:"pointer-write",language:"c",skill:"c.pointers",lesson:"c.pointers.dereference.01",layout:"relation",make:i=>{
   const x=i+3,y=i*2+17;
   return model("In C: int x = "+x+"; int *p = &x; *p = "+y+"; What is x now?",y,"Follow p to the object it designates.","p stores the address of x. Assigning through *p changes x, not the stored address.",[cell("x",x),cell("p","&x")],[cell("x",y),cell("p","&x")],({x:y}).x,[x,y+x,y-1]);
  }},
- {key:"vector-size",skill:"cpp.stl_containers",lesson:"cpp.stl.vector.01",layout:"array",make:i=>{
+ {key:"vector-size",language:"cpp",skill:"cpp.stl_containers",lesson:"cpp.stl.vector.01",layout:"array",make:i=>{
   const start=2+i%5,adds=2+Math.floor(i/5),v=Array.from({length:start},(_,j)=>j+1);
   const a=Array.from({length:adds},(_,j)=>i+j+10);
   return model("A C++ vector initially contains ["+fmt(v)+"]. Append each of ["+fmt(a)+"] with push_back. What is its final size?",start+adds,"Each append adds exactly one element.","Count the initial elements and the appended elements.",[cell("Initial size",start),cell("Appends",adds)],[cell("Final size",start+adds),cell("Last index",start+adds-1)],[...v,...a].length,[start,start+adds-1,start+adds+1]);
  }},
- {key:"range-count",skill:"python.for_loops",lesson:"python.loops.for_range.01",layout:"timeline",make:i=>{
+ {key:"range-count",language:"python",skill:"python.for_loops",lesson:"python.loops.for_range.01",layout:"timeline",make:i=>{
   const start=1+i%4,step=2+i%3,stop=start+step*(2+Math.floor(i/4))+1;
   const n=Math.ceil((stop-start)/step),visited=[];for(let j=start;j<stop;j+=step)visited.push(j);
   return model("How many iterations does Python's for j in range("+start+", "+stop+", "+step+") perform?",n,"Start at the first argument and never include the exclusive stop.","The visited values are "+fmt(visited)+". Count them.",[cell("Start",start),cell("Exclusive stop",stop),cell("Step",step)],[cell("Visited",fmt(visited)),cell("Count",n)],visited.length,[n-1,n+1,stop-start]);
  }},
- {key:"java-method",skill:"java.classes_objects_java",lesson:"java.methods.01",layout:"flow",make:i=>{
+ {key:"java-method",language:"java",skill:"java.classes_objects_java",lesson:"java.methods.01",layout:"flow",make:i=>{
   const x=i+2,m=2+i%4,b=1+i%3,result=x*m+b;
   let check=b;for(let j=0;j<m;j++)check+=x;
   return model("In Java, static int transform(int n) { return n * "+m+" + "+b+"; } What does transform("+x+") return?",result,"Substitute the argument into parameter n.","Multiply the parameter first, then add the constant.",[cell("Argument",x),cell("Multiplier",m),cell("Constant",b)],[cell("Product",x*m),cell("Returned value",result)],check,[x+m+b,x*m,result+b]);
@@ -86,14 +86,14 @@ function generate(count=20){
    // formative, not new independent evidence. No approved cognitive metadata.
    const other=f.make((i+1)%20);
    questions.push({id,type:"mcq",topic:f.skill.split(".")[0],sub_topic:f.skill.split(".")[1],
-    difficulty:"easy",question:m.prompt,title:f.key.replaceAll("-"," "),options,correct_index,correct_answer:m.answer,
+    ...(f.language?{language:f.language}:{}),difficulty:"easy",question:m.prompt,title:f.key.replaceAll("-"," "),options,correct_index,correct_answer:m.answer,
     explanation:m.explanation,hints:[m.hint],assessment_only:false,review_state:"unverified",trust_status:"UNVERIFIED",serving_status:"UNPUBLISHED",
     skill_id:f.skill,estimated_minutes:3,companies:[],family:"parametric:"+f.key,
     proposed_lesson_id:f.lesson,provenance:"Original deterministic parametric intake; no employer attribution",
     candidate_binding:{skill_id:f.skill,version:"golden-parametric-v1",estimated_minutes:3},
     proposed_practice_visuals:{version:"practice-visual-v1",review_status:"UNVERIFIED",
      neutral:{layout:f.layout,caption:"Initial information",cells:m.before},
-     hints:[{layout:f.layout,caption:m.hint,cells:m.before}],
+     hints:[{layout:f.layout,caption:m.hint,cells:[...m.before,{label:"Next reasoning step",value:"Apply the rule in the hint"}]}],
      solution:{version:"guided-trace-v1",title:"Explore "+f.key.replaceAll("-"," "),goal:m.explanation,scenarios:[scenario(m,"Original case",i),scenario(other,"Compare another case",i+1)]}}
    });
   }

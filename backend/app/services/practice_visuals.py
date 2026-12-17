@@ -26,6 +26,8 @@ def frame(raw):
     return deepcopy(raw)
 
 def practice_visuals(q, *, hints_used, answered):
+    if not isinstance(q,dict) or type(hints_used) is not int or hints_used < 0:
+        return None
     if (q.get("assessment_only") is not False or q.get("format") != "single"
             or q.get("trust_status") != "TRUSTED" or q.get("serving_status") != "PUBLISHED"
             or "cognitive_protocol" in q or "cognitive_check" in q):

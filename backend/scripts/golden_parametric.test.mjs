@@ -21,3 +21,10 @@ test("ten deterministic unpublished review batches with unique prompts",()=>{
  }
 });
 test("bounded candidate count",()=>{assert.throws(()=>generate(21));assert.throws(()=>generate(0));});
+
+test("language-specific content has exact language binding and integer-copy preview conceals b",()=>{
+ const batches=generate();
+ const languages=["java","c","cpp","python","java"];
+ for(let i=0;i<languages.length;i++)for(const q of batches[i].questions)assert.equal(q.language,languages[i]);
+ for(const q of batches[0].questions)assert.equal(q.proposed_practice_visuals.neutral.cells.find(c=>c.label==="b").value,"?");
+});
