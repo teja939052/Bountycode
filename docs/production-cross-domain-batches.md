@@ -1,0 +1,46 @@
+# Cross-domain production program
+
+Status is evidence-based. A commit is implementation evidence, not a release certification.
+Maintain the existing canonical skill taxonomy, lesson registry, question release resolver,
+PostgreSQL evidence writer and adaptive scheduling kernel. Never create parallel production banks.
+All generated candidates stay unpublished until human review and exact-version approval.
+
+| Batch | Workstream | Exit evidence | Status |
+| --- | --- | --- | --- |
+| 12 | Cross-domain question intake and coverage | Deterministic reproduction; unique IDs; existing intake unchanged; domain inventory audit | Implemented, full tests pending |
+| 13 | C, C++, Python, Java and pseudocode | Prerequisite-ordered lessons, runnable examples, misconception mappings and fresh checks | Pending |
+| 14 | DSA and pattern progression | Arrays, strings, hashing, two pointers, windows, search, recursion, stacks, trees, graphs, greedy and DP; tests and trace parity | Pending |
+| 15 | Quantitative, reasoning and verbal | Worked calculations, constrained scenarios, comprehension, explanation and review | Pending |
+| 16 | SQL, DBMS, OS, networks, architecture and software engineering | Query/data/state models, concrete examples, validated checks | Pending |
+| 17 | Unified visual, hint, error, AST and algorithm engines | Shared primitives; deterministic replay; verified trace distinction; responsive and keyboard usable | Pending |
+| 18 | Learning intelligence | Evidence-bound diagnosis, formative repair, fresh independent retests, spaced review, mastery and planner continuity | Pending |
+| 19 | Cresnel and student progression | Context-aware guide, clear prerequisite navigation, optional voice, accessible motion and doubt flow | Pending |
+| 20 | Company preparation and Arena | Existing company lens and role weighting; coverage by all configured/planned employers, timed mocks, server grading and honest readiness | Pending |
+| 21 | Delivery, reliability and performance | Versioned static delivery, caching, mobile, auth, tenant ownership, recovery, monitoring, deployment rollback | Pending |
+| 22 | Release certification | Full frontend/backend tests, disposable PostgreSQL integration, real browser and mobile tests, authenticated end-to-end journey, release approval | Pending |
+
+## Required evidence for each domain
+
+- Canonical skill mapping and lesson inventory with explicit versions.
+- Distinguish draft questions, released practice, reserved assessment, and repair content.
+- Count distinct reviewed evidence families, not numerical variants.
+- Use the placement coverage audit to locate missing lesson, practice, check and repair paths.
+- Every new visual or hint contract remains unverified until its review and runtime gates pass.
+- Company relevance is a shared-pattern lens unless employer provenance is actually verified.
+- No private answers, hidden tests, credentials, or diagnosis keys in public static assets.
+- No automatic publication, artificial mastery, or direct repair completion.
+- Track runtime and content releases separately; verify both before promoting the combined branch.
+
+## Current implementation baseline
+
+Batch 12 adds 200 deterministic formative candidates in 10 new skill families, preserving the earlier
+200. It adds aggregate domain coverage for launchable single-choice practice, independent checks,
+six mapped families, and complete diagnostic/intervention/retest inventory. This is not a live
+production coverage report: that requires the configured database release inventory.
+
+## Release gates
+
+Run the repository's canonical frontend build/typecheck/unit and native tests, backend tests, isolated
+PostgreSQL release runner, compiler host package and browser gates, and verified authenticated student
+journey. Record command, commit, environment and observed outcome. No GitHub Actions consumption
+without explicit authorization. Keep production untouched until release evidence and approval.
