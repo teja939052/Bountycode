@@ -67,6 +67,15 @@ class RoutingTests(unittest.TestCase):
         self.assertFalse(vitest_summary(good, 3))
         self.assertFalse(vitest_summary('Worker exited unexpectedly', 2))
 
+    def test_skipped_or_todo_is_not_certified(self):
+        for key in ("skipped", "todo"):
+            counts = dict(tests=2, pass_=1, fail=0, cancelled=0, skipped=0, todo=0)
+            counts[key] = 1
+            raw = "\n".join(f"# {k.rstrip('_')} {v}" for k, v in counts.items())
+            self.assertFalse(native_summary(raw)["successful"])
+        for summary in ("1 passed | 1 skipped (2)", "1 passed | 1 todo (2)", "1 passed (2)"):
+            self.assertFalse(vitest_summary(" Test Files  1 passed (1)\n Tests  " + summary + "\n", 1))
+
     def test_native_incomplete_and_failure(self):
         self.assertFalse(native_summary('# tests 1\n# pass 1')['successful'])
         self.assertFalse(native_summary('# tests 1\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0')['successful'])
