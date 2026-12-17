@@ -1,0 +1,3529 @@
+{
+  "schema": 1,
+  "source_blob": "4caace09ed72543a7988d9a07b92763fc324ef65",
+  "source_batch": 28,
+  "family": "parametric:hash-frequency",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-hash-frequency-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "1, 2, 1, 3, 2, 1"
+              },
+              {
+                "label": "Target key",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 1.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "counts",
+                "value": "1:1"
+              },
+              {
+                "label": "target",
+                "value": "1"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 2.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "counts",
+                "value": "1:1, 2:1"
+              },
+              {
+                "label": "target",
+                "value": "1"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 1.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "counts",
+                "value": "1:2, 2:1"
+              },
+              {
+                "label": "target",
+                "value": "1"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 3.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "counts",
+                "value": "1:2, 2:1, 3:1"
+              },
+              {
+                "label": "target",
+                "value": "1"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 2.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "counts",
+                "value": "1:2, 2:2, 3:1"
+              },
+              {
+                "label": "target",
+                "value": "1"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 1.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "1"
+              },
+              {
+                "label": "counts",
+                "value": "1:3, 2:2, 3:1"
+              },
+              {
+                "label": "target",
+                "value": "1"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "1"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "2, 3, 2, 4, 3, 2"
+              },
+              {
+                "label": "Target key",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 2.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "counts",
+                "value": "2:1"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 3.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "counts",
+                "value": "2:1, 3:1"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 2.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "counts",
+                "value": "2:2, 3:1"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 4.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "counts",
+                "value": "2:2, 3:1, 4:1"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 3.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "counts",
+                "value": "2:2, 3:2, 4:1"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 2.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "2"
+              },
+              {
+                "label": "counts",
+                "value": "2:3, 3:2, 4:1"
+              },
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "3"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "3, 4, 3, 5, 4, 3"
+              },
+              {
+                "label": "Target key",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 3.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "counts",
+                "value": "3:1"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 4.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "counts",
+                "value": "3:1, 4:1"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 3.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "counts",
+                "value": "3:2, 4:1"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 5.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "counts",
+                "value": "3:2, 4:1, 5:1"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 4.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "counts",
+                "value": "3:2, 4:2, 5:1"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 3.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "3"
+              },
+              {
+                "label": "counts",
+                "value": "3:3, 4:2, 5:1"
+              },
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "5"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "4, 5, 4, 6, 5, 4"
+              },
+              {
+                "label": "Target key",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 4.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "counts",
+                "value": "4:1"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 5.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "counts",
+                "value": "4:1, 5:1"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 4.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "counts",
+                "value": "4:2, 5:1"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 6.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "counts",
+                "value": "4:2, 5:1, 6:1"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 5.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "counts",
+                "value": "4:2, 5:2, 6:1"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 4.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "4"
+              },
+              {
+                "label": "counts",
+                "value": "4:3, 5:2, 6:1"
+              },
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "4"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "5, 6, 5, 7, 6, 5"
+              },
+              {
+                "label": "Target key",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 5.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "counts",
+                "value": "5:1"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 6.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "counts",
+                "value": "5:1, 6:1"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 5.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "counts",
+                "value": "5:2, 6:1"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 7.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "counts",
+                "value": "5:2, 6:1, 7:1"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 6.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "counts",
+                "value": "5:2, 6:2, 7:1"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 5.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "counts",
+                "value": "5:3, 6:2, 7:1"
+              },
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "6"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "6, 7, 6, 8, 7, 6"
+              },
+              {
+                "label": "Target key",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 6.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "counts",
+                "value": "6:1"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 7.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "counts",
+                "value": "6:1, 7:1"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 6.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "counts",
+                "value": "6:2, 7:1"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 8.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "counts",
+                "value": "6:2, 7:1, 8:1"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 7.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "counts",
+                "value": "6:2, 7:2, 8:1"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 6.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "counts",
+                "value": "6:3, 7:2, 8:1"
+              },
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "8"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "7, 8, 7, 9, 8, 7"
+              },
+              {
+                "label": "Target key",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 7.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "counts",
+                "value": "7:1"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 8.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "counts",
+                "value": "7:1, 8:1"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 7.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "counts",
+                "value": "7:2, 8:1"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 9.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "counts",
+                "value": "7:2, 8:1, 9:1"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 8.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "counts",
+                "value": "7:2, 8:2, 9:1"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 7.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "counts",
+                "value": "7:3, 8:2, 9:1"
+              },
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "7"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "8, 9, 8, 10, 9, 8"
+              },
+              {
+                "label": "Target key",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 8.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "counts",
+                "value": "8:1"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 9.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "counts",
+                "value": "8:1, 9:1"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 8.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "counts",
+                "value": "8:2, 9:1"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 10.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "counts",
+                "value": "8:2, 9:1, 10:1"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 9.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "counts",
+                "value": "8:2, 9:2, 10:1"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 8.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "counts",
+                "value": "8:3, 9:2, 10:1"
+              },
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "9"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "9, 10, 9, 11, 10, 9"
+              },
+              {
+                "label": "Target key",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 9.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "counts",
+                "value": "9:1"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 10.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "counts",
+                "value": "9:1, 10:1"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 9.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "counts",
+                "value": "9:2, 10:1"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 11.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "counts",
+                "value": "9:2, 10:1, 11:1"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 10.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "counts",
+                "value": "9:2, 10:2, 11:1"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 9.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "counts",
+                "value": "9:3, 10:2, 11:1"
+              },
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "11"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "10, 11, 10, 12, 11, 10"
+              },
+              {
+                "label": "Target key",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 10.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "counts",
+                "value": "10:1"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 11.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "counts",
+                "value": "10:1, 11:1"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 10.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "counts",
+                "value": "10:2, 11:1"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 12.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "counts",
+                "value": "10:2, 11:1, 12:1"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 11.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "counts",
+                "value": "10:2, 11:2, 12:1"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 10.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "counts",
+                "value": "10:3, 11:2, 12:1"
+              },
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "10"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "11, 12, 11, 13, 12, 11"
+              },
+              {
+                "label": "Target key",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 11.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "counts",
+                "value": "11:1"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 12.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "counts",
+                "value": "11:1, 12:1"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 11.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "counts",
+                "value": "11:2, 12:1"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 13.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "counts",
+                "value": "11:2, 12:1, 13:1"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 12.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "counts",
+                "value": "11:2, 12:2, 13:1"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 11.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "counts",
+                "value": "11:3, 12:2, 13:1"
+              },
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "12"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "12, 13, 12, 14, 13, 12"
+              },
+              {
+                "label": "Target key",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 12.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "counts",
+                "value": "12:1"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 13.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "counts",
+                "value": "12:1, 13:1"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 12.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "counts",
+                "value": "12:2, 13:1"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 14.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "counts",
+                "value": "12:2, 13:1, 14:1"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 13.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "counts",
+                "value": "12:2, 13:2, 14:1"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 12.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "counts",
+                "value": "12:3, 13:2, 14:1"
+              },
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "14"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "13, 14, 13, 15, 14, 13"
+              },
+              {
+                "label": "Target key",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 13.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "counts",
+                "value": "13:1"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 14.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "counts",
+                "value": "13:1, 14:1"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 13.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "counts",
+                "value": "13:2, 14:1"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 15.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "counts",
+                "value": "13:2, 14:1, 15:1"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 14.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "counts",
+                "value": "13:2, 14:2, 15:1"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 13.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "counts",
+                "value": "13:3, 14:2, 15:1"
+              },
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "13"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "14, 15, 14, 16, 15, 14"
+              },
+              {
+                "label": "Target key",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 14.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "counts",
+                "value": "14:1"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 15.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "counts",
+                "value": "14:1, 15:1"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 14.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "counts",
+                "value": "14:2, 15:1"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 16.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "counts",
+                "value": "14:2, 15:1, 16:1"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 15.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "counts",
+                "value": "14:2, 15:2, 16:1"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 14.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "counts",
+                "value": "14:3, 15:2, 16:1"
+              },
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "15"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "15, 16, 15, 17, 16, 15"
+              },
+              {
+                "label": "Target key",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 15.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "counts",
+                "value": "15:1"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 16.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "counts",
+                "value": "15:1, 16:1"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 15.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "counts",
+                "value": "15:2, 16:1"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 17.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "counts",
+                "value": "15:2, 16:1, 17:1"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 16.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "counts",
+                "value": "15:2, 16:2, 17:1"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 15.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "counts",
+                "value": "15:3, 16:2, 17:1"
+              },
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "17"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "16, 17, 16, 18, 17, 16"
+              },
+              {
+                "label": "Target key",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 16.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "counts",
+                "value": "16:1"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 17.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "counts",
+                "value": "16:1, 17:1"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 16.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "counts",
+                "value": "16:2, 17:1"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 18.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "counts",
+                "value": "16:2, 17:1, 18:1"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 17.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "counts",
+                "value": "16:2, 17:2, 18:1"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 16.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "counts",
+                "value": "16:3, 17:2, 18:1"
+              },
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "16"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "17, 18, 17, 19, 18, 17"
+              },
+              {
+                "label": "Target key",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 17.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "counts",
+                "value": "17:1"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 18.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "counts",
+                "value": "17:1, 18:1"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 17.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "counts",
+                "value": "17:2, 18:1"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 19.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "counts",
+                "value": "17:2, 18:1, 19:1"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 18.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "counts",
+                "value": "17:2, 18:2, 19:1"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 17.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "counts",
+                "value": "17:3, 18:2, 19:1"
+              },
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "18"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "1",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "18, 19, 18, 20, 19, 18"
+              },
+              {
+                "label": "Target key",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 18.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "counts",
+                "value": "18:1"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 19.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "counts",
+                "value": "18:1, 19:1"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 18.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "counts",
+                "value": "18:2, 19:1"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 20.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "counts",
+                "value": "18:2, 19:1, 20:1"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 19.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "counts",
+                "value": "18:2, 19:2, 20:1"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 18.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "counts",
+                "value": "18:3, 19:2, 20:1"
+              },
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "20"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "3",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "19, 20, 19, 21, 20, 19"
+              },
+              {
+                "label": "Target key",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 19.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "counts",
+                "value": "19:1"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 20.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "counts",
+                "value": "19:1, 20:1"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 19.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "counts",
+                "value": "19:2, 20:1"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 21.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "counts",
+                "value": "19:2, 20:1, 21:1"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 20.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "counts",
+                "value": "19:2, 20:2, 21:1"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 19.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "counts",
+                "value": "19:3, 20:2, 21:1"
+              },
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "19"
+              },
+              {
+                "label": "frequency",
+                "value": "3"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-hash-frequency-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through hash frequency",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Values",
+                "value": "20, 21, 20, 22, 21, 20"
+              },
+              {
+                "label": "Target key",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 20.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "counts",
+                "value": "20:1"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "frequency",
+                "value": "0"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 21.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "counts",
+                "value": "20:1, 21:1"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 20.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "counts",
+                "value": "20:2, 21:1"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 22.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "counts",
+                "value": "20:2, 21:1, 22:1"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "frequency",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 21.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "counts",
+                "value": "20:2, 21:2, 22:1"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Increment the counter for 20.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "counts",
+                "value": "20:3, 21:2, 22:1"
+              },
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Read the target key's frequency.",
+            "cells": [
+              {
+                "label": "target",
+                "value": "21"
+              },
+              {
+                "label": "frequency",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n) expected",
+          "space": "O(u)",
+          "assumptions": "Hash map with expected constant-time updates; u distinct keys."
+        }
+      }
+    }
+  ]
+}
