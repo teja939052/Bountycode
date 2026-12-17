@@ -466,21 +466,20 @@ export default function Compiler({ problemId, problem }: { problemId?: string; p
     setError(null);
     try {
       const data = await api.traceCompilerCode({ code, language, stdin });
-      if (data.success) {
+      if (data.success && (data.source === "ai_trace" || (["ast_trace","runtime_trace"].includes(data.source) && data.execution_verified === true))) {
         setTraceData(data);
         setViewMode("visualizer");
         setActiveTab("console");
         setStatusNote(
-          data.source === "ast_trace"
-            ? "Live Python trace generated from AST instrumentation"
-            : data.source === "ai_trace"
-              ? "AI-generated execution trace ready"
-              : "Fallback execution trace ready"
+          data.source === "ai_trace"
+            ? "Illustrative AI analysis — not verified execution"
+            : "Recorded execution events; completeness may be limited"
         );
         playSound.badge();
       } else {
         playSound.error();
-        setError({ message: data.error || "Trace generation failed", type: "runtime" });
+        setTraceData(null);
+        setError({ message: data.error || (data.status === "queued" ? "Trace queued; no execution result has been returned yet." : "No verified or illustrative trace available"), type: "runtime" });
         setActiveTab("console");
       }
     } catch (err) {
@@ -844,6 +843,7 @@ text-brand-dim hover:text-brand-primary" title="Fullscreen">
       {/* Main Content: Resizable split or Visualizer */}
       {viewMode === "visualizer" ? (
            <div className="flex-1 overflow-y-auto p-4 bg-surface-base">
+          {traceData?.source === "ai_trace" && <p role="status" className="p-3 text-sm">Illustrative AI analysis. Values and predicted outputs are not recorded execution evidence.</p>}
           <AlgorithmVisualizer traceData={traceData} code={code} language={language} />
         </div>
       ) : (
