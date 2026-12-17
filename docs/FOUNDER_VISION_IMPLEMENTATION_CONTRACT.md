@@ -38,3 +38,39 @@ Baseline inspected: main 194587f4f522d1455f64ac1a53cba855ec0c433a.
 
 ## Definition of done for each implementation batch
 Name the vision requirement and concrete learner outcome; identify current owners and paths; implement a vertical slice using the existing canonical services; test normal, failure, authorization, replay and content-release boundaries; verify frontend/API/database journey with real state; report evidence and remaining gaps separately. A document, compile, screenshot, fixture, branch merge, or generated lesson alone does not satisfy runtime acceptance. Do not declare a batch production-ready with failed or unrun mandatory tests. Keep main stable; work on development branches and merge reviewed compatible changes. Never invent test results or human approval.
+
+
+## December 17 recovery scope correction — full founder target, not a batch count
+
+The 32-batch roadmap is an organizational milestone, not a completion criterion. The founder's December 16 vision remains in scope. Reconcile the existing curated and historical banks before expanding; do not replace them with synthetic variants. Count distinct canonical, trusted, published items only toward the 10,000 release target, separating raw records, exact/semantic duplicates, unverified candidates, independent families, released inventory and launchable formats. Do not count language variants of the same coding contract as additional questions.
+
+| Domain | Question target |
+|---|---:|
+| DSA | 2000 |
+| C | 400 |
+| C++ | 400 |
+| Python | 400 |
+| Java | 400 |
+| Quantitative aptitude | 1500 |
+| Logical reasoning | 1200 |
+| Verbal | 700 |
+| Pseudocode | 900 |
+| SQL/DBMS | 700 |
+| OS | 350 |
+| Networking | 350 |
+| Software engineering | 300 |
+| Interviews | 400 |
+| Total | 10000 |
+
+The original 500 coding-problem collection requires equivalent C/C++/Python/Java implementations, contracts and tests, not 2000 counted language copies. The full curriculum target is 2000 reviewed lessons. A source-bound story, animation or formative draft is not a published lesson.
+
+### Mandatory remaining workstreams and acceptance
+- Content: reconcile existing banks, correct and deduplicate, map canonical skills and prerequisites, attach graded contracts, staged hints, explanations, misconception and transfer metadata; review per applicable format; verify distinct released and launchable totals by domain.
+- Delivery: immutable atomic JSON, small manifests/index shards, Cloudflare CDN, bounded memory and IndexedDB caches, constrained prefetch, revocation/version checks and safe online fallback. Public content requires exact release and public distribution approval; private grading keys, hidden tests and official assessment payloads remain server-side. Measure cold/warm/mobile loading. The repository public manifest currently has count 0; the exporter is not a live content rollout.
+- Question intelligence: reusable visual models with input manipulation and deterministic reversible snapshots, trace player, dry-run tables, algorithm/complexity models, AST source analysis, recorded execution where supported, progressive hints, error explanations, bug hunts, Parsons tasks and contextual Cresnel guidance. Label illustrative models separately from measured runtime; do not fabricate execution or evidence. Require suitable explanations for every question, not forced animations for unsuitable formats.
+- Learning intelligence: skill graph, optional level detection, evidence-based planner, mastery, misconception diagnosis, repair, fresh retest, SRS, transfer, readiness and cross-device resume. One canonical writer per authority.
+- Company preparation: all 20 named company/role lenses over the same bank and skill graph; blueprint coverage, pattern practice, timed OA, technical/HR interview, Arena and verified evidence; never claim unsupported employer attribution.
+- Execution and UX: BountyForge four-language practice, trusted server grading, responsive and accessible navigation, purposeful Cresnel movement/voice, offline-safe public learning, actual authenticated mobile/desktop student flows.
+- Final release: exact content and CDN inventory, schema/security checks, full native and browser regression, isolated PostgreSQL and real authenticated integration, provider performance/capacity, physical mobile tests, deployment/rollback evidence. Human review and explicit production authorization remain mandatory.
+
+Organize subsequent work into cross-domain vertical slices. Each batch must report actual changes, tests, remaining gaps and counts by release state, rather than a percentage inferred from batch numbers.
