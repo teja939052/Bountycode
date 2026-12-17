@@ -1,4 +1,7 @@
 import GuideCreature from "../components/learning/GuideCreature";
+import CresnelRoute from "../components/learning/CresnelRoute";
+import CresnelDoubts from "../components/learning/CresnelDoubts";
+import {contextFacts} from "../utils/cresnelContext.mjs";
 import {publicContent} from "../utils/publicContent.mjs";
 import "../components/learning/cresnelReview.css";
 import LessonMilestone from '../components/learning/LessonMilestone';
@@ -763,6 +766,8 @@ export default function LessonPlayer() {
         </div>
       </div>
 
+      <CresnelRoute titles={lesson.steps.map(s=>s.title)} current={currentStep}/>
+
       <details className="mb-4 rounded-xl border border-emerald-200 bg-white p-3">
         <summary className="cursor-pointer text-sm font-medium text-emerald-800">Lesson context · {learningMode.label}</summary>
         <p className="mt-1 text-sm leading-6 text-text-primary">{learningMode.description}</p>
@@ -902,6 +907,7 @@ export default function LessonPlayer() {
 
           {currentStep===0 && searchParams.get("cresnel_review")==="1" && <Suspense fallback={<p role="status">Loading Cresnel review…</p>}><CresnelReview key={lessonSlug} lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
           {step.cresnel_lab && <Suspense fallback={<p role="status">Opening interactive experiment…</p>}><FoundationLabSlot lessonSlug={lessonSlug} preferredLanguage={preferredLanguage}/></Suspense>}
+          <CresnelDoubts key={lessonSlug+":"+currentStep} lessonSlug={lessonSlug} title={step.title} facts={contextFacts(step,showExplanation?answerResult?.explanation:undefined)} feedback={answerResult?.correct}/>
           {step.language_lenses ? <LanguageTeachingLab key={lessonSlug + ":" + currentStep} lenses={step.language_lenses} preferredLanguage={preferredLanguage}/> : step.teaching_cases && step.teaching_cases.length >= 2 && <TeachingCaseLab key={lessonSlug + ":" + currentStep} cases={step.teaching_cases}/>}
 
           {step.code && !step.language_lenses && !step.teaching_cases?.length && (

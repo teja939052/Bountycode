@@ -1,5 +1,8 @@
 import {useEffect,useId,useState} from "react";
 import GuideCreature from "./GuideCreature";
+import CresnelRoute from "./CresnelRoute";
+import CresnelDoubts from "./CresnelDoubts";
+import {contextFacts} from "../../utils/cresnelContext.mjs";
 import FoundationLabSlot from "./foundation-labs/FoundationLabSlot";
 import {requestWithRetry} from "../../services/api/request";
 import "./cresnelReview.css";
@@ -25,7 +28,7 @@ export function CresnelStory({story,preferredLanguage}:{story:Story;preferredLan
  const reset=()=>{setStep(0);setChoice(null);setAttempted(false);setHint(0);setReveal(false);setTransfer(false);setShowLab(false)};
  return <section className="cresnel-review" data-blossom={story.theme} aria-label="Cresnel draft review">
   <header><p className="cr-kicker">CRESNEL · AUTHOR REVIEW · FORMATIVE ONLY</p><h2>{story.title}</h2><p>{story.objective}</p></header>
-  <ol className="cr-progress" aria-label="Story stages">{names.map((name,i)=><li key={name} aria-current={i===step?"step":undefined} data-active={i===step}>{i+1}. {name}</li>)}</ol>
+  <CresnelRoute titles={names} current={step}/>
   <div className="cr-narration">{step===3&&story.visual_lab_available&&showLab?<span aria-hidden="true"/>:<GuideCreature state={step===2&&!attempted?"thinking":attempted&&correct&&step===2?"success":"speaking"}/>}<div><h3>{names[step]}</h3><p aria-live="polite">{scene.narration}</p>{scene.prompt&&step!==2&&<p className="cr-prompt">{scene.prompt}</p>}</div></div>
   {story.example.code&&step>=1&&<pre className="cr-code" aria-label="Authored example"><code>{story.example.code}</code></pre>}
   {step===2&&<fieldset className="cr-prediction"><legend>{prediction.prompt}</legend>{prediction.options.map((option,i)=><label key={i}><input type="radio" name={uid} checked={choice===i} disabled={reveal||(attempted&&correct)} onChange={()=>{setChoice(i);setAttempted(false)}}/>{option}</label>)}<button type="button" disabled={choice===null||reveal||(attempted&&correct)} onClick={()=>setAttempted(true)}>Check prediction</button>
@@ -37,6 +40,7 @@ export function CresnelStory({story,preferredLanguage}:{story:Story;preferredLan
   {step===3&&story.visual_lab_available&&<><button type="button" aria-expanded={showLab} onClick={()=>setShowLab(v=>!v)}>{showLab?"Hide experiment":"Explore a separate interactive example"}</button>{showLab&&<FoundationLabSlot lessonSlug={story.lesson_id} preferredLanguage={preferredLanguage}/>}</>}
   {step===3&&!story.visual_lab_available&&<p className="cr-note">Interactive primitive binding is pending review. This scene is an authored explanation, not a live simulation.</p>}
   {step===5&&story.transfer.prompt&&<div className="cr-result"><p>{story.transfer.prompt}</p><button type="button" onClick={()=>setTransfer(v=>!v)} aria-expanded={transfer}>{transfer?"Hide reference":"Reveal formative reference"}</button>{transfer&&<p>{story.transfer.expected??"Reference result not supplied."}</p>}</div>}
+  <CresnelDoubts key={story.lesson_id+":"+step} lessonSlug={story.lesson_id} title={names[step]} facts={contextFacts({content:scene.narration},reveal||(attempted&&correct)?prediction.explanation:undefined)} feedback={attempted?correct:null} reviewOnly/>
   <nav className="cr-controls" aria-label="Story controls"><button type="button" disabled={step===0} onClick={()=>setStep(s=>s-1)}>Back</button><button type="button" onClick={reset}>Reset</button><button type="button" className="cr-primary" disabled={!ready||step===6} onClick={()=>setStep(s=>s+1)}>{step===6?"Story reviewed":"Continue"}</button></nav>
   <p className="cr-note">Draft review only. No mastery, assessment, reward or plan completion is recorded. Use the normal lesson flow for server-owned independent checks and the daily plan.</p>
  </section>

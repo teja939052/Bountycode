@@ -1,0 +1,43 @@
+import {useState,useEffect,useId} from "react";
+import GuideCreature from "./GuideCreature";
+import {answerDoubt,guideFocus,type GuideFact} from "../../utils/cresnelContext.mjs";
+import {lessonsApi,type LessonLearningContext} from "../../services/api/lessons";
+import "./cresnelGuide.css";
+
+export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnly=false}:{lessonSlug:string;title:string;facts:GuideFact[];feedback?:boolean|null;reviewOnly?:boolean}){
+ const [open,setOpen]=useState(false),[question,setQuestion]=useState(""),[result,setResult]=useState<ReturnType<typeof answerDoubt>|null>(null);
+ const [context,setContext]=useState<LessonLearningContext|null>(null),[status,setStatus]=useState("idle");
+ const uid=useId();
+ useEffect(()=>{
+  if(!open||reviewOnly)return;
+  let active=true;setStatus("loading");
+  lessonsApi.learningContext(lessonSlug).then(data=>{if(active){setContext(data);setStatus("ready")}}).catch(()=>{if(active)setStatus("unavailable")});
+  return()=>{active=false};
+ },[open,lessonSlug,reviewOnly]);
+ const focus=guideFocus(reviewOnly?{status:"preview_only"}:context,feedback);
+ const ask=(kind:string)=>setResult(answerDoubt(facts,question,kind));
+ return <aside className="cresnel-doubts" aria-label="Cresnel doubts">
+  <button className="cresnel-doubt-toggle" type="button" aria-expanded={open} aria-controls={uid} onClick={()=>setOpen(v=>!v)}>
+   <span className="cresnel-doubt-avatar"><GuideCreature state={open?"thinking":"idle"}/></span>
+   <span><strong>Ask Cresnel</strong><small>Stuck on this step? Revisit its reasoning.</small></span><span aria-hidden="true">{open?"−":"+"}</span>
+  </button>
+  {open&&<div id={uid} className="cresnel-doubt-body">
+   <p className="cresnel-doubt-context">Current step · {title}</p>
+   <p>{focus.text}</p>
+   {status==="loading"&&<small role="status">Checking recorded learning context…</small>}
+   {status==="unavailable"&&<small role="status">Recorded context is unavailable. Lesson references still work.</small>}
+   {!reviewOnly&&context?.mastery&&status==="ready"&&<small>Recorded level: {context.mastery.level.replaceAll("_"," ")} · {context.mastery.recorded_attempts} attempts</small>}
+   <div className="cresnel-doubt-actions">
+    {facts.some(f=>f.id==="concept")&&<button type="button" onClick={()=>ask("concept")}>Revisit idea</button>}
+    {facts.some(f=>f.id==="example"||f.id==="formula")&&<button type="button" onClick={()=>ask("example")}>Show example</button>}
+    {facts.some(f=>f.id==="feedback"||f.id==="tip")&&<button type="button" onClick={()=>ask("feedback")}>Review feedback</button>}
+   </div>
+   <form onSubmit={e=>{e.preventDefault();ask("search")}}>
+    <label htmlFor={uid+"-q"}>Find a term in this step</label>
+    <div className="cresnel-doubt-form"><input id={uid+"-q"} value={question} maxLength={500} onChange={e=>setQuestion(e.target.value)} placeholder="e.g. loop condition"/><button type="submit" disabled={!question.trim()}>Find explanation</button></div>
+   </form>
+   {result&&<div role="status" className="cresnel-doubt-answer">{result.label&&<strong>{result.label}</strong>}<p>{result.message}</p></div>}
+   <small>Uses visible lesson references, not a free-form AI tutor. No mastery or assessment credit.</small>
+  </div>}
+ </aside>;
+}
