@@ -22,9 +22,31 @@ function Brand() {
     </Link>
   );
 }
+function ProofPress() {
+  // This is the actual trace of the example loop, not a decorative progress meter.
+  const trace=Array.from({length:4},(_,i)=>({i,before:i*(i-1)/2,after:i*(i+1)/2}));
+  return <figure className="fb-proof-press" aria-label="Execution trace of a loop adding zero through three">
+    <figcaption><span>FIG. 02 / THE PROOF PRESS</span><span>total += i</span></figcaption>
+    <div className="fb-press-intro"><h3>Watch an idea<br/><em>accumulate.</em></h3><p>Four passes through the same instruction. Follow the ink as each value becomes part of the result.</p></div>
+    <div className="fb-impressions">
+      {trace.map(({i,before,after})=><div className="fb-impression" key={i}>
+        <div className="fb-impression-head"><span>PASS 0{i+1}</span><span>i = {i}</span></div>
+        <div className="fb-imprint" aria-label={before+" plus "+i+" equals "+after}>
+          <div className="fb-imprint-before"><small>BEFORE</small><b>{before}</b></div>
+          <span className="fb-imprint-add">+{i}</span>
+          <div className="fb-imprint-after"><small>AFTER</small><b>{after}</b></div>
+        </div>
+        <div className="fb-press-ruler" aria-hidden="true">{Array.from({length:6},(_,k)=><i key={k} className={k<before?"retained":k<after?"added":""}/>)}</div>
+        <div className="fb-press-thread" aria-hidden="true"><i/></div>
+      </div>)}
+    </div>
+    <div className="fb-press-result"><span>0 + 1 + 2 + 3</span><span className="fb-proof-stamp">= 6 <Check size={18} aria-hidden="true"/></span></div>
+  </figure>;
+}
 function SearchLab() {
   const [target, setTarget] = useState(77);
   const [state, setState] = useState(initialSearch);
+  const trail=Array.from({length:state.count}).reduce<ReturnType<typeof compare>[]>((steps)=>[...steps,compare(target,steps[steps.length-1]??initialSearch())],[]);
   return <div className="bs-lab">
     <div className="bs-window"><span><i/><i/><i/></span><span>EXPERIMENT 01</span><span>Binary search</span></div>
     <div className="bs-lab-body">
@@ -32,6 +54,7 @@ function SearchLab() {
       <p>Choose a target. Each comparison cuts down the remaining search space.</p>
       <div className="bs-array" aria-label="Sorted array">{shelf.map((n,i) => <div key={n} className={["bs-cell", i<state.lo||i>state.hi?"is-discarded":"", state.mid===i?"is-middle":"", state.found&&state.mid===i?"is-found":""].join(" ")}><small>{String(i).padStart(2,"0")}</small><b>{n}</b></div>)}</div>
       <div className="bs-feedback" aria-live="polite"><span>{state.found ? "Found at index "+state.mid+"." : state.finished ? "Target not present." : state.mid === null ? "Start with the full sorted array." : "Compared "+shelf[state.mid]+". Keep indices "+state.lo+"–"+state.hi+"."}</span><strong>{state.count} comparisons</strong></div>
+      <div className="fb-search-trail" aria-label="Comparison history"><span>TRACE</span>{trail.length===0?<small>Ready for first comparison</small>:trail.map((step,i)=><span className="fb-trace-value" key={i}>{step.mid===null?"—":shelf[step.mid]}{i<trail.length-1&&<ArrowRight size={12} aria-hidden="true"/>}</span>)}</div>
       <div className="bs-lab-actions"><button className="bs-primary" disabled={state.finished} onClick={()=>setState(s=>compare(target,s))}>Compare middle <ChevronRight size={18}/></button><button className="bs-secondary" onClick={()=>setState(initialSearch())}><RotateCcw size={16}/> Reset</button></div>
       <small className="bs-note">Interactive sample · no account or progress credit required.</small>
     </div>
@@ -42,7 +65,7 @@ function LanguageStudio() {
   const [answer,setAnswer]=useState<number|null>(null);
   return <div className="bs-code">
     <div className="bs-code-tabs" aria-label="Sample programming language">{languages.map(l=><button key={l} aria-pressed={language===l} onClick={()=>{setLanguage(l);setAnswer(null)}}>{l}</button>)}</div>
-    <div><pre aria-label={language+" sample code"}><code>{examples[language]}</code></pre></div>
+    <div key={language} className="fb-code-imprint"><pre aria-label={language+" sample code"}><code>{examples[language]}</code></pre></div>
     <div className="bs-predict"><strong>What will this print?</strong><div>{[3,6,10].map(n=><button key={n} aria-pressed={answer===n} onClick={()=>setAnswer(n)}>{n}</button>)}</div><p aria-live="polite">{answer===null?"Predict the output before checking.":answer===6?"Exactly. 0 + 1 + 2 + 3 = 6.":"Try again: the loop visits 0, 1, 2 and 3."}</p></div>
   </div>;
 }
@@ -51,7 +74,7 @@ function CompanyStudio({start}:{start:string}) {
   return <div className="bs-company-studio">
     <div className="bs-company-select" aria-label="Example company goal">{companies.map((c,i)=><button key={c} aria-pressed={company===c} onClick={()=>setCompany(c)}><small>{String(i+1).padStart(2,"0")}</small>{c}<ArrowUpRight size={16}/></button>)}</div>
     <div className="bs-blueprint">
-      <span className="bs-tag">EXAMPLE / TARGET SELECTED</span><h3>{company}</h3><p>Build a common foundation, then explore role-specific preparation inside your workspace.</p>
+      <span className="bs-tag">EXAMPLE / TARGET SELECTED</span><h3 key={company} className="fb-company-imprint">{company}</h3><p>Build a common foundation, then explore role-specific preparation inside your workspace.</p>
       <div className="bs-blueprint-path">{["Common foundations","Pattern practice","Company & role preparation","Review and retest"].map((label,i)=><div key={label}><span>{String(i+1).padStart(2,"0")}</span>{label}</div>)}</div>
       <Link className="bs-primary" to={start==="/dashboard"?"/prepare?area=companies":start}>Explore preparation <ArrowRight size={18}/></Link>
       <small className="bs-note">Illustrative path, not a verified company exam blueprint or employer endorsement.</small>
@@ -82,17 +105,17 @@ export default function LaunchLanding() {
     return ()=>document.removeEventListener("bountycode:convergence-end",end);
   },[]);
   const nav=[["The method","#learning"],["Your targets","#companies"],["Daily plan","#planner"]];
-  return <div className="fieldbook bs-shell">
+  return <div className="fieldbook bs-shell" data-fb-ready={ready?"yes":"no"}>
     <a className="bs-skip" href="#bs-main">Skip to content</a>
     {ready&&<GoogleOneTap/>}
-    <header className="bs-header"><nav className="bs-bound bs-nav" aria-label="Main navigation">
+    <header className="bs-header"><div className="fb-reading-progress" aria-hidden="true"><i/></div><nav className="bs-bound bs-nav" aria-label="Main navigation">
       <Brand/><div className={"bs-nav-links "+(menu?"is-open":"")} id="field-nav">{nav.map(([label,url])=><a key={url} href={url} onClick={()=>setMenu(false)}>{label}</a>)}{!user&&<Link className="bs-mobile-signin" to="/login">Sign in</Link>}</div>
       <div className="bs-nav-actions">{!user&&<Link className="bs-signin" to="/login">Sign in</Link>}<Link className="bs-primary" to={start}>{user?"Dashboard":"Get started"}<ArrowUpRight size={17}/></Link><button className="bs-menu" aria-controls="field-nav" aria-label={menu?"Close navigation":"Open navigation"} aria-expanded={menu} onClick={()=>setMenu(v=>!v)}>{menu?<X/>:<Menu/>}</button></div>
     </nav></header>
     <main id="bs-main">
       <section className="bs-bound fb-hero">
         <div className="fb-edition"><span>THE ENGINEER'S FIELDBOOK</span><span>01 — LEARN BY DOING</span></div>
-        <h1>Learn to think.<br/><em>Then build.</em></h1>
+        <h1>Learn to think.<br/><em className="fb-title-ink">Then build.<svg viewBox="0 0 600 30" preserveAspectRatio="none" aria-hidden="true"><path d="M3 24C154 8 367 1 597 10" pathLength="1" fill="none" stroke="currentColor" strokeWidth="2.2" vectorEffect="non-scaling-stroke"/></svg></em></h1>
         <div className="fb-hero-grid">
           <div className="fb-intro"><p>Understand programming from the inside out. Practise the patterns. Prepare for the companies you want to join.</p><Link className="bs-primary" to={start}>{user?"Continue learning":"Start learning"} <ArrowRight size={21}/></Link><a className="fb-text-link" href="#learning">See how it works ↓</a>
             <div className="fb-margin"><span className="fb-pencil" aria-hidden="true">↳</span><div><b>Not another video course.</b><p>Try the experiment. Every click performs a real comparison.</p></div></div>
@@ -101,14 +124,14 @@ export default function LaunchLanding() {
         </div>
       </section>
       <div className="fb-method" aria-label="How BountyCode works"><div className="bs-bound">{["Understand","Practise","Prove","Improve"].map((s,i)=><div key={s}><small>0{i+1}</small><b>{s}</b>{i<3&&<ArrowRight size={19} aria-hidden="true"/>}</div>)}</div></div>
-      <section id="learning" className="bs-bound fb-chapter">
+      <section id="learning" className="bs-bound fb-chapter fb-ink-chapter">
         <div className="fb-chapter-index"><span>01 / THE METHOD</span><span>FROM IDEA TO CODE</span></div>
         <div className="fb-chapter-grid"><div><h2>One idea.<br/><em>Four languages.</em></h2><p>Learn what the program does before you worry about syntax. Switch languages, predict the output, then check your understanding.</p><Link className="fb-text-link" to={start}>Explore learning <ArrowUpRight size={16}/></Link></div><LanguageStudio/></div>
-        <div className="fb-subjects">{areas.map(([num,title,copy])=><article key={num}><small>{num}</small><h3>{title}</h3><p>{copy}</p></article>)}</div>
+        <ProofPress/><div className="fb-subjects">{areas.map(([num,title,copy])=><article key={num}><small>{num}</small><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </section>
-      <section id="companies" className="fb-target"><div className="bs-bound fb-chapter"><div className="fb-chapter-index"><span>02 / THE DESTINATION</span><span>PLACEMENT PREPARATION</span></div><div className="fb-section-head"><h2>Give your ambition<br/><em>a direction.</em></h2><p>Choose a company to explore a sample pathway. Start with transferable skills, then prepare for the role.</p></div><CompanyStudio start={start}/></div></section>
-      <section id="planner" className="bs-bound fb-chapter"><div className="fb-chapter-index"><span>03 / THE PRACTICE</span><span>MAKE TIME COUNT</span></div><div className="fb-chapter-grid"><div><h2>Small steps.<br/><em>Real progress.</em></h2><p>Adjust the time you have. See how a balanced study session might fit your day.</p><div className="fb-check"><Check size={19}/> Learn before independent assessment</div><div className="fb-check"><Check size={19}/> Review weaknesses and retest</div><Link to={start} className="fb-text-link">Open your workspace <ArrowUpRight size={16}/></Link></div><PlanStudio/></div></section>
-      <section className="fb-end"><div className="bs-bound"><span className="fb-end-index">THE NEXT PAGE IS YOURS.</span><h2>Make it<br/><em>make sense.</em></h2><Link className="bs-primary" to={start}>{user?"Open dashboard":"Begin your journey"} <ArrowRight size={20}/></Link></div></section>
+      <section id="companies" className="fb-target fb-ink-chapter"><div className="bs-bound fb-chapter"><div className="fb-chapter-index"><span>02 / THE DESTINATION</span><span>PLACEMENT PREPARATION</span></div><div className="fb-section-head"><h2>Give your ambition<br/><em>a direction.</em></h2><p>Choose a company to explore a sample pathway. Start with transferable skills, then prepare for the role.</p></div><CompanyStudio start={start}/></div></section>
+      <section id="planner" className="bs-bound fb-chapter fb-ink-chapter"><div className="fb-chapter-index"><span>03 / THE PRACTICE</span><span>MAKE TIME COUNT</span></div><div className="fb-chapter-grid"><div><h2>Small steps.<br/><em>Real progress.</em></h2><p>Adjust the time you have. See how a balanced study session might fit your day.</p><div className="fb-check"><Check size={19}/> Learn before independent assessment</div><div className="fb-check"><Check size={19}/> Review weaknesses and retest</div><Link to={start} className="fb-text-link">Open your workspace <ArrowUpRight size={16}/></Link></div><PlanStudio/></div></section>
+      <section className="fb-end fb-ink-chapter"><div className="bs-bound"><span className="fb-end-index">THE NEXT PAGE IS YOURS.</span><div className="fb-final-engraving" aria-hidden="true"><svg viewBox="0 0 360 250" fill="none"><path d="M12 236V65L126 12H348V184L234 236Z M12 65H234V236 M234 65L348 12 M126 12V184L234 236 M126 184H348" stroke="currentColor" strokeWidth="1.3"/><path d="M40 90H204V210H40Z M65 115H180V185H65Z M91 137H154V164H91Z M154 150H305V52" stroke="currentColor" strokeWidth="1.5"/><path d="M296 61L305 52L314 61" stroke="currentColor" strokeWidth="1.5"/></svg></div><h2>Make it<br/><em>make sense.</em></h2><Link className="bs-primary" to={start}>{user?"Open dashboard":"Begin your journey"} <ArrowRight size={20}/></Link></div></section>
     </main>
     <footer className="bs-bound bs-footer"><Brand/><span>Built for engineering students.</span><div><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link></div></footer>
   </div>;

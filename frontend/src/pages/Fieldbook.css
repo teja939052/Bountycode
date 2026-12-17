@@ -67,3 +67,91 @@
 .fb-hero{padding-block:22px 36px}.fieldbook .fb-hero h1{font-size:clamp(49px,11.2vw,86px);margin:27px 0}.fb-hero-grid,.fb-chapter-grid,.fb-section-head,.fieldbook .bs-company-studio{grid-template-columns:1fr;gap:20px}.fb-margin{display:none}.fb-intro>p,.fb-chapter-grid>div>p,.fb-section-head>p{font-size:16px}.fb-intro>.bs-primary{margin-top:17px}.fb-intro>.fb-text-link{display:inline-flex;margin-left:12px}.fb-method>.bs-bound{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.fb-method>.bs-bound>div:nth-child(2) svg{display:none}.fb-chapter{padding-block:43px}.fb-subjects{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:26px}.fb-subjects article:nth-child(2){border-right:0}.fb-subjects article:nth-child(-n+2){border-bottom:1px solid var(--fb-line)}.fieldbook-auth.bc-auth{grid-template-columns:1fr}.fieldbook-auth .bc-auth-right{display:none}.fieldbook-auth .bc-auth-left{min-height:100dvh;padding:20px max(18px,5vw)}.fieldbook-auth .bc-form-wrap{margin:24px auto}.fieldbook-auth .bc-form-wrap h1{font-size:36px}.fieldbook-auth .bc-google-first{margin-top:17px}}
 @media(max-width:380px){.fieldbook .bs-nav-actions .bs-primary svg{display:none}.fieldbook .bs-brand{font-size:17px}.fieldbook .bs-brand-mark{width:25px}.fb-edition,.fb-chapter-index{font-size:9px}.fieldbook .bs-feedback{flex-direction:column;align-items:start;gap:4px}.fieldbook .bs-lab-actions .bs-primary,.fieldbook .bs-lab-actions .bs-secondary{padding:10px}.fieldbook .bs-plan-top h3{font-size:23px}.fieldbook .bs-plan-top>strong{font-size:25px}.fb-intro>.fb-text-link{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.fieldbook *,.fieldbook-auth *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* The Living Fieldbook — motion is an annotation, not a loading state.
+   The complete diagrams are the baseline; scroll effects are progressive enhancement. */
+.fieldbook .bs-header{position:sticky;top:0;z-index:30;background:var(--fb-paper)}
+.fieldbook :is(#learning,#companies,#planner){scroll-margin-top:92px}
+.fb-reading-progress{position:absolute;inset:auto 0 -2px;height:2px;pointer-events:none;display:none}
+.fb-reading-progress>i{display:block;background:var(--fb-rust);height:100%;width:100%;transform-origin:left center}
+.fb-title-ink{position:relative;display:inline-block}
+.fb-title-ink svg{position:absolute;left:0;bottom:-.14em;width:100%;height:.19em;color:var(--fb-rust);pointer-events:none}
+.fb-title-ink svg path{stroke-dasharray:1;stroke-dashoffset:0}
+.fb-search-trail{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:37px;padding:6px 0 13px;color:#344f65;font:11px/1.4 ui-monospace,monospace}
+.fb-search-trail>span:first-child{letter-spacing:.12em;font-weight:700;margin-right:4px}
+.fb-search-trail small{font:inherit;color:#526877}
+.fb-trace-value{display:inline-flex;gap:6px;align-items:center;font-weight:700}
+.fb-trace-value:last-child{color:#78372a}
+.fieldbook .bs-cell{position:relative;isolation:isolate}
+.fieldbook .bs-cell.is-middle::after{content:"";position:absolute;inset:-2px;border:2px solid #9e3927;pointer-events:none}
+.fieldbook .bs-cell.is-found::after{border-color:#426e47}
+.fieldbook .bs-plan-bar>span{min-width:0;transition:flex-grow .25s ease}
+.fb-proof-press{margin:42px 0 0;background:#f1e7d4;border-block:1px solid #b8a183;padding:clamp(18px,3vw,35px);color:#392c25;min-width:0}
+.fb-proof-press figcaption,.fb-impression-head{display:flex;justify-content:space-between;gap:8px;font:650 10px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#71513c}
+.fb-proof-press figcaption{border-bottom:1px solid #b8a183;padding-bottom:12px}
+.fb-press-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:end;margin:24px 0 28px}
+.fieldbook .fb-press-intro h3{font-size:clamp(30px,4.1vw,58px);font-weight:790;line-height:.98;letter-spacing:-.07em}
+.fb-press-intro h3 em{font-family:Georgia,serif;font-weight:400;color:#9e3927}
+.fb-press-intro p{font-size:15px;line-height:1.6;color:#685141;max-width:330px}
+.fb-impressions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fb-impression{min-width:0;border:1px solid #b8a183;padding:12px 10px 0;background:#fffdf7;position:relative}
+.fb-imprint{display:grid;grid-template-columns:1fr auto 1fr;gap:5px;align-items:center;padding:17px 0 14px}
+.fb-imprint-before,.fb-imprint-after{display:grid;justify-items:center;gap:5px}
+.fb-imprint small{font:9px ui-monospace,monospace;color:#71513c;letter-spacing:.04em}
+.fb-imprint b{font:400 clamp(29px,4vw,54px)/1 Georgia,serif}
+.fb-imprint-after b{color:#9e3927}
+.fb-imprint-add{font:700 13px ui-monospace,monospace;color:#71513c}
+.fb-press-ruler{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:8px 0 17px}
+.fb-press-ruler i{height:19px;background:#e9e0d1;border:1px solid #cfbda3}
+.fb-press-ruler i.retained{background:#294e73;border-color:#294e73}
+.fb-press-ruler i.added{background:#a8422e;border-color:#a8422e}
+.fb-press-thread{height:3px;background:#d9c7aa;position:relative;margin:0 -10px}
+.fb-press-thread>i{height:100%;width:100%;display:block;background:#9e3927;transform-origin:left}
+.fb-press-result{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:19px;font:650 16px ui-monospace,monospace}
+.fb-proof-stamp{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid #426e47;color:#2f5c36;transform:rotate(-2deg)}
+.fb-chapter-index{position:relative}
+.fb-chapter-index:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--fb-rust);transform:scaleX(.12);transform-origin:left;pointer-events:none}
+.fb-final-engraving{position:absolute;right:0;top:0;width:min(42%,480px);color:#f4d1ad;opacity:.38;pointer-events:none}
+.fb-final-engraving svg{width:100%;display:block}
+.fb-end .bs-bound{position:relative;isolation:isolate}
+.fb-end .bs-bound>:not(.fb-final-engraving){position:relative;z-index:1}
+@keyframes fb-underline{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fb-reading{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fb-ink-rule{from{transform:scaleX(.12)}to{transform:scaleX(1)}}
+@keyframes fb-press-in{from{transform:translateY(10px)}to{transform:translateY(0)}}
+@keyframes fb-ink-impression{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fb-thread{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){
+ .fieldbook[data-fb-ready=yes] .fb-title-ink path{animation:fb-underline .85s .08s cubic-bezier(.2,.7,.2,1) both}
+ .fb-code-imprint,.fb-company-imprint{animation:fb-ink-impression .22s ease-out both}
+ .fieldbook-auth .fb-auth-trace{stroke-dasharray:1;animation:fb-thread .9s ease-in-out both}
+ .fieldbook-auth .fb-auth-trace-last{animation-delay:.35s}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% cover 50%){
+  .fb-reading-progress{display:block}
+  .fb-reading-progress>i{animation:fb-reading 1ms linear both;animation-timeline:scroll(root block)}
+  .fb-chapter-index:after{animation:fb-ink-rule 1ms linear both;animation-timeline:view(block);animation-range:entry 0% cover 32%}
+  .fb-impression{animation:fb-press-in 1ms ease-out both;animation-timeline:view(block);animation-range:entry 0% cover 30%}
+  .fb-press-thread>i{animation:fb-reading 1ms linear both;animation-timeline:view(block);animation-range:entry 0% cover 45%}
+  .fb-press-ruler i.added{transform-origin:left;animation:fb-reading 1ms linear both;animation-timeline:view(block);animation-range:entry 0% cover 38%}
+ }
+}
+@media(max-width:850px){
+ .fieldbook :is(#learning,#companies,#planner){scroll-margin-top:78px}
+ .fb-proof-press{margin-top:28px}
+ .fb-press-intro{grid-template-columns:1fr;gap:10px;margin:20px 0}
+ .fb-impressions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .fb-final-engraving{width:42%;opacity:.23;top:20%}
+}
+@media(max-width:380px){
+ .fb-proof-press{padding:14px 10px}
+ .fb-impression{padding:10px 7px 0}
+ .fb-impression-head{font-size:9px;letter-spacing:0}
+ .fb-imprint small{font-size:8px}
+ .fb-press-thread{margin-inline:-7px}
+ .fb-press-result{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .fb-title-ink path,.fieldbook-auth .fb-auth-trace{stroke-dashoffset:0}
+ .fb-reading-progress{display:none}
+}

@@ -15,6 +15,14 @@ describe("Fieldbook public landing",()=>{
   for(let i=0;i<4&&!compare.hasAttribute("disabled");i++)fireEvent.click(compare);
   expect(screen.getByText("Found at index 9.")).toBeTruthy();
  });
+ it("prints the exact loop trace and keeps its content available without scroll animation",()=>{
+  open();
+  const trace=screen.getByRole("figure",{name:"Execution trace of a loop adding zero through three"});
+  expect(trace.textContent).toContain("0 + 1 + 2 + 3");
+  for(const result of ["0 plus 0 equals 0","0 plus 1 equals 1","1 plus 2 equals 3","3 plus 3 equals 6"])expect(screen.getByLabelText(result)).toBeTruthy();
+  fireEvent.click(screen.getByRole("button",{name:"Compare middle"}));
+  expect(screen.getByLabelText("Comparison history").textContent).toContain("28");
+ });
  it("changes programming languages, evaluates a prediction and retains company selection",()=>{
   open();fireEvent.click(screen.getByRole("button",{name:"Java"}));
   expect(screen.getByLabelText("Java sample code")).toBeTruthy();
