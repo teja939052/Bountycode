@@ -51,6 +51,7 @@ async def catalog(session, uid, skill_id=None):
         return []
     rows = await _sessions(session, uid)
     seen = await _seen(session, uid)
+    used = {r.lesson_id.removeprefix(PREFIX) for r in rows}
     families = await _seen_families(session, uid, rows)
     active = {r.simulation_states.get("skill_id"): r
               for r in rows if not r.completed}
@@ -60,7 +61,7 @@ async def catalog(session, uid, skill_id=None):
     now = datetime.now(timezone.utc)
     for q in items:
         skill = q["skill_id"]
-        if skill not in installed or not is_canonical(skill):
+        if skill not in installed or not is_canonical(skill) or not _valid(q, skill):
             continue
         current = active.get(skill)
         if current is not None:
@@ -71,7 +72,7 @@ async def catalog(session, uid, skill_id=None):
                 continue
             if "cognitive_check" in q and (current.simulation_states.get("cognitive_check_basis") or {}).get("mapping") != check_mapping(q):
                 continue
-        elif q["id"] in seen or not family_available(q, families) or (
+        elif q["id"] in seen or q["id"] in used or not family_available(q, families) or (
                 "cognitive_check" in q and reservation(q, history, families, now) is None):
             continue
         rank = priority(q)
