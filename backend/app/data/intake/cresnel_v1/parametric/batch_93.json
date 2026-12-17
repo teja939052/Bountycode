@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 93,
+  "family": "parametric:reasoning-contrapositive",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-001",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Aster did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Aster did not qualify.",
+        "Aster qualified.",
+        "Aster received a badge.",
+        "No conclusion can follow."
+      ],
+      "correct_index": 0,
+      "correct_answer": "Aster did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Aster did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Aster did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Aster did not qualify.",
+                    "Aster qualified.",
+                    "Aster received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Birch did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Birch did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Birch qualified.",
+                    "Birch received a badge.",
+                    "No conclusion can follow.",
+                    "Birch did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-002",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Birch did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Birch qualified.",
+        "Birch received a badge.",
+        "No conclusion can follow.",
+        "Birch did not qualify."
+      ],
+      "correct_index": 3,
+      "correct_answer": "Birch did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Birch did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Birch did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Birch qualified.",
+                    "Birch received a badge.",
+                    "No conclusion can follow.",
+                    "Birch did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Cedar did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Cedar did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Cedar received a badge.",
+                    "No conclusion can follow.",
+                    "Cedar did not qualify.",
+                    "Cedar qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-003",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Cedar did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Cedar received a badge.",
+        "No conclusion can follow.",
+        "Cedar did not qualify.",
+        "Cedar qualified."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Cedar did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Cedar did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Cedar did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Cedar received a badge.",
+                    "No conclusion can follow.",
+                    "Cedar did not qualify.",
+                    "Cedar qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Dahlia did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Dahlia did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Dahlia did not qualify.",
+                    "Dahlia qualified.",
+                    "Dahlia received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-004",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Dahlia did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "No conclusion can follow.",
+        "Dahlia did not qualify.",
+        "Dahlia qualified.",
+        "Dahlia received a badge."
+      ],
+      "correct_index": 1,
+      "correct_answer": "Dahlia did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Dahlia did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Dahlia did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Dahlia did not qualify.",
+                    "Dahlia qualified.",
+                    "Dahlia received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Elm did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Elm did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Elm did not qualify.",
+                    "Elm qualified.",
+                    "Elm received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-005",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Elm did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Elm did not qualify.",
+        "Elm qualified.",
+        "Elm received a badge.",
+        "No conclusion can follow."
+      ],
+      "correct_index": 0,
+      "correct_answer": "Elm did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Elm did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Elm did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Elm did not qualify.",
+                    "Elm qualified.",
+                    "Elm received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Fern did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Fern did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Fern qualified.",
+                    "Fern received a badge.",
+                    "No conclusion can follow.",
+                    "Fern did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-006",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Fern did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Fern qualified.",
+        "Fern received a badge.",
+        "No conclusion can follow.",
+        "Fern did not qualify."
+      ],
+      "correct_index": 3,
+      "correct_answer": "Fern did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Fern did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Fern did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Fern qualified.",
+                    "Fern received a badge.",
+                    "No conclusion can follow.",
+                    "Fern did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Grove did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Grove did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Grove received a badge.",
+                    "No conclusion can follow.",
+                    "Grove did not qualify.",
+                    "Grove qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-007",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Grove did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Grove received a badge.",
+        "No conclusion can follow.",
+        "Grove did not qualify.",
+        "Grove qualified."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Grove did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Grove did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Grove did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Grove received a badge.",
+                    "No conclusion can follow.",
+                    "Grove did not qualify.",
+                    "Grove qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Hazel did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Hazel did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Hazel did not qualify.",
+                    "Hazel qualified.",
+                    "Hazel received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-008",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Hazel did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "No conclusion can follow.",
+        "Hazel did not qualify.",
+        "Hazel qualified.",
+        "Hazel received a badge."
+      ],
+      "correct_index": 1,
+      "correct_answer": "Hazel did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Hazel did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Hazel did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Hazel did not qualify.",
+                    "Hazel qualified.",
+                    "Hazel received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Iris did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Iris did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Iris did not qualify.",
+                    "Iris qualified.",
+                    "Iris received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-009",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Iris did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Iris did not qualify.",
+        "Iris qualified.",
+        "Iris received a badge.",
+        "No conclusion can follow."
+      ],
+      "correct_index": 0,
+      "correct_answer": "Iris did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Iris did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Iris did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Iris did not qualify.",
+                    "Iris qualified.",
+                    "Iris received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Juniper did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Juniper did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Juniper qualified.",
+                    "Juniper received a badge.",
+                    "No conclusion can follow.",
+                    "Juniper did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-010",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Juniper did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Juniper qualified.",
+        "Juniper received a badge.",
+        "No conclusion can follow.",
+        "Juniper did not qualify."
+      ],
+      "correct_index": 3,
+      "correct_answer": "Juniper did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Juniper did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Juniper did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Juniper qualified.",
+                    "Juniper received a badge.",
+                    "No conclusion can follow.",
+                    "Juniper did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Kite did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Kite did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Kite received a badge.",
+                    "No conclusion can follow.",
+                    "Kite did not qualify.",
+                    "Kite qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-011",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Kite did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Kite received a badge.",
+        "No conclusion can follow.",
+        "Kite did not qualify.",
+        "Kite qualified."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Kite did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Kite did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Kite did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Kite received a badge.",
+                    "No conclusion can follow.",
+                    "Kite did not qualify.",
+                    "Kite qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Lime did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Lime did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Lime did not qualify.",
+                    "Lime qualified.",
+                    "Lime received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-012",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Lime did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "No conclusion can follow.",
+        "Lime did not qualify.",
+        "Lime qualified.",
+        "Lime received a badge."
+      ],
+      "correct_index": 1,
+      "correct_answer": "Lime did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Lime did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Lime did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Lime did not qualify.",
+                    "Lime qualified.",
+                    "Lime received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Maple did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Maple did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Maple did not qualify.",
+                    "Maple qualified.",
+                    "Maple received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-013",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Maple did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Maple did not qualify.",
+        "Maple qualified.",
+        "Maple received a badge.",
+        "No conclusion can follow."
+      ],
+      "correct_index": 0,
+      "correct_answer": "Maple did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Maple did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Maple did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Maple did not qualify.",
+                    "Maple qualified.",
+                    "Maple received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Nettle did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Nettle did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Nettle qualified.",
+                    "Nettle received a badge.",
+                    "No conclusion can follow.",
+                    "Nettle did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-014",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Nettle did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Nettle qualified.",
+        "Nettle received a badge.",
+        "No conclusion can follow.",
+        "Nettle did not qualify."
+      ],
+      "correct_index": 3,
+      "correct_answer": "Nettle did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Nettle did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Nettle did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Nettle qualified.",
+                    "Nettle received a badge.",
+                    "No conclusion can follow.",
+                    "Nettle did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Olive did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Olive did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Olive received a badge.",
+                    "No conclusion can follow.",
+                    "Olive did not qualify.",
+                    "Olive qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-015",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Olive did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Olive received a badge.",
+        "No conclusion can follow.",
+        "Olive did not qualify.",
+        "Olive qualified."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Olive did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Olive did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Olive did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Olive received a badge.",
+                    "No conclusion can follow.",
+                    "Olive did not qualify.",
+                    "Olive qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Pine did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Pine did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Pine did not qualify.",
+                    "Pine qualified.",
+                    "Pine received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-016",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Pine did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "No conclusion can follow.",
+        "Pine did not qualify.",
+        "Pine qualified.",
+        "Pine received a badge."
+      ],
+      "correct_index": 1,
+      "correct_answer": "Pine did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Pine did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Pine did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Pine did not qualify.",
+                    "Pine qualified.",
+                    "Pine received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Quartz did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Quartz did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Quartz did not qualify.",
+                    "Quartz qualified.",
+                    "Quartz received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-017",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Quartz did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Quartz did not qualify.",
+        "Quartz qualified.",
+        "Quartz received a badge.",
+        "No conclusion can follow."
+      ],
+      "correct_index": 0,
+      "correct_answer": "Quartz did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Quartz did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Quartz did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Quartz did not qualify.",
+                    "Quartz qualified.",
+                    "Quartz received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Reed did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Reed did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Reed qualified.",
+                    "Reed received a badge.",
+                    "No conclusion can follow.",
+                    "Reed did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-018",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Reed did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Reed qualified.",
+        "Reed received a badge.",
+        "No conclusion can follow.",
+        "Reed did not qualify."
+      ],
+      "correct_index": 3,
+      "correct_answer": "Reed did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Reed did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Reed did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Reed qualified.",
+                    "Reed received a badge.",
+                    "No conclusion can follow.",
+                    "Reed did not qualify."
+                  ],
+                  "correct_index": 3,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Sage did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Sage did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Sage received a badge.",
+                    "No conclusion can follow.",
+                    "Sage did not qualify.",
+                    "Sage qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-019",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Sage did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "Sage received a badge.",
+        "No conclusion can follow.",
+        "Sage did not qualify.",
+        "Sage qualified."
+      ],
+      "correct_index": 2,
+      "correct_answer": "Sage did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Sage did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Sage did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Sage received a badge.",
+                    "No conclusion can follow.",
+                    "Sage did not qualify.",
+                    "Sage qualified."
+                  ],
+                  "correct_index": 2,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Thyme did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Thyme did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Thyme did not qualify.",
+                    "Thyme qualified.",
+                    "Thyme received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-reasoning-contrapositive-020",
+      "type": "mcq",
+      "topic": "reasoning",
+      "sub_topic": "deductive_elimination",
+      "difficulty": "medium",
+      "question": "Rule: Every qualifying applicant receives a badge. Thyme did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+      "title": "reasoning contrapositive",
+      "options": [
+        "No conclusion can follow.",
+        "Thyme did not qualify.",
+        "Thyme qualified.",
+        "Thyme received a badge."
+      ],
+      "correct_index": 1,
+      "correct_answer": "Thyme did not qualify.",
+      "explanation": "The contrapositive is logically valid.",
+      "hints": [
+        "If P implies Q, not Q implies not P."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "reasoning.deductive_elimination",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:reasoning-contrapositive",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "reasoning.deductive_elimination",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "flow",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Rule",
+              "value": "Qualify → badge"
+            },
+            {
+              "label": "Observed",
+              "value": "No badge"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "flow",
+            "caption": "If P implies Q, not Q implies not P.",
+            "cells": [
+              {
+                "label": "Rule",
+                "value": "Qualify → badge"
+              },
+              {
+                "label": "Observed",
+                "value": "No badge"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore reasoning contrapositive",
+          "goal": "The contrapositive is logically valid.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Thyme did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Thyme did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "No conclusion can follow.",
+                    "Thyme did not qualify.",
+                    "Thyme qualified.",
+                    "Thyme received a badge."
+                  ],
+                  "correct_index": 1,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Rule: Every qualifying applicant receives a badge. Aster did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Rule",
+                      "value": "Qualify → badge"
+                    },
+                    {
+                      "label": "Observed",
+                      "value": "No badge"
+                    }
+                  ],
+                  "prompt": "Rule: Every qualifying applicant receives a badge. Aster did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",
+                  "options": [
+                    "Aster did not qualify.",
+                    "Aster qualified.",
+                    "Aster received a badge.",
+                    "No conclusion can follow."
+                  ],
+                  "correct_index": 0,
+                  "explanation": "The contrapositive is logically valid.",
+                  "next_state": [
+                    {
+                      "label": "Conclusion",
+                      "value": "Did not qualify"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

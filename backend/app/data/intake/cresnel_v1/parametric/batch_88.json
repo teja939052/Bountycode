@@ -1,0 +1,2928 @@
+{
+  "schema_version": 1,
+  "batch": 88,
+  "family": "parametric:sql-having-threshold",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-sql-having-threshold-001",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "2, 4, 6"
+            },
+            {
+              "label": "Threshold",
+              "value": "4"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "2, 4, 6"
+              },
+              {
+                "label": "Threshold",
+                "value": "4"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "2, 4, 6"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 3 rows, B with 5, C with 7. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "3, 5, 7"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 3 rows, B with 5, C with 7. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-002",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 3 rows, B with 5, C with 7. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "3, 5, 7"
+            },
+            {
+              "label": "Threshold",
+              "value": "5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "3, 5, 7"
+              },
+              {
+                "label": "Threshold",
+                "value": "5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 3 rows, B with 5, C with 7. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "3, 5, 7"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "5"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 3 rows, B with 5, C with 7. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 5; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "4, 6, 8"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-003",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "4, 6, 8"
+            },
+            {
+              "label": "Threshold",
+              "value": "6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "4, 6, 8"
+              },
+              {
+                "label": "Threshold",
+                "value": "6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "4, 6, 8"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "6"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 4 rows, B with 6, C with 8. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 6; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "5, 7, 9"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-004",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "5, 7, 9"
+            },
+            {
+              "label": "Threshold",
+              "value": "7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "5, 7, 9"
+              },
+              {
+                "label": "Threshold",
+                "value": "7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "5, 7, 9"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "7"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 5 rows, B with 7, C with 9. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 7; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 6 rows, B with 8, C with 10. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "6, 8, 10"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 6 rows, B with 8, C with 10. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-005",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 6 rows, B with 8, C with 10. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "6, 8, 10"
+            },
+            {
+              "label": "Threshold",
+              "value": "8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "6, 8, 10"
+              },
+              {
+                "label": "Threshold",
+                "value": "8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 6 rows, B with 8, C with 10. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "6, 8, 10"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "8"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 6 rows, B with 8, C with 10. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 8; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "7, 9, 11"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-006",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "7, 9, 11"
+            },
+            {
+              "label": "Threshold",
+              "value": "9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "7, 9, 11"
+              },
+              {
+                "label": "Threshold",
+                "value": "9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "7, 9, 11"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "9"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 7 rows, B with 9, C with 11. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 9; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "8, 10, 12"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-007",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "8, 10, 12"
+            },
+            {
+              "label": "Threshold",
+              "value": "10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "8, 10, 12"
+              },
+              {
+                "label": "Threshold",
+                "value": "10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "8, 10, 12"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "10"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 8 rows, B with 10, C with 12. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 10; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 9 rows, B with 11, C with 13. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "9, 11, 13"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 9 rows, B with 11, C with 13. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-008",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 9 rows, B with 11, C with 13. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "9, 11, 13"
+            },
+            {
+              "label": "Threshold",
+              "value": "11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "9, 11, 13"
+              },
+              {
+                "label": "Threshold",
+                "value": "11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 9 rows, B with 11, C with 13. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "9, 11, 13"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "11"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 9 rows, B with 11, C with 13. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 11; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "10, 12, 14"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-009",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "10, 12, 14"
+            },
+            {
+              "label": "Threshold",
+              "value": "12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "10, 12, 14"
+              },
+              {
+                "label": "Threshold",
+                "value": "12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "10, 12, 14"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "12"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 10 rows, B with 12, C with 14. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 12; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "11, 13, 15"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-010",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "11, 13, 15"
+            },
+            {
+              "label": "Threshold",
+              "value": "13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "11, 13, 15"
+              },
+              {
+                "label": "Threshold",
+                "value": "13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "11, 13, 15"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "13"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 11 rows, B with 13, C with 15. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 13; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 12 rows, B with 14, C with 16. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "12, 14, 16"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 12 rows, B with 14, C with 16. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-011",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 12 rows, B with 14, C with 16. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "12, 14, 16"
+            },
+            {
+              "label": "Threshold",
+              "value": "14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "12, 14, 16"
+              },
+              {
+                "label": "Threshold",
+                "value": "14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 12 rows, B with 14, C with 16. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "12, 14, 16"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "14"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 12 rows, B with 14, C with 16. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 14; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "13, 15, 17"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-012",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "13, 15, 17"
+            },
+            {
+              "label": "Threshold",
+              "value": "15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "13, 15, 17"
+              },
+              {
+                "label": "Threshold",
+                "value": "15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "13, 15, 17"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "15"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 13 rows, B with 15, C with 17. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 15; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "14, 16, 18"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-013",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "14, 16, 18"
+            },
+            {
+              "label": "Threshold",
+              "value": "16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "14, 16, 18"
+              },
+              {
+                "label": "Threshold",
+                "value": "16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "14, 16, 18"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "16"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 14 rows, B with 16, C with 18. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 16; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 15 rows, B with 17, C with 19. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "15, 17, 19"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 15 rows, B with 17, C with 19. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-014",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 15 rows, B with 17, C with 19. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "15, 17, 19"
+            },
+            {
+              "label": "Threshold",
+              "value": "17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "15, 17, 19"
+              },
+              {
+                "label": "Threshold",
+                "value": "17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 15 rows, B with 17, C with 19. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "15, 17, 19"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "17"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 15 rows, B with 17, C with 19. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 17; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "16, 18, 20"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-015",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "16, 18, 20"
+            },
+            {
+              "label": "Threshold",
+              "value": "18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "16, 18, 20"
+              },
+              {
+                "label": "Threshold",
+                "value": "18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "16, 18, 20"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "18"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 16 rows, B with 18, C with 20. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 18; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "17, 19, 21"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-016",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "17, 19, 21"
+            },
+            {
+              "label": "Threshold",
+              "value": "19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "17, 19, 21"
+              },
+              {
+                "label": "Threshold",
+                "value": "19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "17, 19, 21"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "19"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 17 rows, B with 19, C with 21. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 19; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 18 rows, B with 20, C with 22. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "18, 20, 22"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 18 rows, B with 20, C with 22. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-017",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 18 rows, B with 20, C with 22. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "3"
+      ],
+      "correct_index": 0,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "18, 20, 22"
+            },
+            {
+              "label": "Threshold",
+              "value": "20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "18, 20, 22"
+              },
+              {
+                "label": "Threshold",
+                "value": "20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 18 rows, B with 20, C with 22. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "18, 20, 22"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "20"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 18 rows, B with 20, C with 22. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 20; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "19, 21, 23"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-018",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "2"
+      ],
+      "correct_index": 3,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "19, 21, 23"
+            },
+            {
+              "label": "Threshold",
+              "value": "21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "19, 21, 23"
+              },
+              {
+                "label": "Threshold",
+                "value": "21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "19, 21, 23"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "21"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 19 rows, B with 21, C with 23. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 21; How many groups are returned?",
+                  "options": [
+                    "0",
+                    "1",
+                    "3",
+                    "2"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "20, 22, 24"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-019",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "0"
+      ],
+      "correct_index": 2,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "20, 22, 24"
+            },
+            {
+              "label": "Threshold",
+              "value": "22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "20, 22, 24"
+              },
+              {
+                "label": "Threshold",
+                "value": "22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "20, 22, 24"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "22"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 20 rows, B with 22, C with 24. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 22; How many groups are returned?",
+                  "options": [
+                    "1",
+                    "3",
+                    "2",
+                    "0"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 21 rows, B with 23, C with 25. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "21, 23, 25"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 21 rows, B with 23, C with 25. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-having-threshold-020",
+      "type": "mcq",
+      "topic": "sql",
+      "sub_topic": "having_filter",
+      "difficulty": "medium",
+      "question": "SQL table has team A with 21 rows, B with 23, C with 25. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
+      "title": "sql having threshold",
+      "options": [
+        "3",
+        "2",
+        "0",
+        "1"
+      ],
+      "correct_index": 1,
+      "correct_answer": "2",
+      "explanation": "B and C meet the inclusive threshold.",
+      "hints": [
+        "HAVING filters grouped results, not input rows."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "sql.having_filter",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:sql-having-threshold",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "sql.having_filter",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Group sizes",
+              "value": "21, 23, 25"
+            },
+            {
+              "label": "Threshold",
+              "value": "23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "HAVING filters grouped results, not input rows.",
+            "cells": [
+              {
+                "label": "Group sizes",
+                "value": "21, 23, 25"
+              },
+              {
+                "label": "Threshold",
+                "value": "23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore sql having threshold",
+          "goal": "B and C meet the inclusive threshold.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "SQL table has team A with 21 rows, B with 23, C with 25. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "21, 23, 25"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "23"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 21 rows, B with 23, C with 25. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 23; How many groups are returned?",
+                  "options": [
+                    "3",
+                    "2",
+                    "0",
+                    "1"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Group sizes",
+                      "value": "2, 4, 6"
+                    },
+                    {
+                      "label": "Threshold",
+                      "value": "4"
+                    }
+                  ],
+                  "prompt": "SQL table has team A with 2 rows, B with 4, C with 6. SELECT team FROM T GROUP BY team HAVING COUNT(*) >= 4; How many groups are returned?",
+                  "options": [
+                    "2",
+                    "0",
+                    "1",
+                    "3"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "B and C meet the inclusive threshold.",
+                  "next_state": [
+                    {
+                      "label": "Groups returned",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

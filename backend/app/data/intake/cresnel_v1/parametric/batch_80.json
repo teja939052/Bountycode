@@ -1,0 +1,3108 @@
+{
+  "schema_version": 1,
+  "batch": 80,
+  "family": "parametric:queen-diagonal-conflict",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (0,2) and (1,3). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Diagonal conflict",
+        "Same row",
+        "Same column",
+        "No conflict"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "0,2"
+            },
+            {
+              "label": "Queen B",
+              "value": "1,3"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,2"
+              },
+              {
+                "label": "Queen B",
+                "value": "1,3"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,2) and (1,3). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,2"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "1,3"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,2) and (1,3). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,3) and (3,5). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,3"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,5"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,3) and (3,5). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (1,3) and (3,5). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same row",
+        "Same column",
+        "No conflict",
+        "Diagonal conflict"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "1,3"
+            },
+            {
+              "label": "Queen B",
+              "value": "3,5"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,3"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,5"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,3) and (3,5). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,3"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,5"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,3) and (3,5). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,4) and (5,7). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,4"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "5,7"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,4) and (5,7). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (2,4) and (5,7). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same column",
+        "No conflict",
+        "Diagonal conflict",
+        "Same row"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "2,4"
+            },
+            {
+              "label": "Queen B",
+              "value": "5,7"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,4"
+              },
+              {
+                "label": "Queen B",
+                "value": "5,7"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,4) and (5,7). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,4"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "5,7"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,4) and (5,7). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,5) and (4,6). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,5"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,6"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,5) and (4,6). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (3,5) and (4,6). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "No conflict",
+        "Diagonal conflict",
+        "Same row",
+        "Same column"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "3,5"
+            },
+            {
+              "label": "Queen B",
+              "value": "4,6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,5"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,5) and (4,6). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,5"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,6"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,5) and (4,6). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,6) and (2,8). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,6"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "2,8"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,6) and (2,8). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (0,6) and (2,8). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Diagonal conflict",
+        "Same row",
+        "Same column",
+        "No conflict"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "0,6"
+            },
+            {
+              "label": "Queen B",
+              "value": "2,8"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,6"
+              },
+              {
+                "label": "Queen B",
+                "value": "2,8"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,6) and (2,8). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,6"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "2,8"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,6) and (2,8). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,7) and (4,10). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,7"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,10"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,7) and (4,10). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (1,7) and (4,10). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same row",
+        "Same column",
+        "No conflict",
+        "Diagonal conflict"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "1,7"
+            },
+            {
+              "label": "Queen B",
+              "value": "4,10"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,7"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,10"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,7) and (4,10). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,7"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,10"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,7) and (4,10). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,8) and (3,9). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,8"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,9"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,8) and (3,9). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (2,8) and (3,9). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same column",
+        "No conflict",
+        "Diagonal conflict",
+        "Same row"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "2,8"
+            },
+            {
+              "label": "Queen B",
+              "value": "3,9"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,8"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,9"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,8) and (3,9). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,8"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,9"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,8) and (3,9). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,9) and (5,11). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,9"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "5,11"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,9) and (5,11). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (3,9) and (5,11). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "No conflict",
+        "Diagonal conflict",
+        "Same row",
+        "Same column"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "3,9"
+            },
+            {
+              "label": "Queen B",
+              "value": "5,11"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,9"
+              },
+              {
+                "label": "Queen B",
+                "value": "5,11"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,9) and (5,11). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,9"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "5,11"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,9) and (5,11). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,10) and (3,13). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,10"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,13"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,10) and (3,13). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (0,10) and (3,13). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Diagonal conflict",
+        "Same row",
+        "Same column",
+        "No conflict"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "0,10"
+            },
+            {
+              "label": "Queen B",
+              "value": "3,13"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,10"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,13"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,10) and (3,13). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,10"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,13"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,10) and (3,13). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,11) and (2,12). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,11"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "2,12"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,11) and (2,12). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (1,11) and (2,12). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same row",
+        "Same column",
+        "No conflict",
+        "Diagonal conflict"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "1,11"
+            },
+            {
+              "label": "Queen B",
+              "value": "2,12"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,11"
+              },
+              {
+                "label": "Queen B",
+                "value": "2,12"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,11) and (2,12). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,11"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "2,12"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,11) and (2,12). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,12) and (4,14). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,12"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,14"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,12) and (4,14). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (2,12) and (4,14). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same column",
+        "No conflict",
+        "Diagonal conflict",
+        "Same row"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "2,12"
+            },
+            {
+              "label": "Queen B",
+              "value": "4,14"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,12"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,14"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,12) and (4,14). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,12"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,14"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,12) and (4,14). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,13) and (6,16). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,13"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "6,16"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,13) and (6,16). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (3,13) and (6,16). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "No conflict",
+        "Diagonal conflict",
+        "Same row",
+        "Same column"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "3,13"
+            },
+            {
+              "label": "Queen B",
+              "value": "6,16"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,13"
+              },
+              {
+                "label": "Queen B",
+                "value": "6,16"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,13) and (6,16). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,13"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "6,16"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,13) and (6,16). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,14) and (1,15). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,14"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "1,15"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,14) and (1,15). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (0,14) and (1,15). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Diagonal conflict",
+        "Same row",
+        "Same column",
+        "No conflict"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "0,14"
+            },
+            {
+              "label": "Queen B",
+              "value": "1,15"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,14"
+              },
+              {
+                "label": "Queen B",
+                "value": "1,15"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,14) and (1,15). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,14"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "1,15"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,14) and (1,15). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,15) and (3,17). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,15"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,17"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,15) and (3,17). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (1,15) and (3,17). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same row",
+        "Same column",
+        "No conflict",
+        "Diagonal conflict"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "1,15"
+            },
+            {
+              "label": "Queen B",
+              "value": "3,17"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,15"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,17"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,15) and (3,17). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,15"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,17"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,15) and (3,17). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,16) and (5,19). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,16"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "5,19"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,16) and (5,19). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (2,16) and (5,19). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same column",
+        "No conflict",
+        "Diagonal conflict",
+        "Same row"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "2,16"
+            },
+            {
+              "label": "Queen B",
+              "value": "5,19"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,16"
+              },
+              {
+                "label": "Queen B",
+                "value": "5,19"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,16) and (5,19). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,16"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "5,19"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,16) and (5,19). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,17) and (4,18). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,17"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,18"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,17) and (4,18). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (3,17) and (4,18). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "No conflict",
+        "Diagonal conflict",
+        "Same row",
+        "Same column"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "3,17"
+            },
+            {
+              "label": "Queen B",
+              "value": "4,18"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,17"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,18"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,17) and (4,18). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,17"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,18"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,17) and (4,18). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,18) and (2,20). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,18"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "2,20"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,18) and (2,20). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (0,18) and (2,20). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Diagonal conflict",
+        "Same row",
+        "Same column",
+        "No conflict"
+      ],
+      "correct_index": 0,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "0,18"
+            },
+            {
+              "label": "Queen B",
+              "value": "2,20"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "0,18"
+              },
+              {
+                "label": "Queen B",
+                "value": "2,20"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,18) and (2,20). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,18"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "2,20"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,18) and (2,20). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,19) and (4,22). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,19"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,22"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,19) and (4,22). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (1,19) and (4,22). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same row",
+        "Same column",
+        "No conflict",
+        "Diagonal conflict"
+      ],
+      "correct_index": 3,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "1,19"
+            },
+            {
+              "label": "Queen B",
+              "value": "4,22"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "1,19"
+              },
+              {
+                "label": "Queen B",
+                "value": "4,22"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (1,19) and (4,22). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "1,19"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "4,22"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (1,19) and (4,22). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same row",
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "3"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,20) and (3,21). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,20"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,21"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,20) and (3,21). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (2,20) and (3,21). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "Same column",
+        "No conflict",
+        "Diagonal conflict",
+        "Same row"
+      ],
+      "correct_index": 2,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "2,20"
+            },
+            {
+              "label": "Queen B",
+              "value": "3,21"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "2,20"
+              },
+              {
+                "label": "Queen B",
+                "value": "3,21"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (2,20) and (3,21). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "2,20"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "3,21"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (2,20) and (3,21). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Same column",
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,21) and (5,23). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,21"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "5,23"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,21) and (5,23). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-queen-diagonal-conflict-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "backtracking",
+      "difficulty": "medium",
+      "question": "On a sufficiently large chessboard, queens occupy (3,21) and (5,23). They use distinct rows and columns. What conflict exists?",
+      "title": "queen diagonal conflict",
+      "options": [
+        "No conflict",
+        "Diagonal conflict",
+        "Same row",
+        "Same column"
+      ],
+      "correct_index": 1,
+      "correct_answer": "Diagonal conflict",
+      "explanation": "Equal absolute differences mean the queens share a diagonal.",
+      "hints": [
+        "Compare the absolute row and column differences."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.backtracking",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:queen-diagonal-conflict",
+      "proposed_lesson_id": "dsa.backtracking.01",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.backtracking",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Queen A",
+              "value": "3,21"
+            },
+            {
+              "label": "Queen B",
+              "value": "5,23"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "Compare the absolute row and column differences.",
+            "cells": [
+              {
+                "label": "Queen A",
+                "value": "3,21"
+              },
+              {
+                "label": "Queen B",
+                "value": "5,23"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore queen diagonal conflict",
+          "goal": "Equal absolute differences mean the queens share a diagonal.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "On a sufficiently large chessboard, queens occupy (3,21) and (5,23). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "3,21"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "5,23"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (3,21) and (5,23). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "No conflict",
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "On a sufficiently large chessboard, queens occupy (0,2) and (1,3). They use distinct rows and columns. What conflict exists?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Queen A",
+                      "value": "0,2"
+                    },
+                    {
+                      "label": "Queen B",
+                      "value": "1,3"
+                    }
+                  ],
+                  "prompt": "On a sufficiently large chessboard, queens occupy (0,2) and (1,3). They use distinct rows and columns. What conflict exists?",
+                  "options": [
+                    "Diagonal conflict",
+                    "Same row",
+                    "Same column",
+                    "No conflict"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Equal absolute differences mean the queens share a diagonal.",
+                  "next_state": [
+                    {
+                      "label": "Row difference",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Column difference",
+                      "value": "1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

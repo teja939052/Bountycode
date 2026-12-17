@@ -338,6 +338,95 @@ const families=[
  const replicas=2+i%5,capacity=50+i*10,answer=replicas*capacity;return model("Under ideal load balancing, "+replicas+" identical stateless replicas each sustainably handle "+capacity+" requests/s, no shared bottleneck. Combined capacity?",answer,"Add the per-replica capacities.","Ideal horizontal scaling gives replicas × capacity.",[cell("Replicas",replicas),cell("Each requests/s",capacity)],[cell("Total requests/s",answer)],sum(Array(replicas).fill(capacity)),[capacity,capacity+replicas,answer+1]);
  }}
 
+ ,{key:"lower-bound-first",skill:"dsa.binary_search",difficulty:"medium",layout:"array",make:i=>{
+ const x=i*3+5,a=[x-3,x-1,x,x,x+2,x+4],target=x+(i%3-1),answer=a.findIndex(v=>v>=target);
+ let lo=0,hi=a.length;while(lo<hi){const m=Math.floor((lo+hi)/2);if(a[m]<target)lo=m+1;else hi=m;}
+ return model("Sorted array ["+fmt(a)+"], target "+target+". What zero-based index is the first element >= target?",answer,"Keep the first possible qualifying position.","Lower bound returns the first qualifying index, not necessarily an exact match.",[cell("Array",fmt(a)),cell("Target",target)],[cell("Lower bound",answer)],lo,[answer+1,answer+2,Math.max(0,answer-1)]);
+ }},
+ {key:"bubble-inversion-swaps",skill:"dsa.sorting",lesson:"dsa.sorting.bubble.01",difficulty:"medium",layout:"array",make:i=>{
+ const a=[i+4,i+1,i+3,i+2,i+1],b=[...a];let answer=0,check=0;for(let j=0;j<a.length;j++)for(let k=j+1;k<a.length;k++)if(a[j]>a[k])answer++;
+ for(let end=b.length-1;end>0;end--)for(let j=0;j<end;j++)if(b[j]>b[j+1]){[b[j],b[j+1]]=[b[j+1],b[j]];check++;}
+ return model("Bubble sort sorts ["+fmt(a)+"] ascending using only swaps of strictly inverted adjacent pairs. How many swaps?",answer,"Count pairs with left value greater than right.","Each adjacent inverted swap removes exactly one inversion.",[cell("Input",fmt(a))],[cell("Sorted",fmt(b)),cell("Swaps",answer)],check,[answer-1,answer+1,10]);
+ }},
+ {key:"dfs-branch-order",skill:"dsa.dfs",lesson:"dsa.graph.dfs.01",difficulty:"medium",layout:"relation",make:i=>{
+ const n=10+i,a=n,b=n+1,c=n+2,d=n+3,e=n+4,edges=[[a,b],[a,c],[b,d],[d,e],[c,e]],seen=[],visit=v=>{seen.push(v);for(const w of [a,b,c,d,e])if(!seen.includes(w)&&edges.some(([x,y])=>x===v&&y===w||y===v&&x===w))visit(w);};visit(a);
+ const answer=fmt([a,b,d,e,c]);
+ return model("Undirected edges "+edges.map(x=>x.join("-")).join(", ")+". Recursive DFS starts at "+a+", marks on entry, examines neighbors in numeric ascending order. Visit order?",answer,"Finish a branch before returning to its caller.","The route through the first neighbor reaches all five vertices.",[cell("Start",a),cell("Edges",edges.map(x=>x.join("-")).join(", "))],[cell("Visit order",answer)],fmt(seen),[fmt([a,b,c,d,e]),fmt([a,c,e,d,b]),fmt([a,b,d,c,e])]);
+ }},
+ {key:"queen-diagonal-conflict",skill:"dsa.backtracking",lesson:"dsa.backtracking.01",difficulty:"medium",layout:"relation",make:i=>{
+ const row=i%4,col=2+i,delta=1+i%3,otherRow=row+delta,otherCol=col+delta;
+ const answer="Diagonal conflict",check=Math.abs(otherRow-row)===Math.abs(otherCol-col)?answer:"No conflict";
+ return model("On a sufficiently large chessboard, queens occupy ("+row+","+col+") and ("+otherRow+","+otherCol+"). They use distinct rows and columns. What conflict exists?",answer,"Compare the absolute row and column differences.","Equal absolute differences mean the queens share a diagonal.",[cell("Queen A",row+","+col),cell("Queen B",otherRow+","+otherCol)],[cell("Row difference",delta),cell("Column difference",delta)],check,["Same row","Same column","No conflict"]);
+ }},
+ {key:"heap-second-minimum",skill:"dsa.heap",difficulty:"medium",layout:"array",make:i=>{
+ const a=[i+8,i+3,i+6,i+3,i+10],b=a.slice().sort((x,y)=>x-y);let min=Infinity,second=Infinity;for(const v of a){if(v<min){second=min;min=v;}else if(v<second)second=v;}
+ return model("A min-priority queue receives ["+fmt(a)+"], preserving duplicates. Remove its minimum twice. What is the second removed value?",b[1],"The minimum is removed, not all equal values.","The repeated minimum remains after the first removal.",[cell("Inserted",fmt(a))],[cell("First removal",b[0]),cell("Second removal",b[1])],second,[b[2],b[3],b[4]]);
+ }},
+ {key:"linked-list-reverse-prefix",skill:"dsa.linked_list",difficulty:"medium",layout:"relation",make:i=>{
+ const a=[i+1,i+4,i+7,i+10],k=2+i%2,answer=fmt([...a.slice(0,k).reverse(),...a.slice(k)]),b=[];for(let j=k-1;j>=0;j--)b.push(a[j]);for(let j=k;j<a.length;j++)b.push(a[j]);
+ return model("Singly linked list "+a.join(" → ")+". Reverse only the first "+k+" nodes, reconnect the suffix. What is the resulting order?",answer,"Reverse the prefix and join its original head to the suffix.","The suffix order is unchanged.",[cell("List",fmt(a)),cell("Prefix length",k)],[cell("New list",answer)],fmt(b),[fmt(a),fmt(a.slice().reverse()),fmt([a[k],...a.slice(0,k),...a.slice(k+1)])]);
+ }},
+ {key:"python-alias-append",skill:"python.object_references",language:"python",difficulty:"medium",layout:"relation",make:i=>{
+ const x=i+2,y=i+7,z=i+12,a=[x],b=a,c=a.slice();b.push(y);c.push(z);
+ const answer=fmt(a)+" | "+fmt(c);
+ return model("Python: a=["+x+"]; b=a; c=a.copy(); b.append("+y+"); c.append("+z+"). What are a and c, respectively (values separated by |)?",answer,"b aliases a; c is a separate shallow copy of integers.","Appending to b modifies a, while appending to c modifies only c.",[cell("a initially",x),cell("b","aliases a"),cell("c","copy")],[cell("a",fmt(a)),cell("c",fmt(c))],fmt([x,y])+" | "+fmt([x,z]),[fmt([x])+" | "+fmt([x,z]),fmt([x,y,z])+" | "+fmt([x,y,z]),fmt([x,z])+" | "+fmt([x,y])]);
+ }},
+ {key:"c-bit-clear",skill:"c.bitwise_operations_c",language:"c",difficulty:"medium",layout:"array",make:i=>{
+ const bit=i%5,x=(i+2)*32+(1<<bit)+7-(7&(1<<bit)),mask=1<<bit,answer=x&~mask,check=x-((Math.floor(x/mask)%2)*mask);
+ return model("In C, unsigned int x = "+x+"; x = x & ~(1u << "+bit+"); What is x in decimal?",answer,"AND with a mask whose selected bit is zero.","Clearing a set bit subtracts its place value; other bits remain.",[cell("x",x),cell("Bit index",bit)],[cell("Bit mask",mask),cell("Result",answer)],check,[x,x+mask,answer+1]);
+ }},
+ {key:"cpp-reference-copy",skill:"cpp.object_lifetime",language:"cpp",difficulty:"medium",layout:"relation",make:i=>{
+ const x=i+3,y=i+11,z=i+30,answer=y+z;
+ return model("C++: int a="+x+"; int b=a; int& r=a; r="+y+"; b="+z+"; What is a+b?",answer,"r refers to a; b holds a separate copied value.","Assignment through r changes a, not b.",[cell("a",x),cell("b",x),cell("r","ref a")],[cell("a",y),cell("b",z)],sum([y,z]),[x+z,x+y,y+y]);
+ }},
+ {key:"java-overload-widening",skill:"java.method_overloading",language:"java",difficulty:"medium",layout:"flow",make:i=>{
+ const n=i+2,a=n+10,b=n+20,c=n+30;
+ return model("Java overloads: static int f(int x){return "+a+";} static int f(long x){return "+b+";} static int f(double x){return "+c+";} What does f("+n+"L) return?",b,"The L suffix makes the literal long.","The exact long overload is applicable without conversion.",[cell("Argument",n+"L"),cell("Type","long")],[cell("Selected","f(long)"),cell("Result",b)],({long:b}).long,[a,c,n]);
+ }},
+ {key:"pseudo-triangular-iterations",skill:"pseudocode.nested_iteration",difficulty:"medium",layout:"timeline",make:i=>{
+ const n=i+3,answer=n*(n+1)/2;let check=0;for(let j=1;j<=n;j++)for(let k=1;k<=j;k++)check++;
+ return model("Pseudocode: FOR j=1 TO "+n+" inclusive: FOR k=1 TO j inclusive: count=count+1. Initially count=0. Final count?",answer,"The inner loop length depends on j.","Sum 1 through "+n+".",[cell("Outer iterations",n)],[cell("Total increments",answer)],check,[n*n,n*(n-1)/2,n]);
+ }},
+ {key:"sql-having-threshold",skill:"sql.having_filter",difficulty:"medium",layout:"relation",make:i=>{
+ const a=i+2,b=i+4,c=i+6,t=b,counts=[a,b,c],answer=counts.filter(x=>x>=t).length;let check=0;for(const v of counts)if(v>=t)check++;
+ return model("SQL table has team A with "+a+" rows, B with "+b+", C with "+c+". SELECT team FROM T GROUP BY team HAVING COUNT(*) >= "+t+"; How many groups are returned?",answer,"HAVING filters grouped results, not input rows.","B and C meet the inclusive threshold.",[cell("Group sizes",fmt(counts)),cell("Threshold",t)],[cell("Groups returned",answer)],check,[0,1,3]);
+ }},
+ {key:"sql-null-three-valued",skill:"sql.where_filtering",difficulty:"medium",layout:"relation",make:i=>{
+ const x=i+3,a=[x,x+1,null,x+2,x];const answer=a.filter(v=>v!==null&&v!==x).length;
+ let check=0;for(const v of a){const result=v===null?"UNKNOWN":v!==x;if(result===true)check++;}
+ return model("SQL column k contains ["+a.map(v=>v===null?"NULL":v).join(", ")+"]. SELECT k FROM T WHERE k <> "+x+"; How many rows qualify?",answer,"A comparison with NULL yields UNKNOWN, which WHERE rejects.","Only non-NULL values unequal to the target qualify.",[cell("Values",a.map(v=>v===null?"NULL":v).join(", ")),cell("Target",x)],[cell("Qualifying rows",answer)],check,[0,3,5]);
+ }},
+ {key:"normalization-update-count",skill:"sql.normalization",lesson:"sql.normalization.01",difficulty:"easy",layout:"relation",make:i=>{
+ const n=i+2,answer=1;
+ return model("There are "+n+" orders for one customer, each repeating the customer's name. Decompose into Orders(order_id, customer_id) and Customers(customer_id PRIMARY KEY, name). How many customer rows must be updated when the name changes?",answer,"The name belongs in the Customers table.","One customer key identifies one row.",[cell("Orders",n),cell("Customer","one")],[cell("Rows updated",answer)],new Set(Array(n).fill("customer")).size,[0,n,n+1]);
+ }},
+ {key:"index-comparison-count",skill:"sql.indexes",lesson:"sql.indexes.01",difficulty:"medium",layout:"array",make:i=>{
+ const n=7+8*(i%4),offset=i*10,a=Array.from({length:n},(_,j)=>offset+j*2),target=a[n-1];let lo=0,hi=n-1,answer=0;while(lo<=hi){const m=Math.floor((lo+hi)/2);answer++;if(a[m]===target)break;lo=m+1;}
+ let len=n,check=0;while(len>0){check++;len=Math.floor(len/2);}
+ return model("As a sorted-array index analogy (not an actual SQL query plan), "+n+" keys begin at "+offset+" and increase by 2. Binary search uses floor midpoint on inclusive bounds. How many comparisons to find last key "+target+"?",answer,"The last key always lies in the upper remaining interval.","Each comparison discards the lower interval until the final key.",[cell("Keys",n),cell("Target",target)],[cell("Comparisons",answer)],check,[n,answer+1,answer-1]);
+ }},
+ {key:"weighted-group-mean",skill:"aptitude.averages",lesson:"aptitude.averages.01",difficulty:"medium",layout:"relation",make:i=>{
+ const a=2+i%5,b=a*2,x=10+i,y=x+6,answer=(a*x+b*y)/(a+b);
+ return model("Group A has "+a+" students with mean "+x+"; group B has "+b+" students with mean "+y+". What is the combined mean?",answer,"Multiply each mean by its group size.","Recover totals before dividing by the combined count.",[cell("A",a+" × "+x),cell("B",b+" × "+y)],[cell("Combined mean",answer)],sum([...Array(a).fill(x),...Array(b).fill(y)])/(a+b),[(x+y)/2,x,y]);
+ }},
+ {key:"reasoning-contrapositive",skill:"reasoning.deductive_elimination",difficulty:"medium",layout:"flow",make:i=>{
+ const labels=["Aster","Birch","Cedar","Dahlia","Elm","Fern","Grove","Hazel","Iris","Juniper","Kite","Lime","Maple","Nettle","Olive","Pine","Quartz","Reed","Sage","Thyme"],n=labels[i],answer=n+" did not qualify.";
+ return model("Rule: Every qualifying applicant receives a badge. "+n+" did not receive a badge. Assume the rule has no exceptions. Which conclusion follows?",answer,"If P implies Q, not Q implies not P.","The contrapositive is logically valid.",[cell("Rule","Qualify → badge"),cell("Observed","No badge")],[cell("Conclusion","Did not qualify")],answer,[n+" qualified.",n+" received a badge.","No conclusion can follow."]);
+ }},
+ {key:"verbal-qualified-inference",skill:"verbal.verbal_reasoning",difficulty:"medium",layout:"passage",make:i=>{
+ const n=i+20,a=5+i%5,answer=a+" participants completed the optional survey.";
+ return model("Passage: "+n+" participants attended a workshop. Of those, exactly "+a+" completed an optional survey. No opinions or reasons are reported. Which statement is supported?",answer,"Distinguish a stated count from an unsupported explanation.","The passage reports attendance and survey completion only.",[cell("Attendees",n),cell("Survey completions",a)],[cell("Supported fact",answer)],answer,["Every participant completed the survey.","All attendees enjoyed the workshop.","Nonrespondents disliked the workshop."]);
+ }},
+ {key:"sjf-nonpreemptive-wait",skill:"os.cpu_scheduling_algorithms",difficulty:"medium",layout:"timeline",make:i=>{
+ const a=i+8,b=2+i%3,c=5+i%2,bursts=[a,b,c],answer=b+c;
+ const order=[0,1,2].sort((x,y)=>bursts[x]-bursts[y]);let t=0,check=0;for(const j of order){if(j===0)check=t;t+=bursts[j];}
+ return model("Nonpreemptive shortest-job-first: A,B,C all arrive at time zero, bursts "+fmt(bursts)+"; no context-switch cost. What is A's waiting time?",answer,"Order the jobs by burst length.","A is longest and waits for B and C.",[cell("Bursts A,B,C",fmt(bursts))],[cell("Order","B,C,A"),cell("A wait",answer)],check,[0,a,a+b+c]);
+ }},
+ {key:"direct-mapped-cache-index",skill:"architecture.cache_memory",difficulty:"medium",layout:"array",make:i=>{
+ const lines=4*2**(i%3),block=i*3+lines+1,answer=block%lines;let check=block;while(check>=lines)check-=lines;
+ return model("A direct-mapped cache has "+lines+" lines, indexed from 0. Memory block number "+block+" maps to which cache line?",answer,"Take the block number modulo the number of lines.","The remainder gives the cache index.",[cell("Block",block),cell("Lines",lines)],[cell("Cache index",answer)],check,[answer+lines,Math.floor(block/lines),lines]);
+ }}
+
 ];
 
 function choices(m,i){
@@ -365,11 +454,11 @@ function generate(count=20){
    // formative, not new independent evidence. No approved cognitive metadata.
    const other=f.make((i+1)%20);
    questions.push({id,type:"mcq",topic:f.skill.split(".")[0],sub_topic:f.skill.split(".")[1],
-    ...(f.language?{language:f.language}:{}),difficulty:"easy",question:m.prompt,title:f.key.replaceAll("-"," "),options,correct_index,correct_answer:m.answer,
+    ...(f.language?{language:f.language}:{}),difficulty:f.difficulty??"easy",question:m.prompt,title:f.key.replaceAll("-"," "),options,correct_index,correct_answer:m.answer,
     explanation:m.explanation,hints:[m.hint],assessment_only:false,review_state:"unverified",trust_status:"UNVERIFIED",serving_status:"UNPUBLISHED",
-    skill_id:f.skill,estimated_minutes:3,companies:[],family:"parametric:"+f.key,
+    skill_id:f.skill,estimated_minutes:f.difficulty==="medium"?5:3,companies:[],family:"parametric:"+f.key,
     ...(f.lesson?{proposed_lesson_id:f.lesson}:{}),provenance:"Original deterministic parametric intake; no employer attribution",
-    candidate_binding:{skill_id:f.skill,version:"golden-parametric-v1",estimated_minutes:3},
+    candidate_binding:{skill_id:f.skill,version:"golden-parametric-v1",estimated_minutes:f.difficulty==="medium"?5:3},
     proposed_practice_visuals:{version:"practice-visual-v1",review_status:"UNVERIFIED",
      neutral:{layout:f.layout,caption:"Initial information",cells:m.before},
      hints:[{layout:f.layout,caption:m.hint,cells:[...m.before,{label:"Next reasoning step",value:"Apply the rule in the hint"}]}],
