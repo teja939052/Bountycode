@@ -1,0 +1,2009 @@
+{
+  "schema": 1,
+  "source_blob": "f8df450055df189e34ebc6b8d3f449634c405c2e",
+  "source_batch": 61,
+  "family": "parametric:sql-unique-key-insert",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "100, 101, 102"
+              },
+              {
+                "label": "New key",
+                "value": "100"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "100"
+              },
+              {
+                "label": "candidate",
+                "value": "100"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "101"
+              },
+              {
+                "label": "candidate",
+                "value": "100"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "102"
+              },
+              {
+                "label": "candidate",
+                "value": "100"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "105, 106, 107"
+              },
+              {
+                "label": "New key",
+                "value": "106"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "105"
+              },
+              {
+                "label": "candidate",
+                "value": "106"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "106"
+              },
+              {
+                "label": "candidate",
+                "value": "106"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "107"
+              },
+              {
+                "label": "candidate",
+                "value": "106"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "110, 111, 112"
+              },
+              {
+                "label": "New key",
+                "value": "112"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "110"
+              },
+              {
+                "label": "candidate",
+                "value": "112"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "111"
+              },
+              {
+                "label": "candidate",
+                "value": "112"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "112"
+              },
+              {
+                "label": "candidate",
+                "value": "112"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Accepted",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "115, 116, 117"
+              },
+              {
+                "label": "New key",
+                "value": "118"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "115"
+              },
+              {
+                "label": "candidate",
+                "value": "118"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "116"
+              },
+              {
+                "label": "candidate",
+                "value": "118"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "117"
+              },
+              {
+                "label": "candidate",
+                "value": "118"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Accepted"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Accepted"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "120, 121, 122"
+              },
+              {
+                "label": "New key",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "120"
+              },
+              {
+                "label": "candidate",
+                "value": "120"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "121"
+              },
+              {
+                "label": "candidate",
+                "value": "120"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "122"
+              },
+              {
+                "label": "candidate",
+                "value": "120"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "125, 126, 127"
+              },
+              {
+                "label": "New key",
+                "value": "126"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "125"
+              },
+              {
+                "label": "candidate",
+                "value": "126"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "126"
+              },
+              {
+                "label": "candidate",
+                "value": "126"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "127"
+              },
+              {
+                "label": "candidate",
+                "value": "126"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "130, 131, 132"
+              },
+              {
+                "label": "New key",
+                "value": "132"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "130"
+              },
+              {
+                "label": "candidate",
+                "value": "132"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "131"
+              },
+              {
+                "label": "candidate",
+                "value": "132"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "132"
+              },
+              {
+                "label": "candidate",
+                "value": "132"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Accepted",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "135, 136, 137"
+              },
+              {
+                "label": "New key",
+                "value": "138"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "135"
+              },
+              {
+                "label": "candidate",
+                "value": "138"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "136"
+              },
+              {
+                "label": "candidate",
+                "value": "138"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "137"
+              },
+              {
+                "label": "candidate",
+                "value": "138"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Accepted"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Accepted"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "140, 141, 142"
+              },
+              {
+                "label": "New key",
+                "value": "140"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "140"
+              },
+              {
+                "label": "candidate",
+                "value": "140"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "141"
+              },
+              {
+                "label": "candidate",
+                "value": "140"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "142"
+              },
+              {
+                "label": "candidate",
+                "value": "140"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "145, 146, 147"
+              },
+              {
+                "label": "New key",
+                "value": "146"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "145"
+              },
+              {
+                "label": "candidate",
+                "value": "146"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "146"
+              },
+              {
+                "label": "candidate",
+                "value": "146"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "147"
+              },
+              {
+                "label": "candidate",
+                "value": "146"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "150, 151, 152"
+              },
+              {
+                "label": "New key",
+                "value": "152"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "150"
+              },
+              {
+                "label": "candidate",
+                "value": "152"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "151"
+              },
+              {
+                "label": "candidate",
+                "value": "152"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "152"
+              },
+              {
+                "label": "candidate",
+                "value": "152"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Accepted",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "155, 156, 157"
+              },
+              {
+                "label": "New key",
+                "value": "158"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "155"
+              },
+              {
+                "label": "candidate",
+                "value": "158"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "156"
+              },
+              {
+                "label": "candidate",
+                "value": "158"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "157"
+              },
+              {
+                "label": "candidate",
+                "value": "158"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Accepted"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Accepted"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "160, 161, 162"
+              },
+              {
+                "label": "New key",
+                "value": "160"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "160"
+              },
+              {
+                "label": "candidate",
+                "value": "160"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "161"
+              },
+              {
+                "label": "candidate",
+                "value": "160"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "162"
+              },
+              {
+                "label": "candidate",
+                "value": "160"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "165, 166, 167"
+              },
+              {
+                "label": "New key",
+                "value": "166"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "165"
+              },
+              {
+                "label": "candidate",
+                "value": "166"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "166"
+              },
+              {
+                "label": "candidate",
+                "value": "166"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "167"
+              },
+              {
+                "label": "candidate",
+                "value": "166"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "170, 171, 172"
+              },
+              {
+                "label": "New key",
+                "value": "172"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "170"
+              },
+              {
+                "label": "candidate",
+                "value": "172"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "171"
+              },
+              {
+                "label": "candidate",
+                "value": "172"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "172"
+              },
+              {
+                "label": "candidate",
+                "value": "172"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Accepted",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "175, 176, 177"
+              },
+              {
+                "label": "New key",
+                "value": "178"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "175"
+              },
+              {
+                "label": "candidate",
+                "value": "178"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "176"
+              },
+              {
+                "label": "candidate",
+                "value": "178"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "177"
+              },
+              {
+                "label": "candidate",
+                "value": "178"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Accepted"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Accepted"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "180, 181, 182"
+              },
+              {
+                "label": "New key",
+                "value": "180"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "180"
+              },
+              {
+                "label": "candidate",
+                "value": "180"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "181"
+              },
+              {
+                "label": "candidate",
+                "value": "180"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "182"
+              },
+              {
+                "label": "candidate",
+                "value": "180"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "185, 186, 187"
+              },
+              {
+                "label": "New key",
+                "value": "186"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "185"
+              },
+              {
+                "label": "candidate",
+                "value": "186"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "186"
+              },
+              {
+                "label": "candidate",
+                "value": "186"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "187"
+              },
+              {
+                "label": "candidate",
+                "value": "186"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Rejected",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "190, 191, 192"
+              },
+              {
+                "label": "New key",
+                "value": "192"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "190"
+              },
+              {
+                "label": "candidate",
+                "value": "192"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "191"
+              },
+              {
+                "label": "candidate",
+                "value": "192"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "192"
+              },
+              {
+                "label": "candidate",
+                "value": "192"
+              },
+              {
+                "label": "duplicate",
+                "value": "true"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Rejected"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Rejected"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    },
+    {
+      "id": "bc-g20-param-sql-unique-key-insert-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through sql unique key insert",
+        "answer": "Accepted",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Existing keys",
+                "value": "195, 196, 197"
+              },
+              {
+                "label": "New key",
+                "value": "198"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "195"
+              },
+              {
+                "label": "candidate",
+                "value": "198"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "196"
+              },
+              {
+                "label": "candidate",
+                "value": "198"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Check whether the candidate conflicts with this stored key.",
+            "cells": [
+              {
+                "label": "existing",
+                "value": "197"
+              },
+              {
+                "label": "candidate",
+                "value": "198"
+              },
+              {
+                "label": "duplicate",
+                "value": "false"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Enforce uniqueness before allowing the insert.",
+            "cells": [
+              {
+                "label": "result",
+                "value": "Accepted"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: A primary key also rejects NULL; this exercise assumes all other fields are valid and no conflict handling.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "Accepted"
+              }
+            ]
+          }
+        ],
+        "complexity": null
+      }
+    }
+  ]
+}
