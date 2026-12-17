@@ -8,7 +8,7 @@ export const SOURCES=[
  [first+"BountyCode_DSA_500_Complete_Code_Draft.json","dsa"],[first+"BountyCode_Pseudocode_300.json","pseudocode"],[first+"pseudocode_generated_v2.json","pseudocode"],
  [first+"BountyCode_DBMS_250.json","sql_dbms"],[extra+"BountyCode_DBMS_Additional_50.json","sql_dbms"],[first+"BountyCode_SQL_300_Rebuilt.json","sql_dbms"],[extra+"BountyCode_SQL_Additional_100.json","sql_dbms"],
  [first+"BountyCode_OS_200.json","os"],[extra+"BountyCode_OS_Additional_150.json","os"],[first+"BountyCode_CN_200.json","networking"],[extra+"BountyCode_CN_Additional_150.json","networking"],
- [first+"BountyCode_Software_Engineering_100.json","software_engineering"],[extra+"BountyCode_SE_Additional_200.json","software_engineering"],[first+"BountyCode_OOP_150.json","unallocated"],["app/data/interview_practice_bank.json","interview"]
+ [first+"BountyCode_Software_Engineering_100.json","software_engineering"],[extra+"BountyCode_SE_Additional_200.json","software_engineering"],[first+"BountyCode_OOP_150.json","unallocated"],["app/data/interview_practice_bank.json","interview"],["app/data/intake/interview_depth_batch_01.json","interview"]
 ];
 export const parametricSource=batch=>["app/data/intake/cresnel_v1/parametric/batch_"+String(batch).padStart(2,"0")+".json","parametric"];
 const nonblank=x=>typeof x==="string"&&x.trim().length>0;
@@ -78,7 +78,7 @@ export function audit(inputs){
    const add=k=>{inc(summary,k,1);inc(stats,k,1);};add("raw");
    if(!valid){add("missing_id");add("missing_prompt");continue;}
    const id=nonblank(q.id)?q.id.trim():null,rawPrompt=q.question??q.prompt??q.text??q.problem_statement,prompt=nonblank(rawPrompt)?norm(rawPrompt):null;
-   const explanation=[q.explanation,q.solution,q.solution?.explanation,q.reference_solution?.explanation].some(nonblank);
+   const explanation=[q.explanation,q.solution,q.solution?.explanation,q.reference_solution?.explanation,q.reference_approach].some(nonblank);
    const choice=choiceStatus(q);
    if(!id)add("missing_id");if(!prompt)add("missing_prompt");if(!explanation)add("missing_explanation");
    if(!Array.isArray(q.hints)||!q.hints.some(nonblank))add("missing_hints");
