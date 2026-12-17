@@ -43,15 +43,38 @@ def inventory(directory):
     return files
 
 
-def verify_items(items, directory, min_questions=1, min_lessons=1):
-    if min_questions < 1 or min_lessons < 1:
-        raise ValueError("Public release floors must be positive")
-    counts = Counter(item["kind"] for item in items)
-    if counts["question"] < min_questions or counts["lesson"] < min_lessons:
-        raise ValueError(
+class InsufficientPublicContent(ValueError):
+    """Safe aggregate diagnostics; never exposes question or approval details."""
+
+    def __init__(self, counts, min_questions, min_lessons, stage):
+        self.report = {
+            "status": "NOT_VERIFIED",
+            "error_type": type(self).__name__,
+            "stage": stage,
+            "questions": counts["question"],
+            "lessons": counts["lesson"],
+            "min_questions": min_questions,
+            "min_lessons": min_lessons,
+            "missing_questions": max(0, min_questions - counts["question"]),
+            "missing_lessons": max(0, min_lessons - counts["lesson"]),
+            "release_authorized": False,
+        }
+        super().__init__(
             f"Insufficient approved public content: {counts['question']} questions, "
             f"{counts['lesson']} lessons"
         )
+
+
+def require_floors(counts, min_questions, min_lessons, stage):
+    if type(min_questions) is not int or type(min_lessons) is not int or min_questions < 1 or min_lessons < 1:
+        raise ValueError("Public release floors must be positive")
+    if counts["question"] < min_questions or counts["lesson"] < min_lessons:
+        raise InsufficientPublicContent(counts, min_questions, min_lessons, stage)
+
+
+def verify_items(items, directory, min_questions=1, min_lessons=1):
+    counts = Counter(item["kind"] for item in items)
+    require_floors(counts, min_questions, min_lessons, "resolved_approved_inventory")
     with TemporaryDirectory() as tmp:
         expected = Path(tmp) / "content"
         manifest = pack(items, expected)
@@ -73,7 +96,12 @@ def verify_items(items, directory, min_questions=1, min_lessons=1):
 
 async def check(directory, min_questions, min_lessons):
     rows = approved_rows(json.loads(APPROVALS.read_text(encoding="utf-8")))
-    items = await collect(rows) if rows else []
+    # Fail before connecting to the database if the approval manifest cannot
+    # possibly meet the requested public release floors. Manifest rows are not
+    # proof of a current release; collect() and exact pack verification follow.
+    require_floors(Counter(kind for kind, _ in rows), min_questions, min_lessons,
+                   "approval_manifest")
+    items = await collect(rows)
     return verify_items(items, directory, min_questions, min_lessons)
 
 
@@ -85,6 +113,9 @@ def main():
     args = parser.parse_args()
     try:
         result = asyncio.run(check(args.directory, args.min_questions, args.min_lessons))
+    except InsufficientPublicContent as exc:
+        print(json.dumps(exc.report, sort_keys=True))
+        return 1
     except Exception as exc:
         # Avoid dumping database URLs, credentials or private question content.
         print(json.dumps({"status": "NOT_VERIFIED", "error_type": type(exc).__name__,

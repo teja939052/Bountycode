@@ -92,3 +92,33 @@ def test_symlink_fails(tmp_path):
     link.symlink_to(directory / "manifest.json")
     with pytest.raises(ValueError, match="Symlink"):
         verify_items(items, directory)
+
+
+def test_insufficient_inventory_reports_safe_aggregate_gaps(tmp_path):
+    from scripts.verify_public_content_release import InsufficientPublicContent
+    with pytest.raises(InsufficientPublicContent) as exc:
+        verify_items(fixture_items(), tmp_path / "missing", 10, 5)
+    assert exc.value.report == {
+        "status": "NOT_VERIFIED", "error_type": "InsufficientPublicContent",
+        "stage": "resolved_approved_inventory", "questions": 1, "lessons": 1,
+        "min_questions": 10, "min_lessons": 5,
+        "missing_questions": 9, "missing_lessons": 4, "release_authorized": False,
+    }
+
+
+@pytest.mark.asyncio
+async def test_empty_manifest_reports_blocker_without_database_access(tmp_path, monkeypatch):
+    from unittest.mock import AsyncMock
+    from scripts import verify_public_content_release as verifier
+    manifest = tmp_path / "approvals.json"
+    manifest.write_text('{"schema_version":1,"approvals":[]}', encoding="utf-8")
+    monkeypatch.setattr(verifier, "APPROVALS", manifest)
+    collect = AsyncMock()
+    monkeypatch.setattr(verifier, "collect", collect)
+    with pytest.raises(verifier.InsufficientPublicContent) as exc:
+        await verifier.check(tmp_path / "content", 10, 5)
+    assert exc.value.report["stage"] == "approval_manifest"
+    assert exc.value.report["questions"] == exc.value.report["lessons"] == 0
+    assert exc.value.report["missing_questions"] == 10
+    assert exc.value.report["missing_lessons"] == 5
+    collect.assert_not_awaited()
