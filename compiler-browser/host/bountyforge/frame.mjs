@@ -5,8 +5,26 @@ let active = false;
 let worker;
 let ccCompiler;
 let ccGuest;
+let ccCompilerLanguage;
+let ccCompilerRuns = 0;
+// BrowserCC creates a fresh Emscripten Clang and LLD instance for every
+// compilation. The immutable WASM modules and frame-level program cache are
+// reusable, but the generated compiler instances are not explicitly
+// destructible. Keep the fast persistent-worker path while bounding retained
+// linear memory, and never carry a C driver/FS lifetime into C++ (or vice
+// versa). This is a lifecycle guard, not a compiler semantic change.
+const CC_COMPILER_MAX_RUNS = 16;
 const programs=createProgramCache();
-function discardCcCompiler(){ccGuest?.terminate();ccGuest=undefined;ccCompiler?.terminate();ccCompiler=undefined;}
+function discardCcCompiler(){ccGuest?.terminate();ccGuest=undefined;ccCompiler?.terminate();ccCompiler=undefined;ccCompilerLanguage=undefined;ccCompilerRuns=0;}
+function acquireCcCompiler(language) {
+  if (ccCompiler && (ccCompilerLanguage !== language || ccCompilerRuns >= CC_COMPILER_MAX_RUNS)) discardCcCompiler();
+  if (!ccCompiler) {
+    ccCompiler = new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
+    ccCompilerLanguage = language;
+  }
+  ccCompilerRuns += 1;
+  return ccCompiler;
+}
 function disposeRuntime(){active=false;discardCcCompiler();programs.clear();worker?.terminate();worker=undefined;}
 addEventListener("pagehide",()=>disposeRuntime());
 function isAllowedParent(origin) {
@@ -35,7 +53,7 @@ addEventListener("message", (event) => {
     let target,settled=false,timer;
     const complete=ok=>{if(settled)return;settled=true;clearTimeout(timer);active=false;if(target){target.onmessage=null;target.onerror=target.onmessageerror=null;}if(!ok){if(splitCc)discardCcCompiler();else{worker?.terminate();worker=undefined;}}send(origin,{id:m.id,type:ok?"prefetch-ready":"prefetch-failed",language:m.language});};
     try {
-      if (splitCc) ccCompiler??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
+      if (splitCc) ccCompiler = acquireCcCompiler(m.language);
       else worker??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
       target=splitCc?ccCompiler:worker;
       timer=setTimeout(()=>complete(false),240000);
@@ -94,7 +112,7 @@ addEventListener("message", (event) => {
         if (precompile) { end({type:"precompiled",language:m.language}); return; }
         runGuest(cached);return;
       }
-      ccCompiler??=new Worker(new URL("./worker.mjs",import.meta.url),{type:"module"});
+      ccCompiler = acquireCcCompiler(m.language);
       ccCompiler.onerror=ccCompiler.onmessageerror=()=>end({type:"unavailable"},true);
       ccCompiler.onmessage=({data})=>{
         if(finished)return;
