@@ -1,0 +1,4289 @@
+{
+  "schema": 1,
+  "source_blob": "218e7a531b407e9d3f57d13e7c541dc8d2b96430",
+  "source_batch": 32,
+  "family": "parametric:recursive-product",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-recursive-product-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "1"
+              },
+              {
+                "label": "n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "1"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "1"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "1"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "2"
+              },
+              {
+                "label": "n",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "2"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "2"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "4"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "72",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "3"
+              },
+              {
+                "label": "n",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "3"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "3"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "6"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "18"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "72"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "480",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "4"
+              },
+              {
+                "label": "n",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "pending",
+                "value": "5"
+              },
+              {
+                "label": "child",
+                "value": "f(4)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "4"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "4"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "8"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "24"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "96"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "previous",
+                "value": "96"
+              },
+              {
+                "label": "multiplier",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "480"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "480"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "3600",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "5"
+              },
+              {
+                "label": "n",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(6)"
+              },
+              {
+                "label": "pending",
+                "value": "6"
+              },
+              {
+                "label": "child",
+                "value": "f(5)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "pending",
+                "value": "5"
+              },
+              {
+                "label": "child",
+                "value": "f(4)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "5"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "5"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "10"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "30"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "previous",
+                "value": "120"
+              },
+              {
+                "label": "multiplier",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(6)"
+              },
+              {
+                "label": "previous",
+                "value": "600"
+              },
+              {
+                "label": "multiplier",
+                "value": "6"
+              },
+              {
+                "label": "returned",
+                "value": "3600"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "3600"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "12",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "6"
+              },
+              {
+                "label": "n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "6"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "6"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "42",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "7"
+              },
+              {
+                "label": "n",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "7"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "7"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "14"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "42"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "42"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "192",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "8"
+              },
+              {
+                "label": "n",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "8"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "8"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "16"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "48"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "48"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "192"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "192"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "1080",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "9"
+              },
+              {
+                "label": "n",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "pending",
+                "value": "5"
+              },
+              {
+                "label": "child",
+                "value": "f(4)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "9"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "9"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "18"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "54"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "54"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "216"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "previous",
+                "value": "216"
+              },
+              {
+                "label": "multiplier",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "1080"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1080"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "7200",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "10"
+              },
+              {
+                "label": "n",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(6)"
+              },
+              {
+                "label": "pending",
+                "value": "6"
+              },
+              {
+                "label": "child",
+                "value": "f(5)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "pending",
+                "value": "5"
+              },
+              {
+                "label": "child",
+                "value": "f(4)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "10"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "10"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "20"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "60"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "60"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "240"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "previous",
+                "value": "240"
+              },
+              {
+                "label": "multiplier",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "1200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(6)"
+              },
+              {
+                "label": "previous",
+                "value": "1200"
+              },
+              {
+                "label": "multiplier",
+                "value": "6"
+              },
+              {
+                "label": "returned",
+                "value": "7200"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "7200"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "11"
+              },
+              {
+                "label": "n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "11"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "11"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "72",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "12"
+              },
+              {
+                "label": "n",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "12"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "12"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "24"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "72"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "72"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "312",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "13"
+              },
+              {
+                "label": "n",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "13"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "13"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "26"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "78"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "78"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "312"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "312"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "1680",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "14"
+              },
+              {
+                "label": "n",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "pending",
+                "value": "5"
+              },
+              {
+                "label": "child",
+                "value": "f(4)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "14"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "14"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "28"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "84"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "84"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "336"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "previous",
+                "value": "336"
+              },
+              {
+                "label": "multiplier",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "1680"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "1680"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "10800",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "15"
+              },
+              {
+                "label": "n",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(6)"
+              },
+              {
+                "label": "pending",
+                "value": "6"
+              },
+              {
+                "label": "child",
+                "value": "f(5)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "pending",
+                "value": "5"
+              },
+              {
+                "label": "child",
+                "value": "f(4)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "15"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "15"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "30"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "90"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "90"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "360"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "previous",
+                "value": "360"
+              },
+              {
+                "label": "multiplier",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "1800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(6)"
+              },
+              {
+                "label": "previous",
+                "value": "1800"
+              },
+              {
+                "label": "multiplier",
+                "value": "6"
+              },
+              {
+                "label": "returned",
+                "value": "10800"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "10800"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "16"
+              },
+              {
+                "label": "n",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "16"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "16"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "102",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "17"
+              },
+              {
+                "label": "n",
+                "value": "3"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "17"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "17"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "34"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "102"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "102"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "432",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "18"
+              },
+              {
+                "label": "n",
+                "value": "4"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "18"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "18"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "36"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "108"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "108"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "432"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "432"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "2280",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "19"
+              },
+              {
+                "label": "n",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "pending",
+                "value": "5"
+              },
+              {
+                "label": "child",
+                "value": "f(4)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "19"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "19"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "38"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "114"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "114"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "456"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "previous",
+                "value": "456"
+              },
+              {
+                "label": "multiplier",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "2280"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2280"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-recursive-product-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through recursive product",
+        "answer": "14400",
+        "frames": [
+          {
+            "layout": "flow",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Base",
+                "value": "20"
+              },
+              {
+                "label": "n",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(6)"
+              },
+              {
+                "label": "pending",
+                "value": "6"
+              },
+              {
+                "label": "child",
+                "value": "f(5)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "pending",
+                "value": "5"
+              },
+              {
+                "label": "child",
+                "value": "f(4)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "pending",
+                "value": "4"
+              },
+              {
+                "label": "child",
+                "value": "f(3)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "pending",
+                "value": "3"
+              },
+              {
+                "label": "child",
+                "value": "f(2)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "pending",
+                "value": "2"
+              },
+              {
+                "label": "child",
+                "value": "f(1)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Defer multiplication until the smaller call returns.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "pending",
+                "value": "1"
+              },
+              {
+                "label": "child",
+                "value": "f(0)"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "The base case returns its specified value.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(0)"
+              },
+              {
+                "label": "returned",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(1)"
+              },
+              {
+                "label": "previous",
+                "value": "20"
+              },
+              {
+                "label": "multiplier",
+                "value": "1"
+              },
+              {
+                "label": "returned",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(2)"
+              },
+              {
+                "label": "previous",
+                "value": "20"
+              },
+              {
+                "label": "multiplier",
+                "value": "2"
+              },
+              {
+                "label": "returned",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(3)"
+              },
+              {
+                "label": "previous",
+                "value": "40"
+              },
+              {
+                "label": "multiplier",
+                "value": "3"
+              },
+              {
+                "label": "returned",
+                "value": "120"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(4)"
+              },
+              {
+                "label": "previous",
+                "value": "120"
+              },
+              {
+                "label": "multiplier",
+                "value": "4"
+              },
+              {
+                "label": "returned",
+                "value": "480"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(5)"
+              },
+              {
+                "label": "previous",
+                "value": "480"
+              },
+              {
+                "label": "multiplier",
+                "value": "5"
+              },
+              {
+                "label": "returned",
+                "value": "2400"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Unwind one recursive call.",
+            "cells": [
+              {
+                "label": "call",
+                "value": "f(6)"
+              },
+              {
+                "label": "previous",
+                "value": "2400"
+              },
+              {
+                "label": "multiplier",
+                "value": "6"
+              },
+              {
+                "label": "returned",
+                "value": "14400"
+              }
+            ]
+          },
+          {
+            "layout": "flow",
+            "caption": "Edge case to remember: At n=0 return the given base, which need not equal 1.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "14400"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(n)",
+          "space": "O(n)",
+          "assumptions": "Recursive call stack; arithmetic treated as constant time."
+        }
+      }
+    }
+  ]
+}

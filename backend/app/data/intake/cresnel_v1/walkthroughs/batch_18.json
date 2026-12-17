@@ -1,0 +1,2009 @@
+{
+  "schema": 1,
+  "source_blob": "e93f66c2f56beb2037926fd499d9cb70d517932a",
+  "source_batch": 18,
+  "family": "parametric:stack-pop",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-stack-pop-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "21",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "5"
+              },
+              {
+                "label": "Middle",
+                "value": "12"
+              },
+              {
+                "label": "Top",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "5"
+              },
+              {
+                "label": "stack",
+                "value": "5"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "stack",
+                "value": "5, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "stack",
+                "value": "5, 12, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "21"
+              },
+              {
+                "label": "stack",
+                "value": "5, 12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "21"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "22",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "6"
+              },
+              {
+                "label": "Middle",
+                "value": "13"
+              },
+              {
+                "label": "Top",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "6"
+              },
+              {
+                "label": "stack",
+                "value": "6"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "stack",
+                "value": "6, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "stack",
+                "value": "6, 13, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "22"
+              },
+              {
+                "label": "stack",
+                "value": "6, 13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "22"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "23",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "7"
+              },
+              {
+                "label": "Middle",
+                "value": "14"
+              },
+              {
+                "label": "Top",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "7"
+              },
+              {
+                "label": "stack",
+                "value": "7"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "stack",
+                "value": "7, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "stack",
+                "value": "7, 14, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "23"
+              },
+              {
+                "label": "stack",
+                "value": "7, 14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "23"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "24",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "8"
+              },
+              {
+                "label": "Middle",
+                "value": "15"
+              },
+              {
+                "label": "Top",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "8"
+              },
+              {
+                "label": "stack",
+                "value": "8"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "stack",
+                "value": "8, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "stack",
+                "value": "8, 15, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "24"
+              },
+              {
+                "label": "stack",
+                "value": "8, 15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "24"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "25",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "9"
+              },
+              {
+                "label": "Middle",
+                "value": "16"
+              },
+              {
+                "label": "Top",
+                "value": "25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "9"
+              },
+              {
+                "label": "stack",
+                "value": "9"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "stack",
+                "value": "9, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "25"
+              },
+              {
+                "label": "stack",
+                "value": "9, 16, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "25"
+              },
+              {
+                "label": "stack",
+                "value": "9, 16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "25"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "26",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "10"
+              },
+              {
+                "label": "Middle",
+                "value": "17"
+              },
+              {
+                "label": "Top",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "10"
+              },
+              {
+                "label": "stack",
+                "value": "10"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "stack",
+                "value": "10, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "26"
+              },
+              {
+                "label": "stack",
+                "value": "10, 17, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "26"
+              },
+              {
+                "label": "stack",
+                "value": "10, 17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "26"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "27",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "11"
+              },
+              {
+                "label": "Middle",
+                "value": "18"
+              },
+              {
+                "label": "Top",
+                "value": "27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "11"
+              },
+              {
+                "label": "stack",
+                "value": "11"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "stack",
+                "value": "11, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "27"
+              },
+              {
+                "label": "stack",
+                "value": "11, 18, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "27"
+              },
+              {
+                "label": "stack",
+                "value": "11, 18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "27"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "28",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "12"
+              },
+              {
+                "label": "Middle",
+                "value": "19"
+              },
+              {
+                "label": "Top",
+                "value": "28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "12"
+              },
+              {
+                "label": "stack",
+                "value": "12"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "stack",
+                "value": "12, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "28"
+              },
+              {
+                "label": "stack",
+                "value": "12, 19, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "28"
+              },
+              {
+                "label": "stack",
+                "value": "12, 19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "28"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "29",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "13"
+              },
+              {
+                "label": "Middle",
+                "value": "20"
+              },
+              {
+                "label": "Top",
+                "value": "29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "13"
+              },
+              {
+                "label": "stack",
+                "value": "13"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "stack",
+                "value": "13, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "29"
+              },
+              {
+                "label": "stack",
+                "value": "13, 20, 29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "29"
+              },
+              {
+                "label": "stack",
+                "value": "13, 20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "29"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "30",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "14"
+              },
+              {
+                "label": "Middle",
+                "value": "21"
+              },
+              {
+                "label": "Top",
+                "value": "30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "14"
+              },
+              {
+                "label": "stack",
+                "value": "14"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "stack",
+                "value": "14, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "30"
+              },
+              {
+                "label": "stack",
+                "value": "14, 21, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "30"
+              },
+              {
+                "label": "stack",
+                "value": "14, 21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "30"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "31",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "15"
+              },
+              {
+                "label": "Middle",
+                "value": "22"
+              },
+              {
+                "label": "Top",
+                "value": "31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "15"
+              },
+              {
+                "label": "stack",
+                "value": "15"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "stack",
+                "value": "15, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "31"
+              },
+              {
+                "label": "stack",
+                "value": "15, 22, 31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "31"
+              },
+              {
+                "label": "stack",
+                "value": "15, 22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "31"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "32",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "16"
+              },
+              {
+                "label": "Middle",
+                "value": "23"
+              },
+              {
+                "label": "Top",
+                "value": "32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "16"
+              },
+              {
+                "label": "stack",
+                "value": "16"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "stack",
+                "value": "16, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "32"
+              },
+              {
+                "label": "stack",
+                "value": "16, 23, 32"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "32"
+              },
+              {
+                "label": "stack",
+                "value": "16, 23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "32"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "33",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "17"
+              },
+              {
+                "label": "Middle",
+                "value": "24"
+              },
+              {
+                "label": "Top",
+                "value": "33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "17"
+              },
+              {
+                "label": "stack",
+                "value": "17"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "stack",
+                "value": "17, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "33"
+              },
+              {
+                "label": "stack",
+                "value": "17, 24, 33"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "33"
+              },
+              {
+                "label": "stack",
+                "value": "17, 24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "33"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "34",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "18"
+              },
+              {
+                "label": "Middle",
+                "value": "25"
+              },
+              {
+                "label": "Top",
+                "value": "34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "18"
+              },
+              {
+                "label": "stack",
+                "value": "18"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "25"
+              },
+              {
+                "label": "stack",
+                "value": "18, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "34"
+              },
+              {
+                "label": "stack",
+                "value": "18, 25, 34"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "34"
+              },
+              {
+                "label": "stack",
+                "value": "18, 25"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "34"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "35",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "19"
+              },
+              {
+                "label": "Middle",
+                "value": "26"
+              },
+              {
+                "label": "Top",
+                "value": "35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "19"
+              },
+              {
+                "label": "stack",
+                "value": "19"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "26"
+              },
+              {
+                "label": "stack",
+                "value": "19, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "35"
+              },
+              {
+                "label": "stack",
+                "value": "19, 26, 35"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "35"
+              },
+              {
+                "label": "stack",
+                "value": "19, 26"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "35"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "36",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "20"
+              },
+              {
+                "label": "Middle",
+                "value": "27"
+              },
+              {
+                "label": "Top",
+                "value": "36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "20"
+              },
+              {
+                "label": "stack",
+                "value": "20"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "27"
+              },
+              {
+                "label": "stack",
+                "value": "20, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "36"
+              },
+              {
+                "label": "stack",
+                "value": "20, 27, 36"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "36"
+              },
+              {
+                "label": "stack",
+                "value": "20, 27"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "36"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "37",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "21"
+              },
+              {
+                "label": "Middle",
+                "value": "28"
+              },
+              {
+                "label": "Top",
+                "value": "37"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "21"
+              },
+              {
+                "label": "stack",
+                "value": "21"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "28"
+              },
+              {
+                "label": "stack",
+                "value": "21, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "37"
+              },
+              {
+                "label": "stack",
+                "value": "21, 28, 37"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "37"
+              },
+              {
+                "label": "stack",
+                "value": "21, 28"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "37"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "38",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "22"
+              },
+              {
+                "label": "Middle",
+                "value": "29"
+              },
+              {
+                "label": "Top",
+                "value": "38"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "22"
+              },
+              {
+                "label": "stack",
+                "value": "22"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "29"
+              },
+              {
+                "label": "stack",
+                "value": "22, 29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "38"
+              },
+              {
+                "label": "stack",
+                "value": "22, 29, 38"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "38"
+              },
+              {
+                "label": "stack",
+                "value": "22, 29"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "38"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "39",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "23"
+              },
+              {
+                "label": "Middle",
+                "value": "30"
+              },
+              {
+                "label": "Top",
+                "value": "39"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "23"
+              },
+              {
+                "label": "stack",
+                "value": "23"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "30"
+              },
+              {
+                "label": "stack",
+                "value": "23, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "39"
+              },
+              {
+                "label": "stack",
+                "value": "23, 30, 39"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "39"
+              },
+              {
+                "label": "stack",
+                "value": "23, 30"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "39"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-stack-pop-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through stack pop",
+        "answer": "40",
+        "frames": [
+          {
+            "layout": "array",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Bottom",
+                "value": "24"
+              },
+              {
+                "label": "Middle",
+                "value": "31"
+              },
+              {
+                "label": "Top",
+                "value": "40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "24"
+              },
+              {
+                "label": "stack",
+                "value": "24"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "31"
+              },
+              {
+                "label": "stack",
+                "value": "24, 31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Push onto the top.",
+            "cells": [
+              {
+                "label": "value",
+                "value": "40"
+              },
+              {
+                "label": "stack",
+                "value": "24, 31, 40"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "POP removes and returns the most recently pushed value.",
+            "cells": [
+              {
+                "label": "returned",
+                "value": "40"
+              },
+              {
+                "label": "stack",
+                "value": "24, 31"
+              }
+            ]
+          },
+          {
+            "layout": "array",
+            "caption": "Edge case to remember: An empty stack cannot return a valid top element; check before popping.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "40"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(1) per pop",
+          "space": "O(n)",
+          "assumptions": "Stack with n stored elements."
+        }
+      }
+    }
+  ]
+}
