@@ -29,7 +29,7 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
   const run=++epoch.current;
   setTrace(null);setIndex(0);setPlaying(false);setBusy(true);
   try{
-   const raw=await compilerApi.traceCode({code,language,stdin});
+   const raw=await compilerApi.analyzeSource({code,language});
    if(epoch.current===run)setTrace(normalizeTrace(raw,code.split("\n").length));
   }catch(e){
    if(epoch.current===run)setTrace({kind:"unavailable",source:"unavailable",steps:[],output:null,message:e instanceof Error?e.message:"Trace unavailable."});
@@ -47,11 +47,11 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
  },[playing,index,last,speed,steps.length]);
  const move=(i:number)=>{setPlaying(false);setIndex(clampCursor(i,steps.length));};
  return <section className={className+" cresnel-review"} aria-label="Source and trace review">
-  <header><p className="cr-kicker">CRESNEL · CODE ANALYSIS</p><h2>Understand the program</h2><p>{language.toUpperCase()} · {trace?.kind==="recorded"?"Recorded execution":trace?.kind==="illustrative"?"Illustrative analysis":trace?.kind==="static"?"Static source structure":"Trace availability"}</p></header>
-  {busy?<p role="status">Requesting trace…</p>:<p role="status">{trace?.message??"Request analysis when you are ready. Availability depends on the runtime."}</p>}
+  <header><p className="cr-kicker">CRESNEL · CODE ANALYSIS</p><h2>Understand the program</h2><p>{language.toUpperCase()} · {trace?.kind==="recorded"?"Recorded execution":trace?.kind==="illustrative"?"Illustrative analysis":trace?.kind==="static"?(trace.source==="static_lexical"?"Lexical source landmarks":"Static AST structure"):"Trace availability"}</p></header>
+  {busy?<p role="status">Inspecting source…</p>:<p role="status">{trace?.message??"Request source analysis when you are ready. Runtime variable tracing requires an isolated runtime."}</p>}
   <div className="grid min-w-0 gap-4 lg:grid-cols-2">
    <pre className="cr-code max-h-[30rem] overflow-auto"><code>{lines.map((line,i)=><span key={i} className="block whitespace-pre" aria-current={(step?.line??trace?.diagnostic?.line)===i+1?"step":undefined} style={(step?.line??trace?.diagnostic?.line)===i+1?{background:"var(--cr-line,#c9bbd4)"}:undefined}><span className="mr-3 opacity-60">{i+1}</span>{line||" "}</span>)}</code></pre>
-   {step&&<div className="min-w-0 space-y-3"><p className="text-sm">{trace?.kind==="illustrative"?"Suggested event":trace?.kind==="static"?"Source statement":"Recorded event"} {index+1} / {steps.length}{step.line?" · line "+step.line:""}</p>
+   {step&&<div className="min-w-0 space-y-3"><p className="text-sm">{trace?.kind==="illustrative"?"Suggested event":trace?.kind==="static"?(trace.source==="static_lexical"?"Source token":"Source statement"):"Recorded event"} {index+1} / {steps.length}{step.line?" · line "+step.line:""}</p>
     <div className="cr-narration"><GuideCreature state={playing?"speaking":"thinking"}/><div><strong>{step.action}</strong>{step.explanation!==step.action&&<p>{step.explanation}</p>}</div></div>
     {step.structure&&<div className="rounded border p-3 text-sm space-y-1"><strong>Lexical structure</strong><p>{step.structure.parentKind===null?"Top-level statement":`Inside ${step.structure.parentKind} at line ${step.structure.parentLine}`} · depth {step.structure.depth}</p><p>Source span: line {step.line}{step.structure.endLine!==step.line?`–${step.structure.endLine}`:""}. This is source nesting, not a runtime call stack.</p></div>}
     {step.cells.length?<VisualState cells={cells} layout="relation" label={trace?.kind==="recorded"?"Recorded variable state":"Illustrative variable state"}/>:<p className="cr-note">No runtime variable values are available for this item.</p>}
@@ -62,6 +62,6 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
   <TraceControls index={index} length={steps.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={move} onReset={()=>move(0)} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setIndex(0);setPlaying(true)}}}/>
   {trace?.truncated&&<p className="cr-note">This trace is truncated; additional events or statements may not be shown.</p>}
   {trace?.kind==="recorded"&&trace.output!==null&&<div className="cr-result"><strong>Reported runtime output</strong><pre>{trace.output||"(empty)"}</pre></div>}
-  {providedTrace===undefined&&<button type="button" disabled={busy||!code.trim()} onClick={()=>void requestTrace()}>{trace?"Request another trace":"Request analysis"}</button>}
+  {providedTrace===undefined&&<button type="button" disabled={busy||!code.trim()} onClick={()=>void requestTrace()}>{trace?"Inspect source again":"Inspect source"}</button>}
  </section>
 }
