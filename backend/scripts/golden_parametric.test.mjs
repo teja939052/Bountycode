@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {generate} from "./golden_parametric.mjs";
-test("ninety-six deterministic unpublished review batches with unique prompts",()=>{
+test("136 deterministic unpublished review batches with unique prompts",()=>{
  const all=generate().flatMap(b=>b.questions);
- assert.equal(all.length,1920);
- assert.equal(new Set(all.map(q=>q.id)).size,1920);
- assert.equal(new Set(all.map(q=>q.question)).size,1920);
- assert.equal(new Set(all.map(q=>q.family)).size,96);
+ assert.equal(all.length,2720);
+ assert.equal(new Set(all.map(q=>q.id)).size,2720);
+ assert.equal(new Set(all.map(q=>q.question)).size,2720);
+ assert.equal(new Set(all.map(q=>q.family)).size,136);
  assert.deepEqual(generate(),generate());
  for(const q of all){
   assert.equal(q.options[q.correct_index],q.correct_answer);
@@ -35,7 +35,7 @@ const intake=new URL("../app/data/intake/cresnel_v1/parametric/",import.meta.url
 test("committed intake is exactly reproducible and remains quarantined",()=>{
  const expected=generate();
  const names=expected.map(b=>"batch_"+String(b.batch).padStart(2,"0")+".json");
- assert.deepEqual(readdirSync(intake).filter(n=>n.endsWith(".json")).sort(),names);
+ assert.deepEqual(readdirSync(intake).filter(n=>n.endsWith(".json")).sort(),[...names].sort());
  for(let i=0;i<names.length;i++){
   const actual=JSON.parse(readFileSync(new URL(names[i],intake),"utf8"));
   assert.deepEqual(actual,expected[i]);
@@ -151,7 +151,7 @@ function referenceAnswer(q){
  }
 }
 test("depth expansion has 400 reference-checked formative candidates and honest draft difficulty",()=>{
- const fresh=generate().slice(76),questions=fresh.flatMap(b=>b.questions);
+ const fresh=generate().slice(76,96),questions=fresh.flatMap(b=>b.questions);
  assert.equal(fresh.length,20);
  assert.equal(questions.length,400);
  assert.equal(questions.filter(q=>q.difficulty==="medium").length,280);
@@ -164,6 +164,34 @@ test("depth expansion has 400 reference-checked formative candidates and honest 
    assert.equal(q.candidate_binding.estimated_minutes,q.estimated_minutes);
    assert.equal(q.proposed_practice_visuals.review_status,"UNVERIFIED");
    assert.deepEqual(q.companies,[]);
+  }
+ }
+});
+
+
+test("batch 33 expands underrepresented domains without merging numeric variants into evidence",()=>{
+ const fresh=generate().slice(96),questions=fresh.flatMap(b=>b.questions);
+ assert.equal(fresh.length,40);
+ assert.equal(questions.length,800);
+ assert.equal(questions.filter(q=>q.topic==="dsa").length,480);
+ assert.equal(questions.filter(q=>q.topic==="pseudocode").length,200);
+ assert.equal(questions.filter(q=>q.topic==="aptitude").length,120);
+ for(const batch of fresh){
+  assert.equal(batch.questions.length,20);
+  assert.ok(new Set(batch.questions.map(q=>q.correct_answer)).size>1);
+  for(const q of batch.questions){
+   assert.equal(q.family,batch.family);
+   assert.equal(q.options[q.correct_index],q.correct_answer);
+   assert.equal(q.candidate_binding.skill_id,q.skill_id);
+   assert.equal(q.proposed_practice_visuals.review_status,"UNVERIFIED");
+   assert.deepEqual(q.companies,[]);
+   assert.ok(!("cognitive_mapping" in q));
+   const v=q.proposed_practice_visuals;
+   for(const frame of [v.neutral,...v.hints,...v.solution.scenarios.flatMap(s=>s.steps.flatMap(t=>[{cells:t.state},{cells:t.next_state}]))]){
+    assert.ok(frame.cells.length>=1&&frame.cells.length<=12);
+    assert.equal(new Set(frame.cells.map(c=>c.label)).size,frame.cells.length);
+    assert.ok(frame.cells.every(c=>c.label.trim()&&c.label.length<=80&&c.value.trim()&&c.value.length<=180));
+   }
   }
  }
 });
