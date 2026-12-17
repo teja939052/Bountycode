@@ -5,7 +5,7 @@ from app.content.lesson_public import public_lesson_content
 
 def test_golden_catalogue_uses_existing_ids_and_private_formative_keys():
     candidates = load_candidates()
-    assert len(candidates) == 63
+    assert len(candidates) == 70
     for slug, raw in candidates.items():
         assert raw["lesson_id"] == slug
         assert raw["trust_status"] == "UNVERIFIED"
@@ -104,3 +104,19 @@ def test_depth_curriculum_uses_source_specific_skill_mappings_and_labs():
         assert row["mode"] == "formative"
         assert row["steps"][3]["cresnel_lab"] is True
         assert row["steps"][2]["prompt"] != row["assessment"]["questions"][0]["prompt"]
+
+
+def test_application_depth_drafts_are_worked_examples_not_unimplemented_labs():
+    expected = {"dsa.heap.ops.01":"dsa.heap", "dsa.linked_list.reversal.01":"dsa.linked_list",
+        "pseudocode.nested.01":"pseudocode.nested_iteration", "sql.group_by_having.01":"sql.group_by_aggregation",
+        "sql.null_three_valued.01":"sql.where_filtering", "aptitude.mixtures.01":"aptitude.mixtures_alligation",
+        "interview.problem_solving.01":"interview.problem_solving"}
+    rows = load_candidates()
+    for slug, skill in expected.items():
+        row = rows[slug]
+        assert row["skill_id"] == skill
+        assert row["teaching_mode"] == "worked_example"
+        assert row["trust_status"] == "UNVERIFIED"
+        assert row["publication_status"] == "UNPUBLISHED"
+        assert row["steps"][2]["prompt"] != row["assessment"]["questions"][0]["prompt"]
+        assert "cresnel_lab" not in row["steps"][3]
