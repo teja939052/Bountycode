@@ -80,11 +80,14 @@ def make_candidate(draft, package, blob_sha, check):
                 step["cresnel_lab"] = True
         if phase == "transfer" and story["transfer"]["prompt"]:
             step["content"] += "\n\n" + story["transfer"]["prompt"]
+        if phase == "transfer" and story["transfer"]["code"]:
+            step.update(code=story["transfer"]["code"], language=language)
         if phase == "return" and story["transfer"]["expected"]:
             step["content"] += "\n\nTransfer reference: " + story["transfer"]["expected"]
         steps.append(step)
     source = lesson_digest({"draft": draft, "package_blob": blob_sha, "check": check,
-                            "adapter": "cresnel-canonical-v1", "resolved_skill": skill,
+                            "adapter": ("cresnel-canonical-v1-transfer-code-v1" if story["transfer"]["code"]
+                                        else "cresnel-canonical-v1"), "resolved_skill": skill,
                             "prerequisites": prerequisites})
     candidate = {"id": slug, "slug": slug, "lesson_id": slug, "skill_id": skill,
                  "authoring_schema": "cresnel-canonical-v1",
