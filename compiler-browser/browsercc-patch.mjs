@@ -196,8 +196,8 @@ const bountyForgeLoadModule = async (name, stage) => {
     // Await the bounded IndexedDB write so a fresh iframe can reuse the
     // compiled module on the next visit.  The transaction has its own 800ms
     // deadline and failures intentionally fall back to normal compilation.
-    const stored = await bountyForgeStoreModule(key, module).catch(() => null);
-    stage(stored === null ? name + ":cache-store-skipped" : name + ":cache-stored");
+    const cacheWriteResult = await bountyForgeStoreModule(key, module).catch(() => null);
+    stage(cacheWriteResult === null ? name + ":cache-store-skipped" : name + ":cache-stored");
     return module;
 };
 const bountyForgeRuntime = async (stage, serial) => {
