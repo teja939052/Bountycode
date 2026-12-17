@@ -693,6 +693,83 @@
       "correct_index": 1,
       "explanation": "Two parent links give a grandparent relationship.",
       "kind": "formative_only"
+    },
+    "dsa.heap.ops.01": {
+      "kind": "formative_only",
+      "prompt": "For a min-heap containing 6, 4, 8, what is the minimum after extracting once?",
+      "options": [
+        "6",
+        "4",
+        "8"
+      ],
+      "correct_index": 0,
+      "explanation": "Removing 4 leaves 6 and 8."
+    },
+    "dsa.linked_list.reversal.01": {
+      "kind": "formative_only",
+      "prompt": "At the end of reversing a nonempty singly linked list, where does prev point?",
+      "options": [
+        "Old head in every case",
+        "Null in every case",
+        "New head"
+      ],
+      "correct_index": 2,
+      "explanation": "The last processed node becomes the new head."
+    },
+    "pseudocode.nested.01": {
+      "kind": "formative_only",
+      "prompt": "For j=1 to 5 and k=1 to j inclusive, what is the total?",
+      "options": [
+        "5",
+        "15",
+        "25"
+      ],
+      "correct_index": 1,
+      "explanation": "The triangular sum is 5×6/2."
+    },
+    "sql.group_by_having.01": {
+      "kind": "formative_only",
+      "prompt": "A=2, B=2, C=5. HAVING COUNT(*) > 2 keeps which group?",
+      "options": [
+        "C only",
+        "A and B",
+        "All groups"
+      ],
+      "correct_index": 0,
+      "explanation": "Strictly greater than 2 excludes both equal counts."
+    },
+    "sql.null_three_valued.01": {
+      "kind": "formative_only",
+      "prompt": "Values are NULL, 2, 2, 3. WHERE k = 2 returns how many rows?",
+      "options": [
+        "3",
+        "4",
+        "2"
+      ],
+      "correct_index": 2,
+      "explanation": "Both 2 rows qualify; NULL and 3 do not."
+    },
+    "aptitude.mixtures.01": {
+      "kind": "formative_only",
+      "prompt": "Mix 3 L at 10% and 1 L at 50%. What is the concentration?",
+      "options": [
+        "40%",
+        "20%",
+        "30%"
+      ],
+      "correct_index": 1,
+      "explanation": "0.3+0.5=0.8 L solute out of 4 L, or 20%."
+    },
+    "interview.problem_solving.01": {
+      "kind": "formative_only",
+      "prompt": "Which response best demonstrates testing awareness?",
+      "options": [
+        "Give a normal case and relevant boundary cases",
+        "Say the code looks correct",
+        "Ignore absent targets"
+      ],
+      "correct_index": 0,
+      "explanation": "Concrete cases make assumptions and correctness checkable."
     }
   }
 }
