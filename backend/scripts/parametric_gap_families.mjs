@@ -6,14 +6,13 @@ export function registerGapFamilies(add){
  const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
  const fmt=a=>a.join(", ");
  const gcd=(a,b)=>b?gcd(b,a%b):a;
- const arr=(i)=>[i+2,-(i%4+1),3+i%6,0,2-i%5,5+i%3];
  const prefixes=a=>{let s=0;return a.map(x=>s+=x);};
  add("array-equilibrium-count","dsa.arrays","array",i=>{
-  const x=i+1,a=[x,2,3,2,x],p=prefixes(a),total=sum(a),ans=a.reduce((s,v,j)=>s+Number(p[j]-v===total-p[j]),0),check=a.filter((_,j)=>sum(a.slice(0,j))===sum(a.slice(j+1))).length;
-  return ["How many equilibrium indices in ["+fmt(a)+"] have equal sums strictly to their left and right?",ans,check,"Compare prefix and suffix excluding the current element.","The center of this symmetric array balances the two sides; test each position.",{Array:fmt(a)},{Count:ans},[0,a.length]];
+  const x=i+1,a=[x,2,3,2,x+i%3],p=prefixes(a),total=sum(a),ans=a.reduce((s,v,j)=>s+Number(p[j]-v===total-p[j]),0),check=a.filter((_,j)=>sum(a.slice(0,j))===sum(a.slice(j+1))).length;
+  return ["How many equilibrium indices in ["+fmt(a)+"] have equal sums strictly to their left and right?",ans,check,"Compare prefix and suffix excluding the current element.","Subtract the current value from the prefix sum and compare it with the remaining suffix.",{Array:fmt(a)},{Count:ans},[0,a.length]];
  });
  add("array-maximum-later-difference","dsa.arrays","array",i=>{
-  const a=[i+10,i+2,i+8,i+1,i+5],pairs=[];let min=a[0],ans=-Infinity;
+  const a=[i+10,i+2,i+8+i%5,i+1,i+5],pairs=[];let min=a[0],ans=-Infinity;
   for(let j=1;j<a.length;j++){ans=Math.max(ans,a[j]-min);min=Math.min(min,a[j]);}
   for(let j=1;j<a.length;j++)for(let k=0;k<j;k++)pairs.push(a[j]-a[k]);
   return ["For ["+fmt(a)+"], maximize a[j]-a[k] over k<j. What is the maximum?",ans,Math.max(...pairs),"Keep the minimum among strictly earlier values.","At each later index, subtract the smallest previous value.",{Array:fmt(a)},{Maximum:ans},[Math.max(...a)-Math.min(...a),min]];
@@ -24,7 +23,7 @@ export function registerGapFamilies(add){
   return ["Array ["+fmt(a)+"]. Add "+updates[0][2]+" to inclusive indices 0..3, then add 4 to 2..5. Value at index "+index+"?",ans,b[index],"Only updates covering the requested index affect it.","Overlapping range additions accumulate.",{Array:fmt(a),Updates:updates.map(x=>x.join(":")).join("; "),Index:index},{Updated:fmt(b),Value:ans},[a[index],sum(b)]];
  });
  add("array-count-strict-peaks","dsa.arrays","array",i=>{
-  const a=[i,i+3,i+1,i+4,i+4,i+2,i+5],ans=a.filter((v,j)=>j>0&&j<a.length-1&&v>a[j-1]&&v>a[j+1]).length;let check=0;
+  const a=[i,i+3,i+1,i+4,i+4-i%3,i+2,i+5],ans=a.filter((v,j)=>j>0&&j<a.length-1&&v>a[j-1]&&v>a[j+1]).length;let check=0;
   for(let j=1;j<a.length-1;j++)if(a[j]-a[j-1]>0&&a[j+1]-a[j]<0)check++;
   return ["Count interior indices in ["+fmt(a)+"] strictly greater than both immediate neighbors.",ans,check,"Check both adjacent comparisons.","Equal neighbors and endpoints do not qualify.",{Array:fmt(a)},{Peaks:ans},[0,3]];
  });
@@ -34,7 +33,7 @@ export function registerGapFamilies(add){
   return ["In ["+fmt(a)+"], which value occurs strictly more than half the time?",ans,check,"A majority occurs at least four times in seven positions.","Count frequencies; the sorted middle value must be the majority if one exists.",{Array:fmt(a)},{Majority:ans,Frequency:freq.get(ans)},[y,i+3]];
  });
  add("array-longest-ones-flip-one","dsa.sliding_window","array",i=>{
-  const a=seq(i+5,j=>Number(j%5!==1&&j%5!==4));let l=0,z=0,ans=0;
+  const period=3+i%5,a=seq(i+5,j=>Number(j%period!==1));let l=0,z=0,ans=0;
   for(let r=0;r<a.length;r++){z+=Number(a[r]===0);while(z>1)z-=Number(a[l++]===0);ans=Math.max(ans,r-l+1);}
   let check=0;for(let x=0;x<a.length;x++)for(let y=x;y<a.length;y++)if(a.slice(x,y+1).filter(v=>v===0).length<=1)check=Math.max(check,y-x+1);
   return ["Binary array ["+fmt(a)+"]. Flip at most one zero to one. Longest contiguous run of ones?",ans,check,"Keep a window containing at most one zero.","Expand right and shrink left until the zero budget is restored.",{Array:fmt(a)},{Longest:ans},[a.length,0]];
@@ -51,11 +50,6 @@ export function registerGapFamilies(add){
   const ans=maxAll<0?maxAll:Math.max(maxAll,sum(a)-minAll);let check=-Infinity;
   for(let j=0;j<a.length;j++){let t=0;for(let k=0;k<a.length;k++){t+=a[(j+k)%a.length];check=Math.max(check,t);}}
   return ["Maximum nonempty circular contiguous subarray sum in ["+fmt(a)+"], using each index at most once?",ans,check,"Compare ordinary maximum and total minus minimum subarray.","A wrapped segment excludes one middle contiguous segment.",{Array:fmt(a)},{Maximum:ans},[maxAll,sum(a)]];
- });
- add("string-subsequence-match-count","dsa.strings","relation",i=>{
-  const s="ab".repeat(i+2)+"c",t="abc";let j=0;for(const ch of s)if(ch===t[j])j++;
-  let pos=-1,check=0;for(const c of t){pos=s.indexOf(c,pos+1);if(pos<0)break;check++;}
-  return ["Scan '"+s+"' left to right greedily for the prefix of pattern '"+t+"' as a subsequence. How many pattern characters can be matched?",j,check,"Advance the pattern pointer only when its current character matches.","Subsequence matching preserves order but permits gaps.",{Text:s,Pattern:t},{Matched:j},[s.length,0]];
  });
  add("string-common-prefix-length","dsa.strings","relation",i=>{
   const p="a".repeat(i+1),words=[p+"bc",p+"bd",p+"ce"];let ans=0;while(words.every(w=>w[ans]===words[0][ans])&&ans<words[0].length)ans++;
@@ -90,11 +84,11 @@ export function registerGapFamilies(add){
   return ["Tree root "+root+"; left "+l+" has leaves "+ll+" and "+lr+"; right "+r+" has only right leaf "+rr+". Maximum root-to-leaf sum?",max(tree),Math.max(...paths),"A path must end at a leaf.","Add the current node to the larger valid child path.",{Root:root,Left:l,Right:r,Leaves:fmt([ll,lr,rr])},{PathSums:fmt(paths),Maximum:max(tree)},[root+l,root+r]];
  });
  add("bst-search-comparisons","dsa.bst","relation",i=>{
-  const base=i*10,keys=[4,2,6,1,3,5,7].map(x=>x+base),target=keys[3+i%4];let root=null;
+  const base=i*10,keys=[4,2,6,1,3,5,7].map(x=>x+base),target=keys[i%7];let root=null;
   function insert(p,v){if(!p)return {v};if(v<p.v)p.l=insert(p.l,v);else p.r=insert(p.r,v);return p;}for(const v of keys)root=insert(root,v);
   let p=root,count=0;while(p){count++;if(p.v===target)break;p=target<p.v?p.l:p.r;}
-  const check=3;
-  return ["Insert keys ["+fmt(keys)+"] in order into an initially empty ordinary BST. Search for "+target+". How many visited nodes including the match?",count,check,"Compare at each node and choose the appropriate child.","The given insertion order creates three levels; the target is a leaf.",{Keys:fmt(keys),Target:target},{Comparisons:count},[1,2]];
+  const check=target===keys[0]?1:keys.slice(1,3).includes(target)?2:3;
+  return ["Insert keys ["+fmt(keys)+"] in order into an initially empty ordinary BST. Search for "+target+". How many visited nodes including the match?",count,check,"Compare at each node and choose the appropriate child.","The given insertion order creates three levels; follow comparisons until the target is reached.",{Keys:fmt(keys),Target:target},{Comparisons:count},[1,2]];
  });
  add("graph-degree-sum","dsa.graph","relation",i=>{
   const n=i+4,edges=seq(n-1,j=>[j,j+1]);edges.push([0,n-1]);const deg=seq(n,()=>0);for(const [u,v] of edges){deg[u]++;deg[v]++;}
@@ -142,7 +136,7 @@ export function registerGapFamilies(add){
   return ["Unlimited coins of denominations 1 and 3. How many unordered combinations sum to "+amount+"?",dp[amount],check,"Process coin types outside the amount loop.","Every choice of the number of 3-coins determines exactly one count of 1-coins.",{Coins:fmt(coins),Amount:amount},{Ways:dp[amount]},[amount,1]];
  });
  add("greedy-cookie-assignment","dsa.greedy","array",i=>{
-  const g=[1,i+2,i+3,i+5],s=[2,i+2,i+4];let j=0,k=0;const a=[...g].sort((x,y)=>x-y),b=[...s].sort((x,y)=>x-y);
+  const g=[1,i+2,i+3,i+5],s=[i%2, i+2-i%3,i+4];let j=0,k=0;const a=[...g].sort((x,y)=>x-y),b=[...s].sort((x,y)=>x-y);
   for(const c of b)if(j<a.length&&c>=a[j]){j++;k++;}
   function visit(pos,used){if(pos===g.length)return 0;let best=visit(pos+1,used);for(let z=0;z<s.length;z++)if(!(used&(1<<z))&&s[z]>=g[pos])best=Math.max(best,1+visit(pos+1,used|(1<<z)));return best;}
   return ["Children need cookie sizes ["+fmt(g)+"]; cookies available ["+fmt(s)+"]. Each gets at most one sufficiently large cookie. Maximum satisfied children?",k,visit(0,0),"Give the smallest sufficient cookie to the least demanding remaining child.","Sorting both sets allows a greedy one-to-one match.",{Needs:fmt(g),Cookies:fmt(s)},{Satisfied:k},[g.length,0]];
@@ -171,7 +165,7 @@ export function registerGapFamilies(add){
  });
  add("recursion-binary-tree-call-count","dsa.recursion","relation",i=>{
   const n=i+1;function calls(k){return k===0?1:1+2*calls(k-1);}
-  return ["Function F(k) returns immediately at k=0, otherwise calls F(k-1) twice. Starting F("+n+"), count all calls including the initial and base calls. Scenario "+(i+1)+".",calls(n),2**(n+1)-1,"A full binary call tree has levels 0 through n.","Add the number of calls at each depth; base calls count too.",{Depth:n,Scenario:i+1},{Calls:calls(n)},[2**n,n+1]];
+  return ["Function F(k) returns immediately at k=0, otherwise calls F(k-1) twice. Starting F("+n+"), count all calls including the initial and base calls.",calls(n),2**(n+1)-1,"A full binary call tree has levels 0 through n.","Add the number of calls at each depth; base calls count too.",{Depth:n},{Calls:calls(n)},[2**n,n+1]];
  });
  // Pseudocode: explicit semantics and separately calculated oracle.
  add("pseudo-accumulator-square-sum","pseudocode.accumulator_patterns","flow",i=>{
