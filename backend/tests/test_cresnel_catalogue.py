@@ -5,7 +5,7 @@ from app.content.lesson_public import public_lesson_content
 
 def test_golden_catalogue_uses_existing_ids_and_private_formative_keys():
     candidates = load_candidates()
-    assert len(candidates) == 45
+    assert len(candidates) == 56
     for slug, raw in candidates.items():
         assert raw["lesson_id"] == slug
         assert raw["trust_status"] == "UNVERIFIED"
@@ -71,6 +71,17 @@ def test_dsa_patterns_preserve_source_bound_formative_contract():
 def test_placement_stories_are_formative_and_source_bound():
     candidates = load_candidates()
     for slug in ["aptitude.percentage.fundamentals.01","aptitude.profit_loss.01","aptitude.compound_interest.01","aptitude.combined_work.01","aptitude.relative_speed.01","aptitude.probability.01","aptitude.hcf_lcm.01","reasoning.number_series.01","reasoning.direction_sense.01","verbal.sentence_correction.01"]:
+        raw = candidates[slug]
+        assert raw["trust_status"] == "UNVERIFIED"
+        assert raw["publication_status"] == "UNPUBLISHED"
+        assert raw["mode"] == "formative" and raw["xp_reward"] == 0
+        assert raw["steps"][3]["cresnel_lab"] is True
+        assert "correct_index" not in str(public_lesson_content(raw))
+
+
+def test_core_cs_stories_are_formative_and_source_bound():
+    candidates = load_candidates()
+    for slug in ["sql.select.01","sql.constraints.01","sql.acid.01","os.cpu_scheduling_fcfs.01","os.virtual_memory_paging.01","os.deadlocks.01","networking.subnetting.01","networking.http_https.01","networking.routing.01","software_engineering.testing_unit.01","software_engineering.ci_cd.01"]:
         raw = candidates[slug]
         assert raw["trust_status"] == "UNVERIFIED"
         assert raw["publication_status"] == "UNPUBLISHED"

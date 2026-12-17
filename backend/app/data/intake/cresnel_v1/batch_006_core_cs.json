@@ -1,0 +1,1018 @@
+{
+  "schema": "cresnel_story_sidecar_draft/1",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "lessons": [
+    {
+      "story_id": "cresnel.sql.select.01.v1",
+      "base_lesson_id": "sql.select.01",
+      "base_content_version": 2,
+      "base_blob_sha": "abe604c312bdba04d753ee98744efa573a689f1d",
+      "skill_id": "sql.select_projection",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Choose the columns, not the rows",
+      "objective": "Distinguish projection from row filtering.",
+      "example": {
+        "language": "conceptual",
+        "expected": "3",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a table of student IDs and scores."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "SELECT id FROM T returns the id column for each row."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "T has rows (1,70),(2,85),(3,85). How many rows does SELECT score FROM T return without DISTINCT?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The projection contains 70,85,85. Duplicate scores are retained."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Projection does not remove rows or duplicates by itself."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Add DISTINCT to SELECT score."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Select the attributes you want; DISTINCT is a separate operation."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "T has rows (1,70),(2,85),(3,85). How many rows does SELECT score FROM T return without DISTINCT?",
+        "options": [
+          "2",
+          "3",
+          "1"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count the source rows, not distinct scores.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "All three rows contribute a score.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "projection_removes_duplicates",
+          "trigger": "Learner selects a response consistent with projection removes duplicates",
+          "repair": "Compare the original row count with the projected output and show both equal scores."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Add DISTINCT to SELECT score.",
+        "expected": "2",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.constraints.01.v1",
+      "base_lesson_id": "sql.constraints.01",
+      "base_content_version": 1,
+      "base_blob_sha": "0f540932de752dbd920bf101004d9544fa8a2970",
+      "skill_id": "sql.constraints",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Keys protect relationships",
+      "objective": "Explain primary-key uniqueness and enforced foreign-key references.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Rejected",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine each student has a unique ID."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A non-null foreign key must reference an existing parent key when the constraint is checked."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Parent IDs are 10 and 20. Can a child referencing 30 be inserted under an immediate enforced foreign key?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Check the parent key set; 30 is absent, so reject the child."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A foreign key does not automatically create a missing parent."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the reference to 20."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Primary keys identify rows; foreign keys constrain references."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Parent IDs are 10 and 20. Can a child referencing 30 be inserted under an immediate enforced foreign key?",
+        "options": [
+          "Allowed",
+          "Rejected",
+          "Parent created"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Look for 30 in the parent table.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "The reference does not exist.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "foreign_key_creates_parent",
+          "trigger": "Learner selects a response consistent with foreign key creates parent",
+          "repair": "Display the parent key set before checking a proposed child row."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the reference to 20.",
+        "expected": "Allowed",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.sql.acid.01.v1",
+      "base_lesson_id": "sql.acid.01",
+      "base_content_version": 1,
+      "base_blob_sha": "bec8a2f2b445bd8bbf4e5ac4c3cb8c99b4815704",
+      "skill_id": "sql.acid_transactions",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Commit or discard a change",
+      "objective": "Contrast a committed change with a rollback.",
+      "example": {
+        "language": "conceptual",
+        "expected": "100",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine editing a balance inside a temporary workspace."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A transaction can hold changes before committing."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Balance 100; add 40 inside a transaction; then roll back. Final committed balance?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The pending balance was 140, but rollback restores the committed value 100."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A successful UPDATE statement does not alone mean the surrounding transaction committed."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Replace rollback with commit."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Atomic transactions apply their changes together on commit or discard them on rollback."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Balance 100; add 40 inside a transaction; then roll back. Final committed balance?",
+        "options": [
+          "140",
+          "100",
+          "40"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Separate the pending value from the committed value.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "Rollback discards the pending increment.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "update_equals_commit",
+          "trigger": "Learner selects a response consistent with update equals commit",
+          "repair": "Keep separate committed and pending cells, and show the rollback transition."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Replace rollback with commit.",
+        "expected": "140",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.os.cpu_scheduling_fcfs.01.v1",
+      "base_lesson_id": "os.cpu_scheduling_fcfs.01",
+      "base_content_version": 2,
+      "base_blob_sha": "0d07f0e7118ddc327d6848468ca2332957afcb73",
+      "skill_id": "os.cpu_scheduling_algorithms",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Wait your turn on the CPU",
+      "objective": "Calculate waiting time for first-come-first-served scheduling.",
+      "example": {
+        "language": "conceptual",
+        "expected": "5",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine three jobs arriving in one queue."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "FCFS executes them in arrival order; tie order is explicitly given."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "A,B,C all arrive at zero, bursts 3,2,4. No overhead. What is C's waiting time?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "A runs from 0 to 3, B from 3 to 5. C starts at 5."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "C's own burst contributes to completion, not waiting time."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change A's burst to 5."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Waiting time is start minus arrival for this nonpreemptive schedule."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "A,B,C all arrive at zero, bursts 3,2,4. No overhead. What is C's waiting time?",
+        "options": [
+          "9",
+          "5",
+          "4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Add only bursts before C.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "3 + 2 = 5.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "waiting_equals_completion",
+          "trigger": "Learner selects a response consistent with waiting equals completion",
+          "repair": "Mark the job's start, finish and arrival separately."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change A's burst to 5.",
+        "expected": "7",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.os.virtual_memory_paging.01.v1",
+      "base_lesson_id": "os.virtual_memory_paging.01",
+      "base_content_version": 1,
+      "base_blob_sha": "b2e4299cf3c6b99dceff0ebc5dd38ff7c89031f9",
+      "skill_id": "os.virtual_memory_paging",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Split an address into page and offset",
+      "objective": "Calculate virtual page number and byte offset.",
+      "example": {
+        "language": "conceptual",
+        "expected": "2,18",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a book divided into equal-sized pages."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A byte address can be divided into a page quotient and a remainder."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Page size 256 bytes; virtual address 530. What is its page number and offset?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "530 = 2 × 256 + 18."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "The offset is not a physical frame number; translation requires the page table."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the address to 786."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Page = floor(address / size), offset = address mod size."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Page size 256 bytes; virtual address 530. What is its page number and offset?",
+        "options": [
+          "2,18",
+          "18,2",
+          "3,18"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Divide by 256 and keep the remainder.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "The quotient is 2, remainder 18.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "page_offset_swapped",
+          "trigger": "Learner selects a response consistent with page offset swapped",
+          "repair": "Show whole pages separately from the remainder."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the address to 786.",
+        "expected": "3,18",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.os.deadlocks.01.v1",
+      "base_lesson_id": "os.deadlocks.01",
+      "base_content_version": 1,
+      "base_blob_sha": "32dbe675ecd84dae8f714086fb8dc227ca51d9db",
+      "skill_id": "os.deadlocks",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Identify a circular wait",
+      "objective": "Recognize deadlock in a two-process, single-instance resource example.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Deadlock",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine two people each holding one key the other needs."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A wait-for edge points from a blocked process to the process holding its required resource."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "P holds A and waits for B; Q holds B and waits for A. No release or preemption until both requests succeed. Deadlock?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "P waits for Q and Q waits for P; neither can proceed."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A single waiting edge does not establish a circular wait."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Let Q finish and release B instead of requesting A."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "In this two-process, single-instance model a cycle with the stated hold-and-wait assumptions is a deadlock."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "P holds A and waits for B; Q holds B and waits for A. No release or preemption until both requests succeed. Deadlock?",
+        "options": [
+          "Deadlock",
+          "No deadlock",
+          "Both complete immediately"
+        ],
+        "correct_index": 0,
+        "hints": [
+          "Follow the two wait-for edges.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "The two processes wait on each other indefinitely under the stated assumptions.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "any_wait_is_deadlock",
+          "trigger": "Learner selects a response consistent with any wait is deadlock",
+          "repair": "Draw the wait-for edges and test whether they form a cycle."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Let Q finish and release B instead of requesting A.",
+        "expected": "No deadlock",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.networking.subnetting.01.v1",
+      "base_lesson_id": "networking.subnetting.01",
+      "base_content_version": 2,
+      "base_blob_sha": "a008ed00657e195a9e0ec8f4b4fd31bfe47b6cf8",
+      "skill_id": "networking.subnetting",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "rose",
+      "title": "Divide a network by prefix length",
+      "objective": "Calculate equal IPv4 subnet sizes and counts.",
+      "example": {
+        "language": "conceptual",
+        "expected": "4",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine dividing an address block into equal smaller blocks."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "Increasing the prefix by one doubles the number of equal subnets."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Split a /24 into /26 subnets. How many equal subnets?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Two additional prefix bits produce four subnets, each with 64 addresses."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Do not confuse addresses per subnet with number of subnets."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the new prefix to /27."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Subnet count = 2^(new prefix − old prefix)."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Split a /24 into /26 subnets. How many equal subnets?",
+        "options": [
+          "64",
+          "4",
+          "2"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Count the extra prefix bits.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "2^2 = 4.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "subnet_count_vs_size",
+          "trigger": "Learner selects a response consistent with subnet count vs size",
+          "repair": "Show block count and addresses per block as distinct quantities."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the new prefix to /27.",
+        "expected": "8",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.networking.http_https.01.v1",
+      "base_lesson_id": "networking.http_https.01",
+      "base_content_version": 1,
+      "base_blob_sha": "5d2502529f2c84c6b037677ce22327c530838ac6",
+      "skill_id": "networking.http_https",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "marigold",
+      "title": "Read the status class",
+      "objective": "Recognize HTTP status classes from the hundreds digit.",
+      "example": {
+        "language": "conceptual",
+        "expected": "Client error",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "A client sends a request and receives a response."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "The first digit of a standard status code identifies its class."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Which class contains HTTP 404?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The hundreds digit is 4, indicating client error."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A response class is not an explanation of the exact cause or a moral judgment about the client."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change the response to 503."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "2xx success, 3xx redirection, 4xx client error, 5xx server error."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Which class contains HTTP 404?",
+        "options": [
+          "Success",
+          "Client error",
+          "Server error"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Read the first digit.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "404 is in the 4xx class.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "status_exact_vs_class",
+          "trigger": "Learner selects a response consistent with status exact vs class",
+          "repair": "Group codes by the first digit before interpreting an individual status."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change the response to 503.",
+        "expected": "Server error",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.networking.routing.01.v1",
+      "base_lesson_id": "networking.routing.01",
+      "base_content_version": 1,
+      "base_blob_sha": "96da936681eb88888a72119c32c99d5ffcc77f94",
+      "skill_id": "networking.routing",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "hydrangea",
+      "title": "Prefer the most specific match",
+      "objective": "Apply longest-prefix routing to a destination address.",
+      "example": {
+        "language": "conceptual",
+        "expected": "/25",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine delivery instructions that become more specific as addresses narrow."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "A router first finds matching route prefixes, then prefers the longest matching prefix."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Destination 10.0.2.150 matches /16, /24 and 10.0.2.128/25. Which prefix wins?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "The /25 match has the most fixed leading bits."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "A route with a longer prefix that does not match the destination is not eligible."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Change destination to 10.0.2.60; /25 no longer matches."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Longest-prefix match selects the most specific matching route."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Destination 10.0.2.150 matches /16, /24 and 10.0.2.128/25. Which prefix wins?",
+        "options": [
+          "/16",
+          "/25",
+          "/24"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Check matching prefixes before comparing lengths.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "25 is the greatest matching prefix length.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "longest_nonmatching_route",
+          "trigger": "Learner selects a response consistent with longest nonmatching route",
+          "repair": "Eliminate nonmatching prefixes before ordering by length."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Change destination to 10.0.2.60; /25 no longer matches.",
+        "expected": "/24",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.software_engineering.testing_unit.01.v1",
+      "base_lesson_id": "software_engineering.testing_unit.01",
+      "base_content_version": 2,
+      "base_blob_sha": "ea4372f6f50f4cebde2b415ea45556de69e96100",
+      "skill_id": "software_engineering.testing_unit",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "camellia",
+      "title": "Test both sides of a boundary",
+      "objective": "Construct an adjacent invalid and valid boundary case.",
+      "example": {
+        "language": "conceptual",
+        "expected": "4",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine a form accepting a limited integer range."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "An inclusive lower boundary accepts the minimum but rejects one less."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Valid x is 5 through 15. Which nearest integer below the lower boundary is invalid?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "4 is just below 5, so it must be rejected."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "Testing only typical values may miss off-by-one bugs."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Move the minimum to 8."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "Boundary tests include the exact boundary and adjacent values."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Valid x is 5 through 15. Which nearest integer below the lower boundary is invalid?",
+        "options": [
+          "5",
+          "4",
+          "6"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Subtract one from the lower limit.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "4 is the nearest invalid value below 5.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "inclusive_boundary_excluded",
+          "trigger": "Learner selects a response consistent with inclusive boundary excluded",
+          "repair": "Compare minimum, minimum minus one, and minimum plus one."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Move the minimum to 8.",
+        "expected": "7",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    },
+    {
+      "story_id": "cresnel.software_engineering.ci_cd.01.v1",
+      "base_lesson_id": "software_engineering.ci_cd.01",
+      "base_content_version": 1,
+      "base_blob_sha": "2915b4175617654ad209b06161f65d6c18f822ae",
+      "skill_id": "software_engineering.ci_cd_pipelines",
+      "status": "UNVERIFIED",
+      "publication_status": "UNPUBLISHED",
+      "guide": "Cresnel",
+      "theme": "iris",
+      "title": "Build, test, then deploy",
+      "objective": "Trace sequential pipeline stages and stop deployment on failed tests.",
+      "example": {
+        "language": "conceptual",
+        "expected": "9",
+        "verification": "PENDING_REVIEW"
+      },
+      "scenes": [
+        {
+          "id": "feel-1",
+          "phase": "feel",
+          "anchor": "concept",
+          "narration": "Imagine moving a package through three quality gates."
+        },
+        {
+          "id": "discover-2",
+          "phase": "discover",
+          "anchor": "concept",
+          "narration": "The build produces an artifact; tests must pass before deployment in this example."
+        },
+        {
+          "id": "predict-3",
+          "phase": "predict",
+          "anchor": "visual",
+          "narration": "Build takes 3 min, tests 4 min and deploy 2 min; all pass and run sequentially. Total time?"
+        },
+        {
+          "id": "build-4",
+          "phase": "build",
+          "anchor": "visual",
+          "narration": "Build finishes at 3, tests at 7 and deploy at 9."
+        },
+        {
+          "id": "break-5",
+          "phase": "break",
+          "anchor": "visual",
+          "narration": "If a required test fails, deployment should not run in this configured pipeline."
+        },
+        {
+          "id": "transfer-6",
+          "phase": "transfer",
+          "anchor": "output",
+          "narration": "Fail the tests after 4 minutes."
+        },
+        {
+          "id": "return-7",
+          "phase": "return",
+          "anchor": "concept",
+          "narration": "A release gate protects deployment; duration depends on executed stages."
+        }
+      ],
+      "formative_prediction": {
+        "prompt": "Build takes 3 min, tests 4 min and deploy 2 min; all pass and run sequentially. Total time?",
+        "options": [
+          "7",
+          "9",
+          "4"
+        ],
+        "correct_index": 1,
+        "hints": [
+          "Add the sequential stage durations.",
+          "Trace the state before choosing."
+        ],
+        "explanation": "3+4+2=9.",
+        "scored": false
+      },
+      "misconception_hypotheses": [
+        {
+          "id": "deploy_after_failed_tests",
+          "trigger": "Learner selects a response consistent with deploy after failed tests",
+          "repair": "Show the failed gate and leave the deploy stage unexecuted."
+        }
+      ],
+      "formative_transfer": {
+        "prompt": "Fail the tests after 4 minutes.",
+        "expected": "7",
+        "scored": false,
+        "verification": "PENDING_REVIEW"
+      },
+      "review_state": "draft",
+      "runtime_integration": "PENDING"
+    }
+  ]
+}

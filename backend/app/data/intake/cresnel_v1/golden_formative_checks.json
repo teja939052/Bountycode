@@ -495,6 +495,127 @@
       "correct_index": 1,
       "explanation": "List is singular.",
       "kind": "formative_only"
+    },
+    "sql.select.01": {
+      "prompt": "SELECT id FROM a four-row table without DISTINCT or filters returns how many rows?",
+      "options": [
+        "1",
+        "4",
+        "0"
+      ],
+      "correct_index": 1,
+      "explanation": "Each source row contributes one projected row.",
+      "kind": "formative_only"
+    },
+    "sql.constraints.01": {
+      "prompt": "Parent IDs 4 and 7. A child references 4. Other fields are valid. Result?",
+      "options": [
+        "Rejected",
+        "Allowed",
+        "Parent deleted"
+      ],
+      "correct_index": 1,
+      "explanation": "Parent 4 exists.",
+      "kind": "formative_only"
+    },
+    "sql.acid.01": {
+      "prompt": "Committed balance 80; subtract 20 in a transaction; roll back. Final balance?",
+      "options": [
+        "60",
+        "20",
+        "80"
+      ],
+      "correct_index": 2,
+      "explanation": "The committed value stays 80.",
+      "kind": "formative_only"
+    },
+    "os.cpu_scheduling_fcfs.01": {
+      "prompt": "A and B arrive at zero in that order, A burst 6. B waiting time?",
+      "options": [
+        "6",
+        "0",
+        "B's own burst"
+      ],
+      "correct_index": 0,
+      "explanation": "B starts after A completes.",
+      "kind": "formative_only"
+    },
+    "os.virtual_memory_paging.01": {
+      "prompt": "For size 128, address 257, page and offset?",
+      "options": [
+        "2,1",
+        "1,2",
+        "3,1"
+      ],
+      "correct_index": 0,
+      "explanation": "257 = 2 × 128 + 1.",
+      "kind": "formative_only"
+    },
+    "os.deadlocks.01": {
+      "prompt": "P waits for Q, but Q is running and will release its resource. Is a circular wait established?",
+      "options": [
+        "Yes",
+        "No",
+        "Always"
+      ],
+      "correct_index": 1,
+      "explanation": "There is no cycle in this scenario.",
+      "kind": "formative_only"
+    },
+    "networking.subnetting.01": {
+      "prompt": "Split a /24 into /28 blocks. Number of blocks?",
+      "options": [
+        "8",
+        "16",
+        "32"
+      ],
+      "correct_index": 1,
+      "explanation": "2^(28−24)=16.",
+      "kind": "formative_only"
+    },
+    "networking.http_https.01": {
+      "prompt": "HTTP 201 belongs to which class?",
+      "options": [
+        "Success",
+        "Redirection",
+        "Client error"
+      ],
+      "correct_index": 0,
+      "explanation": "201 is 2xx.",
+      "kind": "formative_only"
+    },
+    "networking.routing.01": {
+      "prompt": "If matching routes are /0 and /16 only, which wins?",
+      "options": [
+        "/0",
+        "/16",
+        "Neither"
+      ],
+      "correct_index": 1,
+      "explanation": "/16 is the longer matching prefix.",
+      "kind": "formative_only"
+    },
+    "software_engineering.testing_unit.01": {
+      "prompt": "Valid integer x is 10 through 20. Which nearest integer above the upper boundary is invalid?",
+      "options": [
+        "20",
+        "21",
+        "19"
+      ],
+      "correct_index": 1,
+      "explanation": "21 is just above 20.",
+      "kind": "formative_only"
+    },
+    "software_engineering.ci_cd.01": {
+      "prompt": "Build takes 2 min, tests 3 min and fail; deployment is blocked. Elapsed stage time?",
+      "options": [
+        "5",
+        "3",
+        "7"
+      ],
+      "correct_index": 0,
+      "explanation": "Only build and tests run.",
+      "kind": "formative_only"
     }
   }
 }
