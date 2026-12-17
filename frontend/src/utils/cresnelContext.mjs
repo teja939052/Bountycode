@@ -2,7 +2,7 @@
 const words=s=>String(s??"").toLowerCase().match(/[a-z0-9]+/g)??[];
 const stop=new Set("a an the is are was were be been being of for to in on and or it this that with from as at by how what why can could would should do does did i me my you your explain please tell about".split(" "));
 const terms=s=>new Set(words(s).filter(w=>w.length>1&&!stop.has(w)));
-export function contextFacts(step, feedback){
+export function contextFacts(step, feedback, revealedHints=[]){
  if(!step||typeof step!=="object")return [];
  const facts=[];
  const add=(id,label,value)=>{if(typeof value==="string"&&value.trim())facts.push({id,label,text:value.trim().slice(0,4000)})};
@@ -12,6 +12,8 @@ export function contextFacts(step, feedback){
  add("tip","Teaching tip",step.tip);
  // Only feedback already returned and displayed by the normal formative flow.
  add("feedback","Your displayed feedback",feedback);
+ // Caller supplies only hints already disclosed to the student, never the entire hidden hint array.
+ if(Array.isArray(revealedHints))revealedHints.slice(0,20).forEach((hint,i)=>add("hint-"+i,"Revealed hint "+(i+1),hint));
  return facts;
 }
 export function answerDoubt(facts,question,kind="search"){
@@ -21,6 +23,7 @@ export function answerDoubt(facts,question,kind="search"){
  if(kind==="concept")found=list.find(f=>f.id==="concept");
  else if(kind==="example")found=list.find(f=>f.id==="example")??list.find(f=>f.id==="formula");
  else if(kind==="feedback")found=list.find(f=>f.id==="feedback")??list.find(f=>f.id==="tip");
+ else if(kind==="hint")found=[...list].reverse().find(f=>f.id.startsWith("hint-"));
  else if(kind==="search"){
   const q=terms(String(question??"").slice(0,500));
   if(q.size){
@@ -42,4 +45,11 @@ export function guideFocus(context,localFeedback){
 export function routeWindow(titles,current){
  if(!Array.isArray(titles)||!titles.length||!Number.isInteger(current)||current<0||current>=titles.length)return null;
  return {index:current,total:titles.length,progress:titles.length===1?0:100*current/(titles.length-1),previous:current>0?titles[current-1]:null,current:titles[current],next:current+1<titles.length?titles[current+1]:null};
+}
+
+// Animate adjacent progression only. Resume, reset and lesson changes must snap.
+export function routeMotion(previous,current,total){
+ if(!Number.isInteger(previous)||!Number.isInteger(current)||!Number.isInteger(total)||total<1||previous<0||previous>=total||current<0||current>=total)return {direction:"still",animate:false};
+ const delta=current-previous;
+ return {direction:delta===1?"forward":delta===-1?"backward":"still",animate:Math.abs(delta)===1};
 }

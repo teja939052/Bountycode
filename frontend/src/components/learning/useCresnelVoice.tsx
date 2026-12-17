@@ -23,9 +23,9 @@ export function useCresnelVoice(){
   if(!enabled||!localVoice)return false;
   const u=new SpeechSynthesisUtterance(text) as SpeechSynthesisUtterance & {__interrupted?:()=>void};
   u.voice=localVoice;u.lang=localVoice.lang;u.rate=narrationRate(speed);u.pitch=1;
-  u.onstart=()=>events.onStart?.();
-  u.onend=()=>{controller().finish(owner.current,u);events.onEnd()};
-  u.onerror=()=>{controller().finish(owner.current,u);events.onError()};
+  u.onstart=()=>{if(controller().owns(owner.current,u))events.onStart?.()};
+  u.onend=()=>{if(controller().finish(owner.current,u))events.onEnd()};
+  u.onerror=()=>{if(controller().finish(owner.current,u))events.onError()};
   u.__interrupted=events.onInterrupted;
   try{controller().start(owner.current,u);return true}catch{return false}
  }

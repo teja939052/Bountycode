@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {contextFacts,answerDoubt,guideFocus,routeWindow} from "./cresnelContext.mjs";
+import {contextFacts,answerDoubt,guideFocus,routeWindow,routeMotion} from "./cresnelContext.mjs";
 test("private answer fields and unrevealed hints never enter contextual facts",()=>{
  const facts=contextFacts({content:"A loop checks its condition.",example:"for x in values",correct_index:2,expected_output:"secret",explanation:"secret",hints:["secret"]});
  assert.deepEqual(facts.map(f=>f.id),["concept","example"]);
@@ -31,4 +31,18 @@ test("navigation reports only neighboring stages across all lesson lengths",()=>
   }
   assert.equal(routeWindow(titles,count),null);
  }
+});
+
+test("only adjacent route changes animate in the correct direction",()=>{
+ for(let total=1;total<=50;total++)for(let from=0;from<total;from++)for(let to=0;to<total;to++){
+  const motion=routeMotion(from,to,total);assert.equal(motion.animate,Math.abs(to-from)===1);
+  assert.equal(motion.direction,to-from===1?"forward":to-from===-1?"backward":"still");
+ }
+ assert.equal(routeMotion(-1,0,5).animate,false);
+});
+test("revealed hints are queryable without exposing remaining hints",()=>{
+ const facts=contextFacts({content:"The loop moves forward.",hints:["hidden sentinel"]},undefined,["Check the last valid index."]);
+ assert.equal(answerDoubt(facts,"","hint").message,"Check the last valid index.");
+ assert.equal(answerDoubt(facts,"hidden sentinel").status,"unavailable");
+ assert.equal(JSON.stringify(facts).includes("hidden sentinel"),false);
 });

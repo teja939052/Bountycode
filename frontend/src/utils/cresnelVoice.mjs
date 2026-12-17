@@ -18,6 +18,7 @@ export function createSpeechOwner(synth){
    if(active?.owner!==owner)return false;
    const previous=active;active=null;previous.utterance.onend=null;previous.utterance.onerror=null;synth.cancel();return true;
   },
-  finish(owner,utterance){if(active?.owner===owner&&active.utterance===utterance)active=null;}
+  owns(owner,utterance){return active?.owner===owner&&active.utterance===utterance;},
+  finish(owner,utterance){if(active?.owner!==owner||active.utterance!==utterance)return false;active=null;return true;}
  };
 }

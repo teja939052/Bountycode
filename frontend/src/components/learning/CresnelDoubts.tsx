@@ -8,7 +8,8 @@ export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnl
  const [open,setOpen]=useState(false),[question,setQuestion]=useState(""),[result,setResult]=useState<ReturnType<typeof answerDoubt>|null>(null);
  const [context,setContext]=useState<LessonLearningContext|null>(null),[status,setStatus]=useState("idle");
  const uid=useId();
- useEffect(()=>{setResult(null)},[feedback]);
+ const factSignature=JSON.stringify(facts);
+ useEffect(()=>{setResult(null)},[feedback,title,factSignature]);
  useEffect(()=>{
   if(!open||reviewOnly)return;
   let active=true;setContext(null);setStatus("loading");
@@ -32,10 +33,11 @@ export default function CresnelDoubts({lessonSlug,title,facts,feedback,reviewOnl
     {facts.some(f=>f.id==="concept")&&<button type="button" onClick={()=>ask("concept")}>Revisit idea</button>}
     {facts.some(f=>f.id==="example"||f.id==="formula")&&<button type="button" onClick={()=>ask("example")}>Show example</button>}
     {facts.some(f=>f.id==="feedback"||f.id==="tip")&&<button type="button" onClick={()=>ask("feedback")}>Review feedback</button>}
+    {facts.some(f=>f.id.startsWith("hint-"))&&<button type="button" onClick={()=>ask("hint")}>Revisit revealed hint</button>}
    </div>
    <form onSubmit={e=>{e.preventDefault();ask("search")}}>
     <label htmlFor={uid+"-q"}>Find a term in this step</label>
-    <div className="cresnel-doubt-form"><input id={uid+"-q"} value={question} maxLength={500} onChange={e=>setQuestion(e.target.value)} placeholder="e.g. loop condition"/><button type="submit" disabled={!question.trim()}>Find explanation</button></div>
+    <div className="cresnel-doubt-form"><input id={uid+"-q"} value={question} maxLength={500} onChange={e=>{setQuestion(e.target.value);setResult(null)}} placeholder="e.g. loop condition"/><button type="submit" disabled={!question.trim()}>Find explanation</button></div>
    </form>
    {result&&<div role="status" className="cresnel-doubt-answer">{result.label&&<strong>{result.label}</strong>}<p>{result.message}</p></div>}
    <small>Uses visible lesson references, not a free-form AI tutor. No mastery or assessment credit.</small>

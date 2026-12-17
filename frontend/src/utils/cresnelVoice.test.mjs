@@ -18,3 +18,10 @@ test("stale finish does not remove new utterance ownership",()=>{
  const o=createSpeechOwner({speak:()=>{},cancel:()=>{}}),owner={},a={},b={};
  o.start(owner,a);o.start(owner,b);o.finish(owner,a);assert.equal(o.stop(owner),true);
 });
+
+test("only the active utterance can complete or report speech state",()=>{
+ const o=createSpeechOwner({speak:()=>{},cancel:()=>{}}),owner={},first={},second={};
+ o.start(owner,first);assert.equal(o.owns(owner,first),true);
+ o.start(owner,second);assert.equal(o.owns(owner,first),false);assert.equal(o.finish(owner,first),false);
+ assert.equal(o.owns(owner,second),true);assert.equal(o.finish(owner,second),true);assert.equal(o.finish(owner,second),false);
+});
