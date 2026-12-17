@@ -96,10 +96,71 @@ def validate_binding(row, version, digest):
     if row["version"] != str(version) or row["source_sha256"] != digest:
         raise ValueError("Stale public approval: " + row["id"])
 
+def validate_projection(item):
+    """Enforce the public DTO boundary again at the filesystem sink.
+
+    Even a future exporter or a direct pack() caller cannot add private
+    grading fields, hidden tests or protocol metadata to a public object.
+    This validates shape, not human approval or semantic spoiler freedom.
+    """
+    if not isinstance(item, dict):
+        raise ValueError("Invalid public projection")
+    common = {"kind", "id", "version", "title", "skill_id", "mode"}
+    kind = item.get("kind")
+    if kind == "question":
+        expected = common | {"prompt", "options", "difficulty"}
+        if set(item) != expected:
+            raise ValueError("Unexpected public question fields")
+        text(item["prompt"])
+        options = strings(item["options"])
+        if not 2 <= len(options) <= 6 or any(not x.strip() for x in options):
+            raise ValueError("Invalid public options")
+        if item["difficulty"] not in {"easy", "medium", "hard", "beginner", "intermediate", "advanced", "expert"}:
+            raise ValueError("Invalid public difficulty")
+    elif kind == "lesson":
+        if set(item) != common | {"objective", "theme", "scenes"}:
+            raise ValueError("Unexpected public lesson fields")
+        text(item["objective"])
+        text(item["theme"])
+        scenes = item["scenes"]
+        phases = ("feel", "discover", "predict", "build", "break", "transfer", "return")
+        if not isinstance(scenes, list) or len(scenes) != len(phases):
+            raise ValueError("Invalid public scene count")
+        for phase, scene in zip(phases, scenes):
+            if not isinstance(scene, dict) or scene.get("phase") != phase:
+                raise ValueError("Invalid public scene order")
+            required = {"phase", "title", "narration"}
+            allowed = required | ({"prompt", "options"} if phase == "predict" else
+                        {"code", "language"} if phase == "discover" else
+                        {"visual_lab"} if phase == "build" else set())
+            if not required <= set(scene) <= allowed:
+                raise ValueError("Unexpected public scene fields")
+            text(scene["title"])
+            text(scene["narration"])
+            if phase == "predict":
+                text(scene.get("prompt"))
+                opts = strings(scene.get("options"))
+                if not 2 <= len(opts) <= 6 or any(not x.strip() for x in opts):
+                    raise ValueError("Invalid public prediction options")
+            if "code" in scene or "language" in scene:
+                text(scene.get("code"))
+                text(scene.get("language"))
+            if "visual_lab" in scene and scene["visual_lab"] is not True:
+                raise ValueError("Invalid public visual binding")
+    else:
+        raise ValueError("Invalid public kind")
+    for key in common:
+        text(item.get(key))
+    if item["mode"] != "public_formative_read_only" or not ID.fullmatch(item["id"]):
+        raise ValueError("Invalid public identity")
+
+
 def pack(items, output):
     """Pure packaging. Caller supplies reviewed public projections only."""
     if len(items) > MAX_ITEMS or output.exists():
         raise ValueError("Output must be new and within file budget")
+    for item in items:
+        validate_projection(item)
     with TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp)/"content"
         stage.mkdir()
