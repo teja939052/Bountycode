@@ -74,7 +74,12 @@ class IsolationTests(unittest.TestCase):
 
     def test_commands(self):
         self.assertEqual(isolated_command('node', self.native, self.output)[-1], self.native)
-        self.assertIn('--reporter=json', isolated_command('vitest', self.name, self.output))
+        command = isolated_command('vitest', self.name, self.output)
+        self.assertEqual(command, [
+            'node', './node_modules/vitest/vitest.mjs', 'run',
+            '--maxWorkers=1', '--pool=forks', '--reporter=json',
+            '--outputFile', str(self.output), self.name
+        ])
 
     def test_isolation_preserves_original(self):
         original = self.run / 'report.json'

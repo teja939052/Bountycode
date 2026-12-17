@@ -101,6 +101,27 @@ def cf_live(project, name):
             "commit": d["deployment_trigger"]["metadata"]["commit_hash"]}
 
 
+def require_pages_policy(cfg):
+    """Only the explicitly approved compiler preview may auto-build.
+
+    The controller pushes main, never this preview branch. Reject wildcard
+    patterns, extra branches, and any automatic production deployment.
+    """
+    require(cfg.get("production_deployments_enabled") is False,
+            "Cloudflare automatic production deployment is not disabled")
+    mode = cfg.get("preview_deployment_setting")
+    if mode == "none":
+        return
+    require(mode == "custom"
+            and cfg.get("preview_branch_includes") == ["release/bountyforge-integration"]
+            and cfg.get("preview_branch_excludes") == [],
+            "Unapproved automatic Cloudflare preview deployment policy")
+
+
+def release_alignment(snapshot):
+    return snapshot["render"]["commit"] == snapshot["frontend"]["commit"]
+
+
 class Providers:
     def __init__(self, render_token, cloudflare_token):
         require(render_token and cloudflare_token, "Both provider tokens are required")
@@ -139,9 +160,7 @@ class Providers:
         prod = self.pages("bountycode")
         staging = self.pages("bountycode-staging")
         cfg = prod["source"]["config"]
-        require(cfg["production_deployments_enabled"] is False
-                and cfg["preview_deployment_setting"] == "none",
-                "Cloudflare automatic deployments are not disabled")
+        require_pages_policy(cfg)
         require(not staging.get("source"), "Staging must be direct upload")
         for p in (prod, staging):
             origin = p["deployment_configs"]["production"]["env_vars"]["API_URL"]["value"]
@@ -277,8 +296,8 @@ def ship(root, run, providers, journal):
     commit = git(root, "rev-parse", "HEAD")
     gate_digest = verify_gate(root, run)
     previous = providers.snapshot()
-    require(previous["render"]["commit"] == previous["frontend"]["commit"],
-            "Previous production versions differ; manual release required")
+    require(release_alignment(previous),
+            "Previous production versions differ; reconcile before shipping")
     require(previous["render"]["commit"] != commit, "Candidate already live; use audit")
     main = remote_main(root)
     git(root, "merge-base", "--is-ancestor", main, commit)
@@ -431,7 +450,13 @@ def main():
                 checks = {"backend": smoke(providers.client, API, False),
                           "frontend": smoke(providers.client, SITE)}
                 require(providers.snapshot() == before, "Provider state changed during audit")
-                journal.record("AUDIT_PASSED", deployments=before, checks=checks)
+                aligned = release_alignment(before)
+                journal.record("AUDIT_PASSED", deployments=before, checks=checks,
+                               production_versions_aligned=aligned,
+                               release_blockers=[] if aligned else [
+                                   "Production frontend and backend commits differ"])
+                if not aligned:
+                    print("RELEASE BLOCKED: production versions differ; reconcile first")
             elif args.mode == "ship":
                 ship(root, args.run.resolve(), providers, journal)
             else:

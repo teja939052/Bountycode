@@ -47,11 +47,21 @@ def inventory(root):
     return plan
 
 
+def vitest_command():
+    """Run the installed, lockfile-pinned runner, not the composite npm test script.
+
+    The caller runs inside frontend. Missing dependencies fail closed; no
+    npx fallback, network installation or delegation to Node's test runner.
+    """
+    return ['node', './node_modules/vitest/vitest.mjs', 'run',
+            '--maxWorkers=1', '--pool=forks']
+
+
 def frontend_steps(plan, frontend, timeout):
     """One native process per file; all other src tests remain in Vitest."""
     if plan['blocked']:
         return [('frontend-tests', [], frontend, timeout, False)]
-    argv = ['npm', 'run', 'test:unit', '--', '--maxWorkers=1', '--pool=forks']
+    argv = vitest_command()
     for name in plan['node']:
         if name.startswith('src/'):
             argv.extend(['--exclude', name])
@@ -92,8 +102,7 @@ def vitest_summary(raw, expected):
     from bountyops_diagnostics import ANSI
     text = ANSI.sub('', raw)
     files = re.findall(r'^\s*Test Files\s+(\d+) passed\s+\((\d+)\)\s*$', text, re.M)
-    tests = re.findall(r'^\s*Tests\s+(\d+) passed\s+\((\d+)\)\s*
-, text, re.M)
+    tests = re.findall(r'^\s*Tests\s+(\d+) passed\s+\((\d+)\)\s*$', text, re.M)
     return bool(files and tests and int(tests[-1][0]) > 0
                 and tests[-1][0] == tests[-1][1]
                 and tuple(map(int, files[-1])) == (expected, expected))

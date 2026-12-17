@@ -63,6 +63,52 @@ class FakeProviders:
 
 
 class ProviderContracts(unittest.TestCase):
+    def test_disabled_preview_policy_allowed(self):
+        s.require_pages_policy({"production_deployments_enabled": False,
+                                "preview_deployment_setting": "none"})
+
+    def test_exact_compiler_preview_allowed(self):
+        s.require_pages_policy({"production_deployments_enabled": False,
+                                "preview_deployment_setting": "custom",
+                                "preview_branch_includes": ["release/bountyforge-integration"],
+                                "preview_branch_excludes": []})
+
+    def test_unapproved_preview_policies_block(self):
+        for mode, includes, excludes in (
+            ("all", [], []),
+            ("custom", ["*"], []),
+            ("custom", ["main"], []),
+            ("custom", ["release/*"], []),
+            ("custom", ["release/bountyforge-integration", "other"], []),
+            ("custom", ["release/bountyforge-integration"], ["main"]),
+            ("custom", [], []),
+        ):
+            with self.subTest(mode=mode, includes=includes, excludes=excludes):
+                with self.assertRaises(ValueError):
+                    s.require_pages_policy({"production_deployments_enabled": False,
+                                            "preview_deployment_setting": mode,
+                                            "preview_branch_includes": includes,
+                                            "preview_branch_excludes": excludes})
+
+    def test_auto_production_always_blocks(self):
+        for value in (True, None, "false"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                s.require_pages_policy({"production_deployments_enabled": value,
+                                        "preview_deployment_setting": "none"})
+
+    def test_misaligned_release_reported(self):
+        current = copy.deepcopy(BEFORE)
+        current["frontend"] = copy.deepcopy(AFTER["frontend"])
+        self.assertFalse(s.release_alignment(current))
+        self.assertTrue(s.release_alignment(BEFORE))
+        provider = FakeProviders(current)
+        journal = MemoryJournal()
+        with patch.object(s, "git", return_value=NEW), \
+             patch.object(s, "verify_gate", return_value="hash"):
+            with self.assertRaisesRegex(ValueError, "reconcile"):
+                s.ship(Path("/repo"), Path("/evidence"), provider, journal)
+        self.assertEqual(provider.writes, [])
+
     def test_single_live_render(self):
         self.assertEqual(s.render_live([{"deploy": {
             "id": "dep-old", "status": "live", "commit": {"id": OLD}}}]), BEFORE["render"])

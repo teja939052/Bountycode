@@ -103,12 +103,31 @@ async def test_real_source_planner_learning_loop(monkeypatch):
                         assert await reviewed_items(db,uuid4(),[item_id])==set()
                         assert (await db.execute(select(func.count()).select_from(LearningSession).where(LearningSession.state==REVISION_STATE))).scalar_one()==1
                         assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
+                        # No published formative/assessment content does not imply
+                        # no authorized non-graded reference material. Exercise the
+                        # real reference inventory before isolating the foundation loop.
+                        from app.services import curated_revision
                         initial=await today()
-                        initial_minutes=initial["accounted_minutes"]
-                        # The release bank may already contain published stock,
-                        # and the reviewed reference may account for schedule
-                        # time. It must not create graded learner evidence.
-                        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one() == 0
+                        next_id=initial["next_action_id"]
+                        assert next_id is not None
+                        reference=next(m for m in initial["missions"] if m["id"]==next_id)
+                        assert reference["kind"]=="reference_review"
+                        assert next_id=="reference:"+reference["content_id"]
+                        assert reference["content_id"]!=item_id
+                        inventory,_=curated_revision.inventory()
+                        assert reference["content_id"] in inventory
+                        assert reference["version"]==curated_revision.revision_version(reference["content_id"])
+                        assert all(m["kind"]=="reference_review" for m in initial["missions"])
+                        assert (await db.execute(select(func.count()).select_from(LearningAttempt))).scalar_one()==0
+                        # Verify truly empty inventory still fails closed. Suppress only
+                        # the separate reference inventory for the rest of this fixture
+                        # so reference history cannot contaminate formative time/evidence.
+                        monkeypatch.setattr(curated_revision,"inventory",lambda: ({},{}))
+                        empty=await today()
+                        assert empty["next_action_id"] is None
+                        assert not empty["missions"]
+                        assert empty["status"]=="no_released_content"
+                        initial_minutes=empty["accounted_minutes"]
                         # Deliberately isolated publication fixtures for actual repo content.
                         approvals={x["lesson_id"]:{**x,"decision":"APPROVED","reviewer":"TEST FIXTURE",
                             "review_evidence":"isolated test only","reviewed_at":"2026-12-06"}
