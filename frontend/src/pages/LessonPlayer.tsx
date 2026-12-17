@@ -45,6 +45,7 @@ import { DynamicLessonPage, PageType } from "../components/learning/DynamicLesso
 const FoundationLabSlot = lazy(() => import("../components/learning/foundation-labs/FoundationLabSlot"));
 const CresnelReview = lazy(() => import("../components/learning/CresnelReview"));
 const LearningResourcesPanel = lazy(() => import("../components/learning/LearningResourcesPanel"));
+const GoldenCTLab = import.meta.env.DEV ? lazy(() => import("../components/learning/golden/GoldenCTLab")) : null;
 
 type Step = {
   step_id?: string;
@@ -894,6 +895,7 @@ export default function LessonPlayer() {
 
 
           {currentStep===0&&!lesson.cresnel_theme&&lesson.skill_id&&<ConceptExperiment key={lessonSlug} skill={lesson.skill_id}/>}
+          {GoldenCTLab && !lesson.cresnel_theme && searchParams.get("golden")==="1" && currentStep===0 && lesson.skill_id && <Suspense fallback={<p>Loading formative developer preview…</p>}><GoldenCTLab key={lessonSlug} skill={lesson.skill_id} lesson={lesson.slug || lesson.id}/></Suspense>}
 
           {step.example && (
             <div className="rounded-xl border border-slate-200 bg-slate-100 p-4 mb-4">
