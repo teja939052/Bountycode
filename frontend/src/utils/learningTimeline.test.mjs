@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {clampCursor,nextCursor,revealHints,changedCells,validGuidedLab,diagnosticHints} from "./learningTimeline.mjs";
+import {clampCursor,nextCursor,revealHints,changedCells,snapshotDelta,validGuidedLab,diagnosticHints} from "./learningTimeline.mjs";
 import {normalizeTrace} from "./tracePresentation.mjs";
 test("cursor clamping and reversible navigation",()=>{
  for(let length=0;length<100;length++){
@@ -56,4 +56,31 @@ test("diagnostic suggestions require an explicit reported category",()=>{
  assert.equal(diagnosticHints("analysis").length,0);
  assert.equal(diagnosticHints("syntax").length,2);
  assert.match(diagnosticHints("network")[1],/not evidence of a code defect/);
+});
+
+
+test("snapshot deltas include additions, changes and omissions by occurrence",()=>{
+ const before=[{label:"x",value:"1"},{label:"x",value:"2"},{label:"y",value:"3"}];
+ const after=[{label:"x",value:"1"},{label:"x",value:"4"},{label:"z",value:"5"}];
+ assert.deepEqual(snapshotDelta(before,after),[
+  {label:"x",kind:"changed",before:"2",after:"4"},
+  {label:"z",kind:"added",before:null,after:"5"},
+  {label:"y",kind:"removed",before:"3",after:null}
+ ]);
+ assert.deepEqual(snapshotDelta(before,before),[]);
+ assert.equal(snapshotDelta([],after).length,3);
+ assert.equal(snapshotDelta(before,[]).length,3);
+ assert.equal(before[1].value,"2");
+});
+
+test("lexical structure is bounded and not attached to recorded or AI events",()=>{
+ const structure={depth:1,end_line:4,parent_line:1,parent_kind:"If"};
+ const base={success:true,source:"static_ast",execution_verified:false,steps:[{line:2,source_structure:structure}]};
+ assert.deepEqual(normalizeTrace(base,4).steps[0].structure,{depth:1,endLine:4,parentLine:1,parentKind:"If"});
+ for(const invalid of [{...structure,depth:-1},{...structure,end_line:5},{...structure,parent_line:3},{...structure,parent_kind:""},{...structure,depth:0}]){
+  assert.equal(normalizeTrace({...base,steps:[{line:2,source_structure:invalid}]},4).steps[0].structure,undefined);
+ }
+ for(const [source,execution_verified] of [["ai_trace",false],["runtime_trace",true]]){
+  assert.equal(normalizeTrace({...base,source,execution_verified},4).steps[0].structure,undefined);
+ }
 });
