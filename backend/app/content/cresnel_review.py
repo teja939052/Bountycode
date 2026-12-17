@@ -12,6 +12,12 @@ BATCHES = ("batch_001_java.json", "batch_002_golden_cross_domain.json", "batch_0
 PHASES = ("feel", "discover", "predict", "build", "break", "transfer", "return")
 THEMES = {"rose", "iris", "marigold", "hydrangea", "camellia"}
 LAB_IDS = {
+    "dsa.heap.ops.01",
+    "dsa.linked_list.reversal.01",
+    "pseudocode.nested.01",
+    "sql.group_by_having.01",
+    "sql.null_three_valued.01",
+    "aptitude.mixtures.01",
     "dsa.sorting.bubble.01",
     "dsa.graph.dfs.01",
     "dsa.backtracking.01",
