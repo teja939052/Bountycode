@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {buildBatch,FAMILIES} from "./parametric_walkthroughs.mjs";
-const batches=[4,7,9,11,27,28,29,35,66,77,78,79,87,88,92,97,99,101,102,103,104,105,106,116,117];
+const batches=[4,6,7,9,11,18,27,28,29,30,31,32,33,34,35,36,66,77,78,79,80,81,82,87,88,92,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120];
+const newDSABatches=new Set([6,18,30,31,32,33,34,36,80,81,82,98,100,107,108,109,110,111,112,113,114,115,118,119,120]);
 const root=new URL("../app/data/intake/cresnel_v1/",import.meta.url);
 const file=(kind,n)=>new URL(kind+"/batch_"+String(n).padStart(2,"0")+".json",root);
-test("all 500 walkthrough drafts regenerate from exact committed source batches",()=>{
+test("all 1000 walkthrough drafts regenerate from exact committed source batches",()=>{
  const ids=new Set(),families=new Set();let frames=0;
  for(const n of batches){
   const raw=readFileSync(file("parametric",n)),sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
@@ -20,8 +21,13 @@ test("all 500 walkthrough drafts regenerate from exact committed source batches"
    assert.equal(w.review_status,"UNVERIFIED");
    assert.equal(w.answer,source.questions[i].correct_answer);
    assert.ok(w.frames.length>=2&&w.frames.length<=80);
+   if(newDSABatches.has(n)){
+    assert.ok(w.complexity?.time&&w.complexity?.space&&w.complexity?.assumptions);
+    assert.match(w.frames.at(-1).caption,/^Edge case to remember:/);
+    assert.equal(w.frames.at(-1).cells.find(c=>c.label==="answer").value,w.answer);
+   }
    frames+=w.frames.length;
   }
  }
- assert.equal(ids.size,500);assert.equal(families.size,FAMILIES.length);assert.equal(frames,4270);
+ assert.equal(ids.size,1000);assert.equal(families.size,FAMILIES.length);assert.equal(frames,9703);
 });
