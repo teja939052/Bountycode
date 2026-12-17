@@ -23,7 +23,15 @@ export interface SupabaseSession {
 }
 
 let cached: SupabaseSession | null = null;
-let refreshPending: Promise<SupabaseSession | null> | null = null;
+let refreshPending: {epoch:number;promise:Promise<SupabaseSession | null>} | null = null;
+let sessionEpoch=0;
+export function getSupabaseSessionEpoch(){return sessionEpoch;}
+function advanceSession(){sessionEpoch++;refreshPending=null;}
+if(typeof window!=="undefined")window.addEventListener("storage",event=>{
+  if(event.key!==storageKey&&event.key!==null)return;
+  cached=null;advanceSession();
+  window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:true}}));
+});
 
 function assertConfigured() {
   if (!isSupabaseGoogle || !(base.startsWith("https://") || base.startsWith("http://localhost")) || !apiKey) {
@@ -37,25 +45,26 @@ function readSession(): SupabaseSession | null {
     const value = localStorage.getItem(storageKey);
     if (!value) return null;
     const session = JSON.parse(value) as SupabaseSession;
-    if (!session.access_token || !session.refresh_token) return null;
+    if (typeof session.access_token!=="string"||!session.access_token||typeof session.refresh_token!=="string"||!session.refresh_token||!Number.isFinite(session.expires_at)) return null;
     cached = session;
     return session;
   } catch { return null; }
 }
 
-function saveSession(value: Record<string, unknown> | null, notify = true) {
+function saveSession(value: Record<string, unknown> | null, notify = true, rotation = false) {
+  if(!rotation)advanceSession();
   const access_token = typeof value?.access_token === "string" ? value.access_token : "";
   const refresh_token = typeof value?.refresh_token === "string" ? value.refresh_token : "";
   const expires_in = Number(value?.expires_in ?? 3600);
   const expiry = Number(value?.expires_at ?? (Math.floor(Date.now() / 1000) + expires_in));
-  cached = access_token && refresh_token
+  cached = access_token && refresh_token && Number.isFinite(expiry)
     ? { access_token, refresh_token, expires_at: expiry, token_type: "bearer" }
     : null;
   try {
     if (cached) localStorage.setItem(storageKey, JSON.stringify(cached));
     else localStorage.removeItem(storageKey);
   } catch { /* private browsing may disallow persistence */ }
-  if (notify) window.dispatchEvent(new CustomEvent("bounty-auth-session"));
+  if (notify) window.dispatchEvent(new CustomEvent("bounty-auth-session",{detail:{identityChanged:!rotation}}));
 }
 
 export function clearSupabaseSession() { saveSession(null); }
@@ -85,7 +94,8 @@ async function authRequest(path: string, init: RequestInit = {}, token?: string)
   }
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(body.msg || body.error_description || body.message || body.error || "Authentication failed");
+    const error=new Error(body.msg || body.error_description || body.message || body.error || "Authentication failed") as Error & {status?:number};
+    error.status=response.status;throw error;
   }
   return body;
 }
@@ -95,29 +105,37 @@ export async function getSupabaseAccessToken(forceRefresh = false): Promise<stri
   const session = readSession();
   if (!session) return null;
   if (!forceRefresh && session.expires_at > Date.now() / 1000 + 60) return session.access_token;
-  if (!refreshPending) {
-    refreshPending = authRequest("/token?grant_type=refresh_token", {
-      method: "POST",
-      body: JSON.stringify({ refresh_token: session.refresh_token }),
-    }).then(data => {
-      saveSession(data);
+  const epoch=sessionEpoch;
+  if (refreshPending?.epoch!==epoch) {
+    const promise=authRequest("/token?grant_type=refresh_token", {
+      method:"POST", body:JSON.stringify({refresh_token:session.refresh_token}),
+    }).then(data=>{
+      if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
+      if(typeof data.access_token!=="string"||!data.access_token||typeof data.refresh_token!=="string"||!data.refresh_token)
+        throw Error("Invalid refreshed session");
+      saveSession(data,true,true);
       return cached;
-    }).catch(error => {
-      // An intermittent outage must not erase a still-valid access token.
-      if (session.expires_at <= Date.now() / 1000) saveSession(null);
+    }).catch(error=>{
+      if(epoch===sessionEpoch&&session.expires_at<=Date.now()/1000&&
+         (error as {status?:number})?.status===400)saveSession(null);
       throw error;
-    }).finally(() => { refreshPending = null; });
+    }).finally(()=>{if(refreshPending?.promise===promise)refreshPending=null;});
+    refreshPending={epoch,promise};
   }
-  return (await refreshPending)?.access_token || null;
+  const result=await refreshPending.promise;
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
+  return result?.access_token||null;
 }
 
 /** GIS returns a Google ID token; GoTrue verifies the signature, audience and nonce. */
 export async function signInWithGoogleIdToken(idToken: string, nonce: string, signal?: AbortSignal): Promise<void> {
   if (!idToken || !nonce) throw new Error("Google sign-in is incomplete");
+  const epoch=sessionEpoch;
   const data = await authRequest("/token?grant_type=id_token", {
     method: "POST", body: JSON.stringify({ provider: "google", id_token: idToken, nonce }), signal,
   });
   if (signal?.aborted) throw new Error("Google sign-in was cancelled");
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
   if (typeof data.access_token !== "string" || !data.access_token ||
       typeof data.refresh_token !== "string" || !data.refresh_token) {
     throw new Error("Google sign-in did not return a session");
@@ -127,9 +145,11 @@ export async function signInWithGoogleIdToken(idToken: string, nonce: string, si
 }
 
 export async function signInWithPassword(email: string, password: string): Promise<string> {
+  const epoch=sessionEpoch;
   const data = await authRequest("/token?grant_type=password", {
     method: "POST", body: JSON.stringify({ email, password }),
   });
+  if(epoch!==sessionEpoch)throw Error("Session changed. Please sign in again.");
   saveSession(data);
   return data.access_token;
 }
@@ -262,11 +282,9 @@ export async function changeSupabasePassword(newPassword: string) {
 }
 
 export async function signOutSupabase() {
-  const token = await getSupabaseAccessToken().catch(() => null);
-  if (token) {
-    await authRequest("/logout", { method: "POST" }, token).catch(() => {});
-  }
+  const token=readSession()?.access_token;
   saveSession(null);
+  if(token)await authRequest("/logout",{method:"POST"},token).catch(()=>{});
 }
 
 type SyncedProfile = { user: import("../api/types").AuthUser; token: string };
