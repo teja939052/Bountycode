@@ -9,7 +9,7 @@ All generated candidates stay unpublished until human review and exact-version a
 | --- | --- | --- | --- |
 | 12 | Cross-domain question intake and coverage | Deterministic reproduction; unique IDs; existing intake unchanged; domain inventory audit | Implemented, full tests pending |
 | 13 | C, C++, Python, Java and pseudocode | Prerequisite-ordered lessons, runnable examples, misconception mappings and fresh checks | Partial: 7 source-bound drafts/labs, 120 formative candidates; independent checks and broader coverage pending |
-| 14 | DSA and pattern progression | Arrays, strings, hashing, two pointers, windows, search, recursion, stacks, trees, graphs, greedy and DP; tests and trace parity | Pending |
+| 14 | DSA and pattern progression | Arrays, strings, hashing, two pointers, windows, search, recursion, stacks, trees, graphs, greedy and DP; tests and trace parity | Partial: 8 source-bound drafts/labs, 200 formative candidates; broader pattern and independent assessment coverage pending |
 | 15 | Quantitative, reasoning and verbal | Worked calculations, constrained scenarios, comprehension, explanation and review | Pending |
 | 16 | SQL, DBMS, OS, networks, architecture and software engineering | Query/data/state models, concrete examples, validated checks | Pending |
 | 17 | Unified visual, hint, error, AST and algorithm engines | Shared primitives; deterministic replay; verified trace distinction; responsive and keyboard usable | Pending |
@@ -48,3 +48,7 @@ without explicit authorization. Keep production untouched until release evidence
 ## Batch 13 evidence
 
 Seven source-bound lesson drafts use the existing seven-phase Cresnel adapter and shared visual frame model. Six native code examples and their six manually extracted transfer variants passed local output comparisons; the pseudocode model is illustrative, not native execution. The seven model defaults and 43 control endpoint cases were checked by executing the model logic without its TypeScript annotations, not by a full frontend build. The new 120 questions remain formative, unpublished candidates. Computational thinking gains one practice family; full CT curriculum review is still pending. Misconception hypotheses are authored repair suggestions, not validated diagnostic evidence. No publication approval is issued.
+
+## Batch 14 evidence
+
+Ten new deterministic DSA question families (200 candidates) reproduce exactly against committed intake; the first 520 candidates were unchanged by extension. Eight DSA lesson drafts have exact source package hashes, skill IDs, versions and retained prerequisites. Their eight visual models were checked against separate reference calculations over 130 combinations of default and endpoint controls by executing the model logic with TypeScript annotations removed. This is not a native code fixture run, frontend typecheck, Vitest run, or browser verification. All new examples, transfer checks and misconception hypotheses remain formative drafts. The independent assessment, broader linked-list/heap/backtracking/graph/sorting coverage and human review remain pending. No release authorization is issued.
