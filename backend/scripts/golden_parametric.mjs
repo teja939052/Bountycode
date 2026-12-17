@@ -132,6 +132,51 @@ const families=[
  return model("A registration system must validate "+groups+" separate forms, each with "+tasks+" required fields. Each field needs exactly one validation and forms share no fields. After decomposing by form and field, how many field validations are needed?",answer,"Break the work into a group of checks for each form.","Each form contributes "+tasks+" independent checks; combine the group counts.",[cell("Forms",groups),cell("Fields per form",tasks)],[cell("Independent field checks",answer)],ids.length,[groups+tasks,tasks,answer+1]);
  }}
 
+ ,{key:"prefix-range",skill:"dsa.prefix_sum",lesson:"dsa.prefix_sum.01",layout:"array",make:i=>{
+ const a=[i-5,3,i+2,-2,4],l=i%3,r=l+1+i%2,p=[0];for(const v of a)p.push(p.at(-1)+v);const answer=p[r+1]-p[l];
+ return model("Array ["+fmt(a)+"]. What is the inclusive zero-based range sum from "+l+" to "+r+"?",answer,"Subtract the prefix before l from the prefix through r.","P[r+1] - P[l] gives the requested sum.",[cell("Array",fmt(a)),cell("Range",l+".."+r)],[cell("Prefix sums",fmt(p)),cell("Sum",answer)],sum(a.slice(l,r+1)),[answer+1,answer-1,sum(a)]);
+ }},
+ {key:"hash-frequency",skill:"dsa.hashing",lesson:"dsa.hashing.frequency.01",layout:"relation",make:i=>{
+ const x=i+1,a=[x,x+1,x,x+2,x+1,x],target=x+i%3,m=new Map();for(const v of a)m.set(v,(m.get(v)||0)+1);
+ const answer=m.get(target)||0;
+ return model("Count the occurrences of "+target+" in ["+fmt(a)+"]. What frequency does a hash map store for this key?",answer,"Increment a count once for each occurrence.","Equal values share one frequency entry.",[cell("Values",fmt(a)),cell("Target key",target)],[cell("Counts",Array.from(m).map(([k,v])=>k+":"+v).join(", ")),cell("Frequency",answer)],a.filter(v=>v===target).length,[0,6,answer+1]);
+ }},
+ {key:"sorted-pair-scan",skill:"dsa.two_pointers",layout:"array",make:i=>{
+ const a=Array.from({length:6},(_,j)=>i+j*2),target=a[1]+a[4]+(i%2?1:0);let l=0,r=a.length-1,found=false;
+ while(l<r){const v=a[l]+a[r];if(v===target){found=true;break}if(v<target)l++;else r--;}
+ const check=a.some((v,j)=>a.slice(j+1).some(w=>v+w===target));
+ return model("Sorted array ["+fmt(a)+"], target "+target+". Can two distinct positions sum to the target? Choose the correct conclusion.",found?"Yes, a pair exists":"No, no pair exists","If the sum is too small move left forward; if too large move right backward.","The two-pointer scan preserves all still-possible pairs.",[cell("Array",fmt(a)),cell("Target",target)],[cell("Left index",l),cell("Right index",r),cell("Found",found)],check?"Yes, a pair exists":"No, no pair exists",[found?"No, no pair exists":"Yes, a pair exists","Only by reusing one position; distinct positions cannot be checked"]);
+ }},
+ {key:"palindrome-mismatch",skill:"dsa.strings",layout:"array",make:i=>{
+ const left=String.fromCharCode(97+i),mid=String.fromCharCode(97+(i+1)%26),right=i%2?String.fromCharCode(97+(i+2)%26):left,s=left+mid+right;const answer=left===right?"Palindrome":"Not a palindrome";
+ return model("Is the exact case-sensitive string '"+s+"' a palindrome?",answer,"Compare mirrored positions, not neighboring characters.","The first and last characters must agree; a middle character is harmless.",[cell("String",s),cell("Left",left),cell("Right",right)],[cell("Result",answer)],s===[...s].reverse().join("")?"Palindrome":"Not a palindrome",[answer==="Palindrome"?"Not a palindrome":"Palindrome","Cannot decide without sorting"]);
+ }},
+ {key:"fifo-dequeue",skill:"dsa.stack",lesson:"dsa.stack_queue.lifo_fifo.01",layout:"timeline",make:i=>{
+ const a=[i+1,i+9,i+15],q=[...a];q.shift();const answer=q.shift();
+ return model("An empty FIFO queue enqueues "+fmt(a)+" in that order. Two dequeue operations occur. What does the second return?",a[1],"A queue removes the oldest remaining entry.","The first dequeue removes "+a[0]+"; the second removes "+a[1]+".",[cell("Front to rear",fmt(a))],[cell("Second removed",answer),cell("Remaining",fmt(q))],answer,[a[0],a[2],a[1]+1]);
+ }},
+ {key:"recursive-product",skill:"dsa.recursion",lesson:"dsa.recursion.factorial.01",layout:"flow",make:i=>{
+ const n=2+i%5,base=i+1;const recur=k=>k===0?base:k*recur(k-1);let check=base;for(let k=1;k<=n;k++)check*=k;const answer=recur(n);
+ return model("Define f(0)="+base+" and f(k)=k*f(k-1) for positive k. What is f("+n+")?",answer,"Evaluate the base case then return through the calls.","Multiply the base value by each factor from 1 to "+n+".",[cell("Base",base),cell("n",n)],[cell("Result",answer)],check,[answer+base,answer-1,base+n]);
+ }},
+ {key:"tree-inorder",skill:"dsa.trees",lesson:"dsa.trees.traversal.01",layout:"relation",make:i=>{
+ const root=i+10,l=root-3,r=root+4,tree={v:root,l:{v:l},r:{v:r}};const walk=t=>t?[...walk(t.l),t.v,...walk(t.r)]:[];const answer=fmt([l,root,r]);
+ return model("A binary tree has root "+root+", left leaf "+l+", right leaf "+r+". What is its inorder traversal?",answer,"Inorder visits left subtree, node, then right subtree.","Visit left leaf, root and right leaf.",[cell("Root",root),cell("Left",l),cell("Right",r)],[cell("Order",answer)],fmt(walk(tree)),[fmt([root,l,r]),fmt([r,root,l]),fmt([l,r,root])]);
+ }},
+ {key:"bfs-distance",skill:"dsa.bfs",lesson:"dsa.graph.bfs.01",layout:"relation",make:i=>{
+ const n=i+4,edges=Array.from({length:n-1},(_,j)=>[j,j+1]);edges.push([0,n-2]);const adj=Array.from({length:n},()=>[]);for(const [u,v] of edges){adj[u].push(v);adj[v].push(u)}const d=Array(n).fill(-1),q=[0];d[0]=0;for(let k=0;k<q.length;k++)for(const v of adj[q[k]])if(d[v]<0){d[v]=d[q[k]]+1;q.push(v);}
+ return model("An undirected unweighted graph has vertices 0 through "+(n-1)+", edges between consecutive vertices, and one extra edge 0—"+(n-2)+". What is the shortest distance in edges from 0 to "+(n-1)+"?",2,"BFS counts edges by layers; use the extra edge.","Follow 0 → "+(n-2)+" → "+(n-1)+". The target is not adjacent to 0.",[cell("Chain length",n-1),cell("Shortcut","0—"+(n-2))],[cell("Target distance",d[n-1])],d[n-1],[1,n-1,3]);
+ }},
+ {key:"dp-stairs",skill:"dsa.dp",layout:"timeline",make:i=>{
+ const n=3+i,dp=[1,1];for(let k=2;k<=n;k++)dp.push(dp[k-1]+dp[k-2]);let a=1,b=1;for(let k=2;k<=n;k++)[a,b]=[b,a+b];
+ return model("A staircase has "+n+" steps. You may climb one or two steps per move. How many ordered ways reach the top?",dp[n],"The last move comes from n-1 or n-2.","Start with ways(0)=1, ways(1)=1 and add the two previous counts.",[cell("Steps",n),cell("Base counts","1, 1")],[cell("Ways",dp[n])],b,[dp[n-1],dp[n]+1,n]);
+ }},
+ {key:"greedy-intervals",skill:"dsa.greedy",lesson:"dsa.greedy.01",layout:"timeline",make:i=>{
+ const s=i,intervals=[[s,s+4],[s,s+2],[s+2,s+3],[s+3,s+5],[s+1,s+5]];const sorted=[...intervals].sort((a,b)=>a[1]-b[1]);let end=-Infinity,count=0;for(const [l,r] of sorted)if(l>=end){count++;end=r;}
+ let best=0;for(let mask=0;mask<32;mask++){const pick=intervals.filter((_,j)=>mask>>j&1).sort((a,b)=>a[0]-b[0]);if(pick.every((v,j)=>!j||pick[j-1][1]<=v[0]))best=Math.max(best,pick.length);}
+ return model("Choose the maximum number of non-overlapping half-open intervals: "+intervals.map(v=>"["+v.join(",")+")").join(", ")+". Touching endpoints are allowed. How many can be selected?",count,"Pick the earliest finishing compatible interval.","Earliest finish leaves maximal room for remaining choices.",[cell("Intervals",intervals.map(v=>v.join("–")).join(", "))],[cell("Max count",count)],best,[1,2,4]);
+ }}
+
 ];
 
 function choices(m,i){
