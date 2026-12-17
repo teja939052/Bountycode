@@ -7,13 +7,16 @@ const ID=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$/;
 const MAX_BYTES=256*1024;
 const TTL=60_000;
 const MAX=128;
+const MAX_SHARDS=512;
+const MAX_PENDING=8;
+function bounded(promise,ms){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error("Cache unavailable")),ms)})]).finally(()=>clearTimeout(timer));}
 export async function sha256(text){
  const bytes=new TextEncoder().encode(text);
  const digest=await crypto.subtle.digest("SHA-256",bytes);
  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
 }
 export function validManifest(m){
- return !!m&&m.schema===1&&Number.isInteger(m.count)&&m.count>=0&&m.count<=14000&&m.shards&&typeof m.shards==="object"&&!Array.isArray(m.shards)&&Object.entries(m.shards).every(([k,v])=>/^(lesson|question)-[a-f0-9]{2}$/.test(k)&&typeof v==="string"&&HASH.test(v));
+ return !!m&&m.schema===1&&Number.isInteger(m.count)&&m.count>=0&&m.count<=14000&&m.shards&&typeof m.shards==="object"&&!Array.isArray(m.shards)&&Object.keys(m.shards).length<=MAX_SHARDS&&Object.entries(m.shards).every(([k,v])=>/^(lesson|question)-[a-f0-9]{2}$/.test(k)&&typeof v==="string"&&HASH.test(v));
 }
 export function createContentLoader({fetcher=(...args)=>fetch(...args),persistent=null,hash=sha256,now=()=>Date.now()}={}){
  const memory=new Map(),pending=new Map();
@@ -26,6 +29,15 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
    if(!r.ok||!r.headers.get("content-type")?.includes("application/json"))throw Error("Content unavailable");
    const length=Number(r.headers.get("content-length")||0);
    if(length>MAX_BYTES)throw Error("Content too large");
+   if(r.body?.getReader){
+    const reader=r.body.getReader(),decoder=new TextDecoder("utf-8",{fatal:true});
+    let size=0,raw="";
+    try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;
+      if(size>MAX_BYTES){void reader.cancel().catch(()=>{});throw Error("Content too large");}
+      raw+=decoder.decode(value,{stream:true});}
+      return raw+decoder.decode();
+    }finally{reader.releaseLock();}
+   }
    const raw=await r.text();if(new TextEncoder().encode(raw).length>MAX_BYTES)throw Error("Content too large");return raw;
   }finally{clearTimeout(timer);}
  }
@@ -39,16 +51,17 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
   if(!HASH.test(key))throw Error("Invalid object hash");
   if(memory.has(key)){const value=memory.get(key);remember(key,value);return value;}
   if(pending.has(key))return pending.get(key);
+  if(pending.size>=MAX_PENDING)throw Error("Too many content reads");
   const promise=(async()=>{
    let raw=null;
-   try{raw=await persistent?.get(key);}catch{}
+   try{if(persistent)raw=await bounded(Promise.resolve().then(()=>persistent.get(key)),300);}catch{}
    if(typeof raw!=="string"||new TextEncoder().encode(raw).length>MAX_BYTES||await hash(raw)!==key){
     raw=await fetchText("objects/"+key+".json","force-cache");
     if(await hash(raw)!==key)throw Error("Content integrity failure");
    }
    const value=JSON.parse(raw);
    remember(key,value);
-   if(persistent)void persistent.put(key,raw).catch(()=>{});
+   if(persistent)void Promise.resolve().then(()=>persistent.put(key,raw)).catch(()=>{});
    return value;
   })().finally(()=>pending.delete(key));
   pending.set(key,promise);return promise;
@@ -63,6 +76,8 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
    const matches=list.entries.filter(x=>x?.id===id);
    if(matches.length!==1||typeof matches[0].hash!=="string"||!HASH.test(matches[0].hash))return null;
    const entry=matches[0],payload=await object(entry.hash);
+   // A manifest may have expired or been replaced while object reads were in flight.
+   if(m!==manifest||now()>=expires)return null;
    if(payload.kind!==kind||payload.id!==id||payload.version!==entry.version||payload.mode!=="public_formative_read_only")return null;
    return structuredClone(payload);
   }catch{return null;}
@@ -70,7 +85,7 @@ export function createContentLoader({fetcher=(...args)=>fetch(...args),persisten
  let prefetching=0;
  async function prefetch(kind,id){
   const conn=typeof navigator!=="undefined"?navigator.connection:null;
-  if(conn?.saveData||["slow-2g","2g"].includes(conn?.effectiveType)||prefetching>=2)return;
+  if(conn?.saveData||["slow-2g","2g"].includes(conn?.effectiveType)||prefetching>=2||typeof document!=="undefined"&&document.hidden)return;
   prefetching++;try{await get(kind,id);}finally{prefetching--;}
  }
  return {get,prefetch};
@@ -84,7 +99,7 @@ function publicVault(){
   opening=new Promise((resolve,reject)=>{
    if(typeof indexedDB==="undefined"){reject(Error("No IndexedDB"));return;}
    const request=indexedDB.open("bountycode-public-content",1);
-   request.onupgradeneeded=()=>request.result.createObjectStore("objects",{keyPath:"key"});
+   request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains("objects")){const store=request.result.createObjectStore("objects",{keyPath:"key"});store.createIndex("at","at");}};
    request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>{db.close();opening=undefined;};resolve(db);};
    request.onerror=()=>reject(request.error);
    request.onblocked=()=>reject(Error("Cache upgrade blocked"));
@@ -93,7 +108,7 @@ function publicVault(){
  }
  return {
   async get(key){const db=await open();return new Promise((resolve,reject)=>{const r=db.transaction("objects").objectStore("objects").get(key);r.onsuccess=()=>resolve(r.result?.raw??null);r.onerror=()=>reject(r.error);});},
-  async put(key,raw){const db=await open();return new Promise((resolve,reject)=>{const tx=db.transaction("objects","readwrite"),store=tx.objectStore("objects");store.put({key,raw,at:Date.now()});const r=store.getAll();r.onsuccess=()=>{const rows=r.result.sort((a,b)=>a.at-b.at);for(const row of rows.slice(0,Math.max(0,rows.length-MAX)))store.delete(row.key);};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);});}
+  async put(key,raw){const db=await open();return new Promise((resolve,reject)=>{const tx=db.transaction("objects","readwrite"),store=tx.objectStore("objects");store.put({key,raw,at:Date.now()});const count=store.count();count.onsuccess=()=>{let excess=count.result-MAX;if(excess<=0)return;const cursor=store.indexNames.contains("at")?store.index("at").openKeyCursor():store.openKeyCursor();cursor.onsuccess=()=>{const row=cursor.result;if(row&&excess>0){store.delete(row.primaryKey);excess--;row.continue();}};};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);});}
  };
 }
 export const publicContent=createContentLoader({persistent:publicVault()});

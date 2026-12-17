@@ -49,3 +49,24 @@ describe("public content loader",()=>{
   expect(await loader.get("lesson","demo.01")).toBeNull();
  });
 });
+
+describe("public content bounds",()=>{
+ it("does not return an object whose manifest expires during the fetch",async()=>{
+  const f=await fixture();let now=0;
+  const loader=createContentLoader({hash,now:()=>now,fetcher:async(url,opts)=>{
+   const response=await f.fetcher(url,opts);
+   if(url.endsWith(f.contentHash+".json"))now=60_001;
+   return response;
+  }});
+  expect(await loader.get("lesson","demo.01")).toBeNull();
+ });
+ it("rejects an oversized response even without a content-length header",async()=>{
+  const f=await fixture();f.objects.set("/content/objects/"+f.contentHash+".json","x".repeat(262145));
+  expect(await createContentLoader({hash,fetcher:f.fetcher}).get("lesson","demo.01")).toBeNull();
+ });
+ it("uses the network when persistent storage fails",async()=>{
+  const f=await fixture();
+  const loader=createContentLoader({hash,fetcher:f.fetcher,persistent:{get:async()=>{throw Error("unavailable")},put:async()=>{throw Error("quota")}}});
+  expect(await loader.get("lesson","demo.01")).toEqual(f.payload);
+ });
+});
