@@ -2,9 +2,10 @@ import {useEffect,useRef,useState} from "react";
 import {compilerApi} from "../../services/api/coding";
 import {normalizeTrace, type NormalizedTrace} from "../../utils/tracePresentation.mjs";
 import VisualState from "./VisualState";
+import SnapshotChanges from "./SnapshotChanges";
 import TraceControls from "./TraceControls";
 import DiagnosticHints from "./DiagnosticHints";
-import {clampCursor, changedCells, snapshotDelta} from "../../utils/learningTimeline.mjs";
+import {clampCursor, changedCells} from "../../utils/learningTimeline.mjs";
 import GuideCreature from "./GuideCreature";
 import "./cresnelReview.css";
 
@@ -38,7 +39,6 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
  const previous=index>0?steps[index-1]:undefined;
  const comparable=trace?.kind==="recorded"&&previous&&step&&previous.cells.length>0&&step.cells.length>0;
  const cells=comparable?changedCells(previous.cells,step.cells):step?.cells??[];
- const changes=comparable?snapshotDelta(previous.cells,step.cells):[];
  useEffect(()=>{
   if(!playing||!steps.length)return;
   if(last){setPlaying(false);return;}
@@ -55,7 +55,7 @@ function TraceSession({code,language="python",stdin="",className="",providedTrac
     <div className="cr-narration"><GuideCreature state={playing?"speaking":"thinking"}/><div><strong>{step.action}</strong>{step.explanation!==step.action&&<p>{step.explanation}</p>}</div></div>
     {step.structure&&<div className="rounded border p-3 text-sm space-y-1"><strong>Lexical structure</strong><p>{step.structure.parentKind===null?"Top-level statement":`Inside ${step.structure.parentKind} at line ${step.structure.parentLine}`} · depth {step.structure.depth}</p><p>Source span: line {step.line}{step.structure.endLine!==step.line?`–${step.structure.endLine}`:""}. This is source nesting, not a runtime call stack.</p></div>}
     {step.cells.length?<VisualState cells={cells} layout="relation" label={trace?.kind==="recorded"?"Recorded variable state":"Illustrative variable state"}/>:<p className="cr-note">No runtime variable values are available for this item.</p>}
-    {comparable&&<div className="rounded border p-3 text-sm"><strong>Changes in displayed snapshot</strong>{changes.length?<ul className="mt-2 space-y-1">{changes.map((change,i)=><li key={i} className="break-words"><code>{change.label}</code> · {change.kind}: {change.before??"(not shown)"} → {change.after??"(not shown)"}</li>)}</ul>:<p>No displayed values changed.</p>}<p className="mt-2 text-xs opacity-75">Missing values are not proof that a variable was deleted. Snapshots may be partial.</p></div>}
+    {comparable&&<SnapshotChanges before={previous.cells} after={step.cells} recorded/>}
    </div>}
   </div>
   {trace?.diagnostic&&<><p role="alert" className="cr-note">Syntax{trace.diagnostic.line?" · line "+trace.diagnostic.line:""}: {trace.diagnostic.message}</p><DiagnosticHints key={trace.diagnostic.line+":"+trace.diagnostic.message} kind="syntax"/></>}
