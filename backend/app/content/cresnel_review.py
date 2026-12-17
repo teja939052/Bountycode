@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BATCHES = ("batch_001_java.json", "batch_002_golden_cross_domain.json")
+BATCHES = ("batch_001_java.json", "batch_002_golden_cross_domain.json", "batch_003_programming_foundations.json")
 PHASES = ("feel", "discover", "predict", "build", "break", "transfer", "return")
 THEMES = {"rose", "iris", "marigold", "hydrangea", "camellia"}
 LAB_IDS = {
