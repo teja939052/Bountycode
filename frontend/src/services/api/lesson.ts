@@ -25,6 +25,7 @@ export const lessonApi = {
     function_name: string;
     language?: string;
     step_index?: number;
+    step_id?: string;
   }) {
     return request(`/api/v1/lesson/${encodeURIComponent(slug)}/build`, {
       method: "POST",
@@ -33,6 +34,7 @@ export const lessonApi = {
         function_name: payload.function_name,
         language: payload.language || "python",
         step_index: payload.step_index,
+        step_id: payload.step_id,
       }),
     });
   },
