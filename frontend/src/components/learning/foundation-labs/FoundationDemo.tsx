@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import GuideCreature from "../GuideCreature";
+import {useCresnelVoice,CresnelVoiceSelect} from "../useCresnelVoice";
 import VisualState from "../VisualState";
 import "./foundationVisual.css";
 import {Volume2} from "lucide-react";
@@ -17,25 +18,25 @@ export default function FoundationDemo({demo,preferredLanguage}:{demo:Demo;prefe
  const [showCode,setShowCode]=useState(false);
  const [prediction,setPrediction]=useState("");
  const [feedback,setFeedback]=useState("");
- const speech=useRef<SpeechSynthesisUtterance|null>(null);
+ const profile=useCresnelVoice(),localVoice=profile.localVoice;
  const [mode,setMode]=useState<"teach"|"experiment">("teach");
  const frames=useMemo(()=>demo.trace(values),[demo,values]);
  const index=clampCursor(position,frames.length);
  const frame=frames[index],last=index===frames.length-1;
- const supported=typeof window!=="undefined"&&"speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
  useEffect(()=>{
   if(!playing||!frame)return;
   let cancelled=false;
   let timer:ReturnType<typeof setTimeout>;
   const advance=()=>{if(cancelled)return;cancelled=true;if(last)setPlaying(false);else setPosition(i=>i+1)};
-  const localVoice=supported?window.speechSynthesis.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith("en")):undefined;
-  if(voice&&supported&&localVoice){
-   const u=new SpeechSynthesisUtterance(frame.narration);u.voice=localVoice;u.lang=localVoice.lang;u.rate=speed;speech.current=u;
-   u.onend=advance;u.onerror=advance;window.speechSynthesis.cancel();window.speechSynthesis.speak(u);
-   timer=setTimeout(advance,Math.max(5000,frame.narration.split(/\s+/).length*600/speed));
-  }else timer=setTimeout(advance,Math.max(800,frame.narration.split(/\s+/).length*420/speed));
-  return()=>{cancelled=true;clearTimeout(timer);if(speech.current&&supported){window.speechSynthesis.cancel();speech.current=null}};
- },[playing,index,frame,last,voice,supported,speed]);
+  const readingTime=Math.max(800,frame.narration.split(/\s+/).length*420/speed);
+  if(voice&&localVoice){
+   const fallback=()=>{if(!cancelled){clearTimeout(timer);timer=setTimeout(advance,readingTime)}};
+   const ok=profile.speak(frame.narration,speed,{onEnd:advance,onError:fallback,onInterrupted:()=>{if(!cancelled)setPlaying(false)}});
+   if(ok)timer=setTimeout(()=>{if(!cancelled)setPlaying(false)},Math.max(15000,readingTime*3));
+   else fallback();
+  }else timer=setTimeout(advance,readingTime);
+  return()=>{cancelled=true;clearTimeout(timer);profile.stop()};
+ },[playing,index,frame,last,voice,localVoice,speed]);
  const reset=()=>{setPlaying(false);setPosition(0);setPrediction("");setFeedback("")};
  const edit=(key:string,value:number)=>{reset();setValues(old=>updateControl(demo,old,key,value))};
  if(!frame)return null;
@@ -46,7 +47,8 @@ export default function FoundationDemo({demo,preferredLanguage}:{demo:Demo;prefe
   <VisualState cells={frame.cells} layout={frame.layout} output={frame.output} label="Illustrative simulation state"/>
   <div className="foundation-narration flex items-center gap-3 p-3 text-sm leading-relaxed"><GuideCreature state={playing?"speaking":"idle"} className="w-12 shrink-0"/><p aria-live="polite"><strong>Cresnel: </strong>{frame.narration}</p></div>
   <TraceControls index={index} length={frames.length} playing={playing} speed={speed} onSpeed={setSpeed} onMove={i=>{setPlaying(false);setPosition(clampCursor(i,frames.length))}} onReset={reset} onToggle={()=>{if(playing)setPlaying(false);else{if(last)setPosition(0);setPlaying(true)}}}/>
-  {supported&&<label className="flex items-center gap-2 text-xs"><Volume2 size={15}/><input type="checkbox" checked={voice} onChange={e=>setVoice(e.target.checked)}/>Local voice if available</label>}
+  {localVoice&&<label className="flex items-center gap-2 text-xs"><Volume2 size={15}/><input type="checkbox" checked={voice} onChange={e=>setVoice(e.target.checked)}/>Local voice</label>}
+  <CresnelVoiceSelect profile={profile}/>
   {mode==="experiment"&&<><div className="space-y-3 border-t pt-4"><h4 className="text-sm font-semibold">Try changing the inputs</h4>{demo.controls.map(c=><label key={c.key} className="block text-sm"><span className="flex justify-between"><span>{c.label}</span><strong>{values[c.key]}</strong></span><input className="w-full accent-[#2846c7]" type="range" min={c.min} max={c.max} step={c.step??1} value={values[c.key]} onChange={e=>edit(c.key,Number(e.target.value))}/></label>)}</div>
   <div className="space-y-2 border-t pt-4"><label className="block text-sm font-semibold" htmlFor={demo.id+"-prediction"}>Predict the final output</label><div className="flex flex-wrap gap-2"><input id={demo.id+"-prediction"} className="min-w-0 flex-1 rounded-lg border bg-transparent p-2 text-sm" value={prediction} onChange={e=>{setPrediction(e.target.value);setFeedback("")}}/><button type="button" disabled={!prediction.trim()} className="rounded-lg border px-3 py-2 text-sm disabled:opacity-40" onClick={()=>{const expected=frames[frames.length-1].output;setFeedback(prediction.trim()===expected?"Matches the illustrative trace.":"Compare your prediction with the final trace.");setPlaying(false);setPosition(frames.length-1)}}>Compare</button></div>{feedback&&<p role="status" className="text-sm">{feedback}</p>}</div>
   <button type="button" className="text-sm font-semibold underline" onClick={()=>setShowCode(v=>!v)} aria-expanded={showCode}>{showCode?"Hide":"Show"} {demo.code?"implementation and shortcut":"reasoning and shortcut"}</button>
