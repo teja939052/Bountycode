@@ -5,7 +5,7 @@ from app.middleware.auth import get_current_user
 from app.database import get_session
 from pydantic import BaseModel, Field
 from app.services import question_store
-from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL, preparation_weights, coverage_summary
+from app.services.company_lens import BLUEPRINTS, PLANNED, directory, company_id, role_weights, GENERAL, preparation_weights, coverage_summary, selected_role
 from app.services.skill_taxonomy import all_canonical_ids
 from app.services.daily_planner import daily_planner
 from app.services.formative_progress import project_history
@@ -43,6 +43,7 @@ async def company_lens(company:str,role:str=Query(""),domain:str=Query(""),page:
     bp=BLUEPRINTS.get(key)
     if key!="unified" and not bp and key not in PLANNED:
         raise HTTPException(404,"Unknown company lens")
+    role=selected_role(key,role)
     snapshot=await daily_planner.load_snapshot(str(UUID(str(user["id"]))))
     prefs=snapshot["preferences"]
     language=prefs.get("language") or "python"
@@ -146,8 +147,7 @@ async def company_readiness(company:str,role:str=Query(""),user=Depends(get_curr
     bp=BLUEPRINTS.get(key)
     if key!="unified" and not bp and key not in PLANNED:
         raise HTTPException(404,"Unknown company lens")
-    if bp and not role:
-        role=next(iter(bp.get("hiring_tracks",[])),"")
+    role=selected_role(key,role)
     snapshot=await daily_planner.load_snapshot(str(UUID(str(user["id"]))))
     language=snapshot["preferences"].get("language") or "python"
     if language not in {"c","cpp","python","java"}:

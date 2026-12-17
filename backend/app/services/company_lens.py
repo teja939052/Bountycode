@@ -77,6 +77,18 @@ def ordered_questions(questions, company, weights, language, levels):
         levels.get(q["skill_id"],0),-weights[q["skill_id"]],q["id"]))
 
 
+def selected_role(company, role=""):
+    """Resolve the existing default track without inventing an employer role.
+
+    Explicit choices remain unchanged and are validated by preparation_weights.
+    Unconfigured and unified lenses retain their role-free shared practice mode.
+    """
+    if role:
+        return role
+    bp = BLUEPRINTS.get(company_id(company))
+    return next(iter(bp.get("hiring_tracks", [])), "") if bp else ""
+
+
 def preparation_weights(company, role="", language="python"):
     """Use the same language-scoped canonical lens in prep and timed practice."""
     key = company_id(company)
@@ -86,6 +98,7 @@ def preparation_weights(company, role="", language="python"):
     if language not in LANGUAGES:
         raise ValueError("Unsupported preparation language")
     if bp:
+        role = selected_role(key, role)
         if role not in bp.get("hiring_tracks", []):
             raise ValueError("Select a configured role")
         weights = role_weights(bp, role, key)

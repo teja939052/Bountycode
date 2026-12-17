@@ -110,3 +110,8 @@ Added seven more distinct conceptual families of twenty variants each: digit rev
 ## Final three outcome batches — taxonomy correction (Batch A)
 
 Reconciled the latest 220 draft questions against the existing canonical taxonomy. Corrected eight nonexistent skill bindings to existing competencies rather than adding parallel skills; changed 8 stored batches (160 identities). All 175 earlier generated batches and all question IDs remain unchanged; regenerated all 186 families and found no unknown canonical skill among the 220 recent candidates using the registry sections. This is mechanical taxonomy reconciliation, not semantic approval. Public approval manifest and committed CDN manifest both remain empty; no public approval was manufactured. Full cross-bank/DB/browser release is still unverified.
+
+
+## Final three outcome batches — company navigation consistency (Batch B)
+
+A configured company previously returned a default role from readiness but rejected a role-free preparation or timed-practice request. A shared selected_role policy now resolves the first already-configured track consistently across company lens, readiness, Arena availability and Arena session creation; explicit valid selections remain intact, invalid roles fail closed, planned companies retain shared role-free preparation. Added a regression across configured employers and all supported languages. This is a source-level integration fix, not live certification. Official timed coding round gates remain unchanged. No new employer claims, approvals, assessment evidence or deployment.

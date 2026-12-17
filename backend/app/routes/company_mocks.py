@@ -14,7 +14,7 @@ from sqlalchemy import select
 from app.middleware.auth import get_current_user
 from app.database import get_session
 from app.models.learning import LearningSession, Skill
-from app.services.company_lens import company_id, directory, preparation_weights
+from app.services.company_lens import company_id, directory, preparation_weights, selected_role
 from app.services.company_mock_policy import SIZES, select_questions, remaining_seconds, score_practice, pool_coverage, skill_review
 from app.services.released_assessment import _lock_user
 from app.services.question_store import find, get_grading_question
@@ -147,6 +147,7 @@ async def installed_weights(session, company, role, language, skill_id=""):
 async def availability(company:str, role:str=Query("",max_length=100), language:str=Query("python",max_length=20),
                        user=Depends(get_current_user),session=Depends(get_session)):
     key=company_id(company)
+    role=selected_role(key,role)
     weights=await installed_weights(session,key,role,language)
     items=await find(session=session)
     return {"company":key,"role":role,"language":language,**pool_coverage(items,key,weights,language)}
@@ -160,7 +161,8 @@ async def start(company:str,request:StartPractice,round_name:str|None=Query(None
     company=company_id(company)
     if request.count not in SIZES:
         raise HTTPException(422,"Choose 5, 10 or 20 questions")
-    weights=await installed_weights(session,company,request.role,request.language,request.skill_id)
+    role=selected_role(company,request.role)
+    weights=await installed_weights(session,company,role,request.language,request.skill_id)
     current=await active(user,session)
     if current.get("session_id"):
         return current
@@ -182,7 +184,7 @@ async def start(company:str,request:StartPractice,round_name:str|None=Query(None
     stamp=now()
     row=LearningSession(user_id=uid(user),lesson_id=PREFIX+str(uuid4()),content_version=VERSION,
         state=STATE,current_step_index=0,step_results={"answers":{}},submissions=[],hints_used={},
-        simulation_states={**exposure,"company":company,"role":request.role,"language":request.language,
+        simulation_states={**exposure,"company":company,"role":role,"language":request.language,
             "bindings":bindings,"focus_skill":request.skill_id,"ends_at":(stamp+timedelta(minutes=SIZES[request.count])).isoformat()},
         max_retries_per_step=1,completed=False)
     session.add(row)

@@ -65,3 +65,23 @@ def test_coverage_excludes_unmeasured_and_outside_language():
     report=coverage_summary({"x":1,"y":1},{"x","other"},{"x":5,"y":5,"other":5})
     assert report["measured_skills"]==1 and report["mastered_skills"]==1
     assert report["measurement_coverage"]==.5
+
+
+def test_default_track_consistent_across_company_prep_and_arena():
+    from app.services.company_lens import selected_role, preparation_weights, PLANNED, LANGUAGES
+    for company, blueprint in BLUEPRINTS.items():
+        tracks = blueprint.get("hiring_tracks", [])
+        if not tracks:
+            continue
+        expected = tracks[0]
+        assert selected_role(company) == expected
+        for language in LANGUAGES:
+            assert preparation_weights(company, "", language) == preparation_weights(company, expected, language)
+        for explicit in tracks:
+            assert selected_role(company, explicit) == explicit
+        with pytest.raises(ValueError):
+            preparation_weights(company, "invented-track")
+    for company in [*PLANNED, "unified"]:
+        assert selected_role(company) == ""
+        assert preparation_weights(company)
+    assert selected_role("TCS") == selected_role("tcs_nqt")
