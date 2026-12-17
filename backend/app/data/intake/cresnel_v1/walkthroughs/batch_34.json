@@ -1,0 +1,3851 @@
+{
+  "schema": 1,
+  "source_blob": "2a04363ccf18f36919994e063260cf4f83651509",
+  "source_batch": 34,
+  "family": "parametric:bfs-distance",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "items": [
+    {
+      "id": "bc-g20-param-bfs-distance-001",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "3"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 2"
+              },
+              {
+                "label": "queue",
+                "value": "1, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-002",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "4"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—3"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 3"
+              },
+              {
+                "label": "queue",
+                "value": "1, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "3, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "4"
+              },
+              {
+                "label": "queue",
+                "value": "2, 4"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "4"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-003",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "5"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—4"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 4"
+              },
+              {
+                "label": "queue",
+                "value": "1, 4"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "4, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "3, 5"
+              },
+              {
+                "label": "queue",
+                "value": "2, 3, 5"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 5"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "3"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "5"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "empty"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-004",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "6"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—5"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 5"
+              },
+              {
+                "label": "queue",
+                "value": "1, 5"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "5, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "4, 6"
+              },
+              {
+                "label": "queue",
+                "value": "2, 4, 6"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "4, 6, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "4"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "6, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-005",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "7"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—6"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 6"
+              },
+              {
+                "label": "queue",
+                "value": "1, 6"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "6, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "5, 7"
+              },
+              {
+                "label": "queue",
+                "value": "2, 5, 7"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "5, 7, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "5"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "4"
+              },
+              {
+                "label": "queue",
+                "value": "7, 3, 4"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 4"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-006",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "8"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—7"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 7"
+              },
+              {
+                "label": "queue",
+                "value": "1, 7"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "7, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "6, 8"
+              },
+              {
+                "label": "queue",
+                "value": "2, 6, 8"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "6, 8, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "6"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "5"
+              },
+              {
+                "label": "queue",
+                "value": "8, 3, 5"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 5"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-007",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "9"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—8"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 8"
+              },
+              {
+                "label": "queue",
+                "value": "1, 8"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "8, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "7, 9"
+              },
+              {
+                "label": "queue",
+                "value": "2, 7, 9"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "7, 9, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "7"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "6"
+              },
+              {
+                "label": "queue",
+                "value": "9, 3, 6"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 6"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-008",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "10"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—9"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 9"
+              },
+              {
+                "label": "queue",
+                "value": "1, 9"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "9, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "8, 10"
+              },
+              {
+                "label": "queue",
+                "value": "2, 8, 10"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "8, 10, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "8"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "7"
+              },
+              {
+                "label": "queue",
+                "value": "10, 3, 7"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 7"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-009",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "11"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—10"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 10"
+              },
+              {
+                "label": "queue",
+                "value": "1, 10"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "10, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "9, 11"
+              },
+              {
+                "label": "queue",
+                "value": "2, 9, 11"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "9, 11, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "9"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "8"
+              },
+              {
+                "label": "queue",
+                "value": "11, 3, 8"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 8"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-010",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "12"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—11"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 11"
+              },
+              {
+                "label": "queue",
+                "value": "1, 11"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "11, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "10, 12"
+              },
+              {
+                "label": "queue",
+                "value": "2, 10, 12"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "10, 12, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "10"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "9"
+              },
+              {
+                "label": "queue",
+                "value": "12, 3, 9"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 9"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-011",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "13"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—12"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 12"
+              },
+              {
+                "label": "queue",
+                "value": "1, 12"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "12, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "11, 13"
+              },
+              {
+                "label": "queue",
+                "value": "2, 11, 13"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "11, 13, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "11"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "10"
+              },
+              {
+                "label": "queue",
+                "value": "13, 3, 10"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 10"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-012",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "14"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—13"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 13"
+              },
+              {
+                "label": "queue",
+                "value": "1, 13"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "13, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "12, 14"
+              },
+              {
+                "label": "queue",
+                "value": "2, 12, 14"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "12, 14, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "12"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "11"
+              },
+              {
+                "label": "queue",
+                "value": "14, 3, 11"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 11"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-013",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "15"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—14"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 14"
+              },
+              {
+                "label": "queue",
+                "value": "1, 14"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "14, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "13, 15"
+              },
+              {
+                "label": "queue",
+                "value": "2, 13, 15"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "13, 15, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "13"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "12"
+              },
+              {
+                "label": "queue",
+                "value": "15, 3, 12"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 12"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-014",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "16"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—15"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 15"
+              },
+              {
+                "label": "queue",
+                "value": "1, 15"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "15, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "14, 16"
+              },
+              {
+                "label": "queue",
+                "value": "2, 14, 16"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "14, 16, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "14"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "13"
+              },
+              {
+                "label": "queue",
+                "value": "16, 3, 13"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 13"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-015",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "17"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—16"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 16"
+              },
+              {
+                "label": "queue",
+                "value": "1, 16"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "16, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "15, 17"
+              },
+              {
+                "label": "queue",
+                "value": "2, 15, 17"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "15, 17, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "15"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "14"
+              },
+              {
+                "label": "queue",
+                "value": "17, 3, 14"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 14"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-016",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "18"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—17"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 17"
+              },
+              {
+                "label": "queue",
+                "value": "1, 17"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "17, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "16, 18"
+              },
+              {
+                "label": "queue",
+                "value": "2, 16, 18"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "16, 18, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "16"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "15"
+              },
+              {
+                "label": "queue",
+                "value": "18, 3, 15"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 15"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-017",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "19"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—18"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 18"
+              },
+              {
+                "label": "queue",
+                "value": "1, 18"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "18, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "17, 19"
+              },
+              {
+                "label": "queue",
+                "value": "2, 17, 19"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "17, 19, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "17"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "16"
+              },
+              {
+                "label": "queue",
+                "value": "19, 3, 16"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 16"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-018",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "20"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—19"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 19"
+              },
+              {
+                "label": "queue",
+                "value": "1, 19"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "19, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "18, 20"
+              },
+              {
+                "label": "queue",
+                "value": "2, 18, 20"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "18, 20, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "18"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "17"
+              },
+              {
+                "label": "queue",
+                "value": "20, 3, 17"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 17"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-019",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "21"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—20"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 20"
+              },
+              {
+                "label": "queue",
+                "value": "1, 20"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "20, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "19, 21"
+              },
+              {
+                "label": "queue",
+                "value": "2, 19, 21"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "19, 21, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "19"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "18"
+              },
+              {
+                "label": "queue",
+                "value": "21, 3, 18"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 18"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-bfs-distance-020",
+      "proposed_practice_walkthrough": {
+        "version": "practice-walkthrough-v1",
+        "review_status": "UNVERIFIED",
+        "title": "Work through bfs distance",
+        "answer": "2",
+        "frames": [
+          {
+            "layout": "relation",
+            "caption": "Read the given inputs. This is an authored reasoning model.",
+            "cells": [
+              {
+                "label": "Chain length",
+                "value": "22"
+              },
+              {
+                "label": "Shortcut",
+                "value": "0—21"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "0"
+              },
+              {
+                "label": "distance",
+                "value": "0"
+              },
+              {
+                "label": "discovered",
+                "value": "1, 21"
+              },
+              {
+                "label": "queue",
+                "value": "1, 21"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "1"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "2"
+              },
+              {
+                "label": "queue",
+                "value": "21, 2"
+              },
+              {
+                "label": "targetDistance",
+                "value": "unknown"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "21"
+              },
+              {
+                "label": "distance",
+                "value": "1"
+              },
+              {
+                "label": "discovered",
+                "value": "20, 22"
+              },
+              {
+                "label": "queue",
+                "value": "2, 20, 22"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "2"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "3"
+              },
+              {
+                "label": "queue",
+                "value": "20, 22, 3"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "20"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "19"
+              },
+              {
+                "label": "queue",
+                "value": "22, 3, 19"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Expand the next FIFO vertex and discover unvisited neighbors.",
+            "cells": [
+              {
+                "label": "vertex",
+                "value": "22"
+              },
+              {
+                "label": "distance",
+                "value": "2"
+              },
+              {
+                "label": "discovered",
+                "value": "empty"
+              },
+              {
+                "label": "queue",
+                "value": "3, 19"
+              },
+              {
+                "label": "targetDistance",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "layout": "relation",
+            "caption": "Edge case to remember: If the target is unreachable its distance remains unset; weighted shortest paths need another algorithm.",
+            "cells": [
+              {
+                "label": "answer",
+                "value": "2"
+              }
+            ]
+          }
+        ],
+        "complexity": {
+          "time": "O(V+E)",
+          "space": "O(V)",
+          "assumptions": "Adjacency lists, unweighted graph, queue with head index."
+        }
+      }
+    }
+  ]
+}
