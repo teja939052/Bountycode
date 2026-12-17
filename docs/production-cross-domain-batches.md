@@ -8,7 +8,7 @@ All generated candidates stay unpublished until human review and exact-version a
 | Batch | Workstream | Exit evidence | Status |
 | --- | --- | --- | --- |
 | 12 | Cross-domain question intake and coverage | Deterministic reproduction; unique IDs; existing intake unchanged; domain inventory audit | Implemented, full tests pending |
-| 13 | C, C++, Python, Java and pseudocode | Prerequisite-ordered lessons, runnable examples, misconception mappings and fresh checks | Pending |
+| 13 | C, C++, Python, Java and pseudocode | Prerequisite-ordered lessons, runnable examples, misconception mappings and fresh checks | Partial: 7 source-bound drafts/labs, 120 formative candidates; independent checks and broader coverage pending |
 | 14 | DSA and pattern progression | Arrays, strings, hashing, two pointers, windows, search, recursion, stacks, trees, graphs, greedy and DP; tests and trace parity | Pending |
 | 15 | Quantitative, reasoning and verbal | Worked calculations, constrained scenarios, comprehension, explanation and review | Pending |
 | 16 | SQL, DBMS, OS, networks, architecture and software engineering | Query/data/state models, concrete examples, validated checks | Pending |
@@ -44,3 +44,7 @@ Run the repository's canonical frontend build/typecheck/unit and native tests, b
 PostgreSQL release runner, compiler host package and browser gates, and verified authenticated student
 journey. Record command, commit, environment and observed outcome. No GitHub Actions consumption
 without explicit authorization. Keep production untouched until release evidence and approval.
+
+## Batch 13 evidence
+
+Seven source-bound lesson drafts use the existing seven-phase Cresnel adapter and shared visual frame model. Six native code examples and their six manually extracted transfer variants passed local output comparisons; the pseudocode model is illustrative, not native execution. The seven model defaults and 43 control endpoint cases were checked by executing the model logic without its TypeScript annotations, not by a full frontend build. The new 120 questions remain formative, unpublished candidates. Computational thinking gains one practice family; full CT curriculum review is still pending. Misconception hypotheses are authored repair suggestions, not validated diagnostic evidence. No publication approval is issued.

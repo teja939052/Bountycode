@@ -5,7 +5,7 @@ from app.content.lesson_public import public_lesson_content
 
 def test_golden_catalogue_uses_existing_ids_and_private_formative_keys():
     candidates = load_candidates()
-    assert len(candidates) == 20
+    assert len(candidates) == 27
     for slug, raw in candidates.items():
         assert raw["lesson_id"] == slug
         assert raw["trust_status"] == "UNVERIFIED"
@@ -40,3 +40,18 @@ def test_preserves_authored_prerequisites_and_reviewable_skill_correction():
     assert candidates["cpp.stl.vector.01"]["source_skill_id"] == "cpp.fundamentals"
     assert "cpp.vectors" in candidates["cpp.stl.vector.01"]["prerequisites"]
     assert "java.classes.objects.02" in candidates["java.methods.01"]["prerequisites"]
+
+
+def test_programming_foundations_are_exact_source_bound_and_formative():
+    expected = ["c.structs.definition.01","cpp.stl.map.01","python.variables.types.01","python.collections.lists.01","python.collections.dicts.01","java.interfaces.01","pseudocode.tracing.01"]
+    candidates = load_candidates()
+    for slug in expected:
+        raw = candidates[slug]
+        assert raw["trust_status"] == "UNVERIFIED"
+        assert raw["publication_status"] == "UNPUBLISHED"
+        assert raw["xp_reward"] == 0 and raw["mode"] == "formative"
+        assert [s["cresnel_phase"] for s in raw["steps"]] == [
+            "feel", "discover", "predict", "build", "break", "transfer", "return"]
+        assert raw["steps"][3]["cresnel_lab"] is True
+        assert raw["steps"][2]["prompt"] != raw["assessment"]["questions"][0]["prompt"]
+        assert "correct_index" not in str(public_lesson_content(raw))
