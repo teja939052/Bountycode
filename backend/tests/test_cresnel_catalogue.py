@@ -121,3 +121,29 @@ def test_application_depth_drafts_bind_only_implemented_labs():
         assert row["publication_status"] == "UNPUBLISHED"
         assert row["steps"][2]["prompt"] != row["assessment"]["questions"][0]["prompt"]
         assert bool(row["steps"][3].get("cresnel_lab")) == is_lab
+
+
+def test_java_transfer_programs_survive_canonical_student_projection():
+    import json
+    from app.content.cresnel_catalogue import ROOT, INTAKE
+    from app.content.cresnel_review import project_draft, git_blob_hash
+    doc = json.loads((ROOT / INTAKE / "batch_001_java.json").read_text(encoding="utf-8"))
+    rows = load_candidates()
+    assert len(doc["lessons"]) == 5
+    for draft in doc["lessons"]:
+        slug = draft["base_lesson_id"]
+        row = rows[slug]
+        transfer = row["steps"][5]
+        assert transfer["cresnel_phase"] == "transfer"
+        assert transfer["code"] == draft["formative_transfer"]["code"]
+        assert transfer["language"] == "java"
+        assert transfer["step_type"] == "explain"
+        assert row["mode"] == "formative" and row["xp_reward"] == 0
+        assert row["publication_status"] == "UNPUBLISHED"
+        public = public_lesson_content(row)
+        assert public["steps"][5]["code"] == transfer["code"]
+        assert "correct_index" not in str(public)
+        raw = (ROOT / "content/lesson_packages" / (slug + ".json")).read_bytes()
+        package = json.loads(raw)
+        bad = {**draft, "formative_transfer": {**draft["formative_transfer"], "scored": True}}
+        assert project_draft(bad, package, git_blob_hash(raw)) is None
