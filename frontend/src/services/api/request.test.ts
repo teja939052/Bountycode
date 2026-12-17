@@ -122,3 +122,16 @@ describe("requestWithRetry error surfacing", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("session boundaries",()=>{
+ it("never replays a mutating request after a 401",async()=>{
+  const mock=vi.fn().mockResolvedValue(jsonResponse(401,{detail:"Expired"}));vi.stubGlobal("fetch",mock);
+  try{await expect(requestWithRetry("/api/v1/test",{method:"POST",body:"{}"})).rejects.toThrow("Expired");expect(mock).toHaveBeenCalledTimes(1)}finally{vi.unstubAllGlobals()}
+ });
+ it("discards a delayed response after invalidation even with the same token",async()=>{
+  const {invalidateApiSession}=await import("./request");
+  let complete!:(r:Response)=>void;
+  vi.stubGlobal("fetch",vi.fn().mockImplementation(()=>new Promise(resolve=>{complete=resolve})));
+  try{const pending=requestWithRetry("/api/v1/test",{method:"POST"});const result=expect(pending).rejects.toThrow("Session changed");invalidateApiSession();complete(jsonResponse(200,{value:1}));await result}finally{vi.unstubAllGlobals()}
+ });
+});

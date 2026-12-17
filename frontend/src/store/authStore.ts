@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { authApi } from "../services/api/auth.ts";
-import { API_BASE, setAuthToken } from "../services/api/request.ts";
+import { API_BASE, setAuthToken, invalidateApiSession } from "../services/api/request.ts";
 import { isSupabaseAuth, hasSupabaseSession, getSupabaseAccessToken, syncAppProfile } from "../services/auth/supabaseClient";
 import type { AuthUser } from "../services/api/types.ts";
 
@@ -11,6 +11,7 @@ export interface AuthState {
   logout: () => Promise<void>;
   loadUser: () => Promise<void>;
   refreshToken: () => Promise<void>;
+  invalidateSession: () => void;
 }
 
 let pendingLoad:Promise<void>|null=null;
@@ -19,8 +20,10 @@ const useAuthStore = create<AuthState>((set) => ({
   user: null,
   loading: true,
 
+  invalidateSession:()=>{authEpoch++;pendingLoad=null;invalidateApiSession();setAuthToken(null);set({user:null,loading:true});},
+
   setAuth: (user, token) => {
-    authEpoch++;pendingLoad=null;
+    authEpoch++;pendingLoad=null;invalidateApiSession();
     set({ user, loading: false });
     if (token) {
       setAuthToken(token);
@@ -28,14 +31,11 @@ const useAuthStore = create<AuthState>((set) => ({
   },
 
   logout: async () => {
-    authEpoch++;pendingLoad=null;
-    try {
-      await authApi.logout();
-    } catch {
-      // cookie may already be gone
-    }
-    set({ user: null, loading: false });
+    authEpoch++;pendingLoad=null;invalidateApiSession();
+    const pending=authApi.logout();
     setAuthToken(null);
+    set({user:null,loading:false});
+    try{await pending}catch{/* local state is already cleared */}
   },
 
   loadUser: () => {
@@ -75,8 +75,11 @@ const useAuthStore = create<AuthState>((set) => ({
   },
 
   refreshToken: async () => {
+    const epoch=authEpoch;
+    const current=()=>epoch===authEpoch;
     if (isSupabaseAuth || hasSupabaseSession()) {
       const token = await getSupabaseAccessToken(true);
+      if(!current())throw Error("Session changed");
       if (!token) throw new Error("Session expired");
       setAuthToken(token);
       return;
@@ -88,10 +91,10 @@ const useAuthStore = create<AuthState>((set) => ({
       });
       if (!res.ok) throw new Error("Refresh failed");
       const data = await res.json();
+      if(!current())throw Error("Session changed");
       setAuthToken(typeof data.token === "string" ? data.token : null);
     } catch {
-      setAuthToken(null);
-      set({ user: null, loading: false });
+      if(current()){setAuthToken(null);set({ user: null, loading: false });}
       throw new Error("Session expired");
     }
   },
