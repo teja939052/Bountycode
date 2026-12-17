@@ -5,7 +5,7 @@ from app.content.lesson_public import public_lesson_content
 
 def test_golden_catalogue_uses_existing_ids_and_private_formative_keys():
     candidates = load_candidates()
-    assert len(candidates) == 56
+    assert len(candidates) == 63
     for slug, raw in candidates.items():
         assert raw["lesson_id"] == slug
         assert raw["trust_status"] == "UNVERIFIED"
@@ -88,3 +88,19 @@ def test_core_cs_stories_are_formative_and_source_bound():
         assert raw["mode"] == "formative" and raw["xp_reward"] == 0
         assert raw["steps"][3]["cresnel_lab"] is True
         assert "correct_index" not in str(public_lesson_content(raw))
+
+
+def test_depth_curriculum_uses_source_specific_skill_mappings_and_labs():
+    candidates = load_candidates()
+    expected = {"dsa.sorting.bubble.01": "dsa.sorting", "dsa.graph.dfs.01": "dsa.graph",
+                "dsa.backtracking.01": "dsa.backtracking", "sql.normalization.01": "sql.normalization",
+                "sql.indexes.01": "sql.indexes", "aptitude.averages.01": "aptitude.quantitative",
+                "reasoning.blood_relations.01": "reasoning.blood_relations"}
+    for slug, skill in expected.items():
+        row = candidates[slug]
+        assert row["skill_id"] == skill
+        assert row["trust_status"] == "UNVERIFIED"
+        assert row["publication_status"] == "UNPUBLISHED"
+        assert row["mode"] == "formative"
+        assert row["steps"][3]["cresnel_lab"] is True
+        assert row["steps"][2]["prompt"] != row["assessment"]["questions"][0]["prompt"]
