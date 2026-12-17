@@ -6,6 +6,15 @@ function valueText(value){
  if(Array.isArray(value)&&value.length<=20&&value.every(v=>v===null||["string","number","boolean"].includes(typeof v)))return JSON.stringify(value).slice(0,180);
  return "[unsupported value]";
 }
+function sourceStructure(raw,line,lineCount){
+ if(!raw||typeof raw!=="object"||Array.isArray(raw)||line===null)return undefined;
+ const {depth,end_line,parent_line,parent_kind}=raw;
+ if(!Number.isSafeInteger(depth)||depth<0||depth>500||!Number.isSafeInteger(end_line)||end_line<line||end_line>lineCount)return undefined;
+ if(depth===0){
+  if(parent_line!==null||parent_kind!==null)return undefined;
+ }else if(!Number.isSafeInteger(parent_line)||parent_line<1||parent_line>line||typeof parent_kind!=="string"||!parent_kind.trim())return undefined;
+ return {depth,endLine:end_line,parentLine:parent_line,parentKind:parent_kind===null?null:clean(parent_kind,80)};
+}
 export function normalizeTrace(raw,lineCount){
  const empty=(message,kind="unavailable")=>({kind,steps:[],output:null,message,source:"unavailable"});
  if(!raw||typeof raw!=="object")return empty("Trace response unavailable.");
@@ -27,7 +36,8 @@ export function normalizeTrace(raw,lineCount){
   const line=Number.isInteger(s.line)&&s.line>=1&&s.line<=lineCount?s.line:null;
   const vars=s.variables??s.vars;
   const cells=!staticAnalysis&&vars&&typeof vars==="object"&&!Array.isArray(vars)?Object.entries(vars).slice(0,12).map(([label,v])=>({label:label.slice(0,80),value:valueText(v)})):[];
-  steps.push({line,action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells});
+  const structure=staticAnalysis?sourceStructure(s.source_structure,line,lineCount):undefined;
+  steps.push({line,action:clean(s.action)||clean(s.explanation)||"Trace event",explanation:clean(s.explanation),cells,...(structure?{structure}:{})});
  }
  const complete=recorded&&raw.complete===true&&raw.truncated!==true&&raw.steps.length<=200;
  return {kind:recorded?"recorded":staticAnalysis?"static":"illustrative",source:raw.source,steps,
