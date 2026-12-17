@@ -196,7 +196,7 @@ export default function Compiler(props:CompilerProps={}){
  return <CompilerSession key={JSON.stringify([owner,props.problemId??null])} {...props} owner={owner}/>;
 }
 function CompilerSession({problemId,problem,owner}:CompilerProps&{owner:string|null}){
-  const CodeCache=useMemo(()=>createCodeCache({owner,storage:typeof localStorage==="undefined"?null:localStorage,currentOwner:()=>useAuthStore.getState().user?.id??null}),[owner]);
+  const CodeCache=useMemo(()=>{let storage:Storage|null=null;try{storage=window.localStorage}catch{/* restricted browsing */}return createCodeCache({owner,storage,currentOwner:()=>useAuthStore.getState().user?.id??null})},[owner]);
   const isProblemMode = Boolean(problemId);
   const langs = isProblemMode ? PROBLEM_LANGUAGES : LANGUAGES;
 

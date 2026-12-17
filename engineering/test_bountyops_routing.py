@@ -36,6 +36,7 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(steps[1][1][-1], 'scripts/pages-proxy.test.mjs')
         self.assertEqual(steps[-1][1][-2:], ['--exclude', 'src/labs.test.mjs'])
         self.assertIn('--pool=forks', steps[-1][1])
+        self.assertEqual(steps[-1][1][:4], ['npm','run','test:unit','--'])
         self.assertNotIn('scripts/pages-proxy.test.mjs', steps[-1][1])
 
     def test_unknown_stays_in_vitest(self):

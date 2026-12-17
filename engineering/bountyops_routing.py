@@ -51,7 +51,7 @@ def frontend_steps(plan, frontend, timeout):
     """One native process per file; all other src tests remain in Vitest."""
     if plan['blocked']:
         return [('frontend-tests', [], frontend, timeout, False)]
-    argv = ['npm', 'test', '--', '--maxWorkers=1', '--pool=forks']
+    argv = ['npm', 'run', 'test:unit', '--', '--maxWorkers=1', '--pool=forks']
     for name in plan['node']:
         if name.startswith('src/'):
             argv.extend(['--exclude', name])

@@ -41,7 +41,12 @@ BACKEND = ('tests/test_preparation_schedule.py', 'tests/test_planner_progression
            'tests/test_prerequisite_graph.py', 'tests/test_health_readiness.py',
            'tests/test_evidence_aggregate.py',
            'tests/test_bountyops_restored_exports.py',
-           'tests/test_bountyops_assessment_middleware.py')
+           'tests/test_bountyops_assessment_middleware.py',
+           'tests/test_cresnel_catalogue.py', 'tests/test_static_code_analysis.py',
+           'tests/test_company_mock_policy.py', 'tests/test_company_lens.py',
+           'tests/test_repair_route_matching.py', 'tests/test_cognitive_checks.py',
+           'tests/test_cognitive_protocol.py', 'tests/test_repair_resume_policy.py',
+           'tests/test_placement_coverage_audit.py')
 POSTGRES = ('tests/test_independent_assessment_postgres.py',
             'tests/test_foundation_planner_postgres.py',
             'tests/test_bountyops_analytics_rollups.py',
@@ -178,6 +183,7 @@ def verify(audit=False, frontend_timeout=300, frontend_only=False, *, output=Non
     print_plan(plan)
     steps = [] if frontend_only else [
         ('backend-compile', [sys.executable, '-m', 'compileall', 'app/', '-q'], backend, 120, True),
+        ('backend-node-intake', ['node', '--test', '--test-concurrency=1', '--test-reporter=tap', 'scripts/golden_parametric.test.mjs'], backend, 120, True),
         ('backend-baseline', [sys.executable, '-m', 'pytest', '-q', *BACKEND], backend, 300, safe),
         ('postgres-journeys', [sys.executable, '-m', 'pytest', '-q', *POSTGRES], backend, 600, safe),
     ]
@@ -192,9 +198,9 @@ def verify(audit=False, frontend_timeout=300, frontend_only=False, *, output=Non
             if allowed:
                 step_env = env if cwd == backend else {k: v for k, v in env.items() if k not in ('SUPABASE_DB_URL', 'REDIS_URL')}
                 result = execute(name, argv, cwd, run / (name + '.log'), timeout, step_env)
-                if result['status'] in ('PASS', 'FAIL') and (name.startswith('frontend-node-') or name in ('frontend-tests', 'npm-audit', 'npm-production-audit')):
+                if result['status'] in ('PASS', 'FAIL') and (name.startswith('frontend-node-') or name in ('backend-node-intake', 'frontend-tests', 'npm-audit', 'npm-production-audit')):
                     raw = (run / (name + '.log')).read_text(encoding='utf-8', errors='replace')
-                    if name.startswith('frontend-node-'):
+                    if name.startswith('frontend-node-') or name == 'backend-node-intake':
                         evidence = native_summary(raw, argv[-1])
                         result['test_file'] = argv[-1]
                         result['test_summary'] = evidence
