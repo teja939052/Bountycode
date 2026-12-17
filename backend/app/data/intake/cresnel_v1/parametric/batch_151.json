@@ -1,0 +1,3728 @@
+{
+  "schema_version": 1,
+  "batch": 151,
+  "family": "parametric:tree-root-to-leaf-sum",
+  "release_status": "UNVERIFIED_UNPUBLISHED",
+  "questions": [
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-001",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 1; left 4 has leaves 3 and 1; right 2 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "9",
+        "5",
+        "3",
+        "10"
+      ],
+      "correct_index": 0,
+      "correct_answer": "9",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "1"
+            },
+            {
+              "label": "Left",
+              "value": "4"
+            },
+            {
+              "label": "Right",
+              "value": "2"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "1"
+              },
+              {
+                "label": "Left",
+                "value": "4"
+              },
+              {
+                "label": "Right",
+                "value": "2"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 1; left 4 has leaves 3 and 1; right 2 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 1; left 4 has leaves 3 and 1; right 2 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "9",
+                    "5",
+                    "3",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "8, 6, 9"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 2; left 5 has leaves 3 and 1; right 3 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 2; left 5 has leaves 3 and 1; right 3 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "7",
+                    "5",
+                    "12",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "10, 8, 11"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-002",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 2; left 5 has leaves 3 and 1; right 3 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "7",
+        "5",
+        "12",
+        "11"
+      ],
+      "correct_index": 3,
+      "correct_answer": "11",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "2"
+            },
+            {
+              "label": "Left",
+              "value": "5"
+            },
+            {
+              "label": "Right",
+              "value": "3"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "2"
+              },
+              {
+                "label": "Left",
+                "value": "5"
+              },
+              {
+                "label": "Right",
+                "value": "3"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 2; left 5 has leaves 3 and 1; right 3 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 2; left 5 has leaves 3 and 1; right 3 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "7",
+                    "5",
+                    "12",
+                    "11"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "10, 8, 11"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 3; left 6 has leaves 3 and 1; right 4 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 3; left 6 has leaves 3 and 1; right 4 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "7",
+                    "14",
+                    "13",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "12, 10, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-003",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 3; left 6 has leaves 3 and 1; right 4 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "7",
+        "14",
+        "13",
+        "9"
+      ],
+      "correct_index": 2,
+      "correct_answer": "13",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "3"
+            },
+            {
+              "label": "Left",
+              "value": "6"
+            },
+            {
+              "label": "Right",
+              "value": "4"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "3"
+              },
+              {
+                "label": "Left",
+                "value": "6"
+              },
+              {
+                "label": "Right",
+                "value": "4"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 3; left 6 has leaves 3 and 1; right 4 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "3"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 3; left 6 has leaves 3 and 1; right 4 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "7",
+                    "14",
+                    "13",
+                    "9"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "12, 10, 13"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "13"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 4; left 7 has leaves 3 and 1; right 5 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 4; left 7 has leaves 3 and 1; right 5 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "16",
+                    "15",
+                    "11",
+                    "9"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "14, 12, 15"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-004",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 4; left 7 has leaves 3 and 1; right 5 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "16",
+        "15",
+        "11",
+        "9"
+      ],
+      "correct_index": 1,
+      "correct_answer": "15",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "4"
+            },
+            {
+              "label": "Left",
+              "value": "7"
+            },
+            {
+              "label": "Right",
+              "value": "5"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "4"
+              },
+              {
+                "label": "Left",
+                "value": "7"
+              },
+              {
+                "label": "Right",
+                "value": "5"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 4; left 7 has leaves 3 and 1; right 5 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 4; left 7 has leaves 3 and 1; right 5 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "16",
+                    "15",
+                    "11",
+                    "9"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "14, 12, 15"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "15"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 5; left 8 has leaves 3 and 1; right 6 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 5; left 8 has leaves 3 and 1; right 6 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "17",
+                    "13",
+                    "11",
+                    "18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "16, 14, 17"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-005",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 5; left 8 has leaves 3 and 1; right 6 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "17",
+        "13",
+        "11",
+        "18"
+      ],
+      "correct_index": 0,
+      "correct_answer": "17",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "5"
+            },
+            {
+              "label": "Left",
+              "value": "8"
+            },
+            {
+              "label": "Right",
+              "value": "6"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "5"
+              },
+              {
+                "label": "Left",
+                "value": "8"
+              },
+              {
+                "label": "Right",
+                "value": "6"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 5; left 8 has leaves 3 and 1; right 6 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "5"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 5; left 8 has leaves 3 and 1; right 6 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "17",
+                    "13",
+                    "11",
+                    "18"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "16, 14, 17"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "17"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 6; left 9 has leaves 3 and 1; right 7 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 6; left 9 has leaves 3 and 1; right 7 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "15",
+                    "13",
+                    "20",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "18, 16, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-006",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 6; left 9 has leaves 3 and 1; right 7 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "15",
+        "13",
+        "20",
+        "19"
+      ],
+      "correct_index": 3,
+      "correct_answer": "19",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "6"
+            },
+            {
+              "label": "Left",
+              "value": "9"
+            },
+            {
+              "label": "Right",
+              "value": "7"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "6"
+              },
+              {
+                "label": "Left",
+                "value": "9"
+              },
+              {
+                "label": "Right",
+                "value": "7"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 6; left 9 has leaves 3 and 1; right 7 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "6"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 6; left 9 has leaves 3 and 1; right 7 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "15",
+                    "13",
+                    "20",
+                    "19"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "18, 16, 19"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "19"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 7; left 10 has leaves 3 and 1; right 8 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 7; left 10 has leaves 3 and 1; right 8 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "15",
+                    "22",
+                    "21",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "20, 18, 21"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-007",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 7; left 10 has leaves 3 and 1; right 8 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "15",
+        "22",
+        "21",
+        "17"
+      ],
+      "correct_index": 2,
+      "correct_answer": "21",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "7"
+            },
+            {
+              "label": "Left",
+              "value": "10"
+            },
+            {
+              "label": "Right",
+              "value": "8"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "7"
+              },
+              {
+                "label": "Left",
+                "value": "10"
+              },
+              {
+                "label": "Right",
+                "value": "8"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 7; left 10 has leaves 3 and 1; right 8 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "7"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 7; left 10 has leaves 3 and 1; right 8 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "15",
+                    "22",
+                    "21",
+                    "17"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "20, 18, 21"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "21"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 8; left 11 has leaves 3 and 1; right 9 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 8; left 11 has leaves 3 and 1; right 9 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "24",
+                    "23",
+                    "19",
+                    "17"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "22, 20, 23"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-008",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 8; left 11 has leaves 3 and 1; right 9 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "24",
+        "23",
+        "19",
+        "17"
+      ],
+      "correct_index": 1,
+      "correct_answer": "23",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "8"
+            },
+            {
+              "label": "Left",
+              "value": "11"
+            },
+            {
+              "label": "Right",
+              "value": "9"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "8"
+              },
+              {
+                "label": "Left",
+                "value": "11"
+              },
+              {
+                "label": "Right",
+                "value": "9"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 8; left 11 has leaves 3 and 1; right 9 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "8"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 8; left 11 has leaves 3 and 1; right 9 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "24",
+                    "23",
+                    "19",
+                    "17"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "22, 20, 23"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "23"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 9; left 12 has leaves 3 and 1; right 10 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 9; left 12 has leaves 3 and 1; right 10 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "25",
+                    "21",
+                    "19",
+                    "26"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "24, 22, 25"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-009",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 9; left 12 has leaves 3 and 1; right 10 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "25",
+        "21",
+        "19",
+        "26"
+      ],
+      "correct_index": 0,
+      "correct_answer": "25",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "9"
+            },
+            {
+              "label": "Left",
+              "value": "12"
+            },
+            {
+              "label": "Right",
+              "value": "10"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "9"
+              },
+              {
+                "label": "Left",
+                "value": "12"
+              },
+              {
+                "label": "Right",
+                "value": "10"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 9; left 12 has leaves 3 and 1; right 10 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "9"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 9; left 12 has leaves 3 and 1; right 10 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "25",
+                    "21",
+                    "19",
+                    "26"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "24, 22, 25"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 10; left 13 has leaves 3 and 1; right 11 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 10; left 13 has leaves 3 and 1; right 11 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "23",
+                    "21",
+                    "28",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "26, 24, 27"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-010",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 10; left 13 has leaves 3 and 1; right 11 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "23",
+        "21",
+        "28",
+        "27"
+      ],
+      "correct_index": 3,
+      "correct_answer": "27",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "10"
+            },
+            {
+              "label": "Left",
+              "value": "13"
+            },
+            {
+              "label": "Right",
+              "value": "11"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "10"
+              },
+              {
+                "label": "Left",
+                "value": "13"
+              },
+              {
+                "label": "Right",
+                "value": "11"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 10; left 13 has leaves 3 and 1; right 11 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "10"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 10; left 13 has leaves 3 and 1; right 11 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "23",
+                    "21",
+                    "28",
+                    "27"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "26, 24, 27"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "27"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 11; left 14 has leaves 3 and 1; right 12 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 11; left 14 has leaves 3 and 1; right 12 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "23",
+                    "30",
+                    "29",
+                    "25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "28, 26, 29"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-011",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 11; left 14 has leaves 3 and 1; right 12 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "23",
+        "30",
+        "29",
+        "25"
+      ],
+      "correct_index": 2,
+      "correct_answer": "29",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "11"
+            },
+            {
+              "label": "Left",
+              "value": "14"
+            },
+            {
+              "label": "Right",
+              "value": "12"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "11"
+              },
+              {
+                "label": "Left",
+                "value": "14"
+              },
+              {
+                "label": "Right",
+                "value": "12"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 11; left 14 has leaves 3 and 1; right 12 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "11"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 11; left 14 has leaves 3 and 1; right 12 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "23",
+                    "30",
+                    "29",
+                    "25"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "28, 26, 29"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "29"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 12; left 15 has leaves 3 and 1; right 13 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 12; left 15 has leaves 3 and 1; right 13 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "32",
+                    "31",
+                    "27",
+                    "25"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "30, 28, 31"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-012",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 12; left 15 has leaves 3 and 1; right 13 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "32",
+        "31",
+        "27",
+        "25"
+      ],
+      "correct_index": 1,
+      "correct_answer": "31",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "12"
+            },
+            {
+              "label": "Left",
+              "value": "15"
+            },
+            {
+              "label": "Right",
+              "value": "13"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "12"
+              },
+              {
+                "label": "Left",
+                "value": "15"
+              },
+              {
+                "label": "Right",
+                "value": "13"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 12; left 15 has leaves 3 and 1; right 13 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "12"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 12; left 15 has leaves 3 and 1; right 13 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "32",
+                    "31",
+                    "27",
+                    "25"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "30, 28, 31"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "31"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 13; left 16 has leaves 3 and 1; right 14 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 13; left 16 has leaves 3 and 1; right 14 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "33",
+                    "29",
+                    "27",
+                    "34"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "32, 30, 33"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-013",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 13; left 16 has leaves 3 and 1; right 14 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "33",
+        "29",
+        "27",
+        "34"
+      ],
+      "correct_index": 0,
+      "correct_answer": "33",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "13"
+            },
+            {
+              "label": "Left",
+              "value": "16"
+            },
+            {
+              "label": "Right",
+              "value": "14"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "13"
+              },
+              {
+                "label": "Left",
+                "value": "16"
+              },
+              {
+                "label": "Right",
+                "value": "14"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 13; left 16 has leaves 3 and 1; right 14 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "13"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 13; left 16 has leaves 3 and 1; right 14 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "33",
+                    "29",
+                    "27",
+                    "34"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "32, 30, 33"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "33"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 14; left 17 has leaves 3 and 1; right 15 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 14; left 17 has leaves 3 and 1; right 15 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "31",
+                    "29",
+                    "36",
+                    "35"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "34, 32, 35"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-014",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 14; left 17 has leaves 3 and 1; right 15 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "31",
+        "29",
+        "36",
+        "35"
+      ],
+      "correct_index": 3,
+      "correct_answer": "35",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "14"
+            },
+            {
+              "label": "Left",
+              "value": "17"
+            },
+            {
+              "label": "Right",
+              "value": "15"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "14"
+              },
+              {
+                "label": "Left",
+                "value": "17"
+              },
+              {
+                "label": "Right",
+                "value": "15"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 14; left 17 has leaves 3 and 1; right 15 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "14"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 14; left 17 has leaves 3 and 1; right 15 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "31",
+                    "29",
+                    "36",
+                    "35"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "34, 32, 35"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "35"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 15; left 18 has leaves 3 and 1; right 16 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 15; left 18 has leaves 3 and 1; right 16 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "31",
+                    "38",
+                    "37",
+                    "33"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "36, 34, 37"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-015",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 15; left 18 has leaves 3 and 1; right 16 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "31",
+        "38",
+        "37",
+        "33"
+      ],
+      "correct_index": 2,
+      "correct_answer": "37",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "15"
+            },
+            {
+              "label": "Left",
+              "value": "18"
+            },
+            {
+              "label": "Right",
+              "value": "16"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "15"
+              },
+              {
+                "label": "Left",
+                "value": "18"
+              },
+              {
+                "label": "Right",
+                "value": "16"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 15; left 18 has leaves 3 and 1; right 16 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "15"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 15; left 18 has leaves 3 and 1; right 16 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "31",
+                    "38",
+                    "37",
+                    "33"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "36, 34, 37"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "37"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 16; left 19 has leaves 3 and 1; right 17 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 16; left 19 has leaves 3 and 1; right 17 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "40",
+                    "39",
+                    "35",
+                    "33"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "38, 36, 39"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-016",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 16; left 19 has leaves 3 and 1; right 17 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "40",
+        "39",
+        "35",
+        "33"
+      ],
+      "correct_index": 1,
+      "correct_answer": "39",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "16"
+            },
+            {
+              "label": "Left",
+              "value": "19"
+            },
+            {
+              "label": "Right",
+              "value": "17"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "16"
+              },
+              {
+                "label": "Left",
+                "value": "19"
+              },
+              {
+                "label": "Right",
+                "value": "17"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 16; left 19 has leaves 3 and 1; right 17 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "16"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 16; left 19 has leaves 3 and 1; right 17 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "40",
+                    "39",
+                    "35",
+                    "33"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "38, 36, 39"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "39"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 17; left 20 has leaves 3 and 1; right 18 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 17; left 20 has leaves 3 and 1; right 18 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "41",
+                    "37",
+                    "35",
+                    "42"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "40, 38, 41"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "41"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-017",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 17; left 20 has leaves 3 and 1; right 18 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "41",
+        "37",
+        "35",
+        "42"
+      ],
+      "correct_index": 0,
+      "correct_answer": "41",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "17"
+            },
+            {
+              "label": "Left",
+              "value": "20"
+            },
+            {
+              "label": "Right",
+              "value": "18"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "17"
+              },
+              {
+                "label": "Left",
+                "value": "20"
+              },
+              {
+                "label": "Right",
+                "value": "18"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 17; left 20 has leaves 3 and 1; right 18 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "17"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 17; left 20 has leaves 3 and 1; right 18 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "41",
+                    "37",
+                    "35",
+                    "42"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "40, 38, 41"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "41"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 18; left 21 has leaves 3 and 1; right 19 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 18; left 21 has leaves 3 and 1; right 19 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "39",
+                    "37",
+                    "44",
+                    "43"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "42, 40, 43"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "43"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-018",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 18; left 21 has leaves 3 and 1; right 19 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "39",
+        "37",
+        "44",
+        "43"
+      ],
+      "correct_index": 3,
+      "correct_answer": "43",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "18"
+            },
+            {
+              "label": "Left",
+              "value": "21"
+            },
+            {
+              "label": "Right",
+              "value": "19"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "18"
+              },
+              {
+                "label": "Left",
+                "value": "21"
+              },
+              {
+                "label": "Right",
+                "value": "19"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 18; left 21 has leaves 3 and 1; right 19 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "18"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 18; left 21 has leaves 3 and 1; right 19 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "39",
+                    "37",
+                    "44",
+                    "43"
+                  ],
+                  "correct_index": 3,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "42, 40, 43"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "43"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 19; left 22 has leaves 3 and 1; right 20 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 19; left 22 has leaves 3 and 1; right 20 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "39",
+                    "46",
+                    "45",
+                    "41"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "44, 42, 45"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-019",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 19; left 22 has leaves 3 and 1; right 20 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "39",
+        "46",
+        "45",
+        "41"
+      ],
+      "correct_index": 2,
+      "correct_answer": "45",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "19"
+            },
+            {
+              "label": "Left",
+              "value": "22"
+            },
+            {
+              "label": "Right",
+              "value": "20"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "19"
+              },
+              {
+                "label": "Left",
+                "value": "22"
+              },
+              {
+                "label": "Right",
+                "value": "20"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 19; left 22 has leaves 3 and 1; right 20 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "19"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "22"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 19; left 22 has leaves 3 and 1; right 20 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "39",
+                    "46",
+                    "45",
+                    "41"
+                  ],
+                  "correct_index": 2,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "44, 42, 45"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 20; left 23 has leaves 3 and 1; right 21 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 20; left 23 has leaves 3 and 1; right 21 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "48",
+                    "47",
+                    "43",
+                    "41"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "46, 44, 47"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bc-g20-param-tree-root-to-leaf-sum-020",
+      "type": "mcq",
+      "topic": "dsa",
+      "sub_topic": "trees",
+      "difficulty": "medium",
+      "question": "Tree root 20; left 23 has leaves 3 and 1; right 21 has only right leaf 6. Maximum root-to-leaf sum?",
+      "title": "tree root to leaf sum",
+      "options": [
+        "48",
+        "47",
+        "43",
+        "41"
+      ],
+      "correct_index": 1,
+      "correct_answer": "47",
+      "explanation": "Add the current node to the larger valid child path.",
+      "hints": [
+        "A path must end at a leaf."
+      ],
+      "assessment_only": false,
+      "review_state": "unverified",
+      "trust_status": "UNVERIFIED",
+      "serving_status": "UNPUBLISHED",
+      "skill_id": "dsa.trees",
+      "estimated_minutes": 5,
+      "companies": [],
+      "family": "parametric:tree-root-to-leaf-sum",
+      "provenance": "Original deterministic parametric intake; no employer attribution",
+      "candidate_binding": {
+        "skill_id": "dsa.trees",
+        "version": "golden-parametric-v1",
+        "estimated_minutes": 5
+      },
+      "proposed_practice_visuals": {
+        "version": "practice-visual-v1",
+        "review_status": "UNVERIFIED",
+        "neutral": {
+          "layout": "relation",
+          "caption": "Initial information",
+          "cells": [
+            {
+              "label": "Root",
+              "value": "20"
+            },
+            {
+              "label": "Left",
+              "value": "23"
+            },
+            {
+              "label": "Right",
+              "value": "21"
+            },
+            {
+              "label": "Leaves",
+              "value": "3, 1, 6"
+            }
+          ]
+        },
+        "hints": [
+          {
+            "layout": "relation",
+            "caption": "A path must end at a leaf.",
+            "cells": [
+              {
+                "label": "Root",
+                "value": "20"
+              },
+              {
+                "label": "Left",
+                "value": "23"
+              },
+              {
+                "label": "Right",
+                "value": "21"
+              },
+              {
+                "label": "Leaves",
+                "value": "3, 1, 6"
+              },
+              {
+                "label": "Next reasoning step",
+                "value": "Apply the rule in the hint"
+              }
+            ]
+          }
+        ],
+        "solution": {
+          "version": "guided-trace-v1",
+          "title": "Explore tree root to leaf sum",
+          "goal": "Add the current node to the larger valid child path.",
+          "scenarios": [
+            {
+              "label": "Original case",
+              "setup": "Tree root 20; left 23 has leaves 3 and 1; right 21 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "20"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "23"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "21"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 20; left 23 has leaves 3 and 1; right 21 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "48",
+                    "47",
+                    "43",
+                    "41"
+                  ],
+                  "correct_index": 1,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "46, 44, 47"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "47"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Compare another case",
+              "setup": "Tree root 1; left 4 has leaves 3 and 1; right 2 has only right leaf 6. Maximum root-to-leaf sum?",
+              "steps": [
+                {
+                  "state": [
+                    {
+                      "label": "Root",
+                      "value": "1"
+                    },
+                    {
+                      "label": "Left",
+                      "value": "4"
+                    },
+                    {
+                      "label": "Right",
+                      "value": "2"
+                    },
+                    {
+                      "label": "Leaves",
+                      "value": "3, 1, 6"
+                    }
+                  ],
+                  "prompt": "Tree root 1; left 4 has leaves 3 and 1; right 2 has only right leaf 6. Maximum root-to-leaf sum?",
+                  "options": [
+                    "9",
+                    "5",
+                    "3",
+                    "10"
+                  ],
+                  "correct_index": 0,
+                  "explanation": "Add the current node to the larger valid child path.",
+                  "next_state": [
+                    {
+                      "label": "PathSums",
+                      "value": "8, 6, 9"
+                    },
+                    {
+                      "label": "Maximum",
+                      "value": "9"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
