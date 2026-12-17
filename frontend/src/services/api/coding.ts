@@ -147,6 +147,10 @@ export const compilerApi = {
     });
   },
 
+  analyzeSource({code,language}:{code:string;language:string}):Promise<unknown>{
+    return request("/api/v1/compiler/source-analysis",{method:"POST",body:JSON.stringify({code,language}),cache:"no-store"});
+  },
+
   traceCode({
     code,
     language,
