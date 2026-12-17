@@ -153,22 +153,6 @@ function formatMemory(bytes) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-function parseErrorLine(message) {
-  if (!message) return null;
-  const patterns = [
-    /line (\d+)/i,
-    /Line (\d+)/,
-    /at line (\d+)/i,
-    /:(\d+):\d+/,
-    /\((\d+),\d+\)/,
-  ];
-  for (const p of patterns) {
-    const m = message.match(p);
-    if (m) return parseInt(m[1]);
-  }
-  return null;
-}
-
 function detectErrorType(stderr, compileError, exitCode) {
   if (compileError) return "compile";
   if (stderr?.includes("Time Limit") || stderr?.includes("timeout")) return "tle";
