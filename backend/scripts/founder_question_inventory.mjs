@@ -50,7 +50,15 @@ export function choiceStatus(q){
   const v=q[field];if(typeof v!=="string")return "invalid_key";
   const matches=values.flatMap((x,i)=>x.trim()===v.trim()?[i]:[]);
   // A legacy answer may explicitly be a label. Ambiguous label/text is not guessed.
-  if(field==="answer"&&labels.includes(v)){const ix=labels.indexOf(v);if(matches.length&&matches.some(j=>j!==ix))return "invalid_key";keys.push(ix);}
+  if(field==="answer"&&labels.includes(v)){
+   const ix=labels.indexOf(v);
+   if(matches.length&&matches.some(j=>j!==ix)){
+    // A separate explicit answer key can disambiguate literal letter text.
+    // Do not resolve a label/text collision without consistent independent keys.
+    if(q.answer_key===undefined||matches.length!==1||!keys.length||keys.some(j=>j!==matches[0]))return "invalid_key";
+    keys.push(matches[0]);
+   }else keys.push(ix);
+  }
   else {if(matches.length!==1)return "invalid_key";keys.push(matches[0]);}
  }
  keys.push(...opts.flatMap((x,i)=>obj(x)&&x.is_correct===true?[i]:[]));
