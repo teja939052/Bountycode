@@ -66,3 +66,48 @@ def test_pack_ten_thousand_distinct_questions(tmp_path):
             assert hashlib.sha256(raw).hexdigest()==row["hash"]
             assert json.loads(raw)["id"]==row["id"]
     assert len(ids)==10000
+    catalog_ids=set()
+    for bucket in manifest["catalog"].values():
+        groups=json.loads((output/"objects"/(bucket+".json")).read_bytes())["groups"]
+        for group in groups:
+            assert group["count"]==10000
+            assert len(group["pages"])==209
+            for index, page_hash in enumerate(group["pages"],1):
+                raw=(output/"objects"/(page_hash+".json")).read_bytes()
+                assert len(raw)<=MAX_BYTES
+                assert hashlib.sha256(raw).hexdigest()==page_hash
+                page=json.loads(raw)
+                assert page["page"]==index
+                assert page["skill_id"]=="coding.variables"
+                assert page["kind"]=="question"
+                assert 1<=len(page["entries"])<=48
+                for entry in page["entries"]:
+                    assert entry["id"] not in catalog_ids
+                    catalog_ids.add(entry["id"])
+    assert catalog_ids==ids
+
+
+def test_public_visual_is_neutral_only_and_sink_rejects_private_fields():
+    from copy import deepcopy
+    from scripts.export_public_content import validate_projection
+    neutral={"layout":"array","caption":"Initial array","cells":[{"label":"0","value":"4"}]}
+    step={"state":[{"label":"x","value":"1"}],"next_state":[{"label":"x","value":"2"}],
+          "prompt":"Next value?","options":["1","2"],"correct_index":1,"explanation":"Increment"}
+    lab={"version":"guided-trace-v1","title":"Trace","goal":"Understand increment",
+         "scenarios":[{"label":"A","setup":"Start","steps":[step]},
+                      {"label":"B","setup":"Compare","steps":[deepcopy(step)]}]}
+    raw={"assessment_only":False}
+    resolved={"id":"fixture","version":"1","format":"single","question":"Prompt","title":"Example",
+              "skill_id":"coding.variables","options":["1","2"],"difficulty":"easy",
+              "assessment_only":False,"trust_status":"TRUSTED","serving_status":"PUBLISHED",
+              "hints":["Look at x"],"practice_visuals":{"version":"practice-visual-v1",
+              "review_status":"HUMAN_REVIEWED","neutral":neutral,"hints":[neutral],"solution":lab}}
+    projected=project_question(raw,resolved,{})
+    assert projected["neutral"]==neutral
+    assert "hints" not in projected and "solution" not in projected
+    validate_projection(projected)
+    projected["neutral"]["cells"][0]["correct_index"]=1
+    with pytest.raises(ValueError):
+        validate_projection(projected)
+    resolved["practice_visuals"]["review_status"]="UNVERIFIED"
+    assert "neutral" not in project_question(raw,resolved,{})
